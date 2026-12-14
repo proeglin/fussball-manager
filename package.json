@@ -1,0 +1,11 @@
+{
+  "name": "fussball-saison",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix frontend install",
+    "tauri": "node frontend/node_modules/@tauri-apps/cli/tauri.js",
+    "dev:web": "npm --prefix frontend run dev",
+    "build:web": "npm --prefix frontend run build",
+    "wasm": "npm --prefix frontend run wasm"
+  }
+}

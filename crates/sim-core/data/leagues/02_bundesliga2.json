@@ -1,0 +1,27 @@
+{
+  "id": "bundesliga2",
+  "name": "2. Bundesliga",
+  "country": "Deutschland",
+  "tier": 2,
+  "season": "2025/26",
+  "clubs": [
+    { "name": "FC Schalke 04", "strength": 60 },
+    { "name": "Hertha BSC", "strength": 58 },
+    { "name": "Hannover 96", "strength": 57 },
+    { "name": "Fortuna Düsseldorf", "strength": 57 },
+    { "name": "1. FC Nürnberg", "strength": 55 },
+    { "name": "Karlsruher SC", "strength": 55 },
+    { "name": "SV Elversberg", "strength": 54 },
+    { "name": "SC Paderborn 07", "strength": 55 },
+    { "name": "SV Darmstadt 98", "strength": 56 },
+    { "name": "1. FC Kaiserslautern", "strength": 54 },
+    { "name": "1. FC Magdeburg", "strength": 52 },
+    { "name": "Eintracht Braunschweig", "strength": 50 },
+    { "name": "SpVgg Greuther Fürth", "strength": 51 },
+    { "name": "Preußen Münster", "strength": 50 },
+    { "name": "Holstein Kiel", "strength": 55 },
+    { "name": "Arminia Bielefeld", "strength": 52 },
+    { "name": "Dynamo Dresden", "strength": 53 },
+    { "name": "VfL Bochum", "strength": 56 }
+  ]
+}

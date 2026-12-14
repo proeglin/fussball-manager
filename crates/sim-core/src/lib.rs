@@ -1,0 +1,13 @@
+//! sim-core: reiner Simulationskern ohne Tauri-/Filesystem-/Thread-Abhängigkeit (WASM-tauglich).
+pub mod api;
+pub mod data;
+pub mod model;
+pub mod rng;
+pub mod schedule;
+pub mod sim;
+pub mod state;
+pub mod table;
+pub mod transfer;
+
+pub use model::*;
+pub use state::GameState;

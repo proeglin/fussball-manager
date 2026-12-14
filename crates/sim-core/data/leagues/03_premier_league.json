@@ -1,0 +1,29 @@
+{
+  "id": "premier-league",
+  "name": "Premier League",
+  "country": "England",
+  "tier": 1,
+  "season": "2025/26",
+  "clubs": [
+    { "name": "Manchester City", "short": "MCI", "strength": 88 },
+    { "name": "Arsenal", "short": "ARS", "strength": 88 },
+    { "name": "Liverpool", "short": "LIV", "strength": 87 },
+    { "name": "Chelsea", "short": "CHE", "strength": 82 },
+    { "name": "Tottenham Hotspur", "short": "TOT", "strength": 78 },
+    { "name": "Manchester United", "short": "MUN", "strength": 77 },
+    { "name": "Newcastle United", "short": "NEW", "strength": 78 },
+    { "name": "Aston Villa", "short": "AVL", "strength": 77 },
+    { "name": "Brighton & Hove Albion", "short": "BHA", "strength": 72 },
+    { "name": "Crystal Palace", "short": "CRY", "strength": 72 },
+    { "name": "West Ham United", "short": "WHU", "strength": 70 },
+    { "name": "Brentford", "short": "BRE", "strength": 70 },
+    { "name": "AFC Bournemouth", "short": "BOU", "strength": 71 },
+    { "name": "Fulham", "short": "FUL", "strength": 69 },
+    { "name": "Everton", "short": "EVE", "strength": 68 },
+    { "name": "Nottingham Forest", "short": "NFO", "strength": 70 },
+    { "name": "Wolverhampton Wanderers", "short": "WOL", "strength": 65 },
+    { "name": "Leeds United", "short": "LEE", "strength": 64 },
+    { "name": "Burnley", "short": "BUR", "strength": 60 },
+    { "name": "Sunderland", "short": "SUN", "strength": 60 }
+  ]
+}

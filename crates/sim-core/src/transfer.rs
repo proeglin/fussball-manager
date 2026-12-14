@@ -1,0 +1,113 @@
+//! Transferlogik: Spieler wechseln zwischen Vereinen (auch ligaübergreifend).
+use crate::model::*;
+use crate::state::GameState;
+use serde::{Deserialize, Serialize};
+
+pub const MIN_SQUAD: usize = 16;
+pub const MAX_SQUAD: usize = 40;
+/// Der abgebende Verein verlangt mindestens diesen Anteil des Marktwerts.
+pub const MIN_FEE_FACTOR: f64 = 0.9;
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct TransferRecord {
+    pub matchday: u16,
+    pub player_id: PlayerId,
+    pub player_name: String,
+    pub from_club: ClubId,
+    pub to_club: ClubId,
+    pub fee: u64,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct MarketFilter {
+    pub league_id: Option<LeagueId>,
+    pub club_id: Option<ClubId>,
+    pub position: Option<Position>,
+    pub min_overall: Option<u8>,
+    pub max_value: Option<u64>,
+    pub name: Option<String>,
+    pub limit: Option<usize>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct MarketEntry {
+    #[serde(flatten)]
+    pub player: Player,
+    pub club_id: ClubId,
+    pub club_name: String,
+    pub league_id: LeagueId,
+}
+
+pub fn search_market(state: &GameState, f: &MarketFilter) -> Vec<MarketEntry> {
+    let needle = f.name.as_ref().map(|n| n.to_lowercase());
+    let mut out: Vec<MarketEntry> = state
+        .leagues
+        .iter()
+        .filter(|l| f.league_id.as_ref().map_or(true, |id| &l.id == id))
+        .flat_map(|l| l.clubs.iter())
+        .filter(|c| f.club_id.map_or(true, |id| c.id == id))
+        .flat_map(|c| {
+            c.players.iter().map(move |p| MarketEntry {
+                player: p.clone(),
+                club_id: c.id,
+                club_name: c.name.clone(),
+                league_id: c.league_id.clone(),
+            })
+        })
+        .filter(|e| f.position.map_or(true, |p| e.player.position == p))
+        .filter(|e| f.min_overall.map_or(true, |m| e.player.overall >= m))
+        .filter(|e| f.max_value.map_or(true, |m| e.player.market_value <= m))
+        .filter(|e| needle.as_ref().map_or(true, |n| e.player.name.to_lowercase().contains(n)))
+        .collect();
+    out.sort_by(|a, b| b.player.market_value.cmp(&a.player.market_value).then(a.player.id.cmp(&b.player.id)));
+    out.truncate(f.limit.unwrap_or(100));
+    out
+}
+
+/// Führt einen Transfer aus. `fee` = None -> Marktwert.
+pub fn transfer(
+    state: &mut GameState,
+    player_id: PlayerId,
+    to_club: ClubId,
+    fee: Option<u64>,
+) -> Result<TransferRecord, String> {
+    let (from_club, value, name) = {
+        let (_, club, p) = state.find_player(player_id).ok_or("Spieler nicht gefunden")?;
+        (club.id, p.market_value, p.name.clone())
+    };
+    if from_club == to_club {
+        return Err("Spieler gehört bereits diesem Verein".into());
+    }
+    let fee = fee.unwrap_or(value);
+    let min_fee = (value as f64 * MIN_FEE_FACTOR) as u64;
+    if fee < min_fee {
+        return Err(format!("Angebot zu niedrig (mindestens {min_fee} €)"));
+    }
+    {
+        let (_, buyer) = state.find_club(to_club).ok_or("Käuferverein nicht gefunden")?;
+        let (_, seller) = state.find_club(from_club).ok_or("Verkäuferverein nicht gefunden")?;
+        if buyer.budget < fee {
+            return Err("Budget des Käufers reicht nicht".into());
+        }
+        if buyer.players.len() >= MAX_SQUAD {
+            return Err(format!("Kader des Käufers ist voll ({MAX_SQUAD})"));
+        }
+        if seller.players.len() <= MIN_SQUAD {
+            return Err(format!("Verkäufer würde unter Mindestkader ({MIN_SQUAD}) fallen"));
+        }
+    }
+
+    let player = {
+        let seller = state.find_club_mut(from_club).unwrap();
+        let pos = seller.players.iter().position(|p| p.id == player_id).unwrap();
+        seller.budget += fee;
+        seller.players.remove(pos)
+    };
+    let buyer = state.find_club_mut(to_club).unwrap();
+    buyer.budget -= fee;
+    buyer.players.push(player);
+
+    let record = TransferRecord { matchday: state.current_matchday, player_id, player_name: name, from_club, to_club, fee };
+    state.transfers.push(record.clone());
+    Ok(record)
+}

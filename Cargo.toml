@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["crates/sim-core", "crates/sim-wasm", "src-tauri"]
+
+[profile.release]
+opt-level = "s"
+lto = true

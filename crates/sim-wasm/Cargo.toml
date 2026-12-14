@@ -1,0 +1,12 @@
+[package]
+name = "sim-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "wasm-bindgen-Hülle um sim-core für die PWA (Browser ohne Tauri)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sim-core = { path = "../sim-core" }
+wasm-bindgen = "0.2"

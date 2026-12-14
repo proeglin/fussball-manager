@@ -1,0 +1,6 @@
+target/
+node_modules/
+frontend/dist/
+frontend/public/wasm/
+src-tauri/gen/
+src-tauri/target/

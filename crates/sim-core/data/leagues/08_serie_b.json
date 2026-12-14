@@ -1,0 +1,29 @@
+{
+  "id": "serie-b",
+  "name": "Serie B",
+  "country": "Italien",
+  "tier": 2,
+  "season": "2025/26",
+  "clubs": [
+    { "name": "AC Monza", "strength": 56 },
+    { "name": "FC Empoli", "strength": 55 },
+    { "name": "Venezia FC", "strength": 56 },
+    { "name": "Palermo FC", "strength": 56 },
+    { "name": "Sampdoria", "strength": 54 },
+    { "name": "Frosinone Calcio", "strength": 53 },
+    { "name": "Spezia Calcio", "strength": 52 },
+    { "name": "Bari", "strength": 52 },
+    { "name": "US Catanzaro", "strength": 51 },
+    { "name": "Modena FC", "strength": 50 },
+    { "name": "Cesena FC", "strength": 49 },
+    { "name": "Juve Stabia", "strength": 47 },
+    { "name": "Carrarese Calcio", "strength": 47 },
+    { "name": "Mantova", "strength": 47 },
+    { "name": "Reggiana", "strength": 48 },
+    { "name": "Pescara Calcio", "strength": 47 },
+    { "name": "Südtirol", "strength": 48 },
+    { "name": "Padova", "strength": 47 },
+    { "name": "US Avellino 1912", "strength": 46 },
+    { "name": "Virtus Entella", "strength": 45 }
+  ]
+}

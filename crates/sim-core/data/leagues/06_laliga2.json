@@ -1,0 +1,31 @@
+{
+  "id": "laliga2",
+  "name": "LaLiga 2",
+  "country": "Spanien",
+  "tier": 2,
+  "season": "2025/26",
+  "clubs": [
+    { "name": "UD Las Palmas", "strength": 58 },
+    { "name": "CD Leganés", "strength": 57 },
+    { "name": "Real Valladolid", "strength": 56 },
+    { "name": "Deportivo La Coruña", "strength": 55 },
+    { "name": "UD Almería", "strength": 56 },
+    { "name": "Granada CF", "strength": 56 },
+    { "name": "Málaga CF", "strength": 54 },
+    { "name": "Cádiz CF", "strength": 54 },
+    { "name": "Real Sporting de Gijón", "strength": 53 },
+    { "name": "Real Zaragoza", "strength": 52 },
+    { "name": "SD Eibar", "strength": 53 },
+    { "name": "Racing de Santander", "strength": 52 },
+    { "name": "CD Castellón", "strength": 52 },
+    { "name": "SD Huesca", "strength": 51 },
+    { "name": "Córdoba CF", "strength": 50 },
+    { "name": "Albacete Balompié", "strength": 49 },
+    { "name": "CD Mirandés", "strength": 49 },
+    { "name": "Burgos CF", "strength": 49 },
+    { "name": "AD Ceuta", "strength": 48 },
+    { "name": "Cultural Leonesa", "strength": 47 },
+    { "name": "Real Sociedad B", "strength": 48 },
+    { "name": "FC Andorra", "strength": 48 }
+  ]
+}
