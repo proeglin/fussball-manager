@@ -47,62 +47,104 @@
   }
 </script>
 
-<div class="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr_auto]">
-  <select class="select touch" bind:value={leagueId} onchange={search} aria-label="Liga">
+<div class="nv-panel mb-5 grid gap-2.5 p-3.5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr_auto]">
+  <select class="nv-field w-full" bind:value={leagueId} onchange={search} aria-label="Liga">
     <option value="">Alle Ligen</option>
     {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
     <option value="extern">Europapokal-Gäste (extern)</option>
   </select>
-  <select class="select touch" bind:value={position} onchange={search} aria-label="Position">
+  <select class="nv-field w-full" bind:value={position} onchange={search} aria-label="Position">
     <option value="">Alle Positionen</option>
     {#each ["GK", "DF", "MF", "FW"] as p}<option value={p}>{p}</option>{/each}
   </select>
-  <input class="input touch" placeholder="Name" bind:value={name} onkeydown={(e) => e.key === "Enter" && search()} />
-  <button class="btn touch preset-filled-primary-500" onclick={search}>Suchen</button>
+  <input
+    class="nv-field w-full"
+    placeholder="Spielername suchen …"
+    bind:value={name}
+    onkeydown={(e) => e.key === "Enter" && search()} />
+  <button type="button" class="nv-btn-primary" onclick={search}>Suchen</button>
 </div>
-{#if message}<p class="card preset-filled-success-500 mb-4 p-4">{message}</p>{/if}
-{#if error}<p class="card preset-filled-error-500 mb-4 p-4">{error}</p>{/if}
 
-<div class="grid items-start gap-4 xl:grid-cols-[2fr_1fr]">
-  <section class="card preset-filled-surface-100-900 p-4">
-    <h2 class="h5 mb-3 font-bold">Spieler (nach Marktwert)</h2>
-    <div class="table-wrap scroll-x max-h-[70vh] overflow-y-auto">
-      <table class="table data-table">
-        <thead><tr><th>Pos</th><th>Name</th><th class="num">Alter</th><th class="num">Stärke</th><th class="num">Marktwert</th><th>Verein</th><th>Transfer</th></tr></thead>
+{#if message}
+  <p class="mb-4 rounded-[2px] border border-nv-primary bg-nv-primary/15 p-3.5 font-bold text-nv-on-dark">{message}</p>
+{/if}
+{#if error}
+  <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-3.5 font-bold text-nv-on-dark">{error}</p>
+{/if}
+
+<div class="grid items-start gap-5 xl:grid-cols-[2.2fr_1fr]">
+  <section class="nv-panel relative p-4 md:p-5">
+    <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-lg font-bold text-nv-on-dark">Spieler (nach Marktwert)</h2>
+      <span class="nv-badge nv-num border border-white/15 bg-[#111111] text-nv-ash">{results.length} Treffer</span>
+    </div>
+    <div class="scroll-x scroll-y max-h-[70vh] rounded-[2px] border border-white/12">
+      <table class="data-table">
+        <thead class="sticky top-0 z-10">
+          <tr>
+            <th>Pos</th>
+            <th>Name</th>
+            <th class="num">Alter</th>
+            <th class="num">Stärke</th>
+            <th class="num">Marktwert</th>
+            <th>Verein</th>
+            <th>Transfer (Käufer &amp; Budget)</th>
+          </tr>
+        </thead>
         <tbody>
           {#each results as p (p.id)}
             <tr>
-              <td><span class="badge preset-tonal">{p.position}</span></td>
-              <td class="font-semibold">{p.name}</td>
+              <td><span class="nv-badge border border-white/15 bg-[#111111] text-nv-ash">{p.position}</span></td>
+              <td class="font-bold text-nv-on-dark">{p.name}</td>
               <td class="num">{p.age}</td>
-              <td class="num"><span class="badge preset-filled-primary-500">{p.overall}</span></td>
-              <td class="num">{eur(p.market_value)}</td>
-              <td><span class="inline-flex items-center gap-1.5"><Logo name={p.club_name} size={20} />{p.club_name}</span></td>
+              <td class="num"><span class="nv-badge bg-nv-primary text-nv-on-primary">{p.overall}</span></td>
+              <td class="num font-semibold">{eur(p.market_value)}</td>
+              <td>
+                <span class="inline-flex items-center gap-2">
+                  <Logo name={p.club_name} size={20} />
+                  <span>{p.club_name}</span>
+                </span>
+              </td>
               <td>
                 <div class="flex items-center gap-2">
-                  <select class="select touch min-w-52" bind:value={buyer[p.id]} aria-label="Käuferverein">
-                    <option value={undefined}>Käufer …</option>
-                    {#each clubs.filter((c) => c.id !== p.club_id) as c}<option value={c.id}>{c.name} ({eur(c.budget)})</option>{/each}
+                  <select class="nv-field nv-num min-w-52 py-1.5 text-sm" bind:value={buyer[p.id]} aria-label="Käuferverein">
+                    <option value={undefined}>Käufer wählen …</option>
+                    {#each clubs.filter((c) => c.id !== p.club_id) as c}
+                      <option value={c.id}>{c.name} ({eur(c.budget)})</option>
+                    {/each}
                   </select>
-                  <button class="btn touch preset-filled-secondary-500" onclick={() => buy(p)}>Kaufen</button>
+                  <button type="button" class="nv-btn-outline px-4 text-sm" onclick={() => buy(p)}>Kaufen</button>
                 </div>
               </td>
             </tr>
+          {:else}
+            <tr><td colspan="7" class="py-4 text-sm text-nv-ash">Keine Spieler für diesen Filter gefunden.</td></tr>
           {/each}
         </tbody>
       </table>
     </div>
   </section>
-  <section class="card preset-filled-surface-100-900 p-4">
-    <h2 class="h5 mb-3 font-bold">Getätigte Transfers</h2>
-    <ul class="divide-surface-300-700 divide-y">
+
+  <section class="nv-panel p-4 md:p-5">
+    <div class="mb-3 flex items-center justify-between gap-2 border-b border-white/12 pb-2">
+      <h2 class="text-lg font-bold text-nv-on-dark">Getätigte Transfers</h2>
+      <span class="nv-badge nv-num border border-white/15 bg-[#111111] text-nv-ash">{history.length}</span>
+    </div>
+    <ul class="divide-y divide-white/10">
       {#each history as t}
-        <li class="py-2">
-          <span class="font-semibold">{t.player_name}</span>: {clubName(t.from_club)} → {clubName(t.to_club)}, {eur(t.fee)}
-          <span class="badge preset-tonal">ST {t.matchday}</span>
+        <li class="space-y-1 py-2.5 text-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-nv-on-dark">{t.player_name}</span>
+            <span class="nv-badge border border-white/15 bg-[#111111] text-nv-ash">ST {t.matchday}</span>
+          </div>
+          <div class="text-xs text-nv-on-dark-mute">
+            {clubName(t.from_club)} → {clubName(t.to_club)}
+          </div>
+          <div class="nv-num text-xs font-bold text-nv-primary">{eur(t.fee)}</div>
         </li>
       {:else}
-        <li class="text-surface-700-300 py-2">Noch keine Transfers.</li>
+        <li class="py-3 text-sm text-nv-ash">Noch keine Transfers in dieser Saison.</li>
       {/each}
     </ul>
   </section>

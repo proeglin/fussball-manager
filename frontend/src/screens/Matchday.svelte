@@ -101,13 +101,13 @@
     }
   }
 
-  const eventTypes: [MatchEvent["type"], string, string][] = [
-    ["goal", "⚽", "Tor"],
-    ["yellow_card", "🟨", "Gelbe Karte"],
-    ["red_card", "🟥", "Rote Karte"],
-    ["substitution", "🔄", "Wechsel"],
-    ["injury", "🩹", "Verletzung"],
-    ["penalty_missed", "❌", "Elfmeter verschossen"],
+  const eventTypes: [MatchEvent["type"], string][] = [
+    ["goal", "Tor"],
+    ["yellow_card", "Gelbe Karte"],
+    ["red_card", "Rote Karte"],
+    ["substitution", "Wechsel"],
+    ["injury", "Verletzung"],
+    ["penalty_missed", "Elfmeter verschossen"],
   ];
   const quickMinutes = [1, 15, 30, 45, 60, 75, 90];
   const setMinute = (m: number) => (minute = Math.min(130, Math.max(0, m)));
@@ -124,117 +124,250 @@
   };
 </script>
 
-<div class="mb-4 flex flex-wrap items-center gap-3">
-  <select class="select touch w-full md:w-auto md:min-w-72" bind:value={leagueId} aria-label="Wettbewerb filtern">
+{#snippet eventIcon(kind: MatchEvent["type"], active: boolean)}
+  {#if kind === "goal"}
+    <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="10" cy="10" r="7.5" />
+      <polygon points="10,6 13.5,8.5 12.2,12.5 7.8,12.5 6.5,8.5" fill="currentColor" stroke="none" />
+    </svg>
+  {:else if kind === "yellow_card"}
+    <svg viewBox="0 0 20 20" class="size-5" aria-hidden="true">
+      <rect x="5" y="2.5" width="10" height="15" rx="1" fill={active ? "#000000" : "#ef9100"} stroke={active ? "#000000" : "#ef9100"} stroke-width="1" />
+    </svg>
+  {:else if kind === "red_card"}
+    <svg viewBox="0 0 20 20" class="size-5" aria-hidden="true">
+      <rect x="5" y="2.5" width="10" height="15" rx="1" fill={active ? "#000000" : "#e52020"} stroke={active ? "#000000" : "#e52020"} stroke-width="1" />
+    </svg>
+  {:else if kind === "substitution"}
+    <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M4 7h11m0 0l-3-3m3 3l-3 3M16 13H5m0 0l3-3m-3 3l3 3" stroke-linecap="square" stroke-linejoin="miter" />
+    </svg>
+  {:else if kind === "injury"}
+    <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M10 4v12M4 10h12" stroke-linecap="square" />
+    </svg>
+  {:else}
+    <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <rect x="3" y="3" width="14" height="14" rx="1" />
+      <path d="M7 7l6 6M13 7l-6 6" stroke-linecap="square" />
+    </svg>
+  {/if}
+{/snippet}
+
+<div class="nv-panel mb-5 flex flex-wrap items-center gap-3 p-3.5">
+  <select class="nv-field w-full md:w-auto md:min-w-72" bind:value={leagueId} aria-label="Wettbewerb filtern">
     <option value="">Alle Wettbewerbe</option>
     {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
     {#each overview.competitions as c}<option value={c.id}>{c.name}</option>{/each}
   </select>
-  <button class="btn touch preset-filled-primary-500 w-full md:ml-auto md:w-auto" onclick={finish} disabled={overview.season_over}>
+  <button
+    type="button"
+    class="nv-btn-primary w-full md:ml-auto md:w-auto"
+    onclick={finish}
+    disabled={overview.season_over}>
     Spieltag abschließen (Rest simulieren)
   </button>
 </div>
-{#if message}<p class="card preset-filled-success-500 mb-4 p-4">{message}</p>{/if}
-{#if error}<p class="card preset-filled-error-500 mb-4 p-4">{error}</p>{/if}
+
+{#if message}
+  <p class="mb-4 rounded-[2px] border border-nv-primary bg-nv-primary/15 p-3.5 font-bold text-nv-on-dark">{message}</p>
+{/if}
+{#if error}
+  <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-3.5 font-bold text-nv-on-dark">{error}</p>
+{/if}
 
 {#if overview.season_over}
-  <p class="card preset-filled-surface-100-900 p-4">Die Saison ist beendet.</p>
+  <p class="nv-panel p-5 text-nv-on-dark">Die Saison ist beendet.</p>
 {:else}
-  <div class="grid items-start gap-4 lg:grid-cols-2">
-    <section class="card preset-filled-surface-100-900 p-4">
-      <h2 class="h5 mb-3 font-bold">
-        {overview.current_step?.label ?? `${overview.current_matchday}. Spieltag`}
-        <span class="text-surface-700-300 text-sm font-normal">{overview.current_step?.date ?? ""}</span> – Spiel wählen
-      </h2>
-      <ul class="scroll-y max-h-[70vh] space-y-2">
+  <div class="grid items-start gap-5 lg:grid-cols-2">
+    <section class="nv-panel relative p-4 md:p-5">
+      <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
+      <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-white/12 pb-2.5">
+        <h2 class="text-lg font-bold text-nv-on-dark">
+          {overview.current_step?.label ?? `${overview.current_matchday}. Spieltag`}
+        </h2>
+        {#if overview.current_step?.date}
+          <span class="nv-num text-xs font-bold text-nv-ash">{overview.current_step.date}</span>
+        {/if}
+      </div>
+
+      <ul class="scroll-y max-h-[70vh] space-y-2 pr-1">
         {#each matches as m}
+          {@const isSelected = selected?.id === m.id}
+          {@const isOpen = m.status === "scheduled"}
           <li>
             <button
-              class="card touch flex w-full items-center gap-3 p-3 text-left {selected?.id === m.id ? 'preset-filled-primary-500' : 'preset-tonal'}"
-              disabled={m.status !== "scheduled"}
+              type="button"
+              class="touch flex w-full items-center gap-3 rounded-[2px] border p-3 text-left transition-colors {isSelected
+                ? 'border-nv-primary bg-[#1d2b06] text-nv-on-dark'
+                : isOpen
+                  ? 'border-white/12 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'
+                  : 'border-white/10 bg-[#0c0c0c] text-nv-ash opacity-75'}"
+              disabled={!isOpen}
               onclick={() => select(m)}>
               <span class="min-w-0 flex-1">
-                <span class="block truncate text-xs opacity-70">{compName(m.league_id)}{m.round_name ? ` · ${m.round_name}` : ""}</span>
-                <span class="flex items-center gap-1.5 font-semibold"><Logo name={m.home_name} size={18} /><span class="truncate">{m.home_name}</span><span class="opacity-60">–</span><span class="truncate">{m.away_name}</span><Logo name={m.away_name} size={18} /></span>
+                <span class="block truncate text-xs text-nv-ash">
+                  {compName(m.league_id)}{m.round_name ? ` · ${m.round_name}` : ""}
+                </span>
+                <span class="mt-0.5 flex items-center gap-1.5 text-sm font-bold text-nv-on-dark">
+                  <Logo name={m.home_name} size={18} />
+                  <span class="truncate">{m.home_name}</span>
+                  <span class="text-nv-stone">–</span>
+                  <span class="truncate">{m.away_name}</span>
+                  <Logo name={m.away_name} size={18} />
+                </span>
               </span>
-              <span class="badge preset-filled-surface-500 font-bold">{m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}</span>
-              {#if m.status === "scheduled"}
-                <span class="badge preset-filled-primary-500">Ticker</span>
+
+              <span class="nv-badge border border-white/20 bg-black px-2.5 py-1 text-sm text-nv-on-dark">
+                {m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}
+              </span>
+
+              {#if isOpen}
+                <span class="nv-badge {isSelected ? 'bg-nv-primary text-nv-on-primary' : 'border border-nv-primary/60 bg-nv-primary/15 text-nv-primary'}">
+                  Ticker
+                </span>
               {:else if m.manual}
-                <span class="badge preset-filled-success-500">Ticker</span>
+                <span class="nv-badge bg-nv-primary text-nv-on-primary">Ticker</span>
               {:else}
-                <span class="badge preset-tonal">sim</span>
+                <span class="nv-badge border border-white/15 bg-[#1f1f1f] text-nv-ash">sim</span>
               {/if}
             </button>
           </li>
         {:else}
-          <li class="text-surface-700-300">Keine Spiele in diesem Schritt.</li>
+          <li class="py-3 text-sm text-nv-ash">Keine Spiele in diesem Schritt.</li>
         {/each}
       </ul>
     </section>
 
     {#if selected}
-      <section class="card preset-filled-surface-100-900 space-y-4 p-4">
-        <h2 class="h4 flex items-center justify-center gap-2 text-center font-bold"><Logo name={selected.home_name} size={32} />{selected.home_name} <span class="badge preset-filled-primary-500 text-xl">{score[0]}:{score[1]}</span> {selected.away_name}<Logo name={selected.away_name} size={32} /></h2>
+      <section class="nv-panel relative space-y-4 p-4 md:p-5">
+        <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
+        <div class="nv-subpanel flex flex-wrap items-center justify-center gap-3 p-4 text-center">
+          <div class="flex items-center gap-2 text-base font-bold text-nv-on-dark md:text-lg">
+            <Logo name={selected.home_name} size={32} />
+            <span>{selected.home_name}</span>
+          </div>
+          <span class="nv-badge nv-num bg-nv-primary px-4 py-1.5 text-2xl font-bold text-nv-on-primary">
+            {score[0]}:{score[1]}
+          </span>
+          <div class="flex items-center gap-2 text-base font-bold text-nv-on-dark md:text-lg">
+            <span>{selected.away_name}</span>
+            <Logo name={selected.away_name} size={32} />
+          </div>
+        </div>
 
         <div>
-          <span class="text-surface-700-300 mb-1 block text-sm">Minute</span>
+          <span class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-nv-ash">Minute</span>
           <div class="flex items-center gap-2">
-            <button class="btn-icon touch preset-tonal text-xl" aria-label="Minute zurück" onclick={() => setMinute(minute - 1)}>−</button>
-            <input class="input touch w-20 text-center text-xl" type="number" inputmode="numeric" min="0" max="130" bind:value={minute} aria-label="Minute" />
-            <button class="btn-icon touch preset-tonal text-xl" aria-label="Minute vor" onclick={() => setMinute(minute + 1)}>+</button>
-            <span class="text-lg">'</span>
+            <button
+              type="button"
+              class="nv-btn-neutral size-11 p-0 text-xl"
+              aria-label="Minute zurück"
+              onclick={() => setMinute(minute - 1)}>
+              −
+            </button>
+            <input
+              class="nv-field nv-num w-20 text-center text-xl font-bold"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="130"
+              bind:value={minute}
+              aria-label="Minute" />
+            <button
+              type="button"
+              class="nv-btn-neutral size-11 p-0 text-xl"
+              aria-label="Minute vor"
+              onclick={() => setMinute(minute + 1)}>
+              +
+            </button>
+            <span class="text-lg font-bold text-nv-ash">'</span>
           </div>
-          <div class="scroll-x mt-2">
-            <div class="flex w-max gap-2">
+          <div class="scroll-x mt-2.5">
+            <div class="flex w-max gap-1.5">
               {#each quickMinutes as q}
-                <button class="btn touch {minute === q ? 'preset-filled-primary-500' : 'preset-tonal'}" onclick={() => setMinute(q)}>{q}'</button>
+                <button
+                  type="button"
+                  class="touch nv-num rounded-[2px] border px-3 text-sm font-bold transition-colors {minute === q
+                    ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+                    : 'border-white/15 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'}"
+                  onclick={() => setMinute(q)}>
+                  {q}'
+                </button>
               {/each}
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
-          <button class="btn touch {side === 'home' ? 'preset-filled-primary-500' : 'preset-tonal'}" onclick={() => (side = "home")}>{selected.home_name}</button>
-          <button class="btn touch {side === 'away' ? 'preset-filled-primary-500' : 'preset-tonal'}" onclick={() => (side = "away")}>{selected.away_name}</button>
+          <button
+            type="button"
+            class="touch flex items-center justify-center gap-2 rounded-[2px] border px-3 py-2 text-sm font-bold transition-colors {side === 'home'
+              ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+              : 'border-white/15 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'}"
+            onclick={() => (side = "home")}>
+            <Logo name={selected.home_name} size={18} />
+            <span class="truncate">{selected.home_name}</span>
+          </button>
+          <button
+            type="button"
+            class="touch flex items-center justify-center gap-2 rounded-[2px] border px-3 py-2 text-sm font-bold transition-colors {side === 'away'
+              ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+              : 'border-white/15 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'}"
+            onclick={() => (side = "away")}>
+            <Logo name={selected.away_name} size={18} />
+            <span class="truncate">{selected.away_name}</span>
+          </button>
         </div>
 
         <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {#each eventTypes as [t, icon, label]}
+          {#each eventTypes as [t, label]}
+            {@const active = type === t}
             <button
-              class="btn touch h-16 flex-col !gap-1 {type === t ? 'preset-filled-primary-500' : 'preset-tonal'}"
-              aria-pressed={type === t}
+              type="button"
+              class="touch flex h-16 flex-col items-center justify-center gap-1.5 rounded-[2px] border px-2 text-xs font-bold transition-colors {active
+                ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+                : 'border-white/15 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'}"
+              aria-pressed={active}
               onclick={() => (type = t)}>
-              <span class="text-2xl leading-none">{icon}</span>
-              <span class="text-xs leading-none">{label}</span>
+              {@render eventIcon(t, active)}
+              <span class="leading-none">{label}</span>
             </button>
           {/each}
         </div>
 
         <div class="grid gap-2 sm:grid-cols-2">
-          <select class="select touch" bind:value={p1} aria-label="Spieler">
+          <select class="nv-field w-full" bind:value={p1} aria-label="Spieler">
             <option value={null}>{type === "goal" ? "Torschütze" : type === "substitution" ? "Raus" : "Spieler"}</option>
             {#each players as p}<option value={p.id}>{p.name} ({p.position})</option>{/each}
           </select>
           {#if (type === "goal" && !ownGoal) || type === "substitution"}
-            <select class="select touch" bind:value={p2} aria-label="Zweiter Spieler">
+            <select class="nv-field w-full" bind:value={p2} aria-label="Zweiter Spieler">
               <option value={null}>{type === "goal" ? "Vorlage (optional)" : "Rein"}</option>
               {#each players.filter((p) => p.id !== p1) as p}<option value={p.id}>{p.name} ({p.position})</option>{/each}
             </select>
           {/if}
         </div>
+
         {#if type === "goal"}
           <div class="flex flex-wrap gap-4">
-            <label class="touch flex items-center gap-2"><input class="checkbox size-6" type="checkbox" bind:checked={penalty} /> Elfmeter</label>
-            <label class="touch flex items-center gap-2"><input class="checkbox size-6" type="checkbox" bind:checked={ownGoal} /> Eigentor</label>
+            <label class="touch flex cursor-pointer items-center gap-2 text-sm font-semibold text-nv-on-dark">
+              <input class="size-5 accent-[#76b900]" type="checkbox" bind:checked={penalty} /> Elfmeter
+            </label>
+            <label class="touch flex cursor-pointer items-center gap-2 text-sm font-semibold text-nv-on-dark">
+              <input class="size-5 accent-[#76b900]" type="checkbox" bind:checked={ownGoal} /> Eigentor
+            </label>
           </div>
         {/if}
-        <button class="btn touch preset-filled-secondary-500 w-full" onclick={addEvent}>Ereignis hinzufügen</button>
+
+        <button type="button" class="nv-btn-outline w-full" onclick={addEvent}>Ereignis hinzufügen</button>
 
         {#if selected.knockout && score[0] === score[1]}
-          <div class="card preset-tonal space-y-2 p-3">
-            <span class="text-sm">K.o.-Spiel, Remis: wer kommt weiter?</span>
-            <select class="select touch" bind:value={winnerId}>
+          <div class="nv-subpanel space-y-2 p-3">
+            <span class="block text-xs font-bold uppercase tracking-wider text-nv-warning-bright">
+              K.o.-Spiel, Remis: Wer kommt weiter?
+            </span>
+            <select class="nv-field w-full" bind:value={winnerId}>
               <option value={null}>automatisch (Elfmeterschießen)</option>
               <option value={selected.home_id}>{selected.home_name}</option>
               <option value={selected.away_id}>{selected.away_name}</option>
@@ -242,16 +375,33 @@
           </div>
         {/if}
 
-        <ul class="divide-surface-300-700 divide-y">
+        <ul class="divide-y divide-white/10">
           {#each events as e, i}
-            <li class="flex items-center gap-2 py-1">
-              <span class="badge preset-tonal">{e.minute}'</span>
-              <span class="flex-1">{e.club_id === selected.home_id ? selected.home_name : selected.away_name} – {describe(e)}</span>
-              <button class="btn touch preset-tonal-error" aria-label="Ereignis entfernen" onclick={() => (events = events.filter((_, j) => j !== i))}>entfernen</button>
+            <li class="flex items-center gap-2.5 py-2">
+              <span class="nv-badge border border-white/20 bg-[#111111] text-nv-primary">{e.minute}'</span>
+              <span class="flex-1 text-sm text-nv-on-dark">
+                <strong>{e.club_id === selected.home_id ? selected.home_name : selected.away_name}</strong> – {describe(e)}
+              </span>
+              <button
+                type="button"
+                class="nv-btn-danger text-xs"
+                aria-label="Ereignis entfernen"
+                onclick={() => (events = events.filter((_, j) => j !== i))}>
+                Entfernen
+              </button>
             </li>
           {/each}
         </ul>
-        <button class="btn touch preset-filled-primary-500 w-full" onclick={save}>Ergebnis speichern</button>
+
+        <button type="button" class="nv-btn-primary w-full" onclick={save}>Ergebnis speichern</button>
+      </section>
+    {:else}
+      <section class="nv-panel flex min-h-64 flex-col items-center justify-center p-8 text-center">
+        <span class="mb-3 inline-block size-3 bg-nv-primary" aria-hidden="true"></span>
+        <h3 class="text-lg font-bold text-nv-on-dark">Live-Ticker bereit</h3>
+        <p class="mt-1.5 max-w-sm text-sm text-nv-on-dark-mute">
+          Wähle links ein offenes Spiel aus, um Tore, Karten, Wechsel und Verletzungen minutengenau zu erfassen. Alle übrigen Spiele werden beim Abschließen automatisch simuliert.
+        </p>
       </section>
     {/if}
   </div>

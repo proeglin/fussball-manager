@@ -7,11 +7,12 @@
   let { overview }: { overview: Overview } = $props();
 
   const options = $derived([
-    ...overview.leagues.map((l) => ({ id: l.id, name: `${l.name} (${l.country})`, cup: false })),
-    ...overview.competitions.map((c) => ({ id: c.id, name: `${c.name} (Pokal)`, cup: true })),
+    ...overview.leagues.map((l) => ({ id: l.id, name: l.name, sub: l.country, cup: false })),
+    ...overview.competitions.map((c) => ({ id: c.id, name: c.name, sub: "Pokal", cup: true })),
   ]);
   let leagueId = $state(overview.leagues[0]?.id ?? overview.competitions[0]?.id ?? "");
   const isCup = $derived(overview.competitions.some((c) => c.id === leagueId));
+  const currentLeague = $derived(overview.leagues.find((l) => l.id === leagueId) ?? null);
   let comp = $state<CompetitionView | null>(null);
   let table = $state<TableRow[]>([]);
   let scorers = $state<ScorerRow[]>([]);
@@ -38,125 +39,318 @@
         .catch((e) => (error = String(e)));
     }
   });
+
+  type Zone = "promo" | "playoff" | "relegation" | null;
+  function leagueZone(rank: number, total: number): Zone {
+    if (!currentLeague || total < 6) return null;
+    if (currentLeague.tier === 1) {
+      if (rank <= 4) return "promo";
+      if (currentLeague.id === "bundesliga") {
+        if (rank === total - 2) return "playoff";
+        if (rank >= total - 1) return "relegation";
+      } else if (rank >= total - 2) {
+        return "relegation";
+      }
+      return null;
+    }
+    if (rank <= 2) return "promo";
+    if (rank === 3) return "playoff";
+    if (currentLeague.id === "bundesliga2") {
+      if (rank === total - 2) return "playoff";
+      if (rank >= total - 1) return "relegation";
+    } else if (rank >= total - 2) {
+      return "relegation";
+    }
+    return null;
+  }
+
+  function zoneBarClass(z: Zone): string {
+    if (z === "promo") return "bg-nv-primary";
+    if (z === "playoff") return "bg-nv-warning-bright";
+    if (z === "relegation") return "bg-nv-error";
+    return "bg-transparent";
+  }
+
+  function formatDiff(d: number): string {
+    return d > 0 ? `+${d}` : String(d);
+  }
 </script>
 
 {#snippet club(id: number, name: string)}
-  <button class="anchor touch inline-flex items-center gap-1.5 text-left" onclick={() => (squadClub = id)}>
-    <Logo {name} size={20} />{name}
+  <button
+    type="button"
+    class="touch inline-flex items-center gap-2 text-left font-semibold text-nv-on-dark transition-colors hover:text-nv-primary"
+    onclick={() => (squadClub = id)}>
+    <Logo {name} size={20} />
+    <span>{name}</span>
   </button>
 {/snippet}
 
-<div class="scroll-x -mx-4 mb-4 px-4" role="tablist" aria-label="Wettbewerbe">
+<div class="scroll-x -mx-4 mb-5 px-4 md:-mx-6 md:px-6" role="tablist" aria-label="Wettbewerbe">
   <div class="flex w-max gap-2 pb-1">
     {#each options as o}
+      {@const active = leagueId === o.id}
       <button
+        type="button"
         role="tab"
-        aria-selected={leagueId === o.id}
-        class="btn touch {leagueId === o.id ? 'preset-filled-primary-500' : 'preset-tonal'}"
+        aria-selected={active}
+        class="touch inline-flex items-center gap-2 rounded-[2px] border px-3.5 py-2 text-sm font-bold transition-colors {active
+          ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+          : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-hairline-strong'}"
         onclick={() => (leagueId = o.id)}>
-        <CompLogo id={o.id} size={20} />
-        {o.name}
-        {#if o.cup}<span class="badge preset-filled-warning-500">Pokal</span>{/if}
+        <CompLogo id={o.id} size={18} framed />
+        <span>{o.name}</span>
+        {#if o.cup}
+          <span
+            class="nv-badge uppercase tracking-wider {active
+              ? 'bg-black/20 text-nv-on-primary'
+              : 'bg-nv-warning-bright text-nv-ink'}">
+            Pokal
+          </span>
+        {:else}
+          <span class="text-xs font-normal {active ? 'text-black/75' : 'text-nv-ash'}">({o.sub})</span>
+        {/if}
       </button>
     {/each}
   </div>
 </div>
-{#if error}<p class="card preset-filled-error-500 mb-4 p-4">{error}</p>{/if}
+
+{#if error}
+  <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-4 font-bold text-nv-on-dark">{error}</p>
+{/if}
 
 {#if isCup && comp}
-  <h2 class="h3 mb-4 font-bold">
-    {comp.name}
-    {#if comp.champion_name}<span class="badge preset-filled-success-500 ml-2">🏆 {comp.champion_name}</span>{/if}
-  </h2>
-  <div class="grid gap-4 xl:grid-cols-2">
+  <div class="mb-4 flex flex-wrap items-center gap-3">
+    <h2 class="text-2xl font-bold tracking-tight text-nv-on-dark">{comp.name}</h2>
+    {#if comp.champion_name}
+      <span class="nv-badge gap-1.5 bg-nv-primary px-3 py-1 text-sm text-nv-on-primary">
+        <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 2h8v4a4 4 0 0 1-8 0V2zM4 4H2v1a2 2 0 0 0 2 2M12 4h2v1a2 2 0 0 1-2 2M8 10v3M5 14h6" stroke-linecap="square" />
+        </svg>
+        {comp.champion_name}
+      </span>
+    {/if}
+  </div>
+
+  <div class="grid gap-5 xl:grid-cols-2">
     {#if comp.league_phase_table}
-      <section class="card preset-filled-surface-100-900 p-4">
-        <h3 class="h5 mb-3 font-bold">Ligaphase <span class="badge preset-tonal">Top {comp.qualify} weiter</span></h3>
-        <div class="table-wrap scroll-x">
-          <table class="table data-table">
-            <thead><tr><th class="num">#</th><th>Verein</th><th class="num">Sp</th><th class="num">Tore</th><th class="num">Diff</th><th class="num">Pkt</th></tr></thead>
+      <section class="nv-panel relative p-4 md:p-5">
+        <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-nv-on-dark">Ligaphase</h3>
+          <span class="nv-badge border border-nv-primary/40 bg-nv-primary/15 text-nv-primary">
+            Top {comp.qualify} weiter
+          </span>
+        </div>
+        <div class="scroll-x rounded-[2px] border border-white/12">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Verein</th>
+                <th class="num">Sp</th>
+                <th class="num">Tore</th>
+                <th class="num">Diff</th>
+                <th class="num">Pkt</th>
+              </tr>
+            </thead>
             <tbody>
               {#each comp.league_phase_table as r}
-                <tr class={r.rank <= comp.qualify ? "!bg-primary-500/15" : ""}>
-                  <td class="num">{r.rank}</td><td>{@render club(r.club_id, r.club_name)}</td>
-                  <td class="num">{r.played}</td><td class="num">{r.goals_for}:{r.goals_against}</td><td class="num">{r.goal_diff}</td><td class="num font-bold">{r.points}</td>
+                {@const z = r.rank <= 8 ? "promo" : r.rank <= comp.qualify ? "playoff" : null}
+                <tr>
+                  <td class="num">
+                    <span class="inline-flex items-center justify-end gap-2">
+                      <span class="inline-block h-3.5 w-1 rounded-[1px] {zoneBarClass(z)}" aria-hidden="true"></span>
+                      <span>{r.rank}</span>
+                    </span>
+                  </td>
+                  <td>{@render club(r.club_id, r.club_name)}</td>
+                  <td class="num">{r.played}</td>
+                  <td class="num">{r.goals_for}:{r.goals_against}</td>
+                  <td class="num">{formatDiff(r.goal_diff)}</td>
+                  <td class="num font-bold text-nv-on-dark">{r.points}</td>
                 </tr>
               {/each}
             </tbody>
           </table>
         </div>
+        <div class="mt-3 flex flex-wrap gap-4 text-xs text-nv-ash">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="inline-block size-2.5 bg-nv-primary"></span> Achtelfinale (1–8)
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="inline-block size-2.5 bg-nv-warning-bright"></span> Playoff (9–{comp.qualify})
+          </span>
+        </div>
       </section>
     {/if}
+
     <div class="space-y-4">
       {#each comp.rounds.filter((r) => r.phase === "knockout" || !comp?.league_phase_table) as r}
-        <section class="card preset-filled-surface-100-900 p-4">
-          <h3 class="h5 mb-2 font-bold">{r.name} <span class="text-surface-700-300 text-sm font-normal">{r.date ?? ""}</span></h3>
-          <ul class="divide-surface-300-700 divide-y">
+        <section class="nv-panel p-4 md:p-5">
+          <div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2 border-b border-white/12 pb-2">
+            <h3 class="text-base font-bold text-nv-on-dark">{r.name}</h3>
+            {#if r.date}<span class="nv-num text-xs text-nv-ash">{r.date}</span>{/if}
+          </div>
+          <ul class="divide-y divide-white/10">
             {#each r.matches as m}
-              <li class="flex flex-wrap items-center gap-x-2 py-1">
+              <li class="flex flex-wrap items-center gap-x-2.5 gap-y-1 py-1.5">
                 {@render club(m.home_id, m.home_name)}
-                <span class="badge preset-tonal font-bold">{m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}</span>
+                <span class="nv-badge border border-white/20 bg-[#111111] px-2.5 py-0.5 text-sm font-bold text-nv-on-dark">
+                  {m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}
+                </span>
                 {@render club(m.away_id, m.away_name)}
-                {#if m.winner_id && m.home_goals === m.away_goals}<span class="text-surface-700-300 text-sm">(weiter: {m.winner_id === m.home_id ? m.home_name : m.away_name})</span>{/if}
-                {#if m.manual}<span class="badge preset-filled-success-500 ml-auto">Ticker</span>{/if}
+                {#if m.winner_id && m.home_goals === m.away_goals}
+                  <span class="text-xs text-nv-ash">
+                    (weiter: {m.winner_id === m.home_id ? m.home_name : m.away_name})
+                  </span>
+                {/if}
+                {#if m.manual}
+                  <span class="nv-badge ml-auto bg-nv-primary text-nv-on-primary">Ticker</span>
+                {/if}
               </li>
             {:else}
-              <li class="text-surface-700-300 py-2">Paarungen werden nach der Vorrunde ausgelost.</li>
+              <li class="py-2 text-sm text-nv-ash">Paarungen werden nach der Vorrunde ausgelost.</li>
             {/each}
           </ul>
-          {#if r.byes.length}<p class="text-surface-700-300 mt-2 text-sm">Freilos: {r.byes.map((b) => b.name).join(", ")}</p>{/if}
+          {#if r.byes.length}
+            <p class="mt-2.5 border-t border-white/10 pt-2 text-xs text-nv-ash">
+              Freilos: {r.byes.map((b) => b.name).join(", ")}
+            </p>
+          {/if}
         </section>
       {/each}
     </div>
   </div>
 {:else if !isCup}
-  <div class="grid gap-4 xl:grid-cols-2">
-    <section class="card preset-filled-surface-100-900 p-4">
-      <h3 class="h5 mb-3 font-bold">Tabelle</h3>
-      <div class="table-wrap scroll-x">
-        <table class="table data-table">
-          <thead><tr><th class="num">#</th><th>Verein</th><th class="num">Sp</th><th class="num">S</th><th class="num">U</th><th class="num">N</th><th class="num">Tore</th><th class="num">Diff</th><th class="num">Pkt</th></tr></thead>
+  <div class="grid gap-5 xl:grid-cols-[1.35fr_1fr]">
+    <section class="nv-panel relative p-4 md:p-5">
+      <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-bold text-nv-on-dark">
+          {currentLeague?.name ?? "Tabelle"}
+        </h2>
+        {#if currentLeague}
+          <span class="nv-num text-xs font-bold uppercase tracking-wider text-nv-ash">
+            Saison {currentLeague.season}
+          </span>
+        {/if}
+      </div>
+
+      <div class="scroll-x rounded-[2px] border border-white/12">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Verein</th>
+              <th class="num">Sp</th>
+              <th class="num">S</th>
+              <th class="num">U</th>
+              <th class="num">N</th>
+              <th class="num">Tore</th>
+              <th class="num">Diff</th>
+              <th class="num">Pkt</th>
+            </tr>
+          </thead>
           <tbody>
             {#each table as r}
+              {@const z = leagueZone(r.rank, table.length)}
               <tr>
-                <td class="num">{r.rank}</td><td>{@render club(r.club_id, r.club_name)}</td><td class="num">{r.played}</td><td class="num">{r.won}</td><td class="num">{r.drawn}</td><td class="num">{r.lost}</td>
-                <td class="num">{r.goals_for}:{r.goals_against}</td><td class="num">{r.goal_diff}</td><td class="num font-bold">{r.points}</td>
+                <td class="num">
+                  <span class="inline-flex items-center justify-end gap-2">
+                    <span class="inline-block h-3.5 w-1 rounded-[1px] {zoneBarClass(z)}" aria-hidden="true"></span>
+                    <span class="text-nv-on-dark-mute">{r.rank}</span>
+                  </span>
+                </td>
+                <td>{@render club(r.club_id, r.club_name)}</td>
+                <td class="num">{r.played}</td>
+                <td class="num">{r.won}</td>
+                <td class="num">{r.drawn}</td>
+                <td class="num">{r.lost}</td>
+                <td class="num">{r.goals_for}:{r.goals_against}</td>
+                <td class="num {r.goal_diff > 0 ? 'text-nv-primary' : r.goal_diff < 0 ? 'text-nv-ash' : ''}">
+                  {formatDiff(r.goal_diff)}
+                </td>
+                <td class="num font-bold text-nv-on-dark">{r.points}</td>
               </tr>
             {/each}
           </tbody>
         </table>
       </div>
+
+      {#if currentLeague}
+        <div class="mt-3 flex flex-wrap gap-4 text-xs text-nv-ash">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="inline-block size-2.5 bg-nv-primary"></span>
+            {currentLeague.tier === 1 ? "Champions League" : "Aufstieg"}
+          </span>
+          {#if currentLeague.tier === 2 || currentLeague.id === "bundesliga"}
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block size-2.5 bg-nv-warning-bright"></span>
+              Relegation
+            </span>
+          {/if}
+          <span class="inline-flex items-center gap-1.5">
+            <span class="inline-block size-2.5 bg-nv-error"></span>
+            Abstieg
+          </span>
+        </div>
+      {/if}
     </section>
 
-    <div class="space-y-4">
-      <section class="card preset-filled-surface-100-900 p-4">
-        <h3 class="h5 mb-2 font-bold">Letzte Ergebnisse {results[0] ? `(${results[0].matchday}. Spieltag)` : ""}</h3>
-        <ul class="divide-surface-300-700 divide-y">
+    <div class="space-y-5">
+      <section class="nv-panel p-4 md:p-5">
+        <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-white/12 pb-2">
+          <h3 class="text-lg font-bold text-nv-on-dark">Letzte Ergebnisse</h3>
+          {#if results[0]}
+            <span class="nv-badge nv-num border border-white/15 bg-[#111111] text-nv-ash">
+              {results[0].matchday}. Spieltag
+            </span>
+          {/if}
+        </div>
+        <ul class="divide-y divide-white/10">
           {#each results as m}
-            <li class="flex flex-wrap items-center gap-x-2 py-1">
+            <li class="flex flex-wrap items-center gap-x-2.5 gap-y-1 py-1.5">
               {@render club(m.home_id, m.home_name)}
-              <span class="badge preset-tonal font-bold">{m.home_goals}:{m.away_goals}</span>
+              <span class="nv-badge border border-white/20 bg-[#111111] px-2.5 py-0.5 text-sm font-bold text-nv-on-dark">
+                {m.home_goals}:{m.away_goals}
+              </span>
               {@render club(m.away_id, m.away_name)}
-              {#if m.manual}<span class="badge preset-filled-success-500 ml-auto">Ticker</span>{/if}
+              {#if m.manual}
+                <span class="nv-badge ml-auto bg-nv-primary text-nv-on-primary">Ticker</span>
+              {/if}
             </li>
           {:else}
-            <li class="text-surface-700-300 py-2">Noch keine Spiele gespielt.</li>
+            <li class="py-3 text-sm text-nv-ash">Noch keine Spiele gespielt.</li>
           {/each}
         </ul>
       </section>
-      <section class="card preset-filled-surface-100-900 p-4">
-        <h3 class="h5 mb-3 font-bold">Torschützen</h3>
-        <div class="table-wrap scroll-x">
-          <table class="table data-table">
+
+      <section class="nv-panel p-4 md:p-5">
+        <h3 class="mb-3 text-lg font-bold text-nv-on-dark">Torschützen</h3>
+        <div class="scroll-x rounded-[2px] border border-white/12">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="num">#</th>
+                <th>Spieler / Verein</th>
+                <th class="num">Tore</th>
+                <th class="num">Vorl.</th>
+              </tr>
+            </thead>
             <tbody>
               {#each scorers as s, i}
                 <tr>
-                  <td class="num">{i + 1}</td>
-                  <td>{s.name} {@render club(s.club_id, `(${s.club_name})`)}</td>
-                  <td class="num">{s.goals} Tore</td><td class="num">{s.assists} Vorl.</td>
+                  <td class="num text-nv-ash">{i + 1}</td>
+                  <td>
+                    <span class="font-bold text-nv-on-dark">{s.name}</span>
+                    <span class="ml-1.5 inline-flex">{@render club(s.club_id, s.club_name)}</span>
+                  </td>
+                  <td class="num font-bold text-nv-primary">{s.goals}</td>
+                  <td class="num text-nv-on-dark-mute">{s.assists}</td>
                 </tr>
               {:else}
-                <tr><td class="text-surface-700-300">Noch keine Tore.</td></tr>
+                <tr><td colspan="4" class="py-3 text-sm text-nv-ash">Noch keine Tore erzielt.</td></tr>
               {/each}
             </tbody>
           </table>
@@ -169,4 +363,3 @@
 {#if squadClub !== null}
   <SquadModal clubId={squadClub} onclose={() => (squadClub = null)} />
 {/if}
-

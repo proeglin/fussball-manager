@@ -28,27 +28,47 @@
   ];
 </script>
 
-<div class="flex min-h-dvh flex-col">
-  <header class="bg-surface-100-900 border-surface-300-700 sticky top-0 z-30 border-b">
-    <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-      <h1 class="h4 mr-auto flex items-center gap-2 font-bold">⚽ Saison-Simulation</h1>
+<div class="flex min-h-dvh flex-col bg-nv-surface-dark text-nv-on-dark">
+  <header class="sticky top-0 z-30 border-b border-white/15 bg-nv-surface-dark shadow-[0_0_5px_0_rgba(0,0,0,0.3)]">
+    <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 md:px-6">
+      <div class="mr-auto flex items-center gap-2.5">
+        <span class="inline-block size-3 shrink-0 bg-nv-primary" aria-hidden="true"></span>
+        <h1 class="text-lg font-bold tracking-tight text-nv-on-dark md:text-xl">Saison-Simulation</h1>
+      </div>
+
       {#if overview && !setup}
-        <span class="text-surface-700-300 order-3 w-full text-sm md:order-none md:w-auto">
-          {overview.season_over
-            ? "Saison beendet"
-            : `${overview.current_step?.label ?? "Spieltag"} (${overview.current_matchday} / ${overview.max_matchday})`}
-          <span class="badge preset-tonal ml-2">{backendName}</span>
-        </span>
-        <button class="btn touch preset-tonal" onclick={() => (setup = true)}>Neue Saison</button>
+        <div class="order-3 flex w-full flex-wrap items-center gap-2 text-sm md:order-none md:w-auto">
+          <span class="nv-subpanel nv-num inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-nv-on-dark">
+            <span class="inline-block size-2 bg-nv-primary" aria-hidden="true"></span>
+            {#if overview.season_over}
+              <span>Saison beendet</span>
+            {:else}
+              <span>{overview.current_step?.label ?? "Spieltag"}</span>
+              <span class="text-nv-ash">{overview.current_matchday} / {overview.max_matchday}</span>
+            {/if}
+          </span>
+          <span class="nv-badge border border-white/15 bg-[#141414] uppercase tracking-wider text-nv-ash">
+            {backendName}
+          </span>
+        </div>
+        <button class="nv-btn-neutral text-sm" onclick={() => (setup = true)}>Neue Saison</button>
       {/if}
     </div>
+
     {#if !setup}
-      <nav class="mx-auto flex w-full max-w-7xl gap-2 px-4 pb-3" aria-label="Hauptnavigation">
+      <nav
+        class="mx-auto flex w-full max-w-7xl gap-1 border-t border-white/10 px-4 md:px-6"
+        aria-label="Hauptnavigation">
         {#each tabs as [id, label]}
+          {@const active = screen === id}
           <button
-            class="btn touch flex-1 md:flex-none md:px-8 {screen === id ? 'preset-filled-primary-500' : 'preset-tonal'}"
-            aria-current={screen === id ? "page" : undefined}
-            onclick={() => (screen = id)}>{label}</button>
+            class="touch relative flex flex-1 items-center justify-center border-b-2 px-4 text-sm font-bold transition-colors md:flex-none md:px-7 {active
+              ? 'border-nv-primary bg-[#141414] text-nv-on-dark'
+              : 'border-transparent text-nv-ash hover:bg-[#111111] hover:text-nv-on-dark'}"
+            aria-current={active ? "page" : undefined}
+            onclick={() => (screen = id)}>
+            {label}
+          </button>
         {/each}
       </nav>
     {/if}
@@ -56,7 +76,7 @@
 
   <main class="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6">
     {#if error}
-      <p class="card preset-filled-error-500 p-4">{error}</p>
+      <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-4 font-bold text-nv-on-dark">{error}</p>
     {:else if setup}
       <Setup
         current={overview}
@@ -75,7 +95,7 @@
         <Transfers {overview} onchange={refresh} />
       {/if}
     {:else}
-      <p class="text-surface-700-300">Lade …</p>
+      <p class="text-nv-ash">Lade …</p>
     {/if}
   </main>
 </div>

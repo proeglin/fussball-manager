@@ -506,43 +506,50 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 
 ---
 
-## 8. UI: Design-System (Skeleton + Tailwind)
+## 8. UI: Design-System (NVIDIA + Skeleton 5 + Tailwind 4)
 
 **Stack:** `@skeletonlabs/skeleton` + `@skeletonlabs/skeleton-svelte` 5.0.x (Skeleton für Svelte 5) auf
-Tailwind CSS 4 (`@tailwindcss/vite` in `frontend/vite.config.ts`). Es gibt keine handgeschriebenen
-Komponenten-Styles mehr; alles läuft über Utility-Klassen.
+Tailwind CSS 4 (`@tailwindcss/vite` in `frontend/vite.config.ts`). Verbindliche Design-Referenz ist
+`DESIGN.md` (NVIDIA-Designsystem) im Repo-Root.
 
-**Design-Tokens** (`frontend/src/app.css`, `frontend/index.html`, sowie verbindlich in `DESIGN.md` im Repo-Root dokumentiert):
+**Design-Tokens** (`frontend/src/design-tokens.css`, `frontend/src/app.css`, `frontend/index.html`):
 
-- Theme `mint` (grüner Sport-Look, `system-ui`), gesetzt per `data-theme="mint"` auf `<html>`.
-- Dark-Mode ist fest: `data-mode="dark"` auf `<html>` + `@custom-variant dark` in `app.css`
-  (unabhängig von der Systemeinstellung → Windows-Webview und iPad-PWA sehen identisch aus).
-- Farben nur über Skeleton-Tokens: `preset-filled-primary-500` (Aktion/aktiv), `preset-filled-secondary-500`
-  (Nebenaktion), `preset-tonal` (inaktiv), `preset-filled-success-500`/`-error-500`/`-warning-500` (Status),
-  `bg-surface-100-900`, `text-surface-700-300`, `divide-surface-300-700`. Keine Hex-Werte außer den
-  Markenfarben der Wettbewerbskarten in `lib/competitionStyle.ts`. `theme-color` in `index.html` und
-  `manifest.webmanifest` ist `#0f1713`.
-- Eigene Utilities in `app.css`: `touch` (min. 44×44 px, `--min-touch`), `scroll-y`/`scroll-x`
-  (Touch-Scrolling), `data-table` (Zellabstand, rechtsbündige Zahlen via `class="num"`, Zebrastreifen).
+- `frontend/src/design-tokens.css` definiert die aus `DESIGN.md` abgeleiteten NVIDIA-Tokens mit Prefix `nv`
+  (`--color-nv-*`, `--font-nv-*`, `--text-nv-*`, `--radius-nv-*`, `--spacing-nv-*`) direkt nach
+  `@import "tailwindcss";` in `app.css`. Die Font-Tokens nutzen `"NVIDIA-EMEA"` mit Fallback-Stack
+  (`"DIN Next", "Inter", "Segoe UI", Arial, system-ui, -apple-system, sans-serif`).
+- Maßgeschneidertes Skeleton-Theme `[data-theme="nvidia"]` in `app.css` (ersetzt `mint`), gesetzt per
+  `data-theme="nvidia"` und `data-mode="dark"` auf `<html>` (Windows-WebView2 und iPad-PWA sehen identisch aus).
+- **Dark-First-Farbhierarchie:** Canvas `#000000` (`--color-nv-surface-dark`), erhöhte Panels/Dialoge `#1a1a1a`
+  (`--color-nv-surface-elevated`) mit 1px-Hairlines (`rgba(255,255,255,0.14)` / `--color-nv-hairline-strong`
+  `#5e5e5e`), Primärakzent NVIDIA-Grün `#76b900` (`--color-nv-primary`, Hover `#5a8d00`) mit **immer**
+  tiefschwarzem Text `#000000` (`--color-nv-on-primary`). Semantik: Fehler/Rot `#e52020`, Warnung/Gelb
+  `#ef9100`/`#df6500`, Erfolg `#76b900`/`#3f8500`. `theme-color` in `index.html` und `manifest.webmanifest`
+  ist `#000000`.
+- **Geometrie & Typografie:** Scharfe technische Kanten (`0px`–`2px` Radius, `--radius-nv-none` /
+  `--radius-nv-sm`), keine Drop-Shadows auf Karten (nur 5px Ambient auf sticky Header/Action-Bar),
+  NVIDIA-Corner-Square (`bg-nv-primary`) als dezente Panel-Markierung, `tabular-nums` (`nv-num`, `.num`)
+  für Spielstände, Tabellen, Minuten, Marktwerte und Stärken.
+- **Eigene Utilities in `app.css`:** `touch` (min. 44×44 px, `--min-touch`), `scroll-y`/`scroll-x`,
+  `nv-num`, `nv-panel`, `nv-subpanel`, `nv-btn-primary`, `nv-btn-outline`, `nv-btn-neutral`, `nv-btn-danger`,
+  `nv-field`, `nv-badge`, `data-table`.
 
 **Komponenten-Konventionen:**
 
 | Element | Klassen |
 | --- | --- |
-| Button | `btn touch preset-filled-primary-500` (primär) / `preset-tonal` (sekundär); Icon-Button `btn-icon touch` |
-| Tab/Chip (aktiv/inaktiv) | `btn touch` + `preset-filled-primary-500` bzw. `preset-tonal` |
-| Card | `card preset-filled-surface-100-900 p-4` |
-| Tabelle | `<div class="table-wrap scroll-x"><table class="table data-table">`, Zahlenspalten `class="num"` |
-| Badge | `badge preset-tonal` bzw. `preset-filled-*` |
-| Formular | `select touch`, `input touch`, `checkbox size-6` in `<label class="touch flex items-center gap-2">` |
-| Vereinslink | `anchor touch` (öffnet `SquadModal`) |
+| Button | `nv-btn-primary` (primär `#76b900`/`#000000`), `nv-btn-outline` (sekundär, grüner Rahmen), `nv-btn-neutral` (neutral), `nv-btn-danger` (destruktiv) |
+| Navigation / Tabs | Scharfe `2px`-Tabs mit `#76b900`-Indikator (Header: `border-b-2 border-nv-primary`; Wettbewerbs-Tabs: `bg-nv-primary text-nv-on-primary`) |
+| Panel / Card | `nv-panel` (`#1a1a1a` + 1px Hairline + `2px` Radius), verschachtelte Box `nv-subpanel` (`#111111`) |
+| Tabelle | `<div class="scroll-x rounded-[2px] border border-white/12"><table class="data-table">`, Zahlenspalten `class="num"` |
+| Badge | `nv-badge` mit Token-Farben (`bg-nv-primary text-nv-on-primary` oder neutral `#111111` + Hairline) |
+| Formular | `nv-field` (`input`/`select`, `min-h-11`, `#76b900`-Fokusrahmen), Checkbox mit `accent-[#76b900]` |
+| Logos | `Logo.svelte` (dezenter Kontrast-Drop-Shadow auf Dunkel) und `CompLogo.svelte` (optional `framed` auf `bg-white/95`) |
 | Modal | Skeleton `Dialog` + `Portal` (siehe `lib/SquadModal.svelte`): Backdrop-Tap und Escape schließen, Inhalt `scroll-y`, `max-w-4xl` |
 
-**Regeln:** Touch-Targets ≥ 44 px (`touch`); keine Hover-only-Interaktion (kein `title` als einzige
-Information, Zustände als Badge/Text); Breite Tabellen immer in `scroll-x`; Layout mobil-first,
-Zweispaltigkeit erst ab `lg:`/`xl:`; Listen mit `max-h-[70vh] scroll-y`. Neue Screens verwenden
-ausschließlich diese Bausteine. Neue Wettbewerbe bekommen in `competitionStyle.ts` optional Icon/Farben
-(ohne Eintrag gilt ein grüner Standard).
+**Regeln:** Touch-Targets ≥ 44 px (`touch`); keine Hover-only-Interaktion; breite Tabellen immer in `scroll-x`;
+Layout mobil-first, Zweispaltigkeit erst ab `lg:`/`xl:`; Listen mit `max-h-[70vh] scroll-y`; keine Emojis als
+UI-Icons (stattdessen scharfe Inline-SVGs).
 
 **Visuell prüfen:** Debug-Build starten mit `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`
 und per Chrome DevTools Protocol (`http://127.0.0.1:9222/json` → `Page.captureScreenshot`,

@@ -1,26 +1,278 @@
 @import "tailwindcss";
+@import "./design-tokens.css";
 @import "@skeletonlabs/skeleton";
 @import "@skeletonlabs/skeleton-svelte";
-@import "@skeletonlabs/skeleton/themes/mint";
 
 @source "../node_modules/@skeletonlabs/skeleton-svelte/dist";
 
 /* Dark-Mode wird fest ueber data-mode="dark" auf <html> gesteuert (identisch auf Windows und iPad). */
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
 
-/* Design-Tokens des Projekts (siehe DEVELOPMENT.md, Abschnitt UI). */
+/* Projekt-Tokens ergaenzend zu design-tokens.css (siehe DESIGN.md & DEVELOPMENT.md Abschnitt 8). */
 @theme {
   --min-touch: 2.75rem; /* 44 px */
+}
+
+/* Massgeschneidertes NVIDIA-Theme fuer Skeleton 5 (ersetzt mint). */
+[data-theme="nvidia"] {
+  --spacing: 0.25rem;
+  --text-scaling: 1;
+
+  --typo-base--font-family: var(--font-nv-body-md);
+  --typo-base--font-size: inherit;
+  --typo-base--color-light: var(--color-nv-ink);
+  --typo-base--color-dark: var(--color-nv-on-dark);
+  --typo-base--line-height: 1.5;
+  --typo-base--font-weight: 400;
+  --typo-base--font-style: normal;
+  --typo-base--letter-spacing: 0em;
+
+  --typo-heading--font-family: var(--font-nv-heading-md);
+  --typo-heading--color-light: var(--color-nv-ink);
+  --typo-heading--color-dark: var(--color-nv-on-dark);
+  --typo-heading--font-weight: 700;
+  --typo-heading--font-style: normal;
+  --typo-heading--letter-spacing: 0em;
+
+  --typo-anchor--font-family: inherit;
+  --typo-anchor--font-size: inherit;
+  --typo-anchor--color-light: var(--color-nv-link-blue);
+  --typo-anchor--color-dark: var(--color-nv-on-dark);
+  --typo-anchor--text-decoration-line: none;
+  --typo-anchor--hover--text-decoration-line: underline;
+  --typo-anchor--hover--text-decoration-color: var(--color-nv-primary);
+  --typo-anchor--hover--text-underline-offset: 3px;
+
+  /* Scharfe NVIDIA-Geometrie (2px) */
+  --radius-base: var(--radius-nv-sm);
+  --radius-container: var(--radius-nv-sm);
+  --default-border-width: 1px;
+  --default-outline-width: 2px;
+  --default-ring-width: 1px;
+
+  --color-root-bg-light: var(--color-nv-canvas);
+  --color-root-bg-dark: var(--color-nv-surface-dark);
+  --color-brand-light: var(--color-nv-primary);
+  --color-brand-contrast-light: var(--color-nv-on-primary);
+  --color-brand-dark: var(--color-nv-primary);
+  --color-brand-contrast-dark: var(--color-nv-on-primary);
+
+  /* Primary: NVIDIA Green (#76b900), Text darauf immer #000000 */
+  --color-primary-50: #f1fbd6;
+  --color-primary-100: #dff79b;
+  --color-primary-200: var(--color-nv-accent-green-pale);
+  --color-primary-300: #9fd638;
+  --color-primary-400: #87c718;
+  --color-primary-500: var(--color-nv-primary);
+  --color-primary-600: var(--color-nv-primary-dark);
+  --color-primary-700: var(--color-nv-success-deep);
+  --color-primary-800: #2f6400;
+  --color-primary-900: #214700;
+  --color-primary-950: #132a00;
+  --color-primary-contrast-dark: var(--color-nv-on-primary);
+  --color-primary-contrast-light: var(--color-nv-on-dark);
+  --color-primary-contrast-50: var(--color-nv-on-primary);
+  --color-primary-contrast-100: var(--color-nv-on-primary);
+  --color-primary-contrast-200: var(--color-nv-on-primary);
+  --color-primary-contrast-300: var(--color-nv-on-primary);
+  --color-primary-contrast-400: var(--color-nv-on-primary);
+  --color-primary-contrast-500: var(--color-nv-on-primary);
+  --color-primary-contrast-600: var(--color-nv-on-primary);
+  --color-primary-contrast-700: var(--color-nv-on-dark);
+  --color-primary-contrast-800: var(--color-nv-on-dark);
+  --color-primary-contrast-900: var(--color-nv-on-dark);
+  --color-primary-contrast-950: var(--color-nv-on-dark);
+
+  /* Secondary: neutrales technisches Grau (Single-Accent-Disziplin) */
+  --color-secondary-50: #f7f7f7;
+  --color-secondary-100: #e3e3e3;
+  --color-secondary-200: #cccccc;
+  --color-secondary-300: #a7a7a7;
+  --color-secondary-400: #898989;
+  --color-secondary-500: #2b2b2b;
+  --color-secondary-600: #383838;
+  --color-secondary-700: #242424;
+  --color-secondary-800: #1a1a1a;
+  --color-secondary-900: #121212;
+  --color-secondary-950: #000000;
+  --color-secondary-contrast-dark: var(--color-nv-ink);
+  --color-secondary-contrast-light: var(--color-nv-on-dark);
+  --color-secondary-contrast-50: var(--color-nv-ink);
+  --color-secondary-contrast-100: var(--color-nv-ink);
+  --color-secondary-contrast-200: var(--color-nv-ink);
+  --color-secondary-contrast-300: var(--color-nv-ink);
+  --color-secondary-contrast-400: var(--color-nv-ink);
+  --color-secondary-contrast-500: var(--color-nv-on-dark);
+  --color-secondary-contrast-600: var(--color-nv-on-dark);
+  --color-secondary-contrast-700: var(--color-nv-on-dark);
+  --color-secondary-contrast-800: var(--color-nv-on-dark);
+  --color-secondary-contrast-900: var(--color-nv-on-dark);
+  --color-secondary-contrast-950: var(--color-nv-on-dark);
+
+  /* Tertiary */
+  --color-tertiary-50: #f7f7f7;
+  --color-tertiary-100: #e3e3e3;
+  --color-tertiary-200: #cccccc;
+  --color-tertiary-300: #a7a7a7;
+  --color-tertiary-400: #898989;
+  --color-tertiary-500: #5e5e5e;
+  --color-tertiary-600: #474747;
+  --color-tertiary-700: #333333;
+  --color-tertiary-800: #242424;
+  --color-tertiary-900: #1a1a1a;
+  --color-tertiary-950: #0d0d0d;
+  --color-tertiary-contrast-dark: var(--color-nv-ink);
+  --color-tertiary-contrast-light: var(--color-nv-on-dark);
+  --color-tertiary-contrast-50: var(--color-nv-ink);
+  --color-tertiary-contrast-100: var(--color-nv-ink);
+  --color-tertiary-contrast-200: var(--color-nv-ink);
+  --color-tertiary-contrast-300: var(--color-nv-ink);
+  --color-tertiary-contrast-400: var(--color-nv-ink);
+  --color-tertiary-contrast-500: var(--color-nv-on-dark);
+  --color-tertiary-contrast-600: var(--color-nv-on-dark);
+  --color-tertiary-contrast-700: var(--color-nv-on-dark);
+  --color-tertiary-contrast-800: var(--color-nv-on-dark);
+  --color-tertiary-contrast-900: var(--color-nv-on-dark);
+  --color-tertiary-contrast-950: var(--color-nv-on-dark);
+
+  /* Semantic: Success (#76b900 / #3f8500) */
+  --color-success-50: #f1fbd6;
+  --color-success-100: #dff79b;
+  --color-success-200: var(--color-nv-accent-green-pale);
+  --color-success-300: #9fd638;
+  --color-success-400: #87c718;
+  --color-success-500: var(--color-nv-primary);
+  --color-success-600: var(--color-nv-primary-dark);
+  --color-success-700: var(--color-nv-success-deep);
+  --color-success-800: #2f6400;
+  --color-success-900: #214700;
+  --color-success-950: #132a00;
+  --color-success-contrast-dark: var(--color-nv-on-primary);
+  --color-success-contrast-light: var(--color-nv-on-dark);
+  --color-success-contrast-50: var(--color-nv-on-primary);
+  --color-success-contrast-100: var(--color-nv-on-primary);
+  --color-success-contrast-200: var(--color-nv-on-primary);
+  --color-success-contrast-300: var(--color-nv-on-primary);
+  --color-success-contrast-400: var(--color-nv-on-primary);
+  --color-success-contrast-500: var(--color-nv-on-primary);
+  --color-success-contrast-600: var(--color-nv-on-primary);
+  --color-success-contrast-700: var(--color-nv-on-dark);
+  --color-success-contrast-800: var(--color-nv-on-dark);
+  --color-success-contrast-900: var(--color-nv-on-dark);
+  --color-success-contrast-950: var(--color-nv-on-dark);
+
+  /* Semantic: Warning (#ef9100 / #df6500) */
+  --color-warning-50: #fff8e6;
+  --color-warning-100: var(--color-nv-accent-yellow-pale);
+  --color-warning-200: #fcd97a;
+  --color-warning-300: #f9bf42;
+  --color-warning-400: #f5a61c;
+  --color-warning-500: var(--color-nv-warning-bright);
+  --color-warning-600: var(--color-nv-warning);
+  --color-warning-700: #b35000;
+  --color-warning-800: #873c00;
+  --color-warning-900: #5c2900;
+  --color-warning-950: #381800;
+  --color-warning-contrast-dark: var(--color-nv-ink);
+  --color-warning-contrast-light: var(--color-nv-on-dark);
+  --color-warning-contrast-50: var(--color-nv-ink);
+  --color-warning-contrast-100: var(--color-nv-ink);
+  --color-warning-contrast-200: var(--color-nv-ink);
+  --color-warning-contrast-300: var(--color-nv-ink);
+  --color-warning-contrast-400: var(--color-nv-ink);
+  --color-warning-contrast-500: var(--color-nv-ink);
+  --color-warning-contrast-600: var(--color-nv-ink);
+  --color-warning-contrast-700: var(--color-nv-on-dark);
+  --color-warning-contrast-800: var(--color-nv-on-dark);
+  --color-warning-contrast-900: var(--color-nv-on-dark);
+  --color-warning-contrast-950: var(--color-nv-on-dark);
+
+  /* Semantic: Error (#e52020 / #650b0b) */
+  --color-error-50: #ffeaea;
+  --color-error-100: #ffcccc;
+  --color-error-200: #ff9999;
+  --color-error-300: #f76c6c;
+  --color-error-400: #ee4545;
+  --color-error-500: var(--color-nv-error);
+  --color-error-600: #c21818;
+  --color-error-700: #991212;
+  --color-error-800: var(--color-nv-error-deep);
+  --color-error-900: #4a0808;
+  --color-error-950: #2b0404;
+  --color-error-contrast-dark: var(--color-nv-ink);
+  --color-error-contrast-light: var(--color-nv-on-dark);
+  --color-error-contrast-50: var(--color-nv-ink);
+  --color-error-contrast-100: var(--color-nv-ink);
+  --color-error-contrast-200: var(--color-nv-ink);
+  --color-error-contrast-300: var(--color-nv-ink);
+  --color-error-contrast-400: var(--color-nv-on-dark);
+  --color-error-contrast-500: var(--color-nv-on-dark);
+  --color-error-contrast-600: var(--color-nv-on-dark);
+  --color-error-contrast-700: var(--color-nv-on-dark);
+  --color-error-contrast-800: var(--color-nv-on-dark);
+  --color-error-contrast-900: var(--color-nv-on-dark);
+  --color-error-contrast-950: var(--color-nv-on-dark);
+
+  /* Surface: reine neutrale Graustufen von #ffffff bis #000000 */
+  --color-surface-50: var(--color-nv-on-dark);
+  --color-surface-100: var(--color-nv-hairline);
+  --color-surface-200: var(--color-nv-ash);
+  --color-surface-300: var(--color-nv-stone);
+  --color-surface-400: var(--color-nv-mute);
+  --color-surface-500: var(--color-nv-hairline-strong);
+  --color-surface-600: #3d3d3d;
+  --color-surface-700: #262626;
+  --color-surface-800: var(--color-nv-surface-elevated);
+  --color-surface-900: #141414;
+  --color-surface-950: var(--color-nv-surface-dark);
+  --color-surface-contrast-dark: var(--color-nv-ink);
+  --color-surface-contrast-light: var(--color-nv-on-dark);
+  --color-surface-contrast-50: var(--color-nv-ink);
+  --color-surface-contrast-100: var(--color-nv-ink);
+  --color-surface-contrast-200: var(--color-nv-ink);
+  --color-surface-contrast-300: var(--color-nv-ink);
+  --color-surface-contrast-400: var(--color-nv-on-dark);
+  --color-surface-contrast-500: var(--color-nv-on-dark);
+  --color-surface-contrast-600: var(--color-nv-on-dark);
+  --color-surface-contrast-700: var(--color-nv-on-dark);
+  --color-surface-contrast-800: var(--color-nv-on-dark);
+  --color-surface-contrast-900: var(--color-nv-on-dark);
+  --color-surface-contrast-950: var(--color-nv-on-dark);
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     touch-action: manipulation;
+    background-color: var(--color-nv-surface-dark);
+    color: var(--color-nv-on-dark);
+    font-family: var(--font-nv-body-md);
+    color-scheme: dark;
+    scrollbar-color: var(--color-nv-hairline-strong) var(--color-nv-surface-dark);
+    scrollbar-width: thin;
   }
+
   body {
     min-height: 100dvh;
+    background-color: var(--color-nv-surface-dark);
+    color: var(--color-nv-on-dark);
     padding-bottom: env(safe-area-inset-bottom);
+    caret-color: var(--color-nv-primary);
+  }
+
+  ::selection {
+    background-color: var(--color-nv-primary);
+    color: var(--color-nv-on-primary);
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-nv-primary);
+    outline-offset: 2px;
+  }
+
+  select option {
+    background-color: var(--color-nv-surface-elevated);
+    color: var(--color-nv-on-dark);
   }
 }
 
@@ -41,22 +293,203 @@
   -webkit-overflow-scrolling: touch;
 }
 
-/* Tabellen: lesbar, Zeilen touch-tauglich, Kopf bleibt beim Scrollen sichtbar. */
+@utility nv-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* NVIDIA-Flaechen und -Controls (scharfe 2px-Geometrie, 1px-Hairlines, keine Glows/Drop-Shadows) */
+@utility nv-panel {
+  background-color: var(--color-nv-surface-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-nv-sm);
+}
+
+@utility nv-subpanel {
+  background-color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-nv-sm);
+}
+
+@utility nv-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--min-touch);
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-nv-sm);
+  background-color: var(--color-nv-primary);
+  color: var(--color-nv-on-primary);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  border: 1px solid var(--color-nv-primary);
+  transition: background-color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-nv-primary-dark);
+    border-color: var(--color-nv-primary-dark);
+  }
+  &:active:not(:disabled) {
+    background-color: var(--color-nv-success-deep);
+    border-color: var(--color-nv-success-deep);
+    color: var(--color-nv-on-dark);
+  }
+  &:disabled {
+    background-color: #262626;
+    border-color: #3d3d3d;
+    color: var(--color-nv-stone);
+    cursor: not-allowed;
+  }
+}
+
+@utility nv-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--min-touch);
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-nv-sm);
+  background-color: transparent;
+  color: var(--color-nv-on-dark);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  border: 1px solid var(--color-nv-primary);
+  transition: background-color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(118, 185, 0, 0.14);
+  }
+  &:disabled {
+    border-color: #3d3d3d;
+    color: var(--color-nv-stone);
+    cursor: not-allowed;
+  }
+}
+
+@utility nv-btn-neutral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--min-touch);
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-nv-sm);
+  background-color: #1f1f1f;
+  color: var(--color-nv-on-dark);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background-color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: #2b2b2b;
+    border-color: var(--color-nv-hairline-strong);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@utility nv-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: var(--min-touch);
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-nv-sm);
+  background-color: rgba(229, 32, 32, 0.12);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  border: 1px solid var(--color-nv-error);
+  transition: background-color 150ms ease;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-nv-error);
+  }
+}
+
+@utility nv-field {
+  min-height: var(--min-touch);
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-nv-sm);
+  background-color: #0d0d0d;
+  color: var(--color-nv-on-dark);
+  border: 1px solid var(--color-nv-hairline-strong);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: border-color 150ms ease;
+
+  &::placeholder {
+    color: var(--color-nv-ash);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-nv-primary);
+    box-shadow: inset 0 0 0 1px var(--color-nv-primary);
+  }
+}
+
+@utility nv-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--radius-nv-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Tabellen: scharfe Hairlines, tabular-nums, sticky Kopf, gute Lesbarkeit */
 @utility data-table {
-  & th,
-  & td {
-    padding: --spacing(1) --spacing(3);
+  width: 100%;
+  border-collapse: collapse;
+
+  & thead th {
+    padding: 0.625rem 0.75rem;
     white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-nv-ash);
+    background-color: #111111;
+    border-bottom: 1px solid var(--color-nv-hairline-strong);
+    text-align: left;
   }
-  & th {
-    font-weight: 600;
+
+  & tbody td {
+    padding: 0.375rem 0.75rem;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-nv-on-dark);
   }
+
   & td.num,
   & th.num {
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
+
   & tbody tr:nth-child(even) {
-    background-color: color-mix(in oklab, var(--color-surface-500) 8%, transparent);
+    background-color: rgba(255, 255, 255, 0.025);
+  }
+
+  & tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.06);
   }
 }
