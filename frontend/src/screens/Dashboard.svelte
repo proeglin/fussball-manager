@@ -38,105 +38,130 @@
   });
 </script>
 
-<div class="row">
-  <select bind:value={leagueId}>
+{#snippet club(id: number, name: string)}
+  <button class="anchor touch inline-flex items-center text-left" onclick={() => (squadClub = id)}>{name}</button>
+{/snippet}
+
+<div class="scroll-x -mx-4 mb-4 px-4" role="tablist" aria-label="Wettbewerbe">
+  <div class="flex w-max gap-2 pb-1">
     {#each options as o}
-      <option value={o.id}>{o.name}</option>
+      <button
+        role="tab"
+        aria-selected={leagueId === o.id}
+        class="btn touch {leagueId === o.id ? 'preset-filled-primary-500' : 'preset-tonal'}"
+        onclick={() => (leagueId = o.id)}>
+        {o.name}
+        {#if o.cup}<span class="badge preset-filled-warning-500">Pokal</span>{/if}
+      </button>
     {/each}
-  </select>
+  </div>
 </div>
-{#if error}<p class="err">{error}</p>{/if}
+{#if error}<p class="card preset-filled-error-500 mb-4 p-4">{error}</p>{/if}
 
 {#if isCup && comp}
-  <h2>{comp.name}{comp.champion_name ? ` – Sieger: ${comp.champion_name}` : ""}</h2>
-  <div class="grid">
+  <h2 class="h3 mb-4 font-bold">
+    {comp.name}
+    {#if comp.champion_name}<span class="badge preset-filled-success-500 ml-2">🏆 {comp.champion_name}</span>{/if}
+  </h2>
+  <div class="grid gap-4 xl:grid-cols-2">
     {#if comp.league_phase_table}
-      <section class="card">
-        <h2>Ligaphase (Top {comp.qualify} weiter)</h2>
-        <table>
-          <thead><tr><th>#</th><th>Verein</th><th>Sp</th><th>Tore</th><th>Diff</th><th>Pkt</th></tr></thead>
-          <tbody>
-            {#each comp.league_phase_table as r}
-              <tr class:sel={r.rank <= comp.qualify}>
-                <td>{r.rank}</td><td><button class="link" onclick={() => (squadClub = r.club_id)}>{r.club_name}</button></td>
-                <td>{r.played}</td><td>{r.goals_for}:{r.goals_against}</td><td>{r.goal_diff}</td><td><b>{r.points}</b></td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
+      <section class="card preset-filled-surface-100-900 p-4">
+        <h3 class="h5 mb-3 font-bold">Ligaphase <span class="badge preset-tonal">Top {comp.qualify} weiter</span></h3>
+        <div class="table-wrap scroll-x">
+          <table class="table data-table">
+            <thead><tr><th class="num">#</th><th>Verein</th><th class="num">Sp</th><th class="num">Tore</th><th class="num">Diff</th><th class="num">Pkt</th></tr></thead>
+            <tbody>
+              {#each comp.league_phase_table as r}
+                <tr class={r.rank <= comp.qualify ? "!bg-primary-500/15" : ""}>
+                  <td class="num">{r.rank}</td><td>{@render club(r.club_id, r.club_name)}</td>
+                  <td class="num">{r.played}</td><td class="num">{r.goals_for}:{r.goals_against}</td><td class="num">{r.goal_diff}</td><td class="num font-bold">{r.points}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
       </section>
     {/if}
-    <div>
+    <div class="space-y-4">
       {#each comp.rounds.filter((r) => r.phase === "knockout" || !comp?.league_phase_table) as r}
-        <section class="card">
-          <h2>{r.name} <span class="muted">{r.date ?? ""}</span></h2>
-          {#each r.matches as m}
-            <div class="row">
-              <span class="l">
-                <button class="link" onclick={() => (squadClub = m.home_id)}>{m.home_name}</button>
-                <b>{m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}</b>
-                <button class="link" onclick={() => (squadClub = m.away_id)}>{m.away_name}</button>
-                {#if m.winner_id && m.home_goals === m.away_goals}<span class="muted">(weiter: {m.winner_id === m.home_id ? m.home_name : m.away_name})</span>{/if}
-              </span>
-              {#if m.manual}<span class="ok" title="Per Live-Ticker eingegeben">●</span>{/if}
-            </div>
-          {:else}
-            <p class="muted">Paarungen werden nach der Vorrunde ausgelost.</p>
-          {/each}
-          {#if r.byes.length}<p class="muted">Freilos: {r.byes.map((b) => b.name).join(", ")}</p>{/if}
+        <section class="card preset-filled-surface-100-900 p-4">
+          <h3 class="h5 mb-2 font-bold">{r.name} <span class="text-surface-700-300 text-sm font-normal">{r.date ?? ""}</span></h3>
+          <ul class="divide-surface-300-700 divide-y">
+            {#each r.matches as m}
+              <li class="flex flex-wrap items-center gap-x-2 py-1">
+                {@render club(m.home_id, m.home_name)}
+                <span class="badge preset-tonal font-bold">{m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}</span>
+                {@render club(m.away_id, m.away_name)}
+                {#if m.winner_id && m.home_goals === m.away_goals}<span class="text-surface-700-300 text-sm">(weiter: {m.winner_id === m.home_id ? m.home_name : m.away_name})</span>{/if}
+                {#if m.manual}<span class="badge preset-filled-success-500 ml-auto">Ticker</span>{/if}
+              </li>
+            {:else}
+              <li class="text-surface-700-300 py-2">Paarungen werden nach der Vorrunde ausgelost.</li>
+            {/each}
+          </ul>
+          {#if r.byes.length}<p class="text-surface-700-300 mt-2 text-sm">Freilos: {r.byes.map((b) => b.name).join(", ")}</p>{/if}
         </section>
       {/each}
     </div>
   </div>
 {:else if !isCup}
-<div class="grid">
-  <section class="card">
-    <h2>Tabelle</h2>
-    <table>
-      <thead><tr><th>#</th><th>Verein</th><th>Sp</th><th>S</th><th>U</th><th>N</th><th>Tore</th><th>Diff</th><th>Pkt</th></tr></thead>
-      <tbody>
-        {#each table as r}
-          <tr>
-            <td>{r.rank}</td><td><button class="link" onclick={() => (squadClub = r.club_id)}>{r.club_name}</button></td><td>{r.played}</td><td>{r.won}</td><td>{r.drawn}</td><td>{r.lost}</td>
-            <td>{r.goals_for}:{r.goals_against}</td><td>{r.goal_diff}</td><td><b>{r.points}</b></td>
-          </tr>
-        {/each}
-      </tbody>
-    </table>
-  </section>
+  <div class="grid gap-4 xl:grid-cols-2">
+    <section class="card preset-filled-surface-100-900 p-4">
+      <h3 class="h5 mb-3 font-bold">Tabelle</h3>
+      <div class="table-wrap scroll-x">
+        <table class="table data-table">
+          <thead><tr><th class="num">#</th><th>Verein</th><th class="num">Sp</th><th class="num">S</th><th class="num">U</th><th class="num">N</th><th class="num">Tore</th><th class="num">Diff</th><th class="num">Pkt</th></tr></thead>
+          <tbody>
+            {#each table as r}
+              <tr>
+                <td class="num">{r.rank}</td><td>{@render club(r.club_id, r.club_name)}</td><td class="num">{r.played}</td><td class="num">{r.won}</td><td class="num">{r.drawn}</td><td class="num">{r.lost}</td>
+                <td class="num">{r.goals_for}:{r.goals_against}</td><td class="num">{r.goal_diff}</td><td class="num font-bold">{r.points}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <div>
-    <section class="card">
-      <h2>Letzte Ergebnisse {results[0] ? `(${results[0].matchday}. Spieltag)` : ""}</h2>
-      {#each results as m}
-        <div class="row">
-          <span class="l">
-            <button class="link" onclick={() => (squadClub = m.home_id)}>{m.home_name}</button>
-            <b>{m.home_goals}:{m.away_goals}</b>
-            <button class="link" onclick={() => (squadClub = m.away_id)}>{m.away_name}</button>
-          </span>
-          {#if m.manual}<span class="ok" title="Per Live-Ticker eingegeben">●</span>{/if}
-        </div>
-      {:else}
-        <p class="muted">Noch keine Spiele gespielt.</p>
-      {/each}
-    </section>
-    <section class="card">
-      <h2>Torschützen</h2>
-      <table>
-        <tbody>
-          {#each scorers as s, i}
-            <tr><td>{i + 1}</td><td>{s.name} <button class="link muted" onclick={() => (squadClub = s.club_id)}>({s.club_name})</button></td><td>{s.goals} Tore</td><td>{s.assists} Vorl.</td></tr>
+    <div class="space-y-4">
+      <section class="card preset-filled-surface-100-900 p-4">
+        <h3 class="h5 mb-2 font-bold">Letzte Ergebnisse {results[0] ? `(${results[0].matchday}. Spieltag)` : ""}</h3>
+        <ul class="divide-surface-300-700 divide-y">
+          {#each results as m}
+            <li class="flex flex-wrap items-center gap-x-2 py-1">
+              {@render club(m.home_id, m.home_name)}
+              <span class="badge preset-tonal font-bold">{m.home_goals}:{m.away_goals}</span>
+              {@render club(m.away_id, m.away_name)}
+              {#if m.manual}<span class="badge preset-filled-success-500 ml-auto">Ticker</span>{/if}
+            </li>
           {:else}
-            <tr><td class="muted">Noch keine Tore.</td></tr>
+            <li class="text-surface-700-300 py-2">Noch keine Spiele gespielt.</li>
           {/each}
-        </tbody>
-      </table>
-    </section>
+        </ul>
+      </section>
+      <section class="card preset-filled-surface-100-900 p-4">
+        <h3 class="h5 mb-3 font-bold">Torschützen</h3>
+        <div class="table-wrap scroll-x">
+          <table class="table data-table">
+            <tbody>
+              {#each scorers as s, i}
+                <tr>
+                  <td class="num">{i + 1}</td>
+                  <td>{s.name} {@render club(s.club_id, `(${s.club_name})`)}</td>
+                  <td class="num">{s.goals} Tore</td><td class="num">{s.assists} Vorl.</td>
+                </tr>
+              {:else}
+                <tr><td class="text-surface-700-300">Noch keine Tore.</td></tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </div>
-</div>
 {/if}
 
 {#if squadClub !== null}
   <SquadModal clubId={squadClub} onclose={() => (squadClub = null)} />
 {/if}
+

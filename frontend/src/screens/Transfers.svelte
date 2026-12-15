@@ -46,50 +46,63 @@
   }
 </script>
 
-<div class="row">
-  <select bind:value={leagueId} onchange={search}>
+<div class="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr_auto]">
+  <select class="select touch" bind:value={leagueId} onchange={search} aria-label="Liga">
     <option value="">Alle Ligen</option>
     {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
     <option value="extern">Europapokal-Gäste (extern)</option>
   </select>
-  <select bind:value={position} onchange={search}>
+  <select class="select touch" bind:value={position} onchange={search} aria-label="Position">
     <option value="">Alle Positionen</option>
     {#each ["GK", "DF", "MF", "FW"] as p}<option value={p}>{p}</option>{/each}
   </select>
-  <input placeholder="Name" bind:value={name} onkeydown={(e) => e.key === "Enter" && search()} />
-  <button onclick={search}>Suchen</button>
+  <input class="input touch" placeholder="Name" bind:value={name} onkeydown={(e) => e.key === "Enter" && search()} />
+  <button class="btn touch preset-filled-primary-500" onclick={search}>Suchen</button>
 </div>
-{#if message}<p class="ok">{message}</p>{/if}
-{#if error}<p class="err">{error}</p>{/if}
+{#if message}<p class="card preset-filled-success-500 mb-4 p-4">{message}</p>{/if}
+{#if error}<p class="card preset-filled-error-500 mb-4 p-4">{error}</p>{/if}
 
-<div class="grid">
-  <section class="card">
-    <h2>Spieler (nach Marktwert)</h2>
-    <table>
-      <thead><tr><th>Pos</th><th>Name</th><th>Alter</th><th>Stärke</th><th>Marktwert</th><th>Verein</th><th></th></tr></thead>
-      <tbody>
-        {#each results as p}
-          <tr>
-            <td>{p.position}</td><td>{p.name}</td><td>{p.age}</td><td>{p.overall}</td><td>{eur(p.market_value)}</td>
-            <td class="l">{p.club_name}</td>
-            <td class="l">
-              <select bind:value={buyer[p.id]}>
-                <option value={undefined}>Käufer …</option>
-                {#each clubs.filter((c) => c.id !== p.club_id) as c}<option value={c.id}>{c.name} ({eur(c.budget)})</option>{/each}
-              </select>
-              <button onclick={() => buy(p)}>Kaufen</button>
-            </td>
-          </tr>
-        {/each}
-      </tbody>
-    </table>
+<div class="grid items-start gap-4 xl:grid-cols-[2fr_1fr]">
+  <section class="card preset-filled-surface-100-900 p-4">
+    <h2 class="h5 mb-3 font-bold">Spieler (nach Marktwert)</h2>
+    <div class="table-wrap scroll-x max-h-[70vh] overflow-y-auto">
+      <table class="table data-table">
+        <thead><tr><th>Pos</th><th>Name</th><th class="num">Alter</th><th class="num">Stärke</th><th class="num">Marktwert</th><th>Verein</th><th>Transfer</th></tr></thead>
+        <tbody>
+          {#each results as p (p.id)}
+            <tr>
+              <td><span class="badge preset-tonal">{p.position}</span></td>
+              <td class="font-semibold">{p.name}</td>
+              <td class="num">{p.age}</td>
+              <td class="num"><span class="badge preset-filled-primary-500">{p.overall}</span></td>
+              <td class="num">{eur(p.market_value)}</td>
+              <td>{p.club_name}</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <select class="select touch min-w-52" bind:value={buyer[p.id]} aria-label="Käuferverein">
+                    <option value={undefined}>Käufer …</option>
+                    {#each clubs.filter((c) => c.id !== p.club_id) as c}<option value={c.id}>{c.name} ({eur(c.budget)})</option>{/each}
+                  </select>
+                  <button class="btn touch preset-filled-secondary-500" onclick={() => buy(p)}>Kaufen</button>
+                </div>
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
   </section>
-  <section class="card">
-    <h2>Getätigte Transfers</h2>
-    {#each history as t}
-      <p>{t.player_name}: {clubName(t.from_club)} → {clubName(t.to_club)}, {eur(t.fee)} <span class="muted">(ST {t.matchday})</span></p>
-    {:else}
-      <p class="muted">Noch keine Transfers.</p>
-    {/each}
+  <section class="card preset-filled-surface-100-900 p-4">
+    <h2 class="h5 mb-3 font-bold">Getätigte Transfers</h2>
+    <ul class="divide-surface-300-700 divide-y">
+      {#each history as t}
+        <li class="py-2">
+          <span class="font-semibold">{t.player_name}</span>: {clubName(t.from_club)} → {clubName(t.to_club)}, {eur(t.fee)}
+          <span class="badge preset-tonal">ST {t.matchday}</span>
+        </li>
+      {:else}
+        <li class="text-surface-700-300 py-2">Noch keine Transfers.</li>
+      {/each}
+    </ul>
   </section>
 </div>

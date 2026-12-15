@@ -15,10 +15,14 @@
     "@tauri-apps/api": "^2"
   },
   "devDependencies": {
+    "@skeletonlabs/skeleton": "^5.0.7",
+    "@skeletonlabs/skeleton-svelte": "^5.0.7",
     "@sveltejs/vite-plugin-svelte": "^6",
+    "@tailwindcss/vite": "^4.3.5",
     "@tauri-apps/cli": "^2",
     "svelte": "^5",
     "svelte-check": "^4",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5",
     "vite": "^7"
   }

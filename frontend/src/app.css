@@ -1,22 +1,62 @@
-:root { color-scheme: dark; font-family: system-ui, sans-serif; }
-body { margin: 0; background: #0f1a15; color: #e8efe9; }
-header { display: flex; gap: 1rem; align-items: center; padding: .6rem 1rem; background: #0b3d2e; flex-wrap: wrap; }
-header h1 { font-size: 1.1rem; margin: 0 1rem 0 0; }
-nav button, button { background: #1d5c46; color: inherit; border: 0; padding: .4rem .8rem; border-radius: 4px; cursor: pointer; }
-nav button.active { background: #2f8f6b; }
-button:disabled { opacity: .5; cursor: default; }
-button.link { background: none; text-decoration: underline; padding: 0; }
-main { padding: 1rem; max-width: 1200px; margin: 0 auto; }
-table { border-collapse: collapse; width: 100%; }
-th, td { padding: .25rem .5rem; text-align: right; border-bottom: 1px solid #25382f; }
-th:nth-child(2), td:nth-child(2), td.l, th.l { text-align: left; }
-tr.sel { background: #1a3a2d; }
-select, input { background: #16241d; color: inherit; border: 1px solid #2c4539; padding: .3rem; border-radius: 4px; }
-.grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
-@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
-.card { background: #14221b; padding: .8rem; border-radius: 6px; margin-bottom: 1rem; }
-.row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: .4rem 0; }
-.err { color: #ff8a80; } .ok { color: #8fe3b0; } .muted { opacity: .6; }
+@import "tailwindcss";
+@import "@skeletonlabs/skeleton";
+@import "@skeletonlabs/skeleton-svelte";
+@import "@skeletonlabs/skeleton/themes/mint";
 
-.hidden { display: none; }
-h3 { margin: .6rem 0 .3rem; }
+@source "../node_modules/@skeletonlabs/skeleton-svelte/dist";
+
+/* Dark-Mode wird fest ueber data-mode="dark" auf <html> gesteuert (identisch auf Windows und iPad). */
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+/* Design-Tokens des Projekts (siehe DEVELOPMENT.md, Abschnitt UI). */
+@theme {
+  --min-touch: 2.75rem; /* 44 px */
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+  body {
+    min-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Gemeinsame Bausteine: Touch-Targets mindestens 44x44 px. */
+@utility touch {
+  min-height: var(--min-touch);
+  min-width: var(--min-touch);
+}
+
+@utility scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+@utility scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tabellen: lesbar, Zeilen touch-tauglich, Kopf bleibt beim Scrollen sichtbar. */
+@utility data-table {
+  & th,
+  & td {
+    padding: --spacing(1) --spacing(3);
+    white-space: nowrap;
+  }
+  & th {
+    font-weight: 600;
+  }
+  & td.num,
+  & th.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  & tbody tr:nth-child(even) {
+    background-color: color-mix(in oklab, var(--color-surface-500) 8%, transparent);
+  }
+}

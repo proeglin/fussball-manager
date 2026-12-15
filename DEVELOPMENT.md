@@ -112,16 +112,17 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
     ├── index.html, vite.config.ts, svelte.config.js, tsconfig.json
     ├── public/                   manifest.webmanifest, sw.js (Service Worker), icon-192/512.png; wasm/ (generiert, ignoriert)
     └── src/
-        ├── main.ts, app.css
+        ├── main.ts, app.css      app.css: Tailwind 4 + Skeleton-Theme + Projekt-Utilities (siehe Abschnitt 8)
         ├── App.svelte            Shell: Tabs, Setup-Umschaltung, Overview-State
         ├── screens/
-        │   ├── Setup.svelte      Startbildschirm: 13 Wettbewerbe mit Checkboxen -> api.newGame
+        │   ├── Setup.svelte      Startbildschirm: 13 Wettbewerbe als antippbares Card-Grid -> api.newGame
         │   ├── Dashboard.svelte  Tabelle/Ergebnisse/Torschützen bzw. Pokalrunden/CL-Ligaphase; klickbare Vereine
         │   ├── Matchday.svelte   Spiel wählen -> Live-Ticker-Eingabe -> Rest simulieren/Spieltag abschließen
         │   └── Transfers.svelte  Marktsuche (Filter Liga/Position/Name), Käufer wählen, Transferhistorie
         └── lib/
             ├── SquadModal.svelte Kader-Popup (Torwart/Verteidigung/Mittelfeld/Sturm; Name, Alter, Stärke, Marktwert)
             ├── format.ts         Formatierer (z. B. eur())
+            ├── competitionStyle.ts  Emoji-„Logo“ + Markenfarben je Wettbewerbs-ID (Setup-Karten)
             └── api/
                 ├── index.ts      `api.*` – typisierte Wrapper je Befehl
                 ├── transport.ts  Tauri vs. WASM (Auto-Erkennung), `backendName`
@@ -500,3 +501,47 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 | Transfers | Keine Transferfenster, keine KI-Transfers, Spieler außerhalb von Ligen/Externen nicht handelbar. |
 | PWA | Service Worker cached nur grob (Network-first); Icons sind Platzhalter; Browser-Modus nicht im Browser getestet (wasm-pack nicht installiert). |
 | Tests | Keine Frontend-Tests; `cargo clippy -p sim-core` hat 11 Bestandswarnungen. |
+
+---
+
+## 8. UI: Design-System (Skeleton + Tailwind)
+
+**Stack:** `@skeletonlabs/skeleton` + `@skeletonlabs/skeleton-svelte` 5.0.x (Skeleton für Svelte 5) auf
+Tailwind CSS 4 (`@tailwindcss/vite` in `frontend/vite.config.ts`). Es gibt keine handgeschriebenen
+Komponenten-Styles mehr; alles läuft über Utility-Klassen.
+
+**Design-Tokens** (`frontend/src/app.css`, `frontend/index.html`):
+
+- Theme `mint` (grüner Sport-Look, `system-ui`), gesetzt per `data-theme="mint"` auf `<html>`.
+- Dark-Mode ist fest: `data-mode="dark"` auf `<html>` + `@custom-variant dark` in `app.css`
+  (unabhängig von der Systemeinstellung → Windows-Webview und iPad-PWA sehen identisch aus).
+- Farben nur über Skeleton-Tokens: `preset-filled-primary-500` (Aktion/aktiv), `preset-filled-secondary-500`
+  (Nebenaktion), `preset-tonal` (inaktiv), `preset-filled-success-500`/`-error-500`/`-warning-500` (Status),
+  `bg-surface-100-900`, `text-surface-700-300`, `divide-surface-300-700`. Keine Hex-Werte außer den
+  Markenfarben der Wettbewerbskarten in `lib/competitionStyle.ts`. `theme-color` in `index.html` und
+  `manifest.webmanifest` ist `#0f1713`.
+- Eigene Utilities in `app.css`: `touch` (min. 44×44 px, `--min-touch`), `scroll-y`/`scroll-x`
+  (Touch-Scrolling), `data-table` (Zellabstand, rechtsbündige Zahlen via `class="num"`, Zebrastreifen).
+
+**Komponenten-Konventionen:**
+
+| Element | Klassen |
+| --- | --- |
+| Button | `btn touch preset-filled-primary-500` (primär) / `preset-tonal` (sekundär); Icon-Button `btn-icon touch` |
+| Tab/Chip (aktiv/inaktiv) | `btn touch` + `preset-filled-primary-500` bzw. `preset-tonal` |
+| Card | `card preset-filled-surface-100-900 p-4` |
+| Tabelle | `<div class="table-wrap scroll-x"><table class="table data-table">`, Zahlenspalten `class="num"` |
+| Badge | `badge preset-tonal` bzw. `preset-filled-*` |
+| Formular | `select touch`, `input touch`, `checkbox size-6` in `<label class="touch flex items-center gap-2">` |
+| Vereinslink | `anchor touch` (öffnet `SquadModal`) |
+| Modal | Skeleton `Dialog` + `Portal` (siehe `lib/SquadModal.svelte`): Backdrop-Tap und Escape schließen, Inhalt `scroll-y`, `max-w-4xl` |
+
+**Regeln:** Touch-Targets ≥ 44 px (`touch`); keine Hover-only-Interaktion (kein `title` als einzige
+Information, Zustände als Badge/Text); Breite Tabellen immer in `scroll-x`; Layout mobil-first,
+Zweispaltigkeit erst ab `lg:`/`xl:`; Listen mit `max-h-[70vh] scroll-y`. Neue Screens verwenden
+ausschließlich diese Bausteine. Neue Wettbewerbe bekommen in `competitionStyle.ts` optional Icon/Farben
+(ohne Eintrag gilt ein grüner Standard).
+
+**Visuell prüfen:** Debug-Build starten mit `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`
+und per Chrome DevTools Protocol (`http://127.0.0.1:9222/json` → `Page.captureScreenshot`,
+`Emulation.setDeviceMetricsOverride` z. B. 820×1180 für iPad hochkant) Screenshots erzeugen.
