@@ -34,7 +34,7 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 
 ```
 ┌───────────────────────── Frontend: Svelte 5 + Vite + TypeScript (frontend/) ──────────────────────┐
-│  App.svelte ── Setup | Dashboard | Matchday | Transfers      lib/SquadModal.svelte                │
+│  App.svelte ── Setup | Dashboard | Matchday | Transfers | Stats      lib/SquadModal.svelte        │
 │          │                                                                                        │
 │          ▼   api.xyz()  (frontend/src/lib/api/index.ts – EINZIGE Schnittstelle zum Kern)          │
 │  transport.ts: "__TAURI_INTERNALS__" in window ?                                                  │
@@ -89,6 +89,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │   │   ├── lib.rs            Modul-Exports, re-exportiert model::* und GameState
 │   │   │   ├── model.rs          Datentypen (Player, Club, Match, Event, League, Competition, Round, Step, Selection)
 │   │   │   ├── state.rs          GameState: Konstruktoren, Ticker-Eingabe, finish_matchday, Lookup-Helfer
+│   │   │   ├── stats.rs          Statistik-Center: Lese-Aggregation (KPIs, Spieler- & Team-Statistiken)
 │   │   │   ├── api.rs            dispatch(state, cmd, json) -> json; alle Befehle, View-Strukturen
 │   │   │   ├── data.rs           JSON -> Modell, FNV-1a-Stärke/Marktwert, Kadergenerierung, Spielpläne
 │   │   │   ├── competition.rs    Pokal-Aufbau, K.o.-Auslosung (advance), Kalender (build_calendar), Katalog
@@ -101,7 +102,8 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │   └── tests/
 │   │       ├── core.rs           Ligen, Spielpläne, Saison, Ticker, Transfers, Determinismus, State-Roundtrip
 │   │       ├── competitions.rs   Auswahl, Kalender, K.o.-Runden, CL-Externe, Extern↔Liga-Transfer, API
-│   │       └── save.rs           SaveFile-Roundtrip (Tabellen/Events/Transfers/Pokale), JSON-Größe, Negativ-Tests
+│   │       ├── save.rs           SaveFile-Roundtrip (Tabellen/Events/Transfers/Pokale), JSON-Größe, Negativ-Tests
+│   │       └── stats.rs          Statistik-Center: Empty State, Filter All/Liga/Pokal, Formeln & Zweikampfschwelle
 │   └── sim-wasm/src/lib.rs       wasm-bindgen: `call(cmd, args_json) -> json`; hält den GameState
 ├── src-tauri/                    Tauri-2-Shell
 │   ├── src/lib.rs                `sim_call` + Save-Commands (`save_autosave`, `load_autosave`, Slots)
@@ -121,7 +123,8 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
         │   ├── Setup.svelte      Startbildschirm: 13 Wettbewerbe als antippbares Card-Grid -> api.newGame
         │   ├── Dashboard.svelte  Tabelle/Ergebnisse/Torschützen bzw. Pokalrunden/CL-Ligaphase; klickbare Vereine
         │   ├── Matchday.svelte   Spiel wählen -> Live-Ticker-Eingabe -> Rest simulieren/Spieltag abschließen
-        │   └── Transfers.svelte  Marktsuche (Filter Liga/Position/Name), Käufer wählen, Transferhistorie
+        │   ├── Transfers.svelte  Marktsuche (Filter Liga/Position/Name), Käufer wählen, Transferhistorie
+        │   └── Stats.svelte      Statistik-Center: KPIs, Top-Scorer/Vorlagen/Zweikämpfe/Karten & Team-Statistiken
         └── lib/
             ├── SquadModal.svelte Kader-Popup (Torwart/Verteidigung/Mittelfeld/Sturm; Name, Alter, Stärke, Marktwert)
             ├── SaveModal.svelte  Spielstand-Popup (Auto-Save-Status, benannte Slots, JSON-Export/-Import)
@@ -373,7 +376,7 @@ Wichtige Zusammenhänge:
 ### API-Befehle (`api::dispatch`)
 
 `overview` · `catalog` · `new_game {seed?, leagues?, competitions?}` · `competition {id}` · `last_results {id}` ·
-`table {league_id}` · `scorers {league_id, limit}` · `matchday {league_id?, matchday?}` · `squad {club_id}` ·
+`table {league_id}` · `scorers {league_id, limit}` · `stats_center {competition_id?}` · `matchday {league_id?, matchday?}` · `squad {club_id}` ·
 `match_report {match_id}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `market_search {…MarketFilter}` ·
 `transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}` ·
 `export_save_json {name?, saved_at?}` · `import_save_json {json}` · `save_meta`.
@@ -417,6 +420,26 @@ Wichtige Zusammenhänge:
   Spieltag-Abschluss, Transfer, Laden/Importieren) wird automatisch gespeichert. Über das Spielstand-Modal
   (`SaveModal.svelte`) lassen sich benannte Slots verwalten sowie portable `.json`-Dateien exportieren und
   importieren.
+
+### 5.7 Statistik-Center (`stats.rs`, `Stats.svelte`)
+
+* **Lese-Aggregation (`stats_center {competition_id?}`):** Berechnet ohne Erweiterung des `SaveFile`-Formats
+  (`schema_version: 1`) für `"all"`/`None` oder eine einzelne Liga-/Pokal-ID:
+  * **KPIs (`StatsSummary`):** `matches_played`, `total_goals`, `avg_goals_per_match`, `avg_chances_per_match`
+    (über Partien mit `MatchStats`), `total_yellow_cards`, `total_red_cards` sowie `highest_scoring_match`
+    (`HighlightMatch`, direkt klickbar für `MatchReportModal`).
+  * **Spieler-Ranglisten (`PlayerStatRow`):** Vorsortierte Listen für `scorers` (`goals + assists`), `goals`,
+    `assists`, `duels` (mit dynamischer Mindest-Zweikampf-Schwelle `duel_min_threshold = clamp(max_duels / 2, 5, 15)`
+    gegen 1/1-Ausreißer) und `cards` (`yellow + 3 * red`) inkl. aktuellem Ausfallstatus (`injury`, `suspension`).
+    Tore, Elfmeter, Vorlagen und Karten stammen stets exakt aus den abgeschlossenen `Match.events` des Filters;
+    Einsätze und Zweikämpfe einzelner Spieler kommen aus dem saisonübergreifenden `Player.stats` (im UI bei
+    Einzelwettbewerb-Filter transparent ausgewiesen).
+  * **Team-Statistiken (`TeamStatRow`):** Tore, Torchancen (gesamt & Ø), Chancenverwertung (`conversion_pct`,
+    sicher `0.0` bei 0 Chancen und auf `0..=100 %` begrenzt), Zweikampfquote (`duel_win_pct`), Gelbe/Rote Karten
+    und `fairplay_points` (`yellow + 3 * red`, weniger = fairer).
+* **Frontend (`frontend/src/screens/Stats.svelte`):** 4. Haupt-Tab **„Statistiken“** mit Wettbewerbs-Filterleiste,
+  KPI-Karten, Umschalter zwischen Spieler-Statistiken (Kategorie-Chips, Positionsfilter, Suche) und sortierbaren
+  Team-Statistiken sowie direktem Zugriff auf `MatchReportModal` und `SquadModal`.
 
 ### 5.1 Ablauf einer Saison
 

@@ -8,6 +8,7 @@ pub mod save;
 pub mod schedule;
 pub mod sim;
 pub mod state;
+pub mod stats;
 pub mod table;
 pub mod transfer;
 

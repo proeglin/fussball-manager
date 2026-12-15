@@ -16,6 +16,7 @@ export const api = {
   lastResults: (id: string) => call<T.MatchView[]>("last_results", { id }),
   table: (league_id: string) => call<T.TableRow[]>("table", { league_id }),
   scorers: (league_id: string, limit = 10) => call<T.ScorerRow[]>("scorers", { league_id, limit }),
+  statsCenter: (competition_id?: string) => call<T.StatsCenterView>("stats_center", { competition_id }),
   matchday: (league_id?: string, matchday?: number) => call<T.MatchView[]>("matchday", { league_id, matchday }),
   squad: (club_id: number) => call<T.Squad>("squad", { club_id }),
   matchReport: (match_id: number) => call<T.MatchReportView>("match_report", { match_id }),

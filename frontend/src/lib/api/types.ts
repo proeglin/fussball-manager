@@ -163,3 +163,83 @@ export interface LoadedSave {
   saved_at: string;
   meta: SaveMeta;
 }
+
+export interface HighlightMatch {
+  match_id: number;
+  competition_id: string;
+  competition_name: string;
+  matchday: number;
+  round_name?: string | null;
+  home_id: number;
+  home_name: string;
+  away_id: number;
+  away_name: string;
+  home_goals: number;
+  away_goals: number;
+  total_goals: number;
+}
+
+export interface StatsSummary {
+  matches_played: number;
+  total_goals: number;
+  avg_goals_per_match: number;
+  avg_chances_per_match: number;
+  total_yellow_cards: number;
+  total_red_cards: number;
+  highest_scoring_match?: HighlightMatch | null;
+}
+
+export interface PlayerStatRow {
+  player_id: number;
+  player_name: string;
+  club_id: number;
+  club_name: string;
+  position: Position;
+  strength: number;
+  appearances: number;
+  goals: number;
+  penalties: number;
+  assists: number;
+  scorer_points: number;
+  yellow_cards: number;
+  red_cards: number;
+  card_points: number;
+  duels_won: number;
+  duels_total: number;
+  duel_win_pct: number;
+  injury?: InjuryStatus | null;
+  suspension?: SuspensionStatus | null;
+  league_yellow_cards: number;
+}
+
+export interface TeamStatRow {
+  club_id: number;
+  club_name: string;
+  matches_played: number;
+  goals_for: number;
+  goals_against: number;
+  chances_for: number;
+  chances_against: number;
+  avg_chances_for: number;
+  conversion_pct: number;
+  duels_won: number;
+  duels_total: number;
+  duel_win_pct: number;
+  yellow_cards: number;
+  red_cards: number;
+  fairplay_points: number;
+}
+
+export interface StatsCenterView {
+  competition_id: string;
+  competition_name: string;
+  is_filtered: boolean;
+  duel_min_threshold: number;
+  summary: StatsSummary;
+  scorers: PlayerStatRow[];
+  goals: PlayerStatRow[];
+  assists: PlayerStatRow[];
+  duels: PlayerStatRow[];
+  cards: PlayerStatRow[];
+  teams: TeamStatRow[];
+}

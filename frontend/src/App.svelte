@@ -6,8 +6,9 @@
   import Dashboard from "./screens/Dashboard.svelte";
   import Matchday from "./screens/Matchday.svelte";
   import Transfers from "./screens/Transfers.svelte";
+  import Stats from "./screens/Stats.svelte";
 
-  type Screen = "dashboard" | "matchday" | "transfers";
+  type Screen = "dashboard" | "matchday" | "transfers" | "stats";
   let screen = $state<Screen>("dashboard");
   let overview = $state<Overview | null>(null);
   let error = $state("");
@@ -78,6 +79,7 @@
     ["dashboard", "Liga-Dashboard"],
     ["matchday", "Spieltag"],
     ["transfers", "Transfermarkt"],
+    ["stats", "Statistiken"],
   ];
 </script>
 
@@ -134,7 +136,7 @@
         {#each tabs as [id, label]}
           {@const active = screen === id}
           <button
-            class="touch relative flex flex-1 items-center justify-center border-b-2 px-4 text-sm font-bold transition-colors md:flex-none md:px-7 {active
+            class="touch relative flex flex-1 items-center justify-center whitespace-nowrap border-b-2 px-2.5 text-sm font-bold transition-colors sm:px-4 md:flex-none md:px-6 {active
               ? 'border-nv-primary bg-[#141414] text-nv-on-dark'
               : 'border-transparent text-nv-ash hover:bg-[#111111] hover:text-nv-on-dark'}"
             aria-current={active ? "page" : undefined}
@@ -176,8 +178,10 @@
         <Dashboard {overview} />
       {:else if screen === "matchday"}
         <Matchday {overview} onchange={refreshAndAutosave} onautosave={persistAutosave} />
-      {:else}
+      {:else if screen === "transfers"}
         <Transfers {overview} onchange={refreshAndAutosave} />
+      {:else}
+        <Stats {overview} />
       {/if}
     {:else}
       <p class="text-nv-ash">Lade …</p>

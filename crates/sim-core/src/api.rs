@@ -3,6 +3,7 @@
 use crate::model::*;
 use crate::save;
 use crate::state::GameState;
+use crate::stats;
 use crate::table;
 use crate::transfer::{self, MarketFilter};
 use serde::{Deserialize, Serialize};
@@ -203,6 +204,11 @@ struct MatchReportArgs {
     match_id: MatchId,
 }
 #[derive(Deserialize)]
+struct StatsCenterArgs {
+    #[serde(default)]
+    competition_id: Option<String>,
+}
+#[derive(Deserialize)]
 struct SubmitArgs {
     match_id: MatchId,
     events: Vec<Event>,
@@ -376,6 +382,10 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
             let LeagueArgs { league_id, limit } = args(a)?;
             let l = state.league(&league_id).ok_or("Liga nicht gefunden")?;
             to_json(&table::top_scorers(state, l, limit.unwrap_or(10)))
+        }
+        "stats_center" => {
+            let StatsCenterArgs { competition_id } = args(a)?;
+            to_json(&stats::stats_center(state, competition_id.as_deref())?)
         }
         "matchday" => {
             let MatchdayArgs {
