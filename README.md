@@ -5,6 +5,9 @@ bestimmt das Ergebnis per Live-Ticker-Eingabe (Tore mit Minute/Schütze/Vorlage,
 verschossene Elfmeter). Alle übrigen Spiele werden stärkebasiert (xG-ähnlich, Poisson) simuliert.
 Dazwischen: Liga-Dashboard (Tabelle, Ergebnisse, Torschützen) und Transfermarkt.
 
+> Ausführliche Entwickler-Dokumentation (Setup, Repo-Struktur, Workflows, Datenmodell, Hinweise für KI-Agenten,
+> Roadmap): **[DEVELOPMENT.md](DEVELOPMENT.md)**.
+
 ## Architektur
 
 ```
