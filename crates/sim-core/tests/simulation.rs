@@ -1,0 +1,338 @@
+use serde_json::json;
+use sim_core::api::dispatch;
+use sim_core::model::*;
+use sim_core::rng::Rng;
+use sim_core::sim::{select_lineup, simulate_match, simulate_match_with_options, SimOptions};
+use sim_core::GameState;
+use std::collections::HashMap;
+
+fn make_club(id: ClubId, name: &str, overall: u8) -> Club {
+    let mut players = Vec::new();
+    let mut pid = id * 100;
+    let specs = [
+        (Position::GK, 2),
+        (Position::DF, 6),
+        (Position::MF, 6),
+        (Position::FW, 4),
+    ];
+    for (pos, count) in specs {
+        for i in 0..count {
+            pid += 1;
+            let rating = overall.saturating_sub((i as u8) * 2).max(30);
+            players.push(Player {
+                id: pid,
+                name: format!("{name} {:?} {}", pos, i + 1),
+                position: pos,
+                age: 25,
+                birth_date: None,
+                api_id: None,
+                overall: rating,
+                market_value: 1_000_000,
+                stats: PlayerStats::default(),
+            });
+        }
+    }
+    Club {
+        id,
+        name: name.into(),
+        short: name.chars().take(3).collect(),
+        league_id: "test".into(),
+        strength: overall,
+        budget: 50_000_000,
+        players,
+    }
+}
+
+fn assert_event_invariants(outcome: &sim_core::sim::MatchOutcome) {
+    assert!(outcome.stats.home_chances >= outcome.home_goals);
+    assert!(outcome.stats.away_chances >= outcome.away_goals);
+
+    let total_duels = outcome.stats.home_duels_won + outcome.stats.away_duels_won;
+    assert!(
+        (90..=125).contains(&total_duels),
+        "total_duels out of range: {total_duels}"
+    );
+    let home_duel_pct = outcome.stats.home_duels_won as f64 / total_duels as f64 * 100.0;
+    let away_duel_pct = outcome.stats.away_duels_won as f64 / total_duels as f64 * 100.0;
+    assert!((home_duel_pct + away_duel_pct - 100.0).abs() < 1e-6);
+    assert!(
+        (35.0..=65.0).contains(&home_duel_pct),
+        "home_duel_pct out of range: {home_duel_pct:.1}%"
+    );
+
+    // Platzverweis-Minuten sammeln (früheste Rote Karte je Spieler)
+    let mut red_minute: HashMap<PlayerId, u8> = HashMap::new();
+    for e in &outcome.events {
+        if let EventKind::RedCard { player } = &e.kind {
+            red_minute
+                .entry(*player)
+                .and_modify(|m| *m = (*m).min(e.minute))
+                .or_insert(e.minute);
+        }
+    }
+
+    for e in &outcome.events {
+        match &e.kind {
+            EventKind::Goal {
+                scorer,
+                assist,
+                penalty,
+                own_goal,
+            } => {
+                if let Some(a) = assist {
+                    assert_ne!(*a, *scorer, "Vorlagengeber darf nicht Torschütze sein");
+                    assert!(!penalty, "Keine Vorlage bei Elfmeter");
+                    assert!(!own_goal, "Keine Vorlage bei Eigentor");
+                    if let Some(&rm) = red_minute.get(a) {
+                        assert!(
+                            e.minute < rm,
+                            "Vorlage in Minute {} nach Roter Karte in Minute {}",
+                            e.minute,
+                            rm
+                        );
+                    }
+                }
+                if let Some(&rm) = red_minute.get(scorer) {
+                    assert!(
+                        e.minute < rm,
+                        "Tor in Minute {} nach Roter Karte in Minute {}",
+                        e.minute,
+                        rm
+                    );
+                }
+            }
+            EventKind::YellowCard { player } => {
+                if let Some(&rm) = red_minute.get(player) {
+                    // Gelb-Rot hat Gelbe und Rote in derselben Minute; danach darf nichts mehr kommen
+                    assert!(
+                        e.minute <= rm,
+                        "Gelbe Karte in Minute {} nach Roter Karte in Minute {}",
+                        e.minute,
+                        rm
+                    );
+                }
+            }
+            EventKind::RedCard { player } => {
+                let rm = red_minute[player];
+                assert_eq!(e.minute, rm, "Doppelte Rote Karte für Spieler {player}");
+            }
+            _ => {}
+        }
+    }
+}
+
+#[test]
+fn monte_carlo_calibration_balanced_and_favorite_vs_underdog() {
+    let mut rng = Rng::new(202526);
+
+    // 1. 600 ausgeglichene Duelle (75 vs 75)
+    let team_a = make_club(1, "Alpha FC", 75);
+    let team_b = make_club(2, "Beta SC", 75);
+
+    let n_balanced = 600usize;
+    let mut total_goals = 0u64;
+    let mut total_chances = 0u64;
+    let mut total_yellows = 0u64;
+    let mut total_reds = 0u64;
+    let mut home_wins = 0u64;
+    let mut away_wins = 0u64;
+
+    for _ in 0..n_balanced {
+        let out = simulate_match(&team_a, &team_b, &mut rng);
+        assert_event_invariants(&out);
+        total_goals += (out.home_goals + out.away_goals) as u64;
+        total_chances += (out.stats.home_chances + out.stats.away_chances) as u64;
+        total_yellows += (out.stats.home_yellow_cards + out.stats.away_yellow_cards) as u64;
+        total_reds += (out.stats.home_red_cards + out.stats.away_red_cards) as u64;
+        if out.home_goals > out.away_goals {
+            home_wins += 1;
+        } else if out.away_goals > out.home_goals {
+            away_wins += 1;
+        }
+    }
+
+    let avg_goals = total_goals as f64 / n_balanced as f64;
+    let avg_chances_per_team = total_chances as f64 / (2 * n_balanced) as f64;
+    let avg_yellows_per_team = total_yellows as f64 / (2 * n_balanced) as f64;
+    let avg_reds_per_team = total_reds as f64 / (2 * n_balanced) as f64;
+
+    // 2. 600 Favorit-vs-Underdog-Duelle (~15 Stärke-Differenz, neutraler Ort)
+    let favorite = make_club(3, "FC Favorit", 83);
+    let underdog = make_club(4, "SC Underdog", 68);
+    let n_mismatch = 600usize;
+    let mut fav_wins = 0u64;
+    let mut dog_wins = 0u64;
+    let mut draws = 0u64;
+
+    for _ in 0..n_mismatch {
+        let out = simulate_match_with_options(
+            &favorite,
+            &underdog,
+            SimOptions {
+                neutral_venue: true,
+            },
+            &mut rng,
+        );
+        assert_event_invariants(&out);
+        if out.home_goals > out.away_goals {
+            fav_wins += 1;
+        } else if out.away_goals > out.home_goals {
+            dog_wins += 1;
+        } else {
+            draws += 1;
+        }
+    }
+
+    let fav_win_rate = fav_wins as f64 / n_mismatch as f64;
+    let upset_rate = dog_wins as f64 / n_mismatch as f64;
+
+    println!(
+        "Calibration (600 balanced + 600 mismatch): avg_goals={avg_goals:.2}, avg_chances/team={avg_chances_per_team:.2}, avg_yellows/team={avg_yellows_per_team:.2}, avg_reds/team={avg_reds_per_team:.3}, home_wins={home_wins}, away_wins={away_wins}, fav_win_rate={:.1}%, draw_rate={:.1}%, upset_rate={:.1}%",
+        fav_win_rate * 100.0,
+        (draws as f64 / n_mismatch as f64) * 100.0,
+        upset_rate * 100.0
+    );
+
+    assert!(
+        (2.2..=3.3).contains(&avg_goals),
+        "avg_goals {avg_goals:.2} außerhalb [2.2, 3.3]"
+    );
+    assert!(
+        (6.0..=16.0).contains(&avg_chances_per_team),
+        "avg_chances/team {avg_chances_per_team:.2} außerhalb [6.0, 16.0]"
+    );
+    assert!(
+        (1.0..=3.0).contains(&avg_yellows_per_team),
+        "avg_yellows/team {avg_yellows_per_team:.2} außerhalb [1.0, 3.0]"
+    );
+    assert!(
+        avg_reds_per_team < 0.25,
+        "avg_reds/team {avg_reds_per_team:.3} zu hoch (>= 0.25)"
+    );
+    assert!(
+        home_wins > away_wins,
+        "Heimvorteil nicht erkennbar ({home_wins} vs {away_wins})"
+    );
+    assert!(
+        fav_win_rate > 0.50 && fav_wins > dog_wins * 2,
+        "Favorit gewinnt nicht klar genug ({:.1}% vs {:.1}%)",
+        fav_win_rate * 100.0,
+        upset_rate * 100.0
+    );
+    assert!(
+        upset_rate > 0.05 && upset_rate < 0.35,
+        "Upset-Quote {:.1}% außerhalb (5%, 35%)",
+        upset_rate * 100.0
+    );
+}
+
+#[test]
+fn thin_squad_without_goalkeeper_simulates_cleanly() {
+    let mut rng = Rng::new(99);
+    let mut thin = make_club(10, "Dünner Kader", 62);
+    thin.players.retain(|p| p.position != Position::GK);
+    thin.players.truncate(12);
+    let normal = make_club(11, "Normal FC", 70);
+
+    let lineup = select_lineup(&thin, &mut rng);
+    assert_eq!(lineup.starters.len(), 11);
+    assert!(lineup.ratings.gk >= 30.0);
+
+    let out = simulate_match(&thin, &normal, &mut rng);
+    assert_event_invariants(&out);
+}
+
+#[test]
+fn player_season_stats_accumulate_and_manual_matches_stay_untouched() {
+    let mut state = GameState::new_embedded_leagues_only(42);
+    let manual_match = state.leagues[0]
+        .fixtures
+        .iter()
+        .find(|m| m.step == 1)
+        .unwrap()
+        .clone();
+    let home = state.club_any(manual_match.home).unwrap().clone();
+    let scorer = home
+        .players
+        .iter()
+        .find(|p| p.position == Position::FW)
+        .unwrap()
+        .id;
+    let assist = home
+        .players
+        .iter()
+        .find(|p| p.position == Position::MF)
+        .unwrap()
+        .id;
+    let events = vec![Event {
+        minute: 33,
+        club_id: home.id,
+        kind: EventKind::Goal {
+            scorer,
+            assist: Some(assist),
+            penalty: false,
+            own_goal: false,
+        },
+    }];
+    state.submit_match(manual_match.id, events.clone()).unwrap();
+    state.finish_matchday().unwrap();
+
+    // Manuell getickertes Spiel bleibt unverändert
+    let after_manual = state.leagues[0]
+        .fixtures
+        .iter()
+        .find(|m| m.id == manual_match.id)
+        .unwrap();
+    assert!(after_manual.manual);
+    assert_eq!((after_manual.home_goals, after_manual.away_goals), (1, 0));
+    assert_eq!(after_manual.events, events);
+    assert!(after_manual.stats.is_none());
+
+    // Alle übrigen Spiele von Spieltag 1 haben MatchStats
+    let sim_matches: Vec<&Match> = state.leagues[0]
+        .fixtures
+        .iter()
+        .filter(|m| m.step == 1 && !m.manual)
+        .collect();
+    assert!(!sim_matches.is_empty());
+    let first_sim_id = sim_matches[0].id;
+    for m in &sim_matches {
+        assert_eq!(m.status, MatchStatus::Played);
+        let st = m.stats.expect("Simuliertes Spiel braucht MatchStats");
+        assert!(st.home_chances >= m.home_goals);
+        assert!(st.away_chances >= m.away_goals);
+        assert!((90..=125).contains(&(st.home_duels_won + st.away_duels_won)));
+    }
+
+    // Spielerstatistiken wurden akkumuliert
+    let (_, scorer_p) = state.find_player(scorer).unwrap();
+    assert_eq!(scorer_p.stats.goals, 1);
+    assert_eq!(scorer_p.stats.appearances, 1);
+    let (_, assist_p) = state.find_player(assist).unwrap();
+    assert_eq!(assist_p.stats.assists, 1);
+
+    let bl = state.league("bundesliga").unwrap();
+    let total_apps: u32 = bl
+        .clubs
+        .iter()
+        .flat_map(|c| c.players.iter())
+        .map(|p| p.stats.appearances as u32)
+        .sum();
+    assert!(total_apps > 100);
+    for c in &bl.clubs {
+        for p in &c.players {
+            assert!(p.stats.duels_won <= p.stats.duels_total);
+        }
+    }
+
+    // match_report API liefert aufgelöste Spielernamen + stats
+    let report = dispatch(
+        &mut state,
+        "match_report",
+        json!({"match_id": first_sim_id}),
+    )
+    .unwrap();
+    assert_eq!(report["id"].as_u64(), Some(first_sim_id as u64));
+    assert!(report["stats"].is_object());
+    assert!(report["competition_name"].as_str().is_some());
+}

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Logo from "../lib/Logo.svelte";
+  import MatchReportModal from "../lib/MatchReportModal.svelte";
   import { api, type MatchEvent, type MatchView, type Overview, type Player, type Squad } from "../lib/api";
 
   let {
@@ -19,6 +20,7 @@
     overview.leagues.find((l) => l.id === id)?.name ?? overview.competitions.find((c) => c.id === id)?.name ?? id;
   let matches = $state<MatchView[]>([]);
   let selected = $state<MatchView | null>(null);
+  let reportMatchId = $state<number | null>(null);
   let squads = $state<Record<number, Squad>>({});
   let events = $state<MatchEvent[]>([]);
   let message = $state("");
@@ -63,7 +65,10 @@
   });
 
   async function select(m: MatchView) {
-    if (m.status === "played") return;
+    if (m.status === "played") {
+      reportMatchId = m.id;
+      return;
+    }
     selected = m;
     events = [];
     message = error = "";
@@ -207,12 +212,11 @@
           <li>
             <button
               type="button"
-              class="touch flex w-full items-center gap-3 rounded-[2px] border p-3 text-left transition-colors {isSelected
+              class="touch flex w-full cursor-pointer items-center gap-3 rounded-[2px] border p-3 text-left transition-colors {isSelected
                 ? 'border-nv-primary bg-[#1d2b06] text-nv-on-dark'
                 : isOpen
                   ? 'border-white/12 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'
-                  : 'border-white/10 bg-[#0c0c0c] text-nv-ash opacity-75'}"
-              disabled={!isOpen}
+                  : 'border-white/15 bg-[#101010] text-nv-on-dark hover:border-nv-primary'}"
               onclick={() => select(m)}>
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-xs text-nv-ash">
@@ -236,9 +240,9 @@
                   Ticker
                 </span>
               {:else if m.manual}
-                <span class="nv-badge bg-nv-primary text-nv-on-primary">Ticker</span>
+                <span class="nv-badge bg-nv-primary text-nv-on-primary">Ticker · Bericht</span>
               {:else}
-                <span class="nv-badge border border-white/15 bg-[#1f1f1f] text-nv-ash">sim</span>
+                <span class="nv-badge border border-white/20 bg-[#1f1f1f] text-nv-on-dark">Bericht</span>
               {/if}
             </button>
           </li>
@@ -414,4 +418,8 @@
       </section>
     {/if}
   </div>
+{/if}
+
+{#if reportMatchId !== null}
+  <MatchReportModal matchId={reportMatchId} onclose={() => (reportMatchId = null)} />
 {/if}

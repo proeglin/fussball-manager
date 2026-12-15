@@ -28,6 +28,49 @@ struct MatchView<'a> {
     manual: bool,
     date: Option<&'a str>,
     events: &'a [Event],
+    stats: Option<&'a MatchStats>,
+}
+
+#[derive(Serialize)]
+struct MatchReportEvent {
+    minute: u8,
+    club_id: ClubId,
+    club_name: String,
+    #[serde(flatten)]
+    kind: EventKind,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    scorer_name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    assist_name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    player_name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    player_out_name: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    player_in_name: Option<String>,
+}
+
+#[derive(Serialize)]
+struct MatchReportView<'a> {
+    id: MatchId,
+    league_id: &'a str,
+    competition_name: String,
+    matchday: u16,
+    step: u16,
+    round_name: Option<String>,
+    knockout: bool,
+    home_id: ClubId,
+    home_name: String,
+    away_id: ClubId,
+    away_name: String,
+    status: MatchStatus,
+    home_goals: u8,
+    away_goals: u8,
+    winner_id: Option<ClubId>,
+    manual: bool,
+    date: Option<&'a str>,
+    stats: Option<&'a MatchStats>,
+    events: Vec<MatchReportEvent>,
 }
 
 fn match_view<'a>(s: &GameState, m: &'a Match) -> MatchView<'a> {
@@ -53,6 +96,83 @@ fn match_view<'a>(s: &GameState, m: &'a Match) -> MatchView<'a> {
         manual: m.manual,
         date: m.date.as_deref(),
         events: &m.events,
+        stats: m.stats.as_ref(),
+    }
+}
+
+fn match_report_view<'a>(s: &GameState, m: &'a Match) -> MatchReportView<'a> {
+    let club_name = |id| s.club_any(id).map_or_else(String::new, |c| c.name.clone());
+    let player_name = |id| {
+        s.find_player(id)
+            .map_or_else(|| format!("#{id}"), |(_, p)| p.name.clone())
+    };
+    let round = s
+        .competition(&m.league_id)
+        .and_then(|c| c.rounds.get(m.matchday as usize - 1));
+    let competition_name = s
+        .league(&m.league_id)
+        .map(|l| l.name.clone())
+        .or_else(|| s.competition(&m.league_id).map(|c| c.name.clone()))
+        .unwrap_or_else(|| m.league_id.clone());
+
+    let events = m
+        .events
+        .iter()
+        .map(|e| {
+            let (mut sn, mut an, mut pn, mut out_n, mut in_n) = (None, None, None, None, None);
+            match &e.kind {
+                EventKind::Goal { scorer, assist, .. } => {
+                    sn = Some(player_name(*scorer));
+                    an = assist.map(player_name);
+                }
+                EventKind::YellowCard { player }
+                | EventKind::RedCard { player }
+                | EventKind::Injury { player }
+                | EventKind::PenaltyMissed { player } => {
+                    pn = Some(player_name(*player));
+                }
+                EventKind::Substitution {
+                    player_out,
+                    player_in,
+                } => {
+                    out_n = Some(player_name(*player_out));
+                    in_n = Some(player_name(*player_in));
+                }
+            }
+            MatchReportEvent {
+                minute: e.minute,
+                club_id: e.club_id,
+                club_name: club_name(e.club_id),
+                kind: e.kind.clone(),
+                scorer_name: sn,
+                assist_name: an,
+                player_name: pn,
+                player_out_name: out_n,
+                player_in_name: in_n,
+            }
+        })
+        .collect();
+
+    MatchReportView {
+        id: m.id,
+        league_id: &m.league_id,
+        competition_name,
+        matchday: m.matchday,
+        step: m.step,
+        round_name: round.map(|r| r.name.clone()),
+        knockout: round.map_or(false, |r| r.phase == RoundPhase::Knockout),
+        home_id: m.home,
+        home_name: club_name(m.home),
+        away_id: m.away,
+        away_name: club_name(m.away),
+        status: m.status,
+        home_goals: m.home_goals,
+        away_goals: m.away_goals,
+        winner_id: m.winner,
+        manual: m.manual,
+        date: m.date.as_deref(),
+        stats: m.stats.as_ref(),
+        events,
     }
 }
 
@@ -77,6 +197,10 @@ struct MatchdayArgs {
 #[derive(Deserialize)]
 struct ClubArgs {
     club_id: ClubId,
+}
+#[derive(Deserialize)]
+struct MatchReportArgs {
+    match_id: MatchId,
 }
 #[derive(Deserialize)]
 struct SubmitArgs {
@@ -271,6 +395,13 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
             Ok(
                 json!({"club": {"id": c.id, "name": c.name, "short": c.short, "budget": c.budget, "league_id": c.league_id}, "players": c.players}),
             )
+        }
+        "match_report" => {
+            let MatchReportArgs { match_id } = args(a)?;
+            let m = all_fixtures(state, None)
+                .find(|m| m.id == match_id)
+                .ok_or("Spiel nicht gefunden")?;
+            to_json(&match_report_view(state, m))
         }
         "submit_match" => {
             let SubmitArgs {

@@ -156,6 +156,7 @@ pub(crate) fn real_squad(
                     api_id: p.api_id.clone(),
                     overall,
                     market_value,
+                    stats: PlayerStats::default(),
                 }
             })
             .collect(),
@@ -241,6 +242,7 @@ pub(crate) fn generate_squad(
                 api_id: None,
                 overall: overall as u8,
                 market_value: market_value(overall as u8, age),
+                stats: PlayerStats::default(),
             });
         }
     }
@@ -276,6 +278,7 @@ fn build_league(
                         market_value: p
                             .market_value
                             .unwrap_or_else(|| market_value(p.overall, p.age)),
+                        stats: PlayerStats::default(),
                     }
                 })
                 .collect(),
@@ -384,6 +387,7 @@ pub(crate) fn new_match(
         date,
         step: 0,
         winner: None,
+        stats: None,
     }
 }
 

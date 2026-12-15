@@ -184,21 +184,96 @@ fn save_roundtrip_preserves_full_state_tables_events_transfers_and_cups() {
 fn full_13_competitions_save_json_size_check() {
     let mut state = GameState::new_embedded(1);
     state.finish_matchday().unwrap();
-    let json = to_save_json(
+    let json_md1 = to_save_json(
         &state,
-        Some("Volle Saison".into()),
+        Some("Volle Saison ST1".into()),
         Some("2026-12-15T19:00:00Z".into()),
     )
     .unwrap();
     println!(
-        "Full 13-competition SaveFile JSON size: {} bytes ({:.2} KB / {:.2} MB)",
-        json.len(),
-        json.len() as f64 / 1024.0,
-        json.len() as f64 / (1024.0 * 1024.0)
+        "Full 13-competition SaveFile JSON size (step 1): {} bytes ({:.2} KB / {:.2} MB)",
+        json_md1.len(),
+        json_md1.len() as f64 / 1024.0,
+        json_md1.len() as f64 / (1024.0 * 1024.0)
     );
-    let parsed = from_save_json(&json).unwrap();
+    let parsed = from_save_json(&json_md1).unwrap();
     assert_eq!(parsed.meta.competitions_count, 13);
     assert_eq!(parsed.state.current_matchday, 2);
+
+    // Halbe Saison (37 Schritte) und volle Saison (74 Schritte) messen
+    while state.current_matchday <= 37 && !state.season_over() {
+        state.finish_matchday().unwrap();
+    }
+    let json_half = to_save_json(&state, Some("Halbsaison".into()), None).unwrap();
+    println!(
+        "Full 13-competition SaveFile JSON size (half season): {} bytes ({:.2} KB / {:.2} MB)",
+        json_half.len(),
+        json_half.len() as f64 / 1024.0,
+        json_half.len() as f64 / (1024.0 * 1024.0)
+    );
+
+    while !state.season_over() {
+        state.finish_matchday().unwrap();
+    }
+    let json_full = to_save_json(&state, Some("Vollsaison".into()), None).unwrap();
+    println!(
+        "Full 13-competition SaveFile JSON size (full season): {} bytes ({:.2} KB / {:.2} MB)",
+        json_full.len(),
+        json_full.len() as f64 / 1024.0,
+        json_full.len() as f64 / (1024.0 * 1024.0)
+    );
+    // Bleibt schlank unter 5 MB (iPad/PWA-Budget)
+    assert!(
+        json_full.len() < 5 * 1024 * 1024,
+        "Vollsaison-Save zu groß: {} bytes",
+        json_full.len()
+    );
+    let parsed_full = from_save_json(&json_full).unwrap();
+    assert!(parsed_full.meta.season_over);
+}
+
+#[test]
+fn backwards_compatible_with_legacy_v1_save_without_stats() {
+    let mut state = GameState::new_embedded_leagues_only(7);
+    state.finish_matchday().unwrap();
+    let json_str = to_save_json(&state, Some("Alt".into()), None).unwrap();
+    let mut raw: serde_json::Value = serde_json::from_str(&json_str).unwrap();
+
+    // Entferne alle neuen `stats`-Felder von Matches und Players (simuliert alten v1-Save)
+    if let Some(leagues) = raw["state"]["leagues"].as_array_mut() {
+        for l in leagues {
+            if let Some(fixtures) = l["fixtures"].as_array_mut() {
+                for m in fixtures {
+                    if let Some(obj) = m.as_object_mut() {
+                        obj.remove("stats");
+                    }
+                }
+            }
+            if let Some(clubs) = l["clubs"].as_array_mut() {
+                for c in clubs {
+                    if let Some(players) = c["players"].as_array_mut() {
+                        for p in players {
+                            if let Some(obj) = p.as_object_mut() {
+                                obj.remove("stats");
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    let legacy_json = serde_json::to_string(&raw).unwrap();
+    let loaded = from_save_json(&legacy_json).unwrap();
+    assert_eq!(loaded.schema_version, SAVE_SCHEMA_VERSION);
+    assert!(loaded.state.leagues[0]
+        .fixtures
+        .iter()
+        .all(|m| m.stats.is_none()));
+    assert!(loaded.state.leagues[0].clubs[0]
+        .players
+        .iter()
+        .all(|p| p.stats == PlayerStats::default()));
 }
 
 #[test]

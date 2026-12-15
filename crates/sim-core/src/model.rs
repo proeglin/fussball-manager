@@ -13,6 +13,47 @@ pub enum Position {
     FW,
 }
 
+/// Kompakte Saisonstatistiken eines Spielers (akkumuliert aus gespielten Partien).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PlayerStats {
+    #[serde(default)]
+    pub appearances: u16,
+    #[serde(default)]
+    pub goals: u16,
+    #[serde(default)]
+    pub assists: u16,
+    #[serde(default)]
+    pub yellow_cards: u16,
+    #[serde(default)]
+    pub red_cards: u16,
+    #[serde(default)]
+    pub duels_won: u16,
+    #[serde(default)]
+    pub duels_total: u16,
+}
+
+impl PlayerStats {
+    pub fn is_empty(&self) -> bool {
+        self.appearances == 0
+            && self.goals == 0
+            && self.assists == 0
+            && self.yellow_cards == 0
+            && self.red_cards == 0
+            && self.duels_won == 0
+            && self.duels_total == 0
+    }
+
+    pub fn add_assign(&mut self, other: &PlayerStats) {
+        self.appearances = self.appearances.saturating_add(other.appearances);
+        self.goals = self.goals.saturating_add(other.goals);
+        self.assists = self.assists.saturating_add(other.assists);
+        self.yellow_cards = self.yellow_cards.saturating_add(other.yellow_cards);
+        self.red_cards = self.red_cards.saturating_add(other.red_cards);
+        self.duels_won = self.duels_won.saturating_add(other.duels_won);
+        self.duels_total = self.duels_total.saturating_add(other.duels_total);
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Player {
     pub id: PlayerId,
@@ -29,6 +70,9 @@ pub struct Player {
     pub overall: u8,
     /// Marktwert in Euro.
     pub market_value: u64,
+    /// Akkumulierte Saisonstatistiken.
+    #[serde(default, skip_serializing_if = "PlayerStats::is_empty")]
+    pub stats: PlayerStats,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -91,6 +135,27 @@ pub enum MatchStatus {
     Played,
 }
 
+/// Kompakte Spielstatistiken für simulierte (und ggf. ausgewertete) Partien.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MatchStats {
+    #[serde(default)]
+    pub home_chances: u8,
+    #[serde(default)]
+    pub away_chances: u8,
+    #[serde(default)]
+    pub home_duels_won: u16,
+    #[serde(default)]
+    pub away_duels_won: u16,
+    #[serde(default)]
+    pub home_yellow_cards: u8,
+    #[serde(default)]
+    pub away_yellow_cards: u8,
+    #[serde(default)]
+    pub home_red_cards: u8,
+    #[serde(default)]
+    pub away_red_cards: u8,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Match {
     pub id: MatchId,
@@ -113,6 +178,9 @@ pub struct Match {
     /// Sieger bei K.o.-Spielen (auch nach Verlängerung/Elfmeterschießen).
     #[serde(default)]
     pub winner: Option<ClubId>,
+    /// Kompakte Spielstatistiken (Torchancen, Zweikämpfe, Karten).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stats: Option<MatchStats>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

@@ -21,8 +21,19 @@ export interface Overview {
   external_clubs: { id: number; name: string; short: string; budget: number; league_id: string }[];
 }
 
+export interface PlayerStats {
+  appearances: number;
+  goals: number;
+  assists: number;
+  yellow_cards: number;
+  red_cards: number;
+  duels_won: number;
+  duels_total: number;
+}
+
 export interface Player {
   id: number; name: string; position: Position; age: number; birth_date?: string | null; api_id?: string | null; overall: number; market_value: number;
+  stats?: PlayerStats;
 }
 export interface MarketEntry extends Player { club_id: number; club_name: string; league_id: string }
 
@@ -35,11 +46,54 @@ export type EventKind =
   | { type: "penalty_missed"; player: number };
 export type MatchEvent = { minute: number; club_id: number } & EventKind;
 
+export interface MatchStats {
+  home_chances: number;
+  away_chances: number;
+  home_duels_won: number;
+  away_duels_won: number;
+  home_yellow_cards: number;
+  away_yellow_cards: number;
+  home_red_cards: number;
+  away_red_cards: number;
+}
+
 export interface MatchView {
   id: number; league_id: string; matchday: number; step: number; round_name?: string | null; knockout: boolean;
   home_id: number; home_name: string; away_id: number; away_name: string;
   status: "scheduled" | "played"; home_goals: number; away_goals: number; winner_id?: number | null;
   manual: boolean; date?: string | null; events: MatchEvent[];
+  stats?: MatchStats | null;
+}
+
+export type MatchReportEvent = MatchEvent & {
+  club_name: string;
+  scorer_name?: string | null;
+  assist_name?: string | null;
+  player_name?: string | null;
+  player_out_name?: string | null;
+  player_in_name?: string | null;
+};
+
+export interface MatchReportView {
+  id: number;
+  league_id: string;
+  competition_name: string;
+  matchday: number;
+  step: number;
+  round_name?: string | null;
+  knockout: boolean;
+  home_id: number;
+  home_name: string;
+  away_id: number;
+  away_name: string;
+  status: "scheduled" | "played";
+  home_goals: number;
+  away_goals: number;
+  winner_id?: number | null;
+  manual: boolean;
+  date?: string | null;
+  stats?: MatchStats | null;
+  events: MatchReportEvent[];
 }
 export interface TableRow {
   rank: number; club_id: number; club_name: string; played: number; won: number; drawn: number; lost: number;

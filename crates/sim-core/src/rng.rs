@@ -34,6 +34,13 @@ impl Rng {
         self.f64() < p
     }
 
+    /// Glockenförmige Standardnormal-Approximation (Irwin-Hall mit 6 Ziehungen: Mittel 0, Std ~1,
+    /// begrenzt auf [-4.24, +4.24], komplett deterministisch und frei von NaN/Inf).
+    pub fn standard_normal(&mut self) -> f64 {
+        let sum = self.f64() + self.f64() + self.f64() + self.f64() + self.f64() + self.f64();
+        (sum - 3.0) * std::f64::consts::SQRT_2
+    }
+
     pub fn poisson(&mut self, lambda: f64) -> u32 {
         let limit = (-lambda).exp();
         let (mut k, mut p) = (0u32, 1.0f64);

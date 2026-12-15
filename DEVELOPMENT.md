@@ -342,11 +342,13 @@ Alle Typen in `crates/sim-core/src/model.rs` (serde-serialisierbar). Aliase: `Cl
 | Typ | Felder / Bedeutung |
 |---|---|
 | `Position` | `GK`, `DF`, `MF`, `FW` |
-| `Player` | `id`, `name`, `position`, `age`, `birth_date?`, `api_id?` (TheSportsDB-`idPlayer`; generierte Spieler: `None`), `overall` (1–99), `market_value` (€) |
+| `Player` | `id`, `name`, `position`, `age`, `birth_date?`, `api_id?` (TheSportsDB-`idPlayer`; generierte Spieler: `None`), `overall` (1–99), `market_value` (€), `stats` (`PlayerStats`, `#[serde(default)]`, nur serialisiert wenn nicht leer) |
+| `PlayerStats` | Akkumulierte Saisonstatistiken je Spieler: `appearances`, `goals`, `assists`, `yellow_cards`, `red_cards`, `duels_won`, `duels_total` |
 | `Club` | `id`, `name`, `short`, `league_id` (`"extern"` bei CL-Externen, sonst Herkunftsliga), `strength` (Grundstärke; Simulation nutzt den Kader), `budget` (€), `players` |
 | `Event` | `minute` (0–130), `club_id` (zugeordneter Verein; bei Eigentor der Verein des Spielers), `kind` (flatten) |
 | `EventKind` (`type` snake_case) | `goal{scorer, assist?, penalty, own_goal}`, `yellow_card{player}`, `red_card{player}`, `substitution{player_out, player_in}`, `injury{player}`, `penalty_missed{player}` |
-| `Match` | `id`, `league_id` (auch Wettbewerbs-ID), `matchday` (Liga: Spieltag; Pokal: Rundennummer), `home`, `away`, `status` (`scheduled`/`played`), `home_goals`, `away_goals`, `events`, `manual` (Ticker vs. Simulation), `date?`, `step` (Kalenderschritt, 1-basiert), `winner?` (K.o.-Sieger) |
+| `MatchStats` | Kompakte Spielstatistiken für simulierte Partien: `home_chances`, `away_chances`, `home_duels_won`, `away_duels_won`, `home_yellow_cards`, `away_yellow_cards`, `home_red_cards`, `away_red_cards` |
+| `Match` | `id`, `league_id` (auch Wettbewerbs-ID), `matchday` (Liga: Spieltag; Pokal: Rundennummer), `home`, `away`, `status` (`scheduled`/`played`), `home_goals`, `away_goals`, `events`, `manual` (Ticker vs. Simulation), `date?`, `step` (Kalenderschritt, 1-basiert), `winner?` (K.o.-Sieger), `stats?` (`Option<MatchStats>`, `#[serde(default)]`) |
 | `League` | `id`, `name`, `country`, `tier`, `season`, `clubs`, `fixtures`, `matchday_count` |
 | `Round` | `number`, `name`, `date?`, `phase` (`league_phase`/`knockout`), `step`, `survivors`, `generated` (schon ausgelost?), `byes` |
 | `Competition` | `id`, `name`, `country`, `season`, `rounds`, `fixtures`, `participants`, `seeds` (Setzreihenfolge), `qualify` (Ligaphase-Qualifizierte, 0 = keine) |
@@ -370,7 +372,7 @@ Wichtige Zusammenhänge:
 
 `overview` · `catalog` · `new_game {seed?, leagues?, competitions?}` · `competition {id}` · `last_results {id}` ·
 `table {league_id}` · `scorers {league_id, limit}` · `matchday {league_id?, matchday?}` · `squad {club_id}` ·
-`submit_match {match_id, events, winner_id?}` · `finish_matchday` · `market_search {…MarketFilter}` ·
+`match_report {match_id}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `market_search {…MarketFilter}` ·
 `transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}` ·
 `export_save_json {name?, saved_at?}` · `import_save_json {json}` · `save_meta`.
 `overview` enthält u. a. `current_matchday`, `max_matchday`, `season_over`, `selection`, `current_step`, `calendar`,
@@ -398,7 +400,9 @@ Wichtige Zusammenhänge:
   ```
   `from_save_json` validiert JSON-Syntax, Objektstruktur, `schema_version == 1` und semantische Grundbedingungen
   und liefert klare deutsche Fehlermeldungen ohne Panics. `parse_save_header` liest nur Header/Metadaten für
-  schnelles Slot-Listing. Ein voller 13-Wettbewerbe-Spielstand ist ~1,32–1,43 MB groß.
+  schnelles Slot-Listing. Ein voller 13-Wettbewerbe-Spielstand ist nach Schritt 1 ~1,35 MB, zur Halbsaison ~3,06 MB
+  und nach kompletter Saison (74 Schritte) ~4,03 MB groß. Ältere v1-Spielstände ohne `stats`-Felder bleiben durch
+  `#[serde(default)]` voll rückwärtskompatibel.
 * **Tauri-Desktop (`src-tauri/src/storage.rs`):** Speichert im Tauri App-Data-Verzeichnis unter `saves/`
   (`autosave.json` sowie `slots/<sanitized-id>.json`, optional per Umgebungsvariable `FUSSBALL_SAISON_SAVE_DIR`
   für isolierte Tests überschreibbar). Alle Schreibvorgänge erfolgen atomar (`.tmp` → `rename`); Slot-IDs werden
@@ -423,15 +427,27 @@ Wichtige Zusammenhänge:
 
 ### 5.2 Simulation (`sim.rs`)
 
-* `team_strength(club)`: Angriff = Mittel der besten 2 FW + 3 MF (`overall`); Abwehr = Mittel der besten 4 DF + 1 GK
-  (fehlt eine Gruppe: 40).
-* `expected_goals(home, away)`: Heim = `1.5·exp(0.035·(Angriff_H − Abwehr_A))`, Auswärts = `1.2·exp(0.035·(Angriff_A −
-  Abwehr_H))`, jeweils auf 0.2–4.5 begrenzt (Heimvorteil steckt in 1.5 vs. 1.2).
-* `simulate_match`: Tore ~ Poisson(xG), max 12 je Team; daraus Torereignisse (Schütze/Vorlage gewichtet nach Position
-  und Stärke), plus Karten (`gen_discipline`); Ereignisse nach Minute sortiert; Endstand **aus den Ereignissen**
-  abgeleitet (`score_from_events`, Eigentore zählen für den Gegner).
-* K.o.-Remis: `decide_winner` – Zufall gewichtet nach Vereins-`strength` (Verlängerung/Elfmeterschießen werden nicht
-  einzeln simuliert); im Ticker kann `winner_id` erzwungen werden.
+* **Aufstellung & Mannschaftsteile (`select_lineup`):** Wählt je Spiel eine plausible Startelf (1 TW, 4 ABW, 3–4 MF,
+  2–3 ST; 4-4-2 bzw. 4-3-3) aus dem Kader anhand von `Player.overall` mit leichter Tagesform-/Rotationsvarianz
+  (robuster Fallback für dünne Kader inkl. 0–1 TW). Daraus entstehen die vier Teil-Ratings `gk`, `def`, `mid`, `att`.
+* **Stärke, Heimvorteil & Zufall (`simulate_match_with_options`):** Moderater Heimvorteil (`+3.0` Stärkepunkte; `0.0`
+  bei neutralen Pokalfinals mit `survivors == 1`) plus glockenförmige Tagesform (`Rng::standard_normal` via
+  deterministischer Irwin-Hall-Approximation, Std `5.2`), sodass Favoriten klar häufiger gewinnen, Underdogs bei
+  ~15 Stärke-Differenz aber weiterhin ~12–15 % Überraschungssiege erzielen.
+* **Disziplin & Unterzahl (`gen_discipline`):** Gelbe Karten (~1,8/Team, leicht korreliert mit Defensivdruck),
+  Gelb-Rot (2. Gelbe für denselben Spieler -> zusätzliche Rote Karte in derselben Minute) und seltene glatte Rote
+  Karten (~0,094/Team gesamt). Nach einem Platzverweis erhält der Spieler keine weiteren Ereignisse mehr, und die
+  Unterzahl dämpft die Torchancen des eigenen Teams (und stärkt den Gegner) proportional zur verbleibenden Spielzeit.
+* **Torchancen, Tore & Zweikämpfe:** Torchancen (~10,8/Team im Schnitt) entstehen aus `att + mid` vs. gegnerischem
+  `def + mid` + Tagesform + Unterzahl; Tore (~2,77/Spiel) entstehen per Chancenverwertung (`att` vs. gegnerischem
+  `gk + def`), sodass stets `chances >= goals` gilt. Jedes Tor wird als `MatchEvent` mit Minute (1–94), Torschütze
+  (ST > MF > ABW, gewichtet nach `overall`), ~75 % Vorlagengeber (≠ Schütze), ~9 % Elfmetern (ohne Vorlage) und
+  ~2,5 % Eigentoren (ohne Vorlage) protokolliert. Zweikämpfe (~92–124 gesamt, Quoten korreliert mit `mid + def`)
+  werden als `MatchStats` am Spiel gespeichert und gemeinsam mit Einsätzen, Toren, Vorlagen und Karten auf
+  `Player.stats` akkumuliert.
+* **K.o.-Remis & Live-Ticker:** K.o.-Spiele lösen ein Remis weiterhin über `decide_winner` auf; manuell getickerte
+  Spiele (`manual == true`) werden von `finish_matchday` niemals überschrieben. Der Spielbericht (`MatchReportModal`)
+  ist über `api.matchReport(match_id)` im Dashboard und in der Spieltag-Ansicht abrufbar.
 
 ### 5.3 Live-Ticker-Eingabe (`GameState::submit_match_ext`)
 

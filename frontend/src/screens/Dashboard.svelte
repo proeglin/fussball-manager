@@ -1,5 +1,6 @@
 <script lang="ts">
   import SquadModal from "../lib/SquadModal.svelte";
+  import MatchReportModal from "../lib/MatchReportModal.svelte";
   import Logo from "../lib/Logo.svelte";
   import CompLogo from "../lib/CompLogo.svelte";
   import { api, type CompetitionView, type MatchView, type Overview, type ScorerRow, type TableRow } from "../lib/api";
@@ -19,6 +20,7 @@
   let results = $state<MatchView[]>([]);
   let error = $state("");
   let squadClub = $state<number | null>(null);
+  let reportMatchId = $state<number | null>(null);
 
   $effect(() => {
     const id = leagueId;
@@ -196,9 +198,19 @@
             {#each r.matches as m}
               <li class="flex flex-wrap items-center gap-x-2.5 gap-y-1 py-1.5">
                 {@render club(m.home_id, m.home_name)}
-                <span class="nv-badge border border-white/20 bg-[#111111] px-2.5 py-0.5 text-sm font-bold text-nv-on-dark">
-                  {m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}
-                </span>
+                {#if m.status === "played"}
+                  <button
+                    type="button"
+                    class="touch nv-badge cursor-pointer border border-white/25 bg-[#111111] px-3 py-1 text-sm font-bold text-nv-on-dark transition-colors hover:border-nv-primary hover:bg-nv-primary/15 hover:text-nv-primary"
+                    title="Spielbericht öffnen"
+                    onclick={() => (reportMatchId = m.id)}>
+                    {m.home_goals}:{m.away_goals}
+                  </button>
+                {:else}
+                  <span class="nv-badge border border-white/20 bg-[#111111] px-2.5 py-0.5 text-sm font-bold text-nv-on-dark">
+                    –:–
+                  </span>
+                {/if}
                 {@render club(m.away_id, m.away_name)}
                 {#if m.winner_id && m.home_goals === m.away_goals}
                   <span class="text-xs text-nv-ash">
@@ -312,13 +324,28 @@
           {#each results as m}
             <li class="flex flex-wrap items-center gap-x-2.5 gap-y-1 py-1.5">
               {@render club(m.home_id, m.home_name)}
-              <span class="nv-badge border border-white/20 bg-[#111111] px-2.5 py-0.5 text-sm font-bold text-nv-on-dark">
+              <button
+                type="button"
+                class="touch nv-badge cursor-pointer border border-white/25 bg-[#111111] px-3 py-1 text-sm font-bold text-nv-on-dark transition-colors hover:border-nv-primary hover:bg-nv-primary/15 hover:text-nv-primary"
+                title="Spielbericht öffnen"
+                onclick={() => (reportMatchId = m.id)}>
                 {m.home_goals}:{m.away_goals}
-              </span>
+              </button>
               {@render club(m.away_id, m.away_name)}
-              {#if m.manual}
-                <span class="nv-badge ml-auto bg-nv-primary text-nv-on-primary">Ticker</span>
-              {/if}
+              <div class="ml-auto flex items-center gap-1.5">
+                {#if m.manual}
+                  <span class="nv-badge bg-nv-primary text-nv-on-primary">Ticker</span>
+                {/if}
+                <button
+                  type="button"
+                  class="touch inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-white/15 bg-[#111111] px-2.5 text-xs font-bold text-nv-ash transition-colors hover:border-nv-primary hover:text-nv-primary"
+                  onclick={() => (reportMatchId = m.id)}>
+                  <span>Bericht</span>
+                  <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 3l5 5-5 5" stroke-linecap="square" />
+                  </svg>
+                </button>
+              </div>
             </li>
           {:else}
             <li class="py-3 text-sm text-nv-ash">Noch keine Spiele gespielt.</li>
@@ -362,4 +389,8 @@
 
 {#if squadClub !== null}
   <SquadModal clubId={squadClub} onclose={() => (squadClub = null)} />
+{/if}
+
+{#if reportMatchId !== null}
+  <MatchReportModal matchId={reportMatchId} onclose={() => (reportMatchId = null)} />
 {/if}

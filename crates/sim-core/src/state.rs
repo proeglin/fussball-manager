@@ -285,6 +285,27 @@ impl GameState {
         }
     }
 
+    fn is_neutral_final(&self, loc: Loc) -> bool {
+        match loc {
+            Loc::League(..) => false,
+            Loc::Comp(c, m) => {
+                let comp = &self.competitions[c];
+                let round = &comp.rounds[comp.fixtures[m].matchday as usize - 1];
+                round.phase == RoundPhase::Knockout && round.survivors == 1
+            }
+        }
+    }
+
+    fn apply_player_deltas(&mut self, deltas: &[(ClubId, PlayerId, PlayerStats)]) {
+        for (cid, pid, delta) in deltas {
+            if let Some(club) = self.find_club_mut(*cid) {
+                if let Some(player) = club.players.iter_mut().find(|p| p.id == *pid) {
+                    player.stats.add_assign(delta);
+                }
+            }
+        }
+    }
+
     /// Sieger eines K.o.-Spiels; bei Remis entscheidet der Zufall gewichtet nach Vereinsstärke
     /// (Verlängerung/Elfmeterschießen), außer `forced` ist angegeben.
     fn decide_winner(
@@ -381,6 +402,39 @@ impl GameState {
         } else {
             None
         };
+        let mut manual_deltas: HashMap<(ClubId, PlayerId), PlayerStats> = HashMap::new();
+        sim::accumulate_event_stats(&events, &mut manual_deltas);
+        for e in &events {
+            let pids: Vec<PlayerId> = match &e.kind {
+                EventKind::Goal { scorer, assist, .. } => {
+                    let mut v = vec![*scorer];
+                    if let Some(a) = assist {
+                        v.push(*a);
+                    }
+                    v
+                }
+                EventKind::YellowCard { player }
+                | EventKind::RedCard { player }
+                | EventKind::Injury { player }
+                | EventKind::PenaltyMissed { player } => vec![*player],
+                EventKind::Substitution {
+                    player_out,
+                    player_in,
+                } => vec![*player_out, *player_in],
+            };
+            for pid in pids {
+                manual_deltas
+                    .entry((e.club_id, pid))
+                    .or_default()
+                    .appearances = 1;
+            }
+        }
+        let mut delta_list: Vec<(ClubId, PlayerId, PlayerStats)> = manual_deltas
+            .into_iter()
+            .map(|((cid, pid), st)| (cid, pid, st))
+            .collect();
+        delta_list.sort_by_key(|(cid, pid, _)| (*cid, *pid));
+
         let m = self.fixture_mut(loc);
         m.events = events;
         m.home_goals = hg;
@@ -388,6 +442,8 @@ impl GameState {
         m.status = MatchStatus::Played;
         m.manual = true;
         m.winner = w;
+        m.stats = None;
+        self.apply_player_deltas(&delta_list);
         Ok((hg, ag))
     }
 
@@ -418,6 +474,7 @@ impl GameState {
                 let m = self.fixture(loc);
                 (m.home, m.away)
             };
+            let neutral_venue = self.is_neutral_final(loc);
             let outcome = {
                 let (leagues, ext) = (&self.leagues, &self.external_clubs);
                 let find = |id| {
@@ -428,7 +485,12 @@ impl GameState {
                         .ok_or("Verein nicht gefunden")
                 };
                 let (h, a) = (find(hid)?, find(aid)?);
-                sim::simulate_match(h, a, &mut self.rng)
+                sim::simulate_match_with_options(
+                    h,
+                    a,
+                    sim::SimOptions { neutral_venue },
+                    &mut self.rng,
+                )
             };
             let w = if self.is_knockout(loc) {
                 Some(self.decide_winner(hid, aid, outcome.home_goals, outcome.away_goals, None)?)
@@ -442,6 +504,8 @@ impl GameState {
             m.status = MatchStatus::Played;
             m.manual = false;
             m.winner = w;
+            m.stats = Some(outcome.stats);
+            self.apply_player_deltas(&outcome.player_deltas);
         }
         self.current_matchday += 1;
         self.advance_competitions();
