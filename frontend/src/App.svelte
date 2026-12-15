@@ -106,7 +106,8 @@
 </script>
 
 <div class="flex min-h-dvh flex-col bg-nv-surface-dark text-nv-on-dark">
-  <header class="sticky top-0 z-30 border-b border-white/15 bg-nv-surface-dark shadow-[0_0_5px_0_rgba(0,0,0,0.3)]">
+  <header
+    class="sticky top-0 z-30 border-b border-white/15 bg-nv-surface-dark pt-[env(safe-area-inset-top)] shadow-[0_0_5px_0_rgba(0,0,0,0.3)]">
     <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 md:px-6">
       <div class="mr-auto flex items-center gap-2.5">
         <span class="inline-block size-3 shrink-0 bg-nv-primary" aria-hidden="true"></span>

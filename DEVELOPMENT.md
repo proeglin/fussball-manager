@@ -117,9 +117,9 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   ├── build.rs, icons/          Tauri-Build, App-Icons
 │   └── gen/ (ignoriert)          generierte Capability-Schemas
 └── frontend/                     Svelte 5 + Vite 7 + TS (Dev-Port 1420, strictPort)
-    ├── package.json              Skripte: dev, build, check (svelte-check), wasm (wasm-pack), tauri
+    ├── package.json              Skripte: dev, build, build:web, build:pwa, preview, check (svelte-check), wasm (wasm-pack), tauri
     ├── index.html, vite.config.ts, svelte.config.js, tsconfig.json
-    ├── public/                   manifest.webmanifest, sw.js (Service Worker), icon-192/512.png; wasm/ (generiert, ignoriert)
+    ├── public/                   manifest.webmanifest, sw.js (Service Worker), icons/ (icon-192/512/maskable + apple-touch-icon); wasm/ (generiert, ignoriert)
     └── src/
         ├── main.ts, app.css      app.css: Tailwind 4 + Skeleton-Theme + Projekt-Utilities (siehe Abschnitt 8)
         ├── App.svelte            Shell: Tabs, Setup-Umschaltung, Overview-State
@@ -182,11 +182,18 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 # 4c. Release-Build mit Installer
 node frontend/node_modules/@tauri-apps/cli/tauri.js build
 
-# 4d. Browser/PWA ohne Tauri
-npm run wasm                            # wasm-pack -> frontend/public/wasm/ (braucht wasm-pack)
-npm run dev:web                         # http://localhost:1420
-npm run build:web                       # Produktions-Build nach frontend/dist
+# 4d. Browser/PWA ohne Tauri (WASM-Release-Build + Vite-Bundle)
+npm --prefix frontend run wasm          # wasm-pack --release -> frontend/public/wasm/ (~1,85 MB roh / ~459 KB gzip)
+npm --prefix frontend run build:web     # Produktions-Build nach frontend/dist (oder: npm --prefix frontend run build:pwa)
+npm --prefix frontend run preview -- --host 127.0.0.1 --port 4173   # lokaler PWA-Preview-Server
+npm run dev:web                         # Entwicklungsserver http://localhost:1420
 ```
+
+### Browser-PWA, Offline-Caching & iPad („Zum Home-Bildschirm“)
+
+* **WASM-Größe & Optimierung:** `crates/sim-wasm` wird im Release-Profil (`opt-level = "s"`, `lto = true`, zzgl. `wasm-opt` durch `wasm-pack`) gebaut. Die fertige `sim_wasm_bg.wasm` (inkl. aller 180 Klubs, 4.958 Spieler, Spielpläne & Pokale) ist **~1,85 MB roh (1.944.666 Bytes)** bzw. **~459 KB gzipped (470.116 Bytes)** groß.
+* **Service Worker & Offline-Betrieb (`frontend/public/sw.js`):** Wird ausschließlich im Browser-Produktionsbuild registriert (nicht in Tauri). Precached App-Shell, `manifest.webmanifest`, alle Icons unter `/icons/` sowie `/wasm/sim_wasm.js` + `/wasm/sim_wasm_bg.wasm`. Navigations-/HTML-Anfragen laufen **Network-First** (mit Cache-Fallback), gehashte Vite-Assets (`/assets/`) **Cache-First**, WASM/Manifest/Icons **Stale-While-Revalidate**. Externe Vereinslogos (`thesportsdb.com`) werden in einem eigenen Cache (`saison-logos-v1`) zwischengespeichert und offline sauber abgefangen, sodass die App komplett offline startet und Spielstände + Editor-Daten aus **IndexedDB** lädt.
+* **iPad / iOS Safari installieren:** PWA über HTTPS (oder lokal im Netz) in **Safari** öffnen → **Teilen-Symbol** tippen → **„Zum Home-Bildschirm“** wählen → Namen „Saison-Sim“ bestätigen. Die App startet anschließend im Vollbild-Standalone-Modus (`display: standalone`, `black-translucent` Statusbar, `viewport-fit=cover` + `env(safe-area-inset-*)` und `apple-touch-icon.png`).
 
 ### Bekannte Stolpersteine
 
@@ -194,10 +201,7 @@ npm run build:web                       # Produktions-Build nach frontend/dist
   Release. Verlässlich ist der Direktaufruf der CLI vom **Repo-Root** (`npm run tauri -- --version` zeigt z. B. die npm- statt der Tauri-Version):
   `node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle`. (`npm run tauri -- <args>`
   ist im Root als Alias auf dasselbe Skript definiert; die Direktform ist die verlässliche.)
-* **`wasm-pack` fehlt** (`wasm-pack` wird nicht erkannt): `cargo install wasm-pack`. Ohne `npm run wasm` zeigt der
-  Browser-Modus „WASM-Kern nicht verfügbar“; die Desktop-App ist davon unabhängig. In dieser Entwicklungsumgebung
-  war wasm-pack nicht installiert; der Kern wurde nur per `cargo check -p sim-wasm --target
-  wasm32-unknown-unknown` auf WASM-Tauglichkeit geprüft, nicht im Browser getestet.
+* **`wasm-pack` fehlt** (`wasm-pack` wird nicht erkannt): `wasm-pack` über das offizielle Prebuilt-Release oder `cargo install wasm-pack` in `%USERPROFILE%\.cargo\bin` installieren (niemals Binaries ins Repo committen). Ohne `npm --prefix frontend run wasm` zeigt der Browser-Modus „WASM-Kern nicht verfügbar“; die Desktop-App ist davon unabhängig.
 * **Port 1420 belegt:** Vite läuft mit `strictPort`, ein zweiter `dev`-Lauf schlägt fehl. Laufende Instanz beenden.
 * **`npm install`-Warnung „install-scripts“ (esbuild postinstall)** ist harmlos; Build funktioniert.
 * **CRLF/LF:** Quelldateien liegen teils mit CRLF vor (Windows, Git-Warnung „LF will be replaced by CRLF“ ist
@@ -643,7 +647,7 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 | **Kader-Lücken** | Kader sind so vollständig wie TheSportsDB (4.958 Spieler über 180 Klubs); 8 Zweitliga-Vereine haben dort nur 1 echten Torwart (ein zweiter wird in `data.rs` deterministisch ergänzt). |
 | Tabellen-Tiebreaker | Punkte, Tordifferenz, Tore – kein direkter Vergleich. |
 | Transfers | Keine Transferfenster, keine KI-Transfers, Spieler außerhalb von Ligen/Externen nicht handelbar. |
-| PWA | Service Worker cached nur grob (Network-first); Icons sind Platzhalter; Browser-Modus nicht im Browser getestet (wasm-pack nicht installiert). |
+| PWA | Umgesetzt & End-to-End im Browser getestet: Release-WASM-Build (`~1,85 MB` roh / `~459 KB` gzip), NVIDIA-PWA-Icons (`icons/`), iPad-Meta-Tags & Safe-Area, Offline-Service-Worker (`sw.js`) sowie IndexedDB-Persistenz für Auto-Save, Slots und Datenbank-Editor. |
 | Tests | Keine Frontend-Tests; `cargo clippy -p sim-core` hat 11 Bestandswarnungen. |
 
 ---

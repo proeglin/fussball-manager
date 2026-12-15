@@ -1,26 +1,150 @@
-// Minimaler Service Worker: App-Shell cachen, damit die PWA offline startet.
-const CACHE = "saison-v1";
+// Service Worker fuer die Fussball-Saison-PWA (nur im Browser-Modus registriert).
+// - Navigation/HTML: Network-First mit Cache-Fallback auf die App-Shell.
+// - Gehashte Assets (/assets/): Cache-First.
+// - WASM-Kern, Manifest & Icons: Stale-While-Revalidate (sofort offline startbar).
+// - Externe Club-Logos (z. B. thesportsdb.com): Cache-gestuetzt mit sauberem Offline-Fallback.
+const SHELL_CACHE = "saison-pwa-v2";
+const LOGO_CACHE = "saison-logos-v1";
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/manifest.webmanifest"])));
-  self.skipWaiting();
-});
+const PRECACHE_URLS = [
+  "/",
+  "/index.html",
+  "/manifest.webmanifest",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/icon-512-maskable.png",
+  "/icons/apple-touch-icon.png",
+  "/wasm/sim_wasm.js",
+  "/wasm/sim_wasm_bg.wasm",
+];
 
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))),
+const EMPTY_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1"></svg>';
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(SHELL_CACHE)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting()),
   );
 });
 
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
-        return res;
-      })
-      .catch(() => caches.match(e.request)),
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== SHELL_CACHE && key !== LOGO_CACHE)
+            .map((key) => caches.delete(key)),
+        ),
+      )
+      .then(() => self.clients.claim()),
   );
 });
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
+  // Externe Assets (insbesondere thesportsdb.com Club-Logos) isoliert cachen und offline sauber abfangen.
+  if (url.origin !== self.location.origin) {
+    event.respondWith(handleCrossOrigin(request));
+    return;
+  }
+
+  // Navigations-/HTML-Anfragen: Network-First mit Offline-Fallback auf gecachte App-Shell.
+  if (request.mode === "navigate" || url.pathname === "/" || url.pathname === "/index.html") {
+    event.respondWith(networkFirstNavigation(request));
+    return;
+  }
+
+  // Gehashte Vite-Assets: Cache-First.
+  if (url.pathname.startsWith("/assets/")) {
+    event.respondWith(cacheFirst(request, SHELL_CACHE));
+    return;
+  }
+
+  // WASM-Kern, Icons, Manifest und uebrige Same-Origin-Dateien: Stale-While-Revalidate.
+  event.respondWith(staleWhileRevalidate(request, SHELL_CACHE));
+});
+
+async function networkFirstNavigation(request) {
+  const cache = await caches.open(SHELL_CACHE);
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) {
+      cache.put(request, response.clone()).catch(() => {});
+      cache.put("/index.html", response.clone()).catch(() => {});
+    }
+    return response;
+  } catch {
+    return (
+      (await cache.match(request)) ||
+      (await cache.match("/index.html")) ||
+      (await cache.match("/")) ||
+      new Response("Offline", { status: 503, statusText: "Offline" })
+    );
+  }
+}
+
+async function cacheFirst(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+
+  const response = await fetch(request);
+  if (response && response.ok) {
+    cache.put(request, response.clone()).catch(() => {});
+  }
+  return response;
+}
+
+async function staleWhileRevalidate(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+
+  const networkPromise = fetch(request)
+    .then((response) => {
+      if (response && response.ok) {
+        cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    })
+    .catch(() => null);
+
+  if (cached) {
+    return cached;
+  }
+  const networkResponse = await networkPromise;
+  if (networkResponse) {
+    return networkResponse;
+  }
+  return new Response("Offline", { status: 503, statusText: "Offline" });
+}
+
+async function handleCrossOrigin(request) {
+  const cache = await caches.open(LOGO_CACHE);
+  const cached = await cache.match(request);
+  try {
+    const response = await fetch(request);
+    if (response && (response.ok || response.type === "opaque")) {
+      cache.put(request, response.clone()).catch(() => {});
+    }
+    return response;
+  } catch {
+    if (cached) return cached;
+    if (request.destination === "image") {
+      return new Response(EMPTY_SVG, {
+        status: 200,
+        headers: { "Content-Type": "image/svg+xml" },
+      });
+    }
+    return new Response("", { status: 503, statusText: "Offline" });
+  }
+}
