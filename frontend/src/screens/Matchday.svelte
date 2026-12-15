@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Logo from "../lib/Logo.svelte";
   import { api, type MatchEvent, type MatchView, type Overview, type Player, type Squad } from "../lib/api";
 
   let { overview, onchange }: { overview: Overview; onchange: () => void } = $props();
@@ -154,7 +155,7 @@
               onclick={() => select(m)}>
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-xs opacity-70">{compName(m.league_id)}{m.round_name ? ` · ${m.round_name}` : ""}</span>
-                <span class="block font-semibold">{m.home_name} – {m.away_name}</span>
+                <span class="flex items-center gap-1.5 font-semibold"><Logo name={m.home_name} size={18} /><span class="truncate">{m.home_name}</span><span class="opacity-60">–</span><span class="truncate">{m.away_name}</span><Logo name={m.away_name} size={18} /></span>
               </span>
               <span class="badge preset-filled-surface-500 font-bold">{m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}</span>
               {#if m.status === "scheduled"}
@@ -174,7 +175,7 @@
 
     {#if selected}
       <section class="card preset-filled-surface-100-900 space-y-4 p-4">
-        <h2 class="h4 text-center font-bold">{selected.home_name} <span class="badge preset-filled-primary-500 text-xl">{score[0]}:{score[1]}</span> {selected.away_name}</h2>
+        <h2 class="h4 flex items-center justify-center gap-2 text-center font-bold"><Logo name={selected.home_name} size={32} />{selected.home_name} <span class="badge preset-filled-primary-500 text-xl">{score[0]}:{score[1]}</span> {selected.away_name}<Logo name={selected.away_name} size={32} /></h2>
 
         <div>
           <span class="text-surface-700-300 mb-1 block text-sm">Minute</span>

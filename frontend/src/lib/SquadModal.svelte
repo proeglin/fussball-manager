@@ -1,5 +1,6 @@
 <script lang="ts">
   import { eur } from "./format";
+  import Logo from "./Logo.svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { api, type Player, type Position, type Squad } from "./api";
 
@@ -34,9 +35,12 @@
     <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-6">
       <Dialog.Content class="card bg-surface-100-900 flex max-h-full w-full max-w-4xl flex-col shadow-xl">
         <header class="border-surface-300-700 flex items-center justify-between gap-3 border-b p-4">
-          <div>
-            <Dialog.Title class="h4 font-bold">{squad?.club.name ?? "Kader"}</Dialog.Title>
-            {#if squad}<Dialog.Description class="text-surface-700-300 text-sm">{squad.players.length} Spieler</Dialog.Description>{/if}
+          <div class="flex items-center gap-3">
+            {#if squad}<Logo name={squad.club.name} size={44} />{/if}
+            <div>
+              <Dialog.Title class="h4 font-bold">{squad?.club.name ?? "Kader"}</Dialog.Title>
+              {#if squad}<Dialog.Description class="text-surface-700-300 text-sm">{squad.players.length} Spieler</Dialog.Description>{/if}
+            </div>
           </div>
           <Dialog.CloseTrigger class="btn-icon touch preset-tonal text-xl" aria-label="Schließen">✕</Dialog.CloseTrigger>
         </header>

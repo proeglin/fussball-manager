@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Logo from "../lib/Logo.svelte";
   import { api, type MarketEntry, type Overview, type Position, type TransferRecord } from "../lib/api";
   import { eur } from "../lib/format";
 
@@ -76,7 +77,7 @@
               <td class="num">{p.age}</td>
               <td class="num"><span class="badge preset-filled-primary-500">{p.overall}</span></td>
               <td class="num">{eur(p.market_value)}</td>
-              <td>{p.club_name}</td>
+              <td><span class="inline-flex items-center gap-1.5"><Logo name={p.club_name} size={20} />{p.club_name}</span></td>
               <td>
                 <div class="flex items-center gap-2">
                   <select class="select touch min-w-52" bind:value={buyer[p.id]} aria-label="Käuferverein">

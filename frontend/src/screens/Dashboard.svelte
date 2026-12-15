@@ -1,5 +1,7 @@
 <script lang="ts">
   import SquadModal from "../lib/SquadModal.svelte";
+  import Logo from "../lib/Logo.svelte";
+  import CompLogo from "../lib/CompLogo.svelte";
   import { api, type CompetitionView, type MatchView, type Overview, type ScorerRow, type TableRow } from "../lib/api";
 
   let { overview }: { overview: Overview } = $props();
@@ -39,7 +41,9 @@
 </script>
 
 {#snippet club(id: number, name: string)}
-  <button class="anchor touch inline-flex items-center text-left" onclick={() => (squadClub = id)}>{name}</button>
+  <button class="anchor touch inline-flex items-center gap-1.5 text-left" onclick={() => (squadClub = id)}>
+    <Logo {name} size={20} />{name}
+  </button>
 {/snippet}
 
 <div class="scroll-x -mx-4 mb-4 px-4" role="tablist" aria-label="Wettbewerbe">
@@ -50,6 +54,7 @@
         aria-selected={leagueId === o.id}
         class="btn touch {leagueId === o.id ? 'preset-filled-primary-500' : 'preset-tonal'}"
         onclick={() => (leagueId = o.id)}>
+        <CompLogo id={o.id} size={20} />
         {o.name}
         {#if o.cup}<span class="badge preset-filled-warning-500">Pokal</span>{/if}
       </button>

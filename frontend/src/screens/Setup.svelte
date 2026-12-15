@@ -1,5 +1,6 @@
 <script lang="ts">
   import { styleFor } from "../lib/competitionStyle";
+  import CompLogo from "../lib/CompLogo.svelte";
   import { api, type CatalogEntry, type Overview, type Selection } from "../lib/api";
 
   let { current, onstart }: { current: Overview | null; onstart: (o: Overview) => void } = $props();
@@ -58,7 +59,9 @@
           class="card relative flex min-h-24 items-center gap-3 overflow-hidden p-4 text-left text-white shadow-md transition {chosen[e.id] ? 'ring-primary-500 ring-4' : 'opacity-50 grayscale'}"
           style="background: linear-gradient(135deg, {s.from}, {s.to})"
           onclick={() => (chosen[e.id] = !chosen[e.id])}>
-          <span class="text-4xl leading-none">{s.icon}</span>
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-white/15 p-1.5">
+            <CompLogo id={e.id} size={40} />
+          </span>
           <span class="min-w-0 flex-1">
             <span class="block font-bold">{e.name}</span>
             <span class="block text-sm opacity-80">{e.country}</span>
