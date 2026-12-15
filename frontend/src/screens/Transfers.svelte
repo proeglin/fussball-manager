@@ -1,6 +1,7 @@
 <script lang="ts">
   import Logo from "../lib/Logo.svelte";
   import { api, type MarketEntry, type Overview, type Position, type TransferRecord } from "../lib/api";
+  import { injuryShortText, suspensionShortText } from "../lib/availability";
   import { eur } from "../lib/format";
 
   let { overview, onchange }: { overview: Overview; onchange: () => void } = $props();
@@ -94,9 +95,23 @@
         </thead>
         <tbody>
           {#each results as p (p.id)}
+            {@const susp = suspensionShortText(p)}
+            {@const inj = injuryShortText(p)}
             <tr>
               <td><span class="nv-badge border border-white/15 bg-[#111111] text-nv-ash">{p.position}</span></td>
-              <td class="font-bold text-nv-on-dark">{p.name}</td>
+              <td>
+                <div class="flex flex-wrap items-center gap-1.5 whitespace-normal">
+                  <span class="font-bold text-nv-on-dark">{p.name}</span>
+                  {#if susp}
+                    <span class="nv-badge border border-nv-error bg-nv-error/20 text-[11px] text-nv-on-dark">{susp}</span>
+                  {/if}
+                  {#if inj}
+                    <span class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 text-[11px] text-nv-warning-bright">
+                      {inj}
+                    </span>
+                  {/if}
+                </div>
+              </td>
               <td class="num">{p.age}</td>
               <td class="num"><span class="nv-badge bg-nv-primary text-nv-on-primary">{p.overall}</span></td>
               <td class="num font-semibold">{eur(p.market_value)}</td>

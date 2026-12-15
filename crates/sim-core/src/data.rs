@@ -157,6 +157,9 @@ pub(crate) fn real_squad(
                     overall,
                     market_value,
                     stats: PlayerStats::default(),
+                    suspension: None,
+                    injury: None,
+                    league_yellow_cards: 0,
                 }
             })
             .collect(),
@@ -243,6 +246,9 @@ pub(crate) fn generate_squad(
                 overall: overall as u8,
                 market_value: market_value(overall as u8, age),
                 stats: PlayerStats::default(),
+                suspension: None,
+                injury: None,
+                league_yellow_cards: 0,
             });
         }
     }
@@ -279,6 +285,9 @@ fn build_league(
                             .market_value
                             .unwrap_or_else(|| market_value(p.overall, p.age)),
                         stats: PlayerStats::default(),
+                        suspension: None,
+                        injury: None,
+                        league_yellow_cards: 0,
                     }
                 })
                 .collect(),

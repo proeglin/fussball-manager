@@ -54,6 +54,33 @@ impl PlayerStats {
     }
 }
 
+fn is_zero_u16(v: &u16) -> bool {
+    *v == 0
+}
+
+/// Grund einer Spielsperre.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SuspensionReason {
+    RedCard,
+    SecondYellow,
+    YellowAccumulation,
+}
+
+/// Aktive Spielsperre eines Spielers.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SuspensionStatus {
+    pub reason: SuspensionReason,
+    pub matches_remaining: u8,
+}
+
+/// Aktive Verletzung eines Spielers.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct InjuryStatus {
+    pub kind: String,
+    pub matches_remaining: u8,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Player {
     pub id: PlayerId,
@@ -73,6 +100,33 @@ pub struct Player {
     /// Akkumulierte Saisonstatistiken.
     #[serde(default, skip_serializing_if = "PlayerStats::is_empty")]
     pub stats: PlayerStats,
+    /// Aktive Spielsperre (z. B. nach Rot, Gelb-Rot oder 5. Gelber Karte).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub suspension: Option<SuspensionStatus>,
+    /// Aktive Verletzung.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub injury: Option<InjuryStatus>,
+    /// Akkumulierte Gelbe Karten im Ligabetrieb (für Gelbsperre bei 5., 10., 15., ...).
+    #[serde(default, skip_serializing_if = "is_zero_u16")]
+    pub league_yellow_cards: u16,
+}
+
+impl Player {
+    pub fn is_suspended(&self) -> bool {
+        self.suspension
+            .as_ref()
+            .map_or(false, |s| s.matches_remaining > 0)
+    }
+
+    pub fn is_injured(&self) -> bool {
+        self.injury
+            .as_ref()
+            .map_or(false, |i| i.matches_remaining > 0)
+    }
+
+    pub fn is_available(&self) -> bool {
+        !self.is_suspended() && !self.is_injured()
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -114,6 +168,10 @@ pub enum EventKind {
     },
     Injury {
         player: PlayerId,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        injury_kind: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        matches_out: Option<u8>,
     },
     PenaltyMissed {
         player: PlayerId,

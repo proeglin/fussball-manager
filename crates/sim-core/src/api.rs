@@ -127,7 +127,7 @@ fn match_report_view<'a>(s: &GameState, m: &'a Match) -> MatchReportView<'a> {
                 }
                 EventKind::YellowCard { player }
                 | EventKind::RedCard { player }
-                | EventKind::Injury { player }
+                | EventKind::Injury { player, .. }
                 | EventKind::PenaltyMissed { player } => {
                     pn = Some(player_name(*player));
                 }

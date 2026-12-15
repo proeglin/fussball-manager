@@ -56,7 +56,7 @@
       <path d="M4 7h11m0 0l-3-3m3 3l-3 3M16 13H5m0 0l3-3m-3 3l3 3" stroke-linecap="square" />
     </svg>
   {:else if kind === "injury"}
-    <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-error" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-warning-bright" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="M10 4v12M4 10h12" stroke-linecap="square" />
     </svg>
   {:else}
@@ -273,8 +273,13 @@
                             </span>
                           {:else if e.type === "injury"}
                             <span class="text-nv-on-dark">
-                              Verletzung · <strong>{e.player_name ?? `#${e.player}`}</strong>
+                              Verletzung · <strong class="font-bold text-nv-warning-bright">{e.player_name ?? `#${e.player}`}</strong>
                             </span>
+                            {#if e.injury_kind || e.matches_out}
+                              <span class="nv-badge ml-1.5 border border-nv-warning-bright/50 bg-nv-warning-bright/15 text-[11px] text-nv-warning-bright">
+                                {e.injury_kind ?? "Ausfall"}{e.matches_out ? ` · ${e.matches_out} Sp.` : ""}
+                              </span>
+                            {/if}
                           {:else}
                             <span class="text-nv-on-dark">
                               Elfmeter verschossen · <strong>{e.player_name ?? `#${e.player}`}</strong>

@@ -48,7 +48,7 @@ fn top_n(club: &Club, pos: Position, n: usize) -> Vec<f64> {
     let mut v: Vec<f64> = club
         .players
         .iter()
-        .filter(|p| p.position == pos)
+        .filter(|p| p.position == pos && p.is_available())
         .map(|p| p.overall as f64)
         .collect();
     v.sort_by(|a, b| b.partial_cmp(a).unwrap_or(std::cmp::Ordering::Equal));
@@ -91,25 +91,32 @@ pub fn expected_goals(home: &Club, away: &Club) -> (f64, f64) {
     ((h_ch * h_p).clamp(0.2, 4.5), (a_ch * a_p).clamp(0.2, 4.5))
 }
 
+/// Alias für `select_lineup`: wählt die Startelf ausschließlich aus verfügbaren Spielern.
+pub fn select_starting_xi(club: &Club, rng: &mut Rng) -> Lineup {
+    select_lineup(club, rng)
+}
+
 /// Wählt eine plausible Startelf (1 TW, 4 ABW, 3–4 MF, 2–3 ST) mit leichter Rotation/Tagesform
-/// und robustem Fallback für dünne Kader (z. B. 0–1 TW).
+/// ausschließlich aus verfügbaren Spielern (gesperrte/verletzte Spieler werden ausgeschlossen)
+/// und mit robustem Fallback für dünne Kader (< 11 verfügbare Spieler, 0–1 TW).
 pub fn select_lineup(club: &Club, rng: &mut Rng) -> Lineup {
-    if club.players.is_empty() {
+    let available: Vec<&Player> = club.players.iter().filter(|p| p.is_available()).collect();
+    if available.is_empty() {
         return Lineup {
             starters: Vec::new(),
             ratings: LineupRatings {
-                gk: 40.0,
-                def: 40.0,
-                mid: 40.0,
-                att: 40.0,
+                gk: 35.0,
+                def: 35.0,
+                mid: 35.0,
+                att: 35.0,
             },
         };
     }
 
     // Leichte Tagesform/Rotation bei der Aufstellungswahl.
-    let mut scored: Vec<(&Player, f64)> = club
-        .players
+    let mut scored: Vec<(&Player, f64)> = available
         .iter()
+        .copied()
         .map(|p| (p, p.overall as f64 + rng.standard_normal() * 2.8))
         .collect();
     scored.sort_by(|a, b| {
@@ -172,8 +179,8 @@ pub fn select_lineup(club: &Club, rng: &mut Rng) -> Lineup {
         }
     }
 
-    // Fehlende Feldspielerplätze bis auf 11 aus den besten verbleibenden Spielern auffüllen.
-    let target_total = 11usize.min(club.players.len());
+    // Fehlende Feldspielerplätze bis auf 11 (bzw. alle verfügbaren) auffüllen.
+    let target_total = 11usize.min(available.len());
     while chosen.len() < target_total {
         // Bevorzugt Feldspieler vor Ersatz-Torhütern
         let next = scored
@@ -201,13 +208,20 @@ pub fn select_lineup(club: &Club, rng: &mut Rng) -> Lineup {
         &starters
             .iter()
             .filter_map(|id| {
-                club.players
+                available
                     .iter()
                     .find(|p| p.id == *id)
                     .map(|p| p.overall as f64)
             })
             .collect::<Vec<_>>(),
     );
+
+    // Bei Unterbesetzung (< 11 verfügbare Spieler) sinkt die effektive Mannschaftsstärke spürbar.
+    let shortfall_factor = if starters.len() < 11 {
+        (starters.len() as f64 / 11.0).clamp(0.55, 1.0)
+    } else {
+        1.0
+    };
 
     let gk_rating = if gk_players.is_empty() {
         (all_avg * 0.65).max(30.0)
@@ -217,17 +231,18 @@ pub fn select_lineup(club: &Club, rng: &mut Rng) -> Lineup {
         gk_players[0].overall as f64
     };
     let avg_or = |v: &[&Player]| -> f64 {
-        if v.is_empty() {
-            all_avg
+        let base = if v.is_empty() {
+            all_avg * 0.85
         } else {
             v.iter().map(|p| p.overall as f64).sum::<f64>() / v.len() as f64
-        }
+        };
+        (base * shortfall_factor).max(30.0)
     };
 
     Lineup {
         starters,
         ratings: LineupRatings {
-            gk: gk_rating,
+            gk: (gk_rating * shortfall_factor).max(30.0),
             def: avg_or(&def_players),
             mid: avg_or(&mid_players),
             att: avg_or(&att_players),
@@ -283,36 +298,14 @@ fn gen_discipline(
         return sent_off;
     }
 
-    // 1. Seltene glatte Rote Karte zuerst ziehen, damit danach keine Karte nach dieser Minute fällt.
-    let p_straight_red = (0.052 + 0.0008 * defensive_pressure).clamp(0.025, 0.09);
-    if rng.chance(p_straight_red) {
-        let minute = rng.range(10, 89) as u8;
-        if let Some(p) = pick_from_starters(
-            starters,
-            None,
-            &sent_off,
-            minute,
-            [0.2, 3.2, 3.0, 1.4],
-            0,
-            |_| 1.0,
-            rng,
-        ) {
-            sent_off.insert(p.id, minute);
-            out.push(Event {
-                minute,
-                club_id,
-                kind: EventKind::RedCard { player: p.id },
-            });
-        }
-    }
-
-    // 2. Gelbe Karten chronologisch ziehen; 2. Gelbe für denselben Spieler -> Gelb-Rot.
+    // 1. Gelbe Karten chronologisch ziehen; 2. Gelbe für denselben Spieler -> Gelb-Rot.
     let yellow_lambda = (1.82 + 0.014 * defensive_pressure).clamp(1.2, 2.45);
     let n_yellows = rng.poisson(yellow_lambda).min(6) as usize;
     let mut minutes: Vec<u8> = (0..n_yellows).map(|_| rng.range(4, 92) as u8).collect();
     minutes.sort_unstable();
 
     let mut yellow_counts: HashMap<PlayerId, u8> = HashMap::new();
+    let mut latest_yellow: HashMap<PlayerId, u8> = HashMap::new();
     for minute in minutes {
         let Some(p) = pick_from_starters(
             starters,
@@ -336,6 +329,7 @@ fn gen_discipline(
 
         let count = yellow_counts.entry(p.id).or_insert(0);
         *count += 1;
+        latest_yellow.insert(p.id, minute);
         out.push(Event {
             minute,
             club_id,
@@ -351,7 +345,184 @@ fn gen_discipline(
         }
     }
 
+    // 2. Seltene glatte Rote Karte nur für noch nicht vom Platz gestellte Spieler
+    //    (stets nach einer eventuellen früheren Gelben Karte -> nie doppelte Rote Karte).
+    let p_straight_red = (0.052 + 0.0008 * defensive_pressure).clamp(0.025, 0.09);
+    if rng.chance(p_straight_red) {
+        let cands: Vec<&Player> = starters
+            .iter()
+            .copied()
+            .filter(|p| !sent_off.contains_key(&p.id))
+            .filter(|p| latest_yellow.get(&p.id).copied().unwrap_or(0) < 88)
+            .collect();
+        if !cands.is_empty() {
+            let weights: Vec<f64> = cands
+                .iter()
+                .map(|p| match p.position {
+                    Position::GK => 0.2,
+                    Position::DF => 3.2,
+                    Position::MF => 3.0,
+                    Position::FW => 1.4,
+                })
+                .collect();
+            if let Some(idx) = rng.weighted_index(&weights) {
+                let p = cands[idx];
+                let min_start = latest_yellow
+                    .get(&p.id)
+                    .map_or(10, |&m| m.saturating_add(1).max(10));
+                if min_start <= 89 {
+                    let minute = rng.range(min_start as i32, 89) as u8;
+                    sent_off.insert(p.id, minute);
+                    out.push(Event {
+                        minute,
+                        club_id,
+                        kind: EventKind::RedCard { player: p.id },
+                    });
+                }
+            }
+        }
+    }
+
     sent_off
+}
+
+/// Deterministische Sperrdauer bei glatter Roter Karte (~70 % 2 Spiele, ~30 % 3 Spiele).
+pub fn roll_red_card_duration(rng: &mut Rng) -> u8 {
+    if rng.chance(0.70) {
+        2
+    } else {
+        3
+    }
+}
+
+/// Deterministische Verletzungsdauer (1–6 Spiele) mit realistischer Verteilung.
+pub fn roll_injury_duration(rng: &mut Rng) -> u8 {
+    let r = rng.f64();
+    if r < 0.25 {
+        1
+    } else if r < 0.53 {
+        2
+    } else if r < 0.73 {
+        3
+    } else if r < 0.86 {
+        4
+    } else if r < 0.94 {
+        5
+    } else {
+        6
+    }
+}
+
+/// Plausible Verletzungsbezeichnung passend zur Ausfalldauer.
+pub fn pick_injury_kind(matches_out: u8, rng: &mut Rng) -> &'static str {
+    let pool: &[&str] = match matches_out {
+        0..=2 => &["Oberschenkelzerrung", "Bänderdehnung", "Muskelverletzung"],
+        3..=4 => &[
+            "Muskelverletzung",
+            "Sprunggelenkverletzung",
+            "Bänderdehnung",
+        ],
+        _ => &[
+            "Sprunggelenkverletzung",
+            "Knieverletzung",
+            "Muskelverletzung",
+        ],
+    };
+    pool[rng.range(0, pool.len() as i32 - 1) as usize]
+}
+
+/// Erzeugt realistische Spielverletzungen (~0,14 pro Team/Spiel).
+/// Berücksichtigt bereits erfolgte Platzverweise und Gelbe Karten, damit ein verletzter Spieler
+/// ab seiner Verletzungsminute keine weiteren Ereignisse im selben Spiel hat.
+fn gen_injuries(
+    club_id: ClubId,
+    starters: &[&Player],
+    sent_off: &HashMap<PlayerId, u8>,
+    existing_events: &[Event],
+    rng: &mut Rng,
+    out: &mut Vec<Event>,
+) -> HashMap<PlayerId, u8> {
+    let mut injured: HashMap<PlayerId, u8> = HashMap::new();
+    if starters.is_empty() {
+        return injured;
+    }
+
+    let mut latest_card_min: HashMap<PlayerId, u8> = HashMap::new();
+    for e in existing_events {
+        if e.club_id == club_id {
+            if let EventKind::YellowCard { player } = &e.kind {
+                latest_card_min
+                    .entry(*player)
+                    .and_modify(|m| *m = (*m).max(e.minute))
+                    .or_insert(e.minute);
+            }
+        }
+    }
+
+    // ~13,5 % für 1. Verletzung, ~1,5 % für seltene 2. Verletzung -> ~0,14 pro Team/Spiel.
+    let chances = [0.135f64, 0.015f64];
+    for p_inj in chances {
+        if !rng.chance(p_inj) {
+            break;
+        }
+        let cands: Vec<&Player> = starters
+            .iter()
+            .copied()
+            .filter(|p| !sent_off.contains_key(&p.id) && !injured.contains_key(&p.id))
+            .filter(|p| latest_card_min.get(&p.id).copied().unwrap_or(0) < 88)
+            .collect();
+        if cands.is_empty() {
+            break;
+        }
+        let weights: Vec<f64> = cands
+            .iter()
+            .map(|p| match p.position {
+                Position::GK => 0.35,
+                Position::DF => 1.15,
+                Position::MF => 1.25,
+                Position::FW => 1.10,
+            })
+            .collect();
+        let Some(idx) = rng.weighted_index(&weights) else {
+            break;
+        };
+        let p = cands[idx];
+        let min_start = latest_card_min
+            .get(&p.id)
+            .map_or(8, |&m| m.saturating_add(1).max(8));
+        if min_start > 89 {
+            continue;
+        }
+        let minute = rng.range(min_start as i32, 89) as u8;
+        let matches_out = roll_injury_duration(rng);
+        let injury_kind = pick_injury_kind(matches_out, rng).to_string();
+        injured.insert(p.id, minute);
+        out.push(Event {
+            minute,
+            club_id,
+            kind: EventKind::Injury {
+                player: p.id,
+                injury_kind: Some(injury_kind),
+                matches_out: Some(matches_out),
+            },
+        });
+    }
+
+    injured
+}
+
+fn merge_unavailable(
+    sent_off: &HashMap<PlayerId, u8>,
+    injured: &HashMap<PlayerId, u8>,
+) -> HashMap<PlayerId, u8> {
+    let mut merged = sent_off.clone();
+    for (&pid, &min) in injured {
+        merged
+            .entry(pid)
+            .and_modify(|m| *m = (*m).min(min))
+            .or_insert(min);
+    }
+    merged
 }
 
 fn man_down_fraction(sent_off: &HashMap<PlayerId, u8>) -> f64 {
@@ -586,9 +757,32 @@ pub fn simulate_match_with_options(
 
     let mut events = Vec::new();
 
-    // 1. Disziplin (Karten) zuerst bestimmen -> Unterzahl dämpft Chancen und sperrt Spieler für Restzeit.
+    // 1. Disziplin (Karten) und Verletzungen bestimmen -> Unterzahl dämpft Chancen,
+    //    vom Platz gestellte oder verletzte Spieler erhalten danach keine Ereignisse mehr.
     let h_sent_off = gen_discipline(home.id, &h_starters, a_off - h_def, rng, &mut events);
     let a_sent_off = gen_discipline(away.id, &a_starters, h_off - a_def, rng, &mut events);
+
+    let mut injury_events = Vec::new();
+    let h_injured = gen_injuries(
+        home.id,
+        &h_starters,
+        &h_sent_off,
+        &events,
+        rng,
+        &mut injury_events,
+    );
+    let a_injured = gen_injuries(
+        away.id,
+        &a_starters,
+        &a_sent_off,
+        &events,
+        rng,
+        &mut injury_events,
+    );
+    events.extend(injury_events);
+
+    let h_unavailable = merge_unavailable(&h_sent_off, &h_injured);
+    let a_unavailable = merge_unavailable(&a_sent_off, &a_injured);
 
     let h_man_down = man_down_fraction(&h_sent_off);
     let a_man_down = man_down_fraction(&a_sent_off);
@@ -628,14 +822,14 @@ pub fn simulate_match_with_options(
         }
     }
 
-    // 4. Torereignisse (Schütze, Vorlage, Elfmeter, Eigentor) mit Minuten und Platzverweis-Schutz.
+    // 4. Torereignisse (Schütze, Vorlage, Elfmeter, Eigentor) mit Minuten- und Ausfallschutz.
     gen_goals(
         home.id,
         &h_starters,
-        &h_sent_off,
+        &h_unavailable,
         away.id,
         &a_starters,
-        &a_sent_off,
+        &a_unavailable,
         hg,
         rng,
         &mut events,
@@ -643,10 +837,10 @@ pub fn simulate_match_with_options(
     gen_goals(
         away.id,
         &a_starters,
-        &a_sent_off,
+        &a_unavailable,
         home.id,
         &h_starters,
-        &h_sent_off,
+        &h_unavailable,
         ag,
         rng,
         &mut events,
@@ -689,8 +883,20 @@ pub fn simulate_match_with_options(
     }
 
     // 7. Spieler-Statistik-Deltas akkumulieren (Einsätze, Tore, Vorlagen, Karten, Zweikämpfe).
-    let h_duels = distribute_duels(&h_starters, &h_sent_off, total_duels, home_duels_won, rng);
-    let a_duels = distribute_duels(&a_starters, &a_sent_off, total_duels, away_duels_won, rng);
+    let h_duels = distribute_duels(
+        &h_starters,
+        &h_unavailable,
+        total_duels,
+        home_duels_won,
+        rng,
+    );
+    let a_duels = distribute_duels(
+        &a_starters,
+        &a_unavailable,
+        total_duels,
+        away_duels_won,
+        rng,
+    );
 
     let mut delta_map: HashMap<(ClubId, PlayerId), PlayerStats> = HashMap::new();
     for p in &h_starters {

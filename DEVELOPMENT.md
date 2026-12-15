@@ -342,11 +342,13 @@ Alle Typen in `crates/sim-core/src/model.rs` (serde-serialisierbar). Aliase: `Cl
 | Typ | Felder / Bedeutung |
 |---|---|
 | `Position` | `GK`, `DF`, `MF`, `FW` |
-| `Player` | `id`, `name`, `position`, `age`, `birth_date?`, `api_id?` (TheSportsDB-`idPlayer`; generierte Spieler: `None`), `overall` (1–99), `market_value` (€), `stats` (`PlayerStats`, `#[serde(default)]`, nur serialisiert wenn nicht leer) |
+| `Player` | `id`, `name`, `position`, `age`, `birth_date?`, `api_id?` (TheSportsDB-`idPlayer`; generierte Spieler: `None`), `overall` (1–99), `market_value` (€), `stats` (`PlayerStats`, `#[serde(default)]`, nur serialisiert wenn nicht leer), `suspension?` (`Option<SuspensionStatus>`, `#[serde(default)]`), `injury?` (`Option<InjuryStatus>`, `#[serde(default)]`), `league_yellow_cards` (`u16`, `#[serde(default)]`) |
+| `SuspensionStatus` / `SuspensionReason` | Aktive Spielsperre: `reason` (`red_card` \| `second_yellow` \| `yellow_accumulation`) und `matches_remaining: u8` |
+| `InjuryStatus` | Aktive Verletzung: `kind` (z. B. „Muskelverletzung“, „Bänderdehnung“, „Knieverletzung“) und `matches_remaining: u8` |
 | `PlayerStats` | Akkumulierte Saisonstatistiken je Spieler: `appearances`, `goals`, `assists`, `yellow_cards`, `red_cards`, `duels_won`, `duels_total` |
 | `Club` | `id`, `name`, `short`, `league_id` (`"extern"` bei CL-Externen, sonst Herkunftsliga), `strength` (Grundstärke; Simulation nutzt den Kader), `budget` (€), `players` |
 | `Event` | `minute` (0–130), `club_id` (zugeordneter Verein; bei Eigentor der Verein des Spielers), `kind` (flatten) |
-| `EventKind` (`type` snake_case) | `goal{scorer, assist?, penalty, own_goal}`, `yellow_card{player}`, `red_card{player}`, `substitution{player_out, player_in}`, `injury{player}`, `penalty_missed{player}` |
+| `EventKind` (`type` snake_case) | `goal{scorer, assist?, penalty, own_goal}`, `yellow_card{player}`, `red_card{player}`, `substitution{player_out, player_in}`, `injury{player, injury_kind?, matches_out?}`, `penalty_missed{player}` |
 | `MatchStats` | Kompakte Spielstatistiken für simulierte Partien: `home_chances`, `away_chances`, `home_duels_won`, `away_duels_won`, `home_yellow_cards`, `away_yellow_cards`, `home_red_cards`, `away_red_cards` |
 | `Match` | `id`, `league_id` (auch Wettbewerbs-ID), `matchday` (Liga: Spieltag; Pokal: Rundennummer), `home`, `away`, `status` (`scheduled`/`played`), `home_goals`, `away_goals`, `events`, `manual` (Ticker vs. Simulation), `date?`, `step` (Kalenderschritt, 1-basiert), `winner?` (K.o.-Sieger), `stats?` (`Option<MatchStats>`, `#[serde(default)]`) |
 | `League` | `id`, `name`, `country`, `tier`, `season`, `clubs`, `fixtures`, `matchday_count` |
@@ -427,17 +429,24 @@ Wichtige Zusammenhänge:
 
 ### 5.2 Simulation (`sim.rs`)
 
-* **Aufstellung & Mannschaftsteile (`select_lineup`):** Wählt je Spiel eine plausible Startelf (1 TW, 4 ABW, 3–4 MF,
-  2–3 ST; 4-4-2 bzw. 4-3-3) aus dem Kader anhand von `Player.overall` mit leichter Tagesform-/Rotationsvarianz
-  (robuster Fallback für dünne Kader inkl. 0–1 TW). Daraus entstehen die vier Teil-Ratings `gk`, `def`, `mid`, `att`.
+* **Aufstellung & Mannschaftsteile (`select_lineup` / `select_starting_xi`):** Wählt je Spiel eine plausible Startelf (1 TW, 4 ABW, 3–4 MF,
+  2–3 ST; 4-4-2 bzw. 4-3-3) ausschließlich aus **verfügbaren** Spielern (gesperrte und verletzte Spieler werden konsequent ausgeschlossen) anhand von `Player.overall` mit leichter Tagesform-/Rotationsvarianz
+  (robuster Fallback für dünne Kader inkl. 0–1 TW oder `< 11` verfügbare Spieler ohne Panic). Daraus entstehen die vier Teil-Ratings `gk`, `def`, `mid`, `att`; fehlt ein Leistungsträger, sinkt das jeweilige Teil-Rating spürbar.
 * **Stärke, Heimvorteil & Zufall (`simulate_match_with_options`):** Moderater Heimvorteil (`+3.0` Stärkepunkte; `0.0`
   bei neutralen Pokalfinals mit `survivors == 1`) plus glockenförmige Tagesform (`Rng::standard_normal` via
   deterministischer Irwin-Hall-Approximation, Std `5.2`), sodass Favoriten klar häufiger gewinnen, Underdogs bei
   ~15 Stärke-Differenz aber weiterhin ~12–15 % Überraschungssiege erzielen.
-* **Disziplin & Unterzahl (`gen_discipline`):** Gelbe Karten (~1,8/Team, leicht korreliert mit Defensivdruck),
+* **Disziplin, Verletzungen & Unterzahl (`gen_discipline`, `gen_injuries`):** Gelbe Karten (~1,8/Team, leicht korreliert mit Defensivdruck),
   Gelb-Rot (2. Gelbe für denselben Spieler -> zusätzliche Rote Karte in derselben Minute) und seltene glatte Rote
-  Karten (~0,094/Team gesamt). Nach einem Platzverweis erhält der Spieler keine weiteren Ereignisse mehr, und die
-  Unterzahl dämpft die Torchancen des eigenen Teams (und stärkt den Gegner) proportional zur verbleibenden Spielzeit.
+  Karten (~0,094/Team gesamt). Verletzungen treten in simulierten Spielen mit ~0,14 pro Team/Spiel auf und werden als `EventKind::Injury` mit Minute, Bezeichnung und Dauer (1–6 Spiele) protokolliert. Nach einem Platzverweis oder einer Verletzung erhält der Spieler keine weiteren Ereignisse mehr im selben Spiel; die
+  Unterzahl nach Rot dämpft die Torchancen des eigenen Teams (und stärkt den Gegner) proportional zur verbleibenden Spielzeit.
+* **Sperren- & Verletzungsregeln (`state.rs::apply_match_consequences`):**
+  * **Glatte Rote Karte (`red_card`):** 2–3 Spiele Sperre (deterministisch per RNG: ~70 % 2 Spiele, ~30 % 3 Spiele), gültig in allen Wettbewerben.
+  * **Gelb-Rote Karte (`second_yellow`):** 2 Gelbe Karten im selben Spiel → 1 Spiel Sperre; zählt **nicht** zur Liga-Gelb-Akkumulation.
+  * **5. Gelbe Karte (`yellow_accumulation`):** Nur einzelne Gelbe Karten im **Ligabetrieb** (`Loc::League`) erhöhen `Player.league_yellow_cards` (Pokal-/CL-Gelbe zählen nicht für die Ligasperre). Bei der 5., 10., 15., … Liga-Gelben erhält der Spieler 1 Spiel Sperre.
+  * **Abbau & Heilung:** Pro abgeschlossenem Spiel des Vereins (über alle Wettbewerbe im Kalender) sinkt `matches_remaining` bestehender Sperren und Verletzungen um 1 (bei 0 → `None`). Erst danach werden neue Sperren/Verletzungen aus dem gerade abgeschlossenen Spiel verbucht.
+  * **Live-Ticker-Konsistenz:** Karten und Verletzungen aus manuell getickerten Spielen (`submit_match_ext`) werden erst beim Abschluss des Spieltags (`finish_matchday`) **genau einmal** wirksam (keine Doppelzählung; vor dem Speichern entfernte Ereignisse hinterlassen keine Geister-Ausfälle). Bei Live-Ticker-Verletzungen sind Ausfalldauern optional wählbar (Auto / 1 / 2 / 4 / 6 Spiele); fehlende Dauer/Bezeichnung wird deterministisch aufgelöst.
+  * **Save-Kompatibilität:** Alle neuen Felder auf `Player` und `EventKind::Injury` tragen `#[serde(default)]`, sodass bestehende `schema_version: 1`-Spielstände weiterhin rückwärtskompatibel laden.
 * **Torchancen, Tore & Zweikämpfe:** Torchancen (~10,8/Team im Schnitt) entstehen aus `att + mid` vs. gegnerischem
   `def + mid` + Tagesform + Unterzahl; Tore (~2,77/Spiel) entstehen per Chancenverwertung (`att` vs. gegnerischem
   `gk + def`), sodass stets `chances >= goals` gilt. Jedes Tor wird als `MatchEvent` mit Minute (1–94), Torschütze
@@ -455,7 +464,7 @@ Validierung: Spiel existiert, noch `scheduled`, `match.step == current_matchday`
 zu Heim/Auswärts; alle referenzierten Spieler gehören zum Verein (Torschütze, Vorlagengeber ≠ Schütze, bei Eigentor
 keine Vorlage, Wechsel mit zwei verschiedenen Spielern). Dann: Ereignisse nach Minute sortieren, Spielstand aus Toren
 berechnen, `manual = true`, bei K.o.-Spielen Sieger bestimmen (Remis ohne `winner_id` → gewichteter Zufall).
-Karten/Verletzungen/Wechsel sind **reine Daten** ohne Einfluss auf Folgespiele.
+Karten und Verletzungen aus dem Live-Ticker werden beim Abschluss des Spieltags (`finish_matchday`) genau einmal als Sperren bzw. Verletzungen wirksam; fehlende Verletzungsdauer/-art wird bei `submit_match_ext` deterministisch ergänzt.
 
 ### 5.4 Kalender und Schritte (`competition::build_calendar`)
 
@@ -553,7 +562,7 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 | Thema | Stand |
 |---|---|
 | **Saisonwechsel** | Fehlt: Auf-/Abstieg, neue Saison mit neuen Teilnehmern, Alterung, Vertragslaufzeiten. „Neue Saison“ startet derzeit nur den Setup-Screen und eine frische 2025/26-Saison. |
-| **Aufstellung / Sperren** | Fehlt: Aufstellungen, Formationen; Karten/Verletzungen/Wechsel aus dem Ticker haben keinen Einfluss auf spätere Spiele (keine Sperren, keine Ausfälle). |
+| **Aufstellung / Sperren** | Sperren & Verletzungen umgesetzt (glatte Rote 2–3 Sp., Gelb-Rot 1 Sp., 5./10./15. Liga-Gelbe 1 Sp., Verletzungen aus Simulation & Live-Ticker, automatischer Ausschluss aus der Startelf + Abbau/Heilung je Vereinsspiel, UI-Badges in Kader/Ticker/Spielbericht/Transfers). Manuelle Aufstellungs-/Formationswahl fehlt noch. |
 | **Speichern auf Platte** | Umgesetzt: versioniertes `SaveFile` (`schema_version: 1`), Auto-Save + benannte Slots (Tauri App-Data-Verzeichnis atomar bzw. PWA IndexedDB) sowie `.json`-Export/-Import im Spielstand-Modal. |
 | **Pokal-Hin-/Rückspiele** | Pokale und CL-K.o. sind Einzelspiele; echte Zwei-Spiele-Duelle (Auswärtstorregel/Elfmeter) fehlen. Keine Qualifikationsrunden/Amateurklubs; Auslosung zufällig statt realer Paarungen. |
 | **Pokal-Torschützen** | Torschützenliste gibt es nur je Liga; Pokal-/CL-Torschützen fehlen. |

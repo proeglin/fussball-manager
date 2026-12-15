@@ -31,9 +31,24 @@ export interface PlayerStats {
   duels_total: number;
 }
 
+export type SuspensionReason = "red_card" | "second_yellow" | "yellow_accumulation";
+
+export interface SuspensionStatus {
+  reason: SuspensionReason;
+  matches_remaining: number;
+}
+
+export interface InjuryStatus {
+  kind: string;
+  matches_remaining: number;
+}
+
 export interface Player {
   id: number; name: string; position: Position; age: number; birth_date?: string | null; api_id?: string | null; overall: number; market_value: number;
   stats?: PlayerStats;
+  suspension?: SuspensionStatus | null;
+  injury?: InjuryStatus | null;
+  league_yellow_cards?: number;
 }
 export interface MarketEntry extends Player { club_id: number; club_name: string; league_id: string }
 
@@ -42,7 +57,7 @@ export type EventKind =
   | { type: "yellow_card"; player: number }
   | { type: "red_card"; player: number }
   | { type: "substitution"; player_out: number; player_in: number }
-  | { type: "injury"; player: number }
+  | { type: "injury"; player: number; injury_kind?: string | null; matches_out?: number | null }
   | { type: "penalty_missed"; player: number };
 export type MatchEvent = { minute: number; club_id: number } & EventKind;
 

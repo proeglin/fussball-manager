@@ -6,7 +6,7 @@ use crate::rng::Rng;
 use crate::sim;
 use crate::transfer::TransferRecord;
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct GameState {
@@ -306,6 +306,143 @@ impl GameState {
         }
     }
 
+    /// Baut bestehende Sperren und Verletzungen eines Vereins nach einem absolvierten Spiel um 1 ab.
+    fn decay_club_absences(&mut self, club_id: ClubId) {
+        if let Some(club) = self.find_club_mut(club_id) {
+            for p in &mut club.players {
+                if let Some(s) = &mut p.suspension {
+                    s.matches_remaining = s.matches_remaining.saturating_sub(1);
+                    if s.matches_remaining == 0 {
+                        p.suspension = None;
+                    }
+                }
+                if let Some(inj) = &mut p.injury {
+                    inj.matches_remaining = inj.matches_remaining.saturating_sub(1);
+                    if inj.matches_remaining == 0 {
+                        p.injury = None;
+                    }
+                }
+            }
+        }
+    }
+
+    /// Verarbeitet Karten und Verletzungen eines abgeschlossenen Spiels genau einmal:
+    /// zuerst werden bestehende Ausfälle beider Vereine um 1 Spiel abgebaut, danach die neuen
+    /// Sperren und Verletzungen aus diesem Spiel gesetzt.
+    fn apply_match_consequences(
+        &mut self,
+        home: ClubId,
+        away: ClubId,
+        is_league: bool,
+        events: &[Event],
+    ) {
+        self.decay_club_absences(home);
+        self.decay_club_absences(away);
+
+        let mut yellows: BTreeMap<(ClubId, PlayerId), u8> = BTreeMap::new();
+        let mut reds: BTreeMap<(ClubId, PlayerId), u8> = BTreeMap::new();
+        let mut carded: BTreeSet<(ClubId, PlayerId)> = BTreeSet::new();
+        let mut injuries: Vec<(ClubId, PlayerId, Option<String>, Option<u8>)> = Vec::new();
+
+        for e in events {
+            match &e.kind {
+                EventKind::YellowCard { player } => {
+                    *yellows.entry((e.club_id, *player)).or_insert(0) += 1;
+                    carded.insert((e.club_id, *player));
+                }
+                EventKind::RedCard { player } => {
+                    *reds.entry((e.club_id, *player)).or_insert(0) += 1;
+                    carded.insert((e.club_id, *player));
+                }
+                EventKind::Injury {
+                    player,
+                    injury_kind,
+                    matches_out,
+                } => {
+                    injuries.push((e.club_id, *player, injury_kind.clone(), *matches_out));
+                }
+                _ => {}
+            }
+        }
+
+        for (cid, pid) in carded {
+            let y = yellows.get(&(cid, pid)).copied().unwrap_or(0);
+            let r = reds.get(&(cid, pid)).copied().unwrap_or(0);
+            let red_duration = if y < 2 && r >= 1 {
+                Some(sim::roll_red_card_duration(&mut self.rng))
+            } else {
+                None
+            };
+
+            if let Some(club) = self.find_club_mut(cid) {
+                if let Some(player) = club.players.iter_mut().find(|p| p.id == pid) {
+                    let new_susp = if y >= 2 {
+                        // Gelb-Rot: 1 Spiel Sperre, zählt nicht zur Liga-Gelb-Akkumulation.
+                        Some(SuspensionStatus {
+                            reason: SuspensionReason::SecondYellow,
+                            matches_remaining: 1,
+                        })
+                    } else if let Some(dur) = red_duration {
+                        // Glatte Rote Karte: 2–3 Spiele Sperre; eine einzelne Gelbe davor zählt in der Liga mit.
+                        if y == 1 && is_league {
+                            player.league_yellow_cards =
+                                player.league_yellow_cards.saturating_add(1);
+                        }
+                        Some(SuspensionStatus {
+                            reason: SuspensionReason::RedCard,
+                            matches_remaining: dur,
+                        })
+                    } else if y == 1 && is_league {
+                        player.league_yellow_cards = player.league_yellow_cards.saturating_add(1);
+                        if player.league_yellow_cards % 5 == 0 {
+                            Some(SuspensionStatus {
+                                reason: SuspensionReason::YellowAccumulation,
+                                matches_remaining: 1,
+                            })
+                        } else {
+                            None
+                        }
+                    } else {
+                        None
+                    };
+
+                    if let Some(susp) = new_susp {
+                        let replace = player
+                            .suspension
+                            .as_ref()
+                            .map_or(true, |cur| susp.matches_remaining >= cur.matches_remaining);
+                        if replace {
+                            player.suspension = Some(susp);
+                        }
+                    }
+                }
+            }
+        }
+
+        for (cid, pid, injury_kind, matches_out) in injuries {
+            let duration = matches_out
+                .unwrap_or_else(|| sim::roll_injury_duration(&mut self.rng))
+                .clamp(1, 20);
+            let kind = injury_kind
+                .filter(|s| !s.trim().is_empty())
+                .unwrap_or_else(|| sim::pick_injury_kind(duration, &mut self.rng).to_string());
+            if let Some(club) = self.find_club_mut(cid) {
+                if let Some(player) = club.players.iter_mut().find(|p| p.id == pid) {
+                    let replace = player
+                        .injury
+                        .as_ref()
+                        .map_or(true, |cur| duration >= cur.matches_remaining);
+                    if replace {
+                        player.injury = Some(InjuryStatus {
+                            kind,
+                            matches_remaining: duration,
+                        });
+                    }
+                }
+            }
+        }
+    }
+
     /// Sieger eines K.o.-Spiels; bei Remis entscheidet der Zufall gewichtet nach Vereinsstärke
     /// (Verlängerung/Elfmeterschießen), außer `forced` ist angegeben.
     fn decide_winner(
@@ -381,8 +518,12 @@ impl GameState {
                 }
                 EventKind::YellowCard { player }
                 | EventKind::RedCard { player }
-                | EventKind::Injury { player }
                 | EventKind::PenaltyMissed { player } => on_club(player),
+                EventKind::Injury {
+                    player,
+                    matches_out,
+                    ..
+                } => on_club(player) && matches_out.map_or(true, |m| (1..=20).contains(&m)),
                 EventKind::Substitution {
                     player_out,
                     player_in,
@@ -415,7 +556,7 @@ impl GameState {
                 }
                 EventKind::YellowCard { player }
                 | EventKind::RedCard { player }
-                | EventKind::Injury { player }
+                | EventKind::Injury { player, .. }
                 | EventKind::PenaltyMissed { player } => vec![*player],
                 EventKind::Substitution {
                     player_out,
@@ -435,6 +576,25 @@ impl GameState {
             .collect();
         delta_list.sort_by_key(|(cid, pid, _)| (*cid, *pid));
 
+        // Fehlende Verletzungsdauer/-art bei Live-Ticker-Verletzungen deterministisch auflösen,
+        // damit Spielbericht und Spieltagsabschluss konsistent sind.
+        for e in &mut events {
+            if let EventKind::Injury {
+                injury_kind,
+                matches_out,
+                ..
+            } = &mut e.kind
+            {
+                let duration = matches_out
+                    .unwrap_or_else(|| sim::roll_injury_duration(&mut self.rng))
+                    .clamp(1, 20);
+                *matches_out = Some(duration);
+                if injury_kind.as_deref().map_or(true, |s| s.trim().is_empty()) {
+                    *injury_kind = Some(sim::pick_injury_kind(duration, &mut self.rng).to_string());
+                }
+            }
+        }
+
         let m = self.fixture_mut(loc);
         m.events = events;
         m.home_goals = hg;
@@ -453,18 +613,27 @@ impl GameState {
             return Err("Saison ist beendet".into());
         }
         let day = self.current_matchday;
+        let mut all_day_locs: Vec<Loc> = Vec::new();
         let mut pending: Vec<Loc> = Vec::new();
         for (li, l) in self.leagues.iter().enumerate() {
             for (mi, m) in l.fixtures.iter().enumerate() {
-                if m.step == day && m.status == MatchStatus::Scheduled {
-                    pending.push(Loc::League(li, mi));
+                if m.step == day {
+                    let loc = Loc::League(li, mi);
+                    all_day_locs.push(loc);
+                    if m.status == MatchStatus::Scheduled {
+                        pending.push(loc);
+                    }
                 }
             }
         }
         for (ci, c) in self.competitions.iter().enumerate() {
             for (mi, m) in c.fixtures.iter().enumerate() {
-                if m.step == day && m.status == MatchStatus::Scheduled {
-                    pending.push(Loc::Comp(ci, mi));
+                if m.step == day {
+                    let loc = Loc::Comp(ci, mi);
+                    all_day_locs.push(loc);
+                    if m.status == MatchStatus::Scheduled {
+                        pending.push(loc);
+                    }
                 }
             }
         }
@@ -507,6 +676,25 @@ impl GameState {
             m.stats = Some(outcome.stats);
             self.apply_player_deltas(&outcome.player_deltas);
         }
+
+        // Sperren & Verletzungen für alle Spiele des abgeschlossenen Spieltags (simuliert + Live-Ticker)
+        // genau einmal abbauen und neu verbuchen.
+        for loc in all_day_locs {
+            let is_league = matches!(loc, Loc::League(..));
+            let (hid, aid, events, played) = {
+                let m = self.fixture(loc);
+                (
+                    m.home,
+                    m.away,
+                    m.events.clone(),
+                    m.status == MatchStatus::Played,
+                )
+            };
+            if played {
+                self.apply_match_consequences(hid, aid, is_league, &events);
+            }
+        }
+
         self.current_matchday += 1;
         self.advance_competitions();
         Ok(FinishSummary {

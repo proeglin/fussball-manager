@@ -29,6 +29,9 @@ fn make_club(id: ClubId, name: &str, overall: u8) -> Club {
                 overall: rating,
                 market_value: 1_000_000,
                 stats: PlayerStats::default(),
+                suspension: None,
+                injury: None,
+                league_yellow_cards: 0,
             });
         }
     }
@@ -60,14 +63,37 @@ fn assert_event_invariants(outcome: &sim_core::sim::MatchOutcome) {
         "home_duel_pct out of range: {home_duel_pct:.1}%"
     );
 
-    // Platzverweis-Minuten sammeln (früheste Rote Karte je Spieler)
+    // Platzverweis- und Verletzungsminuten sammeln (früheste Minute je Spieler)
     let mut red_minute: HashMap<PlayerId, u8> = HashMap::new();
+    let mut injury_minute: HashMap<PlayerId, u8> = HashMap::new();
     for e in &outcome.events {
-        if let EventKind::RedCard { player } = &e.kind {
-            red_minute
-                .entry(*player)
-                .and_modify(|m| *m = (*m).min(e.minute))
-                .or_insert(e.minute);
+        match &e.kind {
+            EventKind::RedCard { player } => {
+                red_minute
+                    .entry(*player)
+                    .and_modify(|m| *m = (*m).min(e.minute))
+                    .or_insert(e.minute);
+            }
+            EventKind::Injury {
+                player,
+                injury_kind,
+                matches_out,
+            } => {
+                assert!(
+                    injury_kind.as_deref().map_or(false, |s| !s.is_empty()),
+                    "Simulierte Verletzung braucht eine Bezeichnung"
+                );
+                assert!(
+                    matches_out.map_or(false, |d| (1..=6).contains(&d)),
+                    "Simulierte Verletzungsdauer außerhalb 1..=6: {:?}",
+                    matches_out
+                );
+                injury_minute
+                    .entry(*player)
+                    .and_modify(|m| *m = (*m).min(e.minute))
+                    .or_insert(e.minute);
+            }
+            _ => {}
         }
     }
 
@@ -91,6 +117,14 @@ fn assert_event_invariants(outcome: &sim_core::sim::MatchOutcome) {
                             rm
                         );
                     }
+                    if let Some(&im) = injury_minute.get(a) {
+                        assert!(
+                            e.minute < im,
+                            "Vorlage in Minute {} ab Verletzungsminute {}",
+                            e.minute,
+                            im
+                        );
+                    }
                 }
                 if let Some(&rm) = red_minute.get(scorer) {
                     assert!(
@@ -98,6 +132,14 @@ fn assert_event_invariants(outcome: &sim_core::sim::MatchOutcome) {
                         "Tor in Minute {} nach Roter Karte in Minute {}",
                         e.minute,
                         rm
+                    );
+                }
+                if let Some(&im) = injury_minute.get(scorer) {
+                    assert!(
+                        e.minute < im,
+                        "Tor in Minute {} ab Verletzungsminute {}",
+                        e.minute,
+                        im
                     );
                 }
             }
@@ -111,10 +153,26 @@ fn assert_event_invariants(outcome: &sim_core::sim::MatchOutcome) {
                         rm
                     );
                 }
+                if let Some(&im) = injury_minute.get(player) {
+                    assert!(
+                        e.minute < im,
+                        "Gelbe Karte in Minute {} ab Verletzungsminute {}",
+                        e.minute,
+                        im
+                    );
+                }
             }
             EventKind::RedCard { player } => {
                 let rm = red_minute[player];
                 assert_eq!(e.minute, rm, "Doppelte Rote Karte für Spieler {player}");
+                if let Some(&im) = injury_minute.get(player) {
+                    assert!(
+                        e.minute < im,
+                        "Rote Karte in Minute {} ab Verletzungsminute {}",
+                        e.minute,
+                        im
+                    );
+                }
             }
             _ => {}
         }

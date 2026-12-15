@@ -2,6 +2,13 @@
   import Logo from "../lib/Logo.svelte";
   import MatchReportModal from "../lib/MatchReportModal.svelte";
   import { api, type MatchEvent, type MatchView, type Overview, type Player, type Squad } from "../lib/api";
+  import {
+    injuryBadgeText,
+    injuryShortText,
+    isUnavailable,
+    suspensionBadgeText,
+    suspensionShortText,
+  } from "../lib/availability";
 
   let {
     overview,
@@ -34,9 +41,31 @@
   let p2 = $state<number | null>(null);
   let penalty = $state(false);
   let ownGoal = $state(false);
+  let injuryDuration = $state<number | null>(null);
+
+  const injuryDurationOptions: [number | null, string][] = [
+    [null, "Auto"],
+    [1, "1 Sp."],
+    [2, "2 Sp."],
+    [4, "4 Sp."],
+    [6, "6 Sp."],
+  ];
 
   const clubId = $derived(selected ? (side === "home" ? selected.home_id : selected.away_id) : 0);
-  const players = $derived<Player[]>(squads[clubId]?.players ?? []);
+  const players = $derived.by<Player[]>(() => {
+    const raw = squads[clubId]?.players ?? [];
+    return [...raw].sort((a, b) => Number(isUnavailable(a)) - Number(isUnavailable(b)) || b.overall - a.overall);
+  });
+  const homeAbsences = $derived<Player[]>(
+    selected ? (squads[selected.home_id]?.players ?? []).filter(isUnavailable) : [],
+  );
+  const awayAbsences = $derived<Player[]>(
+    selected ? (squads[selected.away_id]?.players ?? []).filter(isUnavailable) : [],
+  );
+  const optionLabel = (p: Player) => {
+    const tag = suspensionShortText(p) ?? injuryShortText(p);
+    return tag ? `${p.name} (${p.position}) — ${tag}` : `${p.name} (${p.position})`;
+  };
   const nameOf = (id: number) =>
     Object.values(squads).flatMap((s) => s.players).find((p) => p.id === id)?.name ?? `#${id}`;
   const score = $derived.by(() => {
@@ -61,6 +90,7 @@
     leagueId;
     overview.current_matchday;
     selected = null;
+    squads = {};
     load();
   });
 
@@ -73,8 +103,9 @@
     events = [];
     message = error = "";
     p1 = p2 = null;
+    injuryDuration = null;
     winnerId = null;
-    for (const id of [m.home_id, m.away_id]) squads[id] ??= await api.squad(id);
+    for (const id of [m.home_id, m.away_id]) squads[id] = await api.squad(id);
   }
 
   function addEvent() {
@@ -86,6 +117,8 @@
     else if (type === "substitution") {
       if (p2 == null) return (error = "Einzuwechselnden Spieler wählen");
       e = { ...base, type, player_out: p1, player_in: p2 };
+    } else if (type === "injury") {
+      e = { ...base, type, player: p1, matches_out: injuryDuration ?? undefined };
     } else e = { ...base, type, player: p1 } as MatchEvent;
     events = [...events, e].sort((a, b) => a.minute - b.minute);
     p1 = p2 = null;
@@ -132,7 +165,7 @@
       case "substitution": return `Wechsel: ${nameOf(e.player_out)} → ${nameOf(e.player_in)}`;
       case "yellow_card": return `Gelbe Karte: ${nameOf(e.player)}`;
       case "red_card": return `Rote Karte: ${nameOf(e.player)}`;
-      case "injury": return `Verletzung: ${nameOf(e.player)}`;
+      case "injury": return `Verletzung: ${nameOf(e.player)} (${e.matches_out ? `${e.matches_out} Sp.` : "Auto"})`;
       case "penalty_missed": return `Elfmeter verschossen: ${nameOf(e.player)}`;
     }
   };
@@ -269,6 +302,67 @@
           </div>
         </div>
 
+        <div class="nv-subpanel space-y-2 p-3 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold uppercase tracking-wider text-nv-ash">Ausfälle</span>
+            <span class="nv-num text-nv-ash">
+              {homeAbsences.length + awayAbsences.length === 0
+                ? "Beide Teams komplett"
+                : `${homeAbsences.length + awayAbsences.length} gesamt`}
+            </span>
+          </div>
+          {#if homeAbsences.length > 0 || awayAbsences.length > 0}
+            <div class="grid gap-2.5 sm:grid-cols-2">
+              <div class="min-w-0 space-y-1">
+                <span class="block truncate font-bold text-nv-on-dark">{selected.home_name}</span>
+                {#if homeAbsences.length > 0}
+                  <div class="flex flex-wrap gap-1">
+                    {#each homeAbsences as p (p.id)}
+                      {@const susp = suspensionBadgeText(p)}
+                      {@const inj = injuryBadgeText(p)}
+                      {#if susp}
+                        <span class="nv-badge max-w-full whitespace-normal border border-nv-error bg-nv-error/20 text-left text-[11px] text-nv-on-dark">
+                          {p.name} · {susp}
+                        </span>
+                      {/if}
+                      {#if inj}
+                        <span class="nv-badge max-w-full whitespace-normal border border-nv-warning-bright bg-nv-warning-bright/15 text-left text-[11px] text-nv-warning-bright">
+                          {p.name} · {inj}
+                        </span>
+                      {/if}
+                    {/each}
+                  </div>
+                {:else}
+                  <span class="text-nv-ash">Keine Ausfälle</span>
+                {/if}
+              </div>
+              <div class="min-w-0 space-y-1">
+                <span class="block truncate font-bold text-nv-on-dark">{selected.away_name}</span>
+                {#if awayAbsences.length > 0}
+                  <div class="flex flex-wrap gap-1">
+                    {#each awayAbsences as p (p.id)}
+                      {@const susp = suspensionBadgeText(p)}
+                      {@const inj = injuryBadgeText(p)}
+                      {#if susp}
+                        <span class="nv-badge max-w-full whitespace-normal border border-nv-error bg-nv-error/20 text-left text-[11px] text-nv-on-dark">
+                          {p.name} · {susp}
+                        </span>
+                      {/if}
+                      {#if inj}
+                        <span class="nv-badge max-w-full whitespace-normal border border-nv-warning-bright bg-nv-warning-bright/15 text-left text-[11px] text-nv-warning-bright">
+                          {p.name} · {inj}
+                        </span>
+                      {/if}
+                    {/each}
+                  </div>
+                {:else}
+                  <span class="text-nv-ash">Keine Ausfälle</span>
+                {/if}
+              </div>
+            </div>
+          {/if}
+        </div>
+
         <div>
           <span class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-nv-ash">Minute</span>
           <div class="flex items-center gap-2">
@@ -318,7 +412,10 @@
             class="touch flex items-center justify-center gap-2 rounded-[2px] border px-3 py-2 text-sm font-bold transition-colors {side === 'home'
               ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
               : 'border-white/15 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'}"
-            onclick={() => (side = "home")}>
+            onclick={() => {
+              side = "home";
+              p1 = p2 = null;
+            }}>
             <Logo name={selected.home_name} size={18} />
             <span class="truncate">{selected.home_name}</span>
           </button>
@@ -327,7 +424,10 @@
             class="touch flex items-center justify-center gap-2 rounded-[2px] border px-3 py-2 text-sm font-bold transition-colors {side === 'away'
               ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
               : 'border-white/15 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'}"
-            onclick={() => (side = "away")}>
+            onclick={() => {
+              side = "away";
+              p1 = p2 = null;
+            }}>
             <Logo name={selected.away_name} size={18} />
             <span class="truncate">{selected.away_name}</span>
           </button>
@@ -352,12 +452,16 @@
         <div class="grid gap-2 sm:grid-cols-2">
           <select class="nv-field w-full" bind:value={p1} aria-label="Spieler">
             <option value={null}>{type === "goal" ? "Torschütze" : type === "substitution" ? "Raus" : "Spieler"}</option>
-            {#each players as p}<option value={p.id}>{p.name} ({p.position})</option>{/each}
+            {#each players as p (p.id)}
+              <option value={p.id} disabled={isUnavailable(p)}>{optionLabel(p)}</option>
+            {/each}
           </select>
           {#if (type === "goal" && !ownGoal) || type === "substitution"}
             <select class="nv-field w-full" bind:value={p2} aria-label="Zweiter Spieler">
               <option value={null}>{type === "goal" ? "Vorlage (optional)" : "Rein"}</option>
-              {#each players.filter((p) => p.id !== p1) as p}<option value={p.id}>{p.name} ({p.position})</option>{/each}
+              {#each players.filter((p) => p.id !== p1) as p (p.id)}
+                <option value={p.id} disabled={isUnavailable(p)}>{optionLabel(p)}</option>
+              {/each}
             </select>
           {/if}
         </div>
@@ -370,6 +474,23 @@
             <label class="touch flex cursor-pointer items-center gap-2 text-sm font-semibold text-nv-on-dark">
               <input class="size-5 accent-[#76b900]" type="checkbox" bind:checked={ownGoal} /> Eigentor
             </label>
+          </div>
+        {:else if type === "injury"}
+          <div>
+            <span class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-nv-ash">Ausfalldauer</span>
+            <div class="flex flex-wrap gap-1.5">
+              {#each injuryDurationOptions as [val, label]}
+                <button
+                  type="button"
+                  class="touch nv-num rounded-[2px] border px-3 text-sm font-bold transition-colors {injuryDuration === val
+                    ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+                    : 'border-white/15 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'}"
+                  aria-pressed={injuryDuration === val}
+                  onclick={() => (injuryDuration = val)}>
+                  {label}
+                </button>
+              {/each}
+            </div>
           </div>
         {/if}
 

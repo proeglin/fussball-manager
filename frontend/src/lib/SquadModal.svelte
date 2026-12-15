@@ -3,6 +3,14 @@
   import Logo from "./Logo.svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { api, type Player, type Position, type Squad } from "./api";
+  import {
+    absenceCounts,
+    injuryBadgeText,
+    isUnavailable,
+    isYellowThreat,
+    suspensionBadgeText,
+    totalYellowCards,
+  } from "./availability";
 
   let { clubId, onclose }: { clubId: number; onclose: () => void } = $props();
 
@@ -22,6 +30,8 @@
     api.squad(id).then((s) => (squad = s)).catch((e) => (error = String(e)));
   });
 
+  const absences = $derived(absenceCounts(squad?.players ?? []));
+
   const byGroup = (pos: Position): Player[] =>
     (squad?.players ?? []).filter((p) => p.position === pos).sort((a, b) => b.overall - a.overall);
 
@@ -35,25 +45,51 @@
       <Dialog.Content
         class="relative flex max-h-full w-full max-w-4xl flex-col rounded-[2px] border border-nv-hairline-strong bg-nv-surface-elevated text-nv-on-dark">
         <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
-        <header class="flex items-center justify-between gap-3 border-b border-white/15 bg-[#111111] p-4">
-          <div class="flex items-center gap-3">
-            {#if squad}<Logo name={squad.club.name} size={44} />{/if}
-            <div>
-              <Dialog.Title class="text-xl font-bold text-nv-on-dark">{squad?.club.name ?? "Kader"}</Dialog.Title>
-              {#if squad}
-                <Dialog.Description class="nv-num mt-0.5 flex flex-wrap items-center gap-2 text-xs text-nv-ash">
-                  <span>{squad.players.length} Spieler</span>
-                  <span>·</span>
-                  <span>Budget: <strong class="text-nv-primary">{eur(squad.club.budget)}</strong></span>
-                </Dialog.Description>
+        <header class="border-b border-white/15 bg-[#111111] p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              {#if squad}<Logo name={squad.club.name} size={44} />{/if}
+              <div>
+                <Dialog.Title class="text-xl font-bold text-nv-on-dark">{squad?.club.name ?? "Kader"}</Dialog.Title>
+                {#if squad}
+                  <Dialog.Description class="nv-num mt-0.5 flex flex-wrap items-center gap-2 text-xs text-nv-ash">
+                    <span>{squad.players.length} Spieler</span>
+                    <span>·</span>
+                    <span>Budget: <strong class="text-nv-primary">{eur(squad.club.budget)}</strong></span>
+                  </Dialog.Description>
+                {/if}
+              </div>
+            </div>
+            <Dialog.CloseTrigger class="nv-btn-neutral size-11 shrink-0 p-0 text-lg" aria-label="Schließen">
+              <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3l10 10M13 3L3 13" stroke-linecap="square" />
+              </svg>
+            </Dialog.CloseTrigger>
+          </div>
+
+          {#if squad}
+            <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-2.5 text-xs">
+              {#if absences.total > 0}
+                <span class="nv-badge border border-white/20 bg-black text-nv-on-dark">
+                  {absences.total} {absences.total === 1 ? "Ausfall" : "Ausfälle"}
+                </span>
+                {#if absences.suspended > 0}
+                  <span class="nv-badge border border-nv-error bg-nv-error/20 text-nv-on-dark">
+                    {absences.suspended} gesperrt
+                  </span>
+                {/if}
+                {#if absences.injured > 0}
+                  <span class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 text-nv-warning-bright">
+                    {absences.injured} verletzt
+                  </span>
+                {/if}
+              {:else}
+                <span class="nv-badge border border-nv-primary/40 bg-nv-primary/10 text-nv-primary">
+                  Alle Spieler verfügbar
+                </span>
               {/if}
             </div>
-          </div>
-          <Dialog.CloseTrigger class="nv-btn-neutral size-11 p-0 text-lg" aria-label="Schließen">
-            <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 3l10 10M13 3L3 13" stroke-linecap="square" />
-            </svg>
-          </Dialog.CloseTrigger>
+          {/if}
         </header>
 
         <div class="scroll-y flex-1 space-y-6 p-4">
@@ -82,8 +118,46 @@
                     </thead>
                     <tbody>
                       {#each list as p (p.id)}
+                        {@const suspText = suspensionBadgeText(p)}
+                        {@const injText = injuryBadgeText(p)}
+                        {@const yc = totalYellowCards(p)}
+                        {@const threat = isYellowThreat(p)}
+                        {@const out = isUnavailable(p)}
                         <tr>
-                          <td class="font-bold text-nv-on-dark">{p.name}</td>
+                          <td>
+                            <div class="flex flex-col gap-1 whitespace-normal">
+                              <span class="font-bold {out ? 'text-nv-on-dark-mute' : 'text-nv-on-dark'}">{p.name}</span>
+                              {#if suspText || injText || yc > 0}
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                  {#if suspText}
+                                    <span class="nv-badge border border-nv-error bg-nv-error/20 text-[11px] text-nv-on-dark">
+                                      {suspText}
+                                    </span>
+                                  {/if}
+                                  {#if injText}
+                                    <span class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 text-[11px] text-nv-warning-bright">
+                                      {injText}
+                                    </span>
+                                  {/if}
+                                  {#if yc > 0}
+                                    <span
+                                      class="nv-badge gap-1 border border-white/15 bg-[#111111] text-[11px] text-nv-on-dark"
+                                      title="Gelbe Karten (Liga: {p.league_yellow_cards ?? 0})">
+                                      <svg viewBox="0 0 12 16" class="h-3 w-2.5 shrink-0" aria-hidden="true">
+                                        <rect x="1" y="1" width="10" height="14" rx="1" fill="#ef9100" />
+                                      </svg>
+                                      {yc}
+                                    </span>
+                                  {/if}
+                                  {#if threat}
+                                    <span class="nv-badge border border-nv-warning/60 bg-nv-warning/15 text-[11px] text-nv-warning-bright">
+                                      Sperre droht
+                                    </span>
+                                  {/if}
+                                </div>
+                              {/if}
+                            </div>
+                          </td>
                           <td><span class="nv-badge border border-white/15 bg-[#111111] text-nv-ash">{p.position}</span></td>
                           <td class="num">{p.age}</td>
                           <td class="nv-num text-nv-on-dark-mute">{born(p.birth_date)}</td>
