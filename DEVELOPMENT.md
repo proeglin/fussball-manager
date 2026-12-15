@@ -431,6 +431,8 @@ Budgets werden verschoben und ein `TransferRecord` angelegt. Externe haben Budge
 
 ## 6. Für KI-Agenten: harte Fakten
 
+* **UI-Skills & Design:** Nutze den `impeccable`-Skill für weitreichende UI/UX-Prüfungen oder Frontend-Design-Anpassungen (vorhanden in .agents/skills).
+
 **Befehle vor jedem Commit (alle müssen grün sein):**
 
 ```powershell

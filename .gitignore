@@ -4,3 +4,14 @@ frontend/dist/
 frontend/public/wasm/
 src-tauri/gen/
 src-tauri/target/
+
+# UI skill binaries
+.agents/skills/*/scripts/bin/
+
+.claude/skills/*/scripts/bin/
+.gemini/skills/*/scripts/bin/
+.github/skills/*/scripts/bin/
+
+.claude/skills/impeccable/
+.gemini/skills/impeccable/
+.github/skills/impeccable/
