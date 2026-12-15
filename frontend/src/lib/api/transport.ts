@@ -15,7 +15,8 @@ let wasmCall: Promise<(cmd: string, args: string) => string> | null = null;
 const wasmTransport: Transport = async (cmd, args) => {
   // Wird per `npm run wasm` (wasm-pack) nach public/wasm/ gebaut.
   wasmCall ??= (async () => {
-    const url = `${import.meta.env.BASE_URL}wasm/sim_wasm.js`;
+    const baseUrl = new URL(import.meta.env.BASE_URL, document.baseURI);
+    const url = new URL("wasm/sim_wasm.js", baseUrl).href;
     const mod = await import(/* @vite-ignore */ url);
     await mod.default();
     return mod.call as (cmd: string, args: string) => string;

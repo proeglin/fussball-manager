@@ -52,7 +52,41 @@ npm run wasm                           # benötigt wasm-pack (cargo install wasm
 npm run dev:web                        # http://localhost:1420 ; Produktion: npm run build:web
 ```
 
-PWA: `frontend/public/manifest.webmanifest` + `sw.js` (Service Worker, nur im Produktions-Browser-Build registriert).
+PWA: `frontend/public/manifest.webmanifest` + `sw.js` (Service Worker, nur im Produktions-Browser-Build registriert). Alle Pfade sind relativ (`./`), sodass der Build ohne Umbau sowohl unter `/` als auch unter einem Subpath (`/<repo>/`) läuft.
+
+## Auf dem iPad installieren (PWA)
+
+Die App läuft im Browser vollständig clientseitig (Rust-Kern als WebAssembly, Spielstände & Editor-Daten in IndexedDB). Für die Offline-Installation auf dem iPad verlangt Safari **HTTPS**.
+
+### Weg A (Empfohlen, dauerhaft mit HTTPS): GitHub Pages
+
+1. Repository nach GitHub pushen (Workflow liegt bereits unter `.github/workflows/deploy-pwa.yml`).
+2. In GitHub unter **Settings → Pages → Build and deployment → Source** auf **GitHub Actions** umstellen.
+3. Nach dem automatischen Build (oder manuellem Start über *Actions → Deploy PWA to GitHub Pages → Run workflow*) die URL `https://<user>.github.io/<repo>/` auf dem iPad in **Safari** öffnen.
+4. Auf das **Teilen**-Symbol tippen → **„Zum Home-Bildschirm“** wählen → Namen bestätigen.
+5. Danach startet „Saison-Sim“ im Vollbild-Modus und funktioniert **komplett offline**.
+
+### Weg B: Cloudflare Pages / Netlify
+
+* **Build Command:** `npm --prefix frontend ci && npm --prefix frontend run wasm && npm --prefix frontend run build:web`
+* **Publish Directory:** `frontend/dist`
+* `frontend/public/_headers` liefert automatisch `Content-Type: application/wasm` für `.wasm`, `no-cache` für `sw.js` & `manifest.webmanifest` sowie langes Caching für `/assets/*`.
+
+### Weg C: Direkt vom Windows-PC
+
+```powershell
+# Lokaler Server im WLAN (HTTP zum schnellen Testen)
+.\scripts\serve-pwa.ps1
+
+# Sofortiges HTTPS fürs iPad via Cloudflare Quick Tunnel (Service Worker & Offline aktiv)
+.\scripts\serve-pwa.ps1 -Tunnel
+```
+
+Mit `-Build` wird der WASM- und Web-Build vorher frisch erzeugt. Falls `cloudflared` noch nicht installiert ist, zeigt das Skript den Installationsbefehl (`winget install Cloudflare.cloudflared`).
+
+### Spielstand-Sync Windows ↔ iPad
+
+Über den Button **„Spielstand“** oben rechts lassen sich Spielstände jederzeit als portable `.json`-Datei **exportieren** und auf dem anderen Gerät **importieren** (z. B. über iCloud Drive, AirDrop oder die Dateien-App).
 
 ## Liga hinzufügen
 

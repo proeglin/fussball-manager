@@ -75,7 +75,9 @@ wasm32-unknown-unknown` geprüft (siehe 4.1).
 jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 ├── Cargo.toml                    Workspace: sim-core, sim-wasm, src-tauri; Release-Profil opt-level "s" + LTO
 ├── package.json                  Root-Skripte: setup, tauri, dev:web, build:web, wasm
-├── README.md                     Kurzer Einstieg (User-Sicht)
+├── .github/workflows/deploy-pwa.yml  GitHub-Actions-Workflow für GitHub Pages (WASM + Vite-Build)
+├── scripts/serve-pwa.ps1         Lokales Windows-Startskript für PC/iPad (LAN + optional -Tunnel)
+├── README.md                     Kurzer Einstieg (User-Sicht + iPad-PWA-Anleitung)
 ├── DEVELOPMENT.md                diese Datei
 ├── crates/
 │   ├── sim-core/                 DER Kern (Lib-Crate, kein Tauri/FS/Threads)
@@ -119,7 +121,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 └── frontend/                     Svelte 5 + Vite 7 + TS (Dev-Port 1420, strictPort)
     ├── package.json              Skripte: dev, build, build:web, build:pwa, preview, check (svelte-check), wasm (wasm-pack), tauri
     ├── index.html, vite.config.ts, svelte.config.js, tsconfig.json
-    ├── public/                   manifest.webmanifest, sw.js (Service Worker), icons/ (icon-192/512/maskable + apple-touch-icon); wasm/ (generiert, ignoriert)
+    ├── public/                   manifest.webmanifest, sw.js (Service Worker), _headers, .nojekyll, icons/ (icon-192/512/maskable + apple-touch-icon); wasm/ (generiert, ignoriert)
     └── src/
         ├── main.ts, app.css      app.css: Tailwind 4 + Skeleton-Theme + Projekt-Utilities (siehe Abschnitt 8)
         ├── App.svelte            Shell: Tabs, Setup-Umschaltung, Overview-State
@@ -189,11 +191,16 @@ npm --prefix frontend run preview -- --host 127.0.0.1 --port 4173   # lokaler PW
 npm run dev:web                         # Entwicklungsserver http://localhost:1420
 ```
 
-### Browser-PWA, Offline-Caching & iPad („Zum Home-Bildschirm“)
+### Browser-PWA, Offline-Caching & Auf dem iPad installieren (PWA)
 
+* **Subpath-fähiger Build:** `frontend/vite.config.ts` nutzt `base: env.VITE_BASE_PATH || "./"`; `index.html`, `manifest.webmanifest`, `transport.ts` und `sw.js` lösen alle Pfade relativ (`./` bzw. `self.registration.scope`) auf. Damit funktioniert derselbe Build unter `/`, unter `/<repo>/` (GitHub Pages) und in Tauri.
 * **WASM-Größe & Optimierung:** `crates/sim-wasm` wird im Release-Profil (`opt-level = "s"`, `lto = true`, zzgl. `wasm-opt` durch `wasm-pack`) gebaut. Die fertige `sim_wasm_bg.wasm` (inkl. aller 180 Klubs, 4.958 Spieler, Spielpläne & Pokale) ist **~1,85 MB roh (1.944.666 Bytes)** bzw. **~459 KB gzipped (470.116 Bytes)** groß.
-* **Service Worker & Offline-Betrieb (`frontend/public/sw.js`):** Wird ausschließlich im Browser-Produktionsbuild registriert (nicht in Tauri). Precached App-Shell, `manifest.webmanifest`, alle Icons unter `/icons/` sowie `/wasm/sim_wasm.js` + `/wasm/sim_wasm_bg.wasm`. Navigations-/HTML-Anfragen laufen **Network-First** (mit Cache-Fallback), gehashte Vite-Assets (`/assets/`) **Cache-First**, WASM/Manifest/Icons **Stale-While-Revalidate**. Externe Vereinslogos (`thesportsdb.com`) werden in einem eigenen Cache (`saison-logos-v1`) zwischengespeichert und offline sauber abgefangen, sodass die App komplett offline startet und Spielstände + Editor-Daten aus **IndexedDB** lädt.
-* **iPad / iOS Safari installieren:** PWA über HTTPS (oder lokal im Netz) in **Safari** öffnen → **Teilen-Symbol** tippen → **„Zum Home-Bildschirm“** wählen → Namen „Saison-Sim“ bestätigen. Die App startet anschließend im Vollbild-Standalone-Modus (`display: standalone`, `black-translucent` Statusbar, `viewport-fit=cover` + `env(safe-area-inset-*)` und `apple-touch-icon.png`).
+* **Service Worker & Offline-Betrieb (`frontend/public/sw.js`):** Wird ausschließlich im Browser-Produktionsbuild registriert (`./sw.js`, Scope `./`, niemals in Tauri). Precached App-Shell, `manifest.webmanifest`, alle Icons unter `./icons/` sowie `./wasm/sim_wasm.js` + `./wasm/sim_wasm_bg.wasm` relativ zur Scope-URL. Navigations-/HTML-Anfragen laufen **Network-First** (mit Cache-Fallback), gehashte Vite-Assets (`./assets/`) **Cache-First**, WASM/Manifest/Icons **Stale-While-Revalidate**. Externe Vereinslogos (`thesportsdb.com`) werden in einem eigenen Cache (`saison-logos-v1`) zwischengespeichert und offline sauber abgefangen, sodass die App komplett offline startet und Spielstände + Editor-Daten aus **IndexedDB** lädt.
+* **Auf dem iPad installieren (PWA):**
+  * **Weg A (Empfohlen, dauerhaft mit HTTPS) – GitHub Pages:** Repo pushen, in GitHub unter *Settings → Pages → Source: GitHub Actions* aktivieren (`.github/workflows/deploy-pwa.yml` baut WASM + `frontend/dist` inkl. `.nojekyll` und deployt automatisch). Die URL auf dem iPad in **Safari** öffnen → **Teilen → Zum Home-Bildschirm** → ab dann komplett offline im Vollbild (`display: standalone`, `viewport-fit=cover` + `env(safe-area-inset-*)`).
+  * **Weg B – Cloudflare Pages / Netlify:** Build Command `npm --prefix frontend ci && npm --prefix frontend run wasm && npm --prefix frontend run build:web`, Publish Directory `frontend/dist` (`frontend/public/_headers` setzt `application/wasm` & Caching-Header).
+  * **Weg C – Direkt vom Windows-PC:** `.\scripts\serve-pwa.ps1` (im WLAN) bzw. `.\scripts\serve-pwa.ps1 -Tunnel` (sofortiges HTTPS fürs iPad via `cloudflared`).
+  * **Spielstand-Sync Windows ↔ iPad:** Über das **„Spielstand“**-Modal lassen sich Spielstände jederzeit als JSON exportieren und auf dem anderen Gerät importieren (z. B. via iCloud Drive, AirDrop oder Dateien-App).
 
 ### Bekannte Stolpersteine
 
