@@ -57,9 +57,18 @@ pub fn search_market(state: &GameState, f: &MarketFilter) -> Vec<MarketEntry> {
         .filter(|e| f.position.map_or(true, |p| e.player.position == p))
         .filter(|e| f.min_overall.map_or(true, |m| e.player.overall >= m))
         .filter(|e| f.max_value.map_or(true, |m| e.player.market_value <= m))
-        .filter(|e| needle.as_ref().map_or(true, |n| e.player.name.to_lowercase().contains(n)))
+        .filter(|e| {
+            needle
+                .as_ref()
+                .map_or(true, |n| e.player.name.to_lowercase().contains(n))
+        })
         .collect();
-    out.sort_by(|a, b| b.player.market_value.cmp(&a.player.market_value).then(a.player.id.cmp(&b.player.id)));
+    out.sort_by(|a, b| {
+        b.player
+            .market_value
+            .cmp(&a.player.market_value)
+            .then(a.player.id.cmp(&b.player.id))
+    });
     out.truncate(f.limit.unwrap_or(100));
     out
 }
@@ -72,7 +81,9 @@ pub fn transfer(
     fee: Option<u64>,
 ) -> Result<TransferRecord, String> {
     let (from_club, value, name) = {
-        let (_, club, p) = state.find_player(player_id).ok_or("Spieler nicht gefunden")?;
+        let (_, club, p) = state
+            .find_player(player_id)
+            .ok_or("Spieler nicht gefunden")?;
         (club.id, p.market_value, p.name.clone())
     };
     if from_club == to_club {
@@ -84,8 +95,12 @@ pub fn transfer(
         return Err(format!("Angebot zu niedrig (mindestens {min_fee} €)"));
     }
     {
-        let (_, buyer) = state.find_club(to_club).ok_or("Käuferverein nicht gefunden")?;
-        let (_, seller) = state.find_club(from_club).ok_or("Verkäuferverein nicht gefunden")?;
+        let (_, buyer) = state
+            .find_club(to_club)
+            .ok_or("Käuferverein nicht gefunden")?;
+        let (_, seller) = state
+            .find_club(from_club)
+            .ok_or("Verkäuferverein nicht gefunden")?;
         if buyer.budget < fee {
             return Err("Budget des Käufers reicht nicht".into());
         }
@@ -93,13 +108,19 @@ pub fn transfer(
             return Err(format!("Kader des Käufers ist voll ({MAX_SQUAD})"));
         }
         if seller.players.len() <= MIN_SQUAD {
-            return Err(format!("Verkäufer würde unter Mindestkader ({MIN_SQUAD}) fallen"));
+            return Err(format!(
+                "Verkäufer würde unter Mindestkader ({MIN_SQUAD}) fallen"
+            ));
         }
     }
 
     let player = {
         let seller = state.find_club_mut(from_club).unwrap();
-        let pos = seller.players.iter().position(|p| p.id == player_id).unwrap();
+        let pos = seller
+            .players
+            .iter()
+            .position(|p| p.id == player_id)
+            .unwrap();
         seller.budget += fee;
         seller.players.remove(pos)
     };
@@ -107,7 +128,14 @@ pub fn transfer(
     buyer.budget -= fee;
     buyer.players.push(player);
 
-    let record = TransferRecord { matchday: state.current_matchday, player_id, player_name: name, from_club, to_club, fee };
+    let record = TransferRecord {
+        matchday: state.current_matchday,
+        player_id,
+        player_name: name,
+        from_club,
+        to_club,
+        fee,
+    };
     state.transfers.push(record.clone());
     Ok(record)
 }

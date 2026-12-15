@@ -105,10 +105,13 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
             *state = GameState::new_embedded(seed.unwrap_or(state.seed));
             Ok(overview(state))
         }
-        "export_state" => Ok(json!(serde_json::to_string(state).map_err(|e| e.to_string())?)),
+        "export_state" => Ok(json!(
+            serde_json::to_string(state).map_err(|e| e.to_string())?
+        )),
         "import_state" => {
             let ImportArgs { json } = args(a)?;
-            *state = serde_json::from_str(&json).map_err(|e| format!("Spielstand ungültig: {e}"))?;
+            *state =
+                serde_json::from_str(&json).map_err(|e| format!("Spielstand ungültig: {e}"))?;
             Ok(overview(state))
         }
         "table" => {
@@ -122,20 +125,30 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
             to_json(&table::top_scorers(state, l, limit.unwrap_or(10)))
         }
         "matchday" => {
-            let MatchdayArgs { league_id, matchday } = args(a)?;
+            let MatchdayArgs {
+                league_id,
+                matchday,
+            } = args(a)?;
             let day = matchday.unwrap_or(state.current_matchday);
             let views: Vec<_> = state
                 .leagues
                 .iter()
                 .filter(|l| league_id.as_ref().map_or(true, |id| &l.id == id))
-                .flat_map(|l| l.fixtures.iter().filter(|m| m.matchday == day).map(move |m| match_view(l, m)))
+                .flat_map(|l| {
+                    l.fixtures
+                        .iter()
+                        .filter(|m| m.matchday == day)
+                        .map(move |m| match_view(l, m))
+                })
                 .collect();
             to_json(&views)
         }
         "squad" => {
             let ClubArgs { club_id } = args(a)?;
             let (l, c) = state.find_club(club_id).ok_or("Verein nicht gefunden")?;
-            Ok(json!({"club": {"id": c.id, "name": c.name, "short": c.short, "budget": c.budget, "league_id": l.id}, "players": c.players}))
+            Ok(
+                json!({"club": {"id": c.id, "name": c.name, "short": c.short, "budget": c.budget, "league_id": l.id}, "players": c.players}),
+            )
         }
         "submit_match" => {
             let SubmitArgs { match_id, events } = args(a)?;
@@ -148,7 +161,11 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
             to_json(&transfer::search_market(state, &f))
         }
         "transfer" => {
-            let TransferArgs { player_id, to_club_id, fee } = args(a)?;
+            let TransferArgs {
+                player_id,
+                to_club_id,
+                fee,
+            } = args(a)?;
             to_json(&transfer::transfer(state, player_id, to_club_id, fee)?)
         }
         "transfers" => to_json(&state.transfers),
@@ -158,7 +175,11 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
 
 /// Convenience für String-Transporte (WASM, Tauri): JSON rein, JSON raus.
 pub fn dispatch_json(state: &mut GameState, cmd: &str, args_json: &str) -> Result<String, String> {
-    let a: Value = if args_json.trim().is_empty() { Value::Null } else { serde_json::from_str(args_json).map_err(|e| e.to_string())? };
+    let a: Value = if args_json.trim().is_empty() {
+        Value::Null
+    } else {
+        serde_json::from_str(args_json).map_err(|e| e.to_string())?
+    };
     let a = if a.is_null() { json!({}) } else { a };
     dispatch(state, cmd, a).map(|v| v.to_string())
 }

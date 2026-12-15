@@ -19,7 +19,9 @@ pub fn round_robin(ids: &[ClubId]) -> Vec<Vec<(ClubId, ClubId)>> {
         first_half.push(day);
         t[1..].rotate_right(1);
     }
-    let second_half: Vec<_> =
-        first_half.iter().map(|d| d.iter().map(|&(h, a)| (a, h)).collect()).collect();
+    let second_half: Vec<_> = first_half
+        .iter()
+        .map(|d| d.iter().map(|&(h, a)| (a, h)).collect())
+        .collect();
     first_half.into_iter().chain(second_half).collect()
 }

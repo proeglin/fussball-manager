@@ -1,0 +1,4152 @@
+{
+ "league_id": "championship",
+ "source": "thesportsdb v2 list/players",
+ "clubs": [
+  {
+   "club": "Birmingham City",
+   "api_team_id": "133597",
+   "players": [
+    {
+     "api_id": "34148608",
+     "name": "Patrick Roberts",
+     "position": "FW",
+     "born": "1997-02-05"
+    },
+    {
+     "api_id": "34148958",
+     "name": "Demarai Gray",
+     "position": "FW",
+     "born": "1996-06-28"
+    },
+    {
+     "api_id": "34154872",
+     "name": "Marvin Ducksch",
+     "position": "FW",
+     "born": "1994-03-07"
+    },
+    {
+     "api_id": "34156664",
+     "name": "Scott Wright",
+     "position": "FW",
+     "born": "1997-08-08"
+    },
+    {
+     "api_id": "34160900",
+     "name": "Ryan Allsop",
+     "position": "GK",
+     "born": "1992-06-17"
+    },
+    {
+     "api_id": "34160951",
+     "name": "Dael Fry",
+     "position": "DF",
+     "born": "1997-08-30"
+    },
+    {
+     "api_id": "34173570",
+     "name": "Bright Osayi-Samuel",
+     "position": "DF",
+     "born": "1997-12-31"
+    },
+    {
+     "api_id": "34173619",
+     "name": "Max Bird",
+     "position": "MF",
+     "born": "2000-09-18"
+    },
+    {
+     "api_id": "34173620",
+     "name": "Lee Buchanan",
+     "position": "DF",
+     "born": "2001-03-07"
+    },
+    {
+     "api_id": "34174737",
+     "name": "Seung-ho Paik",
+     "position": "MF",
+     "born": "1997-03-17"
+    },
+    {
+     "api_id": "34177860",
+     "name": "Liam Millar",
+     "position": "FW",
+     "born": "1999-09-27"
+    },
+    {
+     "api_id": "34177941",
+     "name": "Phil Neumann",
+     "position": "DF",
+     "born": "1997-07-08"
+    },
+    {
+     "api_id": "34179436",
+     "name": "Christoph Klarer",
+     "position": "DF",
+     "born": "2000-06-14"
+    },
+    {
+     "api_id": "34180650",
+     "name": "Tomoki Iwata",
+     "position": "MF",
+     "born": "1997-04-07"
+    },
+    {
+     "api_id": "34192371",
+     "name": "Alex Cochrane",
+     "position": "DF",
+     "born": "2000-04-21"
+    },
+    {
+     "api_id": "34192753",
+     "name": "Ethan Laird",
+     "position": "DF",
+     "born": "2001-08-05"
+    },
+    {
+     "api_id": "34195181",
+     "name": "Taylor Gardner-Hickman",
+     "position": "DF",
+     "born": "2001-12-30"
+    },
+    {
+     "api_id": "34198262",
+     "name": "Jhon Solís",
+     "position": "MF",
+     "born": "2004-10-03"
+    },
+    {
+     "api_id": "34200184",
+     "name": "Jay Stansfield",
+     "position": "FW",
+     "born": "2002-11-24"
+    },
+    {
+     "api_id": "34220416",
+     "name": "James Beadle",
+     "position": "GK",
+     "born": "2004-07-16"
+    },
+    {
+     "api_id": "34223809",
+     "name": "Kristoffer Lund Hansen",
+     "position": "DF",
+     "born": "2002-05-14"
+    },
+    {
+     "api_id": "34228159",
+     "name": "Carlos Vicente",
+     "position": "FW",
+     "born": "1999-04-23"
+    },
+    {
+     "api_id": "34234313",
+     "name": "Luis Vázquez",
+     "position": "FW",
+     "born": "2001-04-24"
+    },
+    {
+     "api_id": "34248066",
+     "name": "August Priske",
+     "position": "FW",
+     "born": "2004-03-23"
+    },
+    {
+     "api_id": "34296754",
+     "name": "Brad Mayo",
+     "position": "GK",
+     "born": "2004-09-15"
+    }
+   ]
+  },
+  {
+   "club": "Ipswich Town",
+   "api_team_id": "133622",
+   "players": [
+    {
+     "api_id": "34145428",
+     "name": "Chuba Akpom",
+     "position": "FW",
+     "born": "1995-10-09"
+    },
+    {
+     "api_id": "34147770",
+     "name": "David Button",
+     "position": "GK",
+     "born": "1989-02-27"
+    },
+    {
+     "api_id": "34147881",
+     "name": "Christian Walton",
+     "position": "GK",
+     "born": "1995-11-09"
+    },
+    {
+     "api_id": "34162186",
+     "name": "Jack Taylor",
+     "position": "MF",
+     "born": "1998-06-23"
+    },
+    {
+     "api_id": "34164057",
+     "name": "Dara O'Shea",
+     "position": "DF",
+     "born": "1999-03-04"
+    },
+    {
+     "api_id": "34164387",
+     "name": "Saša Lukić",
+     "position": "MF",
+     "born": "1996-08-13"
+    },
+    {
+     "api_id": "34167055",
+     "name": "Issa Diop",
+     "position": "DF",
+     "born": "1997-01-09"
+    },
+    {
+     "api_id": "34167985",
+     "name": "Darnell Furlong",
+     "position": "DF",
+     "born": "1995-10-31"
+    },
+    {
+     "api_id": "34169010",
+     "name": "Kjell Scherpen",
+     "position": "GK",
+     "born": "2000-01-23"
+    },
+    {
+     "api_id": "34169228",
+     "name": "Exequiel Palacios",
+     "position": "MF",
+     "born": "1998-10-05"
+    },
+    {
+     "api_id": "34170405",
+     "name": "Azor Matusiwa",
+     "position": "MF",
+     "born": "1998-04-28"
+    },
+    {
+     "api_id": "34172396",
+     "name": "Cédric Kipré",
+     "position": "DF",
+     "born": "1996-12-09"
+    },
+    {
+     "api_id": "34173866",
+     "name": "Florentino Luís",
+     "position": "MF",
+     "born": "1999-08-19"
+    },
+    {
+     "api_id": "34173945",
+     "name": "Anis Mehmeti",
+     "position": "MF",
+     "born": "2001-01-09"
+    },
+    {
+     "api_id": "34174183",
+     "name": "Zian Flemming",
+     "position": "MF",
+     "born": "1998-08-01"
+    },
+    {
+     "api_id": "34175415",
+     "name": "Leif Davis",
+     "position": "DF",
+     "born": "1999-12-31"
+    },
+    {
+     "api_id": "34176286",
+     "name": "Jack Clarke",
+     "position": "FW",
+     "born": "2000-11-23"
+    },
+    {
+     "api_id": "34177243",
+     "name": "Alex Palmer",
+     "position": "GK",
+     "born": "1996-08-10"
+    },
+    {
+     "api_id": "34179409",
+     "name": "Jacob Greaves",
+     "position": "DF",
+     "born": "2000-09-12"
+    },
+    {
+     "api_id": "34180666",
+     "name": "Daizen Maeda",
+     "position": "FW",
+     "born": "1997-10-20"
+    },
+    {
+     "api_id": "34180740",
+     "name": "Jaden Philogene",
+     "position": "FW",
+     "born": "2002-02-08"
+    },
+    {
+     "api_id": "34183089",
+     "name": "Julio Enciso",
+     "position": "MF",
+     "born": "2004-01-23"
+    },
+    {
+     "api_id": "34200227",
+     "name": "Marcelino Núñez",
+     "position": "MF",
+     "born": "2000-03-01"
+    },
+    {
+     "api_id": "34201827",
+     "name": "Abdul Fatawu",
+     "position": "FW",
+     "born": "2004-03-08"
+    },
+    {
+     "api_id": "34216466",
+     "name": "Kasey McAteer",
+     "position": "FW",
+     "born": "2001-11-22"
+    },
+    {
+     "api_id": "34245186",
+     "name": "Emersonn",
+     "position": "FW",
+     "born": "2004-07-16"
+    },
+    {
+     "api_id": "34245661",
+     "name": "Sindre Walle Egeli",
+     "position": "MF",
+     "born": "2006-06-21"
+    },
+    {
+     "api_id": "34279840",
+     "name": "Abdoul Ouattara",
+     "position": "MF",
+     "born": "2005-10-22"
+    }
+   ]
+  },
+  {
+   "club": "Coventry City",
+   "api_team_id": "133625",
+   "players": [
+    {
+     "api_id": "34145379",
+     "name": "Ben Wilson",
+     "position": "GK",
+     "born": "1992-08-09"
+    },
+    {
+     "api_id": "34147777",
+     "name": "Jake Bidwell",
+     "position": "DF",
+     "born": "1993-03-21"
+    },
+    {
+     "api_id": "34157261",
+     "name": "Daniel Bentley",
+     "position": "GK",
+     "born": "1993-07-13"
+    },
+    {
+     "api_id": "34160931",
+     "name": "Taiwo Awoniyi",
+     "position": "FW",
+     "born": "1997-08-12"
+    },
+    {
+     "api_id": "34161361",
+     "name": "Matt Grimes",
+     "position": "MF",
+     "born": "1995-07-15"
+    },
+    {
+     "api_id": "34161460",
+     "name": "Ethan Pinnock",
+     "position": "DF",
+     "born": "1993-05-29"
+    },
+    {
+     "api_id": "34161725",
+     "name": "Jay Dasilva",
+     "position": "DF",
+     "born": "1998-04-22"
+    },
+    {
+     "api_id": "34164144",
+     "name": "Luke Woolfenden",
+     "position": "DF",
+     "born": "1998-10-21"
+    },
+    {
+     "api_id": "34170433",
+     "name": "Joël Latibeaudiere",
+     "position": "DF",
+     "born": "2000-01-06"
+    },
+    {
+     "api_id": "34170509",
+     "name": "Gustavo Hamer",
+     "position": "MF",
+     "born": "1997-06-24"
+    },
+    {
+     "api_id": "34170612",
+     "name": "Haji Wright",
+     "position": "FW",
+     "born": "1998-03-27"
+    },
+    {
+     "api_id": "34173764",
+     "name": "Frank Onyeka",
+     "position": "MF",
+     "born": "1998-01-01"
+    },
+    {
+     "api_id": "34173873",
+     "name": "Yann Gboho",
+     "position": "MF",
+     "born": "2001-01-14"
+    },
+    {
+     "api_id": "34177371",
+     "name": "Milan van Ewijk",
+     "position": "DF",
+     "born": "2000-09-08"
+    },
+    {
+     "api_id": "34178276",
+     "name": "Ellis Simms",
+     "position": "FW",
+     "born": "2001-01-05"
+    },
+    {
+     "api_id": "34178755",
+     "name": "Jack Rudoni",
+     "position": "MF",
+     "born": "2000-05-26"
+    },
+    {
+     "api_id": "34178761",
+     "name": "Josh Eccles",
+     "position": "MF",
+     "born": "2000-04-06"
+    },
+    {
+     "api_id": "34179866",
+     "name": "Tatsuhiro Sakamoto",
+     "position": "MF",
+     "born": "1996-10-22"
+    },
+    {
+     "api_id": "34193686",
+     "name": "Loum Tchaouna",
+     "position": "FW",
+     "born": "2003-09-08"
+    },
+    {
+     "api_id": "34215798",
+     "name": "Ephron Mason-Clark",
+     "position": "FW",
+     "born": "1999-08-25"
+    },
+    {
+     "api_id": "34216160",
+     "name": "Brandon Thomas-Asante",
+     "position": "FW",
+     "born": "1998-12-29"
+    },
+    {
+     "api_id": "34217497",
+     "name": "Victor Torp",
+     "position": "MF",
+     "born": "1999-07-30"
+    },
+    {
+     "api_id": "34217615",
+     "name": "Carl Rushworth",
+     "position": "GK",
+     "born": "2001-07-02"
+    },
+    {
+     "api_id": "34217618",
+     "name": "Bobby Thomas",
+     "position": "DF",
+     "born": "2001-01-30"
+    },
+    {
+     "api_id": "34218989",
+     "name": "Aurèle Amenda",
+     "position": "DF",
+     "born": "2003-07-31"
+    },
+    {
+     "api_id": "34226753",
+     "name": "Oliver Dovin",
+     "position": "GK",
+     "born": "2002-07-11"
+    },
+    {
+     "api_id": "34248757",
+     "name": "Sidiki Chérif",
+     "position": "FW",
+     "born": "2006-12-15"
+    },
+    {
+     "api_id": "34253614",
+     "name": "Kaine Kesler-Hayden",
+     "position": "DF",
+     "born": "2002-10-23"
+    },
+    {
+     "api_id": "34297388",
+     "name": "Stephen Mfuni",
+     "position": "DF",
+     "born": "2008-02-12"
+    },
+    {
+     "api_id": "34335705",
+     "name": "Caleb Yirenkyi",
+     "position": "MF",
+     "born": "2006-01-15"
+    }
+   ]
+  },
+  {
+   "club": "Hull City",
+   "api_team_id": "133617",
+   "players": [
+    {
+     "api_id": "34145437",
+     "name": "Semi Ajayi",
+     "position": "DF",
+     "born": "1993-11-09"
+    },
+    {
+     "api_id": "34145679",
+     "name": "Paddy McNair",
+     "position": "DF",
+     "born": "1995-04-27"
+    },
+    {
+     "api_id": "34145735",
+     "name": "Matt Targett",
+     "position": "DF",
+     "born": "1995-09-18"
+    },
+    {
+     "api_id": "34145860",
+     "name": "Kieran Dowell",
+     "position": "MF",
+     "born": "1997-10-10"
+    },
+    {
+     "api_id": "34145969",
+     "name": "Jack Butland",
+     "position": "GK",
+     "born": "1993-03-10"
+    },
+    {
+     "api_id": "34148643",
+     "name": "Dillon Phillips",
+     "position": "GK",
+     "born": "1995-06-11"
+    },
+    {
+     "api_id": "34159127",
+     "name": "John Egan",
+     "position": "DF",
+     "born": "1992-10-20"
+    },
+    {
+     "api_id": "34161744",
+     "name": "Lewie Coyle",
+     "position": "DF",
+     "born": "1995-10-15"
+    },
+    {
+     "api_id": "34161825",
+     "name": "Matt Crooks",
+     "position": "MF",
+     "born": "1994-01-20"
+    },
+    {
+     "api_id": "34163562",
+     "name": "Regan Slater",
+     "position": "MF",
+     "born": "1999-09-11"
+    },
+    {
+     "api_id": "34167766",
+     "name": "Oli McBurnie",
+     "position": "FW",
+     "born": "1996-06-04"
+    },
+    {
+     "api_id": "34173450",
+     "name": "Lucas Gourna-Douath",
+     "position": "MF",
+     "born": "2003-08-05"
+    },
+    {
+     "api_id": "34173896",
+     "name": "Eliot Matazo",
+     "position": "MF",
+     "born": "2002-02-15"
+    },
+    {
+     "api_id": "34173929",
+     "name": "Ryan Giles",
+     "position": "DF",
+     "born": "2000-01-26"
+    },
+    {
+     "api_id": "34176886",
+     "name": "Mohamed-Ali Cho",
+     "position": "FW",
+     "born": "2004-01-19"
+    },
+    {
+     "api_id": "34176967",
+     "name": "Hidemasa Morita",
+     "position": "MF",
+     "born": "1995-05-10"
+    },
+    {
+     "api_id": "34178796",
+     "name": "Sorba Thomas",
+     "position": "FW",
+     "born": "1999-08-22"
+    },
+    {
+     "api_id": "34181144",
+     "name": "Abdülkadir Ömür",
+     "position": "FW",
+     "born": "1999-06-25"
+    },
+    {
+     "api_id": "34194470",
+     "name": "Joe Gelhardt",
+     "position": "FW",
+     "born": "2002-05-04"
+    },
+    {
+     "api_id": "34197574",
+     "name": "Tim Iroegbunam",
+     "position": "MF",
+     "born": "2003-06-30"
+    },
+    {
+     "api_id": "34203228",
+     "name": "Darko Gyabi",
+     "position": "MF",
+     "born": "2004-02-18"
+    },
+    {
+     "api_id": "34203485",
+     "name": "Brooke Norton-Cuffy",
+     "position": "DF",
+     "born": "2004-01-12"
+    },
+    {
+     "api_id": "34203488",
+     "name": "Charlie Hughes",
+     "position": "DF",
+     "born": "2003-10-16"
+    },
+    {
+     "api_id": "34222476",
+     "name": "Mohamed Belloumi",
+     "position": "FW",
+     "born": "2002-06-01"
+    },
+    {
+     "api_id": "34225701",
+     "name": "Ilyas Ansah",
+     "position": "FW",
+     "born": "2004-11-08"
+    },
+    {
+     "api_id": "34229985",
+     "name": "Konstantinos Tzolakis",
+     "position": "GK",
+     "born": "2002-11-08"
+    },
+    {
+     "api_id": "34237331",
+     "name": "Jens Hjertø-Dahl",
+     "position": "FW",
+     "born": "2005-10-31"
+    },
+    {
+     "api_id": "34237410",
+     "name": "Elliot Stroud",
+     "position": "MF",
+     "born": "2002-06-22"
+    },
+    {
+     "api_id": "34237720",
+     "name": "Óscar Zambrano",
+     "position": "MF",
+     "born": "2004-04-20"
+    },
+    {
+     "api_id": "34244841",
+     "name": "Nobel Mendy",
+     "position": "DF",
+     "born": "2004-08-16"
+    },
+    {
+     "api_id": "34297914",
+     "name": "Robinio Vaz",
+     "position": "FW",
+     "born": "2007-02-17"
+    },
+    {
+     "api_id": "34301091",
+     "name": "Christos Mouzakitis",
+     "position": "MF",
+     "born": "2006-12-25"
+    },
+    {
+     "api_id": "34347220",
+     "name": "Lucas Herrington",
+     "position": "DF",
+     "born": "2007-09-05"
+    }
+   ]
+  },
+  {
+   "club": "Southampton",
+   "api_team_id": "134778",
+   "players": [
+    {
+     "api_id": "34145750",
+     "name": "Jack Stephens",
+     "position": "DF",
+     "born": "1994-01-27"
+    },
+    {
+     "api_id": "34158619",
+     "name": "James Bree",
+     "position": "DF",
+     "born": "1997-12-11"
+    },
+    {
+     "api_id": "34158742",
+     "name": "Jamie Jones",
+     "position": "GK",
+     "born": "1989-02-18"
+    },
+    {
+     "api_id": "34159003",
+     "name": "George Long",
+     "position": "GK",
+     "born": "1993-11-05"
+    },
+    {
+     "api_id": "34161521",
+     "name": "Flynn Downes",
+     "position": "MF",
+     "born": "1999-01-20"
+    },
+    {
+     "api_id": "34161618",
+     "name": "Aaron Ramsdale",
+     "position": "GK",
+     "born": "1998-05-14"
+    },
+    {
+     "api_id": "34162178",
+     "name": "Cyle Larin",
+     "position": "FW",
+     "born": "1995-04-17"
+    },
+    {
+     "api_id": "34169323",
+     "name": "Keven Schlotterbeck",
+     "position": "DF",
+     "born": "1997-04-28"
+    },
+    {
+     "api_id": "34173103",
+     "name": "Ryan Manning",
+     "position": "DF",
+     "born": "1996-06-14"
+    },
+    {
+     "api_id": "34176399",
+     "name": "Finn Azaz",
+     "position": "MF",
+     "born": "2000-09-07"
+    },
+    {
+     "api_id": "34176455",
+     "name": "Mads Roerslev",
+     "position": "DF",
+     "born": "1999-06-24"
+    },
+    {
+     "api_id": "34176460",
+     "name": "Nathan Wood",
+     "position": "DF",
+     "born": "2002-05-31"
+    },
+    {
+     "api_id": "34192431",
+     "name": "Samuel Edozie",
+     "position": "FW",
+     "born": "2003-01-28"
+    },
+    {
+     "api_id": "34195180",
+     "name": "Tom Fellows",
+     "position": "MF",
+     "born": "2003-07-25"
+    },
+    {
+     "api_id": "34195243",
+     "name": "Lewis Dobbin",
+     "position": "FW",
+     "born": "2003-01-03"
+    },
+    {
+     "api_id": "34196477",
+     "name": "Daniel Peretz",
+     "position": "GK",
+     "born": "2000-07-10"
+    },
+    {
+     "api_id": "34202506",
+     "name": "Divin Mubama",
+     "position": "FW",
+     "born": "2004-10-25"
+    },
+    {
+     "api_id": "34202563",
+     "name": "Léo Scienza",
+     "position": "FW",
+     "born": "1998-09-13"
+    },
+    {
+     "api_id": "34222553",
+     "name": "Welington",
+     "position": "DF",
+     "born": "2001-02-19"
+    },
+    {
+     "api_id": "34229537",
+     "name": "Kuryu Matsuki",
+     "position": "MF",
+     "born": "2003-04-30"
+    },
+    {
+     "api_id": "34245501",
+     "name": "Caspar Jander",
+     "position": "MF",
+     "born": "2003-03-23"
+    },
+    {
+     "api_id": "34246212",
+     "name": "Zach Abbott",
+     "position": "DF",
+     "born": "2006-05-13"
+    },
+    {
+     "api_id": "34246924",
+     "name": "Cam Bragg",
+     "position": "MF",
+     "born": "2005-04-10"
+    },
+    {
+     "api_id": "34296312",
+     "name": "Joachim Kayi Sanda",
+     "position": "DF",
+     "born": "2006-11-29"
+    },
+    {
+     "api_id": "34301952",
+     "name": "Romeo Akachukwu",
+     "position": "MF",
+     "born": "2006-07-28"
+    }
+   ]
+  },
+  {
+   "club": "Wrexham",
+   "api_team_id": "134775",
+   "players": [
+    {
+     "api_id": "34145700",
+     "name": "Matty James",
+     "position": "MF",
+     "born": "1991-07-22"
+    },
+    {
+     "api_id": "34145900",
+     "name": "Danny Ward",
+     "position": "GK",
+     "born": "1993-06-22"
+    },
+    {
+     "api_id": "34158988",
+     "name": "Kieffer Moore",
+     "position": "FW",
+     "born": "1994-02-09"
+    },
+    {
+     "api_id": "34159027",
+     "name": "Benjamin Whiteman",
+     "position": "MF",
+     "born": "1996-06-17"
+    },
+    {
+     "api_id": "34161496",
+     "name": "Zak Vyner",
+     "position": "DF",
+     "born": "1997-05-14"
+    },
+    {
+     "api_id": "34161547",
+     "name": "Joe Worrall",
+     "position": "DF",
+     "born": "1997-01-10"
+    },
+    {
+     "api_id": "34161663",
+     "name": "Oliver Rathbone",
+     "position": "MF",
+     "born": "1996-10-10"
+    },
+    {
+     "api_id": "34161758",
+     "name": "George Dobson",
+     "position": "MF",
+     "born": "1997-11-15"
+    },
+    {
+     "api_id": "34162262",
+     "name": "Dominic Hyam",
+     "position": "DF",
+     "born": "1995-12-20"
+    },
+    {
+     "api_id": "34163884",
+     "name": "Sam Smith",
+     "position": "FW",
+     "born": "1998-03-08"
+    },
+    {
+     "api_id": "34173237",
+     "name": "Josh Windass",
+     "position": "MF",
+     "born": "1994-01-09"
+    },
+    {
+     "api_id": "34173926",
+     "name": "Ben Sheaf",
+     "position": "MF",
+     "born": "1998-02-05"
+    },
+    {
+     "api_id": "34173928",
+     "name": "Callum O'Hare",
+     "position": "MF",
+     "born": "1998-05-01"
+    },
+    {
+     "api_id": "34173937",
+     "name": "Lewis O'Brien",
+     "position": "MF",
+     "born": "1998-10-14"
+    },
+    {
+     "api_id": "34175646",
+     "name": "Issa Kaboré",
+     "position": "DF",
+     "born": "2001-05-12"
+    },
+    {
+     "api_id": "34175717",
+     "name": "Liberato Cacace",
+     "position": "DF",
+     "born": "2000-09-27"
+    },
+    {
+     "api_id": "34178507",
+     "name": "George Thomason",
+     "position": "MF",
+     "born": "2001-01-12"
+    },
+    {
+     "api_id": "34178758",
+     "name": "Ryan Longman",
+     "position": "MF",
+     "born": "2000-11-06"
+    },
+    {
+     "api_id": "34179247",
+     "name": "Nathan Broadhead",
+     "position": "MF",
+     "born": "1998-04-05"
+    },
+    {
+     "api_id": "34197635",
+     "name": "Anthony Patterson",
+     "position": "GK",
+     "born": "2000-05-10"
+    },
+    {
+     "api_id": "34197638",
+     "name": "Callum Doyle",
+     "position": "DF",
+     "born": "2003-10-03"
+    },
+    {
+     "api_id": "34203606",
+     "name": "Max Cleworth",
+     "position": "DF",
+     "born": "2002-08-09"
+    },
+    {
+     "api_id": "34216070",
+     "name": "Arthur Okonkwo",
+     "position": "GK",
+     "born": "2001-09-09"
+    },
+    {
+     "api_id": "34217605",
+     "name": "Callum Burton",
+     "position": "GK",
+     "born": "1996-08-15"
+    },
+    {
+     "api_id": "34220793",
+     "name": "Sebastian Revan",
+     "position": "MF",
+     "born": "2003-07-14"
+    },
+    {
+     "api_id": "34225669",
+     "name": "Bailey Cadamarteri",
+     "position": "FW",
+     "born": "2005-05-09"
+    },
+    {
+     "api_id": "34247729",
+     "name": "Danny Imray",
+     "position": "DF",
+     "born": "2003-07-27"
+    }
+   ]
+  },
+  {
+   "club": "Charlton Athletic",
+   "api_team_id": "133851",
+   "players": [
+    {
+     "api_id": "34145518",
+     "name": "Nathaniel Chalobah",
+     "position": "MF",
+     "born": "1994-12-12"
+    },
+    {
+     "api_id": "34145909",
+     "name": "Lloyd Jones",
+     "position": "DF",
+     "born": "1995-10-07"
+    },
+    {
+     "api_id": "34148969",
+     "name": "Amari'i Bell",
+     "position": "DF",
+     "born": "1994-05-05"
+    },
+    {
+     "api_id": "34158831",
+     "name": "Matthew Godden",
+     "position": "FW",
+     "born": "1991-07-29"
+    },
+    {
+     "api_id": "34170019",
+     "name": "Oliver Skipp",
+     "position": "MF",
+     "born": "2000-09-16"
+    },
+    {
+     "api_id": "34172766",
+     "name": "Karlan Grant",
+     "position": "FW",
+     "born": "1997-09-18"
+    },
+    {
+     "api_id": "34173834",
+     "name": "Danny McNamara",
+     "position": "DF",
+     "born": "1998-12-27"
+    },
+    {
+     "api_id": "34174056",
+     "name": "Billy Koumetio",
+     "position": "DF",
+     "born": "2002-11-14"
+    },
+    {
+     "api_id": "34174074",
+     "name": "Joe Rankin-Costello",
+     "position": "DF",
+     "born": "1999-07-26"
+    },
+    {
+     "api_id": "34175865",
+     "name": "Ivan Mesík",
+     "position": "DF",
+     "born": "2001-06-01"
+    },
+    {
+     "api_id": "34176974",
+     "name": "Charlie Kelman",
+     "position": "FW",
+     "born": "2001-01-17"
+    },
+    {
+     "api_id": "34177015",
+     "name": "Kayne Ramsay",
+     "position": "DF",
+     "born": "2000-10-10"
+    },
+    {
+     "api_id": "34193346",
+     "name": "Conor Coventry",
+     "position": "MF",
+     "born": "2000-03-25"
+    },
+    {
+     "api_id": "34193353",
+     "name": "Reece Burke",
+     "position": "DF",
+     "born": "1996-09-02"
+    },
+    {
+     "api_id": "34194017",
+     "name": "Sonny Carey",
+     "position": "MF",
+     "born": "2001-01-20"
+    },
+    {
+     "api_id": "34216680",
+     "name": "Tiernan Brooks",
+     "position": "GK",
+     "born": "2003-06-17"
+    },
+    {
+     "api_id": "34217744",
+     "name": "Harvey Knibbs",
+     "position": "FW",
+     "born": "1999-04-26"
+    },
+    {
+     "api_id": "34218286",
+     "name": "Miles Leaburn",
+     "position": "FW",
+     "born": "2003-11-28"
+    },
+    {
+     "api_id": "34218287",
+     "name": "Tyreece Campbell",
+     "position": "MF",
+     "born": "2003-09-14"
+    },
+    {
+     "api_id": "34220443",
+     "name": "Will Mannion",
+     "position": "GK",
+     "born": "1998-05-05"
+    },
+    {
+     "api_id": "34222101",
+     "name": "Tyler Bindon",
+     "position": "DF",
+     "born": "2005-01-27"
+    },
+    {
+     "api_id": "34222621",
+     "name": "Robert Apter",
+     "position": "MF",
+     "born": "2003-01-16"
+    },
+    {
+     "api_id": "34227328",
+     "name": "Millenic Alli",
+     "position": "FW",
+     "born": "2000-02-06"
+    },
+    {
+     "api_id": "34227680",
+     "name": "Joshua Edwards",
+     "position": "DF",
+     "born": "2000-05-27"
+    },
+    {
+     "api_id": "34237436",
+     "name": "Timothy Ouma",
+     "position": "MF",
+     "born": "2004-06-10"
+    },
+    {
+     "api_id": "34246792",
+     "name": "Collins Sichenje",
+     "position": "DF",
+     "born": "2003-09-19"
+    },
+    {
+     "api_id": "34297761",
+     "name": "Micah Mbick",
+     "position": "FW",
+     "born": "2006-11-08"
+    },
+    {
+     "api_id": "34432836",
+     "name": "Alan Mwamba",
+     "position": "DF",
+     "born": "2006-09-15"
+    }
+   ]
+  },
+  {
+   "club": "Watford",
+   "api_team_id": "133624",
+   "players": [
+    {
+     "api_id": "34145945",
+     "name": "Daniel Bachmann",
+     "position": "GK",
+     "born": "1994-07-09"
+    },
+    {
+     "api_id": "34148806",
+     "name": "Michail Antonio",
+     "position": "FW",
+     "born": "1990-03-28"
+    },
+    {
+     "api_id": "34161697",
+     "name": "Marc Bola",
+     "position": "DF",
+     "born": "1997-12-09"
+    },
+    {
+     "api_id": "34162240",
+     "name": "Sam Walker",
+     "position": "GK",
+     "born": "1991-10-02"
+    },
+    {
+     "api_id": "34170021",
+     "name": "Jeremy Ngakia",
+     "position": "DF",
+     "born": "2000-09-07"
+    },
+    {
+     "api_id": "34171314",
+     "name": "Krépin Diatta",
+     "position": "MF",
+     "born": "1999-02-25"
+    },
+    {
+     "api_id": "34172196",
+     "name": "Edo Kayembe",
+     "position": "MF",
+     "born": "1998-08-03"
+    },
+    {
+     "api_id": "34173020",
+     "name": "Federico Ravaglia",
+     "position": "GK",
+     "born": "1999-11-11"
+    },
+    {
+     "api_id": "34173522",
+     "name": "Stephy Mavididi",
+     "position": "FW",
+     "born": "1998-05-31"
+    },
+    {
+     "api_id": "34176835",
+     "name": "Kwadwo Baah",
+     "position": "FW",
+     "born": "2003-01-27"
+    },
+    {
+     "api_id": "34179936",
+     "name": "Edoardo Bove",
+     "position": "MF",
+     "born": "2002-05-16"
+    },
+    {
+     "api_id": "34192425",
+     "name": "Jordan Zemura",
+     "position": "DF",
+     "born": "1999-11-14"
+    },
+    {
+     "api_id": "34192706",
+     "name": "Martín Payero",
+     "position": "MF",
+     "born": "1998-09-11"
+    },
+    {
+     "api_id": "34200290",
+     "name": "Kévin Keben",
+     "position": "DF",
+     "born": "2004-01-26"
+    },
+    {
+     "api_id": "34202438",
+     "name": "Soumaïla Coulibaly",
+     "position": "DF",
+     "born": "2003-10-14"
+    },
+    {
+     "api_id": "34215797",
+     "name": "Hector Kyprianou",
+     "position": "MF",
+     "born": "2001-05-27"
+    },
+    {
+     "api_id": "34219024",
+     "name": "Matthew Pollock",
+     "position": "DF",
+     "born": "2001-09-28"
+    },
+    {
+     "api_id": "34220246",
+     "name": "Omar Traoré",
+     "position": "DF",
+     "born": "1998-02-04"
+    },
+    {
+     "api_id": "34234383",
+     "name": "Luca Tange Kjerrumgaard",
+     "position": "FW",
+     "born": "2003-02-09"
+    },
+    {
+     "api_id": "34234528",
+     "name": "Jack Grieves",
+     "position": "FW",
+     "born": "2004-12-05"
+    },
+    {
+     "api_id": "34234529",
+     "name": "Albert Eames",
+     "position": "DF",
+     "born": "2005-09-20"
+    },
+    {
+     "api_id": "34238179",
+     "name": "Othmane Maamma",
+     "position": "FW",
+     "born": "2005-10-06"
+    },
+    {
+     "api_id": "34242056",
+     "name": "Myron Boadu",
+     "position": "FW",
+     "born": "2001-01-14"
+    },
+    {
+     "api_id": "34242407",
+     "name": "Rocco Vata",
+     "position": "FW",
+     "born": "2005-04-18"
+    },
+    {
+     "api_id": "34250769",
+     "name": "Iker Bravo",
+     "position": "FW",
+     "born": "2005-01-13"
+    },
+    {
+     "api_id": "34259208",
+     "name": "Mamadou Doumbia",
+     "position": "FW",
+     "born": "2006-02-18"
+    },
+    {
+     "api_id": "34298602",
+     "name": "Amin Nabizada",
+     "position": "FW",
+     "born": "2007-06-21"
+    },
+    {
+     "api_id": "34348059",
+     "name": "Nikoloz Chikovani",
+     "position": "FW",
+     "born": "2007-06-21"
+    },
+    {
+     "api_id": "34434649",
+     "name": "Branimir Mlacic",
+     "position": "DF",
+     "born": "2006-03-12"
+    }
+   ]
+  },
+  {
+   "club": "West Bromwich Albion",
+   "api_team_id": "133611",
+   "players": [
+    {
+     "api_id": "34145888",
+     "name": "Conor Townsend",
+     "position": "DF",
+     "born": "1993-03-04"
+    },
+    {
+     "api_id": "34157156",
+     "name": "Matt Ingram",
+     "position": "GK",
+     "born": "1993-12-18"
+    },
+    {
+     "api_id": "34161487",
+     "name": "Chris Mepham",
+     "position": "DF",
+     "born": "1997-11-05"
+    },
+    {
+     "api_id": "34161718",
+     "name": "Callum Styles",
+     "position": "MF",
+     "born": "2000-03-28"
+    },
+    {
+     "api_id": "34161881",
+     "name": "Krystian Bielik",
+     "position": "MF",
+     "born": "1998-01-04"
+    },
+    {
+     "api_id": "34173176",
+     "name": "Nathaniel Phillips",
+     "position": "DF",
+     "born": "1997-03-21"
+    },
+    {
+     "api_id": "34173178",
+     "name": "Max O'Leary",
+     "position": "GK",
+     "born": "1996-10-10"
+    },
+    {
+     "api_id": "34176311",
+     "name": "Jayson Molumby",
+     "position": "MF",
+     "born": "1999-08-06"
+    },
+    {
+     "api_id": "34179851",
+     "name": "Mikey Johnston",
+     "position": "FW",
+     "born": "1999-04-19"
+    },
+    {
+     "api_id": "34192978",
+     "name": "Ousmane Diakité",
+     "position": "MF",
+     "born": "2000-07-25"
+    },
+    {
+     "api_id": "34193338",
+     "name": "George Campbell",
+     "position": "DF",
+     "born": "2001-06-22"
+    },
+    {
+     "api_id": "34198579",
+     "name": "Isaac Price",
+     "position": "MF",
+     "born": "2003-09-26"
+    },
+    {
+     "api_id": "34200126",
+     "name": "Brayann Pereira",
+     "position": "DF",
+     "born": "2003-05-21"
+    },
+    {
+     "api_id": "34218146",
+     "name": "Felix Horn Myhre",
+     "position": "MF",
+     "born": "1999-03-04"
+    },
+    {
+     "api_id": "34218176",
+     "name": "Aune Selland Heggebø",
+     "position": "FW",
+     "born": "2001-07-29"
+    },
+    {
+     "api_id": "34229058",
+     "name": "Rabby Nzingoula",
+     "position": "MF",
+     "born": "2005-11-25"
+    },
+    {
+     "api_id": "34244628",
+     "name": "Toby Collyer",
+     "position": "MF",
+     "born": "2004-01-03"
+    },
+    {
+     "api_id": "34247858",
+     "name": "Tammer Bany",
+     "position": "FW",
+     "born": "2003-10-19"
+    },
+    {
+     "api_id": "34291934",
+     "name": "Nolan Galves",
+     "position": "DF",
+     "born": "2003-07-23"
+    },
+    {
+     "api_id": "34293897",
+     "name": "Jimmy-Jay Morgan",
+     "position": "FW",
+     "born": "2006-01-21"
+    },
+    {
+     "api_id": "34297617",
+     "name": "Harry Whitwell",
+     "position": "MF",
+     "born": "2005-11-16"
+    },
+    {
+     "api_id": "34433309",
+     "name": "Barney Stewart",
+     "position": "FW",
+     "born": "2004-04-07"
+    },
+    {
+     "api_id": "34433700",
+     "name": "Kareem Tunde",
+     "position": "FW",
+     "born": "2005-08-19"
+    }
+   ]
+  },
+  {
+   "club": "Blackburn Rovers",
+   "api_team_id": "133598",
+   "players": [
+    {
+     "api_id": "34148537",
+     "name": "Adam Forshaw",
+     "position": "MF",
+     "born": "1991-10-08"
+    },
+    {
+     "api_id": "34158645",
+     "name": "Sam Morsy",
+     "position": "MF",
+     "born": "1991-09-10"
+    },
+    {
+     "api_id": "34161053",
+     "name": "Scott Wharton",
+     "position": "DF",
+     "born": "1997-10-01"
+    },
+    {
+     "api_id": "34162280",
+     "name": "Harry Pickering",
+     "position": "DF",
+     "born": "1998-12-29"
+    },
+    {
+     "api_id": "34170153",
+     "name": "Todd Cantwell",
+     "position": "MF",
+     "born": "1998-02-27"
+    },
+    {
+     "api_id": "34172572",
+     "name": "Augustus Kargbo",
+     "position": "FW",
+     "born": "1999-08-24"
+    },
+    {
+     "api_id": "34173232",
+     "name": "Yuri Ribeiro",
+     "position": "DF",
+     "born": "1997-01-24"
+    },
+    {
+     "api_id": "34178508",
+     "name": "Dapo Afolayan",
+     "position": "FW",
+     "born": "1997-09-11"
+    },
+    {
+     "api_id": "34180571",
+     "name": "Yuki Ohashi",
+     "position": "FW",
+     "born": "1996-07-27"
+    },
+    {
+     "api_id": "34180732",
+     "name": "Ryoya Morishita",
+     "position": "DF",
+     "born": "1997-04-11"
+    },
+    {
+     "api_id": "34192703",
+     "name": "Hayden Carter",
+     "position": "DF",
+     "born": "1999-12-17"
+    },
+    {
+     "api_id": "34193290",
+     "name": "Andri Guðjohnsen",
+     "position": "FW",
+     "born": "2002-01-29"
+    },
+    {
+     "api_id": "34195019",
+     "name": "Sean McLoughlin",
+     "position": "DF",
+     "born": "1996-11-13"
+    },
+    {
+     "api_id": "34215674",
+     "name": "Aynsley Pears",
+     "position": "GK",
+     "born": "1998-04-23"
+    },
+    {
+     "api_id": "34216367",
+     "name": "Jake Garrett",
+     "position": "MF",
+     "born": "2003-03-10"
+    },
+    {
+     "api_id": "34218352",
+     "name": "Jayden Fevrier",
+     "position": "MF",
+     "born": "2003-04-14"
+    },
+    {
+     "api_id": "34219002",
+     "name": "Ryan Alebiosu",
+     "position": "DF",
+     "born": "2001-12-17"
+    },
+    {
+     "api_id": "34220604",
+     "name": "Dion De Neve",
+     "position": "MF",
+     "born": "2001-06-12"
+    },
+    {
+     "api_id": "34225876",
+     "name": "Lewis Miller",
+     "position": "DF",
+     "born": "2000-08-24"
+    },
+    {
+     "api_id": "34232122",
+     "name": "Balázs Tóth",
+     "position": "GK",
+     "born": "1997-09-04"
+    },
+    {
+     "api_id": "34242259",
+     "name": "Mathias Jørgensen",
+     "position": "FW",
+     "born": "2000-09-20"
+    },
+    {
+     "api_id": "34244944",
+     "name": "Felix Goddard",
+     "position": "GK",
+     "born": "2004-03-09"
+    },
+    {
+     "api_id": "34296573",
+     "name": "James Edmondson",
+     "position": "MF",
+     "born": "2005-11-01"
+    },
+    {
+     "api_id": "34296757",
+     "name": "Tom Atcheson",
+     "position": "DF",
+     "born": "2006-09-22"
+    },
+    {
+     "api_id": "34301052",
+     "name": "Moussa Baradji",
+     "position": "MF",
+     "born": "2000-11-20"
+    },
+    {
+     "api_id": "34301461",
+     "name": "Gady Beyuku",
+     "position": "DF",
+     "born": "2005-11-23"
+    },
+    {
+     "api_id": "34433658",
+     "name": "Kristi Montgomery",
+     "position": "DF",
+     "born": "2004-05-31"
+    },
+    {
+     "api_id": "34433660",
+     "name": "Matthew Litherland",
+     "position": "DF",
+     "born": "2005-10-31"
+    },
+    {
+     "api_id": "34433661",
+     "name": "Brandon Powell",
+     "position": "DF",
+     "born": "2005-10-17"
+    },
+    {
+     "api_id": "34440801",
+     "name": "Gady-Pierre Beyuku Bowutankoyi",
+     "position": "DF",
+     "born": "2005-11-23"
+    }
+   ]
+  },
+  {
+   "club": "Stoke City",
+   "api_team_id": "133609",
+   "players": [
+    {
+     "api_id": "34145749",
+     "name": "Sam Gallagher",
+     "position": "FW",
+     "born": "1995-09-15"
+    },
+    {
+     "api_id": "34146014",
+     "name": "Aaron Cresswell",
+     "position": "DF",
+     "born": "1989-12-15"
+    },
+    {
+     "api_id": "34147686",
+     "name": "Ben Gibson",
+     "position": "DF",
+     "born": "1993-01-15"
+    },
+    {
+     "api_id": "34158631",
+     "name": "Ben Pearson",
+     "position": "MF",
+     "born": "1995-01-04"
+    },
+    {
+     "api_id": "34159070",
+     "name": "Frank Fielding",
+     "position": "GK",
+     "born": "1988-04-04"
+    },
+    {
+     "api_id": "34164435",
+     "name": "Svante Ingelsson",
+     "position": "MF",
+     "born": "1998-06-14"
+    },
+    {
+     "api_id": "34169659",
+     "name": "Róbert Boženík",
+     "position": "FW",
+     "born": "1999-11-18"
+    },
+    {
+     "api_id": "34170167",
+     "name": "Ben Johnson",
+     "position": "DF",
+     "born": "2000-01-24"
+    },
+    {
+     "api_id": "34173217",
+     "name": "Ben Wilmot",
+     "position": "DF",
+     "born": "1999-11-04"
+    },
+    {
+     "api_id": "34174091",
+     "name": "Viktor Johansson",
+     "position": "GK",
+     "born": "1998-09-14"
+    },
+    {
+     "api_id": "34174092",
+     "name": "George Hirst",
+     "position": "FW",
+     "born": "1999-02-15"
+    },
+    {
+     "api_id": "34175597",
+     "name": "Eric Bocat",
+     "position": "DF",
+     "born": "1999-07-16"
+    },
+    {
+     "api_id": "34176400",
+     "name": "Josh Griffiths",
+     "position": "GK",
+     "born": "2001-09-05"
+    },
+    {
+     "api_id": "34181079",
+     "name": "Jack McGlynn",
+     "position": "MF",
+     "born": "2003-07-07"
+    },
+    {
+     "api_id": "34196520",
+     "name": "Maksym Talovierov",
+     "position": "DF",
+     "born": "2000-06-28"
+    },
+    {
+     "api_id": "34217729",
+     "name": "Junior Tchamadeu",
+     "position": "DF",
+     "born": "2003-12-22"
+    },
+    {
+     "api_id": "34218517",
+     "name": "Million Manhoef",
+     "position": "FW",
+     "born": "2002-01-03"
+    },
+    {
+     "api_id": "34220918",
+     "name": "Jun-ho Bae",
+     "position": "MF",
+     "born": "2003-08-21"
+    },
+    {
+     "api_id": "34222105",
+     "name": "Bosun Lawal",
+     "position": "DF",
+     "born": "2003-05-30"
+    },
+    {
+     "api_id": "34222332",
+     "name": "Ethan Galbraith",
+     "position": "MF",
+     "born": "2001-05-11"
+    },
+    {
+     "api_id": "34227932",
+     "name": "Luke Graham",
+     "position": "DF",
+     "born": "2004-02-11"
+    },
+    {
+     "api_id": "34231981",
+     "name": "Lamine Cissé",
+     "position": "FW",
+     "born": "2003-02-15"
+    },
+    {
+     "api_id": "34239287",
+     "name": "Tomáš Rigo",
+     "position": "MF",
+     "born": "2002-07-03"
+    },
+    {
+     "api_id": "34253711",
+     "name": "Justin Devenny",
+     "position": "MF",
+     "born": "2003-10-11"
+    },
+    {
+     "api_id": "34279947",
+     "name": "Djibril Soumaré",
+     "position": "MF",
+     "born": "2003-01-07"
+    },
+    {
+     "api_id": "34303168",
+     "name": "Laurence Giani",
+     "position": "DF",
+     "born": "2008-03-11"
+    },
+    {
+     "api_id": "34336909",
+     "name": "Luca Bombino",
+     "position": "DF",
+     "born": "2006-07-10"
+    },
+    {
+     "api_id": "34347800",
+     "name": "Freddie Anderson",
+     "position": "DF",
+     "born": "2006-10-13"
+    }
+   ]
+  },
+  {
+   "club": "Derby County",
+   "api_team_id": "133627",
+   "players": [
+    {
+     "api_id": "34146107",
+     "name": "Jack Robinson",
+     "position": "DF",
+     "born": "1993-09-01"
+    },
+    {
+     "api_id": "34147647",
+     "name": "Craig Forsyth",
+     "position": "DF",
+     "born": "1989-02-24"
+    },
+    {
+     "api_id": "34147855",
+     "name": "Alex Mowatt",
+     "position": "MF",
+     "born": "1995-02-13"
+    },
+    {
+     "api_id": "34147863",
+     "name": "Charlie Taylor",
+     "position": "DF",
+     "born": "1993-09-18"
+    },
+    {
+     "api_id": "34157576",
+     "name": "Carlton Morris",
+     "position": "FW",
+     "born": "1995-12-16"
+    },
+    {
+     "api_id": "34158803",
+     "name": "Ryan Hedges",
+     "position": "FW",
+     "born": "1995-07-08"
+    },
+    {
+     "api_id": "34161052",
+     "name": "Ryan Nyambe",
+     "position": "DF",
+     "born": "1997-12-04"
+    },
+    {
+     "api_id": "34161067",
+     "name": "Richard O'Donnell",
+     "position": "GK",
+     "born": "1988-09-12"
+    },
+    {
+     "api_id": "34161413",
+     "name": "Josh Vickers",
+     "position": "GK",
+     "born": "1995-12-01"
+    },
+    {
+     "api_id": "34162248",
+     "name": "Sammie Szmodics",
+     "position": "MF",
+     "born": "1995-09-24"
+    },
+    {
+     "api_id": "34163890",
+     "name": "Joe Ward",
+     "position": "MF",
+     "born": "1995-04-09"
+    },
+    {
+     "api_id": "34171927",
+     "name": "Rhian Brewster",
+     "position": "FW",
+     "born": "2000-04-01"
+    },
+    {
+     "api_id": "34173621",
+     "name": "Matt Clarke",
+     "position": "DF",
+     "born": "1996-09-22"
+    },
+    {
+     "api_id": "34174075",
+     "name": "Lewis Travis",
+     "position": "MF",
+     "born": "1997-10-16"
+    },
+    {
+     "api_id": "34177894",
+     "name": "Dion Sanderson",
+     "position": "DF",
+     "born": "1999-12-15"
+    },
+    {
+     "api_id": "34178335",
+     "name": "Corey Blackett-Taylor",
+     "position": "MF",
+     "born": "1997-09-23"
+    },
+    {
+     "api_id": "34190542",
+     "name": "Jacob Widell Zetterström",
+     "position": "GK",
+     "born": "1998-07-11"
+    },
+    {
+     "api_id": "34195633",
+     "name": "Eiran Cashin",
+     "position": "MF",
+     "born": "2001-11-09"
+    },
+    {
+     "api_id": "34216141",
+     "name": "Nicholas Bilokapić",
+     "position": "GK",
+     "born": "2002-09-08"
+    },
+    {
+     "api_id": "34216146",
+     "name": "Mohammed Fuseini",
+     "position": "FW",
+     "born": "2002-05-16"
+    },
+    {
+     "api_id": "34217455",
+     "name": "Lars-Jørgen Salvesen",
+     "position": "FW",
+     "born": "1996-02-19"
+    },
+    {
+     "api_id": "34218486",
+     "name": "Derry Murkin",
+     "position": "DF",
+     "born": "1999-07-27"
+    },
+    {
+     "api_id": "34219601",
+     "name": "Patrick Agyemang",
+     "position": "FW",
+     "born": "2000-11-07"
+    },
+    {
+     "api_id": "34220523",
+     "name": "Filip Bilbija",
+     "position": "MF",
+     "born": "2000-04-24"
+    },
+    {
+     "api_id": "34220671",
+     "name": "Oscar Fraulo",
+     "position": "MF",
+     "born": "2003-12-06"
+    },
+    {
+     "api_id": "34221703",
+     "name": "Bobby Clark",
+     "position": "MF",
+     "born": "2005-02-07"
+    },
+    {
+     "api_id": "34222389",
+     "name": "David Ozoh",
+     "position": "MF",
+     "born": "2005-05-06"
+    },
+    {
+     "api_id": "34225351",
+     "name": "Max Johnston",
+     "position": "DF",
+     "born": "2003-12-26"
+    },
+    {
+     "api_id": "34237301",
+     "name": "Sondre Langås",
+     "position": "DF",
+     "born": "2001-02-02"
+    },
+    {
+     "api_id": "34301220",
+     "name": "Raymond Offor",
+     "position": "DF",
+     "born": "2007-08-26"
+    }
+   ]
+  },
+  {
+   "club": "Middlesbrough",
+   "api_team_id": "133628",
+   "players": [
+    {
+     "api_id": "34147848",
+     "name": "Sam Byram",
+     "position": "DF",
+     "born": "1993-09-16"
+    },
+    {
+     "api_id": "34159093",
+     "name": "Luke Ayling",
+     "position": "DF",
+     "born": "1991-08-25"
+    },
+    {
+     "api_id": "34161072",
+     "name": "Jon McLaughlin",
+     "position": "GK",
+     "born": "1987-09-09"
+    },
+    {
+     "api_id": "34161811",
+     "name": "Callum Brittain",
+     "position": "DF",
+     "born": "1998-03-12"
+    },
+    {
+     "api_id": "34163767",
+     "name": "George Edmundson",
+     "position": "DF",
+     "born": "1997-08-31"
+    },
+    {
+     "api_id": "34173641",
+     "name": "Aidan Morris",
+     "position": "MF",
+     "born": "2001-11-16"
+    },
+    {
+     "api_id": "34174101",
+     "name": "Riley McGree",
+     "position": "FW",
+     "born": "1998-11-02"
+    },
+    {
+     "api_id": "34179408",
+     "name": "Alfie Jones",
+     "position": "DF",
+     "born": "1997-10-07"
+    },
+    {
+     "api_id": "34181055",
+     "name": "Sebastian Berhalter",
+     "position": "MF",
+     "born": "2001-05-10"
+    },
+    {
+     "api_id": "34192495",
+     "name": "Kyle Joseph",
+     "position": "FW",
+     "born": "2001-09-10"
+    },
+    {
+     "api_id": "34193115",
+     "name": "Neto Borges",
+     "position": "DF",
+     "born": "1996-09-13"
+    },
+    {
+     "api_id": "34193329",
+     "name": "David Strelec",
+     "position": "FW",
+     "born": "2001-04-04"
+    },
+    {
+     "api_id": "34194849",
+     "name": "Jeremy Sarmiento",
+     "position": "MF",
+     "born": "2002-06-16"
+    },
+    {
+     "api_id": "34194994",
+     "name": "Alex Bangura",
+     "position": "DF",
+     "born": "1999-07-13"
+    },
+    {
+     "api_id": "34200211",
+     "name": "Ashley Phillips",
+     "position": "DF",
+     "born": "2005-06-26"
+    },
+    {
+     "api_id": "34200228",
+     "name": "Tommy Conway",
+     "position": "FW",
+     "born": "2002-08-06"
+    },
+    {
+     "api_id": "34215868",
+     "name": "Myles Peart-Harris",
+     "position": "MF",
+     "born": "2002-09-18"
+    },
+    {
+     "api_id": "34216551",
+     "name": "Adilson Malanda",
+     "position": "DF",
+     "born": "2001-10-29"
+    },
+    {
+     "api_id": "34216555",
+     "name": "Maximilian Arfsten",
+     "position": "FW",
+     "born": "2001-04-19"
+    },
+    {
+     "api_id": "34217649",
+     "name": "Solomon Brynn",
+     "position": "GK",
+     "born": "2000-10-30"
+    },
+    {
+     "api_id": "34219025",
+     "name": "Connor Barron",
+     "position": "MF",
+     "born": "2002-08-29"
+    },
+    {
+     "api_id": "34226120",
+     "name": "Micah Hamilton",
+     "position": "FW",
+     "born": "2003-11-13"
+    },
+    {
+     "api_id": "34229682",
+     "name": "Leo Castledine",
+     "position": "MF",
+     "born": "2005-08-20"
+    },
+    {
+     "api_id": "34231021",
+     "name": "Radek Vítek",
+     "position": "GK",
+     "born": "2003-10-24"
+    },
+    {
+     "api_id": "34234524",
+     "name": "Law McCabe",
+     "position": "MF",
+     "born": "2006-06-12"
+    },
+    {
+     "api_id": "34236353",
+     "name": "Rokas Pukštas",
+     "position": "MF",
+     "born": "2004-08-25"
+    },
+    {
+     "api_id": "34258029",
+     "name": "Will Lankshear",
+     "position": "FW",
+     "born": "2005-04-20"
+    },
+    {
+     "api_id": "34265056",
+     "name": "Amario Cozier-Duberry",
+     "position": "MF",
+     "born": "2005-05-29"
+    }
+   ]
+  },
+  {
+   "club": "Swansea City",
+   "api_team_id": "133614",
+   "players": [
+    {
+     "api_id": "34145798",
+     "name": "Jay Fulton",
+     "position": "MF",
+     "born": "1994-04-01"
+    },
+    {
+     "api_id": "34148631",
+     "name": "Cameron Burgess",
+     "position": "DF",
+     "born": "1995-10-21"
+    },
+    {
+     "api_id": "34158269",
+     "name": "Ross Stewart",
+     "position": "FW",
+     "born": "1995-04-16"
+    },
+    {
+     "api_id": "34161412",
+     "name": "Paul Farman",
+     "position": "GK",
+     "born": "1989-02-11"
+    },
+    {
+     "api_id": "34161619",
+     "name": "Andy Fisher",
+     "position": "GK",
+     "born": "1998-02-12"
+    },
+    {
+     "api_id": "34163792",
+     "name": "Lawrence Vigouroux",
+     "position": "GK",
+     "born": "1993-11-19"
+    },
+    {
+     "api_id": "34170154",
+     "name": "Adam Idah",
+     "position": "FW",
+     "born": "2001-02-11"
+    },
+    {
+     "api_id": "34172254",
+     "name": "Ben Cabango",
+     "position": "DF",
+     "born": "2000-05-30"
+    },
+    {
+     "api_id": "34173626",
+     "name": "Josh Tymon",
+     "position": "DF",
+     "born": "1999-05-22"
+    },
+    {
+     "api_id": "34179441",
+     "name": "Stephen Welsh",
+     "position": "DF",
+     "born": "2000-01-19"
+    },
+    {
+     "api_id": "34191768",
+     "name": "Gonçalo Franco",
+     "position": "MF",
+     "born": "2000-11-17"
+    },
+    {
+     "api_id": "34200556",
+     "name": "Marko Stamenic",
+     "position": "MF",
+     "born": "2002-02-19"
+    },
+    {
+     "api_id": "34200684",
+     "name": "Elijah Just",
+     "position": "FW",
+     "born": "2000-05-01"
+    },
+    {
+     "api_id": "34218276",
+     "name": "Joshua Key",
+     "position": "DF",
+     "born": "1999-11-19"
+    },
+    {
+     "api_id": "34222427",
+     "name": "Jenson Seelt",
+     "position": "DF",
+     "born": "2003-05-23"
+    },
+    {
+     "api_id": "34230559",
+     "name": "Ji-sung Eom",
+     "position": "FW",
+     "born": "2002-05-09"
+    },
+    {
+     "api_id": "34231276",
+     "name": "Žan Vipotnik",
+     "position": "FW",
+     "born": "2002-03-18"
+    },
+    {
+     "api_id": "34231806",
+     "name": "Ronald",
+     "position": "FW",
+     "born": "2001-06-14"
+    },
+    {
+     "api_id": "34234527",
+     "name": "Tom Iorpenda",
+     "position": "MF",
+     "born": "2005-04-06"
+    },
+    {
+     "api_id": "34246486",
+     "name": "Moussa Yeo",
+     "position": "MF",
+     "born": "2004-06-01"
+    },
+    {
+     "api_id": "34277275",
+     "name": "Melker Widell",
+     "position": "MF",
+     "born": "2002-04-19"
+    },
+    {
+     "api_id": "34291371",
+     "name": "Ben Lloyd",
+     "position": "MF",
+     "born": "2005-03-14"
+    },
+    {
+     "api_id": "34348656",
+     "name": "Jeremy Monga",
+     "position": "FW",
+     "born": "2009-07-10"
+    },
+    {
+     "api_id": "34348940",
+     "name": "Joseph Opoku",
+     "position": "MF",
+     "born": "2005-08-08"
+    },
+    {
+     "api_id": "34420309",
+     "name": "Filip Lissah",
+     "position": "DF",
+     "born": "2004-12-08"
+    }
+   ]
+  },
+  {
+   "club": "Queens Park Rangers",
+   "api_team_id": "133605",
+   "players": [
+    {
+     "api_id": "34145443",
+     "name": "Glen Kamara",
+     "position": "MF",
+     "born": "1995-10-28"
+    },
+    {
+     "api_id": "34160910",
+     "name": "Jake Clarke-Salter",
+     "position": "DF",
+     "born": "1997-09-22"
+    },
+    {
+     "api_id": "34162162",
+     "name": "Jimmy Dunne",
+     "position": "DF",
+     "born": "1997-10-19"
+    },
+    {
+     "api_id": "34170131",
+     "name": "Tariq Lamptey",
+     "position": "DF",
+     "born": "2000-09-30"
+    },
+    {
+     "api_id": "34173571",
+     "name": "Ilias Chair",
+     "position": "MF",
+     "born": "1997-10-30"
+    },
+    {
+     "api_id": "34174087",
+     "name": "Paul Smyth",
+     "position": "FW",
+     "born": "1997-09-10"
+    },
+    {
+     "api_id": "34174209",
+     "name": "Boy Kemper",
+     "position": "DF",
+     "born": "1999-06-21"
+    },
+    {
+     "api_id": "34178803",
+     "name": "Nicolas Madsen",
+     "position": "MF",
+     "born": "2000-03-17"
+    },
+    {
+     "api_id": "34192028",
+     "name": "Karamoko Dembélé",
+     "position": "FW",
+     "born": "2003-02-22"
+    },
+    {
+     "api_id": "34193416",
+     "name": "Ronnie Edwards",
+     "position": "MF",
+     "born": "2003-03-28"
+    },
+    {
+     "api_id": "34195349",
+     "name": "Harvey Vale",
+     "position": "MF",
+     "born": "2003-09-11"
+    },
+    {
+     "api_id": "34196046",
+     "name": "Amadou Mbengue",
+     "position": "MF",
+     "born": "2002-01-05"
+    },
+    {
+     "api_id": "34196568",
+     "name": "Kwame Poku",
+     "position": "MF",
+     "born": "2001-08-11"
+    },
+    {
+     "api_id": "34197636",
+     "name": "Dennis Cirkin",
+     "position": "DF",
+     "born": "2002-04-06"
+    },
+    {
+     "api_id": "34218482",
+     "name": "Koki Saito",
+     "position": "MF",
+     "born": "2001-08-10"
+    },
+    {
+     "api_id": "34220425",
+     "name": "Liam Morrison",
+     "position": "DF",
+     "born": "2003-04-07"
+    },
+    {
+     "api_id": "34227856",
+     "name": "Rumarn Burrell",
+     "position": "FW",
+     "born": "2000-12-16"
+    },
+    {
+     "api_id": "34229441",
+     "name": "Pierce Charles",
+     "position": "GK",
+     "born": "2005-07-21"
+    },
+    {
+     "api_id": "34229763",
+     "name": "Kealey Adamson",
+     "position": "MF",
+     "born": "2003-03-09"
+    },
+    {
+     "api_id": "34231001",
+     "name": "Richard Kone",
+     "position": "FW",
+     "born": "2004-07-13"
+    },
+    {
+     "api_id": "34231020",
+     "name": "Justin Obikwu",
+     "position": "MF",
+     "born": "2004-02-08"
+    },
+    {
+     "api_id": "34246324",
+     "name": "Rayan Kolli",
+     "position": "FW",
+     "born": "2005-02-10"
+    },
+    {
+     "api_id": "34248335",
+     "name": "Alfie Lloyd",
+     "position": "FW",
+     "born": "2003-04-30"
+    },
+    {
+     "api_id": "34253133",
+     "name": "Jonathan Varane",
+     "position": "MF",
+     "born": "2001-09-09"
+    },
+    {
+     "api_id": "34294364",
+     "name": "Calum Ward",
+     "position": "GK",
+     "born": "2000-10-17"
+    },
+    {
+     "api_id": "34336794",
+     "name": "Isak Alemayehu",
+     "position": "MF",
+     "born": "2006-10-11"
+    }
+   ]
+  },
+  {
+   "club": "Preston North End",
+   "api_team_id": "133809",
+   "players": [
+    {
+     "api_id": "34158322",
+     "name": "Greg Docherty",
+     "position": "MF",
+     "born": "1996-09-10"
+    },
+    {
+     "api_id": "34161459",
+     "name": "Liam Lindsay",
+     "position": "DF",
+     "born": "1995-10-12"
+    },
+    {
+     "api_id": "34161471",
+     "name": "Brad Potts",
+     "position": "MF",
+     "born": "1994-03-07"
+    },
+    {
+     "api_id": "34161847",
+     "name": "Andrew Hughes",
+     "position": "DF",
+     "born": "1992-06-05"
+    },
+    {
+     "api_id": "34161997",
+     "name": "Callum Lang",
+     "position": "FW",
+     "born": "1998-09-08"
+    },
+    {
+     "api_id": "34162340",
+     "name": "Jordan Storey",
+     "position": "DF",
+     "born": "1997-09-02"
+    },
+    {
+     "api_id": "34163765",
+     "name": "Daniel Iversen",
+     "position": "GK",
+     "born": "1997-07-19"
+    },
+    {
+     "api_id": "34170591",
+     "name": "Delano Burgzorg",
+     "position": "FW",
+     "born": "1998-11-07"
+    },
+    {
+     "api_id": "34173624",
+     "name": "Jordan Thompson",
+     "position": "MF",
+     "born": "1997-01-03"
+    },
+    {
+     "api_id": "34173649",
+     "name": "Lewis Gibson",
+     "position": "DF",
+     "born": "2000-07-19"
+    },
+    {
+     "api_id": "34173835",
+     "name": "Ali McCann",
+     "position": "MF",
+     "born": "1999-12-04"
+    },
+    {
+     "api_id": "34174866",
+     "name": "Léo Leroy",
+     "position": "MF",
+     "born": "2000-02-14"
+    },
+    {
+     "api_id": "34175652",
+     "name": "Andrija Vukčević",
+     "position": "DF",
+     "born": "1996-10-11"
+    },
+    {
+     "api_id": "34175822",
+     "name": "Alfie Devine",
+     "position": "MF",
+     "born": "2004-08-01"
+    },
+    {
+     "api_id": "34192634",
+     "name": "Lee Nicholls",
+     "position": "GK",
+     "born": "1992-10-05"
+    },
+    {
+     "api_id": "34196599",
+     "name": "Caleb Wiley",
+     "position": "DF",
+     "born": "2004-12-22"
+    },
+    {
+     "api_id": "34200226",
+     "name": "Liam Gibbs",
+     "position": "MF",
+     "born": "2002-12-16"
+    },
+    {
+     "api_id": "34203511",
+     "name": "Harry Clarke",
+     "position": "DF",
+     "born": "2001-03-02"
+    },
+    {
+     "api_id": "34219022",
+     "name": "Thierry Small",
+     "position": "DF",
+     "born": "2004-08-01"
+    },
+    {
+     "api_id": "34220396",
+     "name": "Andrew Moran",
+     "position": "MF",
+     "born": "2003-10-15"
+    },
+    {
+     "api_id": "34220944",
+     "name": "Pol Valentín",
+     "position": "DF",
+     "born": "1997-02-21"
+    },
+    {
+     "api_id": "34222109",
+     "name": "Stanley Mills",
+     "position": "MF",
+     "born": "2003-10-25"
+    },
+    {
+     "api_id": "34226864",
+     "name": "Jusef Erabi",
+     "position": "FW",
+     "born": "2003-06-08"
+    },
+    {
+     "api_id": "34245045",
+     "name": "Johnny Kenny",
+     "position": "FW",
+     "born": "2003-06-06"
+    },
+    {
+     "api_id": "34277170",
+     "name": "Odeluga Offiah",
+     "position": "DF",
+     "born": "2002-10-26"
+    }
+   ]
+  },
+  {
+   "club": "Oxford United",
+   "api_team_id": "134361",
+   "players": [
+    {
+     "api_id": "34145917",
+     "name": "Cameron Brannigan",
+     "position": "MF",
+     "born": "1996-05-09"
+    },
+    {
+     "api_id": "34148680",
+     "name": "Simon Eastwood",
+     "position": "GK",
+     "born": "1989-06-26"
+    },
+    {
+     "api_id": "34157562",
+     "name": "Sam Long",
+     "position": "DF",
+     "born": "1995-01-16"
+    },
+    {
+     "api_id": "34161507",
+     "name": "Mark Harris",
+     "position": "MF",
+     "born": "1998-12-29"
+    },
+    {
+     "api_id": "34162242",
+     "name": "Frankie Kent",
+     "position": "DF",
+     "born": "1995-11-21"
+    },
+    {
+     "api_id": "34173844",
+     "name": "Ciaron Brown",
+     "position": "DF",
+     "born": "1998-01-14"
+    },
+    {
+     "api_id": "34174039",
+     "name": "Michał Helik",
+     "position": "DF",
+     "born": "1995-09-09"
+    },
+    {
+     "api_id": "34176801",
+     "name": "Peter Kioso",
+     "position": "DF",
+     "born": "1999-08-15"
+    },
+    {
+     "api_id": "34192635",
+     "name": "Siriki Dembélé",
+     "position": "FW",
+     "born": "1996-09-07"
+    },
+    {
+     "api_id": "34194987",
+     "name": "Ruben Roosken",
+     "position": "DF",
+     "born": "2000-03-02"
+    },
+    {
+     "api_id": "34196270",
+     "name": "Jamie Cumming",
+     "position": "GK",
+     "born": "1999-09-04"
+    },
+    {
+     "api_id": "34199269",
+     "name": "Brodie Spencer",
+     "position": "DF",
+     "born": "2004-05-06"
+    },
+    {
+     "api_id": "34203589",
+     "name": "Gregory Alex Leigh",
+     "position": "DF",
+     "born": "1994-09-30"
+    },
+    {
+     "api_id": "34217614",
+     "name": "Tyler Goodrham",
+     "position": "MF",
+     "born": "2003-08-07"
+    },
+    {
+     "api_id": "34218351",
+     "name": "Jack Currie",
+     "position": "DF",
+     "born": "2002-10-25"
+    },
+    {
+     "api_id": "34220487",
+     "name": "Aidomo Emakhu",
+     "position": "FW",
+     "born": "2003-10-26"
+    },
+    {
+     "api_id": "34225470",
+     "name": "Gatlin O'Donkor",
+     "position": "FW",
+     "born": "2004-10-14"
+    },
+    {
+     "api_id": "34241148",
+     "name": "James Golding",
+     "position": "DF",
+     "born": "2004-08-10"
+    },
+    {
+     "api_id": "34257927",
+     "name": "Jamie McDonnell",
+     "position": "MF",
+     "born": "2004-02-16"
+    },
+    {
+     "api_id": "34258450",
+     "name": "Jin-Woo Jeon",
+     "position": "FW",
+     "born": "1999-09-09"
+    },
+    {
+     "api_id": "34296614",
+     "name": "Kai Andrews",
+     "position": "MF",
+     "born": "2006-08-06"
+    },
+    {
+     "api_id": "34298641",
+     "name": "Luka Lynch",
+     "position": "MF",
+     "born": "2007-01-11"
+    },
+    {
+     "api_id": "34440292",
+     "name": "Mo Missanga",
+     "position": "FW",
+     "born": "2008-05-21"
+    }
+   ]
+  },
+  {
+   "club": "Portsmouth",
+   "api_team_id": "133629",
+   "players": [
+    {
+     "api_id": "34145538",
+     "name": "John Swift",
+     "position": "MF",
+     "born": "1995-06-23"
+    },
+    {
+     "api_id": "34146201",
+     "name": "Connor Ogilvie",
+     "position": "DF",
+     "born": "1996-02-14"
+    },
+    {
+     "api_id": "34147819",
+     "name": "Josh Murphy",
+     "position": "MF",
+     "born": "1995-02-24"
+    },
+    {
+     "api_id": "34158922",
+     "name": "Colby Bishop",
+     "position": "FW",
+     "born": "1996-11-04"
+    },
+    {
+     "api_id": "34159088",
+     "name": "Marlon Pack",
+     "position": "MF",
+     "born": "1991-03-25"
+    },
+    {
+     "api_id": "34160944",
+     "name": "Regan Poole",
+     "position": "DF",
+     "born": "1998-06-18"
+    },
+    {
+     "api_id": "34161528",
+     "name": "Conor Shaughnessy",
+     "position": "DF",
+     "born": "1996-06-30"
+    },
+    {
+     "api_id": "34162356",
+     "name": "Ben Killip",
+     "position": "GK",
+     "born": "1995-11-24"
+    },
+    {
+     "api_id": "34163801",
+     "name": "Keshi Anderson",
+     "position": "MF",
+     "born": "1995-04-06"
+    },
+    {
+     "api_id": "34178505",
+     "name": "Odin Bailey",
+     "position": "MF",
+     "born": "1999-12-08"
+    },
+    {
+     "api_id": "34180805",
+     "name": "Márk Kosznovszky",
+     "position": "MF",
+     "born": "2002-04-17"
+    },
+    {
+     "api_id": "34195352",
+     "name": "Harvey Blair",
+     "position": "FW",
+     "born": "2003-09-14"
+    },
+    {
+     "api_id": "34196367",
+     "name": "Marko Milovanović",
+     "position": "FW",
+     "born": "2003-08-04"
+    },
+    {
+     "api_id": "34216451",
+     "name": "Zak Swanson",
+     "position": "MF",
+     "born": "2000-09-28"
+    },
+    {
+     "api_id": "34217654",
+     "name": "Tyrese Shade",
+     "position": "FW",
+     "born": "2000-06-09"
+    },
+    {
+     "api_id": "34218247",
+     "name": "Jacob Farrell",
+     "position": "DF",
+     "born": "2002-11-19"
+    },
+    {
+     "api_id": "34219467",
+     "name": "Adrian Segecic",
+     "position": "MF",
+     "born": "2004-06-01"
+    },
+    {
+     "api_id": "34220446",
+     "name": "Ebrima Adams",
+     "position": "MF",
+     "born": "1996-01-15"
+    },
+    {
+     "api_id": "34221836",
+     "name": "Daniel Bielica",
+     "position": "GK",
+     "born": "1999-04-30"
+    },
+    {
+     "api_id": "34222119",
+     "name": "Abu Kamara",
+     "position": "FW",
+     "born": "2003-07-21"
+    },
+    {
+     "api_id": "34222739",
+     "name": "Terry Devlin",
+     "position": "MF",
+     "born": "2003-11-06"
+    },
+    {
+     "api_id": "34223538",
+     "name": "Eoin Kenny",
+     "position": "MF",
+     "born": "2005-12-30"
+    },
+    {
+     "api_id": "34225331",
+     "name": "Nicolas Schmid",
+     "position": "GK",
+     "born": "1997-02-22"
+    },
+    {
+     "api_id": "34227159",
+     "name": "Thomas Waddingham",
+     "position": "FW",
+     "born": "2005-04-05"
+    },
+    {
+     "api_id": "34228075",
+     "name": "Jayden Meghoma",
+     "position": "DF",
+     "born": "2006-06-28"
+    },
+    {
+     "api_id": "34231193",
+     "name": "Iyad Mohamed",
+     "position": "MF",
+     "born": "2001-03-05"
+    },
+    {
+     "api_id": "34243472",
+     "name": "Rocco Shein",
+     "position": "MF",
+     "born": "2003-07-14"
+    },
+    {
+     "api_id": "34296233",
+     "name": "Franco Umeh",
+     "position": "FW",
+     "born": "2005-01-26"
+    },
+    {
+     "api_id": "34296572",
+     "name": "Benjamin Arthur",
+     "position": "DF",
+     "born": "2005-10-09"
+    },
+    {
+     "api_id": "34301963",
+     "name": "Luke Brooke-Smith",
+     "position": "FW",
+     "born": "2008-06-06"
+    },
+    {
+     "api_id": "34346377",
+     "name": "Madiodio Dia",
+     "position": "DF",
+     "born": "2004-01-15"
+    },
+    {
+     "api_id": "34438333",
+     "name": "Ryan Kavuma-McQueen",
+     "position": "FW",
+     "born": "2009-01-01"
+    }
+   ]
+  },
+  {
+   "club": "Norwich City",
+   "api_team_id": "133608",
+   "players": [
+    {
+     "api_id": "34146283",
+     "name": "Jack Stacey",
+     "position": "DF",
+     "born": "1996-04-06"
+    },
+    {
+     "api_id": "34158198",
+     "name": "Kenny McLean",
+     "position": "MF",
+     "born": "1992-01-08"
+    },
+    {
+     "api_id": "34161582",
+     "name": "Sam Field",
+     "position": "MF",
+     "born": "1998-05-08"
+    },
+    {
+     "api_id": "34164023",
+     "name": "Harry Darling",
+     "position": "DF",
+     "born": "1999-08-08"
+    },
+    {
+     "api_id": "34173669",
+     "name": "Anis Ben Slimane",
+     "position": "MF",
+     "born": "2001-03-16"
+    },
+    {
+     "api_id": "34173976",
+     "name": "Mohamed Touré",
+     "position": "FW",
+     "born": "2004-03-26"
+    },
+    {
+     "api_id": "34174903",
+     "name": "Darlin Yongwa",
+     "position": "DF",
+     "born": "2000-09-21"
+    },
+    {
+     "api_id": "34175739",
+     "name": "Anthony Musaba",
+     "position": "FW",
+     "born": "2000-12-06"
+    },
+    {
+     "api_id": "34175953",
+     "name": "Mathias Kvistgaarden",
+     "position": "FW",
+     "born": "2002-04-15"
+    },
+    {
+     "api_id": "34194018",
+     "name": "Daniel Grimshaw",
+     "position": "GK",
+     "born": "1998-01-16"
+    },
+    {
+     "api_id": "34195451",
+     "name": "Vladan Kovačević",
+     "position": "GK",
+     "born": "1998-04-11"
+    },
+    {
+     "api_id": "34216318",
+     "name": "Andre Brooks",
+     "position": "MF",
+     "born": "2003-08-20"
+    },
+    {
+     "api_id": "34217597",
+     "name": "Ali Ahmed",
+     "position": "MF",
+     "born": "2000-10-10"
+    },
+    {
+     "api_id": "34218292",
+     "name": "Paris Maghoma",
+     "position": "MF",
+     "born": "2001-05-08"
+    },
+    {
+     "api_id": "34219371",
+     "name": "Ben Chrisene",
+     "position": "DF",
+     "born": "2004-01-12"
+    },
+    {
+     "api_id": "34220323",
+     "name": "Pape Diallo",
+     "position": "MF",
+     "born": "2004-06-25"
+    },
+    {
+     "api_id": "34220838",
+     "name": "Pelle Mattsson",
+     "position": "MF",
+     "born": "2001-08-04"
+    },
+    {
+     "api_id": "34220909",
+     "name": "Kellen Fisher",
+     "position": "DF",
+     "born": "2004-05-05"
+    },
+    {
+     "api_id": "34221957",
+     "name": "Ante Crnac",
+     "position": "FW",
+     "born": "2003-12-17"
+    },
+    {
+     "api_id": "34222493",
+     "name": "Mirko Topić",
+     "position": "MF",
+     "born": "2001-02-05"
+    },
+    {
+     "api_id": "34225464",
+     "name": "Jovon Makama",
+     "position": "FW",
+     "born": "2004-02-01"
+    },
+    {
+     "api_id": "34230392",
+     "name": "José Córdoba",
+     "position": "DF",
+     "born": "2001-06-03"
+    },
+    {
+     "api_id": "34231015",
+     "name": "Vicente Reyes",
+     "position": "GK",
+     "born": "2003-11-19"
+    },
+    {
+     "api_id": "34234097",
+     "name": "Oscar Schwartau",
+     "position": "FW",
+     "born": "2006-05-17"
+    },
+    {
+     "api_id": "34244587",
+     "name": "Jacob Wright",
+     "position": "MF",
+     "born": "2005-09-21"
+    },
+    {
+     "api_id": "34253613",
+     "name": "Ruairi McConville",
+     "position": "DF",
+     "born": "2005-05-01"
+    },
+    {
+     "api_id": "34293925",
+     "name": "Gabriel Forsyth",
+     "position": "MF",
+     "born": "2006-08-04"
+    },
+    {
+     "api_id": "34295526",
+     "name": "Lucien Mahovo",
+     "position": "DF",
+     "born": "2005-06-07"
+    },
+    {
+     "api_id": "34435208",
+     "name": "Bruno Alves",
+     "position": "DF",
+     "born": "2005-08-04"
+    },
+    {
+     "api_id": "34439104",
+     "name": "Errol Mundle-Smith",
+     "position": "FW",
+     "born": "2006-03-19"
+    }
+   ]
+  },
+  {
+   "club": "Millwall",
+   "api_team_id": "133634",
+   "players": [
+    {
+     "api_id": "34146250",
+     "name": "Jake Cooper",
+     "position": "DF",
+     "born": "1995-02-03"
+    },
+    {
+     "api_id": "34148867",
+     "name": "Danny Batth",
+     "position": "DF",
+     "born": "1990-09-21"
+    },
+    {
+     "api_id": "34157265",
+     "name": "Ryan Leonard",
+     "position": "MF",
+     "born": "1992-05-24"
+    },
+    {
+     "api_id": "34158874",
+     "name": "Joel Coleman",
+     "position": "GK",
+     "born": "1995-09-26"
+    },
+    {
+     "api_id": "34159040",
+     "name": "Massimo Luongo",
+     "position": "MF",
+     "born": "1992-09-25"
+    },
+    {
+     "api_id": "34173105",
+     "name": "Lyndon Dykes",
+     "position": "FW",
+     "born": "1995-10-07"
+    },
+    {
+     "api_id": "34173606",
+     "name": "Jordi Osei-Tutu",
+     "position": "DF",
+     "born": "1998-10-02"
+    },
+    {
+     "api_id": "34175359",
+     "name": "Max Crocombe",
+     "position": "GK",
+     "born": "1993-08-12"
+    },
+    {
+     "api_id": "34175760",
+     "name": "Casper de Norre",
+     "position": "DF",
+     "born": "1997-02-07"
+    },
+    {
+     "api_id": "34178104",
+     "name": "Femi Azeez",
+     "position": "MF",
+     "born": "2001-06-05"
+    },
+    {
+     "api_id": "34193441",
+     "name": "Alfie Doughty",
+     "position": "DF",
+     "born": "1999-12-21"
+    },
+    {
+     "api_id": "34195916",
+     "name": "Josh Coburn",
+     "position": "FW",
+     "born": "2002-12-06"
+    },
+    {
+     "api_id": "34195948",
+     "name": "Luke Cundle",
+     "position": "MF",
+     "born": "2002-04-26"
+    },
+    {
+     "api_id": "34196970",
+     "name": "Mark Sykes",
+     "position": "MF",
+     "born": "1997-08-04"
+    },
+    {
+     "api_id": "34200232",
+     "name": "Caleb Taylor",
+     "position": "DF",
+     "born": "2003-01-14"
+    },
+    {
+     "api_id": "34202557",
+     "name": "Taïryk Arconte",
+     "position": "FW",
+     "born": "2003-11-12"
+    },
+    {
+     "api_id": "34215876",
+     "name": "Lukas Jensen",
+     "position": "GK",
+     "born": "1999-03-18"
+    },
+    {
+     "api_id": "34217529",
+     "name": "Romain Esse",
+     "position": "MF",
+     "born": "2005-05-13"
+    },
+    {
+     "api_id": "34219348",
+     "name": "Mihailo Ivanović",
+     "position": "FW",
+     "born": "2004-11-29"
+    },
+    {
+     "api_id": "34220713",
+     "name": "Camiel Neghli",
+     "position": "MF",
+     "born": "2001-11-06"
+    },
+    {
+     "api_id": "34221677",
+     "name": "Elkan Baggott",
+     "position": "DF",
+     "born": "2002-10-23"
+    },
+    {
+     "api_id": "34222066",
+     "name": "Tristan Crama",
+     "position": "DF",
+     "born": "2001-11-08"
+    },
+    {
+     "api_id": "34222399",
+     "name": "Yanis Issoufou",
+     "position": "FW",
+     "born": "2006-10-28"
+    },
+    {
+     "api_id": "34241830",
+     "name": "Zak Sturge",
+     "position": "DF",
+     "born": "2004-06-15"
+    },
+    {
+     "api_id": "34242406",
+     "name": "Daniel Kelly",
+     "position": "MF",
+     "born": "2005-10-03"
+    },
+    {
+     "api_id": "34247650",
+     "name": "Filip Marschall",
+     "position": "GK",
+     "born": "2003-04-24"
+    },
+    {
+     "api_id": "34250651",
+     "name": "Jenson Metcalfe",
+     "position": "MF",
+     "born": "2004-09-06"
+    },
+    {
+     "api_id": "34253761",
+     "name": "Kyrell Lisbie",
+     "position": "FW",
+     "born": "2003-12-01"
+    },
+    {
+     "api_id": "34278444",
+     "name": "Mathis Servais",
+     "position": "FW",
+     "born": "2004-11-23"
+    },
+    {
+     "api_id": "34279520",
+     "name": "Derek Mazou-Sacko",
+     "position": "MF",
+     "born": "2004-10-06"
+    },
+    {
+     "api_id": "34301505",
+     "name": "Alfie Massey",
+     "position": "MF",
+     "born": "2006-01-18"
+    },
+    {
+     "api_id": "34336536",
+     "name": "George Evans",
+     "position": "GK",
+     "born": "2005-05-16"
+    },
+    {
+     "api_id": "34437510",
+     "name": "Zakariya Lovelace",
+     "position": "FW",
+     "born": "2006-01-23"
+    }
+   ]
+  },
+  {
+   "club": "Sheffield United",
+   "api_team_id": "133811",
+   "players": [
+    {
+     "api_id": "34145528",
+     "name": "Patrick Bamford",
+     "position": "FW",
+     "born": "1993-09-05"
+    },
+    {
+     "api_id": "34147334",
+     "name": "Jairo Riedewald",
+     "position": "MF",
+     "born": "1996-09-09"
+    },
+    {
+     "api_id": "34147877",
+     "name": "Kalvin Phillips",
+     "position": "MF",
+     "born": "1995-12-02"
+    },
+    {
+     "api_id": "34148865",
+     "name": "Matt Doherty",
+     "position": "DF",
+     "born": "1992-01-16"
+    },
+    {
+     "api_id": "34152863",
+     "name": "Jordan Ayew",
+     "position": "FW",
+     "born": "1991-09-11"
+    },
+    {
+     "api_id": "34158599",
+     "name": "Adam Davies",
+     "position": "GK",
+     "born": "1992-07-17"
+    },
+    {
+     "api_id": "34160997",
+     "name": "Hamza Choudhury",
+     "position": "MF",
+     "born": "1997-10-01"
+    },
+    {
+     "api_id": "34161549",
+     "name": "Ben Brereton Díaz",
+     "position": "FW",
+     "born": "1999-04-18"
+    },
+    {
+     "api_id": "34161842",
+     "name": "Joe Rothwell",
+     "position": "MF",
+     "born": "1995-01-11"
+    },
+    {
+     "api_id": "34169814",
+     "name": "Japhet Tanganga",
+     "position": "DF",
+     "born": "1999-03-31"
+    },
+    {
+     "api_id": "34170147",
+     "name": "Tahith Chong",
+     "position": "MF",
+     "born": "1999-12-04"
+    },
+    {
+     "api_id": "34171803",
+     "name": "Michael Cooper",
+     "position": "GK",
+     "born": "1999-10-08"
+    },
+    {
+     "api_id": "34171855",
+     "name": "Jamie Shackleton",
+     "position": "MF",
+     "born": "1999-10-08"
+    },
+    {
+     "api_id": "34173106",
+     "name": "Rhys Norrington-Davies",
+     "position": "DF",
+     "born": "1999-04-22"
+    },
+    {
+     "api_id": "34173618",
+     "name": "Tyrese Campbell",
+     "position": "FW",
+     "born": "1999-12-28"
+    },
+    {
+     "api_id": "34173927",
+     "name": "Sam McCallum",
+     "position": "DF",
+     "born": "2000-09-02"
+    },
+    {
+     "api_id": "34178577",
+     "name": "Harrison Burrows",
+     "position": "MF",
+     "born": "2002-01-12"
+    },
+    {
+     "api_id": "34180807",
+     "name": "Liam Kitching",
+     "position": "DF",
+     "born": "1999-10-01"
+    },
+    {
+     "api_id": "34192436",
+     "name": "Mark McGuinness",
+     "position": "DF",
+     "born": "2001-01-05"
+    },
+    {
+     "api_id": "34195133",
+     "name": "Jamal Baptiste",
+     "position": "DF",
+     "born": "2003-11-11"
+    },
+    {
+     "api_id": "34203482",
+     "name": "Thomas Cannon",
+     "position": "FW",
+     "born": "2002-12-28"
+    },
+    {
+     "api_id": "34222116",
+     "name": "Oliver Arblaster",
+     "position": "MF",
+     "born": "2004-05-05"
+    },
+    {
+     "api_id": "34222388",
+     "name": "Oluwafemi Seriki",
+     "position": "DF",
+     "born": "2002-04-28"
+    },
+    {
+     "api_id": "34228072",
+     "name": "Romelle Donovan",
+     "position": "MF",
+     "born": "2006-11-30"
+    },
+    {
+     "api_id": "34248752",
+     "name": "Sydie Peck",
+     "position": "MF",
+     "born": "2004-09-13"
+    },
+    {
+     "api_id": "34257986",
+     "name": "Ryan Oné",
+     "position": "FW",
+     "born": "2006-06-26"
+    },
+    {
+     "api_id": "34259207",
+     "name": "Louie Marsh",
+     "position": "FW",
+     "born": "2004-07-02"
+    }
+   ]
+  },
+  {
+   "club": "Bristol City",
+   "api_team_id": "133621",
+   "players": [
+    {
+     "api_id": "34145859",
+     "name": "Joe Williams",
+     "position": "MF",
+     "born": "1996-12-08"
+    },
+    {
+     "api_id": "34157634",
+     "name": "Jed Wallace",
+     "position": "FW",
+     "born": "1994-03-26"
+    },
+    {
+     "api_id": "34161417",
+     "name": "Robert Dickie",
+     "position": "DF",
+     "born": "1996-03-03"
+    },
+    {
+     "api_id": "34161434",
+     "name": "Bradley Collins",
+     "position": "GK",
+     "born": "1997-02-18"
+    },
+    {
+     "api_id": "34162226",
+     "name": "Elijah Adebayo",
+     "position": "FW",
+     "born": "1998-01-07"
+    },
+    {
+     "api_id": "34163804",
+     "name": "Scott Twine",
+     "position": "MF",
+     "born": "1999-07-14"
+    },
+    {
+     "api_id": "34173104",
+     "name": "Jason Knight",
+     "position": "MF",
+     "born": "2001-02-13"
+    },
+    {
+     "api_id": "34178506",
+     "name": "Lewis Thomas",
+     "position": "GK",
+     "born": "1997-09-20"
+    },
+    {
+     "api_id": "34192471",
+     "name": "Robert Atkinson",
+     "position": "DF",
+     "born": "1998-07-13"
+    },
+    {
+     "api_id": "34192630",
+     "name": "Cameron Pring",
+     "position": "DF",
+     "born": "1998-01-22"
+    },
+    {
+     "api_id": "34194085",
+     "name": "George Tanner",
+     "position": "DF",
+     "born": "1999-11-16"
+    },
+    {
+     "api_id": "34195263",
+     "name": "Sam Greenwood",
+     "position": "MF",
+     "born": "2002-01-26"
+    },
+    {
+     "api_id": "34200108",
+     "name": "Adam Randell",
+     "position": "MF",
+     "born": "2000-10-01"
+    },
+    {
+     "api_id": "34203472",
+     "name": "Dom Ballard",
+     "position": "FW",
+     "born": "2005-04-01"
+    },
+    {
+     "api_id": "34203633",
+     "name": "Sam Bell",
+     "position": "FW",
+     "born": "2002-05-23"
+    },
+    {
+     "api_id": "34216048",
+     "name": "Tomi Horvat",
+     "position": "MF",
+     "born": "1999-03-24"
+    },
+    {
+     "api_id": "34216138",
+     "name": "Luke McNally",
+     "position": "DF",
+     "born": "1999-09-20"
+    },
+    {
+     "api_id": "34218262",
+     "name": "Sam Tickle",
+     "position": "GK",
+     "born": "2002-03-31"
+    },
+    {
+     "api_id": "34220673",
+     "name": "Brian De Keersmaecker",
+     "position": "MF",
+     "born": "2000-05-06"
+    },
+    {
+     "api_id": "34226842",
+     "name": "Noah Eile",
+     "position": "DF",
+     "born": "2002-07-19"
+    },
+    {
+     "api_id": "34227223",
+     "name": "Lorent Tolaj",
+     "position": "FW",
+     "born": "2001-10-23"
+    },
+    {
+     "api_id": "34229580",
+     "name": "Yu Hirakawa",
+     "position": "FW",
+     "born": "2001-01-03"
+    },
+    {
+     "api_id": "34250882",
+     "name": "Gibson Yah",
+     "position": "MF",
+     "born": "2003-09-27"
+    },
+    {
+     "api_id": "34252032",
+     "name": "Lisav Eissat",
+     "position": "DF",
+     "born": "2005-01-13"
+    },
+    {
+     "api_id": "34294515",
+     "name": "Elijah Morrison",
+     "position": "MF",
+     "born": "2006-03-18"
+    },
+    {
+     "api_id": "34295949",
+     "name": "Rio Cardines",
+     "position": "MF",
+     "born": "2006-07-01"
+    }
+   ]
+  },
+  {
+   "club": "Leicester City",
+   "api_team_id": "133626",
+   "players": [
+    {
+     "api_id": "34145769",
+     "name": "David Cornell",
+     "position": "GK",
+     "born": "1991-03-28"
+    },
+    {
+     "api_id": "34145848",
+     "name": "John Lundstram",
+     "position": "MF",
+     "born": "1994-02-18"
+    },
+    {
+     "api_id": "34146147",
+     "name": "Alex McCarthy",
+     "position": "GK",
+     "born": "1989-12-03"
+    },
+    {
+     "api_id": "34157652",
+     "name": "Conor Chaplin",
+     "position": "MF",
+     "born": "1997-02-16"
+    },
+    {
+     "api_id": "34159086",
+     "name": "Bobby Decordova-Reid",
+     "position": "MF",
+     "born": "1993-02-02"
+    },
+    {
+     "api_id": "34159089",
+     "name": "Wes Burns",
+     "position": "FW",
+     "born": "1994-11-23"
+    },
+    {
+     "api_id": "34161588",
+     "name": "Harry Souttar",
+     "position": "DF",
+     "born": "1998-10-22"
+    },
+    {
+     "api_id": "34170158",
+     "name": "Will Smallbone",
+     "position": "MF",
+     "born": "2000-02-21"
+    },
+    {
+     "api_id": "34174946",
+     "name": "Woyo Coulibaly",
+     "position": "DF",
+     "born": "1999-05-26"
+    },
+    {
+     "api_id": "34176291",
+     "name": "Liam Cullen",
+     "position": "FW",
+     "born": "1999-04-23"
+    },
+    {
+     "api_id": "34176313",
+     "name": "Emil Riis Jakobsen",
+     "position": "FW",
+     "born": "1998-06-24"
+    },
+    {
+     "api_id": "34176821",
+     "name": "Memeh Okoli",
+     "position": "DF",
+     "born": "2001-07-13"
+    },
+    {
+     "api_id": "34192433",
+     "name": "Luke Thomas",
+     "position": "DF",
+     "born": "2001-06-10"
+    },
+    {
+     "api_id": "34196271",
+     "name": "Warren O'Hora",
+     "position": "DF",
+     "born": "1999-04-19"
+    },
+    {
+     "api_id": "34199487",
+     "name": "Christian McFarlane",
+     "position": "DF",
+     "born": "2007-01-25"
+    },
+    {
+     "api_id": "34200215",
+     "name": "Jakub Stolarczyk",
+     "position": "GK",
+     "born": "2000-12-19"
+    },
+    {
+     "api_id": "34220745",
+     "name": "Ben Nelson",
+     "position": "DF",
+     "born": "2004-03-18"
+    },
+    {
+     "api_id": "34226081",
+     "name": "Admir Bristrić",
+     "position": "FW",
+     "born": "2003-04-28"
+    },
+    {
+     "api_id": "34231000",
+     "name": "Franco Ravizzoli",
+     "position": "GK",
+     "born": "1997-07-09"
+    },
+    {
+     "api_id": "34234535",
+     "name": "Tom Watson",
+     "position": "FW",
+     "born": "2006-04-08"
+    },
+    {
+     "api_id": "34251515",
+     "name": "Kamari Doyle",
+     "position": "MF",
+     "born": "2005-08-01"
+    },
+    {
+     "api_id": "34251954",
+     "name": "Sammy Braybrooke",
+     "position": "MF",
+     "born": "2004-03-12"
+    },
+    {
+     "api_id": "34294718",
+     "name": "Jayden Joseph",
+     "position": "MF",
+     "born": "2006-04-29"
+    },
+    {
+     "api_id": "34297977",
+     "name": "Harry Howell",
+     "position": "MF",
+     "born": "2008-04-20"
+    },
+    {
+     "api_id": "34302175",
+     "name": "Louis Page",
+     "position": "DF",
+     "born": "2008-10-24"
+    },
+    {
+     "api_id": "34336899",
+     "name": "Will Alves",
+     "position": "MF",
+     "born": "2005-05-04"
+    },
+    {
+     "api_id": "34434239",
+     "name": "Olabade Aluko",
+     "position": "DF",
+     "born": "2006-11-30"
+    }
+   ]
+  },
+  {
+   "club": "Sheffield Wednesday",
+   "api_team_id": "133837",
+   "players": [
+    {
+     "api_id": "34145564",
+     "name": "Barry Bannan",
+     "position": "MF",
+     "born": "1989-12-01"
+    },
+    {
+     "api_id": "34145645",
+     "name": "Reece James",
+     "position": "DF",
+     "born": "1993-11-07"
+    },
+    {
+     "api_id": "34146149",
+     "name": "Joe Lumley",
+     "position": "GK",
+     "born": "1995-02-15"
+    },
+    {
+     "api_id": "34147655",
+     "name": "Max Lowe",
+     "position": "DF",
+     "born": "1997-05-11"
+    },
+    {
+     "api_id": "34147871",
+     "name": "Liam Cooper",
+     "position": "DF",
+     "born": "1991-08-30"
+    },
+    {
+     "api_id": "34148558",
+     "name": "Liam Palmer",
+     "position": "DF",
+     "born": "1991-09-19"
+    },
+    {
+     "api_id": "34148984",
+     "name": "Connal Trueman",
+     "position": "GK",
+     "born": "1996-03-26"
+    },
+    {
+     "api_id": "34158952",
+     "name": "Ricardo Santos",
+     "position": "DF",
+     "born": "1995-06-18"
+    },
+    {
+     "api_id": "34161875",
+     "name": "Jamal Lowe",
+     "position": "FW",
+     "born": "1994-07-21"
+    },
+    {
+     "api_id": "34168052",
+     "name": "Yan Valery",
+     "position": "DF",
+     "born": "1999-02-22"
+    },
+    {
+     "api_id": "34176860",
+     "name": "Callum Slattery",
+     "position": "MF",
+     "born": "1999-02-08"
+    },
+    {
+     "api_id": "34177865",
+     "name": "Billy Mitchell",
+     "position": "MF",
+     "born": "2001-04-07"
+    },
+    {
+     "api_id": "34192912",
+     "name": "Di'Shon Bernard",
+     "position": "DF",
+     "born": "2000-10-14"
+    },
+    {
+     "api_id": "34195242",
+     "name": "Tyler Onyango",
+     "position": "MF",
+     "born": "2003-03-04"
+    },
+    {
+     "api_id": "34202533",
+     "name": "Ali Al Hamadi",
+     "position": "FW",
+     "born": "2002-03-01"
+    },
+    {
+     "api_id": "34215680",
+     "name": "Sean Fusire",
+     "position": "MF",
+     "born": "2005-05-31"
+    },
+    {
+     "api_id": "34217641",
+     "name": "Davis Keillor-Dunn",
+     "position": "MF",
+     "born": "1997-11-02"
+    },
+    {
+     "api_id": "34217673",
+     "name": "Louie Barry",
+     "position": "FW",
+     "born": "2003-06-21"
+    },
+    {
+     "api_id": "34218284",
+     "name": "Ashley Maynard-Brewer",
+     "position": "GK",
+     "born": "1999-06-25"
+    },
+    {
+     "api_id": "34220276",
+     "name": "Mason Burstow",
+     "position": "FW",
+     "born": "2003-08-04"
+    },
+    {
+     "api_id": "34250382",
+     "name": "Sil Swinkels",
+     "position": "DF",
+     "born": "2004-01-06"
+    },
+    {
+     "api_id": "34252281",
+     "name": "Gabriel Otegbayo",
+     "position": "DF",
+     "born": "2005-02-11"
+    },
+    {
+     "api_id": "34289514",
+     "name": "Jordi Liongola",
+     "position": "MF",
+     "born": "2000-05-17"
+    },
+    {
+     "api_id": "34294478",
+     "name": "Jaden Heskey",
+     "position": "FW",
+     "born": "2005-12-17"
+    },
+    {
+     "api_id": "34294831",
+     "name": "Kieran Morrison",
+     "position": "MF",
+     "born": "2006-11-09"
+    },
+    {
+     "api_id": "34419715",
+     "name": "Jarvis Thornton",
+     "position": "MF",
+     "born": "2006-01-10"
+    },
+    {
+     "api_id": "34434556",
+     "name": "Harry Gray",
+     "position": "MF",
+     "born": "2008-10-08"
+    },
+    {
+     "api_id": "34435645",
+     "name": "William Grainger",
+     "position": "FW",
+     "born": "2008-11-20"
+    },
+    {
+     "api_id": "34437516",
+     "name": "Ernie Weaver",
+     "position": "DF",
+     "born": "2006-10-05"
+    }
+   ]
+  }
+ ]
+}

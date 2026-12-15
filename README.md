@@ -86,12 +86,26 @@ ausgeschlossen) wurde die Teilnehmermenge je Liga gebildet und 1:1 mit den Verei
 Saison 2026/27 (Auf-/Absteiger). Ergebnis: alle 8 Vereinslisten stimmten; es waren keine Korrekturen nötig.
 Aus den Events entstanden die `data/schedules/*.json` (nur Paarung, Spieltag, Datum; keine Ergebnisse):
 BL 34, 2. BL 34, PL 38, Championship 46, LaLiga 38, LaLiga 2 42, Serie A 38, Serie B 38 Spieltage
-(jeweils vollständig, keine Duplikate). Stärken/Marktwerte/Kader liefert die API nicht und bleiben Platzhalter.
+(jeweils vollständig, keine Duplikate).
+
+### Echte Kader (TheSportsDB)
+
+`data/squads/<liga>.json` (eingebettet via `build.rs` als `EMBEDDED_SQUADS`, Zuordnung über Liga-ID + Vereinsname;
+Vereine ohne Eintrag bekommen weiterhin generierte Kader). Quelle: v2 `list/players/<idTeam>` je Verein; die Team-IDs
+stammen aus `idHomeTeam`/`idAwayTeam` des 2025/26-Spielplans (nicht aus `list/teams`, das 2026/27 liefert).
+Gespeichert werden `api_id`, Name, Position (GK/DF/MF/FW) und Geburtsdatum (Alter relativ zum 01.08.2025).
+Positions-Mapping: Goalkeeper -> GK; Defender, Centre-Back, Left/Right-Back, Full-back -> DF; Midfielder,
+Central/Attacking/Defensive/Left/Right Midfield -> MF; Forward, Attacker, Centre-Forward, Wingers, Second Striker -> FW.
+Nicht-Spieler (Manager, Coaches, Präsidenten, CEO, leere Position) werden verworfen.
+Spieler: BL 480, 2. BL 502, PL 548, Championship 667, LaLiga 522, LaLiga 2 556, Serie A 558, Serie B 617.
+Stärke und Marktwert liefert die API nicht: sie werden deterministisch aus FNV-1a(Name|Verein), Vereinsstärke und
+Alter berechnet (stabil über Neustarts). Die Kader sind so unvollständig wie TheSportsDB (einige Vereine <20 Spieler,
+einzelne ohne/mit nur einem Torwart).
 
 ## Stand / offene Punkte
 
-* Ligen: reale Vereine und Spielpläne 2025/26 (verifiziert, s. o.); Kader, Namen, Stärken,
-  Marktwerte sind generierte Platzhalter.
+* Ligen: reale Vereine, Spielpläne und Kader 2025/26 (verifiziert, s. o.); Stärken und
+  Marktwerte sind deterministisch generierte Platzhalter.
 * Kein Saisonwechsel (Auf-/Abstieg, neue Saison), keine Alterung/Vertragslaufzeiten, keine Transferfenster/KI-Transfers.
 * Verletzungen/Sperren/Wechsel sind reine Ticker-Daten ohne Einfluss auf spätere Simulationen; Aufstellungen fehlen.
 * Tabellen-Tiebreaker: Punkte, Tordifferenz, Tore (kein direkter Vergleich).

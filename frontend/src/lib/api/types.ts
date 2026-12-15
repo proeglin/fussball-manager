@@ -10,7 +10,7 @@ export interface Overview {
 }
 
 export interface Player {
-  id: number; name: string; position: Position; age: number; overall: number; market_value: number;
+  id: number; name: string; position: Position; age: number; birth_date?: string | null; api_id?: string | null; overall: number; market_value: number;
 }
 export interface MarketEntry extends Player { club_id: number; club_name: string; league_id: string }
 
@@ -33,7 +33,7 @@ export interface TableRow {
   rank: number; club_id: number; club_name: string; played: number; won: number; drawn: number; lost: number;
   goals_for: number; goals_against: number; goal_diff: number; points: number;
 }
-export interface ScorerRow { player_id: number; name: string; club_name: string; goals: number; assists: number }
+export interface ScorerRow { player_id: number; name: string; club_id: number; club_name: string; goals: number; assists: number }
 export interface Squad {
   club: { id: number; name: string; short: string; budget: number; league_id: string };
   players: Player[];

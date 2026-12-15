@@ -1,0 +1,3126 @@
+{
+ "league_id": "bundesliga2",
+ "source": "thesportsdb v2 list/players",
+ "clubs": [
+  {
+   "club": "FC Schalke 04",
+   "api_team_id": "133661",
+   "players": [
+    {
+     "api_id": "34145499",
+     "name": "Tomas Kalas",
+     "position": "DF",
+     "born": "1993-05-15"
+    },
+    {
+     "api_id": "34145609",
+     "name": "Edin Džeko",
+     "position": "FW",
+     "born": "1986-03-17"
+    },
+    {
+     "api_id": "34155074",
+     "name": "Kenan Karaman",
+     "position": "FW",
+     "born": "1994-03-05"
+    },
+    {
+     "api_id": "34155209",
+     "name": "Kevin Muller",
+     "position": "GK",
+     "born": "1991-03-15"
+    },
+    {
+     "api_id": "34155336",
+     "name": "Loris Karius",
+     "position": "GK",
+     "born": "1993-06-22"
+    },
+    {
+     "api_id": "34155796",
+     "name": "Robin Gosens",
+     "position": "DF",
+     "born": "1994-07-05"
+    },
+    {
+     "api_id": "34165450",
+     "name": "Nikola Katić",
+     "position": "DF",
+     "born": "1996-10-10"
+    },
+    {
+     "api_id": "34169114",
+     "name": "Hee-chan Hwang",
+     "position": "FW",
+     "born": "1996-01-26"
+    },
+    {
+     "api_id": "34169303",
+     "name": "Timo Becker",
+     "position": "DF",
+     "born": "1997-03-25"
+    },
+    {
+     "api_id": "34171971",
+     "name": "Maximilian Wöber",
+     "position": "DF",
+     "born": "1998-02-04"
+    },
+    {
+     "api_id": "34173302",
+     "name": "Junior Dina Ebimbe",
+     "position": "MF",
+     "born": "2000-11-21"
+    },
+    {
+     "api_id": "34173447",
+     "name": "Adil Aouchiche",
+     "position": "MF",
+     "born": "2002-07-15"
+    },
+    {
+     "api_id": "34174982",
+     "name": "Bryan Lasme",
+     "position": "FW",
+     "born": "1998-11-14"
+    },
+    {
+     "api_id": "34175434",
+     "name": "Dejan Ljubičić",
+     "position": "MF",
+     "born": "1997-10-08"
+    },
+    {
+     "api_id": "34175849",
+     "name": "Finn Porath",
+     "position": "MF",
+     "born": "1997-02-23"
+    },
+    {
+     "api_id": "34177018",
+     "name": "Ron Schallenberg",
+     "position": "MF",
+     "born": "1998-10-06"
+    },
+    {
+     "api_id": "34177513",
+     "name": "Janik Bachmann",
+     "position": "MF",
+     "born": "1996-05-06"
+    },
+    {
+     "api_id": "34177848",
+     "name": "Moussa Sylla",
+     "position": "FW",
+     "born": "1999-11-25"
+    },
+    {
+     "api_id": "34180563",
+     "name": "Satoshi Tanaka",
+     "position": "MF",
+     "born": "2002-08-13"
+    },
+    {
+     "api_id": "34193413",
+     "name": "Junior Adamu",
+     "position": "FW",
+     "born": "2001-06-06"
+    },
+    {
+     "api_id": "34216996",
+     "name": "Hasan Kuruçay",
+     "position": "DF",
+     "born": "1997-08-31"
+    },
+    {
+     "api_id": "34224698",
+     "name": "Adrian Gantenbein",
+     "position": "DF",
+     "born": "2001-04-18"
+    },
+    {
+     "api_id": "34225976",
+     "name": "Emil Højlund",
+     "position": "FW",
+     "born": "2005-01-04"
+    },
+    {
+     "api_id": "34250347",
+     "name": "Soufian El-Faouzi",
+     "position": "MF",
+     "born": "2002-07-13"
+    },
+    {
+     "api_id": "34300513",
+     "name": "Vitalie Becker",
+     "position": "DF",
+     "born": "2005-03-03"
+    },
+    {
+     "api_id": "34421136",
+     "name": "Mertcan Ayhan",
+     "position": "DF",
+     "born": "2006-09-08"
+    },
+    {
+     "api_id": "34441302",
+     "name": "Luca Vozar",
+     "position": "MF",
+     "born": "2007-05-06"
+    }
+   ]
+  },
+  {
+   "club": "Hertha BSC",
+   "api_team_id": "133658",
+   "players": [
+    {
+     "api_id": "34155061",
+     "name": "Paul Seguin",
+     "position": "MF",
+     "born": "1995-03-29"
+    },
+    {
+     "api_id": "34155176",
+     "name": "Marius Gersbeck",
+     "position": "GK",
+     "born": "1995-06-20"
+    },
+    {
+     "api_id": "34164090",
+     "name": "Diego Demme",
+     "position": "MF",
+     "born": "1991-11-21"
+    },
+    {
+     "api_id": "34164268",
+     "name": "Dawid Kownacki",
+     "position": "FW",
+     "born": "1997-03-14"
+    },
+    {
+     "api_id": "34169117",
+     "name": "Mads Valentin",
+     "position": "DF",
+     "born": "1996-09-01"
+    },
+    {
+     "api_id": "34169336",
+     "name": "Josip Brekalo",
+     "position": "FW",
+     "born": "1998-06-23"
+    },
+    {
+     "api_id": "34169340",
+     "name": "John Brooks",
+     "position": "DF",
+     "born": "1993-01-28"
+    },
+    {
+     "api_id": "34169679",
+     "name": "Toni Leistner",
+     "position": "DF",
+     "born": "1990-08-19"
+    },
+    {
+     "api_id": "34170418",
+     "name": "Deyovaisio Zeefuik",
+     "position": "DF",
+     "born": "1998-03-11"
+    },
+    {
+     "api_id": "34172079",
+     "name": "Jón Dagur Thorsteinsson",
+     "position": "MF",
+     "born": "1998-11-26"
+    },
+    {
+     "api_id": "34174731",
+     "name": "Kevin Sessa",
+     "position": "MF",
+     "born": "2000-07-06"
+    },
+    {
+     "api_id": "34177872",
+     "name": "Márton Dárdai",
+     "position": "DF",
+     "born": "2002-02-12"
+    },
+    {
+     "api_id": "34193514",
+     "name": "Linus Gechter",
+     "position": "DF",
+     "born": "2004-02-27"
+    },
+    {
+     "api_id": "34219241",
+     "name": "Pascal Klemens",
+     "position": "MF",
+     "born": "2005-02-23"
+    },
+    {
+     "api_id": "34219245",
+     "name": "Julian Eitschberger",
+     "position": "DF",
+     "born": "2004-03-05"
+    },
+    {
+     "api_id": "34220511",
+     "name": "Jan-Luca Schuler",
+     "position": "FW",
+     "born": "1999-03-22"
+    },
+    {
+     "api_id": "34220607",
+     "name": "Gustaf Nilsson",
+     "position": "FW",
+     "born": "1997-05-23"
+    },
+    {
+     "api_id": "34250270",
+     "name": "Tim Goller",
+     "position": "GK",
+     "born": "2005-01-26"
+    },
+    {
+     "api_id": "34253302",
+     "name": "Oluwaseun Adewumi",
+     "position": "FW",
+     "born": "2005-02-23"
+    },
+    {
+     "api_id": "34275830",
+     "name": "Sebastian Grønning",
+     "position": "FW",
+     "born": "1997-02-03"
+    },
+    {
+     "api_id": "34283641",
+     "name": "Niklas Kolbe",
+     "position": "DF",
+     "born": "1996-12-27"
+    },
+    {
+     "api_id": "34296235",
+     "name": "Farid Alfa-Ruprecht",
+     "position": "FW",
+     "born": "2006-03-28"
+    },
+    {
+     "api_id": "34296410",
+     "name": "Konstantin Heide",
+     "position": "GK",
+     "born": "2006-01-27"
+    },
+    {
+     "api_id": "34302402",
+     "name": "Boris Lum",
+     "position": "DF",
+     "born": "2007-10-02"
+    },
+    {
+     "api_id": "34419965",
+     "name": "Janne Berner",
+     "position": "DF",
+     "born": "2005-04-06"
+    },
+    {
+     "api_id": "34419966",
+     "name": "Tim Hoffmann",
+     "position": "DF",
+     "born": "2005-02-26"
+    }
+   ]
+  },
+  {
+   "club": "SC Paderborn 07",
+   "api_team_id": "134551",
+   "players": [
+    {
+     "api_id": "34169118",
+     "name": "Felix Götze",
+     "position": "DF",
+     "born": "1998-02-11"
+    },
+    {
+     "api_id": "34169269",
+     "name": "Sven Michel",
+     "position": "FW",
+     "born": "1990-07-15"
+    },
+    {
+     "api_id": "34169301",
+     "name": "Markus Schubert",
+     "position": "GK",
+     "born": "1998-06-12"
+    },
+    {
+     "api_id": "34173315",
+     "name": "Rayan Philippe",
+     "position": "FW",
+     "born": "2000-10-23"
+    },
+    {
+     "api_id": "34174169",
+     "name": "Oliver Batista Meier",
+     "position": "MF",
+     "born": "2001-02-16"
+    },
+    {
+     "api_id": "34175394",
+     "name": "Steffen Tigges",
+     "position": "FW",
+     "born": "1998-07-31"
+    },
+    {
+     "api_id": "34177485",
+     "name": "Marvin Pieringer",
+     "position": "FW",
+     "born": "1999-10-04"
+    },
+    {
+     "api_id": "34200294",
+     "name": "Gabriel Vidović",
+     "position": "FW",
+     "born": "2003-12-01"
+    },
+    {
+     "api_id": "34215611",
+     "name": "Marcel Hoffmeier",
+     "position": "DF",
+     "born": "1999-07-15"
+    },
+    {
+     "api_id": "34215613",
+     "name": "Raphael Obermair",
+     "position": "MF",
+     "born": "1996-04-01"
+    },
+    {
+     "api_id": "34225698",
+     "name": "Laurin Curda",
+     "position": "DF",
+     "born": "2001-10-30"
+    },
+    {
+     "api_id": "34225699",
+     "name": "Mattes Hansen",
+     "position": "MF",
+     "born": "2004-05-15"
+    },
+    {
+     "api_id": "34245506",
+     "name": "Tjark Scheller",
+     "position": "DF",
+     "born": "2002-01-12"
+    },
+    {
+     "api_id": "34245507",
+     "name": "Santiago Castañeda",
+     "position": "MF",
+     "born": "2004-11-13"
+    },
+    {
+     "api_id": "34245509",
+     "name": "Sebastian Klaas",
+     "position": "MF",
+     "born": "1998-06-30"
+    },
+    {
+     "api_id": "34277462",
+     "name": "Nahuel Noll",
+     "position": "GK",
+     "born": "2003-03-17"
+    },
+    {
+     "api_id": "34278517",
+     "name": "Laurin Ulrich",
+     "position": "MF",
+     "born": "2005-01-31"
+    },
+    {
+     "api_id": "34300514",
+     "name": "Deniz Zeitler",
+     "position": "FW",
+     "born": "2006-12-13"
+    },
+    {
+     "api_id": "34419648",
+     "name": "Jano ter Horst",
+     "position": "DF",
+     "born": "2002-06-19"
+    },
+    {
+     "api_id": "34433324",
+     "name": "Tom Baack",
+     "position": "MF",
+     "born": "1999-03-13"
+    },
+    {
+     "api_id": "34434001",
+     "name": "Florian Pruhs",
+     "position": "GK",
+     "born": "2006-02-06"
+    },
+    {
+     "api_id": "34434003",
+     "name": "Jonah Sticker",
+     "position": "DF",
+     "born": "2004-05-08"
+    },
+    {
+     "api_id": "34434004",
+     "name": "Stefano Marino",
+     "position": "FW",
+     "born": "2004-03-12"
+    },
+    {
+     "api_id": "34434007",
+     "name": "Ruben Müller",
+     "position": "MF",
+     "born": "2005-08-24"
+    },
+    {
+     "api_id": "34441282",
+     "name": "Albert Millgramm",
+     "position": "FW",
+     "born": "2004-11-12"
+    },
+    {
+     "api_id": "34441295",
+     "name": "Nyamekye Awortwie-Grant",
+     "position": "DF",
+     "born": "2000-08-07"
+    },
+    {
+     "api_id": "34441296",
+     "name": "Luka Đurić",
+     "position": "MF",
+     "born": "2003-06-18"
+    },
+    {
+     "api_id": "34442501",
+     "name": "Clemens Lippmann",
+     "position": "MF",
+     "born": "2006-06-28"
+    }
+   ]
+  },
+  {
+   "club": "Holstein Kiel",
+   "api_team_id": "136027",
+   "players": [
+    {
+     "api_id": "34155393",
+     "name": "Jonas Meffert",
+     "position": "MF",
+     "born": "1994-09-04"
+    },
+    {
+     "api_id": "34160682",
+     "name": "Patrick Erras",
+     "position": "MF",
+     "born": "1995-01-21"
+    },
+    {
+     "api_id": "34163486",
+     "name": "Steven Skrzybski",
+     "position": "FW",
+     "born": "1992-11-18"
+    },
+    {
+     "api_id": "34169270",
+     "name": "Sebastian Schonlau",
+     "position": "MF",
+     "born": "1994-08-05"
+    },
+    {
+     "api_id": "34174698",
+     "name": "Marco Komenda",
+     "position": "DF",
+     "born": "1996-11-26"
+    },
+    {
+     "api_id": "34182023",
+     "name": "John Tolkin",
+     "position": "DF",
+     "born": "2002-07-31"
+    },
+    {
+     "api_id": "34196025",
+     "name": "Faride Alidou",
+     "position": "MF",
+     "born": "2001-07-18"
+    },
+    {
+     "api_id": "34218200",
+     "name": "Jonas Torrissen Therkelsen",
+     "position": "MF",
+     "born": "2003-05-05"
+    },
+    {
+     "api_id": "34218861",
+     "name": "Guillermo Balzi",
+     "position": "MF",
+     "born": "2001-07-23"
+    },
+    {
+     "api_id": "34220533",
+     "name": "Carl Johansson",
+     "position": "DF",
+     "born": "1994-05-23"
+    },
+    {
+     "api_id": "34225267",
+     "name": "Gyan de Regt",
+     "position": "FW",
+     "born": "2003-08-18"
+    },
+    {
+     "api_id": "34229586",
+     "name": "Hiroki Sekine",
+     "position": "DF",
+     "born": "2002-08-11"
+    },
+    {
+     "api_id": "34233975",
+     "name": "Adrián Kaprálik",
+     "position": "MF",
+     "born": "2002-06-10"
+    },
+    {
+     "api_id": "34236373",
+     "name": "Ivan Nekić",
+     "position": "DF",
+     "born": "2000-12-24"
+    },
+    {
+     "api_id": "34239215",
+     "name": "Giorgi Kvilitaia",
+     "position": "FW",
+     "born": "1993-10-01"
+    },
+    {
+     "api_id": "34242258",
+     "name": "Kasper Davidsen",
+     "position": "MF",
+     "born": "2005-01-25"
+    },
+    {
+     "api_id": "34242456",
+     "name": "David Zec",
+     "position": "DF",
+     "born": "2000-01-05"
+    },
+    {
+     "api_id": "34247305",
+     "name": "Timon Weiner",
+     "position": "GK",
+     "born": "1999-01-18"
+    },
+    {
+     "api_id": "34247306",
+     "name": "Andu Kelati",
+     "position": "MF",
+     "born": "2002-08-13"
+    },
+    {
+     "api_id": "34252653",
+     "name": "Phil Harres",
+     "position": "FW",
+     "born": "2002-03-25"
+    },
+    {
+     "api_id": "34252663",
+     "name": "Lasse Rosenboom",
+     "position": "DF",
+     "born": "2002-01-19"
+    },
+    {
+     "api_id": "34269787",
+     "name": "Marcel Engelhardt",
+     "position": "GK",
+     "born": "1993-04-05"
+    },
+    {
+     "api_id": "34276799",
+     "name": "Jonas Krumrey",
+     "position": "GK",
+     "born": "2003-11-25"
+    },
+    {
+     "api_id": "34278342",
+     "name": "Marcus Müller",
+     "position": "FW",
+     "born": "2002-08-20"
+    },
+    {
+     "api_id": "34301714",
+     "name": "Hamza Muqaj",
+     "position": "MF",
+     "born": "2005-10-03"
+    },
+    {
+     "api_id": "34432986",
+     "name": "Lio Rothenhagen",
+     "position": "GK",
+     "born": "2006-08-31"
+    },
+    {
+     "api_id": "34432987",
+     "name": "Leon Parduzi",
+     "position": "DF",
+     "born": "2006-12-10"
+    },
+    {
+     "api_id": "34432988",
+     "name": "Frederik Roslyng",
+     "position": "DF",
+     "born": "2005-01-10"
+    },
+    {
+     "api_id": "34435415",
+     "name": "Niko Takahashi Cendagorta",
+     "position": "DF",
+     "born": "2005-08-17"
+    },
+    {
+     "api_id": "34441179",
+     "name": "Noah Haubjerg Ellegaard Madsen",
+     "position": "DF",
+     "born": "2001-09-17"
+    },
+    {
+     "api_id": "34441180",
+     "name": "Moritz Reimers",
+     "position": "MF",
+     "born": "2007-02-13"
+    },
+    {
+     "api_id": "34441181",
+     "name": "Mark Richter Monserrat",
+     "position": "FW",
+     "born": "2008-08-05"
+    }
+   ]
+  },
+  {
+   "club": "Arminia Bielefeld",
+   "api_team_id": "133852",
+   "players": [
+    {
+     "api_id": "34155047",
+     "name": "Robin Knoche",
+     "position": "DF",
+     "born": "1992-05-22"
+    },
+    {
+     "api_id": "34169123",
+     "name": "Noah Sarenren Bazee",
+     "position": "FW",
+     "born": "1996-08-21"
+    },
+    {
+     "api_id": "34170406",
+     "name": "Sam Schreck",
+     "position": "MF",
+     "born": "1999-01-29"
+    },
+    {
+     "api_id": "34174607",
+     "name": "Tim-Henry Handwerker",
+     "position": "DF",
+     "born": "1998-05-19"
+    },
+    {
+     "api_id": "34174636",
+     "name": "Marvin Mehlem",
+     "position": "MF",
+     "born": "1997-09-11"
+    },
+    {
+     "api_id": "34174682",
+     "name": "Maximilian Bauer",
+     "position": "DF",
+     "born": "2000-02-09"
+    },
+    {
+     "api_id": "34178012",
+     "name": "Isaiah Young",
+     "position": "FW",
+     "born": "1998-03-30"
+    },
+    {
+     "api_id": "34192531",
+     "name": "Arne Sicker",
+     "position": "DF",
+     "born": "1997-04-17"
+    },
+    {
+     "api_id": "34199248",
+     "name": "Joel Felix",
+     "position": "DF",
+     "born": "1998-01-13"
+    },
+    {
+     "api_id": "34216163",
+     "name": "Henri Koudossou",
+     "position": "MF",
+     "born": "1999-09-03"
+    },
+    {
+     "api_id": "34216995",
+     "name": "Leon Jensen",
+     "position": "MF",
+     "born": "1997-05-19"
+    },
+    {
+     "api_id": "34220499",
+     "name": "Jannik Rochelt",
+     "position": "MF",
+     "born": "1998-09-27"
+    },
+    {
+     "api_id": "34220507",
+     "name": "Lukas Kunze",
+     "position": "MF",
+     "born": "1998-06-14"
+    },
+    {
+     "api_id": "34220703",
+     "name": "David Min",
+     "position": "FW",
+     "born": "1999-06-23"
+    },
+    {
+     "api_id": "34274339",
+     "name": "Stefano Russo",
+     "position": "MF",
+     "born": "2000-06-29"
+    },
+    {
+     "api_id": "34276392",
+     "name": "Leo Oppermann",
+     "position": "GK",
+     "born": "2001-08-28"
+    },
+    {
+     "api_id": "34277429",
+     "name": "Jonas Kersken",
+     "position": "GK",
+     "born": "2000-09-01"
+    },
+    {
+     "api_id": "34285634",
+     "name": "Joel Grodowski",
+     "position": "FW",
+     "born": "1997-11-30"
+    },
+    {
+     "api_id": "34289148",
+     "name": "Maximilian Großer",
+     "position": "MF",
+     "born": "2001-07-23"
+    },
+    {
+     "api_id": "34289223",
+     "name": "Leon Schneider",
+     "position": "DF",
+     "born": "2000-06-19"
+    },
+    {
+     "api_id": "34293519",
+     "name": "Marius Wörl",
+     "position": "MF",
+     "born": "2004-04-05"
+    },
+    {
+     "api_id": "34297961",
+     "name": "Justin Lukas",
+     "position": "MF",
+     "born": "2006-01-06"
+    },
+    {
+     "api_id": "34302353",
+     "name": "Felix Hagmann",
+     "position": "DF",
+     "born": "2004-01-29"
+    },
+    {
+     "api_id": "34303672",
+     "name": "Benjamin Boakye",
+     "position": "FW",
+     "born": "2005-03-07"
+    },
+    {
+     "api_id": "34432550",
+     "name": "Thaddäus-Monju Momuluh",
+     "position": "FW",
+     "born": "2002-02-18"
+    },
+    {
+     "api_id": "34432551",
+     "name": "Daniel Richter",
+     "position": "FW",
+     "born": "2008-04-08"
+    },
+    {
+     "api_id": "34432552",
+     "name": "Philip Hildesheim",
+     "position": "GK",
+     "born": "2005-02-09"
+    }
+   ]
+  },
+  {
+   "club": "Fortuna Düsseldorf",
+   "api_team_id": "133935",
+   "players": [
+    {
+     "api_id": "34155736",
+     "name": "Jordy de Wijs",
+     "position": "DF",
+     "born": "1995-01-08"
+    },
+    {
+     "api_id": "34169163",
+     "name": "Matthias Zimmermann",
+     "position": "DF",
+     "born": "1992-06-16"
+    },
+    {
+     "api_id": "34169177",
+     "name": "Dominique Heintz",
+     "position": "DF",
+     "born": "1993-08-15"
+    },
+    {
+     "api_id": "34169317",
+     "name": "Christopher Lenz",
+     "position": "DF",
+     "born": "1994-09-22"
+    },
+    {
+     "api_id": "34173863",
+     "name": "Moritz Heyer",
+     "position": "DF",
+     "born": "1995-04-04"
+    },
+    {
+     "api_id": "34174008",
+     "name": "Sotiris Alexandropoulos",
+     "position": "MF",
+     "born": "2001-11-26"
+    },
+    {
+     "api_id": "34195959",
+     "name": "Tim Christopher Oberdorf",
+     "position": "DF",
+     "born": "1996-08-16"
+    },
+    {
+     "api_id": "34196528",
+     "name": "Marcel Lotka",
+     "position": "GK",
+     "born": "2001-05-25"
+    },
+    {
+     "api_id": "34217045",
+     "name": "Tan-Kenneth Leka-Schmidt",
+     "position": "DF",
+     "born": "2002-06-03"
+    },
+    {
+     "api_id": "34223840",
+     "name": "Valgeir Lunddal Friðriksson",
+     "position": "DF",
+     "born": "2001-09-24"
+    },
+    {
+     "api_id": "34227643",
+     "name": "Luca Raimund",
+     "position": "MF",
+     "born": "2005-04-09"
+    },
+    {
+     "api_id": "34253750",
+     "name": "Jordi Paulina",
+     "position": "FW",
+     "born": "2004-09-23"
+    },
+    {
+     "api_id": "34276234",
+     "name": "Florian Schock",
+     "position": "GK",
+     "born": "2001-05-22"
+    },
+    {
+     "api_id": "34276405",
+     "name": "Lasse Rieß",
+     "position": "GK",
+     "born": "2001-07-27"
+    },
+    {
+     "api_id": "34300997",
+     "name": "Karim Affo",
+     "position": "FW",
+     "born": "2006-04-05"
+    },
+    {
+     "api_id": "34433913",
+     "name": "Elias Egouli",
+     "position": "DF",
+     "born": "2002-08-06"
+    },
+    {
+     "api_id": "34433914",
+     "name": "Hamza Anhari",
+     "position": "MF",
+     "born": "2004-01-30"
+    }
+   ]
+  },
+  {
+   "club": "SV Darmstadt 98",
+   "api_team_id": "134693",
+   "players": [
+    {
+     "api_id": "34155194",
+     "name": "Fabian Holland",
+     "position": "MF",
+     "born": "1990-07-11"
+    },
+    {
+     "api_id": "34162127",
+     "name": "Raoul Petretta",
+     "position": "DF",
+     "born": "1997-03-24"
+    },
+    {
+     "api_id": "34169151",
+     "name": "Matthias Bader",
+     "position": "DF",
+     "born": "1997-07-17"
+    },
+    {
+     "api_id": "34170046",
+     "name": "Marco Richter",
+     "position": "FW",
+     "born": "1997-11-24"
+    },
+    {
+     "api_id": "34174023",
+     "name": "Matondo-Merveille Papela",
+     "position": "MF",
+     "born": "2001-01-18"
+    },
+    {
+     "api_id": "34174610",
+     "name": "Fabian Nürnberger",
+     "position": "MF",
+     "born": "1999-07-28"
+    },
+    {
+     "api_id": "34174640",
+     "name": "Patric Pfeiffer",
+     "position": "DF",
+     "born": "1999-08-20"
+    },
+    {
+     "api_id": "34174643",
+     "name": "Marcel Schuhen",
+     "position": "GK",
+     "born": "1993-01-13"
+    },
+    {
+     "api_id": "34175654",
+     "name": "Aleksandar Vukotić",
+     "position": "DF",
+     "born": "1995-07-22"
+    },
+    {
+     "api_id": "34175916",
+     "name": "Alexander Brunst-Zöllner",
+     "position": "GK",
+     "born": "1995-07-07"
+    },
+    {
+     "api_id": "34197772",
+     "name": "William Mikelbrencis",
+     "position": "DF",
+     "born": "2004-02-25"
+    },
+    {
+     "api_id": "34200642",
+     "name": "Noah Weißhaupt",
+     "position": "FW",
+     "born": "2001-09-20"
+    },
+    {
+     "api_id": "34208426",
+     "name": "Hiroki Akiyama",
+     "position": "MF",
+     "born": "2000-12-09"
+    },
+    {
+     "api_id": "34216986",
+     "name": "Kai Klefisch",
+     "position": "MF",
+     "born": "1999-12-03"
+    },
+    {
+     "api_id": "34218525",
+     "name": "Milan Smit",
+     "position": "FW",
+     "born": "2003-02-13"
+    },
+    {
+     "api_id": "34220494",
+     "name": "Carlo Sickinger",
+     "position": "MF",
+     "born": "1997-07-29"
+    },
+    {
+     "api_id": "34220506",
+     "name": "Florian Kleinhansl",
+     "position": "DF",
+     "born": "2000-08-11"
+    },
+    {
+     "api_id": "34220508",
+     "name": "Lars Kehl",
+     "position": "MF",
+     "born": "2002-04-08"
+    },
+    {
+     "api_id": "34220707",
+     "name": "Lance Duijvestijn",
+     "position": "MF",
+     "born": "1999-01-15"
+    },
+    {
+     "api_id": "34244137",
+     "name": "Yannik Lührs",
+     "position": "DF",
+     "born": "2003-09-09"
+    },
+    {
+     "api_id": "34245579",
+     "name": "Nicolas Verkooijen",
+     "position": "MF",
+     "born": "2005-12-05"
+    },
+    {
+     "api_id": "34283564",
+     "name": "Luca Marseiler",
+     "position": "FW",
+     "born": "1997-02-18"
+    },
+    {
+     "api_id": "34289360",
+     "name": "Fynn-Luca Lakenmacher",
+     "position": "FW",
+     "born": "2000-05-10"
+    },
+    {
+     "api_id": "34289780",
+     "name": "Christopher Lannert",
+     "position": "DF",
+     "born": "1998-06-08"
+    },
+    {
+     "api_id": "34292250",
+     "name": "Yosuke Furukawa",
+     "position": "MF",
+     "born": "2003-07-16"
+    },
+    {
+     "api_id": "34301588",
+     "name": "Grayson Dettoni",
+     "position": "DF",
+     "born": "2005-06-29"
+    },
+    {
+     "api_id": "34304094",
+     "name": "Tim Arnold",
+     "position": "DF",
+     "born": "2006-07-29"
+    }
+   ]
+  },
+  {
+   "club": "VfL Bochum",
+   "api_team_id": "133839",
+   "players": [
+    {
+     "api_id": "34155008",
+     "name": "Kevin Vogt",
+     "position": "MF",
+     "born": "1991-09-23"
+    },
+    {
+     "api_id": "34155010",
+     "name": "Timo Horn",
+     "position": "GK",
+     "born": "1993-05-12"
+    },
+    {
+     "api_id": "34155272",
+     "name": "Philipp Hofmann",
+     "position": "FW",
+     "born": "1993-09-30"
+    },
+    {
+     "api_id": "34155277",
+     "name": "Marcel Sobottka",
+     "position": "MF",
+     "born": "1994-04-25"
+    },
+    {
+     "api_id": "34164948",
+     "name": "Matúš Bero",
+     "position": "MF",
+     "born": "1995-09-06"
+    },
+    {
+     "api_id": "34169284",
+     "name": "Gerrit Holtmann",
+     "position": "FW",
+     "born": "1995-03-25"
+    },
+    {
+     "api_id": "34170449",
+     "name": "Sean Klaiber",
+     "position": "DF",
+     "born": "1994-07-31"
+    },
+    {
+     "api_id": "34173089",
+     "name": "Jean-Manuel Mbom",
+     "position": "MF",
+     "born": "2000-02-24"
+    },
+    {
+     "api_id": "34174165",
+     "name": "Maximilian Wittek",
+     "position": "DF",
+     "born": "1995-08-21"
+    },
+    {
+     "api_id": "34175540",
+     "name": "Michael Steinwender",
+     "position": "DF",
+     "born": "2000-05-04"
+    },
+    {
+     "api_id": "34192238",
+     "name": "Tino Casali",
+     "position": "GK",
+     "born": "1995-11-14"
+    },
+    {
+     "api_id": "34197616",
+     "name": "Karol Mets",
+     "position": "DF",
+     "born": "1993-05-16"
+    },
+    {
+     "api_id": "34198723",
+     "name": "Koji Miyoshi",
+     "position": "MF",
+     "born": "1997-03-26"
+    },
+    {
+     "api_id": "34200230",
+     "name": "Charlie Patino",
+     "position": "MF",
+     "born": "2003-10-17"
+    },
+    {
+     "api_id": "34202719",
+     "name": "Daniel Hanslik",
+     "position": "FW",
+     "born": "1996-10-06"
+    },
+    {
+     "api_id": "34217014",
+     "name": "Philipp Strompf",
+     "position": "DF",
+     "born": "1998-04-23"
+    },
+    {
+     "api_id": "34220631",
+     "name": "Jarne Steuckers",
+     "position": "MF",
+     "born": "2002-02-04"
+    },
+    {
+     "api_id": "34220876",
+     "name": "Christian Kjelder Rasmussen",
+     "position": "FW",
+     "born": "2003-01-19"
+    },
+    {
+     "api_id": "34220885",
+     "name": "Oliver Olsen",
+     "position": "DF",
+     "born": "2000-08-13"
+    },
+    {
+     "api_id": "34222024",
+     "name": "Noah Loosli",
+     "position": "DF",
+     "born": "1997-01-23"
+    },
+    {
+     "api_id": "34231172",
+     "name": "Ibrahim Sissoko",
+     "position": "FW",
+     "born": "1995-11-27"
+    },
+    {
+     "api_id": "34234538",
+     "name": "Kjell-Arik Wätjen",
+     "position": "MF",
+     "born": "2006-02-16"
+    },
+    {
+     "api_id": "34236392",
+     "name": "Enis Çokaj",
+     "position": "MF",
+     "born": "1999-02-23"
+    },
+    {
+     "api_id": "34237323",
+     "name": "Mikkel Rakneberg",
+     "position": "FW",
+     "born": "2002-02-28"
+    },
+    {
+     "api_id": "34247303",
+     "name": "Mats Pannewig",
+     "position": "MF",
+     "born": "2004-10-28"
+    },
+    {
+     "api_id": "34253747",
+     "name": "Babis Drakas",
+     "position": "FW",
+     "born": "2003-02-04"
+    },
+    {
+     "api_id": "34278778",
+     "name": "Aurel Wagbe",
+     "position": "MF",
+     "born": "2004-02-04"
+    },
+    {
+     "api_id": "34279601",
+     "name": "Hugo Rölleke",
+     "position": "GK",
+     "born": "2005-05-06"
+    },
+    {
+     "api_id": "34293042",
+     "name": "Yigit Karademir",
+     "position": "DF",
+     "born": "2004-04-10"
+    },
+    {
+     "api_id": "34295795",
+     "name": "Mansour Ouro-Tagba",
+     "position": "FW",
+     "born": "2004-12-17"
+    }
+   ]
+  },
+  {
+   "club": "SV Elversberg",
+   "api_team_id": "138411",
+   "players": [
+    {
+     "api_id": "34169110",
+     "name": "Jan Gyamerah",
+     "position": "DF",
+     "born": "1995-06-18"
+    },
+    {
+     "api_id": "34180801",
+     "name": "Lukas Petkov",
+     "position": "FW",
+     "born": "2000-11-01"
+    },
+    {
+     "api_id": "34192520",
+     "name": "Maximilian Rohr",
+     "position": "DF",
+     "born": "1995-06-27"
+    },
+    {
+     "api_id": "34196409",
+     "name": "Lasse Günther",
+     "position": "MF",
+     "born": "2003-03-21"
+    },
+    {
+     "api_id": "34199185",
+     "name": "Nicholas Mickelson",
+     "position": "DF",
+     "born": "1999-07-24"
+    },
+    {
+     "api_id": "34200417",
+     "name": "Łukasz Poręba",
+     "position": "MF",
+     "born": "2000-03-13"
+    },
+    {
+     "api_id": "34202556",
+     "name": "Amara Condé",
+     "position": "MF",
+     "born": "1997-01-06"
+    },
+    {
+     "api_id": "34219941",
+     "name": "Noah Darvich",
+     "position": "MF",
+     "born": "2006-09-25"
+    },
+    {
+     "api_id": "34220492",
+     "name": "Nicolas Kristof",
+     "position": "GK",
+     "born": "1999-12-20"
+    },
+    {
+     "api_id": "34220621",
+     "name": "Florian Le Joncour",
+     "position": "DF",
+     "born": "1995-02-03"
+    },
+    {
+     "api_id": "34245521",
+     "name": "Lukas Pinckert",
+     "position": "DF",
+     "born": "2000-01-22"
+    },
+    {
+     "api_id": "34245522",
+     "name": "Julius Schmahl",
+     "position": "MF",
+     "born": "2002-12-21"
+    },
+    {
+     "api_id": "34245523",
+     "name": "Luca Schnellbacher",
+     "position": "MF",
+     "born": "1994-05-06"
+    },
+    {
+     "api_id": "34252757",
+     "name": "Cole Campbell",
+     "position": "FW",
+     "born": "2006-02-20"
+    },
+    {
+     "api_id": "34278221",
+     "name": "Noel Futkeu",
+     "position": "FW",
+     "born": "2002-12-06"
+    },
+    {
+     "api_id": "34280902",
+     "name": "Frank Lehmann",
+     "position": "GK",
+     "born": "1989-04-29"
+    },
+    {
+     "api_id": "34286679",
+     "name": "Tim Boss",
+     "position": "GK",
+     "born": "1993-06-28"
+    },
+    {
+     "api_id": "34295110",
+     "name": "Maurice Krattenmacher",
+     "position": "MF",
+     "born": "2005-08-11"
+    },
+    {
+     "api_id": "34296137",
+     "name": "Tom Zimmerschied",
+     "position": "FW",
+     "born": "1998-09-22"
+    },
+    {
+     "api_id": "34298138",
+     "name": "Francis Onyeka",
+     "position": "FW",
+     "born": "2007-04-29"
+    },
+    {
+     "api_id": "34317385",
+     "name": "Luca Sirch",
+     "position": "DF",
+     "born": "1999-06-14"
+    },
+    {
+     "api_id": "34432555",
+     "name": "Luis Seifert",
+     "position": "DF",
+     "born": "2004-01-26"
+    },
+    {
+     "api_id": "34432556",
+     "name": "Felix Keidel",
+     "position": "DF",
+     "born": "2003-06-14"
+    },
+    {
+     "api_id": "34434503",
+     "name": "David Mokwa",
+     "position": "FW",
+     "born": "2004-05-03"
+    },
+    {
+     "api_id": "34441196",
+     "name": "Raif Adam",
+     "position": "FW",
+     "born": "2005-09-07"
+    }
+   ]
+  },
+  {
+   "club": "1. FC Nürnberg",
+   "api_team_id": "133659",
+   "players": [
+    {
+     "api_id": "34155335",
+     "name": "Christian Mathenia",
+     "position": "GK",
+     "born": "1992-03-31"
+    },
+    {
+     "api_id": "34174724",
+     "name": "Julian Justvan",
+     "position": "MF",
+     "born": "1998-04-02"
+    },
+    {
+     "api_id": "34174847",
+     "name": "Mickaël Biron",
+     "position": "FW",
+     "born": "1997-08-26"
+    },
+    {
+     "api_id": "34177532",
+     "name": "Finn Becker",
+     "position": "MF",
+     "born": "2000-06-08"
+    },
+    {
+     "api_id": "34193525",
+     "name": "Giannis Masouras",
+     "position": "DF",
+     "born": "1996-08-24"
+    },
+    {
+     "api_id": "34199452",
+     "name": "Styopa Mkrtchyan",
+     "position": "DF",
+     "born": "2003-02-17"
+    },
+    {
+     "api_id": "34216125",
+     "name": "William Bøving",
+     "position": "MF",
+     "born": "2003-03-01"
+    },
+    {
+     "api_id": "34219807",
+     "name": "Mikayil Faye",
+     "position": "DF",
+     "born": "2004-07-14"
+    },
+    {
+     "api_id": "34231281",
+     "name": "Rayan Ghrieb",
+     "position": "FW",
+     "born": "1999-04-21"
+    },
+    {
+     "api_id": "34232844",
+     "name": "Adam Markhiev",
+     "position": "MF",
+     "born": "2002-03-17"
+    },
+    {
+     "api_id": "34233486",
+     "name": "Alexis Kalogeropoulos",
+     "position": "DF",
+     "born": "2004-07-26"
+    },
+    {
+     "api_id": "34242205",
+     "name": "Mohamed Alì Zoma",
+     "position": "FW",
+     "born": "2003-12-15"
+    },
+    {
+     "api_id": "34245498",
+     "name": "Jan Reichert",
+     "position": "GK",
+     "born": "2001-06-28"
+    },
+    {
+     "api_id": "34245511",
+     "name": "Adriano Grimaldi",
+     "position": "FW",
+     "born": "1991-04-05"
+    },
+    {
+     "api_id": "34245557",
+     "name": "Sigurd Hauso Haugen",
+     "position": "FW",
+     "born": "1997-07-17"
+    },
+    {
+     "api_id": "34276771",
+     "name": "Fynn Otto",
+     "position": "DF",
+     "born": "2002-03-08"
+    },
+    {
+     "api_id": "34278739",
+     "name": "Tarek Buchmann",
+     "position": "DF",
+     "born": "2005-02-28"
+    },
+    {
+     "api_id": "34296319",
+     "name": "Rafael Lubach",
+     "position": "MF",
+     "born": "2005-01-11"
+    },
+    {
+     "api_id": "34297934",
+     "name": "Andrea Ceresoli",
+     "position": "DF",
+     "born": "2003-03-25"
+    },
+    {
+     "api_id": "34301250",
+     "name": "Tim Janisch",
+     "position": "FW",
+     "born": "2005-08-12"
+    },
+    {
+     "api_id": "34433316",
+     "name": "Kristian Mandić",
+     "position": "DF",
+     "born": "2007-10-02"
+    },
+    {
+     "api_id": "34433317",
+     "name": "Robin Lisewski",
+     "position": "GK",
+     "born": "2006-02-13"
+    },
+    {
+     "api_id": "34433318",
+     "name": "Ayoub Chaikhoun",
+     "position": "MF",
+     "born": "2006-01-22"
+    },
+    {
+     "api_id": "34433320",
+     "name": "Noah Le Bret Maboulou",
+     "position": "FW",
+     "born": "2005-01-16"
+    },
+    {
+     "api_id": "34433322",
+     "name": "Eryk Grzywacz",
+     "position": "MF",
+     "born": "2006-03-24"
+    },
+    {
+     "api_id": "34433323",
+     "name": "Eric Porstner",
+     "position": "DF",
+     "born": "2007-05-09"
+    },
+    {
+     "api_id": "34434505",
+     "name": "Piet Scobel",
+     "position": "FW",
+     "born": "2005-04-22"
+    },
+    {
+     "api_id": "34438457",
+     "name": "Piet Lasse Scobel",
+     "position": "FW",
+     "born": "2005-04-22"
+    },
+    {
+     "api_id": "34441182",
+     "name": "Can Yaha Moustfa",
+     "position": "FW",
+     "born": "2004-11-19"
+    },
+    {
+     "api_id": "34441279",
+     "name": "Javi Fernández",
+     "position": "MF",
+     "born": "2006-11-28"
+    }
+   ]
+  },
+  {
+   "club": "Karlsruher SC",
+   "api_team_id": "135293",
+   "players": [
+    {
+     "api_id": "34155069",
+     "name": "Sebastian Jung",
+     "position": "DF",
+     "born": "1990-06-22"
+    },
+    {
+     "api_id": "34161543",
+     "name": "Marcel Franke",
+     "position": "DF",
+     "born": "1993-04-05"
+    },
+    {
+     "api_id": "34163471",
+     "name": "Dženis Burnić",
+     "position": "MF",
+     "born": "1998-05-22"
+    },
+    {
+     "api_id": "34169104",
+     "name": "Stephan Ambrosius",
+     "position": "DF",
+     "born": "1998-12-18"
+    },
+    {
+     "api_id": "34173645",
+     "name": "Philipp Förster",
+     "position": "MF",
+     "born": "1995-02-04"
+    },
+    {
+     "api_id": "34174612",
+     "name": "Fabian Schleusener",
+     "position": "FW",
+     "born": "1991-10-24"
+    },
+    {
+     "api_id": "34174619",
+     "name": "Christoph Kobald",
+     "position": "DF",
+     "born": "1997-08-18"
+    },
+    {
+     "api_id": "34174623",
+     "name": "Marvin Wanitzek",
+     "position": "MF",
+     "born": "1993-05-07"
+    },
+    {
+     "api_id": "34174713",
+     "name": "Robin Himmelmann",
+     "position": "GK",
+     "born": "1989-02-05"
+    },
+    {
+     "api_id": "34176209",
+     "name": "Tim Civeja",
+     "position": "MF",
+     "born": "2002-01-04"
+    },
+    {
+     "api_id": "34195853",
+     "name": "Lilian Egloff",
+     "position": "MF",
+     "born": "2002-08-20"
+    },
+    {
+     "api_id": "34196571",
+     "name": "Marcel Beifus",
+     "position": "DF",
+     "born": "2002-10-27"
+    },
+    {
+     "api_id": "34199183",
+     "name": "Hans Christian Bernat",
+     "position": "GK",
+     "born": "2000-11-13"
+    },
+    {
+     "api_id": "34202560",
+     "name": "Andreas Müller",
+     "position": "MF",
+     "born": "2000-07-20"
+    },
+    {
+     "api_id": "34229056",
+     "name": "Shio Fukuda",
+     "position": "FW",
+     "born": "2004-04-08"
+    },
+    {
+     "api_id": "34230993",
+     "name": "Leon Opitz",
+     "position": "FW",
+     "born": "2005-04-11"
+    },
+    {
+     "api_id": "34242410",
+     "name": "Hyeok-Kyu Kwon",
+     "position": "MF",
+     "born": "2001-03-13"
+    },
+    {
+     "api_id": "34245504",
+     "name": "Ali-Eren Ersungur",
+     "position": "MF",
+     "born": "2005-11-22"
+    },
+    {
+     "api_id": "34433987",
+     "name": "Aki Koch",
+     "position": "GK",
+     "born": "2004-03-18"
+    },
+    {
+     "api_id": "34433988",
+     "name": "Efe-Kaan Sihlaroğlu",
+     "position": "MF",
+     "born": "2005-07-08"
+    },
+    {
+     "api_id": "34433989",
+     "name": "Paul Scholl",
+     "position": "DF",
+     "born": "2006-07-23"
+    },
+    {
+     "api_id": "34433990",
+     "name": "Rafael Pinto Pedrosa",
+     "position": "MF",
+     "born": "2007-09-30"
+    },
+    {
+     "api_id": "34438335",
+     "name": "Kevin Wiethaup",
+     "position": "MF",
+     "born": "2005-08-06"
+    },
+    {
+     "api_id": "34438336",
+     "name": "Noel Eichinger",
+     "position": "FW",
+     "born": "2001-08-02"
+    },
+    {
+     "api_id": "34438337",
+     "name": "Davis Meyer John",
+     "position": "FW",
+     "born": "2009-07-29"
+    }
+   ]
+  },
+  {
+   "club": "Preußen Münster",
+   "api_team_id": "137965",
+   "players": [
+    {
+     "api_id": "34153123",
+     "name": "Mikkel Kirkeskov",
+     "position": "DF",
+     "born": "1991-09-05"
+    },
+    {
+     "api_id": "34155717",
+     "name": "Jorrit Hendrix",
+     "position": "MF",
+     "born": "1995-02-06"
+    },
+    {
+     "api_id": "34169243",
+     "name": "Marcel Benger",
+     "position": "DF",
+     "born": "1998-07-02"
+    },
+    {
+     "api_id": "34169307",
+     "name": "Joshua Mees",
+     "position": "FW",
+     "born": "1996-04-15"
+    },
+    {
+     "api_id": "34174602",
+     "name": "Charalambos Makridis",
+     "position": "FW",
+     "born": "1996-07-05"
+    },
+    {
+     "api_id": "34174681",
+     "name": "Marco Meyerhöfer",
+     "position": "DF",
+     "born": "1995-11-18"
+    },
+    {
+     "api_id": "34174775",
+     "name": "Etienne Amenyido",
+     "position": "FW",
+     "born": "1998-03-01"
+    },
+    {
+     "api_id": "34178041",
+     "name": "Malik Batmaz",
+     "position": "FW",
+     "born": "2000-03-17"
+    },
+    {
+     "api_id": "34192956",
+     "name": "Marvin Schulz",
+     "position": "MF",
+     "born": "1995-01-15"
+    },
+    {
+     "api_id": "34200254",
+     "name": "Oscar Vilhelmsson",
+     "position": "FW",
+     "born": "2003-10-02"
+    },
+    {
+     "api_id": "34220315",
+     "name": "Antonio Tikvić",
+     "position": "DF",
+     "born": "2004-04-21"
+    },
+    {
+     "api_id": "34234295",
+     "name": "Zidan Sertdemir",
+     "position": "MF",
+     "born": "2005-02-04"
+    },
+    {
+     "api_id": "34272999",
+     "name": "Morten Behrens",
+     "position": "GK",
+     "born": "1997-04-01"
+    },
+    {
+     "api_id": "34274061",
+     "name": "Romario Rösch",
+     "position": "MF",
+     "born": "1999-07-01"
+    },
+    {
+     "api_id": "34274499",
+     "name": "Ryan Johansson",
+     "position": "DF",
+     "born": "2001-02-15"
+    },
+    {
+     "api_id": "34275679",
+     "name": "Lars Lokotsch",
+     "position": "FW",
+     "born": "1996-05-17"
+    },
+    {
+     "api_id": "34276673",
+     "name": "Tim-Justin Dietrich",
+     "position": "DF",
+     "born": "2002-11-08"
+    },
+    {
+     "api_id": "34282304",
+     "name": "Philipp Maier",
+     "position": "MF",
+     "born": "1994-06-14"
+    },
+    {
+     "api_id": "34286877",
+     "name": "Torge Paetow",
+     "position": "DF",
+     "born": "1995-08-14"
+    },
+    {
+     "api_id": "34288101",
+     "name": "Felix Higl",
+     "position": "FW",
+     "born": "1997-01-08"
+    },
+    {
+     "api_id": "34292257",
+     "name": "Niko Koulis",
+     "position": "DF",
+     "born": "1999-05-04"
+    },
+    {
+     "api_id": "34293531",
+     "name": "Luca Bolay",
+     "position": "DF",
+     "born": "2002-07-25"
+    },
+    {
+     "api_id": "34296423",
+     "name": "Yassine Bouchama",
+     "position": "MF",
+     "born": "1997-05-28"
+    },
+    {
+     "api_id": "34296459",
+     "name": "Marian Kirsch",
+     "position": "GK",
+     "born": "2004-02-12"
+    },
+    {
+     "api_id": "34298101",
+     "name": "Montell Ndikom",
+     "position": "FW",
+     "born": "2005-02-05"
+    },
+    {
+     "api_id": "34301702",
+     "name": "Mika Harald Stuhlmacher",
+     "position": "MF",
+     "born": "2002-11-02"
+    },
+    {
+     "api_id": "34303103",
+     "name": "Wesley Adeh",
+     "position": "MF",
+     "born": "2007-01-08"
+    },
+    {
+     "api_id": "34303208",
+     "name": "Leon Tasov",
+     "position": "FW",
+     "born": "2004-11-13"
+    },
+    {
+     "api_id": "34419647",
+     "name": "Simon Scherder",
+     "position": "DF",
+     "born": "1993-04-02"
+    },
+    {
+     "api_id": "34419649",
+     "name": "Rico Preißinger",
+     "position": "MF",
+     "born": "1996-07-21"
+    },
+    {
+     "api_id": "34419651",
+     "name": "Marvin Benjamins",
+     "position": "MF",
+     "born": "2002-09-25"
+    },
+    {
+     "api_id": "34441183",
+     "name": "Lucas Christopher Zeller",
+     "position": "DF",
+     "born": "2000-03-14"
+    },
+    {
+     "api_id": "34441184",
+     "name": "Matthis Harsman",
+     "position": "GK",
+     "born": "1999-10-04"
+    },
+    {
+     "api_id": "34441185",
+     "name": "Jakob Benjamin Korte",
+     "position": "MF",
+     "born": "2003-05-15"
+    },
+    {
+     "api_id": "34441186",
+     "name": "Samuel Moïse Althaus",
+     "position": "MF",
+     "born": "2006-01-10"
+    }
+   ]
+  },
+  {
+   "club": "SpVgg Greuther Fürth",
+   "api_team_id": "134099",
+   "players": [
+    {
+     "api_id": "34154885",
+     "name": "Julian Green",
+     "position": "MF",
+     "born": "1995-06-06"
+    },
+    {
+     "api_id": "34154993",
+     "name": "Felix Klaus",
+     "position": "MF",
+     "born": "1992-09-13"
+    },
+    {
+     "api_id": "34166141",
+     "name": "Jordan Pefok",
+     "position": "FW",
+     "born": "1996-04-26"
+    },
+    {
+     "api_id": "34169178",
+     "name": "Gian-Luca Itter",
+     "position": "DF",
+     "born": "1999-01-05"
+    },
+    {
+     "api_id": "34169411",
+     "name": "Dennis Srbeny",
+     "position": "FW",
+     "born": "1994-05-05"
+    },
+    {
+     "api_id": "34174723",
+     "name": "Shinta Appelkamp",
+     "position": "MF",
+     "born": "2000-11-01"
+    },
+    {
+     "api_id": "34174770",
+     "name": "Jannik Dehm",
+     "position": "DF",
+     "born": "1996-05-02"
+    },
+    {
+     "api_id": "34175339",
+     "name": "Marco John",
+     "position": "MF",
+     "born": "2002-04-02"
+    },
+    {
+     "api_id": "34193288",
+     "name": "Brynjar Bjarnason",
+     "position": "DF",
+     "born": "1999-12-06"
+    },
+    {
+     "api_id": "34194323",
+     "name": "Paul Will",
+     "position": "MF",
+     "born": "1999-03-01"
+    },
+    {
+     "api_id": "34215612",
+     "name": "Jannis Heuer",
+     "position": "DF",
+     "born": "1999-07-29"
+    },
+    {
+     "api_id": "34216972",
+     "name": "Jomaine Consbruch",
+     "position": "MF",
+     "born": "2002-01-26"
+    },
+    {
+     "api_id": "34230116",
+     "name": "Sacha Bansé",
+     "position": "MF",
+     "born": "2001-03-16"
+    },
+    {
+     "api_id": "34245939",
+     "name": "Hendry Blank",
+     "position": "DF",
+     "born": "2004-08-21"
+    },
+    {
+     "api_id": "34246274",
+     "name": "Ole Pohlmann",
+     "position": "MF",
+     "born": "2001-04-05"
+    },
+    {
+     "api_id": "34250348",
+     "name": "Faton Ademi",
+     "position": "MF",
+     "born": "2006-05-19"
+    },
+    {
+     "api_id": "34271341",
+     "name": "Christian Ortag",
+     "position": "GK",
+     "born": "1995-01-14"
+    },
+    {
+     "api_id": "34272333",
+     "name": "Nils-Jonathan Körber",
+     "position": "GK",
+     "born": "1996-11-13"
+    },
+    {
+     "api_id": "34278263",
+     "name": "Noah König",
+     "position": "DF",
+     "born": "2003-05-17"
+    },
+    {
+     "api_id": "34279438",
+     "name": "Timo Schlieck",
+     "position": "GK",
+     "born": "2006-03-02"
+    },
+    {
+     "api_id": "34279621",
+     "name": "Maxim Dal",
+     "position": "DF",
+     "born": "2006-01-26"
+    },
+    {
+     "api_id": "34289326",
+     "name": "Doni Arifi",
+     "position": "MF",
+     "born": "2002-04-11"
+    },
+    {
+     "api_id": "34294973",
+     "name": "Aaron Keller",
+     "position": "FW",
+     "born": "2004-05-15"
+    },
+    {
+     "api_id": "34301038",
+     "name": "Elias Benkara",
+     "position": "DF",
+     "born": "2007-04-29"
+    },
+    {
+     "api_id": "34336029",
+     "name": "Krisztián Keresztes",
+     "position": "DF",
+     "born": "2000-01-04"
+    },
+    {
+     "api_id": "34434508",
+     "name": "Silas Prüfrock",
+     "position": "GK",
+     "born": "2005-01-25"
+    },
+    {
+     "api_id": "34438487",
+     "name": "Omar Sillah",
+     "position": "FW",
+     "born": "2003-07-25"
+    },
+    {
+     "api_id": "34438488",
+     "name": "Silas Joel Prüfrock",
+     "position": "GK",
+     "born": "2005-01-25"
+    },
+    {
+     "api_id": "34438489",
+     "name": "Jakob Krautkrämer",
+     "position": "DF",
+     "born": "2005-04-15"
+    },
+    {
+     "api_id": "34438490",
+     "name": "Florian Hellstern",
+     "position": "GK",
+     "born": "2007-10-18"
+    },
+    {
+     "api_id": "34438491",
+     "name": "Lukas Reich",
+     "position": "DF",
+     "born": "2006-10-24"
+    }
+   ]
+  },
+  {
+   "club": "Dynamo Dresden",
+   "api_team_id": "135655",
+   "players": [
+    {
+     "api_id": "34155033",
+     "name": "Daniel Mesenholer",
+     "position": "GK",
+     "born": "1995-07-24"
+    },
+    {
+     "api_id": "34155065",
+     "name": "Stefan Kutschke",
+     "position": "FW",
+     "born": "1988-11-03"
+    },
+    {
+     "api_id": "34155412",
+     "name": "Lukas Boeder",
+     "position": "DF",
+     "born": "1997-04-18"
+    },
+    {
+     "api_id": "34169152",
+     "name": "Niklas Hauptmann",
+     "position": "MF",
+     "born": "1996-06-27"
+    },
+    {
+     "api_id": "34172296",
+     "name": "Lennart Grill",
+     "position": "GK",
+     "born": "1999-01-25"
+    },
+    {
+     "api_id": "34174639",
+     "name": "Nicolai Rapp",
+     "position": "DF",
+     "born": "1996-12-13"
+    },
+    {
+     "api_id": "34174749",
+     "name": "Alexander Rossipal",
+     "position": "DF",
+     "born": "1996-06-06"
+    },
+    {
+     "api_id": "34175504",
+     "name": "Ahmet Muhamedbegovic",
+     "position": "DF",
+     "born": "1998-10-30"
+    },
+    {
+     "api_id": "34192534",
+     "name": "Konrad Faber",
+     "position": "MF",
+     "born": "1997-11-04"
+    },
+    {
+     "api_id": "34194307",
+     "name": "Christoph Daferner",
+     "position": "FW",
+     "born": "1998-01-12"
+    },
+    {
+     "api_id": "34194321",
+     "name": "Luca Herrmann",
+     "position": "MF",
+     "born": "1999-02-20"
+    },
+    {
+     "api_id": "34196254",
+     "name": "Tobias Raschl",
+     "position": "MF",
+     "born": "2000-02-21"
+    },
+    {
+     "api_id": "34202773",
+     "name": "Vincent Vermeij",
+     "position": "FW",
+     "born": "1994-08-09"
+    },
+    {
+     "api_id": "34203588",
+     "name": "Robert Wagner",
+     "position": "MF",
+     "born": "2003-07-14"
+    },
+    {
+     "api_id": "34216036",
+     "name": "Simon Straudi",
+     "position": "DF",
+     "born": "1999-01-27"
+    },
+    {
+     "api_id": "34217013",
+     "name": "Jan-Hendrik Marx",
+     "position": "DF",
+     "born": "1995-04-26"
+    },
+    {
+     "api_id": "34220501",
+     "name": "Brooklyn Ezeh",
+     "position": "DF",
+     "born": "2001-06-23"
+    },
+    {
+     "api_id": "34220527",
+     "name": "Nils Fröling",
+     "position": "FW",
+     "born": "2000-04-20"
+    },
+    {
+     "api_id": "34220531",
+     "name": "Jonas Sterner",
+     "position": "MF",
+     "born": "2002-05-13"
+    },
+    {
+     "api_id": "34221699",
+     "name": "Thomas Keller",
+     "position": "MF",
+     "born": "1999-08-05"
+    },
+    {
+     "api_id": "34225350",
+     "name": "Ben Bobzien",
+     "position": "MF",
+     "born": "2003-04-29"
+    },
+    {
+     "api_id": "34245280",
+     "name": "Julian Pauli",
+     "position": "DF",
+     "born": "2005-07-18"
+    },
+    {
+     "api_id": "34287133",
+     "name": "Vinko Sapina",
+     "position": "MF",
+     "born": "1995-06-29"
+    },
+    {
+     "api_id": "34291036",
+     "name": "Lars Bünning",
+     "position": "DF",
+     "born": "1998-02-27"
+    },
+    {
+     "api_id": "34291370",
+     "name": "Jakob Lemmer",
+     "position": "FW",
+     "born": "2000-04-26"
+    },
+    {
+     "api_id": "34293419",
+     "name": "Sascha Risch",
+     "position": "DF",
+     "born": "2000-04-13"
+    },
+    {
+     "api_id": "34293653",
+     "name": "Elias Bethke",
+     "position": "GK",
+     "born": "2003-03-21"
+    },
+    {
+     "api_id": "34301823",
+     "name": "Till Neininger",
+     "position": "DF",
+     "born": "2007-04-03"
+    },
+    {
+     "api_id": "34303814",
+     "name": "Patrice Čović",
+     "position": "MF",
+     "born": "2007-06-25"
+    },
+    {
+     "api_id": "34434009",
+     "name": "Kennedy Okpala",
+     "position": "FW",
+     "born": "2004-12-17"
+    },
+    {
+     "api_id": "34434500",
+     "name": "Tim Stanislaw Schreiber",
+     "position": "GK",
+     "born": "2002-04-24"
+    },
+    {
+     "api_id": "34434504",
+     "name": "Friedrich Müller",
+     "position": "DF",
+     "born": "2006-02-14"
+    }
+   ]
+  },
+  {
+   "club": "Hannover 96",
+   "api_team_id": "133656",
+   "players": [
+    {
+     "api_id": "34172074",
+     "name": "Mustapha Bundu",
+     "position": "FW",
+     "born": "1997-02-27"
+    },
+    {
+     "api_id": "34173086",
+     "name": "Marcel Hartel",
+     "position": "MF",
+     "born": "1996-01-19"
+    },
+    {
+     "api_id": "34174686",
+     "name": "Håvard Nielsen",
+     "position": "FW",
+     "born": "1993-07-15"
+    },
+    {
+     "api_id": "34175403",
+     "name": "Benedikt Pichler",
+     "position": "FW",
+     "born": "1997-07-20"
+    },
+    {
+     "api_id": "34179413",
+     "name": "Waniss Taibi",
+     "position": "MF",
+     "born": "2002-03-07"
+    },
+    {
+     "api_id": "34199017",
+     "name": "Benjamin Källman",
+     "position": "FW",
+     "born": "1998-06-17"
+    },
+    {
+     "api_id": "34216052",
+     "name": "Jean Hugonet",
+     "position": "DF",
+     "born": "1999-11-24"
+    },
+    {
+     "api_id": "34216990",
+     "name": "Boris Tomiak",
+     "position": "DF",
+     "born": "1998-09-11"
+    },
+    {
+     "api_id": "34220495",
+     "name": "Maurice Neubauer",
+     "position": "DF",
+     "born": "1996-04-29"
+    },
+    {
+     "api_id": "34221821",
+     "name": "Virgil Ghiță",
+     "position": "DF",
+     "born": "1998-06-04"
+    },
+    {
+     "api_id": "34224633",
+     "name": "Pascal Loretz",
+     "position": "GK",
+     "born": "2003-06-01"
+    },
+    {
+     "api_id": "34225956",
+     "name": "Stefán Þórðarson",
+     "position": "MF",
+     "born": "1998-10-16"
+    },
+    {
+     "api_id": "34228121",
+     "name": "Ime Okon",
+     "position": "DF",
+     "born": "2004-02-20"
+    },
+    {
+     "api_id": "34236354",
+     "name": "Emir Sahiti",
+     "position": "FW",
+     "born": "1998-11-29"
+    },
+    {
+     "api_id": "34253741",
+     "name": "Franz Roggow",
+     "position": "MF",
+     "born": "2002-07-14"
+    },
+    {
+     "api_id": "34265148",
+     "name": "Husseyn Chakroun",
+     "position": "FW",
+     "born": "2004-11-10"
+    },
+    {
+     "api_id": "34271330",
+     "name": "Leo Weinkauf",
+     "position": "GK",
+     "born": "1996-07-07"
+    },
+    {
+     "api_id": "34290035",
+     "name": "Bastian Allgeier",
+     "position": "DF",
+     "born": "2002-02-18"
+    },
+    {
+     "api_id": "34296608",
+     "name": "Kolja Oudenne",
+     "position": "MF",
+     "born": "2001-11-11"
+    },
+    {
+     "api_id": "34298102",
+     "name": "Lars Gindorf",
+     "position": "MF",
+     "born": "2001-08-13"
+    },
+    {
+     "api_id": "34419963",
+     "name": "Hayate Matsuda",
+     "position": "DF",
+     "born": "2003-10-02"
+    },
+    {
+     "api_id": "34439603",
+     "name": "Noah Engelbreth",
+     "position": "MF",
+     "born": "2005-06-12"
+    },
+    {
+     "api_id": "34440153",
+     "name": "Taycan Macid Etcibasi",
+     "position": "FW",
+     "born": "2007-05-21"
+    }
+   ]
+  },
+  {
+   "club": "1. FC Kaiserslautern",
+   "api_team_id": "133663",
+   "players": [
+    {
+     "api_id": "34164570",
+     "name": "Jacob Rasmussen",
+     "position": "DF",
+     "born": "1997-05-28"
+    },
+    {
+     "api_id": "34169265",
+     "name": "Marlon Ritter",
+     "position": "FW",
+     "born": "1994-10-15"
+    },
+    {
+     "api_id": "34172988",
+     "name": "Mergim Berisha",
+     "position": "FW",
+     "born": "1998-05-11"
+    },
+    {
+     "api_id": "34173648",
+     "name": "Fabian Kunze",
+     "position": "MF",
+     "born": "1998-06-14"
+    },
+    {
+     "api_id": "34174596",
+     "name": "Jan Elvedi",
+     "position": "DF",
+     "born": "1996-09-30"
+    },
+    {
+     "api_id": "34174597",
+     "name": "Erik Wekesser",
+     "position": "FW",
+     "born": "1997-07-03"
+    },
+    {
+     "api_id": "34195974",
+     "name": "Simon Asta",
+     "position": "DF",
+     "born": "2001-01-25"
+    },
+    {
+     "api_id": "34200194",
+     "name": "Paul Joly",
+     "position": "DF",
+     "born": "2000-06-07"
+    },
+    {
+     "api_id": "34216989",
+     "name": "Kenny Redondo",
+     "position": "MF",
+     "born": "1994-08-29"
+    },
+    {
+     "api_id": "34217196",
+     "name": "Erencan Yardımcı",
+     "position": "FW",
+     "born": "2002-02-04"
+    },
+    {
+     "api_id": "34220496",
+     "name": "Semih Şahin",
+     "position": "MF",
+     "born": "1999-12-22"
+    },
+    {
+     "api_id": "34220504",
+     "name": "Maxwell Gyamfi",
+     "position": "DF",
+     "born": "2000-01-18"
+    },
+    {
+     "api_id": "34220520",
+     "name": "Ivan Prtajin",
+     "position": "FW",
+     "born": "1996-05-14"
+    },
+    {
+     "api_id": "34226260",
+     "name": "Naatan Skyttä",
+     "position": "MF",
+     "born": "2002-05-07"
+    },
+    {
+     "api_id": "34228763",
+     "name": "Julian Krahl",
+     "position": "GK",
+     "born": "2000-01-22"
+    },
+    {
+     "api_id": "34230914",
+     "name": "Atanas Atanasov Chernev",
+     "position": "DF",
+     "born": "2002-03-25"
+    },
+    {
+     "api_id": "34233034",
+     "name": "Alex Murphy",
+     "position": "DF",
+     "born": "2004-06-25"
+    },
+    {
+     "api_id": "34238441",
+     "name": "Mário Sauer",
+     "position": "MF",
+     "born": "2004-05-15"
+    },
+    {
+     "api_id": "34242411",
+     "name": "Simon Simoni",
+     "position": "GK",
+     "born": "2004-07-14"
+    },
+    {
+     "api_id": "34279180",
+     "name": "Miloš Luković",
+     "position": "FW",
+     "born": "2005-11-18"
+    },
+    {
+     "api_id": "34283425",
+     "name": "Avdo Spahic",
+     "position": "GK",
+     "born": "1997-02-12"
+    },
+    {
+     "api_id": "34300494",
+     "name": "Mika Haas",
+     "position": "DF",
+     "born": "2005-08-11"
+    },
+    {
+     "api_id": "34300516",
+     "name": "Leon Robinson",
+     "position": "MF",
+     "born": "2001-07-11"
+    },
+    {
+     "api_id": "34420305",
+     "name": "Ibrahim Kanaté",
+     "position": "FW",
+     "born": "2006-10-23"
+    },
+    {
+     "api_id": "34434523",
+     "name": "Owen Gibs",
+     "position": "MF",
+     "born": "2006-11-21"
+    },
+    {
+     "api_id": "34443765",
+     "name": "Thierry Tazemeta",
+     "position": "FW",
+     "born": "2007-07-27"
+    }
+   ]
+  },
+  {
+   "club": "1. FC Magdeburg",
+   "api_team_id": "136194",
+   "players": [
+    {
+     "api_id": "34160684",
+     "name": "Philipp Hercher",
+     "position": "FW",
+     "born": "1996-03-21"
+    },
+    {
+     "api_id": "34169240",
+     "name": "Torben Müsel",
+     "position": "FW",
+     "born": "1999-07-25"
+    },
+    {
+     "api_id": "34174761",
+     "name": "Paul Jaeckel",
+     "position": "DF",
+     "born": "1998-07-22"
+    },
+    {
+     "api_id": "34177272",
+     "name": "Herbert Bockhorn",
+     "position": "DF",
+     "born": "1995-01-31"
+    },
+    {
+     "api_id": "34178009",
+     "name": "Daniel Heber",
+     "position": "DF",
+     "born": "1994-07-04"
+    },
+    {
+     "api_id": "34179437",
+     "name": "Emmanuel Iyoha",
+     "position": "FW",
+     "born": "1997-10-11"
+    },
+    {
+     "api_id": "34195489",
+     "name": "Lubambo Musonda",
+     "position": "MF",
+     "born": "1995-03-01"
+    },
+    {
+     "api_id": "34201774",
+     "name": "Roko Šimić",
+     "position": "FW",
+     "born": "2003-09-10"
+    },
+    {
+     "api_id": "34202550",
+     "name": "Dominik Reimann",
+     "position": "GK",
+     "born": "1997-06-18"
+    },
+    {
+     "api_id": "34202554",
+     "name": "Connor Krempicki",
+     "position": "MF",
+     "born": "1994-09-14"
+    },
+    {
+     "api_id": "34202555",
+     "name": "Baris Atik",
+     "position": "FW",
+     "born": "1995-01-09"
+    },
+    {
+     "api_id": "34202558",
+     "name": "Moritz-Broni Kwarteng",
+     "position": "MF",
+     "born": "1998-04-28"
+    },
+    {
+     "api_id": "34216987",
+     "name": "Tobias Müller",
+     "position": "DF",
+     "born": "1994-07-08"
+    },
+    {
+     "api_id": "34216992",
+     "name": "Silas Gnaka",
+     "position": "DF",
+     "born": "1998-12-18"
+    },
+    {
+     "api_id": "34220679",
+     "name": "Anselmo García MacNulty",
+     "position": "DF",
+     "born": "2003-02-19"
+    },
+    {
+     "api_id": "34228764",
+     "name": "Richmond Tachie",
+     "position": "MF",
+     "born": "1999-04-21"
+    },
+    {
+     "api_id": "34234127",
+     "name": "Mateusz Żukowski",
+     "position": "MF",
+     "born": "2001-11-23"
+    },
+    {
+     "api_id": "34237421",
+     "name": "Alexander Ahl-Holmström",
+     "position": "FW",
+     "born": "1999-04-04"
+    },
+    {
+     "api_id": "34242282",
+     "name": "Eldin Džogović",
+     "position": "DF",
+     "born": "2003-06-08"
+    },
+    {
+     "api_id": "34245520",
+     "name": "Aleksa Marušić",
+     "position": "FW",
+     "born": "1999-06-08"
+    },
+    {
+     "api_id": "34277958",
+     "name": "Samuel Loric",
+     "position": "DF",
+     "born": "2000-07-05"
+    },
+    {
+     "api_id": "34284401",
+     "name": "Tarek Chahed",
+     "position": "DF",
+     "born": "1996-06-23"
+    },
+    {
+     "api_id": "34288023",
+     "name": "Alexander Nollenberger",
+     "position": "FW",
+     "born": "1997-06-04"
+    },
+    {
+     "api_id": "34291344",
+     "name": "Falko Michel",
+     "position": "MF",
+     "born": "2001-01-14"
+    },
+    {
+     "api_id": "34291381",
+     "name": "Noah Kruth",
+     "position": "GK",
+     "born": "2003-06-24"
+    },
+    {
+     "api_id": "34296447",
+     "name": "Robert Kampa",
+     "position": "GK",
+     "born": "2005-02-13"
+    },
+    {
+     "api_id": "34300515",
+     "name": "Pierre Nadjombe",
+     "position": "DF",
+     "born": "2003-05-10"
+    },
+    {
+     "api_id": "34301370",
+     "name": "Luka Hyryläinen",
+     "position": "MF",
+     "born": "2004-08-25"
+    },
+    {
+     "api_id": "34441228",
+     "name": "Felipe Chávez",
+     "position": "MF",
+     "born": "2007-04-10"
+    }
+   ]
+  },
+  {
+   "club": "Eintracht Braunschweig",
+   "api_team_id": "134302",
+   "players": [
+    {
+     "api_id": "34169183",
+     "name": "Lino Tempelmann",
+     "position": "MF",
+     "born": "1999-02-02"
+    },
+    {
+     "api_id": "34172297",
+     "name": "Benjamin Uphoff",
+     "position": "GK",
+     "born": "1993-08-08"
+    },
+    {
+     "api_id": "34173783",
+     "name": "Noah Katterbach",
+     "position": "DF",
+     "born": "2001-04-13"
+    },
+    {
+     "api_id": "34174547",
+     "name": "Elhan Kastrati",
+     "position": "GK",
+     "born": "1997-02-02"
+    },
+    {
+     "api_id": "34178405",
+     "name": "Aaron Opoku",
+     "position": "FW",
+     "born": "1999-03-28"
+    },
+    {
+     "api_id": "34179080",
+     "name": "Mehmet-Can Aydin",
+     "position": "MF",
+     "born": "2002-02-09"
+    },
+    {
+     "api_id": "34179931",
+     "name": "Florian Flick",
+     "position": "MF",
+     "born": "2000-05-01"
+    },
+    {
+     "api_id": "34193534",
+     "name": "Ron-Thorben Hoffmann",
+     "position": "GK",
+     "born": "1999-04-04"
+    },
+    {
+     "api_id": "34194319",
+     "name": "Kevin Ehlers",
+     "position": "DF",
+     "born": "2001-01-23"
+    },
+    {
+     "api_id": "34195850",
+     "name": "Sidney Raebiger",
+     "position": "MF",
+     "born": "2005-04-17"
+    },
+    {
+     "api_id": "34202562",
+     "name": "Leon Bell Bell",
+     "position": "DF",
+     "born": "1996-09-06"
+    },
+    {
+     "api_id": "34217003",
+     "name": "Frederik Jäkel",
+     "position": "DF",
+     "born": "2001-03-07"
+    },
+    {
+     "api_id": "34220515",
+     "name": "Robin Heußer",
+     "position": "MF",
+     "born": "1998-05-23"
+    },
+    {
+     "api_id": "34225313",
+     "name": "Maximilian Entrup",
+     "position": "FW",
+     "born": "1997-07-25"
+    },
+    {
+     "api_id": "34226402",
+     "name": "Jovan Mijatović",
+     "position": "FW",
+     "born": "2005-07-11"
+    },
+    {
+     "api_id": "34237855",
+     "name": "Sanoussy Ba",
+     "position": "DF",
+     "born": "2004-01-05"
+    },
+    {
+     "api_id": "34245513",
+     "name": "Fabio Di Michele Sanchez",
+     "position": "DF",
+     "born": "2003-03-14"
+    },
+    {
+     "api_id": "34250336",
+     "name": "Salomon Amougou Nkoa",
+     "position": "DF",
+     "born": "1999-07-11"
+    },
+    {
+     "api_id": "34250350",
+     "name": "Anas Bakhat",
+     "position": "MF",
+     "born": "2000-04-02"
+    },
+    {
+     "api_id": "34275478",
+     "name": "Sidi Sané",
+     "position": "FW",
+     "born": "2003-04-21"
+    },
+    {
+     "api_id": "34279102",
+     "name": "Samuele Di Benedetto",
+     "position": "MF",
+     "born": "2005-07-16"
+    },
+    {
+     "api_id": "34279356",
+     "name": "Isidoros Koutsidis",
+     "position": "DF",
+     "born": "2004-12-23"
+    },
+    {
+     "api_id": "34279599",
+     "name": "Ken Izekor",
+     "position": "FW",
+     "born": "2007-05-24"
+    },
+    {
+     "api_id": "34291034",
+     "name": "Lukas Frenkert",
+     "position": "DF",
+     "born": "2000-07-19"
+    },
+    {
+     "api_id": "34291225",
+     "name": "Andi Hoti",
+     "position": "DF",
+     "born": "2003-03-02"
+    },
+    {
+     "api_id": "34300491",
+     "name": "Jan Urbich",
+     "position": "FW",
+     "born": "2004-06-23"
+    },
+    {
+     "api_id": "34300498",
+     "name": "Max Marie",
+     "position": "MF",
+     "born": "2004-10-02"
+    },
+    {
+     "api_id": "34304032",
+     "name": "Yann Sturm",
+     "position": "MF",
+     "born": "2005-03-21"
+    },
+    {
+     "api_id": "34347957",
+     "name": "Adem Sipić",
+     "position": "FW",
+     "born": "2006-04-05"
+    },
+    {
+     "api_id": "34434046",
+     "name": "Damjan Kovacevic",
+     "position": "DF",
+     "born": "2004-08-28"
+    },
+    {
+     "api_id": "34435547",
+     "name": "Junior Zé",
+     "position": "MF",
+     "born": "2006-03-22"
+    },
+    {
+     "api_id": "34441278",
+     "name": "Tristan Wagner",
+     "position": "MF",
+     "born": "2005-07-06"
+    }
+   ]
+  }
+ ]
+}

@@ -19,6 +19,12 @@ pub struct Player {
     pub name: String,
     pub position: Position,
     pub age: u8,
+    /// Geburtsdatum (ISO), falls bekannt.
+    #[serde(default)]
+    pub birth_date: Option<String>,
+    /// ID des Spielers bei TheSportsDB (zum Nachladen von Details).
+    #[serde(default)]
+    pub api_id: Option<String>,
     /// Gesamtstärke 1–99.
     pub overall: u8,
     /// Marktwert in Euro.
@@ -52,11 +58,22 @@ pub enum EventKind {
         #[serde(default)]
         own_goal: bool,
     },
-    YellowCard { player: PlayerId },
-    RedCard { player: PlayerId },
-    Substitution { player_out: PlayerId, player_in: PlayerId },
-    Injury { player: PlayerId },
-    PenaltyMissed { player: PlayerId },
+    YellowCard {
+        player: PlayerId,
+    },
+    RedCard {
+        player: PlayerId,
+    },
+    Substitution {
+        player_out: PlayerId,
+        player_in: PlayerId,
+    },
+    Injury {
+        player: PlayerId,
+    },
+    PenaltyMissed {
+        player: PlayerId,
+    },
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]

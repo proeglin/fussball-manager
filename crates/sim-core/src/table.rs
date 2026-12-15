@@ -37,9 +37,17 @@ pub fn compute_table(league: &League) -> Vec<TableRow> {
             points: 0,
         })
         .collect();
-    let idx: HashMap<ClubId, usize> = rows.iter().enumerate().map(|(i, r)| (r.club_id, i)).collect();
+    let idx: HashMap<ClubId, usize> = rows
+        .iter()
+        .enumerate()
+        .map(|(i, r)| (r.club_id, i))
+        .collect();
 
-    for m in league.fixtures.iter().filter(|m| m.status == MatchStatus::Played) {
+    for m in league
+        .fixtures
+        .iter()
+        .filter(|m| m.status == MatchStatus::Played)
+    {
         let (hg, ag) = (m.home_goals as u16, m.away_goals as u16);
         for (club, gf, ga) in [(m.home, hg, ag), (m.away, ag, hg)] {
             let r = &mut rows[idx[&club]];
@@ -79,6 +87,7 @@ pub fn compute_table(league: &League) -> Vec<TableRow> {
 pub struct ScorerRow {
     pub player_id: PlayerId,
     pub name: String,
+    pub club_id: ClubId,
     pub club_name: String,
     pub goals: u16,
     pub assists: u16,
@@ -87,9 +96,19 @@ pub struct ScorerRow {
 /// Torschützenliste (ohne Eigentore), sortiert nach Toren, dann Vorlagen.
 pub fn top_scorers(state: &GameState, league: &League, limit: usize) -> Vec<ScorerRow> {
     let mut stats: HashMap<PlayerId, (u16, u16)> = HashMap::new();
-    for m in league.fixtures.iter().filter(|m| m.status == MatchStatus::Played) {
+    for m in league
+        .fixtures
+        .iter()
+        .filter(|m| m.status == MatchStatus::Played)
+    {
         for e in &m.events {
-            if let EventKind::Goal { scorer, assist, own_goal, .. } = &e.kind {
+            if let EventKind::Goal {
+                scorer,
+                assist,
+                own_goal,
+                ..
+            } = &e.kind
+            {
                 if !own_goal {
                     stats.entry(*scorer).or_default().0 += 1;
                     if let Some(a) = assist {
@@ -103,11 +122,23 @@ pub fn top_scorers(state: &GameState, league: &League, limit: usize) -> Vec<Scor
         .into_iter()
         .filter_map(|(pid, (goals, assists))| {
             let (_, club, p) = state.find_player(pid)?;
-            Some(ScorerRow { player_id: pid, name: p.name.clone(), club_name: club.name.clone(), goals, assists })
+            Some(ScorerRow {
+                player_id: pid,
+                name: p.name.clone(),
+                club_id: club.id,
+                club_name: club.name.clone(),
+                goals,
+                assists,
+            })
         })
         .filter(|r| r.goals > 0)
         .collect();
-    rows.sort_by(|a, b| b.goals.cmp(&a.goals).then(b.assists.cmp(&a.assists)).then(a.name.cmp(&b.name)));
+    rows.sort_by(|a, b| {
+        b.goals
+            .cmp(&a.goals)
+            .then(b.assists.cmp(&a.assists))
+            .then(a.name.cmp(&b.name))
+    });
     rows.truncate(limit);
     rows
 }

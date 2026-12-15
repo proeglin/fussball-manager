@@ -14,7 +14,12 @@ pub struct MatchOutcome {
 }
 
 fn top_n(club: &Club, pos: Position, n: usize) -> Vec<f64> {
-    let mut v: Vec<f64> = club.players.iter().filter(|p| p.position == pos).map(|p| p.overall as f64).collect();
+    let mut v: Vec<f64> = club
+        .players
+        .iter()
+        .filter(|p| p.position == pos)
+        .map(|p| p.overall as f64)
+        .collect();
     v.sort_by(|a, b| b.partial_cmp(a).unwrap());
     v.truncate(n);
     v
@@ -34,7 +39,10 @@ pub fn team_strength(club: &Club) -> TeamStrength {
     att.extend(top_n(club, Position::MF, 3));
     let mut def = top_n(club, Position::DF, 4);
     def.extend(top_n(club, Position::GK, 1));
-    TeamStrength { attack: mean(&att), defense: mean(&def) }
+    TeamStrength {
+        attack: mean(&att),
+        defense: mean(&def),
+    }
 }
 
 const SLOPE: f64 = 0.035;
@@ -47,8 +55,17 @@ pub fn expected_goals(home: &Club, away: &Club) -> (f64, f64) {
     (hx.clamp(0.2, 4.5), ax.clamp(0.2, 4.5))
 }
 
-fn pick(club: &Club, exclude: Option<PlayerId>, pos_w: [f64; 4], rng: &mut Rng) -> Option<PlayerId> {
-    let cands: Vec<&Player> = club.players.iter().filter(|p| Some(p.id) != exclude).collect();
+fn pick(
+    club: &Club,
+    exclude: Option<PlayerId>,
+    pos_w: [f64; 4],
+    rng: &mut Rng,
+) -> Option<PlayerId> {
+    let cands: Vec<&Player> = club
+        .players
+        .iter()
+        .filter(|p| Some(p.id) != exclude)
+        .collect();
     let weights: Vec<f64> = cands
         .iter()
         .map(|p| {
@@ -73,18 +90,34 @@ fn gen_goals(club: &Club, opponent: &Club, goals: u8, rng: &mut Rng, out: &mut V
                 out.push(Event {
                     minute,
                     club_id: opponent.id,
-                    kind: EventKind::Goal { scorer: p, assist: None, penalty: false, own_goal: true },
+                    kind: EventKind::Goal {
+                        scorer: p,
+                        assist: None,
+                        penalty: false,
+                        own_goal: true,
+                    },
                 });
                 continue;
             }
         }
         let penalty = rng.chance(0.08);
-        let Some(scorer) = pick(club, None, [0.02, 1.0, 3.0, 6.0], rng) else { continue };
-        let assist = if !penalty && rng.chance(0.7) { pick(club, Some(scorer), [0.2, 2.0, 4.0, 3.0], rng) } else { None };
+        let Some(scorer) = pick(club, None, [0.02, 1.0, 3.0, 6.0], rng) else {
+            continue;
+        };
+        let assist = if !penalty && rng.chance(0.7) {
+            pick(club, Some(scorer), [0.2, 2.0, 4.0, 3.0], rng)
+        } else {
+            None
+        };
         out.push(Event {
             minute,
             club_id: club.id,
-            kind: EventKind::Goal { scorer, assist, penalty, own_goal: false },
+            kind: EventKind::Goal {
+                scorer,
+                assist,
+                penalty,
+                own_goal: false,
+            },
         });
     }
 }
@@ -92,17 +125,29 @@ fn gen_goals(club: &Club, opponent: &Club, goals: u8, rng: &mut Rng, out: &mut V
 fn gen_discipline(club: &Club, rng: &mut Rng, out: &mut Vec<Event>) {
     for _ in 0..rng.poisson(1.7) {
         if let Some(p) = pick(club, None, [0.3, 3.0, 3.0, 2.0], rng) {
-            out.push(Event { minute: rng.range(5, 90) as u8, club_id: club.id, kind: EventKind::YellowCard { player: p } });
+            out.push(Event {
+                minute: rng.range(5, 90) as u8,
+                club_id: club.id,
+                kind: EventKind::YellowCard { player: p },
+            });
         }
     }
     if rng.chance(0.04) {
         if let Some(p) = pick(club, None, [0.3, 3.0, 3.0, 2.0], rng) {
-            out.push(Event { minute: rng.range(20, 90) as u8, club_id: club.id, kind: EventKind::RedCard { player: p } });
+            out.push(Event {
+                minute: rng.range(20, 90) as u8,
+                club_id: club.id,
+                kind: EventKind::RedCard { player: p },
+            });
         }
     }
     if rng.chance(0.06) {
         if let Some(p) = pick(club, None, [1.0, 1.0, 1.0, 1.0], rng) {
-            out.push(Event { minute: rng.range(5, 85) as u8, club_id: club.id, kind: EventKind::Injury { player: p } });
+            out.push(Event {
+                minute: rng.range(5, 85) as u8,
+                club_id: club.id,
+                kind: EventKind::Injury { player: p },
+            });
         }
     }
 }
@@ -118,7 +163,11 @@ pub fn simulate_match(home: &Club, away: &Club, rng: &mut Rng) -> MatchOutcome {
     events.sort_by_key(|e| e.minute);
     // Tore aus den Ereignissen ableiten, damit Ergebnis und Ticker konsistent sind.
     let (home_goals, away_goals) = score_from_events(home.id, away.id, &events);
-    MatchOutcome { home_goals, away_goals, events }
+    MatchOutcome {
+        home_goals,
+        away_goals,
+        events,
+    }
 }
 
 /// Spielstand aus Tor-Ereignissen (Eigentore zählen für den Gegner).

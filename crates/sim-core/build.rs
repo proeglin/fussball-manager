@@ -1,4 +1,4 @@
-//! Bettet alle `data/leagues/*.json` und `data/schedules/*.json` ein. Neue Liga = neue Datei, kein Codeeingriff.
+//! Bettet alle `data/leagues/*.json` und `data/schedules/*.json` und `data/squads/*.json` ein. Neue Liga = neue Datei, kein Codeeingriff.
 use std::{env, fs, path::Path};
 
 fn embed(dir: &Path, const_name: &str) -> String {
@@ -13,7 +13,11 @@ fn embed(dir: &Path, const_name: &str) -> String {
     let mut out = format!("pub const {const_name}: &[(&str, &str)] = &[\n");
     for f in files {
         let name = f.file_name().unwrap().to_string_lossy().to_string();
-        out.push_str(&format!("    ({:?}, include_str!({:?})),\n", name, f.to_str().unwrap()));
+        out.push_str(&format!(
+            "    ({:?}, include_str!({:?})),\n",
+            name,
+            f.to_str().unwrap()
+        ));
     }
     out.push_str("];\n");
     out
@@ -24,6 +28,7 @@ fn main() {
     let data = Path::new(&manifest).join("data");
     let mut out = embed(&data.join("leagues"), "EMBEDDED_LEAGUES");
     out.push_str(&embed(&data.join("schedules"), "EMBEDDED_SCHEDULES"));
+    out.push_str(&embed(&data.join("squads"), "EMBEDDED_SQUADS"));
     let out_dir = env::var("OUT_DIR").unwrap();
     fs::write(Path::new(&out_dir).join("embedded_leagues.rs"), out).unwrap();
 }

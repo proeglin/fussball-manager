@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SquadModal from "../lib/SquadModal.svelte";
   import { api, type MatchView, type Overview, type ScorerRow, type TableRow } from "../lib/api";
 
   let { overview }: { overview: Overview } = $props();
@@ -8,6 +9,7 @@
   let scorers = $state<ScorerRow[]>([]);
   let results = $state<MatchView[]>([]);
   let error = $state("");
+  let squadClub = $state<number | null>(null);
 
   const lastDay = $derived(overview.current_matchday - 1);
 
@@ -41,7 +43,7 @@
       <tbody>
         {#each table as r}
           <tr>
-            <td>{r.rank}</td><td>{r.club_name}</td><td>{r.played}</td><td>{r.won}</td><td>{r.drawn}</td><td>{r.lost}</td>
+            <td>{r.rank}</td><td><button class="link" onclick={() => (squadClub = r.club_id)}>{r.club_name}</button></td><td>{r.played}</td><td>{r.won}</td><td>{r.drawn}</td><td>{r.lost}</td>
             <td>{r.goals_for}:{r.goals_against}</td><td>{r.goal_diff}</td><td><b>{r.points}</b></td>
           </tr>
         {/each}
@@ -54,7 +56,11 @@
       <h2>Ergebnisse {lastDay >= 1 ? `(${lastDay}. Spieltag)` : ""}</h2>
       {#each results as m}
         <div class="row">
-          <span class="l">{m.home_name} <b>{m.home_goals}:{m.away_goals}</b> {m.away_name}</span>
+          <span class="l">
+            <button class="link" onclick={() => (squadClub = m.home_id)}>{m.home_name}</button>
+            <b>{m.home_goals}:{m.away_goals}</b>
+            <button class="link" onclick={() => (squadClub = m.away_id)}>{m.away_name}</button>
+          </span>
           {#if m.manual}<span class="ok" title="Per Live-Ticker eingegeben">●</span>{/if}
         </div>
       {:else}
@@ -66,7 +72,7 @@
       <table>
         <tbody>
           {#each scorers as s, i}
-            <tr><td>{i + 1}</td><td>{s.name} <span class="muted">({s.club_name})</span></td><td>{s.goals} Tore</td><td>{s.assists} Vorl.</td></tr>
+            <tr><td>{i + 1}</td><td>{s.name} <button class="link muted" onclick={() => (squadClub = s.club_id)}>({s.club_name})</button></td><td>{s.goals} Tore</td><td>{s.assists} Vorl.</td></tr>
           {:else}
             <tr><td class="muted">Noch keine Tore.</td></tr>
           {/each}
@@ -75,3 +81,7 @@
     </section>
   </div>
 </div>
+
+{#if squadClub !== null}
+  <SquadModal clubId={squadClub} onclose={() => (squadClub = null)} />
+{/if}

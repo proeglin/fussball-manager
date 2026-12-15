@@ -26,19 +26,49 @@ pub struct FinishSummary {
 
 impl GameState {
     /// Neues Spiel aus beliebigen Liga-JSONs (+ optionalen Spielplan-JSONs).
-    pub fn new<S: AsRef<str>, P: AsRef<str>>(seed: u64, sources: &[S], schedules: &[P]) -> Result<Self, String> {
+    pub fn new<S: AsRef<str>, P: AsRef<str>>(
+        seed: u64,
+        sources: &[S],
+        schedules: &[P],
+    ) -> Result<Self, String> {
+        Self::new_with_squads(seed, sources, schedules, &[] as &[&str])
+    }
+
+    /// Wie `new`, zusätzlich mit echten Kader-JSONs (Vereine ohne Kader bekommen generierte Spieler).
+    pub fn new_with_squads<S: AsRef<str>, P: AsRef<str>, Q: AsRef<str>>(
+        seed: u64,
+        sources: &[S],
+        schedules: &[P],
+        squads: &[Q],
+    ) -> Result<Self, String> {
         let mut rng = Rng::new(seed);
-        let leagues = data::build_leagues(sources, schedules, &mut rng)?;
-        Ok(Self { seed, leagues, current_matchday: 1, transfers: Vec::new(), rng })
+        let leagues = data::build_leagues(sources, schedules, squads, &mut rng)?;
+        Ok(Self {
+            seed,
+            leagues,
+            current_matchday: 1,
+            transfers: Vec::new(),
+            rng,
+        })
     }
 
     /// Neues Spiel mit den eingebetteten Ligen.
     pub fn new_embedded(seed: u64) -> Self {
-        Self::new(seed, &data::embedded_sources(), &data::embedded_schedules()).expect("eingebettete Ligadaten sind gültig")
+        Self::new_with_squads(
+            seed,
+            &data::embedded_sources(),
+            &data::embedded_schedules(),
+            &data::embedded_squads(),
+        )
+        .expect("eingebettete Ligadaten sind gültig")
     }
 
     pub fn max_matchday(&self) -> u16 {
-        self.leagues.iter().map(|l| l.matchday_count).max().unwrap_or(0)
+        self.leagues
+            .iter()
+            .map(|l| l.matchday_count)
+            .max()
+            .unwrap_or(0)
     }
 
     pub fn season_over(&self) -> bool {
@@ -54,21 +84,35 @@ impl GameState {
     }
 
     pub fn find_club_mut(&mut self, id: ClubId) -> Option<&mut Club> {
-        self.leagues.iter_mut().flat_map(|l| l.clubs.iter_mut()).find(|c| c.id == id)
+        self.leagues
+            .iter_mut()
+            .flat_map(|l| l.clubs.iter_mut())
+            .find(|c| c.id == id)
     }
 
     pub fn find_player(&self, id: PlayerId) -> Option<(&League, &Club, &Player)> {
         self.leagues.iter().find_map(|l| {
-            l.clubs.iter().find_map(|c| c.players.iter().find(|p| p.id == id).map(|p| (l, c, p)))
+            l.clubs
+                .iter()
+                .find_map(|c| c.players.iter().find(|p| p.id == id).map(|p| (l, c, p)))
         })
     }
 
     fn locate_match(&self, id: MatchId) -> Option<(usize, usize)> {
-        self.leagues.iter().enumerate().find_map(|(li, l)| l.fixtures.iter().position(|m| m.id == id).map(|mi| (li, mi)))
+        self.leagues.iter().enumerate().find_map(|(li, l)| {
+            l.fixtures
+                .iter()
+                .position(|m| m.id == id)
+                .map(|mi| (li, mi))
+        })
     }
 
     /// Ergebnis eines gewählten Spiels per Live-Ticker setzen; der Spielstand folgt aus den Tor-Ereignissen.
-    pub fn submit_match(&mut self, match_id: MatchId, mut events: Vec<Event>) -> Result<(u8, u8), String> {
+    pub fn submit_match(
+        &mut self,
+        match_id: MatchId,
+        mut events: Vec<Event>,
+    ) -> Result<(u8, u8), String> {
         let (li, mi) = self.locate_match(match_id).ok_or("Spiel nicht gefunden")?;
         let league = &self.leagues[li];
         let m = &league.fixtures[mi];
@@ -92,7 +136,12 @@ impl GameState {
             };
             let on_club = |p: &PlayerId| club.players.iter().any(|x| x.id == *p);
             let ok = match &e.kind {
-                EventKind::Goal { scorer, assist, own_goal, .. } => {
+                EventKind::Goal {
+                    scorer,
+                    assist,
+                    own_goal,
+                    ..
+                } => {
                     on_club(scorer)
                         && assist.map_or(true, |a| !own_goal && a != *scorer && on_club(&a))
                 }
@@ -100,12 +149,16 @@ impl GameState {
                 | EventKind::RedCard { player }
                 | EventKind::Injury { player }
                 | EventKind::PenaltyMissed { player } => on_club(player),
-                EventKind::Substitution { player_out, player_in } => {
-                    player_out != player_in && on_club(player_out) && on_club(player_in)
-                }
+                EventKind::Substitution {
+                    player_out,
+                    player_in,
+                } => player_out != player_in && on_club(player_out) && on_club(player_in),
             };
             if !ok {
-                return Err(format!("Ungültiger Spieler im Ereignis in Minute {}", e.minute));
+                return Err(format!(
+                    "Ungültiger Spieler im Ereignis in Minute {}",
+                    e.minute
+                ));
             }
         }
         events.sort_by_key(|e| e.minute);
@@ -138,7 +191,11 @@ impl GameState {
                 let outcome = {
                     let l = &self.leagues[li];
                     let m = &l.fixtures[mi];
-                    sim::simulate_match(l.club(m.home).unwrap(), l.club(m.away).unwrap(), &mut self.rng)
+                    sim::simulate_match(
+                        l.club(m.home).unwrap(),
+                        l.club(m.away).unwrap(),
+                        &mut self.rng,
+                    )
                 };
                 let m = &mut self.leagues[li].fixtures[mi];
                 m.home_goals = outcome.home_goals;
@@ -150,6 +207,11 @@ impl GameState {
             }
         }
         self.current_matchday += 1;
-        Ok(FinishSummary { finished_matchday: day, simulated, current_matchday: self.current_matchday, season_over: self.season_over() })
+        Ok(FinishSummary {
+            finished_matchday: day,
+            simulated,
+            current_matchday: self.current_matchday,
+            season_over: self.season_over(),
+        })
     }
 }
