@@ -1,58 +1,66 @@
-# Fussball Saison – Architektur-Grundgerüst
+# Fussball Saison
 
-Interaktive Saison-Simulation (kein klassischer Manager): Pro Spieltag wählt man einzelne Spiele aus und
-bestimmt das Ergebnis per Live-Ticker-Eingabe (Tore mit Minute/Schütze/Vorlage, Karten, Wechsel, Verletzung,
-verschossene Elfmeter). Alle übrigen Spiele werden stärkebasiert (xG-ähnlich, Poisson) simuliert.
-Dazwischen: Liga-Dashboard (Tabelle, Ergebnisse, Torschützen) und Transfermarkt.
+Interaktive Fußball-Saison-Simulation (kein klassischer Manager) für **Windows-Desktop (Tauri 2)** und **Browser / offlinefähige iPad-PWA (WebAssembly)**.
 
-> Ausführliche Entwickler-Dokumentation (Setup, Repo-Struktur, Workflows, Datenmodell, Hinweise für KI-Agenten,
-> Roadmap): **[DEVELOPMENT.md](DEVELOPMENT.md)**.
+* **Startsaison 2026/27:** 8 Ligen (Bundesliga, 2. Bundesliga, Premier League, Championship, LaLiga, LaLiga 2, Serie A, Serie B) + 5 Pokalwettbewerbe (UEFA Champions League, DFB-Pokal, FA Cup, Copa del Rey, Coppa Italia) – insgesamt **180 Klubs** (inkl. **18 CL-Externe**) und **4.958 Spieler** mit realen TheSportsDB-Kadern, Spielplänen und Logos.
+* **11 deutsche Taktik-Positionen:** `TW`, `IV`, `LV`, `RV`, `DM`, `OM`, `LM`, `RM`, `ST`, `LF`, `RF` (gruppiert in Torwart, Verteidigung, Mittelfeld, Sturm).
+* **Live-Ticker & stärkebasierte Simulation:** Pro Spieltag/Pokalschritt einzelne Spiele auswählen und per Live-Ticker eintragen (Tore mit Minute/Schütze/Vorlage, Elfmeter, Eigentore, Gelbe/Rote Karten, Wechsel, Verletzungen) – alle übrigen Spiele werden stärkebasiert anhand verfügbarer Startelf-Ratings, Heimvorteil, Tagesform, Chancenverwertung, Zweikämpfen und Disziplin simuliert, inkl. detailliertem **Spielbericht**.
+* **Sperren & Verletzungen:** Glatte Rote (2–3 Spiele), Gelb-Rot (1 Spiel), 5./10./15. Liga-Gelbe (1 Spiel) und Verletzungen aus Simulation oder Live-Ticker sperren Spieler automatisch aus der Startelf und bauen sich je Vereinsspiel wieder ab.
+* **Transfermarkt:** Ligaübergreifende Transfers inkl. aller 18 CL-Externen mit Positions-/Positionsgruppen-Filter, Marktwerten, Budgets und Transferhistorie.
+* **Statistik-Center & Saison-Chronik:** Wettbewerbsfilter, KPIs, Top-Scorer, Tore, Vorlagen, Zweikämpfe (mit dynamischer Mindestschwelle), Fairplay/Karten, Team-Statistiken sowie archivierte Meister, Pokalsieger und Auf-/Absteiger.
+* **Saisonwechsel & Auf-/Abstieg:** Nahtloser Übergang in Folgesaisons mit direktem Auf-/Abstieg (DE 2, EN/ES/IT 3), Prämien, Spieler-Alterung (+1 Jahr), Stärke-Entwicklung, Karriereenden & Nachwuchs, Berger-Spielplänen und dynamischer CL-Qualifikation.
+* **Persistenz & Datenbank-Editor:** Automatisches Speichern (Auto-Save), benannte Spielstand-Slots und portabler `.json`-Export/-Import (Tauri-Dateisystem bzw. Browser-IndexedDB) sowie ein dauerhafter **Datenbank-Editor** (Spieler hinzufügen/entfernen, Validierung, Reset) für alle 180 Klubs.
+* **Design-System:** NVIDIA Dark-First UI (`#000000`/`#1a1a1a`, Akzent `#76b900`, touch-first ≥ 44 px), dokumentiert in [DESIGN.md](DESIGN.md).
+
+> Ausführliche Entwickler-Dokumentation (Setup, Repo-Struktur, Workflows, Datenmodell, API-Referenz, Persistenz, Hinweise für KI-Agenten, Roadmap): **[DEVELOPMENT.md](DEVELOPMENT.md)** · UI-Designsystem: **[DESIGN.md](DESIGN.md)**.
 
 ## Architektur
 
-```
-crates/sim-core   reine Rust-Lib (serde + serde_json, kein Tauri/FS/Threads) – Kern, WASM-tauglich
-  data/leagues/   Ligadefinitionen als JSON (werden per build.rs eingebettet)
-  src/model.rs    Liga/Verein/Spieler/Spiel/Ereignis      src/sim.rs       Ergebnis- und Ereignissimulation
-  src/data.rs     JSON -> Modell, Kadergenerierung        src/schedule.rs  Hin-/Rückrunde (Kreismethode)
-  src/table.rs    Tabelle, Torschützen                    src/transfer.rs  Marktsuche, Transfers
-  src/state.rs    GameState: Ticker-Eingabe, Spieltag abschließen
-  src/api.rs      dispatch(state, "befehl", json) -> json  (einzige Schnittstelle nach außen)
-crates/sim-wasm   wasm-bindgen-Hülle: call(cmd, args_json) -> json
-src-tauri         Tauri 2: ein Command `sim_call` -> sim_core::api::dispatch
-frontend          Svelte 5 + Vite + TS (Dashboard, Spieltag/Ticker, Transfermarkt)
-  src/lib/api     dünne API-Schicht; Transport = Tauri-Command ODER WASM (Auto-Erkennung)
+```text
+crates/sim-core     reine Rust-Lib (serde + serde_json, kein Tauri/FS/Threads) – WASM-tauglicher Kern
+  data/             eingebettete JSON-Daten (leagues, schedules, squads, competitions via build.rs)
+  src/model.rs      Liga, Verein, Spieler (11 Positionen), Spiel, Ereignis, Sperre, Verletzung
+  src/data.rs       JSON -> Modell, FNV-1a-Stärke/Marktwert, Kadergenerierung, Spielpläne
+  src/sim.rs        Startelf-Auswahl, stärkebasierte Simulation (Chancen, Tore, Zweikämpfe, Karten, Verletzungen)
+  src/competition.rs Pokale, CL-Ligaphase, K.o.-Auslosung, chronologischer Saison-Kalender (74 Schritte)
+  src/season.rs     Saisonabschluss, Auf-/Abstieg, Alterung/Entwicklung/Nachwuchs, Folgesaison-Spielplan
+  src/stats.rs      Statistik-Center-Aggregation (KPIs, Spieler- & Team-Ranglisten)
+  src/table.rs      Tabelle, Torschützen               src/transfer.rs   Marktsuche, Transferregeln
+  src/editor.rs     Datenbank-Editor & Custom-DB-Overlay (Validierung, Live-Sync)
+  src/save.rs       versioniertes SaveFile-Format (schema_version: 1, v1-Rückwärtskompatibilität)
+  src/state.rs      GameState, Live-Ticker, Spieltag-Abschluss, Sperren-/Verletzungsabbau
+  src/api.rs        dispatch / dispatch_with_db (einzige Schnittstelle nach außen)
+crates/sim-wasm     wasm-bindgen-Hülle: call(cmd, args_json) -> json (Browser/PWA)
+src-tauri           Tauri 2: sim_call + atomare Save-/Custom-DB-Persistenz (<app_data_dir>/{saves,custom-db})
+frontend            Svelte 5 + Vite 7 + TypeScript + Tailwind 4 / Skeleton 5
+  src/screens/      Setup, Dashboard, Matchday, Transfers, Stats
+  src/lib/          Modals (Squad, MatchReport, Save, SeasonEnd, Editor), storage.ts (Tauri/IndexedDB), api/
 ```
 
-Wichtig: Das Frontend spricht ausschließlich `api.*` (`frontend/src/lib/api`). Welcher Transport dahinter liegt
-(`__TAURI_INTERNALS__` vorhanden -> Tauri, sonst WASM), ist in `transport.ts` gekapselt. Alle Befehle:
-`overview, new_game, table, scorers, matchday, squad, submit_match, finish_matchday, market_search, transfer,
-transfers, export_state, import_state`. Der Spielstand ist serialisierbar (`export_state`/`import_state`);
-Persistenz (Datei/IndexedDB) ist Sache der Shell.
-
-Spielablauf: `matchday` -> `submit_match` (Ereignisliste; der Spielstand wird aus den Tor-Ereignissen
-abgeleitet, Eigentore zählen für den Gegner) für gewählte Spiele -> `finish_matchday` simuliert den Rest aller
-Ligen und rückt zum nächsten Spieltag vor. Ligen mit weniger Spieltagen sind früher fertig.
+Das Frontend spricht ausschließlich `api.*` (`frontend/src/lib/api`). Welcher Transport dahinter liegt (`__TAURI_INTERNALS__` vorhanden → Tauri, sonst WASM), ist in `transport.ts` gekapselt; Persistenz läuft analog über `frontend/src/lib/storage.ts` (Tauri-Commands auf Desktop, IndexedDB im Browser/PWA). Die vollständige Befehlsliste (`overview`, `catalog`, `new_game`, `matchday`, `submit_match`, `finish_matchday`, `match_report`, `stats_center`, `season_summary`, `advance_season`, `market_search`, `transfer`, `export_save_json`/`import_save_json`, `editor_*`, …) steht in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Build / Run
 
 Voraussetzungen: Rust (stable), Node ≥ 20; für Tauri unter Windows WebView2 + MSVC Build Tools.
 
-```sh
-cargo test -p sim-core                 # Kern-Tests (Ligen laden, Saison, Ticker, Transfers, Determinismus)
+```powershell
+cargo test --workspace                 # alle 53 Workspace-Tests (50 in sim-core, 3 in src-tauri)
 npm run setup                          # Frontend-Abhängigkeiten (npm --prefix frontend install)
+npm --prefix frontend run check        # Svelte-/TypeScript-Prüfung (0 Fehler)
 
 # Desktop (Tauri 2) – vom Repo-Root aus
 node frontend/node_modules/@tauri-apps/cli/tauri.js dev
+node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 node frontend/node_modules/@tauri-apps/cli/tauri.js build
 
-# Browser/PWA (ohne Tauri): Kern als WASM bauen, dann Vite starten
+# Browser / PWA (ohne Tauri): Kern als WASM bauen, dann Vite starten/bauen
 rustup target add wasm32-unknown-unknown
-npm run wasm                           # benötigt wasm-pack (cargo install wasm-pack) -> frontend/public/wasm/
-npm run dev:web                        # http://localhost:1420 ; Produktion: npm run build:web
+npm run wasm                           # benötigt wasm-pack -> frontend/public/wasm/
+npm run dev:web                        # http://localhost:1420
+npm run build:web                      # Produktions-Build -> frontend/dist (oder: npm --prefix frontend run build:pwa)
 ```
 
-PWA: `frontend/public/manifest.webmanifest` + `sw.js` (Service Worker, nur im Produktions-Browser-Build registriert). Alle Pfade sind relativ (`./`), sodass der Build ohne Umbau sowohl unter `/` als auch unter einem Subpath (`/<repo>/`) läuft.
+PWA: `frontend/public/manifest.webmanifest`, `icons/` und `sw.js` (Service Worker, nur im Produktions-Browser-Build registriert). Alle Pfade sind relativ (`./`), sodass derselbe Build sowohl unter `/` als auch unter einem Subpath (`/<repo>/`) und in Tauri läuft.
 
 ## Auf dem iPad installieren (PWA)
 
@@ -88,90 +96,16 @@ Mit `-Build` wird der WASM- und Web-Build vorher frisch erzeugt. Falls `cloudfla
 
 Über den Button **„Spielstand“** oben rechts lassen sich Spielstände jederzeit als portable `.json`-Datei **exportieren** und auf dem anderen Gerät **importieren** (z. B. über iCloud Drive, AirDrop oder die Dateien-App).
 
-## Liga hinzufügen
+## Datenbasis (Saison 2026/27) & eigene Ligen
 
-Neue Datei `crates/sim-core/data/leagues/NN_name.json` anlegen – kein Code nötig (`build.rs` bettet alle
-`*.json` des Ordners ein; die Dateinamen-Reihenfolge ist die Anzeigereihenfolge):
+* **Verifizierte Ligen & Spielpläne (2026/27):** Alle 8 Ligen (BL 34, 2. BL 34, PL 38, Championship 46, LaLiga 38, LaLiga 2 42, Serie A 38, Serie B 38 Spieltage) sowie 5 Pokale/CL (18 externe CL-Klubs) basieren auf TheSportsDB v2 (`crates/sim-core/data/{leagues,schedules,squads,competitions}/`, per `build.rs` eingebettet).
+* **Kader (4.958 Spieler über 180 Klubs):** BL 487, 2. BL 493, PL 552, Championship 657, LaLiga 521, LaLiga 2 557, Serie A 550, Serie B 623, Europa/CL-Externe 518. Alter relativ zum Stichtag `01.08.2026`; Stärken und Marktwerte werden deterministisch aus FNV-1a(Name|Verein), Vereinsstärke und Alter berechnet (stabil über Neustarts). Vereine mit nur 1 realem Torwart erhalten beim Laden automatisch einen zweiten generierten Torwart.
+* **Neue Liga hinzufügen:** Eine neue JSON-Datei `crates/sim-core/data/leagues/NN_name.json` (plus optional `data/schedules/<liga-id>.json` und `data/squads/NN_name.json`) genügt – `build.rs` bettet sie automatisch ein. Details und Formatbeispiele siehe [DEVELOPMENT.md](DEVELOPMENT.md#42-neue-liga-hinzufügen-reine-daten-kein-code).
 
-```json
-{
-  "id": "ligue-1", "name": "Ligue 1", "country": "Frankreich", "tier": 1, "season": "2025/26",
-  "squad_template": { "gk": 3, "df": 8, "mf": 8, "fw": 6 },
-  "clubs": [
-    { "name": "Paris Saint-Germain", "short": "PSG", "strength": 87, "budget_m": 300 },
-    { "name": "Olympique Marseille", "strength": 74 }
-  ]
-}
-```
+## Offene Punkte
 
-* Optional: Spielplan in `crates/sim-core/data/schedules/<liga-id>.json` (`{"league_id", "matchdays":[{"matchday":1,
-  "matches":[{"home","away","date"}]}]}`, Vereinsnamen exakt wie in der Liga-Datei). Ohne Spielplandatei wird eine
-  Doppelrunde generiert.
-* `id` eindeutig; `strength` 1–99 steuert generierte Kader (Spielerstärke, Marktwert aus Stärke + Alter).
-* Optional pro Verein: `short`, `budget_m` (Mio. €), `players: [{name, position, age, overall, market_value?}]`
-  für einen expliziten Kader statt Generierung; `squad_template` ist optional (Default 3/8/8/6).
-* Zur Laufzeit lassen sich Ligen auch ohne Einbettung laden:
-  `GameState::new(seed, &[json_strings])`.
-
-## Datenverifikation (Saison 2025/26)
-
-Vereine und Spielpläne wurden gegen TheSportsDB (v2-API, Premium-Key, nicht im Repo) geprüft:
-`schedule/league/<idLeague>/2025-2026` je Liga (IDs: BL 4331, 2. BL 4399, PL 4328, Championship 4329, LaLiga 4335,
-LaLiga 2 4400, Serie A 4332, Serie B 4394). Aus den regulären Runden (1..N; Playoff-Runden wie 0/160/170/180
-ausgeschlossen) wurde die Teilnehmermenge je Liga gebildet und 1:1 mit den Vereinen der Liga-Dateien abgeglichen
-(Mapping API-Name -> Anzeigename, Abbruch bei Abweichung). `list/teams` taugt dafür nicht: es liefert die aktuelle
-Saison 2026/27 (Auf-/Absteiger). Ergebnis: alle 8 Vereinslisten stimmten; es waren keine Korrekturen nötig.
-Aus den Events entstanden die `data/schedules/*.json` (nur Paarung, Spieltag, Datum; keine Ergebnisse):
-BL 34, 2. BL 34, PL 38, Championship 46, LaLiga 38, LaLiga 2 42, Serie A 38, Serie B 38 Spieltage
-(jeweils vollständig, keine Duplikate).
-
-### Echte Kader (TheSportsDB)
-
-`data/squads/<liga>.json` (eingebettet via `build.rs` als `EMBEDDED_SQUADS`, Zuordnung über Liga-ID + Vereinsname;
-Vereine ohne Eintrag bekommen weiterhin generierte Kader). Quelle: v2 `list/players/<idTeam>` je Verein; die Team-IDs
-stammen aus `idHomeTeam`/`idAwayTeam` des 2025/26-Spielplans (nicht aus `list/teams`, das 2026/27 liefert).
-Gespeichert werden `api_id`, Name, Position (GK/DF/MF/FW) und Geburtsdatum (Alter relativ zum 01.08.2025).
-Positions-Mapping: Goalkeeper -> GK; Defender, Centre-Back, Left/Right-Back, Full-back -> DF; Midfielder,
-Central/Attacking/Defensive/Left/Right Midfield -> MF; Forward, Attacker, Centre-Forward, Wingers, Second Striker -> FW.
-Nicht-Spieler (Manager, Coaches, Präsidenten, CEO, leere Position) werden verworfen.
-Spieler: BL 480, 2. BL 502, PL 548, Championship 667, LaLiga 522, LaLiga 2 556, Serie A 558, Serie B 617.
-Stärke und Marktwert liefert die API nicht: sie werden deterministisch aus FNV-1a(Name|Verein), Vereinsstärke und
-Alter berechnet (stabil über Neustarts). Die Kader sind so unvollständig wie TheSportsDB (einige Vereine <20 Spieler,
-einzelne ohne/mit nur einem Torwart).
-
-## Wettbewerbe, Auswahl und Kalender
-
-Zusätzlich zu den 8 Ligen: UEFA Champions League (TheSportsDB-ID 4480), DFB-Pokal (4485), FA Cup (4482),
-Copa del Rey (4483, spanisch), Coppa Italia (4506). Daten (`schedule/league/<id>/2025-2026`, v2-API) sind per
-`build.rs` aus `crates/sim-core/data/competitions/<id>.json` eingebettet (neues Verzeichnis, da Pokale keine Spieltage
-einer Tabelle sind): Stufen mit Datum und Anzahl Weiterkommender, Teilnehmer, bei der CL die komplette Ligaphase
-(8 Spieltage, 144 Spiele) und 17 externe Klubs (ohne Platz in den 8 Ligen, echte TheSportsDB-Kader in data/squads/09_europa.json, im Transfermarkt handelbar, Stärke geschätzt).
-
-* **Modell:** `Competition` mit `Round`s (Runden statt Spieltage; `RoundPhase::LeaguePhase`/`Knockout`). K.o.-Runden
-  werden erst nach Abschluss der Vorrunde ausgelost. Pro Stufe spielen nur so viele Teams, dass die geplante Zahl
-  Weiterkommender erreicht wird; die Stärksten bekommen ein Freilos (so passen unregelmäßige Teilnehmerzahlen).
-  Pokale enthalten nur Teilnehmer aus den 8 Ligen (FA Cup ab Runde 3, Copa ab Runde 1 mit den Ligavereinen).
-  Einzelspiele statt Hin-/Rückspiel; bei Remis entscheidet ein stärkegewichteter Zufall (oder `winner_id` im Ticker).
-* **Kalender:** `GameState.calendar` ist eine chronologische Liste von `Step`s; `current_matchday` zählt Schritte.
-  Liga-Spieltag k liegt am Median-Datum der Termine aller gewählten Ligen (monoton), jede Pokalrunde an ihrem Datum.
-  Gleichzeitige Rundenzeiten liegen so in der Lücke zwischen zwei Liga-Spieltagen; Pokalrunden verschiedener Wettbewerbe
-  innerhalb von 3 Tagen werden zu einem Schritt zusammengefasst. Jeder Schritt verhält sich wie ein Spieltag
-  (auswählbar für Ticker, Rest simuliert).
-* **Auswahl:** `GameState.selection` (`leagues`, `competitions`; serialisierbar). Der Startbildschirm bietet alle 13
-  Wettbewerbe mit Checkboxen (Default: alle). Nicht gewählte Wettbewerbe haben weder Dashboard-Eintrag noch Schritte
-  noch Spiele; Vereine nicht gewählter Ligen, die in einem gewählten Pokal spielen, sind nur dort als externe Teilnehmer
-  vorhanden (nicht auf dem Transfermarkt). API: `catalog`, `new_game {seed, leagues, competitions}`, `competition {id}`,
-  `last_results {id}`.
-
-## Stand / offene Punkte
-
-* Pokale: kein Hin-/Rückspiel, keine Qualifikationsrunden/Amateurklubs, keine Pokal-Torschützenliste,
-  CL-Externe haben echte Kader (fehlende Torhüter werden aufgefüllt), aber geschätzte Stärken; Auslosung ist zufällig statt reale Paarungen.
-
-* Ligen: reale Vereine, Spielpläne und Kader 2025/26 (verifiziert, s. o.); Stärken und
-  Marktwerte sind deterministisch generierte Platzhalter.
-* Kein Saisonwechsel (Auf-/Abstieg, neue Saison), keine Alterung/Vertragslaufzeiten, keine Transferfenster/KI-Transfers.
-* Verletzungen/Sperren/Wechsel sind reine Ticker-Daten ohne Einfluss auf spätere Simulationen; Aufstellungen fehlen.
-* Tabellen-Tiebreaker: Punkte, Tordifferenz, Tore (kein direkter Vergleich).
-* Kein Speichern auf Platte (nur `export_state`/`import_state`); WASM-Build benötigt `wasm-pack`; keine Frontend-Tests.
-* PWA-Offline: Service Worker cached nur grob (Network-first); Icons sind Platzhalter.
+* **Saisonwechsel:** Relegations-Playoffs und Vertragslaufzeiten fehlen noch.
+* **Taktik:** Manuelle Aufstellungs- und Formationswahl fehlt noch (derzeit automatische Startelf nach Verfügbarkeit & Stärke).
+* **Pokale:** Einzelspiele statt Hin-/Rückspiel, keine Qualifikationsrunden/Amateurklubs, zufällige Auslosung statt realer Paarungen; Pokal-Torschützen sind im Statistik-Center filterbar, aber noch nicht als eigener Dashboard-Tab.
+* **Transfers & Tabelle:** Keine Transferfenster, keine KI-Transfers; Tabellen-Tiebreaker sind Punkte, Tordifferenz, Tore (kein direkter Vergleich).
+* **Daten & Qualität:** Vereins-/Spielerstärken und Marktwerte sind deterministisch geschätzt; kein signierter Tauri-Release-Installer; keine Frontend-Unit-Tests.

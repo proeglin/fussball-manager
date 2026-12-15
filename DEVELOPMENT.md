@@ -6,7 +6,8 @@ Einstiegs-/Nutzersicht; hier steht alles, was man zum Weiterentwickeln braucht. 
 
 Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-struktur) · [3 Setup](#3-setup-von-null) ·
 [4 Workflows](#4-entwicklungs-workflows) · [5 Datenmodell](#5-datenmodell-referenz) ·
-[6 Für KI-Agenten](#6-für-ki-agenten-harte-fakten) · [7 Roadmap](#7-offene-punkte--roadmap)
+[6 Für KI-Agenten](#6-für-ki-agenten-harte-fakten) · [7 Roadmap](#7-offene-punkte--roadmap) ·
+[8 UI & Design-System](#8-ui-design-system-nvidia--skeleton-5--tailwind-4)
 
 ---
 
@@ -17,44 +18,58 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 * **Saison interaktiv spielen:** Pro Spieltag wählt man einzelne Spiele aus und gibt das Ergebnis über einen
   **Live-Ticker** ein (Tor mit Minute/Schütze/Vorlage, gelbe/rote Karte, Wechsel, Verletzung, verschossener
   Elfmeter). Der Spielstand folgt ausschließlich aus den Tor-Ereignissen.
-* **Simulation:** Alle nicht ausgewählten Spiele werden stärkebasiert (xG-ähnlich, Poisson) automatisch
-  simuliert, wenn man „Spieltag abschließen“ drückt.
-* **Dashboard** zwischen den Spieltagen: Tabellen, Ergebnisse, Torschützen, Pokal-/CL-Ansichten.
-  Jeder Vereinsname ist klickbar und öffnet das **Kader-Modal** (gruppiert nach Torwart/Verteidigung/
-  Mittelfeld/Sturm).
-* **Transfermarkt:** Spieler zwischen allen Vereinen (auch ligaübergreifend und mit den CL-Externen)
-  transferieren, mit Marktwerten und Budgets.
-* **Wettbewerbe:** 8 Ligen (Bundesliga, 2. Bundesliga, Premier League, Championship, LaLiga, LaLiga 2, Serie A,
-  Serie B) + 5 Pokalwettbewerbe (Champions League, DFB-Pokal, FA Cup, Copa del Rey, Coppa Italia) + **18
+* **Simulation & Spielbericht:** Alle nicht ausgewählten Spiele werden stärkebasiert anhand verfügbarer
+  Startelf-Ratings (11 deutsche Taktik-Positionen `TW`–`RF`), Heimvorteil, Tagesform, Torchancen, Zweikämpfen,
+  Disziplin und Verletzungen automatisch simuliert. Jede gespielte Partie lässt sich im **Spielbericht-Modal**
+  (`MatchReportModal`) mit Zeitleiste, Chancen, Zweikämpfen, Karten und Ausfällen inspizieren.
+* **Sperren & Verletzungen:** Glatte Rote (2–3 Spiele), Gelb-Rot (1 Spiel), 5./10./15. Liga-Gelbe (1 Spiel) und
+  Verletzungen (Simulation & Live-Ticker) schließen Spieler automatisch aus der Startelf aus und bauen sich pro
+  Vereinsspiel wieder ab.
+* **Dashboard & Statistik-Center:** Tabellen, Ergebnisse, Torschützen, Pokal-/CL-Ansichten, klickbare Vereine
+  (**Kader-Modal**, gruppiert nach Torwart/Verteidigung/Mittelfeld/Sturm) sowie ein eigenes **Statistik-Center**
+  (KPIs, Top-Scorer, Vorlagen, Zweikämpfe, Fairplay, Team-Statistiken und Saison-Chronik).
+* **Transfermarkt:** Spieler zwischen allen Vereinen (auch ligaübergreifend und mit den 18 CL-Externen)
+  transferieren, mit Positions-/Positionsgruppen-Filter, Marktwerten und Budgets.
+* **Saisonwechsel & Auf-/Abstieg:** Am Saisonende fasst `SeasonEndModal` Meister, Pokalsieger und Auf-/Absteiger
+  zusammen und startet nahtlos die nächste Saison (Auf-/Abstieg, Prämien, Alterung/Entwicklung/Nachwuchs,
+  Berger-Spielpläne, dynamische CL-Qualifikation, Chronik).
+* **Persistenz & Datenbank-Editor:** Automatisches Speichern (Auto-Save), benannte Slots und portabler
+  `.json`-Export/-Import (Tauri-Dateisystem atomar bzw. Browser-IndexedDB) sowie ein dauerhafter
+  **Datenbank-Editor** (`EditorModal`) für alle 180 Klubs.
+* **Wettbewerbe & Datenbasis:** 8 Ligen (Bundesliga, 2. Bundesliga, Premier League, Championship, LaLiga, LaLiga 2,
+  Serie A, Serie B) + 5 Pokalwettbewerbe (Champions League, DFB-Pokal, FA Cup, Copa del Rey, Coppa Italia) + **18
   CL-Externe** (CL-Teilnehmer ohne Platz in den 8 Ligen, z. B. PSG, FC Porto, Feyenoord; echte Kader, geschätzte
-  Stärke). Startsaison **2026/27** mit realen Vereinen (180 Klubs, 4.958 Spieler), Spielplänen und Kadern.
+  Stärke). Startsaison **2026/27** mit realen Vereinen (**180 Klubs**, **4.958 Spieler**), Spielplänen, Kadern und Logos.
+* **Plattformen & UI:** Windows-Desktop-App (Tauri 2) und offlinefähige Browser-/iPad-PWA (WASM + Service Worker)
+  im einheitlichen NVIDIA Dark-First Designsystem ([DESIGN.md](DESIGN.md)).
 * **Startbildschirm** mit Checkboxen für alle 13 Wettbewerbe; nur gewählte werden simuliert.
 
 ### Architektur
 
 ```
-┌───────────────────────── Frontend: Svelte 5 + Vite + TypeScript (frontend/) ──────────────────────┐
-│  App.svelte ── Setup | Dashboard | Matchday | Transfers | Stats      lib/SquadModal.svelte        │
+┌───────────────────────── Frontend: Svelte 5 + Vite 7 + TypeScript (frontend/) ────────────────────┐
+│  App.svelte ── Setup | Dashboard | Matchday | Transfers | Stats                                   │
+│  Modals: SquadModal · MatchReportModal · SaveModal · SeasonEndModal · EditorModal · storage.ts    │
 │          │                                                                                        │
 │          ▼   api.xyz()  (frontend/src/lib/api/index.ts – EINZIGE Schnittstelle zum Kern)          │
 │  transport.ts: "__TAURI_INTERNALS__" in window ?                                                  │
 └──────────┬──────────────────────────────────────────────────┬─────────────────────────────────────┘
       ja   │ invoke("sim_call", {cmd, args})             nein │ WASM: call(cmd, JSON-String)
            ▼                                                  ▼
-┌─────────────────────────┐                       ┌──────────────────────────┐
-│ src-tauri (Tauri 2)     │                       │ crates/sim-wasm          │
-│ Mutex<GameState>        │                       │ thread_local GameState   │
-│ Command `sim_call`      │                       │ wasm-bindgen `call`      │
-└───────────┬─────────────┘                       └────────────┬─────────────┘
-            └───────────────┬──────────────────────────────────┘
-                            ▼
-            ┌───────────────────────────────────────────┐
-            │ crates/sim-core  (reine Rust-Lib)          │
-            │ api::dispatch(&mut GameState, cmd, json)   │
-            │   → state / sim / competition / transfer / │
-            │     table / data / model                   │
-            │ data/*.json per build.rs eingebettet       │
-            └───────────────────────────────────────────┘
+┌──────────────────────────────┐                  ┌──────────────────────────┐
+│ src-tauri (Tauri 2)          │                  │ crates/sim-wasm          │
+│ Mutex<GameState/CustomDb>    │                  │ thread_local State/Db    │
+│ `sim_call` + `storage.rs`    │                  │ wasm-bindgen `call`      │
+└──────────────┬───────────────┘                  └────────────┬─────────────┘
+               └───────────────┬───────────────────────────────┘
+                               ▼
+               ┌─────────────────────────────────────────────────┐
+               │ crates/sim-core  (reine Rust-Lib)               │
+               │ api::dispatch / dispatch_with_db(state, db, …)  │
+               │   → state / sim / competition / season / stats  │
+               │     transfer / table / editor / save / data     │
+               │ data/*.json per build.rs eingebettet            │
+               └─────────────────────────────────────────────────┘
 ```
 
 **Datenfluss:** Eine UI-Aktion ruft `api.<fn>()` → `transport` schickt `(cmd, args)` an Tauri **oder** WASM →
@@ -79,6 +94,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 ├── scripts/serve-pwa.ps1         Lokales Windows-Startskript für PC/iPad (LAN + optional -Tunnel)
 ├── README.md                     Kurzer Einstieg (User-Sicht + iPad-PWA-Anleitung)
 ├── DEVELOPMENT.md                diese Datei
+├── DESIGN.md                     verbindliches NVIDIA Dark-First Design-System (Tokens, Layout, Komponenten)
 ├── crates/
 │   ├── sim-core/                 DER Kern (Lib-Crate, kein Tauri/FS/Threads)
 │   │   ├── build.rs              bettet data/{leagues,schedules,squads,competitions}/*.json ein
@@ -104,16 +120,18 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │   │   ├── save.rs           versioniertes Save-Envelope-Format (`SaveFile`, `SaveMeta`, Validierung)
 │   │   │   └── rng.rs            deterministischer Zufall (seedbar, ohne externe Crates)
 │   │   └── tests/
-│   │       ├── core.rs           Ligen, Spielpläne, Saison, Ticker, Transfers, Determinismus, State-Roundtrip
+│   │       ├── availability.rs   Sperren (Rot/Gelb-Rot/5. Liga-Gelbe), Verletzungen, Startelf-Ausschluss, Heilung, v1-Kompat
 │   │       ├── competitions.rs   Auswahl, Kalender, K.o.-Runden, CL-Externe, Extern↔Liga-Transfer, API
+│   │       ├── core.rs           Ligen, Spielpläne 2026/27, 11 Positionen, Datenintegrität, Ticker, Transfers, Determinismus
 │   │       ├── editor.rs         Datenbank-Editor: 180-Klubs-Suche, Vollständigkeitsprüfung, Persistenz, Mindestkader-Schutz, Reset
-│   │       ├── save.rs           SaveFile-Roundtrip (Tabellen/Events/Transfers/Pokale), JSON-Größe, Negativ-Tests
+│   │       ├── save.rs           SaveFile-Roundtrip (Tabellen/Events/Transfers/Pokale), JSON-Größe, v1-Kompat, Negativ-Tests
 │   │       ├── season_rollover.rs Saisonwechsel, Auf-/Abstieg, Transfers, Alterung/Nachwuchs, Berger-Spielplan, Mehr-Saisons & Save-Kompat
+│   │       ├── simulation.rs     Monte-Carlo-Kalibrierung (Favorit vs. Underdog), Dünnkader-Fallback, Spieler-Saisonstats
 │   │       └── stats.rs          Statistik-Center: Empty State, Filter All/Liga/Pokal, Formeln & Zweikampfschwelle
-│   └── sim-wasm/src/lib.rs       wasm-bindgen: `call(cmd, args_json) -> json`; hält den GameState
+│   └── sim-wasm/src/lib.rs       wasm-bindgen: `call(cmd, args_json) -> json`; hält GameState + CustomDatabase
 ├── src-tauri/                    Tauri-2-Shell
-│   ├── src/lib.rs                `sim_call` + Save-Commands (`save_autosave`, `load_autosave`, Slots)
-│   ├── src/storage.rs            atomare Datei-Persistenz in `<app_data_dir>/saves/` (`.tmp` + `rename`)
+│   ├── src/lib.rs                `sim_call` (inkl. Auto-Sync Custom-DB) + Save-Commands (`save_autosave`, `load_autosave`, Slots)
+│   ├── src/storage.rs            atomare Datei-Persistenz in `<app_data_dir>/{saves,custom-db}/` (`.tmp` + `rename`) + 3 Unit-Tests
 │   ├── src/main.rs               Einstieg
 │   ├── tauri.conf.json           Fenster 1200x800; beforeDevCommand/-BuildCommand rufen npm --prefix frontend auf
 │   ├── build.rs, icons/          Tauri-Build, App-Icons
@@ -124,25 +142,30 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
     ├── public/                   manifest.webmanifest, sw.js (Service Worker), _headers, .nojekyll, icons/ (icon-192/512/maskable + apple-touch-icon); wasm/ (generiert, ignoriert)
     └── src/
         ├── main.ts, app.css      app.css: Tailwind 4 + Skeleton-Theme + Projekt-Utilities (siehe Abschnitt 8)
-        ├── App.svelte            Shell: Tabs, Setup-Umschaltung, Overview-State
+        ├── design-tokens.css     NVIDIA-Design-Tokens (`--color-nv-*`, `--font-nv-*`, `--radius-nv-*`) aus `DESIGN.md`
+        ├── App.svelte            Shell: Tabs, Setup-Umschaltung, Overview-State, Modal-Anbindung
         ├── screens/
         │   ├── Setup.svelte      Startbildschirm: 13 Wettbewerbe als antippbares Card-Grid -> api.newGame
-        │   ├── Dashboard.svelte  Tabelle/Ergebnisse/Torschützen bzw. Pokalrunden/CL-Ligaphase; klickbare Vereine
+        │   ├── Dashboard.svelte  Tabelle/Ergebnisse/Torschützen bzw. Pokalrunden/CL-Ligaphase; klickbare Vereine & Spielberichte
         │   ├── Matchday.svelte   Spiel wählen -> Live-Ticker-Eingabe -> Rest simulieren/Spieltag abschließen
-        │   ├── Transfers.svelte  Marktsuche (Filter Liga/Position/Name), Käufer wählen, Transferhistorie
-        │   └── Stats.svelte      Statistik-Center: KPIs, Top-Scorer/Vorlagen/Zweikämpfe/Karten & Team-Statistiken
+        │   ├── Transfers.svelte  Marktsuche (Filter Liga/Position/Positionsgruppe/Name), Käufer wählen, Transferhistorie
+        │   └── Stats.svelte      Statistik-Center: KPIs, Top-Scorer/Vorlagen/Zweikämpfe/Karten, Team-Statistiken & Saison-Chronik
         └── lib/
-            ├── SquadModal.svelte Kader-Popup (Torwart/Verteidigung/Mittelfeld/Sturm; Name, Alter, Stärke, Marktwert)
-            ├── EditorModal.svelte Datenbank-Editor-Popup (Mannschaftssuche, Spieler hinzufügen/entfernen, Validierung, Reset)
-            ├── SaveModal.svelte  Spielstand-Popup (Auto-Save-Status, benannte Slots, JSON-Export/-Import)
-            ├── SeasonEndModal.svelte Saisonabschluss-Popup (Meister, Pokalsieger, Auf-/Abstieg, Übergang in nächste Saison)
-            ├── storage.ts        einheitliche Save-Persistenz: Tauri-Commands (Desktop) vs. IndexedDB (Browser/PWA)
-            ├── format.ts         Formatierer (z. B. eur())
-            ├── competitionStyle.ts  Emoji-„Logo“ + Markenfarben je Wettbewerbs-ID (Setup-Karten)
+            ├── SquadModal.svelte       Kader-Popup (11 Positionen gruppiert in TW/ABW/MF/ST; Ausfall-Badges, Alter, Stärke, Marktwert)
+            ├── MatchReportModal.svelte Spielbericht-Popup (Ereignis-Zeitleiste, Torchancen, Zweikämpfe, Karten, Verletzungen)
+            ├── EditorModal.svelte      Datenbank-Editor-Popup (Mannschaftssuche, Spieler hinzufügen/entfernen, Validierung, Reset)
+            ├── SaveModal.svelte        Spielstand-Popup (Auto-Save-Status, benannte Slots, JSON-Export/-Import)
+            ├── SeasonEndModal.svelte   Saisonabschluss-Popup (Meister, Pokalsieger, Auf-/Abstieg, Übergang in nächste Saison)
+            ├── Logo.svelte, CompLogo.svelte, logos.json  Vereins- und Wettbewerbslogos (TheSportsDB-URLs)
+            ├── positions.ts            Metadaten, Gruppen, Farben & Sortierung für die 11 deutschen Taktik-Positionen
+            ├── availability.ts         Formatierung & Badges für Sperren (`suspension`) und Verletzungen (`injury`)
+            ├── storage.ts              einheitliche Persistenz (Saves + Custom-DB): Tauri-Commands (Desktop) vs. IndexedDB (Browser/PWA)
+            ├── format.ts               Formatierer (z. B. eur())
+            ├── competitionStyle.ts     Markenfarben & Fallback-Kürzel je Wettbewerbs-ID (Setup-Karten)
             └── api/
-                ├── index.ts      `api.*` – typisierte Wrapper je Befehl
-                ├── transport.ts  Tauri vs. WASM (Auto-Erkennung), `backendName`
-                └── types.ts      TS-Typen, spiegeln die JSON-Antworten des Kerns
+                ├── index.ts            `api.*` – typisierte Wrapper je Befehl
+                ├── transport.ts        Tauri vs. WASM (Auto-Erkennung), `backendName`
+                └── types.ts            TS-Typen, spiegeln die JSON-Antworten des Kerns
 ```
 
 **Einbettung per `build.rs`:** `crates/sim-core/build.rs` liest je Unterordner von `data/` alle `*.json`,
@@ -171,7 +194,7 @@ als npm-Dev-Dependency in `frontend/`.
 
 ```powershell
 git clone <repo-url> fussball-manager; cd fussball-manager       # bzw. das Worktree-Verzeichnis (jiaolong)
-cargo test -p sim-core                  # 1. Kern bauen + testen (bettet die JSON-Daten ein)
+cargo test --workspace                  # 1. Workspace bauen + testen (53 Tests; bettet die JSON-Daten ein)
 npm run setup                           # 2. = npm --prefix frontend install
 npm --prefix frontend run check         # 3. svelte-check: 0 Fehler (2 bekannte Warnungen)
 
@@ -227,13 +250,13 @@ npm run dev:web                         # Entwicklungsserver http://localhost:14
 
 ```powershell
 cargo fmt --all -- --check              # Formatierung (Fix: cargo fmt --all); Ausgabe leer = ok
-cargo test --workspace                  # alle Rust-Tests (sim-core: 9 + 9 Integrationstests)
+cargo test --workspace                  # alle 53 Workspace-Tests (50 in sim-core über 8 Suiten + 3 in src-tauri)
 npm --prefix frontend run check         # svelte-check -> "0 errors" (2 bekannte state_referenced_locally-Warnungen)
 cargo check -p sim-wasm --target wasm32-unknown-unknown   # Kern muss WASM-kompatibel bleiben
 npm run build:web                       # optional: Vite-Produktionsbuild
 ```
 
-`cargo clippy -p sim-core` läuft durch, meldet derzeit 11 Warnungen (Bestand, kein Gate). Es gibt keine
+`cargo clippy -p sim-core` läuft durch, meldet derzeit 28 Warnungen (Bestand, kein Gate). Es gibt keine
 Frontend-Unit-Tests. Einzelne Tests: `cargo test -p sim-core --test competitions external_clubs`.
 Tests nutzen `GameState::new_embedded(seed)` (alle 13 Wettbewerbe) bzw. `new_embedded_leagues_only(seed)` (nur 8
 Ligen, für die klassischen Liga-Tests).
@@ -387,7 +410,7 @@ Alle Typen in `crates/sim-core/src/model.rs` (serde-serialisierbar). Aliase: `Cl
 | `Competition` | `id`, `name`, `country`, `season`, `rounds`, `fixtures`, `participants`, `seeds` (Setzreihenfolge), `qualify` (Ligaphase-Qualifizierte, 0 = keine) |
 | `Selection` | `leagues: Vec<String>`, `competitions: Vec<String>` (Wettbewerbs-IDs; Teil des Spielstands) |
 | `Step` | `label`, `date?`, `league_day?` (Liga-Spieltag k), `rounds: Vec<(Wettbewerbs-ID, Rundennr)>` |
-| `GameState` (`state.rs`) | `seed`, `leagues`, `competitions`, `external_clubs`, `selection`, `calendar: Vec<Step>`, `current_matchday` (= aktueller Kalenderschritt, 1-basiert), `transfers`, interner `rng` und ID-Zähler |
+| `GameState` (`state.rs`) | `seed`, `season_year`, `season_history`, `leagues`, `competitions`, `external_clubs`, `selection`, `calendar: Vec<Step>`, `current_matchday` (= aktueller Kalenderschritt, 1-basiert), `transfers`, interner `rng` und ID-Zähler |
 | `TransferRecord` | `matchday`, `player_id`, `player_name`, `from_club`, `to_club`, `fee` |
 | `MarketFilter` / `MarketEntry` | Filter: `league_id`, `club_id`, `position` (`PositionFilter`: exakte Detail-Position `TW`…`RF` **oder** Positionsgruppe `TW`/`Torwart`, `ABW`/`Verteidigung`, `MF`/`Mittelfeld`, `ST_GRP`/`Sturm`), `min_overall`, `max_value`, `name`, `limit`; Eintrag = Player (flatten) + `club_id`, `club_name`, `league_id` |
 
@@ -413,6 +436,84 @@ Wichtige Zusammenhänge:
 `export_custom_db` · `import_custom_db {json}`.
 `overview` enthält u. a. `current_matchday`, `max_matchday`, `season_over`, `season_finished`, `season_year`, `season_label`, `next_season_label`, `season_history_count`, `selection`, `current_step`, `calendar`,
 `leagues`, `external_clubs`, `competitions`.
+
+### 5.1 Ablauf einer Saison
+
+1. `new_game` (Setup-Screen) baut einen neuen `GameState` mit Seed und `Selection`.
+2. `matchday` liefert die Spiele des aktuellen Schritts (Liga + Pokalrunden).
+3. Optional pro gewähltem Spiel `submit_match` (Live-Ticker).
+4. `finish_matchday` simuliert alle noch offenen Spiele des Schritts, erhöht `current_matchday` und ruft
+   `advance_competitions` auf (lost fertige K.o.-Runden aus).
+5. Nach dem letzten Schritt: `season_over = true` / `season_finished = true` (Übergang über `season_summary` → `advance_season`).
+
+### 5.2 Simulation (`sim.rs`)
+
+* **Aufstellung & Mannschaftsteile (`select_lineup` / `select_starting_xi`):** Wählt je Spiel eine plausible Startelf (1 TW, 4 ABW, 3–4 MF,
+  2–3 ST; 4-4-2 bzw. 4-3-3) ausschließlich aus **verfügbaren** Spielern (gesperrte und verletzte Spieler werden konsequent ausgeschlossen) anhand von `Player.overall` mit leichter Tagesform-/Rotationsvarianz
+  (robuster Fallback für dünne Kader inkl. 0–1 TW oder `< 11` verfügbare Spieler ohne Panic). Daraus entstehen die vier Teil-Ratings `gk`, `def`, `mid`, `att`; fehlt ein Leistungsträger, sinkt das jeweilige Teil-Rating spürbar.
+* **Stärke, Heimvorteil & Zufall (`simulate_match_with_options`):** Moderater Heimvorteil (`+3.0` Stärkepunkte; `0.0`
+  bei neutralen Pokalfinals mit `survivors == 1`) plus glockenförmige Tagesform (`Rng::standard_normal` via
+  deterministischer Irwin-Hall-Approximation, Std `5.2`), sodass Favoriten klar häufiger gewinnen, Underdogs bei
+  ~15 Stärke-Differenz aber weiterhin ~12–15 % Überraschungssiege erzielen.
+* **Disziplin, Verletzungen & Unterzahl (`gen_discipline`, `gen_injuries`):** Gelbe Karten (~1,8/Team, leicht korreliert mit Defensivdruck),
+  Gelb-Rot (2. Gelbe für denselben Spieler -> zusätzliche Rote Karte in derselben Minute) und seltene glatte Rote
+  Karten (~0,094/Team gesamt). Verletzungen treten in simulierten Spielen mit ~0,14 pro Team/Spiel auf und werden als `EventKind::Injury` mit Minute, Bezeichnung und Dauer (1–6 Spiele) protokolliert. Nach einem Platzverweis oder einer Verletzung erhält der Spieler keine weiteren Ereignisse mehr im selben Spiel; die
+  Unterzahl nach Rot dämpft die Torchancen des eigenen Teams (und stärkt den Gegner) proportional zur verbleibenden Spielzeit.
+* **Sperren- & Verletzungsregeln (`state.rs::apply_match_consequences`):**
+  * **Glatte Rote Karte (`red_card`):** 2–3 Spiele Sperre (deterministisch per RNG: ~70 % 2 Spiele, ~30 % 3 Spiele), gültig in allen Wettbewerben.
+  * **Gelb-Rote Karte (`second_yellow`):** 2 Gelbe Karten im selben Spiel → 1 Spiel Sperre; zählt **nicht** zur Liga-Gelb-Akkumulation.
+  * **5. Gelbe Karte (`yellow_accumulation`):** Nur einzelne Gelbe Karten im **Ligabetrieb** (`Loc::League`) erhöhen `Player.league_yellow_cards` (Pokal-/CL-Gelbe zählen nicht für die Ligasperre). Bei der 5., 10., 15., … Liga-Gelben erhält der Spieler 1 Spiel Sperre.
+  * **Abbau & Heilung:** Pro abgeschlossenem Spiel des Vereins (über alle Wettbewerbe im Kalender) sinkt `matches_remaining` bestehender Sperren und Verletzungen um 1 (bei 0 → `None`). Erst danach werden neue Sperren/Verletzungen aus dem gerade abgeschlossenen Spiel verbucht.
+  * **Live-Ticker-Konsistenz:** Karten und Verletzungen aus manuell getickerten Spielen (`submit_match_ext`) werden erst beim Abschluss des Spieltags (`finish_matchday`) **genau einmal** wirksam (keine Doppelzählung; vor dem Speichern entfernte Ereignisse hinterlassen keine Geister-Ausfälle). Bei Live-Ticker-Verletzungen sind Ausfalldauern optional wählbar (Auto / 1 / 2 / 4 / 6 Spiele); fehlende Dauer/Bezeichnung wird deterministisch aufgelöst.
+  * **Save-Kompatibilität:** Alle neuen Felder auf `Player` und `EventKind::Injury` tragen `#[serde(default)]`, sodass bestehende `schema_version: 1`-Spielstände weiterhin rückwärtskompatibel laden.
+* **Torchancen, Tore & Zweikämpfe:** Torchancen (~10,8/Team im Schnitt) entstehen aus `att + mid` vs. gegnerischem
+  `def + mid` + Tagesform + Unterzahl; Tore (~2,77/Spiel) entstehen per Chancenverwertung (`att` vs. gegnerischem
+  `gk + def`), sodass stets `chances >= goals` gilt. Jedes Tor wird als `MatchEvent` mit Minute (1–94), Torschütze
+  (ST > MF > ABW, gewichtet nach `overall`), ~75 % Vorlagengeber (≠ Schütze), ~9 % Elfmetern (ohne Vorlage) und
+  ~2,5 % Eigentoren (ohne Vorlage) protokolliert. Zweikämpfe (~92–124 gesamt, Quoten korreliert mit `mid + def`)
+  werden als `MatchStats` am Spiel gespeichert und gemeinsam mit Einsätzen, Toren, Vorlagen und Karten auf
+  `Player.stats` akkumuliert.
+* **K.o.-Remis & Live-Ticker:** K.o.-Spiele lösen ein Remis weiterhin über `decide_winner` auf; manuell getickerte
+  Spiele (`manual == true`) werden von `finish_matchday` niemals überschrieben. Der Spielbericht (`MatchReportModal`)
+  ist über `api.matchReport(match_id)` im Dashboard und in der Spieltag-Ansicht abrufbar.
+
+### 5.3 Live-Ticker-Eingabe (`GameState::submit_match_ext`)
+
+Validierung: Spiel existiert, noch `scheduled`, `match.step == current_matchday`; jede `minute ≤ 130`; `club_id` gehört
+zu Heim/Auswärts; alle referenzierten Spieler gehören zum Verein (Torschütze, Vorlagengeber ≠ Schütze, bei Eigentor
+keine Vorlage, Wechsel mit zwei verschiedenen Spielern). Dann: Ereignisse nach Minute sortieren, Spielstand aus Toren
+berechnen, `manual = true`, bei K.o.-Spielen Sieger bestimmen (Remis ohne `winner_id` → gewichteter Zufall).
+Karten und Verletzungen aus dem Live-Ticker werden beim Abschluss des Spieltags (`finish_matchday`) genau einmal als Sperren bzw. Verletzungen wirksam; fehlende Verletzungsdauer/-art wird bei `submit_match_ext` deterministisch ergänzt.
+
+### 5.4 Kalender und Schritte (`competition::build_calendar`)
+
+* Ein **Schritt** (`Step`) ist entweder ein Liga-Spieltag oder eine Gruppe von Pokalrunden im selben Zeitfenster. Jeder
+  Schritt verhält sich wie ein Spieltag. Mit allen 13 Wettbewerben ergeben sich **74 Schritte** (46 Liga-Spieltage
+  = Maximum über alle Ligen [Championship] + 28 Pokalschritte); nur Ligen gewählt → 46.
+* **Median-Datum-Logik:** Liga-Spieltag *k* (1..max Spieltage aller gewählten Ligen) liegt am **Median** der
+  Spieldaten aller Spiele mit `matchday == k` über alle gewählten Ligen (stabil gegenüber Ausreißern/Nachholspielen).
+  Das Ergebnis wird monoton gehalten (Datum ≥ Vorgänger); fehlen Daten, gilt Vorgänger + 7 Tage.
+* **Pokalrunden** liegen an ihrem eigenen Datum (`day_number`, Tage seit 1970-01-01). Sortierung:
+  `(Tag, Pokal nach Liga am selben Tag, Wettbewerb, Runde)`. Dadurch fällt z. B. ein CL-Mittwoch in die Lücke zwischen
+  zwei Liga-Wochenenden.
+* **Zusammenfassen:** Pokalrunden verschiedener Wettbewerbe mit höchstens `MERGE_DAYS = 3` Tagen Abstand zur ersten
+  Runde der Gruppe werden zu **einem** Schritt (Label „A – Runde · B – Runde“); derselbe Wettbewerb nie doppelt im
+  Schritt. Ein Liga-Spieltag beendet die Gruppe.
+* Die Schritt-Nummer wird in `Match.step`/`Round.step` zurückgeschrieben. K.o.-Runden haben zunächst keine Spiele
+  (`generated = false`) und werden in `advance` ausgelost, sobald die Vorrunde komplett gespielt ist (Setzliste aus
+  Ligaphasen-Tabelle bzw. Stärke; Freilose für die Besten, Rest gemischt).
+
+Aktueller Umfang (Seed 1, alle Wettbewerbe): Ligen BL 18 Klubs/34 Spieltage, 2. BL 18/34, PL 20/38, Championship
+24/46, LaLiga 20/38, LaLiga 2 22/42, Serie A 20/38, Serie B 20/38. Pokale (Runden, Spiele nach Erzeugung der ersten
+Auslosung): CL 13 Runden (8 Ligaphase mit 144 Spielen, 36 Teilnehmer, 24 qualifizieren sich), DFB-Pokal 6, FA Cup 6,
+Copa del Rey 6, Coppa Italia 6 (K.o.-Spiele entstehen schrittweise).
+
+### 5.5 Transfers (`transfer.rs`)
+
+`search_market(state, filter)` durchsucht **alle** Vereine (Ligen + `external_clubs`), sortiert nach Marktwert.
+`transfer(state, player_id, to_club, fee)`: Standardgebühr = Marktwert; Mindestgebühr `0.9 × Marktwert`
+(`MIN_FEE_FACTOR`); Käuferbudget ≥ Gebühr; Kadergröße Verkäufer ≥ `MIN_SQUAD` (16) und Käufer ≤ `MAX_SQUAD` (40);
+Budgets werden verschoben und ein `TransferRecord` angelegt. Externe haben Budget aus `default_budget(strength)`.
 
 ### 5.6 Spielstand-Format & Persistenz (`save.rs`, `src-tauri/src/storage.rs`, `frontend/src/lib/storage.ts`)
 
@@ -501,84 +602,6 @@ Wichtige Zusammenhänge:
   * `market_value`: Pflichtfeld, `100_000..=500_000_000` € (`0.1..=500.0` Mio. €; optionaler „Schätzen“-Button im UI).
 * **Entfern-Schutz & Live-Sync:** Verhindert mit deutscher Fehlermeldung, dass ein Verein unter **11 Spieler** oder **0 Torhüter (`TW`)** fällt. Bei laufender Saison werden neue Spieler sicher mit nächster freier `PlayerId` synchronisiert; entfernte Spieler werden im laufenden Spielstand nur entfernt, wenn keine MatchEvent-/Transfer-Referenzen beschädigt werden (andernfalls greift die Entfernung ab der nächsten neuen Saison). Über `editor_reset_club` / `editor_reset_all` lassen sich einzelne Vereine oder die gesamte Datenbank zurücksetzen.
 
-### 5.1 Ablauf einer Saison
-
-1. `new_game` (Setup-Screen) baut einen neuen `GameState` mit Seed und `Selection`.
-2. `matchday` liefert die Spiele des aktuellen Schritts (Liga + Pokalrunden).
-3. Optional pro gewähltem Spiel `submit_match` (Live-Ticker).
-4. `finish_matchday` simuliert alle noch offenen Spiele des Schritts, erhöht `current_matchday` und ruft
-   `advance_competitions` auf (lost fertige K.o.-Runden aus).
-5. Nach dem letzten Schritt: `season_over = true`.
-
-### 5.2 Simulation (`sim.rs`)
-
-* **Aufstellung & Mannschaftsteile (`select_lineup` / `select_starting_xi`):** Wählt je Spiel eine plausible Startelf (1 TW, 4 ABW, 3–4 MF,
-  2–3 ST; 4-4-2 bzw. 4-3-3) ausschließlich aus **verfügbaren** Spielern (gesperrte und verletzte Spieler werden konsequent ausgeschlossen) anhand von `Player.overall` mit leichter Tagesform-/Rotationsvarianz
-  (robuster Fallback für dünne Kader inkl. 0–1 TW oder `< 11` verfügbare Spieler ohne Panic). Daraus entstehen die vier Teil-Ratings `gk`, `def`, `mid`, `att`; fehlt ein Leistungsträger, sinkt das jeweilige Teil-Rating spürbar.
-* **Stärke, Heimvorteil & Zufall (`simulate_match_with_options`):** Moderater Heimvorteil (`+3.0` Stärkepunkte; `0.0`
-  bei neutralen Pokalfinals mit `survivors == 1`) plus glockenförmige Tagesform (`Rng::standard_normal` via
-  deterministischer Irwin-Hall-Approximation, Std `5.2`), sodass Favoriten klar häufiger gewinnen, Underdogs bei
-  ~15 Stärke-Differenz aber weiterhin ~12–15 % Überraschungssiege erzielen.
-* **Disziplin, Verletzungen & Unterzahl (`gen_discipline`, `gen_injuries`):** Gelbe Karten (~1,8/Team, leicht korreliert mit Defensivdruck),
-  Gelb-Rot (2. Gelbe für denselben Spieler -> zusätzliche Rote Karte in derselben Minute) und seltene glatte Rote
-  Karten (~0,094/Team gesamt). Verletzungen treten in simulierten Spielen mit ~0,14 pro Team/Spiel auf und werden als `EventKind::Injury` mit Minute, Bezeichnung und Dauer (1–6 Spiele) protokolliert. Nach einem Platzverweis oder einer Verletzung erhält der Spieler keine weiteren Ereignisse mehr im selben Spiel; die
-  Unterzahl nach Rot dämpft die Torchancen des eigenen Teams (und stärkt den Gegner) proportional zur verbleibenden Spielzeit.
-* **Sperren- & Verletzungsregeln (`state.rs::apply_match_consequences`):**
-  * **Glatte Rote Karte (`red_card`):** 2–3 Spiele Sperre (deterministisch per RNG: ~70 % 2 Spiele, ~30 % 3 Spiele), gültig in allen Wettbewerben.
-  * **Gelb-Rote Karte (`second_yellow`):** 2 Gelbe Karten im selben Spiel → 1 Spiel Sperre; zählt **nicht** zur Liga-Gelb-Akkumulation.
-  * **5. Gelbe Karte (`yellow_accumulation`):** Nur einzelne Gelbe Karten im **Ligabetrieb** (`Loc::League`) erhöhen `Player.league_yellow_cards` (Pokal-/CL-Gelbe zählen nicht für die Ligasperre). Bei der 5., 10., 15., … Liga-Gelben erhält der Spieler 1 Spiel Sperre.
-  * **Abbau & Heilung:** Pro abgeschlossenem Spiel des Vereins (über alle Wettbewerbe im Kalender) sinkt `matches_remaining` bestehender Sperren und Verletzungen um 1 (bei 0 → `None`). Erst danach werden neue Sperren/Verletzungen aus dem gerade abgeschlossenen Spiel verbucht.
-  * **Live-Ticker-Konsistenz:** Karten und Verletzungen aus manuell getickerten Spielen (`submit_match_ext`) werden erst beim Abschluss des Spieltags (`finish_matchday`) **genau einmal** wirksam (keine Doppelzählung; vor dem Speichern entfernte Ereignisse hinterlassen keine Geister-Ausfälle). Bei Live-Ticker-Verletzungen sind Ausfalldauern optional wählbar (Auto / 1 / 2 / 4 / 6 Spiele); fehlende Dauer/Bezeichnung wird deterministisch aufgelöst.
-  * **Save-Kompatibilität:** Alle neuen Felder auf `Player` und `EventKind::Injury` tragen `#[serde(default)]`, sodass bestehende `schema_version: 1`-Spielstände weiterhin rückwärtskompatibel laden.
-* **Torchancen, Tore & Zweikämpfe:** Torchancen (~10,8/Team im Schnitt) entstehen aus `att + mid` vs. gegnerischem
-  `def + mid` + Tagesform + Unterzahl; Tore (~2,77/Spiel) entstehen per Chancenverwertung (`att` vs. gegnerischem
-  `gk + def`), sodass stets `chances >= goals` gilt. Jedes Tor wird als `MatchEvent` mit Minute (1–94), Torschütze
-  (ST > MF > ABW, gewichtet nach `overall`), ~75 % Vorlagengeber (≠ Schütze), ~9 % Elfmetern (ohne Vorlage) und
-  ~2,5 % Eigentoren (ohne Vorlage) protokolliert. Zweikämpfe (~92–124 gesamt, Quoten korreliert mit `mid + def`)
-  werden als `MatchStats` am Spiel gespeichert und gemeinsam mit Einsätzen, Toren, Vorlagen und Karten auf
-  `Player.stats` akkumuliert.
-* **K.o.-Remis & Live-Ticker:** K.o.-Spiele lösen ein Remis weiterhin über `decide_winner` auf; manuell getickerte
-  Spiele (`manual == true`) werden von `finish_matchday` niemals überschrieben. Der Spielbericht (`MatchReportModal`)
-  ist über `api.matchReport(match_id)` im Dashboard und in der Spieltag-Ansicht abrufbar.
-
-### 5.3 Live-Ticker-Eingabe (`GameState::submit_match_ext`)
-
-Validierung: Spiel existiert, noch `scheduled`, `match.step == current_matchday`; jede `minute ≤ 130`; `club_id` gehört
-zu Heim/Auswärts; alle referenzierten Spieler gehören zum Verein (Torschütze, Vorlagengeber ≠ Schütze, bei Eigentor
-keine Vorlage, Wechsel mit zwei verschiedenen Spielern). Dann: Ereignisse nach Minute sortieren, Spielstand aus Toren
-berechnen, `manual = true`, bei K.o.-Spielen Sieger bestimmen (Remis ohne `winner_id` → gewichteter Zufall).
-Karten und Verletzungen aus dem Live-Ticker werden beim Abschluss des Spieltags (`finish_matchday`) genau einmal als Sperren bzw. Verletzungen wirksam; fehlende Verletzungsdauer/-art wird bei `submit_match_ext` deterministisch ergänzt.
-
-### 5.4 Kalender und Schritte (`competition::build_calendar`)
-
-* Ein **Schritt** (`Step`) ist entweder ein Liga-Spieltag oder eine Gruppe von Pokalrunden im selben Zeitfenster. Jeder
-  Schritt verhält sich wie ein Spieltag. Mit allen 13 Wettbewerben ergeben sich **74 Schritte** (46 Liga-Spieltage
-  = Maximum über alle Ligen [Championship] + 28 Pokalschritte); nur Ligen gewählt → 46.
-* **Median-Datum-Logik:** Liga-Spieltag *k* (1..max Spieltage aller gewählten Ligen) liegt am **Median** der
-  Spieldaten aller Spiele mit `matchday == k` über alle gewählten Ligen (stabil gegenüber Ausreißern/Nachholspielen).
-  Das Ergebnis wird monoton gehalten (Datum ≥ Vorgänger); fehlen Daten, gilt Vorgänger + 7 Tage.
-* **Pokalrunden** liegen an ihrem eigenen Datum (`day_number`, Tage seit 1970-01-01). Sortierung:
-  `(Tag, Pokal nach Liga am selben Tag, Wettbewerb, Runde)`. Dadurch fällt z. B. ein CL-Mittwoch in die Lücke zwischen
-  zwei Liga-Wochenenden.
-* **Zusammenfassen:** Pokalrunden verschiedener Wettbewerbe mit höchstens `MERGE_DAYS = 3` Tagen Abstand zur ersten
-  Runde der Gruppe werden zu **einem** Schritt (Label „A – Runde · B – Runde“); derselbe Wettbewerb nie doppelt im
-  Schritt. Ein Liga-Spieltag beendet die Gruppe.
-* Die Schritt-Nummer wird in `Match.step`/`Round.step` zurückgeschrieben. K.o.-Runden haben zunächst keine Spiele
-  (`generated = false`) und werden in `advance` ausgelost, sobald die Vorrunde komplett gespielt ist (Setzliste aus
-  Ligaphasen-Tabelle bzw. Stärke; Freilose für die Besten, Rest gemischt).
-
-Aktueller Umfang (Seed 1, alle Wettbewerbe): Ligen BL 18 Klubs/34 Spieltage, 2. BL 18/34, PL 20/38, Championship
-24/46, LaLiga 20/38, LaLiga 2 22/42, Serie A 20/38, Serie B 20/38. Pokale (Runden, Spiele nach Erzeugung der ersten
-Auslosung): CL 13 Runden (8 Ligaphase mit 144 Spielen, 36 Teilnehmer, 24 qualifizieren sich), DFB-Pokal 6, FA Cup 6,
-Copa del Rey 6, Coppa Italia 6 (K.o.-Spiele entstehen schrittweise).
-
-### 5.5 Transfers (`transfer.rs`)
-
-`search_market(state, filter)` durchsucht **alle** Vereine (Ligen + `external_clubs`), sortiert nach Marktwert.
-`transfer(state, player_id, to_club, fee)`: Standardgebühr = Marktwert; Mindestgebühr `0.9 × Marktwert`
-(`MIN_FEE_FACTOR`); Käuferbudget ≥ Gebühr; Kadergröße Verkäufer ≥ `MIN_SQUAD` (16) und Käufer ≤ `MAX_SQUAD` (40);
-Budgets werden verschoben und ein `TransferRecord` angelegt. Externe haben Budget aus `default_budget(strength)`.
-
 ---
 
 ## 6. Für KI-Agenten: harte Fakten
@@ -598,8 +621,9 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 
 **Nie ohne Tests/Anpassung ändern:**
 
-* **Determinismus:** FNV-1a-Formeln in `data.rs::real_squad`, Simulationskonstanten in `sim.rs` (`SLOPE`, 1.5/1.2,
-  Clamps), Reihenfolge der `rng`-Aufrufe (auch das Hinzufügen eines Aufrufs verschiebt alle Folgeergebnisse).
+* **Determinismus:** FNV-1a-Formeln in `data.rs::real_squad`, Simulationskonstanten in `sim.rs` (Startelf-Auswahl,
+  Heimvorteil `+3.0`, Tagesform-Std `5.2`, Chancen-/Tor-/Disziplin-/Verletzungs-Kalibrierung), Reihenfolge der
+  `rng`-Aufrufe (auch das Hinzufügen eines Aufrufs verschiebt alle Folgeergebnisse).
   Test: `simulation_is_deterministic`.
 * **`Match.step` / Kalender / `advance`:** `submit_match` prüft `step == current_matchday`; K.o.-Auslosung hängt an
   `round_done`. Tests: `cup_rounds_sit_between_league_days`, `knockout_rounds_are_ordered_and_shrink`,
@@ -643,19 +667,19 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 
 ## 7. Offene Punkte / Roadmap
 
-| Thema | Stand |
+Nur noch tatsächlich offene Themen (bereits umgesetzt: 2026/27-Datenbasis, 11 deutsche Positionen, stärkebasierte Simulation & Spielbericht, Sperren/Verletzungen, Statistik-Center & Chronik, Saisonwechsel mit Auf-/Abstieg & Alterung, Auto-Save/Slots/Export-Import, Datenbank-Editor, NVIDIA Dark-First UI, Browser-/iPad-PWA):
+
+| Thema | Offener Punkt |
 |---|---|
-| **Saisonwechsel** | Umgesetzt: `season_summary`, `advance_season`, `season_history`, direkter Auf-/Abstieg (DE 2, EN/ES/IT 3), Spieler-Alterung (+1 Jahr), Stärke-Entwicklung, Karriereenden & Nachwuchs (Regens), Berger-Spielplan-Generator, dynamische CL-Qualifikation, `SeasonEndModal` & Saison-Chronik. Relegations-Playoffs und Vertragslaufzeiten fehlen noch. |
-| **Aufstellung / Sperren** | Sperren & Verletzungen umgesetzt (glatte Rote 2–3 Sp., Gelb-Rot 1 Sp., 5./10./15. Liga-Gelbe 1 Sp., Verletzungen aus Simulation & Live-Ticker, automatischer Ausschluss aus der Startelf + Abbau/Heilung je Vereinsspiel, UI-Badges in Kader/Ticker/Spielbericht/Transfers). Manuelle Aufstellungs-/Formationswahl fehlt noch. |
-| **Speichern auf Platte** | Umgesetzt: versioniertes `SaveFile` (`schema_version: 1`), Auto-Save + benannte Slots (Tauri App-Data-Verzeichnis atomar bzw. PWA IndexedDB) sowie `.json`-Export/-Import im Spielstand-Modal. |
-| **Pokal-Hin-/Rückspiele** | Pokale und CL-K.o. sind Einzelspiele; echte Zwei-Spiele-Duelle (Auswärtstorregel/Elfmeter) fehlen. Keine Qualifikationsrunden/Amateurklubs; Auslosung zufällig statt realer Paarungen. |
-| **Pokal-Torschützen** | Torschützenliste gibt es nur je Liga; Pokal-/CL-Torschützen fehlen. |
-| **Geschätzte Stärken** | `strength`/`budget_m` der Vereine (inkl. 18 Externe) und alle Spielerstärken/Marktwerte sind deterministisch generiert, keine echten Daten. |
-| **Kader-Lücken** | Kader sind so vollständig wie TheSportsDB (4.958 Spieler über 180 Klubs); 8 Zweitliga-Vereine haben dort nur 1 echten Torwart (ein zweiter wird in `data.rs` deterministisch ergänzt). |
-| Tabellen-Tiebreaker | Punkte, Tordifferenz, Tore – kein direkter Vergleich. |
-| Transfers | Keine Transferfenster, keine KI-Transfers, Spieler außerhalb von Ligen/Externen nicht handelbar. |
-| PWA | Umgesetzt & End-to-End im Browser getestet: Release-WASM-Build (`~1,85 MB` roh / `~459 KB` gzip), NVIDIA-PWA-Icons (`icons/`), iPad-Meta-Tags & Safe-Area, Offline-Service-Worker (`sw.js`) sowie IndexedDB-Persistenz für Auto-Save, Slots und Datenbank-Editor. |
-| Tests | Keine Frontend-Tests; `cargo clippy -p sim-core` hat 11 Bestandswarnungen. |
+| **Relegation & Verträge** | Relegations-Playoffs (z. B. Platz 16 vs. Platz 3 in DE, Playoffs in EN/ES/IT) und Spieler-Vertragslaufzeiten / ablösefreie Wechsel fehlen noch. |
+| **Manuelle Aufstellung** | Startelf wird derzeit automatisch aus verfügbaren Spielern nach Stärke/Position gebildet; manuelle Aufstellungs- und Formationswahl fehlt noch. |
+| **Pokal-Modus** | Pokale und CL-K.o. sind Einzelspiele statt Hin-/Rückspiel; keine Qualifikationsrunden/Amateurklubs; K.o.-Auslosung ist zufällig statt realer Paarungen. |
+| **Pokal-Torschützen im Dashboard** | Im Statistik-Center per Wettbewerbsfilter bereits abrufbar; ein eigener Pokal-/CL-Torschützen-Tab im Dashboard fehlt noch. |
+| **Transferfenster & KI-Transfers** | Keine zeitlichen Transferfenster, keine automatischen KI-Transfers, Spieler außerhalb der 180 Klubs nicht handelbar. |
+| **Tabellen-Tiebreaker** | Derzeit Punkte, Tordifferenz, Tore – kein direkter Vergleich (z. B. für LaLiga/Serie A). |
+| **Echte Stärken & Marktwerte** | `strength`/`budget_m` der 180 Vereine sowie alle Spielerstärken und Marktwerte sind deterministisch geschätzt, keine externen Scouting-Daten. |
+| **Tauri-Release-Installer** | Signierter Windows-Installer (NSIS/MSI) und automatisierte Desktop-Release-Pipeline fehlen noch. |
+| **Frontend-Tests & Clippy** | Keine Frontend-Unit-/E2E-Tests; `cargo clippy -p sim-core` meldet derzeit 28 Bestandswarnungen (kein Gate). |
 
 ---
 
