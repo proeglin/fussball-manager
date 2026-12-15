@@ -218,3 +218,63 @@ fn api_catalog_and_new_game_selection() {
         .iter()
         .all(|m| m["league_id"] == "copa-del-rey" || m["league_id"] == "laliga"));
 }
+
+#[test]
+fn external_clubs_have_real_complete_squads() {
+    let s = GameState::new_embedded(1);
+    assert_eq!(s.external_clubs.len(), 17);
+    for c in &s.external_clubs {
+        assert!(c.players.len() >= 18, "{}: {}", c.name, c.players.len());
+        let gks = c
+            .players
+            .iter()
+            .filter(|p| p.position == Position::GK)
+            .count();
+        assert!(gks >= 2, "{}: {} GK", c.name, gks);
+        for pos in [Position::DF, Position::MF, Position::FW] {
+            assert!(
+                c.players.iter().any(|p| p.position == pos),
+                "{} ohne {:?}",
+                c.name,
+                pos
+            );
+        }
+        assert!(c.budget > 0);
+    }
+    // Die meisten Spieler tragen eine echte API-ID.
+    let ext_with_id = s
+        .external_clubs
+        .iter()
+        .flat_map(|c| &c.players)
+        .filter(|p| p.api_id.is_some())
+        .count();
+    assert!(ext_with_id > 17 * 18);
+}
+
+#[test]
+fn transfer_between_external_and_league_club_works_both_ways() {
+    use sim_core::transfer::{search_market, transfer, MarketFilter};
+    let mut s = GameState::new_embedded(1);
+    let ext = s.external_clubs[0].clone();
+    let lg = s.leagues[0].clubs[0].clone();
+    s.find_club_mut(lg.id).unwrap().budget = 1_000_000_000;
+    s.find_club_mut(ext.id).unwrap().budget = 1_000_000_000;
+
+    let market = search_market(
+        &s,
+        &MarketFilter {
+            league_id: Some("extern".into()),
+            limit: Some(5000),
+            ..Default::default()
+        },
+    );
+    assert!(market.iter().any(|m| m.club_id == ext.id));
+
+    let p_ext = ext.players[0].id;
+    transfer(&mut s, p_ext, lg.id, None).unwrap();
+    assert!(s.find_player(p_ext).unwrap().0.id == lg.id);
+
+    let p_lg = lg.players.iter().find(|p| p.id != p_ext).unwrap().id;
+    transfer(&mut s, p_lg, ext.id, None).unwrap();
+    assert!(s.find_player(p_lg).unwrap().0.id == ext.id);
+}

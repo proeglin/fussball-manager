@@ -90,7 +90,8 @@ impl GameState {
         }
         let (mut competitions, generated) = {
             let all: Vec<&Club> = leagues.iter().flat_map(|l| l.clubs.iter()).collect();
-            competition::build_competitions(comps, &all, &mut ids, &mut rng)?
+            let squad_files = data::parse_squads(squads)?;
+            competition::build_competitions(comps, &all, &squad_files, &mut ids, &mut rng)?
         };
         let selection = match selection {
             Some(s) => {
@@ -223,21 +224,23 @@ impl GameState {
         self.leagues.iter().find_map(|l| l.club(id).map(|c| (l, c)))
     }
 
+    /// Verein aus einer gewählten Liga oder ein externer Wettbewerbsteilnehmer (veränderbar).
     pub fn find_club_mut(&mut self, id: ClubId) -> Option<&mut Club> {
         self.leagues
             .iter_mut()
             .flat_map(|l| l.clubs.iter_mut())
+            .chain(self.external_clubs.iter_mut())
             .find(|c| c.id == id)
     }
 
-    pub fn find_player(&self, id: PlayerId) -> Option<(&League, &Club, &Player)> {
-        self.leagues.iter().find_map(|l| {
-            l.clubs
-                .iter()
-                .find_map(|c| c.players.iter().find(|p| p.id == id).map(|p| (l, c, p)))
-        })
+    /// Spieler samt Verein, auch bei externen Wettbewerbsteilnehmern.
+    pub fn find_player(&self, id: PlayerId) -> Option<(&Club, &Player)> {
+        self.leagues
+            .iter()
+            .flat_map(|l| l.clubs.iter())
+            .chain(self.external_clubs.iter())
+            .find_map(|c| c.players.iter().find(|p| p.id == id).map(|p| (c, p)))
     }
-
     fn locate_match(&self, id: MatchId) -> Option<Loc> {
         self.leagues
             .iter()

@@ -176,7 +176,7 @@ fn transfer_moves_player_and_money() {
     )
     .unwrap();
     assert_eq!(r["fee"].as_u64().unwrap(), p.market_value);
-    let (_, new_club, _) = s.find_player(p.id).unwrap();
+    let (new_club, _) = s.find_player(p.id).unwrap();
     assert_eq!(new_club.id, buyer.id);
     assert_eq!(
         s.find_club(buyer.id).unwrap().1.budget,

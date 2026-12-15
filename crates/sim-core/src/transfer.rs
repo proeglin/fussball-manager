@@ -40,11 +40,13 @@ pub struct MarketEntry {
 
 pub fn search_market(state: &GameState, f: &MarketFilter) -> Vec<MarketEntry> {
     let needle = f.name.as_ref().map(|n| n.to_lowercase());
+    // Auch Wettbewerbsteilnehmer außerhalb der gewählten Ligen sind Teil des Marktes (league_id = ihre Herkunftsliga, "extern" bei Europapokal-Gästen).
     let mut out: Vec<MarketEntry> = state
         .leagues
         .iter()
-        .filter(|l| f.league_id.as_ref().map_or(true, |id| &l.id == id))
         .flat_map(|l| l.clubs.iter())
+        .chain(state.external_clubs.iter())
+        .filter(|c| f.league_id.as_ref().map_or(true, |id| &c.league_id == id))
         .filter(|c| f.club_id.map_or(true, |id| c.id == id))
         .flat_map(|c| {
             c.players.iter().map(move |p| MarketEntry {
@@ -81,7 +83,7 @@ pub fn transfer(
     fee: Option<u64>,
 ) -> Result<TransferRecord, String> {
     let (from_club, value, name) = {
-        let (_, club, p) = state
+        let (club, p) = state
             .find_player(player_id)
             .ok_or("Spieler nicht gefunden")?;
         (club.id, p.market_value, p.name.clone())
@@ -95,11 +97,11 @@ pub fn transfer(
         return Err(format!("Angebot zu niedrig (mindestens {min_fee} €)"));
     }
     {
-        let (_, buyer) = state
-            .find_club(to_club)
+        let buyer = state
+            .club_any(to_club)
             .ok_or("Käuferverein nicht gefunden")?;
-        let (_, seller) = state
-            .find_club(from_club)
+        let seller = state
+            .club_any(from_club)
             .ok_or("Verkäuferverein nicht gefunden")?;
         if buyer.budget < fee {
             return Err("Budget des Käufers reicht nicht".into());

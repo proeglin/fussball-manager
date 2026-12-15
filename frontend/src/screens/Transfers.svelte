@@ -4,7 +4,7 @@
 
   let { overview, onchange }: { overview: Overview; onchange: () => void } = $props();
 
-  const clubs = $derived(overview.leagues.flatMap((l) => l.clubs));
+  const clubs = $derived([...overview.leagues.flatMap((l) => l.clubs), ...overview.external_clubs]);
   const clubName = (id: number) => clubs.find((c) => c.id === id)?.name ?? `#${id}`;
 
   let leagueId = $state("");
@@ -50,6 +50,7 @@
   <select bind:value={leagueId} onchange={search}>
     <option value="">Alle Ligen</option>
     {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
+    <option value="extern">Europapokal-Gäste (extern)</option>
   </select>
   <select bind:value={position} onchange={search}>
     <option value="">Alle Positionen</option>

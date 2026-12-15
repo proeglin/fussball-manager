@@ -17,6 +17,8 @@ export interface Overview {
   current_matchday: number; max_matchday: number; season_over: boolean;
   selection: Selection; current_step?: StepInfo | null; calendar: StepInfo[];
   leagues: LeagueInfo[]; competitions: CompetitionInfo[];
+  /** Wettbewerbsteilnehmer ausserhalb der gewaehlten Ligen (league_id = Herkunftsliga bzw. "extern"). */
+  external_clubs: { id: number; name: string; short: string; budget: number; league_id: string }[];
 }
 
 export interface Player {

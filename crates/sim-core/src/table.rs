@@ -126,7 +126,7 @@ pub fn top_scorers(state: &GameState, league: &League, limit: usize) -> Vec<Scor
     let mut rows: Vec<ScorerRow> = stats
         .into_iter()
         .filter_map(|(pid, (goals, assists))| {
-            let (_, club, p) = state.find_player(pid)?;
+            let (club, p) = state.find_player(pid)?;
             Some(ScorerRow {
                 player_id: pid,
                 name: p.name.clone(),

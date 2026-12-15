@@ -108,7 +108,7 @@ Zusätzlich zu den 8 Ligen: UEFA Champions League (TheSportsDB-ID 4480), DFB-Pok
 Copa del Rey (4483, spanisch), Coppa Italia (4506). Daten (`schedule/league/<id>/2025-2026`, v2-API) sind per
 `build.rs` aus `crates/sim-core/data/competitions/<id>.json` eingebettet (neues Verzeichnis, da Pokale keine Spieltage
 einer Tabelle sind): Stufen mit Datum und Anzahl Weiterkommender, Teilnehmer, bei der CL die komplette Ligaphase
-(8 Spieltage, 144 Spiele) und 17 externe Klubs (ohne Platz in den 8 Ligen, generierter Kader, Stärke geschätzt).
+(8 Spieltage, 144 Spiele) und 17 externe Klubs (ohne Platz in den 8 Ligen, echte TheSportsDB-Kader in data/squads/09_europa.json, im Transfermarkt handelbar, Stärke geschätzt).
 
 * **Modell:** `Competition` mit `Round`s (Runden statt Spieltage; `RoundPhase::LeaguePhase`/`Knockout`). K.o.-Runden
   werden erst nach Abschluss der Vorrunde ausgelost. Pro Stufe spielen nur so viele Teams, dass die geplante Zahl
@@ -129,7 +129,7 @@ einer Tabelle sind): Stufen mit Datum und Anzahl Weiterkommender, Teilnehmer, be
 ## Stand / offene Punkte
 
 * Pokale: kein Hin-/Rückspiel, keine Qualifikationsrunden/Amateurklubs, keine Pokal-Torschützenliste,
-  CL-Externe haben Platzhalter-Kader und geschätzte Stärken; Auslosung ist zufällig statt reale Paarungen.
+  CL-Externe haben echte Kader (fehlende Torhüter werden aufgefüllt), aber geschätzte Stärken; Auslosung ist zufällig statt reale Paarungen.
 
 * Ligen: reale Vereine, Spielpläne und Kader 2025/26 (verifiziert, s. o.); Stärken und
   Marktwerte sind deterministisch generierte Platzhalter.

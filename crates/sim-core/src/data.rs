@@ -125,7 +125,11 @@ fn age_from(born: Option<&str>) -> Option<u8> {
 }
 
 /// Kader aus echten Daten; Stärke und Marktwert werden deterministisch aus Name + Verein gehasht.
-fn real_squad(def: &ClubDef, squads: Option<&SquadFileDef>, ids: &mut Ids) -> Option<Vec<Player>> {
+pub(crate) fn real_squad(
+    def: &ClubDef,
+    squads: Option<&SquadFileDef>,
+    ids: &mut Ids,
+) -> Option<Vec<Player>> {
     let squad = squads?.clubs.iter().find(|c| c.club == def.name)?;
     if squad.players.is_empty() {
         return None;
@@ -190,7 +194,7 @@ pub fn market_value(overall: u8, age: u8) -> u64 {
     ((base * age_factor / 10_000.0).round() as u64) * 10_000
 }
 
-fn default_budget(strength: u8) -> u64 {
+pub(crate) fn default_budget(strength: u8) -> u64 {
     (1_000_000.0 * 1.12f64.powi(strength as i32 - 40)) as u64
 }
 
@@ -384,18 +388,20 @@ pub(crate) fn new_match(
 }
 
 /// Baut alle Ligen aus JSON-Strings. Ligen ohne Spielplan bekommen einen generierten Doppelrunden-Plan.
+pub fn parse_squads<Q: AsRef<str>>(squads: &[Q]) -> Result<Vec<SquadFileDef>, String> {
+    squads
+        .iter()
+        .map(|s| serde_json::from_str(s.as_ref()).map_err(|e| format!("Kader-JSON ungültig: {e}")))
+        .collect()
+}
+
 pub fn build_leagues<S: AsRef<str>, P: AsRef<str>, Q: AsRef<str>>(
     sources: &[S],
     schedules: &[P],
     squads: &[Q],
     rng: &mut Rng,
 ) -> Result<Vec<League>, String> {
-    let mut squad_files: Vec<SquadFileDef> = Vec::new();
-    for src in squads {
-        squad_files.push(
-            serde_json::from_str(src.as_ref()).map_err(|e| format!("Kader-JSON ungültig: {e}"))?,
-        );
-    }
+    let squad_files = parse_squads(squads)?;
     let mut sched: Vec<ScheduleDef> = Vec::new();
     for src in schedules {
         sched.push(
