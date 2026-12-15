@@ -14,10 +14,12 @@
     overview,
     onchange,
     onautosave,
+    onopenseasonend,
   }: {
     overview: Overview;
     onchange: () => void;
     onautosave?: () => void;
+    onopenseasonend?: () => void;
   } = $props();
 
   // "" = alle Wettbewerbe des aktuellen Kalenderschritts
@@ -89,6 +91,7 @@
   $effect(() => {
     leagueId;
     overview.current_matchday;
+    overview.season_year;
     selected = null;
     squads = {};
     load();
@@ -201,20 +204,44 @@
   {/if}
 {/snippet}
 
-<div class="nv-panel mb-5 flex flex-wrap items-center gap-3 p-3.5">
-  <select class="nv-field w-full md:w-auto md:min-w-72" bind:value={leagueId} aria-label="Wettbewerb filtern">
-    <option value="">Alle Wettbewerbe</option>
-    {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
-    {#each overview.competitions as c}<option value={c.id}>{c.name}</option>{/each}
-  </select>
-  <button
-    type="button"
-    class="nv-btn-primary w-full md:ml-auto md:w-auto"
-    onclick={finish}
-    disabled={overview.season_over}>
-    Spieltag abschließen (Rest simulieren)
-  </button>
-</div>
+{#if overview.season_finished || overview.season_over}
+  <section
+    class="nv-panel relative mb-5 flex flex-wrap items-center justify-between gap-4 border-nv-primary p-5 md:p-6"
+    aria-label="Saisonabschluss">
+    <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
+    <div class="min-w-0">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-nv-primary">Saisonende erreicht</p>
+      <h2 class="mt-0.5 text-xl font-bold text-nv-on-dark md:text-2xl">
+        Saison {overview.season_label} abgeschlossen
+      </h2>
+      <p class="mt-1 text-sm text-nv-on-dark-mute">
+        Alle Spieltage und Pokalrunden wurden gespielt. Starte jetzt den Übergang in die Saison {overview.next_season_label}.
+      </p>
+    </div>
+    {#if onopenseasonend}
+      <button
+        type="button"
+        class="nv-btn-primary w-full sm:w-auto"
+        onclick={onopenseasonend}>
+        Saisonabschluss &amp; Wechsel
+      </button>
+    {/if}
+  </section>
+{:else}
+  <div class="nv-panel mb-5 flex flex-wrap items-center gap-3 p-3.5">
+    <select class="nv-field w-full md:w-auto md:min-w-72" bind:value={leagueId} aria-label="Wettbewerb filtern">
+      <option value="">Alle Wettbewerbe</option>
+      {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
+      {#each overview.competitions as c}<option value={c.id}>{c.name}</option>{/each}
+    </select>
+    <button
+      type="button"
+      class="nv-btn-primary w-full md:ml-auto md:w-auto"
+      onclick={finish}>
+      Spieltag abschließen (Rest simulieren)
+    </button>
+  </div>
+{/if}
 
 {#if message}
   <p class="mb-4 rounded-[2px] border border-nv-primary bg-nv-primary/15 p-3.5 font-bold text-nv-on-dark">{message}</p>
@@ -223,9 +250,7 @@
   <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-3.5 font-bold text-nv-on-dark">{error}</p>
 {/if}
 
-{#if overview.season_over}
-  <p class="nv-panel p-5 text-nv-on-dark">Die Saison ist beendet.</p>
-{:else}
+{#if !(overview.season_finished || overview.season_over)}
   <div class="grid items-start gap-5 lg:grid-cols-2">
     <section class="nv-panel relative p-4 md:p-5">
       <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>

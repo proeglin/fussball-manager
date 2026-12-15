@@ -15,6 +15,11 @@ export interface CompetitionInfo {
 export interface Overview {
   /** Aktueller Kalenderschritt (Liga-Spieltag oder Pokalrunde(n)). */
   current_matchday: number; max_matchday: number; season_over: boolean;
+  season_finished: boolean;
+  season_year: number;
+  season_label: string;
+  next_season_label: string;
+  season_history_count: number;
   selection: Selection; current_step?: StepInfo | null; calendar: StepInfo[];
   leagues: LeagueInfo[]; competitions: CompetitionInfo[];
   /** Wettbewerbsteilnehmer ausserhalb der gewaehlten Ligen (league_id = Herkunftsliga bzw. "extern"). */
@@ -242,4 +247,76 @@ export interface StatsCenterView {
   duels: PlayerStatRow[];
   cards: PlayerStatRow[];
   teams: TeamStatRow[];
+}
+
+export interface ClubSummary {
+  club_id: number;
+  club_name: string;
+}
+
+export interface TopScorerSummary {
+  player_id: number;
+  player_name: string;
+  club_id: number;
+  club_name: string;
+  goals: number;
+  assists: number;
+}
+
+export interface LeagueSeasonSummary {
+  league_id: string;
+  league_name: string;
+  country: string;
+  tier: number;
+  champion: ClubSummary;
+  champion_points: number;
+  top_scorer?: TopScorerSummary | null;
+  promoted: ClubSummary[];
+  relegated: ClubSummary[];
+}
+
+export interface CupSeasonSummary {
+  competition_id: string;
+  competition_name: string;
+  country: string;
+  winner: ClubSummary;
+  runner_up?: ClubSummary | null;
+  final_score: string;
+  decided_by_penalties: boolean;
+}
+
+export interface PromotionRelegationEntry {
+  country: string;
+  upper_league_id: string;
+  upper_league_name: string;
+  lower_league_id: string;
+  lower_league_name: string;
+  promoted: ClubSummary[];
+  relegated: ClubSummary[];
+}
+
+export interface SeasonRolloverReport {
+  retired_players: number;
+  youth_players_added: number;
+  players_improved: number;
+  players_declined: number;
+  clubs_promoted_relegated: number;
+}
+
+export interface SeasonSummary {
+  season_year: number;
+  season_label: string;
+  leagues: LeagueSeasonSummary[];
+  cups: CupSeasonSummary[];
+  promotion_relegation: PromotionRelegationEntry[];
+  rollover_report?: SeasonRolloverReport | null;
+}
+
+export interface AdvanceSeasonResult {
+  overview: Overview;
+  previous_season: string;
+  new_season: string;
+  new_season_year: number;
+  archived_summary: SeasonSummary;
+  report: SeasonRolloverReport;
 }

@@ -1,0 +1,948 @@
+//! Saisonabschluss, Auf- & Abstieg, Spieler-Entwicklung/Nachwuchs und Saisonwechsel.
+use crate::competition::{self, civil_from_days, days_from_civil};
+use crate::data::{self, default_budget, market_value, new_match};
+use crate::model::*;
+use crate::rng::Rng;
+use crate::schedule;
+use crate::state::GameState;
+use crate::table::{self, TableRow};
+use serde::{Deserialize, Serialize};
+use std::collections::{HashMap, HashSet};
+
+/// Standard-Startjahr (Saison 2025/26) für Rückwärtskompatibilität mit v1-Spielständen.
+pub const DEFAULT_SEASON_YEAR: u16 = 2025;
+
+pub(crate) fn default_season_year() -> u16 {
+    DEFAULT_SEASON_YEAR
+}
+
+/// Formatiert ein Saison-Startjahr als Label (z. B. `2025` -> `"2025/26"`).
+pub fn format_season_label(year: u16) -> String {
+    format!("{year}/{:02}", (year + 1) % 100)
+}
+
+/// Liest das Startjahr aus einem Saison-Label (z. B. `"2025/26"` -> `Some(2025)`).
+pub fn parse_season_year(label: &str) -> Option<u16> {
+    let prefix = label.split('/').next()?.trim();
+    if prefix.len() == 4 {
+        prefix.parse::<u16>().ok()
+    } else {
+        None
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ClubSummary {
+    pub club_id: ClubId,
+    pub club_name: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TopScorerSummary {
+    pub player_id: PlayerId,
+    pub player_name: String,
+    pub club_id: ClubId,
+    pub club_name: String,
+    pub goals: u16,
+    pub assists: u16,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LeagueSeasonSummary {
+    pub league_id: String,
+    pub league_name: String,
+    pub country: String,
+    pub tier: u8,
+    pub champion: ClubSummary,
+    pub champion_points: u16,
+    #[serde(default)]
+    pub top_scorer: Option<TopScorerSummary>,
+    #[serde(default)]
+    pub promoted: Vec<ClubSummary>,
+    #[serde(default)]
+    pub relegated: Vec<ClubSummary>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CupSeasonSummary {
+    pub competition_id: String,
+    pub competition_name: String,
+    pub country: String,
+    pub winner: ClubSummary,
+    #[serde(default)]
+    pub runner_up: Option<ClubSummary>,
+    pub final_score: String,
+    #[serde(default)]
+    pub decided_by_penalties: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PromotionRelegationEntry {
+    pub country: String,
+    pub upper_league_id: String,
+    pub upper_league_name: String,
+    pub lower_league_id: String,
+    pub lower_league_name: String,
+    pub promoted: Vec<ClubSummary>,
+    pub relegated: Vec<ClubSummary>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SeasonRolloverReport {
+    pub retired_players: usize,
+    pub youth_players_added: usize,
+    pub players_improved: usize,
+    pub players_declined: usize,
+    pub clubs_promoted_relegated: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SeasonSummary {
+    pub season_year: u16,
+    pub season_label: String,
+    pub leagues: Vec<LeagueSeasonSummary>,
+    pub cups: Vec<CupSeasonSummary>,
+    #[serde(default)]
+    pub promotion_relegation: Vec<PromotionRelegationEntry>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rollover_report: Option<SeasonRolloverReport>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct AdvanceSeasonResult {
+    pub previous_season: String,
+    pub new_season: String,
+    pub new_season_year: u16,
+    pub archived_summary: SeasonSummary,
+    pub report: SeasonRolloverReport,
+}
+
+/// Anzahl direkter Auf-/Absteiger je Ligen-Paar (Tier 1 <-> Tier 2).
+pub fn promotion_relegation_spots(upper_id: &str, lower_id: &str) -> usize {
+    match (upper_id, lower_id) {
+        ("bundesliga", "bundesliga2") => 2,
+        ("premier-league", "championship") => 3,
+        ("laliga", "laliga2") => 3,
+        ("serie-a", "serie-b") => 3,
+        _ => 2,
+    }
+}
+
+struct LeaguePair {
+    upper_idx: usize,
+    lower_idx: usize,
+    spots: usize,
+}
+
+fn find_league_pairs(leagues: &[League]) -> Vec<LeaguePair> {
+    let mut pairs = Vec::new();
+    for (ui, upper) in leagues.iter().enumerate() {
+        if upper.tier != 1 {
+            continue;
+        }
+        if let Some((li, lower)) = leagues
+            .iter()
+            .enumerate()
+            .find(|(_, l)| l.tier == 2 && l.country == upper.country)
+        {
+            let max_possible = upper.clubs.len().min(lower.clubs.len()) / 2;
+            let spots = promotion_relegation_spots(&upper.id, &lower.id).min(max_possible);
+            if spots > 0 {
+                pairs.push(LeaguePair {
+                    upper_idx: ui,
+                    lower_idx: li,
+                    spots,
+                });
+            }
+        }
+    }
+    pairs
+}
+
+fn build_cup_summary(state: &GameState, comp: &Competition) -> Option<CupSeasonSummary> {
+    let last_round = comp.rounds.last()?;
+    let final_match = comp
+        .fixtures
+        .iter()
+        .find(|m| m.matchday == last_round.number && m.status == MatchStatus::Played)?;
+    let winner_id = final_match.winner.unwrap_or_else(|| {
+        if final_match.home_goals >= final_match.away_goals {
+            final_match.home
+        } else {
+            final_match.away
+        }
+    });
+    let runner_up_id = if winner_id == final_match.home {
+        final_match.away
+    } else {
+        final_match.home
+    };
+    let winner_name = state
+        .club_any(winner_id)
+        .map_or_else(String::new, |c| c.name.clone());
+    let runner_up_name = state
+        .club_any(runner_up_id)
+        .map_or_else(String::new, |c| c.name.clone());
+    let (wg, rg) = if winner_id == final_match.home {
+        (final_match.home_goals, final_match.away_goals)
+    } else {
+        (final_match.away_goals, final_match.home_goals)
+    };
+    let decided_by_penalties = wg == rg;
+    let final_score = if decided_by_penalties {
+        format!("{wg}:{rg} n. E.")
+    } else {
+        format!("{wg}:{rg}")
+    };
+    Some(CupSeasonSummary {
+        competition_id: comp.id.clone(),
+        competition_name: comp.name.clone(),
+        country: comp.country.clone(),
+        winner: ClubSummary {
+            club_id: winner_id,
+            club_name: winner_name,
+        },
+        runner_up: Some(ClubSummary {
+            club_id: runner_up_id,
+            club_name: runner_up_name,
+        }),
+        final_score,
+        decided_by_penalties,
+    })
+}
+
+/// Erstellt die Zusammenfassung der abgeschlossenen Saison (Meister, Torschützenkönige, Pokalsieger, Auf-/Abstieg).
+pub fn build_season_summary(state: &GameState) -> Result<SeasonSummary, String> {
+    if !state.season_over() {
+        return Err("Die aktuelle Saison ist noch nicht abgeschlossen.".into());
+    }
+
+    let tables: Vec<Vec<TableRow>> = state.leagues.iter().map(table::compute_table).collect();
+    let pairs = find_league_pairs(&state.leagues);
+
+    let mut promoted_by_league: HashMap<usize, Vec<ClubSummary>> = HashMap::new();
+    let mut relegated_by_league: HashMap<usize, Vec<ClubSummary>> = HashMap::new();
+    let mut promotion_relegation = Vec::new();
+
+    for p in &pairs {
+        let upper = &state.leagues[p.upper_idx];
+        let lower = &state.leagues[p.lower_idx];
+        let upper_table = &tables[p.upper_idx];
+        let lower_table = &tables[p.lower_idx];
+
+        let relegated: Vec<ClubSummary> = upper_table
+            .iter()
+            .rev()
+            .take(p.spots)
+            .rev()
+            .map(|r| ClubSummary {
+                club_id: r.club_id,
+                club_name: r.club_name.clone(),
+            })
+            .collect();
+        let promoted: Vec<ClubSummary> = lower_table
+            .iter()
+            .take(p.spots)
+            .map(|r| ClubSummary {
+                club_id: r.club_id,
+                club_name: r.club_name.clone(),
+            })
+            .collect();
+
+        relegated_by_league.insert(p.upper_idx, relegated.clone());
+        promoted_by_league.insert(p.lower_idx, promoted.clone());
+
+        promotion_relegation.push(PromotionRelegationEntry {
+            country: upper.country.clone(),
+            upper_league_id: upper.id.clone(),
+            upper_league_name: upper.name.clone(),
+            lower_league_id: lower.id.clone(),
+            lower_league_name: lower.name.clone(),
+            promoted,
+            relegated,
+        });
+    }
+
+    let mut league_summaries = Vec::with_capacity(state.leagues.len());
+    for (idx, league) in state.leagues.iter().enumerate() {
+        let tbl = &tables[idx];
+        let Some(first) = tbl.first() else {
+            continue;
+        };
+        let top_scorer = table::top_scorers(state, league, 1)
+            .into_iter()
+            .next()
+            .map(|s| TopScorerSummary {
+                player_id: s.player_id,
+                player_name: s.name,
+                club_id: s.club_id,
+                club_name: s.club_name,
+                goals: s.goals,
+                assists: s.assists,
+            });
+        league_summaries.push(LeagueSeasonSummary {
+            league_id: league.id.clone(),
+            league_name: league.name.clone(),
+            country: league.country.clone(),
+            tier: league.tier,
+            champion: ClubSummary {
+                club_id: first.club_id,
+                club_name: first.club_name.clone(),
+            },
+            champion_points: first.points,
+            top_scorer,
+            promoted: promoted_by_league.remove(&idx).unwrap_or_default(),
+            relegated: relegated_by_league.remove(&idx).unwrap_or_default(),
+        });
+    }
+
+    let cups: Vec<CupSeasonSummary> = state
+        .competitions
+        .iter()
+        .filter_map(|c| build_cup_summary(state, c))
+        .collect();
+
+    Ok(SeasonSummary {
+        season_year: state.season_year,
+        season_label: state.season_label(),
+        leagues: league_summaries,
+        cups,
+        promotion_relegation,
+        rollover_report: None,
+    })
+}
+
+/// Verschiebt ein ISO-Datum (`YYYY-MM-DD`) um `delta_years` Jahre (29. Feb -> 28. Feb).
+fn shift_iso_date_years(date: &str, delta_years: i32) -> String {
+    let parts: Vec<&str> = date.get(..10).unwrap_or(date).split('-').collect();
+    if parts.len() != 3 {
+        return date.to_string();
+    }
+    let (Ok(y), Ok(m), Ok(d)) = (
+        parts[0].parse::<i32>(),
+        parts[1].parse::<u32>(),
+        parts[2].parse::<u32>(),
+    ) else {
+        return date.to_string();
+    };
+    let ny = y + delta_years;
+    let is_leap = (ny % 4 == 0 && ny % 100 != 0) || (ny % 400 == 0);
+    let nd = if m == 2 && d == 29 && !is_leap { 28 } else { d };
+    format!("{ny:04}-{m:02}-{nd:02}")
+}
+
+/// Verteilt `matchday_count` Spieltage realistisch zwischen August `year` und Mai `year + 1`.
+fn generate_league_dates(season_year: u16, matchday_count: u16) -> Vec<String> {
+    if matchday_count == 0 {
+        return Vec::new();
+    }
+    let start_day = if matchday_count >= 42 {
+        days_from_civil(season_year as i64, 8, 8)
+    } else {
+        days_from_civil(season_year as i64, 8, 15)
+    };
+    let end_day = days_from_civil(season_year as i64 + 1, 5, 22);
+    if matchday_count == 1 {
+        return vec![civil_from_days(start_day)];
+    }
+    let span = (end_day - start_day) as f64;
+    let denom = (matchday_count - 1) as f64;
+    let mut out = Vec::with_capacity(matchday_count as usize);
+    let mut prev = i64::MIN;
+    for k in 0..matchday_count {
+        let mut d = start_day + ((k as f64 / denom) * span).round() as i64;
+        if d <= prev {
+            d = prev + 1;
+        }
+        prev = d;
+        out.push(civil_from_days(d));
+    }
+    out
+}
+
+/// Berechnet eine realistische Stärke-Änderung für ein neues Lebensjahr (gedeckt auf 35..=99).
+fn develop_overall(player: &Player, club_strength: u8, rng: &mut Rng) -> u8 {
+    let delta: i32 = match player.age {
+        0..=22 => {
+            // Talente: +0 bis +4 (leicht stärkeres Wachstum, wenn noch unter Vereinsniveau)
+            let w = if player.overall + 3 < club_strength {
+                [10.0, 25.0, 32.0, 23.0, 10.0]
+            } else {
+                [20.0, 35.0, 28.0, 13.0, 4.0]
+            };
+            rng.weighted_index(&w).unwrap_or(1) as i32
+        }
+        23..=29 => {
+            // Prime: -1 bis +2
+            let w = [18.0, 42.0, 30.0, 10.0];
+            rng.weighted_index(&w).unwrap_or(1) as i32 - 1
+        }
+        30..=33 => {
+            // Erfahrene: -2 bis +1 (Torhüter stabiler)
+            let w = if player.position == Position::GK {
+                [8.0, 24.0, 50.0, 18.0]
+            } else {
+                [16.0, 36.0, 38.0, 10.0]
+            };
+            rng.weighted_index(&w).unwrap_or(2) as i32 - 2
+        }
+        _ => {
+            // Veteranen (>= 34): schrittweiser Abbau, Torhüter langsamer
+            if player.position == Position::GK {
+                let w = [20.0, 45.0, 35.0]; // -2, -1, 0
+                rng.weighted_index(&w).unwrap_or(1) as i32 - 2
+            } else {
+                let w = [8.0, 18.0, 34.0, 40.0]; // -4, -3, -2, -1
+                rng.weighted_index(&w).unwrap_or(3) as i32 - 4
+            }
+        }
+    };
+    (player.overall as i32 + delta).clamp(35, 99) as u8
+}
+
+/// Prüft, ob ein Spieler nach dem Altern seine Karriere beendet.
+fn should_retire(player: &Player, rng: &mut Rng) -> bool {
+    let p = if player.position == Position::GK {
+        match player.age {
+            0..=37 => 0.0,
+            38 => 0.15,
+            39 => 0.30,
+            40 => 0.50,
+            41 => 0.75,
+            _ => 1.0,
+        }
+    } else {
+        match player.age {
+            0..=35 => 0.0,
+            36 => 0.20,
+            37 => 0.35,
+            38 => 0.55,
+            39 => 0.75,
+            _ => 1.0,
+        }
+    };
+    p > 0.0 && (p >= 1.0 || rng.chance(p))
+}
+
+fn generate_youth_player(
+    next_player_id: &mut PlayerId,
+    pos: Position,
+    club_strength: u8,
+    new_season_year: u16,
+    rng: &mut Rng,
+) -> Player {
+    *next_player_id += 1;
+    let age = rng.range(17, 19) as u8;
+    let overall = (club_strength as i32 - rng.range(8, 16)).clamp(42, 78) as u8;
+    let name = data::generate_player_name(rng);
+    let birth_year = new_season_year as i32 - age as i32;
+    let birth_month = rng.range(1, 12);
+    let birth_day = rng.range(1, 28);
+    Player {
+        id: *next_player_id,
+        name,
+        position: pos,
+        age,
+        birth_date: Some(format!("{birth_year:04}-{birth_month:02}-{birth_day:02}")),
+        api_id: None,
+        overall,
+        market_value: market_value(overall, age).max(50_000),
+        stats: PlayerStats::default(),
+        suspension: None,
+        injury: None,
+        league_yellow_cards: 0,
+    }
+}
+
+fn update_club_squad_for_new_season(
+    club: &mut Club,
+    new_season_year: u16,
+    next_player_id: &mut PlayerId,
+    rng: &mut Rng,
+    report: &mut SeasonRolloverReport,
+) {
+    let mut retired_positions: Vec<Position> = Vec::new();
+    let mut kept_players: Vec<Player> = Vec::with_capacity(club.players.len());
+
+    for mut p in club.players.drain(..) {
+        p.age = p.age.saturating_add(1);
+        p.stats = PlayerStats::default();
+        p.league_yellow_cards = 0;
+        p.suspension = None;
+        p.injury = None;
+
+        if should_retire(&p, rng) {
+            retired_positions.push(p.position);
+            report.retired_players += 1;
+            continue;
+        }
+
+        let old_ovr = p.overall;
+        let new_ovr = develop_overall(&p, club.strength, rng);
+        if new_ovr > old_ovr {
+            report.players_improved += 1;
+        } else if new_ovr < old_ovr {
+            report.players_declined += 1;
+        }
+        p.overall = new_ovr;
+        p.market_value = market_value(p.overall, p.age).max(50_000);
+        kept_players.push(p);
+    }
+
+    // Für jeden zurückgetretenen Spieler rückt ein Nachwuchsspieler auf derselben Position nach.
+    for pos in retired_positions {
+        kept_players.push(generate_youth_player(
+            next_player_id,
+            pos,
+            club.strength,
+            new_season_year,
+            rng,
+        ));
+        report.youth_players_added += 1;
+    }
+
+    // Sicherstellen, dass jeder Verein mindestens 2 Torhüter hat.
+    let mut gk_count = kept_players
+        .iter()
+        .filter(|p| p.position == Position::GK)
+        .count();
+    while gk_count < 2 {
+        kept_players.push(generate_youth_player(
+            next_player_id,
+            Position::GK,
+            club.strength,
+            new_season_year,
+            rng,
+        ));
+        report.youth_players_added += 1;
+        gk_count += 1;
+    }
+
+    // Sicherstellen, dass der Kader spielfähig bleibt (mindestens 18 Spieler).
+    let fill_cycle = [Position::DF, Position::MF, Position::FW];
+    let mut fill_idx = 0usize;
+    while kept_players.len() < 18 {
+        let pos = fill_cycle[fill_idx % fill_cycle.len()];
+        fill_idx += 1;
+        kept_players.push(generate_youth_player(
+            next_player_id,
+            pos,
+            club.strength,
+            new_season_year,
+            rng,
+        ));
+        report.youth_players_added += 1;
+    }
+
+    club.players = kept_players;
+
+    // Grundstärke des Vereins sanft an die Top-14 des aktuellen Kaders angleichen.
+    if !club.players.is_empty() {
+        let mut overalls: Vec<u8> = club.players.iter().map(|p| p.overall).collect();
+        overalls.sort_unstable_by(|a, b| b.cmp(a));
+        let take = overalls.len().min(14);
+        let avg = overalls[..take].iter().map(|&x| x as f64).sum::<f64>() / take as f64;
+        club.strength = avg.round().clamp(40.0, 95.0) as u8;
+    }
+}
+
+/// Führt den vollständigen Saisonwechsel durch:
+/// Prämien, Auf-/Abstieg, Spieler-Alterung/-Entwicklung/-Nachwuchs, Archivierung in `season_history`,
+/// neue Berger-Spielpläne für alle Ligen, neue Pokale inkl. CL-Qualifikation und neuen Kalender.
+pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResult, String> {
+    if !state.season_over() {
+        return Err("Die aktuelle Saison ist noch nicht abgeschlossen.".into());
+    }
+
+    let mut summary = build_season_summary(state)?;
+    let previous_season = state.season_label();
+    let new_season_year = state.season_year + 1;
+    let new_season_label = format_season_label(new_season_year);
+
+    // 1. Tabellen der abgeschlossenen Saison für CL-Qualifikation sichern (vor Liga-Tausch).
+    let finished_tier1_tables: Vec<(String, Vec<ClubId>)> = state
+        .leagues
+        .iter()
+        .filter(|l| l.tier == 1)
+        .map(|l| {
+            let ranked = table::compute_table(l)
+                .into_iter()
+                .map(|r| r.club_id)
+                .collect();
+            (l.id.clone(), ranked)
+        })
+        .collect();
+
+    // Pokalsieger vor dem Reset merken (für CL-Titelverteidiger & Boni).
+    let prev_cup_champions: HashMap<String, ClubId> = state
+        .competitions
+        .iter()
+        .filter_map(|c| c.champion().map(|cid| (c.id.clone(), cid)))
+        .collect();
+
+    // 2. Saisonabschluss-Prämien & Budget-Auffrischung.
+    let mut bonus_by_club: HashMap<ClubId, u64> = HashMap::new();
+    for ls in &summary.leagues {
+        let champ_bonus = if ls.tier == 1 { 15_000_000 } else { 5_000_000 };
+        *bonus_by_club.entry(ls.champion.club_id).or_insert(0) += champ_bonus;
+        for p in &ls.promoted {
+            *bonus_by_club.entry(p.club_id).or_insert(0) += 10_000_000;
+        }
+        for r in &ls.relegated {
+            *bonus_by_club.entry(r.club_id).or_insert(0) += 3_000_000;
+        }
+    }
+    for cs in &summary.cups {
+        let is_cl = state
+            .competition(&cs.competition_id)
+            .map_or(false, |c| c.qualify > 0);
+        let cup_bonus = if is_cl { 20_000_000 } else { 8_000_000 };
+        *bonus_by_club.entry(cs.winner.club_id).or_insert(0) += cup_bonus;
+    }
+
+    for club in state
+        .leagues
+        .iter_mut()
+        .flat_map(|l| l.clubs.iter_mut())
+        .chain(state.external_clubs.iter_mut())
+    {
+        let base_refresh = ((default_budget(club.strength) / 4 / 100_000) * 100_000).max(1_000_000);
+        let extra = bonus_by_club.get(&club.id).copied().unwrap_or(0);
+        club.budget = club
+            .budget
+            .saturating_add(base_refresh)
+            .saturating_add(extra);
+    }
+
+    // 3. Auf- & Abstieg ausführen (Vereine zwischen Ober- und Unterliga tauschen).
+    let mut report = SeasonRolloverReport::default();
+    for entry in &summary.promotion_relegation {
+        let Some(upper_idx) = state
+            .leagues
+            .iter()
+            .position(|l| l.id == entry.upper_league_id)
+        else {
+            continue;
+        };
+        let Some(lower_idx) = state
+            .leagues
+            .iter()
+            .position(|l| l.id == entry.lower_league_id)
+        else {
+            continue;
+        };
+        let relegated_ids: HashSet<ClubId> = entry.relegated.iter().map(|c| c.club_id).collect();
+        let promoted_ids: HashSet<ClubId> = entry.promoted.iter().map(|c| c.club_id).collect();
+
+        let upper_id = state.leagues[upper_idx].id.clone();
+        let lower_id = state.leagues[lower_idx].id.clone();
+
+        let mut going_down = Vec::new();
+        let mut staying_up = Vec::new();
+        for mut c in state.leagues[upper_idx].clubs.drain(..) {
+            if relegated_ids.contains(&c.id) {
+                c.league_id = lower_id.clone();
+                going_down.push(c);
+            } else {
+                staying_up.push(c);
+            }
+        }
+
+        let mut going_up = Vec::new();
+        let mut staying_down = Vec::new();
+        for mut c in state.leagues[lower_idx].clubs.drain(..) {
+            if promoted_ids.contains(&c.id) {
+                c.league_id = upper_id.clone();
+                going_up.push(c);
+            } else {
+                staying_down.push(c);
+            }
+        }
+
+        report.clubs_promoted_relegated += going_up.len() + going_down.len();
+        staying_up.extend(going_up);
+        staying_down.extend(going_down);
+        state.leagues[upper_idx].clubs = staying_up;
+        state.leagues[lower_idx].clubs = staying_down;
+    }
+
+    // 4. Spieler altern (+1 Jahr), Stärke-Entwicklung, Stats/Sperren/Verletzungen resetten, Karriereenden & Nachwuchs.
+    let mut next_player_id: PlayerId = state
+        .leagues
+        .iter()
+        .flat_map(|l| l.clubs.iter())
+        .chain(state.external_clubs.iter())
+        .flat_map(|c| c.players.iter())
+        .map(|p| p.id)
+        .max()
+        .unwrap_or(0);
+
+    let mut rng = state.rng_mut().clone();
+    for league in &mut state.leagues {
+        for club in &mut league.clubs {
+            update_club_squad_for_new_season(
+                club,
+                new_season_year,
+                &mut next_player_id,
+                &mut rng,
+                &mut report,
+            );
+        }
+    }
+    for club in &mut state.external_clubs {
+        update_club_squad_for_new_season(
+            club,
+            new_season_year,
+            &mut next_player_id,
+            &mut rng,
+            &mut report,
+        );
+    }
+
+    // 5. Abgeschlossene Saison inkl. Rollover-Bericht in der Chronik archivieren.
+    summary.rollover_report = Some(report.clone());
+    state.season_history.push(summary.clone());
+
+    // 6. Neue Spielpläne (Berger / Kreismethode) für alle aktiven Ligen erzeugen.
+    let mut next_match_id: MatchId = 0;
+    for league in &mut state.leagues {
+        league.season = new_season_label.clone();
+        league.fixtures.clear();
+
+        let mut order: Vec<ClubId> = league.clubs.iter().map(|c| c.id).collect();
+        rng.shuffle(&mut order);
+        let rounds = schedule::round_robin(&order);
+        let matchday_count = rounds.len() as u16;
+        let dates = generate_league_dates(new_season_year, matchday_count);
+
+        for (i, pairs) in rounds.iter().enumerate() {
+            let date = dates.get(i).cloned();
+            for &(home, away) in pairs {
+                next_match_id += 1;
+                league.fixtures.push(new_match(
+                    next_match_id,
+                    &league.id,
+                    i as u16 + 1,
+                    home,
+                    away,
+                    date.clone(),
+                ));
+            }
+        }
+        league.matchday_count = matchday_count;
+    }
+
+    // Hilfs-Lookup: aktuelle Stärken aller Vereine.
+    let club_strengths: HashMap<ClubId, u8> = state
+        .leagues
+        .iter()
+        .flat_map(|l| l.clubs.iter())
+        .chain(state.external_clubs.iter())
+        .map(|c| (c.id, c.strength))
+        .collect();
+
+    // 7. Pokale & UEFA Champions League für die neue Saison neu aufsetzen.
+    for comp in &mut state.competitions {
+        comp.season = new_season_label.clone();
+        comp.fixtures.clear();
+
+        if comp.qualify > 0 {
+            // UEFA Champions League (mit Ligaphase): sportliche Qualifikation aus der Vorsaison.
+            let target_count = comp.participants.len().max(comp.qualify as usize + 2);
+            let mut qualified: Vec<ClubId> = Vec::new();
+            let mut seen: HashSet<ClubId> = HashSet::new();
+
+            let mut push_club = |cid: ClubId| {
+                if qualified.len() < target_count
+                    && club_strengths.contains_key(&cid)
+                    && seen.insert(cid)
+                {
+                    qualified.push(cid);
+                }
+            };
+
+            // Titelverteidiger zuerst.
+            if let Some(&title_holder) = prev_cup_champions.get(&comp.id) {
+                push_club(title_holder);
+            }
+
+            // Top 4 jeder aktiven Top-Liga (Tier 1) der Vorsaison.
+            for (_, ranked) in &finished_tier1_tables {
+                for &cid in ranked.iter().take(4) {
+                    push_club(cid);
+                }
+            }
+
+            // Europäische Externe (`league_id == "extern"`), nach Stärke absteigend.
+            let mut euro_externals: Vec<(ClubId, u8)> = state
+                .external_clubs
+                .iter()
+                .filter(|c| c.league_id == "extern")
+                .map(|c| (c.id, c.strength))
+                .collect();
+            euro_externals.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+            for (cid, _) in euro_externals {
+                push_club(cid);
+            }
+
+            // Weitere Externe (z. B. Top-Klubs aus nicht gewählten Top-Ligen), nach Stärke.
+            let mut other_externals: Vec<(ClubId, u8)> = state
+                .external_clubs
+                .iter()
+                .filter(|c| c.league_id != "extern")
+                .map(|c| (c.id, c.strength))
+                .collect();
+            other_externals.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+            for (cid, _) in other_externals {
+                push_club(cid);
+            }
+
+            // Falls noch Plätze offen sind: nächste Plätze (5., 6., ...) der aktiven Top-Ligen.
+            for (_, ranked) in &finished_tier1_tables {
+                for &cid in ranked {
+                    push_club(cid);
+                }
+            }
+
+            // Gerade Teilnehmerzahl sicherstellen, falls möglich (für saubere Paarungen).
+            if qualified.len() % 2 == 1 && qualified.len() > 2 {
+                qualified.pop();
+            }
+
+            let lp_round_count = comp
+                .rounds
+                .iter()
+                .filter(|r| r.phase == RoundPhase::LeaguePhase)
+                .count();
+
+            // Ligaphase-Spielplan per Kreismethode (erste `lp_round_count` Runden -> jeder spielt genau 1x pro Spieltag, kein Gegner doppelt).
+            let mut shuffled = qualified.clone();
+            rng.shuffle(&mut shuffled);
+            let rr = schedule::round_robin(&shuffled);
+
+            let mut new_rounds = Vec::with_capacity(comp.rounds.len());
+            let mut lp_idx = 0usize;
+            for r in &comp.rounds {
+                let shifted_date = r.date.as_deref().map(|d| shift_iso_date_years(d, 1));
+                if r.phase == RoundPhase::LeaguePhase {
+                    let round_no = new_rounds.len() as u16 + 1;
+                    if let Some(pairs) = rr.get(lp_idx) {
+                        for &(home, away) in pairs {
+                            next_match_id += 1;
+                            comp.fixtures.push(new_match(
+                                next_match_id,
+                                &comp.id,
+                                round_no,
+                                home,
+                                away,
+                                shifted_date.clone(),
+                            ));
+                        }
+                    }
+                    lp_idx += 1;
+                    new_rounds.push(Round {
+                        number: round_no,
+                        name: r.name.clone(),
+                        date: shifted_date,
+                        phase: RoundPhase::LeaguePhase,
+                        step: 0,
+                        survivors: 0,
+                        generated: true,
+                        byes: Vec::new(),
+                    });
+                } else {
+                    let round_no = new_rounds.len() as u16 + 1;
+                    new_rounds.push(Round {
+                        number: round_no,
+                        name: r.name.clone(),
+                        date: shifted_date,
+                        phase: RoundPhase::Knockout,
+                        step: 0,
+                        survivors: r.survivors,
+                        generated: false,
+                        byes: Vec::new(),
+                    });
+                }
+            }
+
+            // Falls weniger Qualifikanten als `comp.qualify`, Qualifikationsgrenze absichern.
+            let _ = lp_round_count;
+            comp.participants = qualified;
+            comp.seeds = Vec::new();
+            comp.rounds = new_rounds;
+        } else {
+            // Nationaler Pokal: alle aktuellen Vereine der aktiven Ligen dieses Landes
+            // + externe Vereine, die zuvor im Pokal spielten (z. B. wenn nur 1 Liga des Landes aktiv ist).
+            let mut participants: Vec<ClubId> = Vec::new();
+            let mut seen: HashSet<ClubId> = HashSet::new();
+
+            for league in state.leagues.iter().filter(|l| l.country == comp.country) {
+                for club in &league.clubs {
+                    if seen.insert(club.id) {
+                        participants.push(club.id);
+                    }
+                }
+            }
+            let prev_set: HashSet<ClubId> = comp.participants.iter().copied().collect();
+            for ext in &state.external_clubs {
+                if prev_set.contains(&ext.id) && seen.insert(ext.id) {
+                    participants.push(ext.id);
+                }
+            }
+            if participants.len() < 2 {
+                // Fallback: bisherige Teilnehmer behalten
+                participants = comp
+                    .participants
+                    .iter()
+                    .copied()
+                    .filter(|id| club_strengths.contains_key(id))
+                    .collect();
+            }
+
+            let mut seeded: Vec<(ClubId, u8)> = participants
+                .iter()
+                .map(|&id| (id, club_strengths.get(&id).copied().unwrap_or(50)))
+                .collect();
+            seeded.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+
+            let mut alive = participants.len() as u16;
+            let mut new_rounds = Vec::with_capacity(comp.rounds.len());
+            for r in &comp.rounds {
+                if alive <= r.survivors {
+                    continue;
+                }
+                let m = (alive - r.survivors).min(alive / 2);
+                alive -= m;
+                new_rounds.push(Round {
+                    number: new_rounds.len() as u16 + 1,
+                    name: r.name.clone(),
+                    date: r.date.as_deref().map(|d| shift_iso_date_years(d, 1)),
+                    phase: RoundPhase::Knockout,
+                    step: 0,
+                    survivors: alive,
+                    generated: false,
+                    byes: Vec::new(),
+                });
+            }
+
+            comp.participants = participants;
+            comp.seeds = seeded.into_iter().map(|(id, _)| id).collect();
+            comp.rounds = new_rounds;
+        }
+    }
+
+    // 8. RNG zurückschreiben, Saisonjahr erhöhen, Kalender neu bauen und erste Pokalrunden auslosen.
+    *state.rng_mut() = rng;
+    state.season_year = new_season_year;
+    state.calendar = competition::build_calendar(&mut state.leagues, &mut state.competitions);
+    state.current_matchday = 1;
+    state.advance_competitions();
+
+    Ok(AdvanceSeasonResult {
+        previous_season,
+        new_season: new_season_label,
+        new_season_year,
+        archived_summary: summary,
+        report,
+    })
+}

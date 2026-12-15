@@ -94,7 +94,8 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │   │   ├── data.rs           JSON -> Modell, FNV-1a-Stärke/Marktwert, Kadergenerierung, Spielpläne
 │   │   │   ├── competition.rs    Pokal-Aufbau, K.o.-Auslosung (advance), Kalender (build_calendar), Katalog
 │   │   │   ├── sim.rs            Spielsimulation (Stärke, erwartete Tore, Poisson, Ereignisse)
-│   │   │   ├── schedule.rs       Doppelrunde per Kreismethode (Fallback ohne Spielplan-Datei)
+│   │   │   ├── schedule.rs       Doppelrunde per Kreismethode (Fallback ohne Spielplan-Datei & Folgesaisons)
+│   │   │   ├── season.rs         Saisonabschluss, Auf-/Abstieg, Spieler-Alterung/-Entwicklung/Nachwuchs, CL-Qualifikation & Saisonwechsel
 │   │   │   ├── table.rs          Tabellenberechnung, Torschützen
 │   │   │   ├── transfer.rs       Marktsuche, Transferregeln
 │   │   │   ├── save.rs           versioniertes Save-Envelope-Format (`SaveFile`, `SaveMeta`, Validierung)
@@ -103,6 +104,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │       ├── core.rs           Ligen, Spielpläne, Saison, Ticker, Transfers, Determinismus, State-Roundtrip
 │   │       ├── competitions.rs   Auswahl, Kalender, K.o.-Runden, CL-Externe, Extern↔Liga-Transfer, API
 │   │       ├── save.rs           SaveFile-Roundtrip (Tabellen/Events/Transfers/Pokale), JSON-Größe, Negativ-Tests
+│   │       ├── season_rollover.rs Saisonwechsel, Auf-/Abstieg, Transfers, Alterung/Nachwuchs, Berger-Spielplan, Mehr-Saisons & Save-Kompat
 │   │       └── stats.rs          Statistik-Center: Empty State, Filter All/Liga/Pokal, Formeln & Zweikampfschwelle
 │   └── sim-wasm/src/lib.rs       wasm-bindgen: `call(cmd, args_json) -> json`; hält den GameState
 ├── src-tauri/                    Tauri-2-Shell
@@ -128,6 +130,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
         └── lib/
             ├── SquadModal.svelte Kader-Popup (Torwart/Verteidigung/Mittelfeld/Sturm; Name, Alter, Stärke, Marktwert)
             ├── SaveModal.svelte  Spielstand-Popup (Auto-Save-Status, benannte Slots, JSON-Export/-Import)
+            ├── SeasonEndModal.svelte Saisonabschluss-Popup (Meister, Pokalsieger, Auf-/Abstieg, Übergang in nächste Saison)
             ├── storage.ts        einheitliche Save-Persistenz: Tauri-Commands (Desktop) vs. IndexedDB (Browser/PWA)
             ├── format.ts         Formatierer (z. B. eur())
             ├── competitionStyle.ts  Emoji-„Logo“ + Markenfarben je Wettbewerbs-ID (Setup-Karten)
@@ -377,10 +380,10 @@ Wichtige Zusammenhänge:
 
 `overview` · `catalog` · `new_game {seed?, leagues?, competitions?}` · `competition {id}` · `last_results {id}` ·
 `table {league_id}` · `scorers {league_id, limit}` · `stats_center {competition_id?}` · `matchday {league_id?, matchday?}` · `squad {club_id}` ·
-`match_report {match_id}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `market_search {…MarketFilter}` ·
+`match_report {match_id}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `season_summary` · `advance_season` · `season_history` · `market_search {…MarketFilter}` ·
 `transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}` ·
 `export_save_json {name?, saved_at?}` · `import_save_json {json}` · `save_meta`.
-`overview` enthält u. a. `current_matchday`, `max_matchday`, `season_over`, `selection`, `current_step`, `calendar`,
+`overview` enthält u. a. `current_matchday`, `max_matchday`, `season_over`, `season_finished`, `season_year`, `season_label`, `next_season_label`, `season_history_count`, `selection`, `current_step`, `calendar`,
 `leagues`, `external_clubs`, `competitions`.
 
 ### 5.6 Spielstand-Format & Persistenz (`save.rs`, `src-tauri/src/storage.rs`, `frontend/src/lib/storage.ts`)
@@ -438,8 +441,23 @@ Wichtige Zusammenhänge:
     sicher `0.0` bei 0 Chancen und auf `0..=100 %` begrenzt), Zweikampfquote (`duel_win_pct`), Gelbe/Rote Karten
     und `fairplay_points` (`yellow + 3 * red`, weniger = fairer).
 * **Frontend (`frontend/src/screens/Stats.svelte`):** 4. Haupt-Tab **„Statistiken“** mit Wettbewerbs-Filterleiste,
-  KPI-Karten, Umschalter zwischen Spieler-Statistiken (Kategorie-Chips, Positionsfilter, Suche) und sortierbaren
-  Team-Statistiken sowie direktem Zugriff auf `MatchReportModal` und `SquadModal`.
+  KPI-Karten, Umschalter zwischen Spieler-Statistiken (Kategorie-Chips, Positionsfilter, Suche), sortierbaren
+  Team-Statistiken und (sobald mindestens eine Saison abgeschlossen wurde) **Saison-Chronik (`Chronik`)** sowie direktem Zugriff auf `MatchReportModal` und `SquadModal`.
+
+### 5.8 Saisonwechsel & Auf-/Abstieg (`season.rs`, `SeasonEndModal.svelte`)
+
+* **Saisonabschluss (`season_summary`):** Sobald `season_finished == true` (`current_matchday > max_matchday`), liefert `season_summary` Meister (inkl. Punkten), Torschützenkönig, Pokalsieger samt Finalergebnis sowie die Auf- & Abstiegs-Bewegungen (`PromotionRelegationEntry`).
+* **Auf- & Abstiegsregeln:** Immer wenn **beide** Ligen eines Landes aktiv sind, wechseln die direkten Auf- und Absteiger sauber die Liga (`club.league_id` wird aktualisiert; Spieler, Transfers und Budgets bleiben vollständig erhalten):
+  * **Deutschland** (Bundesliga ↔ 2. Bundesliga): **2** direkte Auf-/Absteiger (Plätze 17–18 ↔ 1–2).
+  * **England** (Premier League ↔ Championship), **Spanien** (LaLiga ↔ LaLiga 2) und **Italien** (Serie A ↔ Serie B): je **3** direkte Auf-/Absteiger.
+  * Ist nur eine Liga eines Landes aktiv, findet dort kein Tausch statt.
+* **Prämien & Budget-Auffrischung:** Moderates Grundbudget für die neue Transferphase (`default_budget / 4`, min. 1 Mio. €) plus Boni für Meister (15 Mio. € Tier 1 / 5 Mio. € Tier 2), Pokalsieger (20 Mio. € CL / 8 Mio. € national), Aufsteiger (10 Mio. €) und Absteiger (3 Mio. €).
+* **Spieler-Alterung, Entwicklung, Karriereenden & Nachwuchs (`advance_to_next_season`):**
+  * Alle Spieler altern um **+1 Jahr** (`season_year += 1`); `PlayerStats`, `league_yellow_cards`, Sperren und Verletzungen werden zurückgesetzt.
+  * Deterministische Stärke-Entwicklung (gedeckt auf `35..=99`): Talente (≤ 22) `+0..+4`, Prime (23–29) `-1..+2`, Erfahrene (30–33) `-2..+1`, Veteranen (≥ 34) `-1..-4` (Torhüter langsamer); Marktwerte werden neu berechnet.
+  * Karriereenden ab ~36 (TW ab ~38; sicher ab 40/42) werden durch 17–19-jährige Nachwuchsspieler auf der gleichen Position ersetzt; zusätzlich garantieren Auffüllregeln mindestens 2 Torhüter und 18 Kaderplätze je Verein.
+* **Neuer Spielplan & Pokale:** Alle aktiven Ligen erhalten einen vollständigen Hin- & Rückrunden-Spielplan nach der **Berger-/Kreismethode** (`schedule::round_robin`, `2 * (N - 1)` Spieltage, realistische Daten von Aug `Y` bis Mai `Y+1`). Nationale Pokale nutzen die aktuellen Vereine des Landes; die **UEFA Champions League** qualifiziert dynamisch Titelverteidiger + Top 4 jeder aktiven Tier-1-Liga + europäische Externe und erzeugt die 8 Ligaphasen-Spieltage kollisionsfrei per Kreismethode.
+* **Chronik & Save-Kompatibilität:** Jede abgeschlossene Saison wird inkl. `SeasonRolloverReport` in `GameState::season_history` archiviert. `season_year` und `season_history` tragen `#[serde(default)]`, sodass bestehende v1-Spielstände ohne Migration ladbar bleiben.
 
 ### 5.1 Ablauf einer Saison
 
@@ -584,7 +602,7 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 
 | Thema | Stand |
 |---|---|
-| **Saisonwechsel** | Fehlt: Auf-/Abstieg, neue Saison mit neuen Teilnehmern, Alterung, Vertragslaufzeiten. „Neue Saison“ startet derzeit nur den Setup-Screen und eine frische 2025/26-Saison. |
+| **Saisonwechsel** | Umgesetzt: `season_summary`, `advance_season`, `season_history`, direkter Auf-/Abstieg (DE 2, EN/ES/IT 3), Spieler-Alterung (+1 Jahr), Stärke-Entwicklung, Karriereenden & Nachwuchs (Regens), Berger-Spielplan-Generator, dynamische CL-Qualifikation, `SeasonEndModal` & Saison-Chronik. Relegations-Playoffs und Vertragslaufzeiten fehlen noch. |
 | **Aufstellung / Sperren** | Sperren & Verletzungen umgesetzt (glatte Rote 2–3 Sp., Gelb-Rot 1 Sp., 5./10./15. Liga-Gelbe 1 Sp., Verletzungen aus Simulation & Live-Ticker, automatischer Ausschluss aus der Startelf + Abbau/Heilung je Vereinsspiel, UI-Badges in Kader/Ticker/Spielbericht/Transfers). Manuelle Aufstellungs-/Formationswahl fehlt noch. |
 | **Speichern auf Platte** | Umgesetzt: versioniertes `SaveFile` (`schema_version: 1`), Auto-Save + benannte Slots (Tauri App-Data-Verzeichnis atomar bzw. PWA IndexedDB) sowie `.json`-Export/-Import im Spielstand-Modal. |
 | **Pokal-Hin-/Rückspiele** | Pokale und CL-K.o. sind Einzelspiele; echte Zwei-Spiele-Duelle (Auswärtstorregel/Elfmeter) fehlen. Keine Qualifikationsrunden/Amateurklubs; Auslosung zufällig statt realer Paarungen. |

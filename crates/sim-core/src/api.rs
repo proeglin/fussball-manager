@@ -255,6 +255,11 @@ fn overview(s: &GameState) -> Value {
         "current_matchday": s.current_matchday,
         "max_matchday": s.max_matchday(),
         "season_over": s.season_over(),
+        "season_finished": s.season_over(),
+        "season_year": s.season_year,
+        "season_label": s.season_label(),
+        "next_season_label": s.next_season_label(),
+        "season_history_count": s.season_history.len(),
         "selection": s.selection,
         "current_step": s.current_step().map(|st| json!({"label": st.label, "date": st.date, "league_day": st.league_day})),
         "calendar": s.calendar.iter().map(|st| json!({"label": st.label, "date": st.date, "league_day": st.league_day})).collect::<Vec<_>>(),
@@ -423,6 +428,19 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
             Ok(json!({"home_goals": h, "away_goals": g}))
         }
         "finish_matchday" => to_json(&state.finish_matchday()?),
+        "season_summary" => to_json(&state.season_summary()?),
+        "season_history" => to_json(&state.season_history),
+        "advance_season" => {
+            let res = state.advance_to_next_season()?;
+            Ok(json!({
+                "overview": overview(state),
+                "previous_season": res.previous_season,
+                "new_season": res.new_season,
+                "new_season_year": res.new_season_year,
+                "archived_summary": res.archived_summary,
+                "report": res.report,
+            }))
+        }
         "market_search" => {
             let f: MarketFilter = args(a)?;
             to_json(&transfer::search_market(state, &f))

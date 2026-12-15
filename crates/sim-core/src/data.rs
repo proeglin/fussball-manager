@@ -185,6 +185,15 @@ const LAST: &[&str] = &[
     "Clarke", "Keller",
 ];
 
+/// Generiert deterministisch einen realistischen Spielernamen für Nachwuchsspieler.
+pub(crate) fn generate_player_name(rng: &mut Rng) -> String {
+    format!(
+        "{} {}",
+        FIRST[rng.range(0, FIRST.len() as i32 - 1) as usize],
+        LAST[rng.range(0, LAST.len() as i32 - 1) as usize]
+    )
+}
+
 /// Marktwert (Euro) aus Stärke und Alter.
 pub fn market_value(overall: u8, age: u8) -> u64 {
     let base = 50_000.0 * 1.17f64.powi(overall as i32 - 40);

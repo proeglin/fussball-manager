@@ -107,7 +107,7 @@
   <div class="nv-panel relative p-5 md:p-6">
     <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
     <h2 class="text-2xl font-bold tracking-tight text-nv-on-dark md:text-3xl">
-      Neue Saison 2025/26 – Wettbewerbe wählen
+      Neue Saison starten – Wettbewerbe wählen
     </h2>
     <p class="mt-1.5 max-w-2xl text-sm text-nv-on-dark-mute">
       Nur gewählte Wettbewerbe werden simuliert und angezeigt. Karte antippen zum Ein- oder Ausschalten.

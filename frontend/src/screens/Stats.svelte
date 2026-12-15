@@ -8,6 +8,7 @@
     type Overview,
     type PlayerStatRow,
     type Position,
+    type SeasonSummary,
     type StatsCenterView,
     type TeamStatRow,
   } from "../lib/api";
@@ -15,7 +16,7 @@
 
   let { overview }: { overview: Overview } = $props();
 
-  type ViewMode = "players" | "teams";
+  type ViewMode = "players" | "teams" | "history";
   type PlayerCategory = "scorers" | "goals" | "assists" | "duels" | "cards";
   type PosFilter = "ALL" | Position;
   type TeamSortKey =
@@ -45,6 +46,7 @@
   let teamSortAsc = $state(false);
 
   let data = $state<StatsCenterView | null>(null);
+  let seasonHistory = $state<SeasonSummary[]>([]);
   let loading = $state(false);
   let error = $state("");
   let squadClub = $state<number | null>(null);
@@ -60,6 +62,7 @@
   $effect(() => {
     const compId = selectedComp;
     overview.current_matchday;
+    overview.season_year;
     loading = true;
     error = "";
     api
@@ -76,6 +79,22 @@
         if (selectedComp === compId) {
           loading = false;
         }
+      });
+  });
+
+  $effect(() => {
+    overview.season_history_count;
+    overview.season_year;
+    api
+      .seasonHistory()
+      .then((hist) => {
+        seasonHistory = [...hist].reverse();
+        if (seasonHistory.length === 0 && viewMode === "history") {
+          viewMode = "players";
+        }
+      })
+      .catch(() => {
+        seasonHistory = [];
       });
   });
 
@@ -377,7 +396,7 @@
     {/if}
   </section>
 
-  {#if s.matches_played === 0}
+  {#if s.matches_played === 0 && seasonHistory.length === 0}
     <section class="nv-panel relative p-6 text-center md:p-10">
       <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
       <h2 class="text-lg font-bold text-nv-on-dark">Noch keine Statistiken für {data.competition_name}</h2>
@@ -387,12 +406,12 @@
       </p>
     </section>
   {:else}
-    <!-- Ansichts-Umschalter: Spieler-Statistiken vs. Team-Statistiken -->
+    <!-- Ansichts-Umschalter: Spieler-Statistiken vs. Team-Statistiken vs. Saison-Chronik -->
     <section class="nv-panel relative p-4 md:p-5">
       <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
 
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3.5">
-        <div class="inline-flex rounded-[2px] border border-white/15 bg-black p-1" role="tablist" aria-label="Statistik-Ansicht">
+        <div class="inline-flex flex-wrap rounded-[2px] border border-white/15 bg-black p-1" role="tablist" aria-label="Statistik-Ansicht">
           <button
             type="button"
             role="tab"
@@ -413,18 +432,128 @@
             onclick={() => (viewMode = "teams")}>
             Team-Statistiken
           </button>
+          {#if seasonHistory.length > 0}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "history"}
+              class="touch inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] px-4 text-sm font-bold transition-colors {viewMode === 'history'
+                ? 'bg-nv-primary text-nv-on-primary'
+                : 'text-nv-ash hover:text-nv-on-dark'}"
+              onclick={() => (viewMode = "history")}>
+              <span>Chronik</span>
+              <span
+                class="nv-badge nv-num px-1.5 py-0 text-[10px] {viewMode === 'history'
+                  ? 'bg-black/20 text-nv-on-primary'
+                  : 'border border-white/15 bg-[#141414] text-nv-ash'}">
+                {seasonHistory.length}
+              </span>
+            </button>
+          {/if}
         </div>
 
         <div class="nv-num text-xs font-bold uppercase tracking-wider text-nv-ash">
           {#if viewMode === "players"}
             {filteredPlayers.length} {filteredPlayers.length === 1 ? "Spieler" : "Spieler"}
-          {:else}
+          {:else if viewMode === "teams"}
             {sortedTeams.length} {sortedTeams.length === 1 ? "Verein" : "Vereine"}
+          {:else}
+            {seasonHistory.length} {seasonHistory.length === 1 ? "abgeschlossene Saison" : "abgeschlossene Saisons"}
           {/if}
         </div>
       </div>
 
-      {#if viewMode === "players"}
+      {#if viewMode === "history"}
+        <div class="space-y-5">
+          {#each seasonHistory as hist (hist.season_year)}
+            <article class="nv-subpanel space-y-4 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/12 pb-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="nv-badge nv-num bg-nv-primary px-2.5 py-1 text-sm text-nv-on-primary">
+                    Saison {hist.season_label}
+                  </span>
+                  <h3 class="text-base font-bold text-nv-on-dark">Saison-Chronik</h3>
+                </div>
+                {#if hist.rollover_report}
+                  <span class="nv-num text-xs text-nv-ash">
+                    {hist.rollover_report.retired_players} Karriereenden · {hist.rollover_report.youth_players_added} Nachwuchsspieler
+                  </span>
+                {/if}
+              </div>
+
+              {#if hist.leagues.length > 0}
+                <div class="grid gap-3 md:grid-cols-2">
+                  {#each hist.leagues as lg (lg.league_id)}
+                    <div class="rounded-[2px] border border-white/10 bg-[#161616] p-3">
+                      <div class="mb-2 flex items-center justify-between gap-2">
+                        <div class="flex min-w-0 items-center gap-2">
+                          <CompLogo id={lg.league_id} size={18} framed />
+                          <span class="truncate text-xs font-bold uppercase tracking-wider text-nv-ash">{lg.league_name}</span>
+                        </div>
+                        <span class="nv-badge nv-num border border-nv-primary/40 bg-nv-primary/15 text-nv-primary">
+                          {lg.champion_points} Pkt
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <Logo name={lg.champion.club_name} size={22} />
+                        <span class="truncate text-sm font-bold text-nv-on-dark">{lg.champion.club_name}</span>
+                      </div>
+                      {#if lg.top_scorer}
+                        <p class="nv-num mt-1.5 text-xs text-nv-ash">
+                          Torjäger: <span class="font-semibold text-nv-on-dark">{lg.top_scorer.player_name}</span>
+                          ({lg.top_scorer.club_name}) · <span class="font-bold text-nv-primary">{lg.top_scorer.goals} Tore</span>
+                        </p>
+                      {/if}
+                    </div>
+                  {/each}
+                </div>
+              {/if}
+
+              {#if hist.cups.length > 0}
+                <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {#each hist.cups as cup (cup.competition_id)}
+                    <div class="flex items-center justify-between gap-2 rounded-[2px] border border-white/10 bg-[#161616] p-2.5">
+                      <div class="flex min-w-0 items-center gap-2">
+                        <CompLogo id={cup.competition_id} size={18} framed />
+                        <div class="min-w-0">
+                          <p class="truncate text-[11px] font-bold uppercase tracking-wider text-nv-ash">{cup.competition_name}</p>
+                          <p class="truncate text-xs font-bold text-nv-on-dark">{cup.winner.club_name}</p>
+                        </div>
+                      </div>
+                      <span class="nv-badge nv-num bg-nv-primary text-nv-on-primary">{cup.final_score}</span>
+                    </div>
+                  {/each}
+                </div>
+              {/if}
+
+              {#if hist.promotion_relegation.length > 0}
+                <div class="grid gap-2.5 md:grid-cols-2">
+                  {#each hist.promotion_relegation as pr (pr.country)}
+                    <div class="rounded-[2px] border border-white/10 bg-[#161616] p-3 text-xs">
+                      <p class="mb-2 font-bold text-nv-on-dark">{pr.country}: {pr.upper_league_name} ↔ {pr.lower_league_name}</p>
+                      <div class="flex flex-wrap gap-1.5">
+                        {#each pr.promoted as c (c.club_id)}
+                          <span class="nv-badge bg-nv-primary text-nv-on-primary">↑ {c.club_name}</span>
+                        {/each}
+                        {#each pr.relegated as c (c.club_id)}
+                          <span class="nv-badge bg-nv-error text-nv-on-dark">↓ {c.club_name}</span>
+                        {/each}
+                      </div>
+                    </div>
+                  {/each}
+                </div>
+              {/if}
+            </article>
+          {/each}
+        </div>
+      {:else if s.matches_played === 0}
+        <div class="py-8 text-center">
+          <p class="text-sm font-bold text-nv-on-dark">Noch keine Spiele in der aktuellen Saison {overview.season_label}.</p>
+          <p class="mt-1 text-xs text-nv-ash">
+            Wechsle oben auf „Chronik“, um abgeschlossene Saisons anzusehen, oder simuliere erste Spieltage.
+          </p>
+        </div>
+      {:else if viewMode === "players"}
         <!-- Kategorie-Chips, Positionsfilter & Suche -->
         <div class="mb-4 flex flex-col gap-3">
           <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Spieler-Kategorien">

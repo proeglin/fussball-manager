@@ -46,12 +46,7 @@ pub struct SaveHeader {
 pub fn build_meta(state: &GameState, name: Option<String>) -> SaveMeta {
     let cleaned_name = name.map(|n| n.trim().to_string()).filter(|n| !n.is_empty());
 
-    let season_label = state
-        .leagues
-        .first()
-        .map(|l| l.season.clone())
-        .or_else(|| state.competitions.first().map(|c| c.season.clone()))
-        .unwrap_or_else(|| "2025/26".into());
+    let season_label = state.season_label();
 
     let matches_played = state
         .leagues

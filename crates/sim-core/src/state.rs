@@ -3,6 +3,7 @@ use crate::competition;
 use crate::data;
 use crate::model::*;
 use crate::rng::Rng;
+use crate::season::{self, AdvanceSeasonResult, SeasonSummary};
 use crate::sim;
 use crate::transfer::TransferRecord;
 use serde::{Deserialize, Serialize};
@@ -26,6 +27,12 @@ pub struct GameState {
     pub calendar: Vec<Step>,
     /// Aktueller Kalenderschritt (1-basiert); > max_matchday = Saison beendet.
     pub current_matchday: u16,
+    /// Startjahr der aktuellen Saison (z. B. 2025 für "2025/26").
+    #[serde(default = "crate::season::default_season_year")]
+    pub season_year: u16,
+    /// Chronik abgeschlossener Saisons.
+    #[serde(default)]
+    pub season_history: Vec<SeasonSummary>,
     pub transfers: Vec<TransferRecord>,
     rng: Rng,
 }
@@ -128,6 +135,15 @@ impl GameState {
             .filter(|c| needed.contains(&c.id))
             .collect();
         let calendar = competition::build_calendar(&mut leagues, &mut competitions);
+        let season_year = leagues
+            .first()
+            .and_then(|l| season::parse_season_year(&l.season))
+            .or_else(|| {
+                competitions
+                    .first()
+                    .and_then(|c| season::parse_season_year(&c.season))
+            })
+            .unwrap_or(season::DEFAULT_SEASON_YEAR);
         let mut s = Self {
             seed,
             leagues,
@@ -136,6 +152,8 @@ impl GameState {
             selection,
             calendar,
             current_matchday: 1,
+            season_year,
+            season_history: Vec::new(),
             transfers: Vec::new(),
             rng,
         };
@@ -169,7 +187,11 @@ impl GameState {
         Self::new_embedded_with(seed, Some(sel)).expect("eingebettete Daten sind gültig")
     }
 
-    fn advance_competitions(&mut self) {
+    pub(crate) fn rng_mut(&mut self) -> &mut Rng {
+        &mut self.rng
+    }
+
+    pub(crate) fn advance_competitions(&mut self) {
         let names: HashMap<ClubId, String> = self
             .leagues
             .iter()
@@ -214,6 +236,22 @@ impl GameState {
 
     pub fn season_over(&self) -> bool {
         self.current_matchday > self.max_matchday()
+    }
+
+    pub fn season_label(&self) -> String {
+        season::format_season_label(self.season_year)
+    }
+
+    pub fn next_season_label(&self) -> String {
+        season::format_season_label(self.season_year + 1)
+    }
+
+    pub fn season_summary(&self) -> Result<SeasonSummary, String> {
+        season::build_season_summary(self)
+    }
+
+    pub fn advance_to_next_season(&mut self) -> Result<AdvanceSeasonResult, String> {
+        season::advance_to_next_season(self)
     }
 
     pub fn league(&self, id: &str) -> Option<&League> {

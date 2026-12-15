@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { api, backendName, type LoadedSave, type Overview, type SaveSlotInfo } from "./lib/api";
+  import { api, backendName, type AdvanceSeasonResult, type LoadedSave, type Overview, type SaveSlotInfo } from "./lib/api";
   import SaveModal from "./lib/SaveModal.svelte";
+  import SeasonEndModal from "./lib/SeasonEndModal.svelte";
   import { saveStorage } from "./lib/storage";
   import Setup from "./screens/Setup.svelte";
   import Dashboard from "./screens/Dashboard.svelte";
@@ -17,6 +18,8 @@
   let setup = $state(true);
   let hasActiveSeason = $state(false);
   let saveModalOpen = $state(false);
+  let seasonEndModalOpen = $state(false);
+  let rolloverNotice = $state("");
   let autosaveInfo = $state<SaveSlotInfo | null>(null);
 
   async function persistAutosave() {
@@ -72,7 +75,19 @@
     setup = false;
     screen = "dashboard";
     autosaveNotice = "";
+    rolloverNotice = "";
+    seasonEndModalOpen = false;
     error = "";
+  }
+
+  async function handleSeasonAdvanced(result: AdvanceSeasonResult) {
+    overview = result.overview;
+    seasonEndModalOpen = false;
+    screen = "dashboard";
+    error = "";
+    const r = result.report;
+    rolloverNotice = `Saison ${result.new_season} gestartet · ${r.retired_players} Karriereenden, ${r.youth_players_added} Nachwuchsspieler`;
+    await persistAutosave();
   }
 
   const tabs: [Screen, string][] = [
@@ -95,8 +110,10 @@
         <div class="order-3 flex w-full flex-wrap items-center gap-2 text-sm md:order-none md:w-auto">
           <span class="nv-subpanel nv-num inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-nv-on-dark">
             <span class="inline-block size-2 bg-nv-primary" aria-hidden="true"></span>
-            {#if overview.season_over}
-              <span>Saison beendet</span>
+            <span class="text-nv-primary">Saison {overview.season_label}</span>
+            <span class="text-white/25">·</span>
+            {#if overview.season_finished || overview.season_over}
+              <span>Abgeschlossen</span>
             {:else}
               <span>{overview.current_step?.label ?? "Spieltag"}</span>
               <span class="text-nv-ash">{overview.current_matchday} / {overview.max_matchday}</span>
@@ -155,6 +172,18 @@
       </p>
     {/if}
 
+    {#if rolloverNotice}
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-nv-primary bg-nv-primary/15 px-4 py-3 text-sm font-bold text-nv-on-dark">
+        <span class="nv-num">{rolloverNotice}</span>
+        <button
+          type="button"
+          class="nv-btn-neutral min-h-9 px-3 py-1 text-xs"
+          onclick={() => (rolloverNotice = "")}>
+          OK
+        </button>
+      </div>
+    {/if}
+
     {#if error}
       <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-4 font-bold text-nv-on-dark">{error}</p>
     {:else if initializing}
@@ -169,15 +198,21 @@
           screen = "dashboard";
           setup = false;
           autosaveNotice = "";
+          rolloverNotice = "";
           persistAutosave();
         }}
         oncancel={() => (setup = false)}
       />
     {:else if overview}
       {#if screen === "dashboard"}
-        <Dashboard {overview} />
+        <Dashboard {overview} onopenseasonend={() => (seasonEndModalOpen = true)} />
       {:else if screen === "matchday"}
-        <Matchday {overview} onchange={refreshAndAutosave} onautosave={persistAutosave} />
+        <Matchday
+          {overview}
+          onchange={refreshAndAutosave}
+          onautosave={persistAutosave}
+          onopenseasonend={() => (seasonEndModalOpen = true)}
+        />
       {:else if screen === "transfers"}
         <Transfers {overview} onchange={refreshAndAutosave} />
       {:else}
@@ -197,5 +232,13 @@
     onclose={() => (saveModalOpen = false)}
     onloaded={handleSaveLoaded}
     onautosaveupdate={(info) => (autosaveInfo = info)}
+  />
+{/if}
+
+{#if seasonEndModalOpen && overview}
+  <SeasonEndModal
+    {overview}
+    onclose={() => (seasonEndModalOpen = false)}
+    onadvanced={handleSeasonAdvanced}
   />
 {/if}

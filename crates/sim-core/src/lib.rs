@@ -6,6 +6,7 @@ pub mod model;
 pub mod rng;
 pub mod save;
 pub mod schedule;
+pub mod season;
 pub mod sim;
 pub mod state;
 pub mod stats;

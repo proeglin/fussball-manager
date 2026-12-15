@@ -23,6 +23,9 @@ export const api = {
   submitMatch: (match_id: number, events: T.MatchEvent[], winner_id?: number) =>
     call<{ home_goals: number; away_goals: number }>("submit_match", { match_id, events, winner_id }),
   finishMatchday: () => call<T.FinishSummary>("finish_matchday"),
+  seasonSummary: () => call<T.SeasonSummary>("season_summary"),
+  seasonHistory: () => call<T.SeasonSummary[]>("season_history"),
+  advanceSeason: () => call<T.AdvanceSeasonResult>("advance_season"),
   marketSearch: (filter: T.MarketFilter) => call<T.MarketEntry[]>("market_search", { ...filter }),
   transfer: (player_id: number, to_club_id: number, fee?: number) =>
     call<T.TransferRecord>("transfer", { player_id, to_club_id, fee }),

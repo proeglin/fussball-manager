@@ -5,7 +5,13 @@
   import CompLogo from "../lib/CompLogo.svelte";
   import { api, type CompetitionView, type MatchView, type Overview, type ScorerRow, type TableRow } from "../lib/api";
 
-  let { overview }: { overview: Overview } = $props();
+  let {
+    overview,
+    onopenseasonend,
+  }: {
+    overview: Overview;
+    onopenseasonend?: () => void;
+  } = $props();
 
   const options = $derived([
     ...overview.leagues.map((l) => ({ id: l.id, name: l.name, sub: l.country, cup: false })),
@@ -25,6 +31,7 @@
   $effect(() => {
     const id = leagueId;
     overview.current_matchday;
+    overview.season_year;
     if (!id) return;
     if (isCup) {
       api
@@ -87,6 +94,31 @@
     <span>{name}</span>
   </button>
 {/snippet}
+
+{#if overview.season_finished || overview.season_over}
+  <section
+    class="nv-panel relative mb-5 flex flex-wrap items-center justify-between gap-4 border-nv-primary p-4 md:p-5"
+    aria-label="Saisonabschluss">
+    <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
+    <div class="min-w-0">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-nv-primary">Saisonende erreicht</p>
+      <h2 class="mt-0.5 text-lg font-bold text-nv-on-dark md:text-xl">
+        Saison {overview.season_label} abgeschlossen
+      </h2>
+      <p class="mt-0.5 text-sm text-nv-on-dark-mute">
+        Sieh dir Meister, Pokalsieger sowie Auf- &amp; Abstieg an und starte die Saison {overview.next_season_label}.
+      </p>
+    </div>
+    {#if onopenseasonend}
+      <button
+        type="button"
+        class="nv-btn-primary w-full sm:w-auto"
+        onclick={onopenseasonend}>
+        Saisonabschluss &amp; Wechsel
+      </button>
+    {/if}
+  </section>
+{/if}
 
 <div class="scroll-x -mx-4 mb-5 px-4 md:-mx-6 md:px-6" role="tablist" aria-label="Wettbewerbe">
   <div class="flex w-max gap-2 pb-1">
