@@ -51,7 +51,12 @@ npm --prefix frontend run check        # Svelte-/TypeScript-Prüfung (0 Fehler)
 # Desktop (Tauri 2) – vom Repo-Root aus
 node frontend/node_modules/@tauri-apps/cli/tauri.js dev
 node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
-node frontend/node_modules/@tauri-apps/cli/tauri.js build
+node frontend/node_modules/@tauri-apps/cli/tauri.js build   # Release-Binary + NSIS- & MSI-Installer
+```
+
+**Windows-Release-Installer:** `node frontend/node_modules/@tauri-apps/cli/tauri.js build` erzeugt neben der optimierten Einzel-Binary (`target/release/fussball-saison.exe`) einen deutschsprachigen **NSIS-Installer** (`target/release/bundle/nsis/Fussball Saison_0.1.0_x64-setup.exe`, `installMode: "currentUser"` – Installation **ohne Admin-Rechte**) sowie ein **MSI-Paket** (`target/release/bundle/msi/Fussball Saison_0.1.0_x64_en-US.msi`).
+
+```powershell
 
 # Browser / PWA (ohne Tauri): Kern als WASM bauen, dann Vite starten/bauen
 rustup target add wasm32-unknown-unknown
@@ -108,4 +113,4 @@ Mit `-Build` wird der WASM- und Web-Build vorher frisch erzeugt. Falls `cloudfla
 * **Taktik:** Manuelle Aufstellungs- und Formationswahl fehlt noch (derzeit automatische Startelf nach Verfügbarkeit & Stärke).
 * **Pokale:** Einzelspiele statt Hin-/Rückspiel, keine Qualifikationsrunden/Amateurklubs, zufällige Auslosung statt realer Paarungen; Pokal-Torschützen sind im Statistik-Center filterbar, aber noch nicht als eigener Dashboard-Tab.
 * **Transfers & Tabelle:** Keine Transferfenster, keine KI-Transfers; Tabellen-Tiebreaker sind Punkte, Tordifferenz, Tore (kein direkter Vergleich).
-* **Daten & Qualität:** Vereins-/Spielerstärken und Marktwerte sind deterministisch geschätzt; kein signierter Tauri-Release-Installer; keine Frontend-Unit-Tests.
+* **Daten & Qualität:** Vereins-/Spielerstärken und Marktwerte sind deterministisch geschätzt; keine Frontend-Unit-Tests.

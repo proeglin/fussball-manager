@@ -204,7 +204,10 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js dev
 # 4b. Debug-Build ohne Installer  ->  target\debug\fussball-saison.exe
 node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 
-# 4c. Release-Build mit Installer
+# 4c. Release-Build mit Windows-Installern (NSIS + MSI)
+#     -> target\release\fussball-saison.exe
+#     -> target\release\bundle\nsis\Fussball Saison_0.1.0_x64-setup.exe (Deutsch, currentUser – ohne Admin-Rechte)
+#     -> target\release\bundle\msi\Fussball Saison_0.1.0_x64_en-US.msi
 node frontend/node_modules/@tauri-apps/cli/tauri.js build
 
 # 4d. Browser/PWA ohne Tauri (WASM-Release-Build + Vite-Bundle)
@@ -667,7 +670,7 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 
 ## 7. Offene Punkte / Roadmap
 
-Nur noch tatsächlich offene Themen (bereits umgesetzt: 2026/27-Datenbasis, 11 deutsche Positionen, stärkebasierte Simulation & Spielbericht, Sperren/Verletzungen, Statistik-Center & Chronik, Saisonwechsel mit Auf-/Abstieg & Alterung, Auto-Save/Slots/Export-Import, Datenbank-Editor, NVIDIA Dark-First UI, Browser-/iPad-PWA):
+Nur noch tatsächlich offene Themen (bereits umgesetzt: 2026/27-Datenbasis, 11 deutsche Positionen, stärkebasierte Simulation & Spielbericht, Sperren/Verletzungen, Statistik-Center & Chronik, Saisonwechsel mit Auf-/Abstieg & Alterung, Auto-Save/Slots/Export-Import, Datenbank-Editor, NVIDIA Dark-First UI, Browser-/iPad-PWA, Windows-Release-Installer NSIS/MSI):
 
 | Thema | Offener Punkt |
 |---|---|
@@ -678,7 +681,6 @@ Nur noch tatsächlich offene Themen (bereits umgesetzt: 2026/27-Datenbasis, 11 d
 | **Transferfenster & KI-Transfers** | Keine zeitlichen Transferfenster, keine automatischen KI-Transfers, Spieler außerhalb der 180 Klubs nicht handelbar. |
 | **Tabellen-Tiebreaker** | Derzeit Punkte, Tordifferenz, Tore – kein direkter Vergleich (z. B. für LaLiga/Serie A). |
 | **Echte Stärken & Marktwerte** | `strength`/`budget_m` der 180 Vereine sowie alle Spielerstärken und Marktwerte sind deterministisch geschätzt, keine externen Scouting-Daten. |
-| **Tauri-Release-Installer** | Signierter Windows-Installer (NSIS/MSI) und automatisierte Desktop-Release-Pipeline fehlen noch. |
 | **Frontend-Tests & Clippy** | Keine Frontend-Unit-/E2E-Tests; `cargo clippy -p sim-core` meldet derzeit 28 Bestandswarnungen (kein Gate). |
 
 ---
