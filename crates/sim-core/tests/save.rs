@@ -315,3 +315,27 @@ fn invalid_saves_return_clear_german_errors_without_panicking() {
     .unwrap_err();
     assert!(err.contains("ungültig"), "unexpected error: {err}");
 }
+
+#[test]
+fn backwards_compatible_with_legacy_v1_save_positions() {
+    let state = GameState::new_embedded_leagues_only(11);
+    let json_str = to_save_json(&state, Some("LegacyPos".into()), None).unwrap();
+    let mut raw: serde_json::Value = serde_json::from_str(&json_str).unwrap();
+
+    // Ersetze die Positionen der ersten 4 Spieler des ersten Vereins durch alte v1-Kürzel GK/DF/MF/FW
+    let players = raw["state"]["leagues"][0]["clubs"][0]["players"]
+        .as_array_mut()
+        .unwrap();
+    players[0]["position"] = serde_json::json!("GK");
+    players[1]["position"] = serde_json::json!("DF");
+    players[2]["position"] = serde_json::json!("MF");
+    players[3]["position"] = serde_json::json!("FW");
+
+    let legacy_json = serde_json::to_string(&raw).unwrap();
+    let loaded = from_save_json(&legacy_json).unwrap();
+    let loaded_players = &loaded.state.leagues[0].clubs[0].players;
+    assert_eq!(loaded_players[0].position, Position::TW);
+    assert_eq!(loaded_players[1].position, Position::IV);
+    assert_eq!(loaded_players[2].position, Position::DM);
+    assert_eq!(loaded_players[3].position, Position::ST);
+}

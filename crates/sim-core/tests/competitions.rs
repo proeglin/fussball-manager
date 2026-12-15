@@ -229,15 +229,19 @@ fn external_clubs_have_real_complete_squads() {
         let gks = c
             .players
             .iter()
-            .filter(|p| p.position == Position::GK)
+            .filter(|p| p.position == Position::TW)
             .count();
-        assert!(gks >= 2, "{}: {} GK", c.name, gks);
-        for pos in [Position::DF, Position::MF, Position::FW] {
+        assert!(gks >= 2, "{}: {} TW", c.name, gks);
+        for grp in [
+            PositionGroup::Verteidigung,
+            PositionGroup::Mittelfeld,
+            PositionGroup::Sturm,
+        ] {
             assert!(
-                c.players.iter().any(|p| p.position == pos),
+                c.players.iter().any(|p| p.position.line() == grp),
                 "{} ohne {:?}",
                 c.name,
-                pos
+                grp
             );
         }
         assert!(c.budget > 0);

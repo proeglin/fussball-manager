@@ -327,10 +327,10 @@ fn absence_of_star_player_lowers_team_rating_and_thin_squad_fallback_is_safe() {
     let mut pid = 1u32;
     // 1 Weltklasse-TW (95) + 1 schwacher Ersatz-TW (60)
     for (pos, overalls) in [
-        (Position::GK, vec![95u8, 60]),
-        (Position::DF, vec![80, 79, 78, 77, 65]),
-        (Position::MF, vec![82, 80, 79, 78, 64]),
-        (Position::FW, vec![94, 80, 62]),
+        (Position::TW, vec![95u8, 60]),
+        (Position::IV, vec![80, 79, 78, 77, 65]),
+        (Position::DM, vec![82, 80, 79, 78, 64]),
+        (Position::ST, vec![94, 80, 62]),
     ] {
         for ov in overalls {
             club.players.push(Player {
@@ -362,7 +362,7 @@ fn absence_of_star_player_lowers_team_rating_and_thin_squad_fallback_is_safe() {
     let star_fw_id = club
         .players
         .iter()
-        .find(|p| p.position == Position::FW && p.overall == 94)
+        .find(|p| p.position == Position::ST && p.overall == 94)
         .unwrap()
         .id;
     club.players

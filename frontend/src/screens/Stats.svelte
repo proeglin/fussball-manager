@@ -8,17 +8,25 @@
     type Overview,
     type PlayerStatRow,
     type Position,
+    type PositionFilter,
+    type PositionGroupFilter,
     type SeasonSummary,
     type StatsCenterView,
     type TeamStatRow,
   } from "../lib/api";
   import { suspensionReasonLabel } from "../lib/availability";
+  import {
+    ALL_POSITIONS,
+    positionBadgeClass,
+    positionLabel,
+    positionMatchesFilter,
+  } from "../lib/positions";
 
   let { overview }: { overview: Overview } = $props();
 
   type ViewMode = "players" | "teams" | "history";
   type PlayerCategory = "scorers" | "goals" | "assists" | "duels" | "cards";
-  type PosFilter = "ALL" | Position;
+  type PosFilter = "ALL" | PositionFilter;
   type TeamSortKey =
     | "club_name"
     | "matches_played"
@@ -106,13 +114,17 @@
     ["cards", "Karten"],
   ];
 
-  const positions: [PosFilter, string][] = [
-    ["ALL", "Alle"],
-    ["GK", "GK"],
-    ["DF", "DF"],
-    ["MF", "MF"],
-    ["FW", "FW"],
+  const positionChips: ["ALL" | PositionGroupFilter, string, string][] = [
+    ["ALL", "Alle", "Alle Positionen"],
+    ["TW", "TW", "Torwart"],
+    ["ABW", "ABW", "Verteidigung (IV, LV, RV)"],
+    ["MF", "MF", "Mittelfeld (DM, OM, LM, RM)"],
+    ["ST_GRP", "ST", "Sturm (ST, LF, RF)"],
   ];
+
+  const detailPositionValue = $derived<Position | "">(
+    ALL_POSITIONS.includes(posFilter as Position) ? (posFilter as Position) : "",
+  );
 
   const rawPlayers = $derived.by((): PlayerStatRow[] => {
     if (!data) return [];
@@ -133,7 +145,7 @@
   const filteredPlayers = $derived.by((): PlayerStatRow[] => {
     const q = search.trim().toLowerCase();
     return rawPlayers.filter((p) => {
-      if (posFilter !== "ALL" && p.position !== posFilter) return false;
+      if (!positionMatchesFilter(p.position, posFilter)) return false;
       if (q && !p.player_name.toLowerCase().includes(q) && !p.club_name.toLowerCase().includes(q)) {
         return false;
       }
@@ -574,10 +586,11 @@
 
           <div class="flex flex-wrap items-center gap-2.5">
             <div class="inline-flex flex-wrap items-center gap-1" role="group" aria-label="Positionsfilter">
-              {#each positions as [pos, label]}
+              {#each positionChips as [pos, label, title]}
                 {@const active = posFilter === pos}
                 <button
                   type="button"
+                  {title}
                   aria-pressed={active}
                   class="touch cursor-pointer rounded-[2px] border px-3 text-xs font-bold uppercase tracking-wider transition-colors {active
                     ? 'border-nv-primary bg-nv-primary/20 text-nv-primary'
@@ -590,6 +603,21 @@
                 </button>
               {/each}
             </div>
+
+            <select
+              class="nv-field w-auto min-w-[165px] py-1.5 text-sm"
+              aria-label="Detail-Position"
+              value={detailPositionValue}
+              onchange={(e) => {
+                const v = (e.currentTarget as HTMLSelectElement).value as Position | "";
+                posFilter = v ? v : "ALL";
+                displayLimit = 50;
+              }}>
+              <option value="">Detail-Position …</option>
+              {#each ALL_POSITIONS as pos}
+                <option value={pos}>{pos} – {positionLabel(pos)}</option>
+              {/each}
+            </select>
 
             <div class="relative min-w-[200px] flex-1 sm:max-w-xs sm:ml-auto">
               <input
@@ -701,7 +729,11 @@
                     </div>
                   </td>
                   <td>
-                    <span class="nv-badge border border-white/15 bg-[#111111] text-nv-ash">{p.position}</span>
+                    <span
+                      class="nv-badge {positionBadgeClass(p.position)}"
+                      title={positionLabel(p.position)}>
+                      {p.position}
+                    </span>
                   </td>
                   <td class="num">
                     <span class="nv-badge bg-nv-primary text-nv-on-primary">{p.strength}</span>

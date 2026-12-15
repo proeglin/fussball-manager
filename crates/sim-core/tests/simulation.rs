@@ -10,10 +10,17 @@ fn make_club(id: ClubId, name: &str, overall: u8) -> Club {
     let mut players = Vec::new();
     let mut pid = id * 100;
     let specs = [
-        (Position::GK, 2),
-        (Position::DF, 6),
-        (Position::MF, 6),
-        (Position::FW, 4),
+        (Position::TW, 2),
+        (Position::IV, 3),
+        (Position::LV, 2),
+        (Position::RV, 1),
+        (Position::DM, 2),
+        (Position::OM, 2),
+        (Position::LM, 1),
+        (Position::RM, 1),
+        (Position::ST, 2),
+        (Position::LF, 1),
+        (Position::RF, 1),
     ];
     for (pos, count) in specs {
         for i in 0..count {
@@ -288,7 +295,7 @@ fn monte_carlo_calibration_balanced_and_favorite_vs_underdog() {
 fn thin_squad_without_goalkeeper_simulates_cleanly() {
     let mut rng = Rng::new(99);
     let mut thin = make_club(10, "Dünner Kader", 62);
-    thin.players.retain(|p| p.position != Position::GK);
+    thin.players.retain(|p| p.position != Position::TW);
     thin.players.truncate(12);
     let normal = make_club(11, "Normal FC", 70);
 
@@ -313,13 +320,13 @@ fn player_season_stats_accumulate_and_manual_matches_stay_untouched() {
     let scorer = home
         .players
         .iter()
-        .find(|p| p.position == Position::FW)
+        .find(|p| p.position.line() == PositionGroup::Sturm)
         .unwrap()
         .id;
     let assist = home
         .players
         .iter()
-        .find(|p| p.position == Position::MF)
+        .find(|p| p.position.line() == PositionGroup::Mittelfeld)
         .unwrap()
         .id;
     let events = vec![Event {

@@ -1,7 +1,7 @@
 //! Transferlogik: Spieler wechseln zwischen Vereinen (auch ligaübergreifend).
 use crate::model::*;
 use crate::state::GameState;
-use serde::{Deserialize, Serialize};
+use serde::{de, Deserialize, Deserializer, Serialize};
 
 pub const MIN_SQUAD: usize = 16;
 pub const MAX_SQUAD: usize = 40;
@@ -18,11 +18,52 @@ pub struct TransferRecord {
     pub fee: u64,
 }
 
+/// Flexibler Positionsfilter für den Transfermarkt: unterstützt Einzelpositionen (`IV`, `LV`, `DM`, …)
+/// sowie Mannschaftsteile (`TW`/`Torwart`, `ABW`/`Verteidigung`, `MF`/`Mittelfeld`, `ST_GRP`/`Sturm`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PositionFilter {
+    Exact(Position),
+    Group(PositionGroup),
+}
+
+impl PositionFilter {
+    pub fn matches(self, pos: Position) -> bool {
+        match self {
+            PositionFilter::Exact(p) => pos == p,
+            PositionFilter::Group(g) => pos.line() == g,
+        }
+    }
+
+    pub fn from_str_compat(raw: &str) -> Option<Self> {
+        let s = raw.trim();
+        match s.to_ascii_uppercase().as_str() {
+            "TORWART" | "GK" => Some(PositionFilter::Group(PositionGroup::Torwart)),
+            "ABW" | "VERTEIDIGUNG" | "DEF" | "DF" => {
+                Some(PositionFilter::Group(PositionGroup::Verteidigung))
+            }
+            "MF" | "MITTELFELD" | "MID" => Some(PositionFilter::Group(PositionGroup::Mittelfeld)),
+            "ST_GRP" | "STURM" | "ATT" | "FW" => Some(PositionFilter::Group(PositionGroup::Sturm)),
+            _ => Position::from_str_compat(s).map(PositionFilter::Exact),
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for PositionFilter {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        PositionFilter::from_str_compat(&s)
+            .ok_or_else(|| de::Error::custom(format!("Unbekannter Positionsfilter '{s}'")))
+    }
+}
+
 #[derive(Clone, Debug, Default, Deserialize)]
 pub struct MarketFilter {
     pub league_id: Option<LeagueId>,
     pub club_id: Option<ClubId>,
-    pub position: Option<Position>,
+    pub position: Option<PositionFilter>,
     pub min_overall: Option<u8>,
     pub max_value: Option<u64>,
     pub name: Option<String>,
@@ -56,7 +97,7 @@ pub fn search_market(state: &GameState, f: &MarketFilter) -> Vec<MarketEntry> {
                 league_id: c.league_id.clone(),
             })
         })
-        .filter(|e| f.position.map_or(true, |p| e.player.position == p))
+        .filter(|e| f.position.map_or(true, |pf| pf.matches(e.player.position)))
         .filter(|e| f.min_overall.map_or(true, |m| e.player.overall >= m))
         .filter(|e| f.max_value.map_or(true, |m| e.player.market_value <= m))
         .filter(|e| {

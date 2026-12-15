@@ -380,7 +380,7 @@ fn develop_overall(player: &Player, club_strength: u8, rng: &mut Rng) -> u8 {
         }
         30..=33 => {
             // Erfahrene: -2 bis +1 (Torhüter stabiler)
-            let w = if player.position == Position::GK {
+            let w = if player.position == Position::TW {
                 [8.0, 24.0, 50.0, 18.0]
             } else {
                 [16.0, 36.0, 38.0, 10.0]
@@ -389,7 +389,7 @@ fn develop_overall(player: &Player, club_strength: u8, rng: &mut Rng) -> u8 {
         }
         _ => {
             // Veteranen (>= 34): schrittweiser Abbau, Torhüter langsamer
-            if player.position == Position::GK {
+            if player.position == Position::TW {
                 let w = [20.0, 45.0, 35.0]; // -2, -1, 0
                 rng.weighted_index(&w).unwrap_or(1) as i32 - 2
             } else {
@@ -403,7 +403,7 @@ fn develop_overall(player: &Player, club_strength: u8, rng: &mut Rng) -> u8 {
 
 /// Prüft, ob ein Spieler nach dem Altern seine Karriere beendet.
 fn should_retire(player: &Player, rng: &mut Rng) -> bool {
-    let p = if player.position == Position::GK {
+    let p = if player.position == Position::TW {
         match player.age {
             0..=37 => 0.0,
             38 => 0.15,
@@ -505,12 +505,12 @@ fn update_club_squad_for_new_season(
     // Sicherstellen, dass jeder Verein mindestens 2 Torhüter hat.
     let mut gk_count = kept_players
         .iter()
-        .filter(|p| p.position == Position::GK)
+        .filter(|p| p.position == Position::TW)
         .count();
     while gk_count < 2 {
         kept_players.push(generate_youth_player(
             next_player_id,
-            Position::GK,
+            Position::TW,
             club.strength,
             new_season_year,
             rng,
@@ -520,7 +520,18 @@ fn update_club_squad_for_new_season(
     }
 
     // Sicherstellen, dass der Kader spielfähig bleibt (mindestens 18 Spieler).
-    let fill_cycle = [Position::DF, Position::MF, Position::FW];
+    let fill_cycle = [
+        Position::IV,
+        Position::DM,
+        Position::ST,
+        Position::LV,
+        Position::OM,
+        Position::LF,
+        Position::RV,
+        Position::RM,
+        Position::RF,
+        Position::LM,
+    ];
     let mut fill_idx = 0usize;
     while kept_players.len() < 18 {
         let pos = fill_cycle[fill_idx % fill_cycle.len()];

@@ -149,7 +149,7 @@ fn full_season_rollover_promotes_relegates_preserves_transfers_and_builds_valid_
         let gks = club
             .players
             .iter()
-            .filter(|p| p.position == Position::GK)
+            .filter(|p| p.position == Position::TW)
             .count();
         assert!(gks >= 2, "Verein {} hat nur {gks} Torhüter", club.name);
         assert!(

@@ -169,7 +169,7 @@ pub(crate) fn build_competitions<C: AsRef<str>>(
             // Echte Kader haben teils Lücken auf der Torwartposition: auf 2 Torhüter auffüllen.
             let gks = players
                 .iter()
-                .filter(|p| p.position == Position::GK)
+                .filter(|p| p.position == Position::TW)
                 .count();
             if gks < 2 {
                 let tpl = SquadTemplate {

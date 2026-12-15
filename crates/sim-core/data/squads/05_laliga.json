@@ -9,151 +9,151 @@
     {
      "api_id": "34145402",
      "name": "Hector Bellerin",
-     "position": "DF",
+     "position": "RV",
      "born": "1995-03-19"
     },
     {
      "api_id": "34146307",
      "name": "Isco",
-     "position": "MF",
+     "position": "OM",
      "born": "1992-04-21"
     },
     {
      "api_id": "34146357",
      "name": "Marc Bartra",
-     "position": "DF",
+     "position": "IV",
      "born": "1991-01-15"
     },
     {
      "api_id": "34160542",
      "name": "Dani Ceballos",
-     "position": "MF",
+     "position": "DM",
      "born": "1996-08-07"
     },
     {
      "api_id": "34161329",
      "name": "Diego Llorente",
-     "position": "DF",
+     "position": "IV",
      "born": "1993-08-16"
     },
     {
      "api_id": "34162096",
      "name": "Giovani Lo Celso",
-     "position": "MF",
+     "position": "OM",
      "born": "1996-04-09"
     },
     {
      "api_id": "34164519",
      "name": "Pablo Fornals",
-     "position": "MF",
+     "position": "OM",
      "born": "1996-02-22"
     },
     {
      "api_id": "34167794",
      "name": "Junior Firpo",
-     "position": "DF",
+     "position": "LV",
      "born": "1996-08-22"
     },
     {
      "api_id": "34170214",
      "name": "Marc Roca",
-     "position": "MF",
+     "position": "DM",
      "born": "1996-11-26"
     },
     {
      "api_id": "34170245",
      "name": "Aitor Ruibal",
-     "position": "DF",
+     "position": "RV",
      "born": "1996-03-22"
     },
     {
      "api_id": "34170279",
      "name": "Cucho Hernández",
-     "position": "FW",
+     "position": "ST",
      "born": "1999-04-22"
     },
     {
      "api_id": "34172989",
      "name": "Antony",
-     "position": "FW",
+     "position": "RF",
      "born": "2000-02-24"
     },
     {
      "api_id": "34173181",
      "name": "Troy Parrott",
-     "position": "FW",
+     "position": "ST",
      "born": "2002-02-04"
     },
     {
      "api_id": "34175091",
      "name": "Álvaro Valles",
-     "position": "GK",
+     "position": "TW",
      "born": "1997-07-25"
     },
     {
      "api_id": "34175162",
      "name": "Fran García",
-     "position": "DF",
+     "position": "LV",
      "born": "1999-08-14"
     },
     {
      "api_id": "34175285",
      "name": "Álvaro Fidalgo",
-     "position": "MF",
+     "position": "DM",
      "born": "1997-04-09"
     },
     {
      "api_id": "34178400",
      "name": "Rodrigo Riquelme",
-     "position": "FW",
+     "position": "LF",
      "born": "2000-04-02"
     },
     {
      "api_id": "34194182",
      "name": "Diego Conde",
-     "position": "GK",
+     "position": "TW",
      "born": "1998-10-28"
     },
     {
      "api_id": "34194984",
      "name": "Abde Ezzalzouli",
-     "position": "FW",
+     "position": "LF",
      "born": "2001-12-17"
     },
     {
      "api_id": "34202462",
      "name": "Natan",
-     "position": "DF",
+     "position": "IV",
      "born": "2001-02-06"
     },
     {
      "api_id": "34229824",
      "name": "Nelson Deossa",
-     "position": "MF",
+     "position": "OM",
      "born": "2000-02-06"
     },
     {
      "api_id": "34230334",
      "name": "Facundo Bernal",
-     "position": "MF",
+     "position": "DM",
      "born": "2003-08-21"
     },
     {
      "api_id": "34231650",
      "name": "Valentín Gómez",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-06-26"
     },
     {
      "api_id": "34244842",
      "name": "Iker Losada",
-     "position": "FW",
+     "position": "ST",
      "born": "2001-08-01"
     },
     {
      "api_id": "34259625",
      "name": "Ángel Ortiz",
-     "position": "FW",
+     "position": "ST",
      "born": "2004-07-25"
     }
    ]
@@ -165,145 +165,145 @@
     {
      "api_id": "34146537",
      "name": "Gonçalo Guedes",
-     "position": "FW",
+     "position": "LF",
      "born": "1996-11-29"
     },
     {
      "api_id": "34161384",
      "name": "Igor Zubeldia",
-     "position": "MF",
+     "position": "DM",
      "born": "1997-03-30"
     },
     {
      "api_id": "34161387",
      "name": "Mikel Oyarzabal",
-     "position": "FW",
+     "position": "LF",
      "born": "1997-04-21"
     },
     {
      "api_id": "34161388",
      "name": "Álvaro Odriozola",
-     "position": "DF",
+     "position": "RV",
      "born": "1995-12-14"
     },
     {
      "api_id": "34163366",
      "name": "Álex Remiro",
-     "position": "GK",
+     "position": "TW",
      "born": "1995-03-24"
     },
     {
      "api_id": "34163448",
      "name": "Sergio Gómez",
-     "position": "DF",
+     "position": "LV",
      "born": "2000-09-04"
     },
     {
      "api_id": "34163475",
      "name": "Carlos Soler",
-     "position": "MF",
+     "position": "DM",
      "born": "1997-01-02"
     },
     {
      "api_id": "34170240",
      "name": "Yangel Herrera",
-     "position": "MF",
+     "position": "DM",
      "born": "1998-01-07"
     },
     {
      "api_id": "34170278",
      "name": "Takefusa Kubo",
-     "position": "FW",
+     "position": "RF",
      "born": "2001-06-04"
     },
     {
      "api_id": "34170305",
      "name": "Aihen Muñoz",
-     "position": "DF",
+     "position": "LV",
      "born": "1997-08-16"
     },
     {
      "api_id": "34170308",
      "name": "Ander Barrenetxea",
-     "position": "FW",
+     "position": "ST",
      "born": "2001-12-27"
     },
     {
      "api_id": "34176818",
      "name": "Luka Sučić",
-     "position": "MF",
+     "position": "OM",
      "born": "2002-09-08"
     },
     {
      "api_id": "34178143",
      "name": "Arsen Zakharyan",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-05-26"
     },
     {
      "api_id": "34179994",
      "name": "Jon Pacheco",
-     "position": "DF",
+     "position": "IV",
      "born": "2001-01-08"
     },
     {
      "api_id": "34195020",
      "name": "Beñat Turrientes",
-     "position": "MF",
+     "position": "OM",
      "born": "2002-01-31"
     },
     {
      "api_id": "34202062",
      "name": "Pablo Marín",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-07-03"
     },
     {
      "api_id": "34202437",
      "name": "Orri Óskarsson",
-     "position": "FW",
+     "position": "ST",
      "born": "2004-08-09"
     },
     {
      "api_id": "34219253",
      "name": "Mamadou Sarr",
-     "position": "DF",
+     "position": "IV",
      "born": "2005-08-29"
     },
     {
      "api_id": "34226122",
      "name": "Héctor Fort",
-     "position": "DF",
+     "position": "RV",
      "born": "2006-08-02"
     },
     {
      "api_id": "34227634",
      "name": "Unai Marrero",
-     "position": "GK",
+     "position": "TW",
      "born": "2001-10-09"
     },
     {
      "api_id": "34228334",
      "name": "Jon Aramburu",
-     "position": "DF",
+     "position": "RV",
      "born": "2002-07-23"
     },
     {
      "api_id": "34248368",
      "name": "Jon Martín",
-     "position": "DF",
+     "position": "IV",
      "born": "2006-04-23"
     },
     {
      "api_id": "34258810",
      "name": "Jon Gorrotxategi",
-     "position": "MF",
+     "position": "DM",
      "born": "2002-09-02"
     },
     {
      "api_id": "34420763",
      "name": "Job Ochieng",
-     "position": "FW",
+     "position": "RF",
      "born": "2003-01-17"
     }
    ]
@@ -315,163 +315,163 @@
     {
      "api_id": "34149478",
      "name": "Dimitri Foulquier",
-     "position": "DF",
+     "position": "RV",
      "born": "1993-03-23"
     },
     {
      "api_id": "34149484",
      "name": "Stole Dimitrievski",
-     "position": "GK",
+     "position": "TW",
      "born": "1993-12-23"
     },
     {
      "api_id": "34149725",
      "name": "Jose Luis Gaya",
-     "position": "DF",
+     "position": "LV",
      "born": "1995-05-25"
     },
     {
      "api_id": "34161328",
      "name": "Pablo Maffeo",
-     "position": "DF",
+     "position": "RV",
      "born": "1997-07-12"
     },
     {
      "api_id": "34161490",
      "name": "Sergi Canós",
-     "position": "FW",
+     "position": "RF",
      "born": "1997-02-03"
     },
     {
      "api_id": "34163479",
      "name": "Mouctar Diakhaby",
-     "position": "DF",
+     "position": "IV",
      "born": "1996-12-19"
     },
     {
      "api_id": "34167611",
      "name": "Luis Rioja",
-     "position": "FW",
+     "position": "LF",
      "born": "1993-10-16"
     },
     {
      "api_id": "34167753",
      "name": "Arnaut Danjuma",
-     "position": "FW",
+     "position": "LF",
      "born": "1997-01-31"
     },
     {
      "api_id": "34168992",
      "name": "Harvey Elliott",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-04-04"
     },
     {
      "api_id": "34170396",
      "name": "Filip Ugrinic",
-     "position": "MF",
+     "position": "LM",
      "born": "1999-01-05"
     },
     {
      "api_id": "34172534",
      "name": "Guido Rodríguez",
-     "position": "MF",
+     "position": "DM",
      "born": "1994-04-12"
     },
     {
      "api_id": "34173907",
      "name": "Dani Raba",
-     "position": "FW",
+     "position": "RF",
      "born": "1995-10-29"
     },
     {
      "api_id": "34175270",
      "name": "Umar Sadiq",
-     "position": "FW",
+     "position": "ST",
      "born": "1997-02-02"
     },
     {
      "api_id": "34177384",
      "name": "Aliou Dieng",
-     "position": "MF",
+     "position": "DM",
      "born": "1997-10-16"
     },
     {
      "api_id": "34177901",
      "name": "Hugo Duro",
-     "position": "FW",
+     "position": "ST",
      "born": "1999-11-10"
     },
     {
      "api_id": "34191721",
      "name": "Pepelu",
-     "position": "MF",
+     "position": "OM",
      "born": "1998-08-11"
     },
     {
      "api_id": "34194102",
      "name": "Jesús Vázquez",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-01-02"
     },
     {
      "api_id": "34194105",
      "name": "Cristian Rivero",
-     "position": "GK",
+     "position": "TW",
      "born": "1998-03-21"
     },
     {
      "api_id": "34194136",
      "name": "Diego López",
-     "position": "FW",
+     "position": "LF",
      "born": "2002-05-13"
     },
     {
      "api_id": "34199967",
      "name": "José Copete",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-10-10"
     },
     {
      "api_id": "34217535",
      "name": "Javi Guerra",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-05-13"
     },
     {
      "api_id": "34220548",
      "name": "César Tárrega Requeni",
-     "position": "DF",
+     "position": "IV",
      "born": "2002-02-26"
     },
     {
      "api_id": "34222495",
      "name": "Justin de Haas",
-     "position": "DF",
+     "position": "IV",
      "born": "2000-02-01"
     },
     {
      "api_id": "34248366",
      "name": "David Otorbi",
-     "position": "FW",
+     "position": "RF",
      "born": "2007-10-16"
     },
     {
      "api_id": "34252685",
      "name": "Kayne van Oevelen",
-     "position": "GK",
+     "position": "TW",
      "born": "2003-08-07"
     },
     {
      "api_id": "34295373",
      "name": "Ryunosuke Sato",
-     "position": "MF",
+     "position": "OM",
      "born": "2006-10-16"
     },
     {
      "api_id": "34434072",
      "name": "Iker Córdoba Sánchez",
-     "position": "DF",
+     "position": "IV",
      "born": "2005-11-11"
     }
    ]
@@ -483,151 +483,151 @@
     {
      "api_id": "34149684",
      "name": "Sergio Canales",
-     "position": "MF",
+     "position": "OM",
      "born": "1991-02-16"
     },
     {
      "api_id": "34163452",
      "name": "Aarón Martín",
-     "position": "DF",
+     "position": "IV",
      "born": "1987-04-22"
     },
     {
      "api_id": "34169620",
      "name": "Asier Villalibre",
-     "position": "FW",
+     "position": "ST",
      "born": "1997-09-30"
     },
     {
      "api_id": "34175076",
      "name": "Manu Hernando",
-     "position": "DF",
+     "position": "IV",
      "born": "1998-07-19"
     },
     {
      "api_id": "34175167",
      "name": "Andrés Martín",
-     "position": "FW",
+     "position": "RF",
      "born": "1999-07-11"
     },
     {
      "api_id": "34175196",
      "name": "Iván Martín",
-     "position": "MF",
+     "position": "OM",
      "born": "1999-02-14"
     },
     {
      "api_id": "34180804",
      "name": "Iñigo Vicente",
-     "position": "FW",
+     "position": "LF",
      "born": "1998-01-06"
     },
     {
      "api_id": "34192581",
      "name": "Julen Agirrezabala",
-     "position": "GK",
+     "position": "TW",
      "born": "2000-12-26"
     },
     {
      "api_id": "34200393",
      "name": "André Almeida",
-     "position": "MF",
+     "position": "OM",
      "born": "2000-05-30"
     },
     {
      "api_id": "34215843",
      "name": "Jeanuël Belocian",
-     "position": "DF",
+     "position": "IV",
      "born": "2005-02-17"
     },
     {
      "api_id": "34216933",
      "name": "Íñigo Sainz-Maza",
-     "position": "MF",
+     "position": "DM",
      "born": "1998-06-16"
     },
     {
      "api_id": "34216935",
      "name": "Juan Carlos Arana",
-     "position": "FW",
+     "position": "ST",
      "born": "2000-02-08"
     },
     {
      "api_id": "34220555",
      "name": "Matteo Prati",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-12-28"
     },
     {
      "api_id": "34228611",
      "name": "Maguette Gueye",
-     "position": "MF",
+     "position": "DM",
      "born": "2002-12-30"
     },
     {
      "api_id": "34229841",
      "name": "Facundo González",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-06-06"
     },
     {
      "api_id": "34239011",
      "name": "Giorgi Guliashvili",
-     "position": "FW",
+     "position": "ST",
      "born": "2001-09-05"
     },
     {
      "api_id": "34258828",
      "name": "Pablo Ramón",
-     "position": "DF",
+     "position": "IV",
      "born": "2001-06-30"
     },
     {
      "api_id": "34258877",
      "name": "Álvaro Mantilla",
-     "position": "DF",
+     "position": "IV",
      "born": "2000-05-09"
     },
     {
      "api_id": "34258880",
      "name": "Jorge Salinas",
-     "position": "DF",
+     "position": "LV",
      "born": "2007-04-03"
     },
     {
      "api_id": "34272528",
      "name": "Aarón Martín",
-     "position": "DF",
+     "position": "LV",
      "born": "1997-04-22"
     },
     {
      "api_id": "34346421",
      "name": "Simon Eriksson",
-     "position": "GK",
+     "position": "TW",
      "born": "2006-04-24"
     },
     {
      "api_id": "34348910",
      "name": "Yassir Zabiri",
-     "position": "FW",
+     "position": "RF",
      "born": "2005-02-23"
     },
     {
      "api_id": "34420121",
      "name": "Pablo García",
-     "position": "FW",
+     "position": "RF",
      "born": "2006-06-13"
     },
     {
      "api_id": "34434369",
      "name": "Pedro Felipe",
-     "position": "DF",
+     "position": "IV",
      "born": "2004-05-23"
     },
     {
      "api_id": "34438597",
      "name": "Iker Luque",
-     "position": "FW",
+     "position": "ST",
      "born": "2005-06-05"
     }
    ]
@@ -639,157 +639,157 @@
     {
      "api_id": "34149296",
      "name": "Aymeric Laporte",
-     "position": "DF",
+     "position": "IV",
      "born": "1994-05-27"
     },
     {
      "api_id": "34149326",
      "name": "Iñaki Williams",
-     "position": "FW",
+     "position": "RF",
      "born": "1994-06-15"
     },
     {
      "api_id": "34149699",
      "name": "Yuri Berchiche",
-     "position": "DF",
+     "position": "LV",
      "born": "1990-02-10"
     },
     {
      "api_id": "34161369",
      "name": "Yeray Álvarez",
-     "position": "DF",
+     "position": "IV",
      "born": "1995-01-24"
     },
     {
      "api_id": "34164381",
      "name": "Álex Berenguer",
-     "position": "MF",
+     "position": "OM",
      "born": "1995-07-04"
     },
     {
      "api_id": "34169616",
      "name": "Unai Simón",
-     "position": "GK",
+     "position": "TW",
      "born": "1997-06-11"
     },
     {
      "api_id": "34169621",
      "name": "Gorka Guruzeta",
-     "position": "FW",
+     "position": "ST",
      "born": "1996-09-12"
     },
     {
      "api_id": "34170175",
      "name": "Oihan Sancet",
-     "position": "MF",
+     "position": "OM",
      "born": "2000-04-25"
     },
     {
      "api_id": "34175190",
      "name": "Dani Vivian",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-07-05"
     },
     {
      "api_id": "34175299",
      "name": "Iñigo Ruiz de Galarreta",
-     "position": "MF",
+     "position": "OM",
      "born": "1993-08-06"
     },
     {
      "api_id": "34179705",
      "name": "Nico Williams",
-     "position": "FW",
+     "position": "RF",
      "born": "2002-07-12"
     },
     {
      "api_id": "34193011",
      "name": "Aitor Paredes",
-     "position": "DF",
+     "position": "IV",
      "born": "2000-04-29"
     },
     {
      "api_id": "34193650",
      "name": "Robert Navarro",
-     "position": "MF",
+     "position": "OM",
      "born": "2002-04-12"
     },
     {
      "api_id": "34193684",
      "name": "Jesús Areso",
-     "position": "DF",
+     "position": "RV",
      "born": "1999-07-02"
     },
     {
      "api_id": "34194452",
      "name": "Nico Serrano",
-     "position": "FW",
+     "position": "LF",
      "born": "2003-03-05"
     },
     {
      "api_id": "34200579",
      "name": "Álvaro Djaló",
-     "position": "FW",
+     "position": "LF",
      "born": "1999-08-16"
     },
     {
      "api_id": "34216907",
      "name": "Beñat Prados",
-     "position": "MF",
+     "position": "OM",
      "born": "2001-02-08"
     },
     {
      "api_id": "34231294",
      "name": "Mikel Jauregizar",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-11-13"
     },
     {
      "api_id": "34246494",
      "name": "Álex Padilla",
-     "position": "GK",
+     "position": "TW",
      "born": "2003-09-01"
     },
     {
      "api_id": "34246495",
      "name": "Hugo Rincón",
-     "position": "DF",
+     "position": "RV",
      "born": "2003-01-27"
     },
     {
      "api_id": "34246496",
      "name": "Unai Egiluz",
-     "position": "DF",
+     "position": "IV",
      "born": "2002-03-19"
     },
     {
      "api_id": "34248608",
      "name": "Beñat Gerenabarrena",
-     "position": "MF",
+     "position": "DM",
      "born": "2003-03-29"
     },
     {
      "api_id": "34250588",
      "name": "Peio Canales",
-     "position": "MF",
+     "position": "OM",
      "born": "2005-01-17"
     },
     {
      "api_id": "34251161",
      "name": "Johaneko Louis-Jean",
-     "position": "DF",
+     "position": "RV",
      "born": "2004-06-28"
     },
     {
      "api_id": "34251164",
      "name": "Alejandro Rego",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-06-11"
     },
     {
      "api_id": "34251210",
      "name": "Maroan Sannadi",
-     "position": "FW",
+     "position": "ST",
      "born": "2001-02-01"
     }
    ]
@@ -801,157 +801,157 @@
     {
      "api_id": "34149325",
      "name": "Unai Lopez",
-     "position": "MF",
+     "position": "DM",
      "born": "1995-10-30"
     },
     {
      "api_id": "34149499",
      "name": "Alvaro Garcia",
-     "position": "FW",
+     "position": "LF",
      "born": "1992-10-27"
     },
     {
      "api_id": "34160935",
      "name": "Florian Lejeune",
-     "position": "DF",
+     "position": "IV",
      "born": "1991-05-20"
     },
     {
      "api_id": "34164257",
      "name": "Emil Audero",
-     "position": "GK",
+     "position": "TW",
      "born": "1997-01-18"
     },
     {
      "api_id": "34169015",
      "name": "Luiz Felipe",
-     "position": "DF",
+     "position": "IV",
      "born": "1997-03-22"
     },
     {
      "api_id": "34169565",
      "name": "Marash Kumbulla",
-     "position": "DF",
+     "position": "IV",
      "born": "2000-02-08"
     },
     {
      "api_id": "34170209",
      "name": "Adrià Pedrosa",
-     "position": "DF",
+     "position": "LV",
      "born": "1998-05-13"
     },
     {
      "api_id": "34173127",
      "name": "Jorge de Frutos",
-     "position": "FW",
+     "position": "RF",
      "born": "1997-02-20"
     },
     {
      "api_id": "34174098",
      "name": "Dani Cárdenas",
-     "position": "GK",
+     "position": "TW",
      "born": "1997-03-28"
     },
     {
      "api_id": "34174210",
      "name": "Andrei Rațiu",
-     "position": "DF",
+     "position": "RV",
      "born": "1998-06-20"
     },
     {
      "api_id": "34175103",
      "name": "Pedro Díaz",
-     "position": "MF",
+     "position": "OM",
      "born": "1998-06-05"
     },
     {
      "api_id": "34175163",
      "name": "Isi Palazón",
-     "position": "FW",
+     "position": "RF",
      "born": "1994-12-27"
     },
     {
      "api_id": "34175165",
      "name": "Óscar Valentín",
-     "position": "MF",
+     "position": "OM",
      "born": "1994-08-20"
     },
     {
      "api_id": "34175177",
      "name": "Randy Nteka",
-     "position": "MF",
+     "position": "OM",
      "born": "1997-12-06"
     },
     {
      "api_id": "34175263",
      "name": "Iván Balliu",
-     "position": "DF",
+     "position": "IV",
      "born": "1992-01-01"
     },
     {
      "api_id": "34179143",
      "name": "Giorgi Tsitaishvili",
-     "position": "FW",
+     "position": "LF",
      "born": "2000-11-18"
     },
     {
      "api_id": "34192338",
      "name": "Pathé Ciss",
-     "position": "MF",
+     "position": "DM",
      "born": "1994-03-16"
     },
     {
      "api_id": "34194253",
      "name": "Mujaid Sadick",
-     "position": "DF",
+     "position": "IV",
      "born": "2000-03-14"
     },
     {
      "api_id": "34200183",
      "name": "Sergio Camello",
-     "position": "FW",
+     "position": "ST",
      "born": "2001-02-10"
     },
     {
      "api_id": "34200392",
      "name": "Fran Pérez",
-     "position": "FW",
+     "position": "LF",
      "born": "2002-09-09"
     },
     {
      "api_id": "34219668",
      "name": "Alemão",
-     "position": "FW",
+     "position": "ST",
      "born": "1998-04-01"
     },
     {
      "api_id": "34219809",
      "name": "Pelayo Fernández",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-04-29"
     },
     {
      "api_id": "34227633",
      "name": "Augusto Batalla",
-     "position": "GK",
+     "position": "TW",
      "born": "1996-04-30"
     },
     {
      "api_id": "34258160",
      "name": "Jozhua Vertrouwd",
-     "position": "DF",
+     "position": "LV",
      "born": "2004-08-21"
     },
     {
      "api_id": "34279686",
      "name": "Rayane Belaid",
-     "position": "FW",
+     "position": "LF",
      "born": "2005-11-02"
     },
     {
      "api_id": "34438264",
      "name": "Gnangoro Bouare",
-     "position": "MF",
+     "position": "OM",
      "born": "2004-06-13"
     }
    ]
@@ -963,151 +963,151 @@
     {
      "api_id": "34146345",
      "name": "Marcos Llorente",
-     "position": "MF",
+     "position": "DM",
      "born": "1995-01-30"
     },
     {
      "api_id": "34159222",
      "name": "Jan Oblak",
-     "position": "GK",
+     "position": "TW",
      "born": "1993-01-07"
     },
     {
      "api_id": "34159230",
      "name": "Koke",
-     "position": "MF",
+     "position": "DM",
      "born": "1992-01-08"
     },
     {
      "api_id": "34160527",
      "name": "Álex Grimaldo",
-     "position": "DF",
+     "position": "LV",
      "born": "1995-09-20"
     },
     {
      "api_id": "34161149",
      "name": "Ademola Lookman",
-     "position": "FW",
+     "position": "ST",
      "born": "1997-10-20"
     },
     {
      "api_id": "34164243",
      "name": "Cristian Romero",
-     "position": "DF",
+     "position": "IV",
      "born": "1998-04-27"
     },
     {
      "api_id": "34164503",
      "name": "Dávid Hancko",
-     "position": "DF",
+     "position": "IV",
      "born": "1997-12-13"
     },
     {
      "api_id": "34164510",
      "name": "Juan Musso",
-     "position": "GK",
+     "position": "TW",
      "born": "1994-05-06"
     },
     {
      "api_id": "34170310",
      "name": "Robin Le Normand",
-     "position": "DF",
+     "position": "IV",
      "born": "1996-11-11"
     },
     {
      "api_id": "34170313",
      "name": "Kang-in Lee",
-     "position": "MF",
+     "position": "OM",
      "born": "2001-02-19"
     },
     {
      "api_id": "34172150",
      "name": "Jonathan David",
-     "position": "FW",
+     "position": "ST",
      "born": "2000-01-04"
     },
     {
      "api_id": "34172286",
      "name": "Alexander Sørloth",
-     "position": "FW",
+     "position": "ST",
      "born": "1995-12-05"
     },
     {
      "api_id": "34174104",
      "name": "Álex Baena",
-     "position": "MF",
+     "position": "LM",
      "born": "2001-07-20"
     },
     {
      "api_id": "34174250",
      "name": "Julián Álvarez",
-     "position": "FW",
+     "position": "ST",
      "born": "2000-01-31"
     },
     {
      "api_id": "34175529",
      "name": "Morten Hjulmand",
-     "position": "MF",
+     "position": "DM",
      "born": "1999-06-25"
     },
     {
      "api_id": "34194791",
      "name": "Johnny Cardoso",
-     "position": "MF",
+     "position": "DM",
      "born": "2001-09-20"
     },
     {
      "api_id": "34195287",
      "name": "Marc Pubill",
-     "position": "DF",
+     "position": "RV",
      "born": "2003-06-20"
     },
     {
      "api_id": "34196589",
      "name": "Obed Vargas",
-     "position": "MF",
+     "position": "DM",
      "born": "2005-08-05"
     },
     {
      "api_id": "34202036",
      "name": "Pablo Barrios",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-06-15"
     },
     {
      "api_id": "34228685",
      "name": "Giuliano Simeone",
-     "position": "FW",
+     "position": "ST",
      "born": "2002-12-18"
     },
     {
      "api_id": "34258153",
      "name": "Arnau Ortiz",
-     "position": "MF",
+     "position": "LM",
      "born": "2001-10-29"
     },
     {
      "api_id": "34258253",
      "name": "Rodrigo Mendoza",
-     "position": "MF",
+     "position": "OM",
      "born": "2005-03-15"
     },
     {
      "api_id": "34437106",
      "name": "Jorge Domínguez",
-     "position": "DF",
+     "position": "IV",
      "born": "2009-12-21"
     },
     {
      "api_id": "34437631",
      "name": "Dani Martínez",
-     "position": "DF",
+     "position": "IV",
      "born": "2004-05-05"
     },
     {
      "api_id": "34440714",
      "name": "Salvi Esquivel",
-     "position": "GK",
+     "position": "TW",
      "born": "2005-09-30"
     }
    ]
@@ -1119,151 +1119,151 @@
     {
      "api_id": "34146344",
      "name": "Lucas Torró",
-     "position": "MF",
+     "position": "DM",
      "born": "1994-07-19"
     },
     {
      "api_id": "34149541",
      "name": "Ruben Garcia",
-     "position": "FW",
+     "position": "LF",
      "born": "1993-07-14"
     },
     {
      "api_id": "34149744",
      "name": "Aitor Fernandez",
-     "position": "GK",
+     "position": "TW",
      "born": "1991-05-03"
     },
     {
      "api_id": "34163367",
      "name": "Moi Gómez",
-     "position": "FW",
+     "position": "LF",
      "born": "1994-06-23"
     },
     {
      "api_id": "34166998",
      "name": "Romain Del Castillo",
-     "position": "MF",
+     "position": "OM",
      "born": "1996-03-29"
     },
     {
      "api_id": "34167652",
      "name": "Ante Budimir",
-     "position": "FW",
+     "position": "ST",
      "born": "1991-07-22"
     },
     {
      "api_id": "34168109",
      "name": "Diego Rico",
-     "position": "DF",
+     "position": "LV",
      "born": "1993-02-23"
     },
     {
      "api_id": "34170280",
      "name": "Sergio Herrera",
-     "position": "GK",
+     "position": "TW",
      "born": "1993-06-05"
     },
     {
      "api_id": "34170290",
      "name": "Kike Barja",
-     "position": "FW",
+     "position": "RF",
      "born": "1997-04-01"
     },
     {
      "api_id": "34170295",
      "name": "Jon Moncayola",
-     "position": "MF",
+     "position": "DM",
      "born": "1998-05-13"
     },
     {
      "api_id": "34175161",
      "name": "Alejandro Catena",
-     "position": "DF",
+     "position": "IV",
      "born": "1994-10-28"
     },
     {
      "api_id": "34177644",
      "name": "Valentin Rosier",
-     "position": "DF",
+     "position": "RV",
      "born": "1996-08-19"
     },
     {
      "api_id": "34193556",
      "name": "Raul Moro",
-     "position": "FW",
+     "position": "ST",
      "born": "2002-12-05"
     },
     {
      "api_id": "34200178",
      "name": "Aimar Oroz",
-     "position": "FW",
+     "position": "ST",
      "born": "2001-11-27"
     },
     {
      "api_id": "34216701",
      "name": "Jorge Herrando",
-     "position": "DF",
+     "position": "IV",
      "born": "2001-02-28"
     },
     {
      "api_id": "34216909",
      "name": "Raúl García",
-     "position": "FW",
+     "position": "ST",
      "born": "2000-11-03"
     },
     {
      "api_id": "34216960",
      "name": "Flavien Enzo Boyomo",
-     "position": "DF",
+     "position": "IV",
      "born": "2001-10-07"
     },
     {
      "api_id": "34216971",
      "name": "Jonathan Dubasin",
-     "position": "FW",
+     "position": "LF",
      "born": "2000-02-02"
     },
     {
      "api_id": "34217552",
      "name": "Iker Muñoz",
-     "position": "MF",
+     "position": "DM",
      "born": "2002-11-05"
     },
     {
      "api_id": "34247075",
      "name": "Abel Bretones",
-     "position": "DF",
+     "position": "LV",
      "born": "2000-08-21"
     },
     {
      "api_id": "34251352",
      "name": "Mauro Echegoyen Berrozpe",
-     "position": "MF",
+     "position": "DM",
      "born": "2005-03-03"
     },
     {
      "api_id": "34251355",
      "name": "Asier Osambela",
-     "position": "MF",
+     "position": "OM",
      "born": "2004-10-30"
     },
     {
      "api_id": "34251358",
      "name": "Iñigo Arguibide",
-     "position": "FW",
+     "position": "RF",
      "born": "2005-04-19"
     },
     {
      "api_id": "34280184",
      "name": "Rockson Yeboah",
-     "position": "DF",
+     "position": "IV",
      "born": "2004-08-02"
     },
     {
      "api_id": "34438595",
      "name": "Unai Santos",
-     "position": "DF",
+     "position": "IV",
      "born": "2005-11-03"
     }
    ]
@@ -1275,169 +1275,169 @@
     {
      "api_id": "34146297",
      "name": "Daniel Carvajal",
-     "position": "DF",
+     "position": "RV",
      "born": "1992-01-11"
     },
     {
      "api_id": "34146436",
      "name": "Johan Mojica",
-     "position": "DF",
+     "position": "LV",
      "born": "1992-08-21"
     },
     {
      "api_id": "34149589",
      "name": "Juanmi",
-     "position": "FW",
+     "position": "LF",
      "born": "1993-05-20"
     },
     {
      "api_id": "34149663",
      "name": "David Soria",
-     "position": "GK",
+     "position": "TW",
      "born": "1993-04-04"
     },
     {
      "api_id": "34158559",
      "name": "Enes Unal",
-     "position": "FW",
+     "position": "ST",
      "born": "1997-05-10"
     },
     {
      "api_id": "34161354",
      "name": "Borja Mayoral",
-     "position": "FW",
+     "position": "ST",
      "born": "1997-04-05"
     },
     {
      "api_id": "34161398",
      "name": "Kiko Femenía",
-     "position": "DF",
+     "position": "RV",
      "born": "1991-02-02"
     },
     {
      "api_id": "34163453",
      "name": "Djené",
-     "position": "DF",
+     "position": "IV",
      "born": "1991-12-31"
     },
     {
      "api_id": "34170300",
      "name": "Nemanja Gudelj",
-     "position": "DF",
+     "position": "IV",
      "born": "1991-11-16"
     },
     {
      "api_id": "34173111",
      "name": "Orel Mangala",
-     "position": "MF",
+     "position": "DM",
      "born": "1998-03-18"
     },
     {
      "api_id": "34175221",
      "name": "Francho Serrano",
-     "position": "MF",
+     "position": "DM",
      "born": "2001-10-17"
     },
     {
      "api_id": "34192684",
      "name": "Abdel Abqar",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-03-10"
     },
     {
      "api_id": "34196434",
      "name": "Martín Satriano",
-     "position": "FW",
+     "position": "ST",
      "born": "2001-02-20"
     },
     {
      "api_id": "34199916",
      "name": "Ramon Terrats",
-     "position": "MF",
+     "position": "OM",
      "born": "2000-10-18"
     },
     {
      "api_id": "34215744",
      "name": "Mario Martín",
-     "position": "MF",
+     "position": "DM",
      "born": "2004-03-05"
     },
     {
      "api_id": "34218691",
      "name": "Zaid Romero",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-12-15"
     },
     {
      "api_id": "34221735",
      "name": "Saba Sazonov",
-     "position": "DF",
+     "position": "IV",
      "born": "2002-02-01"
     },
     {
      "api_id": "34237803",
      "name": "Jiří Letáček",
-     "position": "GK",
+     "position": "TW",
      "born": "1999-01-09"
     },
     {
      "api_id": "34238606",
      "name": "Sebastián Boselli",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-12-04"
     },
     {
      "api_id": "34240686",
      "name": "Alberto Risco",
-     "position": "MF",
+     "position": "OM",
      "born": "2005-08-30"
     },
     {
      "api_id": "34251202",
      "name": "Jesús Martínez",
-     "position": "MF",
+     "position": "DM",
      "born": "2004-02-08"
     },
     {
      "api_id": "34258375",
      "name": "Andrés García",
-     "position": "DF",
+     "position": "RV",
      "born": "2003-02-07"
     },
     {
      "api_id": "34258974",
      "name": "Iván Azón",
-     "position": "FW",
+     "position": "ST",
      "born": "2002-12-24"
     },
     {
      "api_id": "34280151",
      "name": "Christantus Uche",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-05-19"
     },
     {
      "api_id": "34303173",
      "name": "Jean Valou",
-     "position": "DF",
+     "position": "IV",
      "born": "2005-12-22"
     },
     {
      "api_id": "34421280",
      "name": "Diego Ferrer Martínez",
-     "position": "GK",
+     "position": "TW",
      "born": "2007-04-17"
     },
     {
      "api_id": "34421281",
      "name": "Joselu Pérez",
-     "position": "FW",
+     "position": "ST",
      "born": "2004-03-12"
     },
     {
      "api_id": "34434407",
      "name": "Davinchi",
-     "position": "DF",
+     "position": "IV",
      "born": "2007-10-16"
     }
    ]
@@ -1449,139 +1449,139 @@
     {
      "api_id": "34152909",
      "name": "Aïssa Mandi",
-     "position": "DF",
+     "position": "IV",
      "born": "1991-10-22"
     },
     {
      "api_id": "34155140",
      "name": "Jeremy Toljan",
-     "position": "DF",
+     "position": "IV",
      "born": "1994-08-08"
     },
     {
      "api_id": "34172691",
      "name": "Mathew Ryan",
-     "position": "GK",
+     "position": "TW",
      "born": "1982-04-08"
     },
     {
      "api_id": "34172760",
      "name": "Manu Sánchez",
-     "position": "DF",
+     "position": "LV",
      "born": "2000-08-24"
     },
     {
      "api_id": "34175310",
      "name": "Víctor García",
-     "position": "DF",
+     "position": "RV",
      "born": "1997-01-01"
     },
     {
      "api_id": "34195771",
      "name": "Iván Romero",
-     "position": "FW",
+     "position": "ST",
      "born": "2001-04-10"
     },
     {
      "api_id": "34215662",
      "name": "Jon Ander Olasagasti",
-     "position": "MF",
+     "position": "DM",
      "born": "2000-08-16"
     },
     {
      "api_id": "34216881",
      "name": "Roger Brugué",
-     "position": "FW",
+     "position": "LF",
      "born": "1996-11-04"
     },
     {
      "api_id": "34216908",
      "name": "Oriol Rey",
-     "position": "MF",
+     "position": "DM",
      "born": "1998-02-25"
     },
     {
      "api_id": "34216924",
      "name": "Adrián de la Fuente",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-02-26"
     },
     {
      "api_id": "34220120",
      "name": "Hugo Sotelo",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-12-19"
     },
     {
      "api_id": "34221766",
      "name": "Petar Ratkov",
-     "position": "FW",
+     "position": "ST",
      "born": "2003-08-18"
     },
     {
      "api_id": "34231204",
      "name": "Enzo Bardeli",
-     "position": "MF",
+     "position": "DM",
      "born": "2001-04-11"
     },
     {
      "api_id": "34236962",
      "name": "Thiago Fernández",
-     "position": "MF",
+     "position": "DM",
      "born": "2004-04-03"
     },
     {
      "api_id": "34258089",
      "name": "Etta Eyong",
-     "position": "FW",
+     "position": "ST",
      "born": "2003-10-14"
     },
     {
      "api_id": "34258132",
      "name": "Pablo Cuñat",
-     "position": "GK",
+     "position": "TW",
      "born": "2002-04-28"
     },
     {
      "api_id": "34258373",
      "name": "Jorge Cabello",
-     "position": "DF",
+     "position": "IV",
      "born": "2004-04-25"
     },
     {
      "api_id": "34258385",
      "name": "Paco Cortés",
-     "position": "FW",
+     "position": "LF",
      "born": "2007-08-11"
     },
     {
      "api_id": "34303450",
      "name": "Axel Tape",
-     "position": "DF",
+     "position": "IV",
      "born": "2007-08-10"
     },
     {
      "api_id": "34419656",
      "name": "Ifeanyi Ndukwe",
-     "position": "DF",
+     "position": "IV",
      "born": "2008-03-03"
     },
     {
      "api_id": "34420875",
      "name": "Daniel Requena Sánchez",
-     "position": "MF",
+     "position": "DM",
      "born": "2004-02-12"
     },
     {
      "api_id": "34437486",
      "name": "Nacho Pérez",
-     "position": "DF",
+     "position": "IV",
      "born": "2008-08-29"
     },
     {
      "api_id": "34438948",
      "name": "Yanis Musuayi",
-     "position": "FW",
+     "position": "ST",
      "born": "2007-06-26"
     }
    ]
@@ -1593,163 +1593,163 @@
     {
      "api_id": "34147714",
      "name": "Kike Garcia",
-     "position": "FW",
+     "position": "ST",
      "born": "1989-11-25"
     },
     {
      "api_id": "34161374",
      "name": "Unai Núñez",
-     "position": "DF",
+     "position": "IV",
      "born": "1997-01-30"
     },
     {
      "api_id": "34163454",
      "name": "Leandro Cabrera",
-     "position": "DF",
+     "position": "IV",
      "born": "1991-07-17"
     },
     {
      "api_id": "34170195",
      "name": "Marko Dmitrović",
-     "position": "GK",
+     "position": "TW",
      "born": "1992-01-24"
     },
     {
      "api_id": "34170199",
      "name": "Edu Expósito",
-     "position": "MF",
+     "position": "OM",
      "born": "1996-08-01"
     },
     {
      "api_id": "34170216",
      "name": "Pol Lozano",
-     "position": "MF",
+     "position": "OM",
      "born": "1999-10-06"
     },
     {
      "api_id": "34170307",
      "name": "Andoni Gorosabel",
-     "position": "DF",
+     "position": "RV",
      "born": "1996-08-04"
     },
     {
      "api_id": "34172842",
      "name": "Pere Milla",
-     "position": "FW",
+     "position": "LF",
      "born": "1992-09-23"
     },
     {
      "api_id": "34174076",
      "name": "Tyrhys Dolan",
-     "position": "FW",
+     "position": "RF",
      "born": "2001-12-28"
     },
     {
      "api_id": "34179085",
      "name": "Urko González de Zárate",
-     "position": "MF",
+     "position": "DM",
      "born": "2001-03-20"
     },
     {
      "api_id": "34192622",
      "name": "Javi Puado",
-     "position": "FW",
+     "position": "LF",
      "born": "1998-05-25"
     },
     {
      "api_id": "34200255",
      "name": "Clemens Riedel",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-07-19"
     },
     {
      "api_id": "34200463",
      "name": "Omar El Hilali",
-     "position": "DF",
+     "position": "RV",
      "born": "2003-09-03"
     },
     {
      "api_id": "34216593",
      "name": "Quilindschy Hartman",
-     "position": "DF",
+     "position": "LV",
      "born": "2001-11-14"
     },
     {
      "api_id": "34220162",
      "name": "Bryan Zaragoza",
-     "position": "FW",
+     "position": "LF",
      "born": "2001-04-25"
     },
     {
      "api_id": "34222539",
      "name": "Gabriel Moscardo",
-     "position": "MF",
+     "position": "DM",
      "born": "2005-09-28"
     },
     {
      "api_id": "34233358",
      "name": "Vanja Drkušić",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-10-30"
     },
     {
      "api_id": "34236853",
      "name": "Roberto Fernández",
-     "position": "FW",
+     "position": "ST",
      "born": "2002-07-03"
     },
     {
      "api_id": "34243869",
      "name": "Jofre Carreras",
-     "position": "FW",
+     "position": "RF",
      "born": "2001-06-17"
     },
     {
      "api_id": "34258170",
      "name": "Álex Calatrava",
-     "position": "MF",
+     "position": "OM",
      "born": "2000-06-22"
     },
     {
      "api_id": "34258328",
      "name": "Javi Hernández",
-     "position": "MF",
+     "position": "OM",
      "born": "2004-01-30"
     },
     {
      "api_id": "34277788",
      "name": "Ángel Fortuño",
-     "position": "GK",
+     "position": "TW",
      "born": "2001-10-05"
     },
     {
      "api_id": "34299693",
      "name": "Rafel Bauzà",
-     "position": "MF",
+     "position": "DM",
      "born": "2005-01-30"
     },
     {
      "api_id": "34434059",
      "name": "Marcos Fernández",
-     "position": "FW",
+     "position": "ST",
      "born": "2003-05-17"
     },
     {
      "api_id": "34434061",
      "name": "Roger Hinojo Estrada",
-     "position": "DF",
+     "position": "IV",
      "born": "2005-02-21"
     },
     {
      "api_id": "34438580",
      "name": "José Ángel López",
-     "position": "DF",
+     "position": "RV",
      "born": "2006-03-24"
     },
     {
      "api_id": "34438587",
      "name": "Llorenç Serred Martínez",
-     "position": "GK",
+     "position": "TW",
      "born": "2005-09-04"
     }
    ]
@@ -1761,151 +1761,151 @@
     {
      "api_id": "34155208",
      "name": "Odisseas Vlachodimos",
-     "position": "GK",
+     "position": "TW",
      "born": "1994-04-26"
     },
     {
      "api_id": "34161393",
      "name": "Jon Guridi",
-     "position": "MF",
+     "position": "OM",
      "born": "1995-02-28"
     },
     {
      "api_id": "34169122",
      "name": "Rubén Vargas",
-     "position": "FW",
+     "position": "LF",
      "born": "1998-08-05"
     },
     {
      "api_id": "34169454",
      "name": "Lucien Agoumé",
-     "position": "MF",
+     "position": "DM",
      "born": "2002-02-02"
     },
     {
      "api_id": "34169673",
      "name": "Youssouf Fofana",
-     "position": "MF",
+     "position": "DM",
      "born": "1999-01-10"
     },
     {
      "api_id": "34170550",
      "name": "Chidera Ejuke",
-     "position": "FW",
+     "position": "LF",
      "born": "1998-01-02"
     },
     {
      "api_id": "34174253",
      "name": "Alfon",
-     "position": "FW",
+     "position": "LF",
      "born": "1999-05-04"
     },
     {
      "api_id": "34191636",
      "name": "Fábio Cardoso",
-     "position": "DF",
+     "position": "IV",
      "born": "1994-04-19"
     },
     {
      "api_id": "34192852",
      "name": "Marcão",
-     "position": "DF",
+     "position": "IV",
      "born": "1996-06-05"
     },
     {
      "api_id": "34194190",
      "name": "Juan Iglesias",
-     "position": "DF",
+     "position": "RV",
      "born": "1998-07-03"
     },
     {
      "api_id": "34196995",
      "name": "Gabriel Suazo",
-     "position": "DF",
+     "position": "LV",
      "born": "1997-08-09"
     },
     {
      "api_id": "34200487",
      "name": "José Ángel Carmona",
-     "position": "DF",
+     "position": "RV",
      "born": "2002-01-29"
     },
     {
      "api_id": "34200557",
      "name": "Kike Salas",
-     "position": "DF",
+     "position": "IV",
      "born": "2002-04-23"
     },
     {
      "api_id": "34219246",
      "name": "Manu Bueno",
-     "position": "MF",
+     "position": "DM",
      "born": "2004-07-27"
     },
     {
      "api_id": "34220024",
      "name": "Arouna Sangante",
-     "position": "DF",
+     "position": "IV",
      "born": "2002-04-12"
     },
     {
      "api_id": "34220609",
      "name": "Lucas Stassin",
-     "position": "FW",
+     "position": "ST",
      "born": "2004-11-29"
     },
     {
      "api_id": "34222461",
      "name": "Félix Correia",
-     "position": "FW",
+     "position": "ST",
      "born": "2001-01-22"
     },
     {
      "api_id": "34228118",
      "name": "Isaac Romero",
-     "position": "FW",
+     "position": "ST",
      "born": "2000-05-18"
     },
     {
      "api_id": "34230390",
      "name": "Giorgi Kochorashvili",
-     "position": "MF",
+     "position": "OM",
      "born": "1999-06-29"
     },
     {
      "api_id": "34247643",
      "name": "Peque",
-     "position": "FW",
+     "position": "ST",
      "born": "2002-10-04"
     },
     {
      "api_id": "34258587",
      "name": "Fran González",
-     "position": "GK",
+     "position": "TW",
      "born": "2005-06-24"
     },
     {
      "api_id": "34301019",
      "name": "Julio Díaz",
-     "position": "DF",
+     "position": "LV",
      "born": "2005-01-10"
     },
     {
      "api_id": "34346400",
      "name": "Robert Ure",
-     "position": "FW",
+     "position": "ST",
      "born": "2004-02-26"
     },
     {
      "api_id": "34433003",
      "name": "Andrés Castrín",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-05-26"
     },
     {
      "api_id": "34438259",
      "name": "Miguel Sierra",
-     "position": "FW",
+     "position": "RF",
      "born": "2004-07-14"
     }
    ]
@@ -1917,169 +1917,169 @@
     {
      "api_id": "34161411",
      "name": "Einar Galilea",
-     "position": "DF",
+     "position": "IV",
      "born": "1994-05-22"
     },
     {
      "api_id": "34163832",
      "name": "Fernando Calero",
-     "position": "DF",
+     "position": "IV",
      "born": "1995-09-14"
     },
     {
      "api_id": "34173765",
      "name": "Jens Cajuste",
-     "position": "MF",
+     "position": "OM",
      "born": "1999-08-10"
     },
     {
      "api_id": "34175191",
      "name": "Juan Berrocal",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-02-05"
     },
     {
      "api_id": "34175239",
      "name": "Pablo Martínez",
-     "position": "MF",
+     "position": "OM",
      "born": "1998-02-22"
     },
     {
      "api_id": "34175256",
      "name": "Joaquín Muñoz",
-     "position": "FW",
+     "position": "RF",
      "born": "1999-03-10"
     },
     {
      "api_id": "34175257",
      "name": "Ramón Enríquez",
-     "position": "MF",
+     "position": "OM",
      "born": "2001-04-19"
     },
     {
      "api_id": "34192556",
      "name": "Julen Lobete",
-     "position": "FW",
+     "position": "LF",
      "born": "2000-09-18"
     },
     {
      "api_id": "34195200",
      "name": "Álex Pastor",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-10-01"
     },
     {
      "api_id": "34202071",
      "name": "Juan Cruz",
-     "position": "MF",
+     "position": "OM",
      "born": "2000-04-25"
     },
     {
      "api_id": "34216906",
      "name": "José Salinas",
-     "position": "DF",
+     "position": "LV",
      "born": "2000-09-30"
     },
     {
      "api_id": "34219495",
      "name": "Carlos Dotor",
-     "position": "MF",
+     "position": "DM",
      "born": "2001-03-15"
     },
     {
      "api_id": "34236846",
      "name": "Diego Murillo",
-     "position": "DF",
+     "position": "IV",
      "born": "2001-03-14"
     },
     {
      "api_id": "34236847",
      "name": "Aarón Ochoa",
-     "position": "MF",
+     "position": "OM",
      "born": "2007-04-18"
     },
     {
      "api_id": "34236849",
      "name": "Carlos López",
-     "position": "GK",
+     "position": "TW",
      "born": "2004-11-13"
     },
     {
      "api_id": "34246422",
      "name": "Adrián Niño",
-     "position": "FW",
+     "position": "ST",
      "born": "2004-06-19"
     },
     {
      "api_id": "34252662",
      "name": "Adam Aznou",
-     "position": "DF",
+     "position": "IV",
      "born": "2006-06-02"
     },
     {
      "api_id": "34258786",
      "name": "Izan Merino",
-     "position": "MF",
+     "position": "DM",
      "born": "2006-04-15"
     },
     {
      "api_id": "34258787",
      "name": "Alfonso Herrero",
-     "position": "GK",
+     "position": "TW",
      "born": "1994-04-21"
     },
     {
      "api_id": "34258789",
      "name": "Carlos Puga",
-     "position": "DF",
+     "position": "RV",
      "born": "2000-11-26"
     },
     {
      "api_id": "34258790",
      "name": "Dani Lorenzo",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-04-05"
     },
     {
      "api_id": "34258791",
      "name": "David Larrubia",
-     "position": "FW",
+     "position": "RF",
      "born": "2002-04-20"
     },
     {
      "api_id": "34258792",
      "name": "Haitam Abaida",
-     "position": "FW",
+     "position": "RF",
      "born": "2002-06-01"
     },
     {
      "api_id": "34258795",
      "name": "Chupe",
-     "position": "FW",
+     "position": "ST",
      "born": "2004-08-24"
     },
     {
      "api_id": "34258796",
      "name": "Ángel Recio",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-01-05"
     },
     {
      "api_id": "34258798",
      "name": "Rafita",
-     "position": "DF",
+     "position": "RV",
      "born": "2004-11-09"
     },
     {
      "api_id": "34258801",
      "name": "Rafa Rodríguez",
-     "position": "MF",
+     "position": "DM",
      "born": "2003-07-10"
     },
     {
      "api_id": "34258840",
      "name": "Eneko Jauregi",
-     "position": "FW",
+     "position": "ST",
      "born": "1996-07-13"
     }
    ]
@@ -2091,187 +2091,187 @@
     {
      "api_id": "34145514",
      "name": "Thibaut Courtois",
-     "position": "GK",
+     "position": "TW",
      "born": "1992-05-11"
     },
     {
      "api_id": "34152742",
      "name": "Bernardo Silva",
-     "position": "MF",
+     "position": "OM",
      "born": "1994-08-10"
     },
     {
      "api_id": "34155217",
      "name": "Antonio Rüdiger",
-     "position": "DF",
+     "position": "IV",
      "born": "1993-03-03"
     },
     {
      "api_id": "34161324",
      "name": "Vinícius Júnior",
-     "position": "FW",
+     "position": "LF",
      "born": "2000-07-12"
     },
     {
      "api_id": "34161593",
      "name": "Trent Alexander-Arnold",
-     "position": "DF",
+     "position": "RV",
      "born": "1998-10-07"
     },
     {
      "api_id": "34161602",
      "name": "Brahim Díaz",
-     "position": "FW",
+     "position": "RF",
      "born": "1999-08-03"
     },
     {
      "api_id": "34162098",
      "name": "Kylian Mbappé",
-     "position": "FW",
+     "position": "ST",
      "born": "1998-12-20"
     },
     {
      "api_id": "34163438",
      "name": "Andriy Lunin",
-     "position": "GK",
+     "position": "TW",
      "born": "1999-02-11"
     },
     {
      "api_id": "34163535",
      "name": "Éder Militão",
-     "position": "DF",
+     "position": "IV",
      "born": "1998-01-18"
     },
     {
      "api_id": "34163674",
      "name": "Ferland Mendy",
-     "position": "DF",
+     "position": "LV",
      "born": "1995-06-08"
     },
     {
      "api_id": "34164103",
      "name": "Ibrahima Konaté",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-05-25"
     },
     {
      "api_id": "34164183",
      "name": "Denzel Dumfries",
-     "position": "DF",
+     "position": "RV",
      "born": "1996-04-18"
     },
     {
      "api_id": "34164200",
      "name": "Federico Valverde",
-     "position": "MF",
+     "position": "OM",
      "born": "1998-07-22"
     },
     {
      "api_id": "34167376",
      "name": "Rodrygo",
-     "position": "FW",
+     "position": "RF",
      "born": "2001-01-09"
     },
     {
      "api_id": "34168133",
      "name": "Aurélien Tchouaméni",
-     "position": "MF",
+     "position": "DM",
      "born": "2000-01-27"
     },
     {
      "api_id": "34170224",
      "name": "Marc Cucurella",
-     "position": "DF",
+     "position": "LV",
      "born": "1998-07-22"
     },
     {
      "api_id": "34171882",
      "name": "Jude Bellingham",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-06-29"
     },
     {
      "api_id": "34172275",
      "name": "Eduardo Camavinga",
-     "position": "MF",
+     "position": "DM",
      "born": "2002-11-10"
     },
     {
      "api_id": "34194505",
      "name": "Arda Güler",
-     "position": "MF",
+     "position": "OM",
      "born": "2005-02-25"
     },
     {
      "api_id": "34216135",
      "name": "Álvaro Carreras",
-     "position": "DF",
+     "position": "LV",
      "born": "2003-03-23"
     },
     {
      "api_id": "34219641",
      "name": "Endrick",
-     "position": "FW",
+     "position": "ST",
      "born": "2006-07-21"
     },
     {
      "api_id": "34227523",
      "name": "Dean Huijsen",
-     "position": "DF",
+     "position": "IV",
      "born": "2005-04-14"
     },
     {
      "api_id": "34247016",
      "name": "Raúl Asencio",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-02-13"
     },
     {
      "api_id": "34258379",
      "name": "Carlos Espí",
-     "position": "FW",
+     "position": "ST",
      "born": "2005-07-24"
     },
     {
      "api_id": "34279776",
      "name": "Sergio Mestre",
-     "position": "GK",
+     "position": "TW",
      "born": "2005-02-13"
     },
     {
      "api_id": "34291858",
      "name": "Mario Rivas",
-     "position": "DF",
+     "position": "IV",
      "born": "2007-03-16"
     },
     {
      "api_id": "34336277",
      "name": "Yan Diomande",
-     "position": "FW",
+     "position": "LF",
      "born": "2006-11-14"
     },
     {
      "api_id": "34420122",
      "name": "Thiago Pitarch",
-     "position": "MF",
+     "position": "OM",
      "born": "2007-08-03"
     },
     {
      "api_id": "34433807",
      "name": "Jorge Cestero",
-     "position": "MF",
+     "position": "OM",
      "born": "2006-03-24"
     },
     {
      "api_id": "34437038",
      "name": "Alexis Ciria",
-     "position": "FW",
+     "position": "LF",
      "born": "2008-01-04"
     },
     {
      "api_id": "34440424",
      "name": "Sergio Martínez",
-     "position": "MF",
+     "position": "DM",
      "born": "2007-05-15"
     }
    ]
@@ -2283,163 +2283,163 @@
     {
      "api_id": "34145396",
      "name": "Wojciech Szczesny",
-     "position": "GK",
+     "position": "TW",
      "born": "1990-04-18"
     },
     {
      "api_id": "34145493",
      "name": "Andreas Christensen",
-     "position": "DF",
+     "position": "IV",
      "born": "1996-04-10"
     },
     {
      "api_id": "34149735",
      "name": "João Cancelo",
-     "position": "DF",
+     "position": "LV",
      "born": "1994-05-27"
     },
     {
      "api_id": "34160962",
      "name": "Gabriel Jesus",
-     "position": "FW",
+     "position": "ST",
      "born": "1997-04-03"
     },
     {
      "api_id": "34163304",
      "name": "Raphinha",
-     "position": "FW",
+     "position": "ST",
      "born": "1996-12-14"
     },
     {
      "api_id": "34163415",
      "name": "Rodri",
-     "position": "MF",
+     "position": "DM",
      "born": "1996-06-22"
     },
     {
      "api_id": "34165619",
      "name": "Jules Koundé",
-     "position": "DF",
+     "position": "RV",
      "born": "1998-11-12"
     },
     {
      "api_id": "34167123",
      "name": "Frenkie de Jong",
-     "position": "MF",
+     "position": "DM",
      "born": "1997-05-12"
     },
     {
      "api_id": "34168363",
      "name": "Dani Olmo",
-     "position": "MF",
+     "position": "OM",
      "born": "1998-05-07"
     },
     {
      "api_id": "34170142",
      "name": "Anthony Gordon",
-     "position": "FW",
+     "position": "LF",
      "born": "2001-02-24"
     },
     {
      "api_id": "34171982",
      "name": "Karim Adeyemi",
-     "position": "FW",
+     "position": "LF",
      "born": "2002-01-18"
     },
     {
      "api_id": "34172215",
      "name": "Dominik Livaković",
-     "position": "GK",
+     "position": "TW",
      "born": "1995-01-09"
     },
     {
      "api_id": "34172241",
      "name": "Eric García",
-     "position": "DF",
+     "position": "RV",
      "born": "2001-01-09"
     },
     {
      "api_id": "34172243",
      "name": "Pedri",
-     "position": "MF",
+     "position": "OM",
      "born": "2002-11-25"
     },
     {
      "api_id": "34193417",
      "name": "Gavi",
-     "position": "MF",
+     "position": "OM",
      "born": "2004-08-05"
     },
     {
      "api_id": "34193418",
      "name": "Alejandro Balde",
-     "position": "DF",
+     "position": "LV",
      "born": "2003-03-18"
     },
     {
      "api_id": "34195888",
      "name": "Joan Garcia",
-     "position": "GK",
+     "position": "TW",
      "born": "2001-05-04"
     },
     {
      "api_id": "34202431",
      "name": "Roony Bardghji",
-     "position": "FW",
+     "position": "RF",
      "born": "2005-11-15"
     },
     {
      "api_id": "34219490",
      "name": "Lamine Yamal",
-     "position": "FW",
+     "position": "RF",
      "born": "2007-07-13"
     },
     {
      "api_id": "34219808",
      "name": "Gerard Martín",
-     "position": "DF",
+     "position": "IV",
      "born": "2002-02-26"
     },
     {
      "api_id": "34219811",
      "name": "Fermín",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-05-11"
     },
     {
      "api_id": "34226456",
      "name": "Pau Cubarsí",
-     "position": "DF",
+     "position": "IV",
      "born": "2007-01-22"
     },
     {
      "api_id": "34246624",
      "name": "Marc Bernal",
-     "position": "MF",
+     "position": "DM",
      "born": "2007-05-26"
     },
     {
      "api_id": "34259449",
      "name": "Xavi Espart",
-     "position": "DF",
+     "position": "LV",
      "born": "2007-05-21"
     },
     {
      "api_id": "34259456",
      "name": "Brian Fariñas",
-     "position": "DF",
+     "position": "RV",
      "born": "2006-02-09"
     },
     {
      "api_id": "34296217",
      "name": "Jesse Bisiwu",
-     "position": "FW",
+     "position": "LF",
      "born": "2008-01-22"
     },
     {
      "api_id": "34435946",
      "name": "Hamza Abdelkarim",
-     "position": "FW",
+     "position": "ST",
      "born": "2008-01-01"
     }
    ]
@@ -2451,145 +2451,145 @@
     {
      "api_id": "34146101",
      "name": "Ayoze Pérez",
-     "position": "FW",
+     "position": "LF",
      "born": "1993-07-29"
     },
     {
      "api_id": "34149766",
      "name": "Gerard Moreno",
-     "position": "FW",
+     "position": "ST",
      "born": "1992-04-07"
     },
     {
      "api_id": "34161381",
      "name": "Juan Marcos Foyth",
-     "position": "DF",
+     "position": "IV",
      "born": "1998-01-12"
     },
     {
      "api_id": "34164075",
      "name": "Peter Gulacsi",
-     "position": "GK",
+     "position": "TW",
      "born": "1990-05-06"
     },
     {
      "api_id": "34167754",
      "name": "Nicolas Pépé",
-     "position": "FW",
+     "position": "RF",
      "born": "1995-05-29"
     },
     {
      "api_id": "34173210",
      "name": "Tajon Buchanan",
-     "position": "FW",
+     "position": "RF",
      "born": "1999-02-08"
     },
     {
      "api_id": "34173903",
      "name": "Pape Gueye",
-     "position": "MF",
+     "position": "OM",
      "born": "1999-01-24"
     },
     {
      "api_id": "34175164",
      "name": "Santi Comesaña",
-     "position": "MF",
+     "position": "DM",
      "born": "1996-10-05"
     },
     {
      "api_id": "34178354",
      "name": "Luiz Júnior",
-     "position": "GK",
+     "position": "TW",
      "born": "2001-01-14"
     },
     {
      "api_id": "34195754",
      "name": "Ilias Akhomach",
-     "position": "FW",
+     "position": "RF",
      "born": "2004-04-16"
     },
     {
      "api_id": "34196608",
      "name": "Alex Freeman",
-     "position": "DF",
+     "position": "RV",
      "born": "2004-01-01"
     },
     {
      "api_id": "34197853",
      "name": "Tani Oluwaseyi",
-     "position": "FW",
+     "position": "ST",
      "born": "2000-05-15"
     },
     {
      "api_id": "34215766",
      "name": "Renato Veiga",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-07-29"
     },
     {
      "api_id": "34216473",
      "name": "Nathan Saliba",
-     "position": "MF",
+     "position": "OM",
      "born": "2004-02-07"
     },
     {
      "api_id": "34216644",
      "name": "Logan Costa",
-     "position": "DF",
+     "position": "IV",
      "born": "2001-04-01"
     },
     {
      "api_id": "34216896",
      "name": "Sergi Cardona",
-     "position": "DF",
+     "position": "LV",
      "born": "1999-07-08"
     },
     {
      "api_id": "34216897",
      "name": "Alberto Moleiro",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-09-30"
     },
     {
      "api_id": "34219741",
      "name": "Santiago Mouriño",
-     "position": "DF",
+     "position": "IV",
      "born": "2002-02-13"
     },
     {
      "api_id": "34220039",
      "name": "Georges Mikautadze",
-     "position": "FW",
+     "position": "ST",
      "born": "2000-10-31"
     },
     {
      "api_id": "34221674",
      "name": "Carlos Romero",
-     "position": "DF",
+     "position": "LV",
      "born": "2001-10-29"
     },
     {
      "api_id": "34253788",
      "name": "Pau Navarro",
-     "position": "DF",
+     "position": "IV",
      "born": "2005-04-25"
     },
     {
      "api_id": "34293388",
      "name": "Rubén Gómez Peris",
-     "position": "GK",
+     "position": "TW",
      "born": "2002-01-24"
     },
     {
      "api_id": "34303459",
      "name": "Alassane Diatta",
-     "position": "MF",
+     "position": "DM",
      "born": "2005-05-14"
     },
     {
      "api_id": "34440612",
      "name": "Carlos Maciá",
-     "position": "MF",
+     "position": "OM",
      "born": "2008-09-01"
     }
    ]
@@ -2601,157 +2601,157 @@
     {
      "api_id": "34145635",
      "name": "Angeliño",
-     "position": "DF",
+     "position": "LV",
      "born": "1997-01-04"
     },
     {
      "api_id": "34149290",
      "name": "Ximo Navarro",
-     "position": "DF",
+     "position": "RV",
      "born": "1990-01-23"
     },
     {
      "api_id": "34149402",
      "name": "Germán Parreño",
-     "position": "GK",
+     "position": "TW",
      "born": "1993-02-16"
     },
     {
      "api_id": "34154871",
      "name": "Pierre-Emerick Aubameyang",
-     "position": "FW",
+     "position": "ST",
      "born": "1989-06-18"
     },
     {
      "api_id": "34159227",
      "name": "José María Giménez",
-     "position": "DF",
+     "position": "IV",
      "born": "1995-01-20"
     },
     {
      "api_id": "34160529",
      "name": "Adama Traoré",
-     "position": "FW",
+     "position": "RF",
      "born": "1996-01-25"
     },
     {
      "api_id": "34170568",
      "name": "Giacomo Quagliata",
-     "position": "DF",
+     "position": "LV",
      "born": "2000-02-19"
     },
     {
      "api_id": "34173781",
      "name": "Álvaro Fernández",
-     "position": "GK",
+     "position": "TW",
      "born": "1998-04-13"
     },
     {
      "api_id": "34195193",
      "name": "Alti",
-     "position": "DF",
+     "position": "RV",
      "born": "2001-03-28"
     },
     {
      "api_id": "34216963",
      "name": "Riki Rodríguez",
-     "position": "MF",
+     "position": "OM",
      "born": "1997-09-25"
     },
     {
      "api_id": "34218011",
      "name": "Lucas Noubi",
-     "position": "DF",
+     "position": "IV",
      "born": "2005-01-15"
     },
     {
      "api_id": "34219341",
      "name": "Leo Román",
-     "position": "GK",
+     "position": "TW",
      "born": "2000-07-06"
     },
     {
      "api_id": "34222382",
      "name": "Lorenzo Amatucci",
-     "position": "MF",
+     "position": "OM",
      "born": "2004-02-05"
     },
     {
      "api_id": "34222417",
      "name": "Marc Casadó",
-     "position": "MF",
+     "position": "DM",
      "born": "2003-09-14"
     },
     {
      "api_id": "34225623",
      "name": "Arnau Comas",
-     "position": "DF",
+     "position": "IV",
      "born": "2000-04-11"
     },
     {
      "api_id": "34234961",
      "name": "Dani Barcia",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-01-19"
     },
     {
      "api_id": "34234963",
      "name": "David Mella",
-     "position": "FW",
+     "position": "RF",
      "born": "2005-05-23"
     },
     {
      "api_id": "34234978",
      "name": "Diego Villares",
-     "position": "MF",
+     "position": "OM",
      "born": "1996-06-17"
     },
     {
      "api_id": "34234979",
      "name": "Yeremay Hernández",
-     "position": "FW",
+     "position": "LF",
      "born": "2002-12-10"
     },
     {
      "api_id": "34250935",
      "name": "Zakaria Eddahchouri",
-     "position": "FW",
+     "position": "ST",
      "born": "2000-05-11"
     },
     {
      "api_id": "34251296",
      "name": "Miguel Loureiro",
-     "position": "DF",
+     "position": "RV",
      "born": "1996-11-21"
     },
     {
      "api_id": "34258248",
      "name": "Mario Soriano",
-     "position": "MF",
+     "position": "OM",
      "born": "2002-04-22"
     },
     {
      "api_id": "34258947",
      "name": "Luismi Cruz",
-     "position": "FW",
+     "position": "RF",
      "born": "2001-05-23"
     },
     {
      "api_id": "34299860",
      "name": "Jonathan Asp Jensen",
-     "position": "MF",
+     "position": "DM",
      "born": "2006-01-14"
     },
     {
      "api_id": "34437626",
      "name": "Bright Ede",
-     "position": "DF",
+     "position": "IV",
      "born": "2007-02-18"
     },
     {
      "api_id": "34437690",
      "name": "Bil Nsongo",
-     "position": "FW",
+     "position": "ST",
      "born": "2004-09-21"
     }
    ]
@@ -2763,169 +2763,169 @@
     {
      "api_id": "34145874",
      "name": "Abdoulaye Faye",
-     "position": "DF",
+     "position": "IV",
      "born": "1978-02-26"
     },
     {
      "api_id": "34145920",
      "name": "Iago Aspas",
-     "position": "FW",
+     "position": "ST",
      "born": "1987-08-01"
     },
     {
      "api_id": "34148475",
      "name": "Marcos Alonso",
-     "position": "DF",
+     "position": "LV",
      "born": "1990-12-28"
     },
     {
      "api_id": "34149265",
      "name": "Borja Iglesias",
-     "position": "FW",
+     "position": "ST",
      "born": "1993-01-17"
     },
     {
      "api_id": "34162025",
      "name": "Iván Villar",
-     "position": "GK",
+     "position": "TW",
      "born": "1997-07-09"
     },
     {
      "api_id": "34164251",
      "name": "Ionuț Radu",
-     "position": "GK",
+     "position": "TW",
      "born": "1997-05-28"
     },
     {
      "api_id": "34165392",
      "name": "Javi Galán",
-     "position": "DF",
+     "position": "LV",
      "born": "1994-11-19"
     },
     {
      "api_id": "34172833",
      "name": "Sergio Carreira",
-     "position": "DF",
+     "position": "RV",
      "born": "2000-10-13"
     },
     {
      "api_id": "34174170",
      "name": "Couhaib Driouech",
-     "position": "FW",
+     "position": "ST",
      "born": "2002-04-17"
     },
     {
      "api_id": "34175155",
      "name": "Aleix Febas",
-     "position": "MF",
+     "position": "DM",
      "born": "1996-02-02"
     },
     {
      "api_id": "34176261",
      "name": "Altay Bayındır",
-     "position": "GK",
+     "position": "TW",
      "born": "1998-04-14"
     },
     {
      "api_id": "34176355",
      "name": "Ilaix Moriba",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-01-19"
     },
     {
      "api_id": "34178200",
      "name": "Carl Starfelt",
-     "position": "DF",
+     "position": "IV",
      "born": "1995-06-01"
     },
     {
      "api_id": "34194128",
      "name": "Hugo González",
-     "position": "FW",
+     "position": "RF",
      "born": "2003-02-07"
     },
     {
      "api_id": "34195254",
      "name": "Ferran Jutglà",
-     "position": "FW",
+     "position": "ST",
      "born": "1999-02-01"
     },
     {
      "api_id": "34199961",
      "name": "Williot Swedberg",
-     "position": "MF",
+     "position": "OM",
      "born": "2004-02-01"
     },
     {
      "api_id": "34200743",
      "name": "Sebastián Cáceres",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-08-18"
     },
     {
      "api_id": "34227049",
      "name": "Hugo Álvarez",
-     "position": "FW",
+     "position": "LF",
      "born": "2003-07-02"
     },
     {
      "api_id": "34240684",
      "name": "Yoel Lago",
-     "position": "DF",
+     "position": "IV",
      "born": "2004-03-25"
     },
     {
      "api_id": "34241245",
      "name": "Jones El-Abdellaoui",
-     "position": "FW",
+     "position": "RF",
      "born": "2006-01-12"
     },
     {
      "api_id": "34246499",
      "name": "Javi Rueda",
-     "position": "DF",
+     "position": "RV",
      "born": "2002-05-08"
     },
     {
      "api_id": "34247297",
      "name": "Javi Rodríguez",
-     "position": "DF",
+     "position": "RV",
      "born": "2003-06-26"
     },
     {
      "api_id": "34247298",
      "name": "Pablo Durán",
-     "position": "FW",
+     "position": "ST",
      "born": "2001-05-25"
     },
     {
      "api_id": "34251225",
      "name": "Miguel Román",
-     "position": "MF",
+     "position": "OM",
      "born": "2002-12-26"
     },
     {
      "api_id": "34251227",
      "name": "Hugo Burcio",
-     "position": "MF",
+     "position": "OM",
      "born": "2006-10-31"
     },
     {
      "api_id": "34251232",
      "name": "Ángel Arcos",
-     "position": "FW",
+     "position": "LF",
      "born": "2006-04-18"
     },
     {
      "api_id": "34258251",
      "name": "Álvaro Núñez",
-     "position": "DF",
+     "position": "RV",
      "born": "2000-07-07"
     },
     {
      "api_id": "34259466",
      "name": "Andrés Antañón",
-     "position": "MF",
+     "position": "DM",
      "born": "2007-01-22"
     }
    ]
@@ -2937,145 +2937,145 @@
     {
      "api_id": "34160938",
      "name": "Toni Martínez",
-     "position": "FW",
+     "position": "ST",
      "born": "1997-06-30"
     },
     {
      "api_id": "34160968",
      "name": "Denis Suárez",
-     "position": "MF",
+     "position": "DM",
      "born": "1994-01-06"
     },
     {
      "api_id": "34160989",
      "name": "Mariano",
-     "position": "FW",
+     "position": "ST",
      "born": "1993-08-01"
     },
     {
      "api_id": "34162139",
      "name": "Carles Aleñá",
-     "position": "MF",
+     "position": "DM",
      "born": "1998-01-05"
     },
     {
      "api_id": "34167601",
      "name": "Antonio Sivera",
-     "position": "GK",
+     "position": "TW",
      "born": "1996-08-11"
     },
     {
      "api_id": "34170306",
      "name": "Ander Guevara",
-     "position": "MF",
+     "position": "OM",
      "born": "1997-07-07"
     },
     {
      "api_id": "34173008",
      "name": "Lucas Boyé",
-     "position": "FW",
+     "position": "RF",
      "born": "1996-02-28"
     },
     {
      "api_id": "34174071",
      "name": "Miguel Rodríguez",
-     "position": "FW",
+     "position": "LF",
      "born": "2003-04-29"
     },
     {
      "api_id": "34177307",
      "name": "Jonathan Otto",
-     "position": "DF",
+     "position": "LV",
      "born": "1994-03-03"
     },
     {
      "api_id": "34179449",
      "name": "Antonio Blanco",
-     "position": "MF",
+     "position": "DM",
      "born": "2000-07-23"
     },
     {
      "api_id": "34195849",
      "name": "Hugo Novoa",
-     "position": "DF",
+     "position": "RV",
      "born": "2003-01-24"
     },
     {
      "api_id": "34196411",
      "name": "Nahuel Tenaglia",
-     "position": "DF",
+     "position": "RV",
      "born": "1996-02-21"
     },
     {
      "api_id": "34203402",
      "name": "Pablo Ibáñez",
-     "position": "MF",
+     "position": "OM",
      "born": "1998-09-20"
     },
     {
      "api_id": "34216917",
      "name": "Carlos Benavídez",
-     "position": "MF",
+     "position": "DM",
      "born": "1998-03-30"
     },
     {
      "api_id": "34218711",
      "name": "Facundo Garcés",
-     "position": "DF",
+     "position": "IV",
      "born": "1999-09-05"
     },
     {
      "api_id": "34231621",
      "name": "Nicolás Valentini",
-     "position": "DF",
+     "position": "IV",
      "born": "2001-04-06"
     },
     {
      "api_id": "34236421",
      "name": "Ville Koski",
-     "position": "DF",
+     "position": "IV",
      "born": "2002-01-27"
     },
     {
      "api_id": "34258980",
      "name": "Aitor Mañas",
-     "position": "FW",
+     "position": "ST",
      "born": "2003-01-05"
     },
     {
      "api_id": "34277549",
      "name": "Adrián Rodríguez",
-     "position": "GK",
+     "position": "TW",
      "born": "2000-12-12"
     },
     {
      "api_id": "34278522",
      "name": "Abde Rebbach",
-     "position": "FW",
+     "position": "LF",
      "born": "1998-08-11"
     },
     {
      "api_id": "34299478",
      "name": "Youssef Enríquez",
-     "position": "DF",
+     "position": "IV",
      "born": "2005-10-07"
     },
     {
      "api_id": "34303434",
      "name": "Mikel Rodriguez",
-     "position": "MF",
+     "position": "OM",
      "born": "2002-04-03"
     },
     {
      "api_id": "34432946",
      "name": "Angel Pérez Hidalgo",
-     "position": "DF",
+     "position": "IV",
      "born": "2002-08-29"
     },
     {
      "api_id": "34433806",
      "name": "Selu Diallo",
-     "position": "FW",
+     "position": "ST",
      "born": "2003-10-01"
     }
    ]
@@ -3087,163 +3087,163 @@
     {
      "api_id": "34152549",
      "name": "Thomas Lemar",
-     "position": "FW",
+     "position": "LF",
      "born": "1995-11-12"
     },
     {
      "api_id": "34167988",
      "name": "Grady Diangana",
-     "position": "FW",
+     "position": "RF",
      "born": "1998-04-19"
     },
     {
      "api_id": "34170036",
      "name": "Gonzalo Villar",
-     "position": "MF",
+     "position": "OM",
      "born": "1998-03-23"
     },
     {
      "api_id": "34170197",
      "name": "Pedro Bigas",
-     "position": "DF",
+     "position": "IV",
      "born": "1990-05-15"
     },
     {
      "api_id": "34172838",
      "name": "Josan",
-     "position": "FW",
+     "position": "RF",
      "born": "1989-12-03"
     },
     {
      "api_id": "34172841",
      "name": "Tete Morente",
-     "position": "FW",
+     "position": "LF",
      "born": "1996-12-04"
     },
     {
      "api_id": "34173906",
      "name": "Fer Niño",
-     "position": "FW",
+     "position": "ST",
      "born": "2000-10-24"
     },
     {
      "api_id": "34176356",
      "name": "Víctor Chust",
-     "position": "DF",
+     "position": "IV",
      "born": "2000-03-05"
     },
     {
      "api_id": "34178172",
      "name": "Ezequiel Ponce",
-     "position": "FW",
+     "position": "ST",
      "born": "1997-03-29"
     },
     {
      "api_id": "34192621",
      "name": "Matías Dituro",
-     "position": "GK",
+     "position": "TW",
      "born": "1987-05-06"
     },
     {
      "api_id": "34193651",
      "name": "Germán Valera",
-     "position": "FW",
+     "position": "RF",
      "born": "2002-03-16"
     },
     {
      "api_id": "34195201",
      "name": "Marc Aguado",
-     "position": "MF",
+     "position": "DM",
      "born": "2000-02-22"
     },
     {
      "api_id": "34197773",
      "name": "Rubén Sánchez",
-     "position": "DF",
+     "position": "RV",
      "born": "2001-01-09"
     },
     {
      "api_id": "34215642",
      "name": "Facundo Buonanotte",
-     "position": "MF",
+     "position": "OM",
      "born": "2004-12-23"
     },
     {
      "api_id": "34216134",
      "name": "Bambo Diaby",
-     "position": "DF",
+     "position": "IV",
      "born": "1997-12-17"
     },
     {
      "api_id": "34217792",
      "name": "Lucas Cepeda",
-     "position": "FW",
+     "position": "LF",
      "born": "2002-10-31"
     },
     {
      "api_id": "34218591",
      "name": "Abiel Osorio",
-     "position": "FW",
+     "position": "ST",
      "born": "2002-06-13"
     },
     {
      "api_id": "34218758",
      "name": "Federico Redondo",
-     "position": "MF",
+     "position": "DM",
      "born": "2003-01-18"
     },
     {
      "api_id": "34222465",
      "name": "Martim Neto",
-     "position": "MF",
+     "position": "OM",
      "born": "2003-01-14"
     },
     {
      "api_id": "34228690",
      "name": "Roy Revivo",
-     "position": "DF",
+     "position": "IV",
      "born": "2003-05-22"
     },
     {
      "api_id": "34236923",
      "name": "Kevin Lomónaco",
-     "position": "DF",
+     "position": "IV",
      "born": "2002-01-08"
     },
     {
      "api_id": "34246326",
      "name": "Alejandro Iturbe",
-     "position": "GK",
+     "position": "TW",
      "born": "2003-09-02"
     },
     {
      "api_id": "34258250",
      "name": "Matía Barzic",
-     "position": "DF",
+     "position": "IV",
      "born": "2004-05-31"
     },
     {
      "api_id": "34258254",
      "name": "Yago Santiago",
-     "position": "FW",
+     "position": "LF",
      "born": "2003-04-15"
     },
     {
      "api_id": "34258262",
      "name": "Ali Houary",
-     "position": "FW",
+     "position": "ST",
      "born": "2005-08-05"
     },
     {
      "api_id": "34258387",
      "name": "Buba Sangaré",
-     "position": "DF",
+     "position": "RV",
      "born": "2007-08-06"
     },
     {
      "api_id": "34438579",
      "name": "Javi Morcillo",
-     "position": "MF",
+     "position": "DM",
      "born": "2006-03-15"
     }
    ]

@@ -37,7 +37,7 @@ fn loads_all_eight_leagues() {
             let gks = c
                 .players
                 .iter()
-                .filter(|p| p.position == Position::GK)
+                .filter(|p| p.position == Position::TW)
                 .count();
             assert!(gks >= 2, "{} hat nur {gks} Torhüter", c.name);
             let real_count = c
@@ -292,7 +292,7 @@ fn data_integrity_2026_27_clubs_squads_schedules_and_logos() {
         let gks = c
             .players
             .iter()
-            .filter(|p| p.position == Position::GK)
+            .filter(|p| p.position == Position::TW)
             .count();
         assert!(gks >= 2, "{} hat nur {gks} Torhüter", c.name);
         assert!(
@@ -361,4 +361,104 @@ fn data_integrity_2026_27_clubs_squads_schedules_and_logos() {
             );
         }
     }
+}
+
+#[test]
+fn embedded_squads_use_all_eleven_german_positions() {
+    let squad_files = sim_core::data::parse_squads(&sim_core::data::embedded_squads()).unwrap();
+    let mut counts: std::collections::HashMap<Position, usize> = std::collections::HashMap::new();
+    let mut total = 0usize;
+    for file in &squad_files {
+        for club in &file.clubs {
+            for p in &club.players {
+                *counts.entry(p.position).or_insert(0) += 1;
+                total += 1;
+            }
+        }
+    }
+    assert_eq!(
+        total, 4958,
+        "Erwartete 4958 Spieler in den 9 Kaderdateien, gefunden: {total}"
+    );
+    for pos in Position::ALL {
+        let n = counts.get(&pos).copied().unwrap_or(0);
+        assert!(
+            n >= 10,
+            "Position {:?} ({}) kommt zu selten vor: {n}",
+            pos,
+            pos.label_de()
+        );
+    }
+}
+
+#[test]
+fn market_search_supports_exact_positions_and_position_groups() {
+    let mut s = GameState::new_embedded(1);
+
+    // Exakte Detail-Positionen
+    for pos in Position::ALL {
+        let res = dispatch(
+            &mut s,
+            "market_search",
+            json!({ "position": pos.code(), "limit": 200 }),
+        )
+        .unwrap();
+        let arr = res.as_array().unwrap();
+        assert!(!arr.is_empty(), "Keine Treffer für Detail-Position {pos:?}");
+        assert!(
+            arr.iter().all(|e| e["position"] == pos.code()),
+            "Unerwartete Position bei Filter {:?}",
+            pos
+        );
+    }
+
+    // Positionsgruppen (ABW/Verteidigung, MF/Mittelfeld, ST_GRP/Sturm, TW/Torwart)
+    let group_cases: &[(&str, PositionGroup)] = &[
+        ("TW", PositionGroup::Torwart),
+        ("Torwart", PositionGroup::Torwart),
+        ("ABW", PositionGroup::Verteidigung),
+        ("Verteidigung", PositionGroup::Verteidigung),
+        ("MF", PositionGroup::Mittelfeld),
+        ("Mittelfeld", PositionGroup::Mittelfeld),
+        ("ST_GRP", PositionGroup::Sturm),
+        ("Sturm", PositionGroup::Sturm),
+    ];
+    for &(filter_str, expected_group) in group_cases {
+        let res = dispatch(
+            &mut s,
+            "market_search",
+            json!({ "position": filter_str, "limit": 200 }),
+        )
+        .unwrap();
+        let arr = res.as_array().unwrap();
+        assert!(
+            !arr.is_empty(),
+            "Keine Treffer für Positionsgruppe '{filter_str}'"
+        );
+        for entry in arr {
+            let p: Position = serde_json::from_value(entry["position"].clone()).unwrap();
+            assert_eq!(
+                p.line(),
+                expected_group,
+                "Filter '{filter_str}' lieferte unerwartete Position {p:?}"
+            );
+        }
+    }
+
+    // Gruppen-Filter "ABW" liefert tatsächlich gemischte Verteidiger (nicht nur IV)
+    let abw = dispatch(
+        &mut s,
+        "market_search",
+        json!({ "position": "ABW", "limit": 500 }),
+    )
+    .unwrap();
+    let abw_positions: std::collections::HashSet<String> = abw
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["position"].as_str().unwrap().to_string())
+        .collect();
+    assert!(abw_positions.contains("IV"));
+    assert!(abw_positions.contains("LV"));
+    assert!(abw_positions.contains("RV"));
 }

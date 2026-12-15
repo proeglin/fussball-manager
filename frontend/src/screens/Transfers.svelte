@@ -1,8 +1,9 @@
 <script lang="ts">
   import Logo from "../lib/Logo.svelte";
-  import { api, type MarketEntry, type Overview, type Position, type TransferRecord } from "../lib/api";
+  import { api, type MarketEntry, type Overview, type PositionFilter, type TransferRecord } from "../lib/api";
   import { injuryShortText, suspensionShortText } from "../lib/availability";
   import { eur } from "../lib/format";
+  import { ALL_POSITIONS, POSITION_GROUPS, positionBadgeClass, positionLabel } from "../lib/positions";
 
   let { overview, onchange }: { overview: Overview; onchange: () => void } = $props();
 
@@ -10,7 +11,7 @@
   const clubName = (id: number) => clubs.find((c) => c.id === id)?.name ?? `#${id}`;
 
   let leagueId = $state("");
-  let position = $state<Position | "">("");
+  let position = $state<PositionFilter | "">("");
   let name = $state("");
   let results = $state<MarketEntry[]>([]);
   let history = $state<TransferRecord[]>([]);
@@ -56,7 +57,16 @@
   </select>
   <select class="nv-field w-full" bind:value={position} onchange={search} aria-label="Position">
     <option value="">Alle Positionen</option>
-    {#each ["GK", "DF", "MF", "FW"] as p}<option value={p}>{p}</option>{/each}
+    <optgroup label="Mannschaftsteile">
+      {#each POSITION_GROUPS as g}
+        <option value={g.id}>{g.label} ({g.positions.join(", ")})</option>
+      {/each}
+    </optgroup>
+    <optgroup label="Einzelpositionen">
+      {#each ALL_POSITIONS as p}
+        <option value={p}>{p} – {positionLabel(p)}</option>
+      {/each}
+    </optgroup>
   </select>
   <input
     class="nv-field w-full"
@@ -98,7 +108,13 @@
             {@const susp = suspensionShortText(p)}
             {@const inj = injuryShortText(p)}
             <tr>
-              <td><span class="nv-badge border border-white/15 bg-[#111111] text-nv-ash">{p.position}</span></td>
+              <td>
+                <span
+                  class="nv-badge {positionBadgeClass(p.position)}"
+                  title={positionLabel(p.position)}>
+                  {p.position}
+                </span>
+              </td>
               <td>
                 <div class="flex flex-wrap items-center gap-1.5 whitespace-normal">
                   <span class="font-bold text-nv-on-dark">{p.name}</span>

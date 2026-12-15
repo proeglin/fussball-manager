@@ -226,18 +226,25 @@ pub(crate) fn generate_squad(
     rng: &mut Rng,
 ) -> Vec<Player> {
     let mut players = Vec::new();
-    let groups = [
-        (Position::GK, tpl.gk),
-        (Position::DF, tpl.df),
-        (Position::MF, tpl.mf),
-        (Position::FW, tpl.fw),
+    let groups: [(&[Position], u8); 4] = [
+        (&[Position::TW], tpl.gk),
+        (
+            &[Position::IV, Position::IV, Position::LV, Position::RV],
+            tpl.df,
+        ),
+        (
+            &[Position::DM, Position::OM, Position::LM, Position::RM],
+            tpl.mf,
+        ),
+        (&[Position::ST, Position::LF, Position::RF], tpl.fw),
     ];
-    for (pos, count) in groups {
+    for (positions, count) in groups {
         let mut overalls: Vec<i32> = (0..count)
             .map(|_| (def.strength as i32 + rng.range(-9, 5)).clamp(30, 95))
             .collect();
         overalls.sort_unstable_by(|a, b| b.cmp(a));
-        for overall in overalls {
+        for (idx, overall) in overalls.into_iter().enumerate() {
+            let pos = positions[idx % positions.len()];
             let age = rng.range(18, 36) as u8;
             let name = format!(
                 "{} {}",
@@ -303,7 +310,7 @@ fn build_league(
             None => match real_squad(c, squads, ids) {
                 Some(mut p) => {
                     // Echte Kader haben teils Lücken auf der Torwartposition: auf 2 Torhüter auffüllen.
-                    let gks = p.iter().filter(|pl| pl.position == Position::GK).count();
+                    let gks = p.iter().filter(|pl| pl.position == Position::TW).count();
                     if gks < 2 {
                         let tpl = SquadTemplate {
                             gk: (2 - gks) as u8,

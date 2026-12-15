@@ -44,11 +44,11 @@ const CHANCE_SLOPE: f64 = 0.018;
 const BASE_CONVERSION: f64 = 0.125;
 const CONVERSION_SLOPE: f64 = 0.012;
 
-fn top_n(club: &Club, pos: Position, n: usize) -> Vec<f64> {
+fn top_n_group(club: &Club, group: PositionGroup, n: usize) -> Vec<f64> {
     let mut v: Vec<f64> = club
         .players
         .iter()
-        .filter(|p| p.position == pos && p.is_available())
+        .filter(|p| p.position.line() == group && p.is_available())
         .map(|p| p.overall as f64)
         .collect();
     v.sort_by(|a, b| b.partial_cmp(a).unwrap_or(std::cmp::Ordering::Equal));
@@ -66,10 +66,10 @@ fn mean(v: &[f64]) -> f64 {
 
 /// Kompakte Teamstärke (Angriff/Abwehr) aus dem Kader.
 pub fn team_strength(club: &Club) -> TeamStrength {
-    let mut att = top_n(club, Position::FW, 2);
-    att.extend(top_n(club, Position::MF, 3));
-    let mut def = top_n(club, Position::DF, 4);
-    def.extend(top_n(club, Position::GK, 1));
+    let mut att = top_n_group(club, PositionGroup::Sturm, 2);
+    att.extend(top_n_group(club, PositionGroup::Mittelfeld, 3));
+    let mut def = top_n_group(club, PositionGroup::Verteidigung, 4);
+    def.extend(top_n_group(club, PositionGroup::Torwart, 1));
     TeamStrength {
         attack: mean(&att),
         defense: mean(&def),
@@ -126,16 +126,16 @@ pub fn select_lineup(club: &Club, rng: &mut Rng) -> Lineup {
             .then_with(|| a.0.id.cmp(&b.0.id))
     });
 
-    let fw_count = scored
+    let att_count = scored
         .iter()
-        .filter(|(p, _)| p.position == Position::FW)
+        .filter(|(p, _)| p.position.line() == PositionGroup::Sturm)
         .count();
-    let mf_count = scored
+    let mid_count = scored
         .iter()
-        .filter(|(p, _)| p.position == Position::MF)
+        .filter(|(p, _)| p.position.line() == PositionGroup::Mittelfeld)
         .count();
     // 4-3-3 vs 4-4-2 je nach Kaderstruktur + leichtem Zufall
-    let use_433 = fw_count >= 3 && (mf_count < 4 || rng.chance(0.45));
+    let use_433 = att_count >= 3 && (mid_count < 4 || rng.chance(0.45));
     let (target_mf, target_fw) = if use_433 {
         (3usize, 3usize)
     } else {
@@ -148,25 +148,90 @@ pub fn select_lineup(club: &Club, rng: &mut Rng) -> Lineup {
     let mut mid_players: Vec<&Player> = Vec::new();
     let mut att_players: Vec<&Player> = Vec::new();
 
-    for &(p, _) in &scored {
-        if p.position == Position::GK && gk_players.is_empty() && chosen.insert(p.id) {
-            gk_players.push(p);
+    fn pick_into<'a>(
+        scored: &[(&'a Player, f64)],
+        target: &mut Vec<&'a Player>,
+        chosen: &mut HashSet<PlayerId>,
+        limit: usize,
+        pred: impl Fn(Position) -> bool,
+    ) {
+        let mut added = 0usize;
+        for &(p, _) in scored {
+            if added >= limit {
+                break;
+            }
+            if pred(p.position) && chosen.insert(p.id) {
+                target.push(p);
+                added += 1;
+            }
         }
     }
-    for &(p, _) in &scored {
-        if p.position == Position::DF && def_players.len() < 4 && chosen.insert(p.id) {
-            def_players.push(p);
-        }
+
+    // 1. Torwart: 1 TW
+    pick_into(&scored, &mut gk_players, &mut chosen, 1, |pos| {
+        pos == Position::TW
+    });
+
+    // 2. Verteidigung: taktisch bevorzugt 2 IV + 1 LV + 1 RV, mit Fallback innerhalb Verteidigung
+    pick_into(&scored, &mut def_players, &mut chosen, 2, |pos| {
+        pos == Position::IV
+    });
+    pick_into(&scored, &mut def_players, &mut chosen, 1, |pos| {
+        pos == Position::LV
+    });
+    pick_into(&scored, &mut def_players, &mut chosen, 1, |pos| {
+        pos == Position::RV
+    });
+    if def_players.len() < 4 {
+        let need = 4 - def_players.len();
+        pick_into(&scored, &mut def_players, &mut chosen, need, |pos| {
+            pos.line() == PositionGroup::Verteidigung
+        });
     }
-    for &(p, _) in &scored {
-        if p.position == Position::MF && mid_players.len() < target_mf && chosen.insert(p.id) {
-            mid_players.push(p);
-        }
+
+    // 3. Mittelfeld: ausgewogen (DM + OM + Flügel LM/RM), mit Fallback innerhalb Mittelfeld
+    pick_into(&scored, &mut mid_players, &mut chosen, 1, |pos| {
+        pos == Position::DM
+    });
+    pick_into(&scored, &mut mid_players, &mut chosen, 1, |pos| {
+        pos == Position::OM
+    });
+    if target_mf >= 4 {
+        pick_into(&scored, &mut mid_players, &mut chosen, 1, |pos| {
+            pos == Position::LM
+        });
+        pick_into(&scored, &mut mid_players, &mut chosen, 1, |pos| {
+            pos == Position::RM
+        });
+    } else {
+        pick_into(&scored, &mut mid_players, &mut chosen, 1, |pos| {
+            matches!(pos, Position::LM | Position::RM)
+        });
     }
-    for &(p, _) in &scored {
-        if p.position == Position::FW && att_players.len() < target_fw && chosen.insert(p.id) {
-            att_players.push(p);
-        }
+    if mid_players.len() < target_mf {
+        let need = target_mf - mid_players.len();
+        pick_into(&scored, &mut mid_players, &mut chosen, need, |pos| {
+            pos.line() == PositionGroup::Mittelfeld
+        });
+    }
+
+    // 4. Sturm: bevorzugt ST + LF/RF (im 4-3-3) bzw. ST + bester Stürmer (im 4-4-2), mit Fallback
+    pick_into(&scored, &mut att_players, &mut chosen, 1, |pos| {
+        pos == Position::ST
+    });
+    if target_fw >= 3 {
+        pick_into(&scored, &mut att_players, &mut chosen, 1, |pos| {
+            pos == Position::LF
+        });
+        pick_into(&scored, &mut att_players, &mut chosen, 1, |pos| {
+            pos == Position::RF
+        });
+    }
+    if att_players.len() < target_fw {
+        let need = target_fw - att_players.len();
+        pick_into(&scored, &mut att_players, &mut chosen, need, |pos| {
+            pos.line() == PositionGroup::Sturm
+        });
     }
 
     // Fallback: fehlender Torwart -> Feldspieler als Not-TW (mit Abzug)
@@ -185,7 +250,7 @@ pub fn select_lineup(club: &Club, rng: &mut Rng) -> Lineup {
         // Bevorzugt Feldspieler vor Ersatz-Torhütern
         let next = scored
             .iter()
-            .find(|(p, _)| !chosen.contains(&p.id) && p.position != Position::GK)
+            .find(|(p, _)| !chosen.contains(&p.id) && p.position != Position::TW)
             .or_else(|| scored.iter().find(|(p, _)| !chosen.contains(&p.id)));
         let Some(&(p, _)) = next else { break };
         chosen.insert(p.id);
@@ -250,12 +315,60 @@ pub fn select_lineup(club: &Club, rng: &mut Rng) -> Lineup {
     }
 }
 
+fn card_pos_weight(pos: Position) -> f64 {
+    match pos {
+        Position::TW => 0.25,
+        Position::DM => 3.8,
+        Position::IV => 3.6,
+        Position::LV | Position::RV => 3.1,
+        Position::LM | Position::RM => 2.4,
+        Position::OM => 2.1,
+        Position::ST | Position::LF | Position::RF => 1.5,
+    }
+}
+
+fn own_goal_pos_weight(pos: Position) -> f64 {
+    match pos {
+        Position::TW => 0.15,
+        Position::IV => 4.0,
+        Position::LV | Position::RV => 3.0,
+        Position::DM => 1.8,
+        Position::LM | Position::RM | Position::OM => 0.9,
+        Position::ST | Position::LF | Position::RF => 0.3,
+    }
+}
+
+fn goal_pos_weight(pos: Position) -> f64 {
+    match pos {
+        Position::ST => 7.5,
+        Position::LF | Position::RF => 5.5,
+        Position::OM => 4.2,
+        Position::LM | Position::RM => 2.8,
+        Position::DM => 1.5,
+        Position::IV => 1.0,
+        Position::LV | Position::RV => 0.7,
+        Position::TW => 0.01,
+    }
+}
+
+fn assist_pos_weight(pos: Position) -> f64 {
+    match pos {
+        Position::OM => 5.4,
+        Position::LM | Position::RM | Position::LF | Position::RF => 4.6,
+        Position::ST => 2.8,
+        Position::DM => 2.6,
+        Position::LV | Position::RV => 2.5,
+        Position::IV => 0.9,
+        Position::TW => 0.15,
+    }
+}
+
 fn pick_from_starters<'a>(
     starters: &[&'a Player],
     exclude: Option<PlayerId>,
     sent_off: &HashMap<PlayerId, u8>,
     minute: u8,
-    pos_w: [f64; 4],
+    pos_weight: impl Fn(Position) -> f64,
     strength_exp: i32,
     extra_factor: impl Fn(&Player) -> f64,
     rng: &mut Rng,
@@ -271,12 +384,7 @@ fn pick_from_starters<'a>(
     let weights: Vec<f64> = cands
         .iter()
         .map(|p| {
-            let w = match p.position {
-                Position::GK => pos_w[0],
-                Position::DF => pos_w[1],
-                Position::MF => pos_w[2],
-                Position::FW => pos_w[3],
-            };
+            let w = pos_weight(p.position);
             let s = (p.overall as f64 / 50.0).powi(strength_exp);
             (w * s * extra_factor(p)).max(0.0001)
         })
@@ -312,7 +420,7 @@ fn gen_discipline(
             None,
             &sent_off,
             minute,
-            [0.25, 3.3, 3.1, 1.5],
+            card_pos_weight,
             0,
             |pl| {
                 // Bereits verwarnte Spieler agieren vorsichtiger -> realistische Gelb-Rot-Quote
@@ -356,15 +464,7 @@ fn gen_discipline(
             .filter(|p| latest_yellow.get(&p.id).copied().unwrap_or(0) < 88)
             .collect();
         if !cands.is_empty() {
-            let weights: Vec<f64> = cands
-                .iter()
-                .map(|p| match p.position {
-                    Position::GK => 0.2,
-                    Position::DF => 3.2,
-                    Position::MF => 3.0,
-                    Position::FW => 1.4,
-                })
-                .collect();
+            let weights: Vec<f64> = cands.iter().map(|p| card_pos_weight(p.position)).collect();
             if let Some(idx) = rng.weighted_index(&weights) {
                 let p = cands[idx];
                 let min_start = latest_yellow
@@ -476,11 +576,11 @@ fn gen_injuries(
         }
         let weights: Vec<f64> = cands
             .iter()
-            .map(|p| match p.position {
-                Position::GK => 0.35,
-                Position::DF => 1.15,
-                Position::MF => 1.25,
-                Position::FW => 1.10,
+            .map(|p| match p.position.line() {
+                PositionGroup::Torwart => 0.35,
+                PositionGroup::Verteidigung => 1.15,
+                PositionGroup::Mittelfeld => 1.25,
+                PositionGroup::Sturm => 1.10,
             })
             .collect();
         let Some(idx) = rng.weighted_index(&weights) else {
@@ -562,7 +662,7 @@ fn gen_goals(
                 None,
                 opp_sent_off,
                 minute,
-                [0.15, 3.5, 1.2, 0.3],
+                own_goal_pos_weight,
                 0,
                 |_| 1.0,
                 rng,
@@ -588,7 +688,7 @@ fn gen_goals(
             None,
             own_sent_off,
             minute,
-            [0.01, 0.8, 3.0, 6.5],
+            goal_pos_weight,
             2,
             |_| 1.0,
             rng,
@@ -603,7 +703,7 @@ fn gen_goals(
                 Some(scorer.id),
                 own_sent_off,
                 minute,
-                [0.15, 1.8, 4.5, 3.2],
+                assist_pos_weight,
                 2,
                 |_| 1.0,
                 rng,
@@ -643,10 +743,14 @@ fn distribute_duels(
         .iter()
         .map(|p| {
             let pos_w = match p.position {
-                Position::GK => 0.15,
-                Position::DF => 1.35,
-                Position::MF => 1.45,
-                Position::FW => 0.90,
+                Position::TW => 0.15,
+                Position::DM => 1.60,
+                Position::IV => 1.45,
+                Position::LV | Position::RV => 1.30,
+                Position::LM | Position::RM => 1.25,
+                Position::OM => 1.15,
+                Position::ST => 0.95,
+                Position::LF | Position::RF => 0.85,
             };
             let play_frac = sent_off
                 .get(&p.id)

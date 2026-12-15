@@ -314,13 +314,18 @@ Ligen, für die klassischen Liga-Tests).
   `data/squads/NN_<liga>.json`:
   ```json
   { "league_id": "laliga", "source": "...", "clubs": [ { "club": "Girona FC", "api_team_id": "134700",
-      "players": [ { "api_id": "34145727", "name": "Paulo Gazzaniga", "position": "GK", "born": "1992-01-02" } ] } ] }
+      "players": [ { "api_id": "34145727", "name": "Paulo Gazzaniga", "position": "TW", "born": "1992-01-02" } ] } ] }
   ```
-  **Positions-Mapping** (`strPosition`, Kleinschreibung, Teilstring): `goalkeeper` → GK; `…back`, `defender`,
-  `sweeper` → DF; `…midfield`, `midfielder` → MF; `…wing`, `winger`, `forward`, `striker`, `attacker` → FW.
-  **Verwerfen:** Manager, (Assistant/Goalkeeping) Coach, CEO, Director, Präsident, leere/unbekannte Position.
-  Genauere Strings wie „Centre-Back“, „Second Striker“ fallen unter die Teilstring-Regeln – ein zu enges Mapping
-  (nur `defender/midfielder/forward`) verliert den Großteil jedes Kaders (so geschehen bei den CL-Externen).
+  **Positions-Mapping (11 deutsche Taktik-Positionen aus `strPosition`):**
+  * Direkte Detail-Zuordnung: `Goalkeeper` → `TW`; `Centre-Back`/`Center-Back`/`Central Defender` → `IV`;
+    `Left-Back`/`Left Wing-Back` → `LV`; `Right-Back`/`Right Wing-Back` → `RV`; `Defensive Midfield` → `DM`;
+    `Attacking Midfield` → `OM`; `Left Midfield` → `LM`; `Right Midfield` → `RM`;
+    `Centre-Forward`/`Striker`/`Second Striker` → `ST`; `Left Wing`/`Left Winger` → `LF`;
+    `Right Wing`/`Right Winger` → `RF`.
+  * Generische API-Werte (deterministisch): `Defender` → `IV`; `Full-back` → per FNV-1a-Hash (`api_id`/Name) auf
+    `LV`/`RV`; `Central Midfield`/`Midfielder` → per FNV-1a-Hash 50/50 auf `DM`/`OM`; `Forward`/`Attacker` → `ST`;
+    `Winger` → per FNV-1a-Hash 50/50 auf `LF`/`RF`.
+  * **Verwerfen:** Manager, (Assistant/Goalkeeping) Coach, CEO, Director, Präsident, leere/unbekannte Position.
 * **CL-Externe:** Namen/IDs aus der CL-Ligaphase-Spielplan-Antwort (4480, ab September) holen, Team-IDs der 18 Externen → `squads/09_europa.json`
   mit `"league_id": "extern"` sowie `strBadge` via `lookup/team/<idTeam>` in `frontend/src/lib/logos.json`.
 * Namen müssen **exakt** zu den Vereinsnamen in Liga-/Pokal-Dateien passen (Zuordnung per String-Gleichheit).
@@ -353,7 +358,7 @@ Alle Typen in `crates/sim-core/src/model.rs` (serde-serialisierbar). Aliase: `Cl
 
 | Typ | Felder / Bedeutung |
 |---|---|
-| `Position` | `GK`, `DF`, `MF`, `FW` |
+| `Position` | 11 deutsche Taktik-Positionen: `TW` (Torwart), `IV` (Innenverteidiger), `LV` (Linker Verteidiger), `RV` (Rechter Verteidiger), `DM` (Defensives Mittelfeld), `OM` (Offensives Mittelfeld), `LM` (Linkes Mittelfeld), `RM` (Rechtes Mittelfeld), `ST` (Stürmer), `LF` (Linker Flügelstürmer), `RF` (Rechter Flügelstürmer). `Position::line()` gruppiert in `PositionGroup` (`Torwart`, `Verteidigung`, `Mittelfeld`, `Sturm`); `label_de()` liefert den deutschen Vollnamen. **v1-Save-Aliase:** Custom-`Deserialize` mappt ältere Spielstände mit `"GK"`/`"DF"`/`"MF"`/`"FW"` (sowie englische Bezeichnungen) verlustfrei auf `TW`/`IV`/`DM`/`ST`. |
 | `Player` | `id`, `name`, `position`, `age`, `birth_date?`, `api_id?` (TheSportsDB-`idPlayer`; generierte Spieler: `None`), `overall` (1–99), `market_value` (€), `stats` (`PlayerStats`, `#[serde(default)]`, nur serialisiert wenn nicht leer), `suspension?` (`Option<SuspensionStatus>`, `#[serde(default)]`), `injury?` (`Option<InjuryStatus>`, `#[serde(default)]`), `league_yellow_cards` (`u16`, `#[serde(default)]`) |
 | `SuspensionStatus` / `SuspensionReason` | Aktive Spielsperre: `reason` (`red_card` \| `second_yellow` \| `yellow_accumulation`) und `matches_remaining: u8` |
 | `InjuryStatus` | Aktive Verletzung: `kind` (z. B. „Muskelverletzung“, „Bänderdehnung“, „Knieverletzung“) und `matches_remaining: u8` |
@@ -370,7 +375,7 @@ Alle Typen in `crates/sim-core/src/model.rs` (serde-serialisierbar). Aliase: `Cl
 | `Step` | `label`, `date?`, `league_day?` (Liga-Spieltag k), `rounds: Vec<(Wettbewerbs-ID, Rundennr)>` |
 | `GameState` (`state.rs`) | `seed`, `leagues`, `competitions`, `external_clubs`, `selection`, `calendar: Vec<Step>`, `current_matchday` (= aktueller Kalenderschritt, 1-basiert), `transfers`, interner `rng` und ID-Zähler |
 | `TransferRecord` | `matchday`, `player_id`, `player_name`, `from_club`, `to_club`, `fee` |
-| `MarketFilter` / `MarketEntry` | Filter: `league_id`, `club_id`, `position`, `min_overall`, `max_value`, `name`, `limit`; Eintrag = Player (flatten) + `club_id`, `club_name`, `league_id` |
+| `MarketFilter` / `MarketEntry` | Filter: `league_id`, `club_id`, `position` (`PositionFilter`: exakte Detail-Position `TW`…`RF` **oder** Positionsgruppe `TW`/`Torwart`, `ABW`/`Verteidigung`, `MF`/`Mittelfeld`, `ST_GRP`/`Sturm`), `min_overall`, `max_value`, `name`, `limit`; Eintrag = Player (flatten) + `club_id`, `club_name`, `league_id` |
 
 Wichtige Zusammenhänge:
 

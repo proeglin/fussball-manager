@@ -1,4 +1,6 @@
-export type Position = "GK" | "DF" | "MF" | "FW";
+export type Position = "TW" | "IV" | "LV" | "RV" | "DM" | "OM" | "LM" | "RM" | "ST" | "LF" | "RF";
+export type PositionGroupFilter = "TW" | "ABW" | "MF" | "ST_GRP";
+export type PositionFilter = Position | PositionGroupFilter;
 
 export interface ClubRef { id: number; name: string; short: string; budget: number }
 export interface LeagueInfo {
@@ -131,7 +133,7 @@ export interface FinishSummary {
   finished_matchday: number; simulated: number; current_matchday: number; season_over: boolean;
 }
 export interface MarketFilter {
-  league_id?: string; club_id?: number; position?: Position; min_overall?: number;
+  league_id?: string; club_id?: number; position?: PositionFilter; min_overall?: number;
   max_value?: number; name?: string; limit?: number;
 }
 

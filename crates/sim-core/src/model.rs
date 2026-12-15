@@ -1,16 +1,170 @@
-use serde::{Deserialize, Serialize};
+use serde::{de, Deserialize, Deserializer, Serialize};
 
 pub type ClubId = u32;
 pub type PlayerId = u32;
 pub type MatchId = u32;
 pub type LeagueId = String;
 
+/// Mannschaftsteil (4 taktische Gruppen für Kader, Aufstellung und Filter).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum PositionGroup {
+    Torwart,
+    Verteidigung,
+    Mittelfeld,
+    Sturm,
+}
+
+impl PositionGroup {
+    pub const ALL: [PositionGroup; 4] = [
+        PositionGroup::Torwart,
+        PositionGroup::Verteidigung,
+        PositionGroup::Mittelfeld,
+        PositionGroup::Sturm,
+    ];
+
+    pub fn label_de(self) -> &'static str {
+        match self {
+            PositionGroup::Torwart => "Torwart",
+            PositionGroup::Verteidigung => "Verteidigung",
+            PositionGroup::Mittelfeld => "Mittelfeld",
+            PositionGroup::Sturm => "Sturm",
+        }
+    }
+}
+
+/// 11 deutsche Taktik-Positionen.
+/// Rückwärtskompatible Deserialisierung unterstützt v1-Saves (`GK`, `DF`, `MF`, `FW`) sowie englische Kürzel/Namen.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
 pub enum Position {
-    GK,
-    DF,
-    MF,
-    FW,
+    TW,
+    IV,
+    LV,
+    RV,
+    DM,
+    OM,
+    LM,
+    RM,
+    ST,
+    LF,
+    RF,
+}
+
+impl Position {
+    pub const ALL: [Position; 11] = [
+        Position::TW,
+        Position::IV,
+        Position::LV,
+        Position::RV,
+        Position::DM,
+        Position::OM,
+        Position::LM,
+        Position::RM,
+        Position::ST,
+        Position::LF,
+        Position::RF,
+    ];
+
+    /// Mannschaftsteil (Torwart / Verteidigung / Mittelfeld / Sturm).
+    pub fn line(self) -> PositionGroup {
+        match self {
+            Position::TW => PositionGroup::Torwart,
+            Position::IV | Position::LV | Position::RV => PositionGroup::Verteidigung,
+            Position::DM | Position::OM | Position::LM | Position::RM => PositionGroup::Mittelfeld,
+            Position::ST | Position::LF | Position::RF => PositionGroup::Sturm,
+        }
+    }
+
+    /// Kurzcode (identisch zur JSON-Serialisierung).
+    pub fn code(self) -> &'static str {
+        match self {
+            Position::TW => "TW",
+            Position::IV => "IV",
+            Position::LV => "LV",
+            Position::RV => "RV",
+            Position::DM => "DM",
+            Position::OM => "OM",
+            Position::LM => "LM",
+            Position::RM => "RM",
+            Position::ST => "ST",
+            Position::LF => "LF",
+            Position::RF => "RF",
+        }
+    }
+
+    /// Deutscher Vollname der Position.
+    pub fn label_de(self) -> &'static str {
+        match self {
+            Position::TW => "Torwart",
+            Position::IV => "Innenverteidiger",
+            Position::LV => "Linker Verteidiger",
+            Position::RV => "Rechter Verteidiger",
+            Position::DM => "Defensives Mittelfeld",
+            Position::OM => "Offensives Mittelfeld",
+            Position::LM => "Linkes Mittelfeld",
+            Position::RM => "Rechtes Mittelfeld",
+            Position::ST => "Stürmer",
+            Position::LF => "Linker Flügelstürmer",
+            Position::RF => "Rechter Flügelstürmer",
+        }
+    }
+
+    pub fn is_gk(self) -> bool {
+        self == Position::TW
+    }
+
+    /// Parst exakte deutsche Kürzel sowie v1-Save-Aliase (`GK`, `DF`, `MF`, `FW`) und englische Bezeichnungen.
+    pub fn from_str_compat(raw: &str) -> Option<Position> {
+        let s = raw.trim();
+        match s.to_ascii_uppercase().as_str() {
+            "TW" | "GK" | "GOALKEEPER" | "TORWART" => Some(Position::TW),
+            "IV" | "DF" | "CB" | "CENTRE-BACK" | "CENTER-BACK" | "CENTRAL DEFENDER"
+            | "DEFENDER" | "INNENVERTEIDIGER" => Some(Position::IV),
+            "LV" | "LB" | "LWB" | "LEFT-BACK" | "LEFT BACK" | "LEFT WING-BACK"
+            | "LINKER VERTEIDIGER" => Some(Position::LV),
+            "RV"
+            | "RB"
+            | "RWB"
+            | "RIGHT-BACK"
+            | "RIGHT BACK"
+            | "RIGHT WING-BACK"
+            | "RECHTER VERTEIDIGER" => Some(Position::RV),
+            "DM"
+            | "MF"
+            | "CDM"
+            | "CM"
+            | "DEFENSIVE MIDFIELD"
+            | "CENTRAL MIDFIELD"
+            | "MIDFIELDER"
+            | "DEFENSIVES MITTELFELD" => Some(Position::DM),
+            "OM" | "CAM" | "AM" | "ATTACKING MIDFIELD" | "OFFENSIVES MITTELFELD" => {
+                Some(Position::OM)
+            }
+            "LM" | "LEFT MIDFIELD" | "LINKES MITTELFELD" => Some(Position::LM),
+            "RM" | "RIGHT MIDFIELD" | "RECHTES MITTELFELD" => Some(Position::RM),
+            "ST" | "FW" | "CF" | "CENTRE-FORWARD" | "CENTER-FORWARD" | "STRIKER"
+            | "SECOND STRIKER" | "FORWARD" | "ATTACKER" | "STÜRMER" | "STUERMER" => {
+                Some(Position::ST)
+            }
+            "LF" | "LW" | "LEFT WING" | "LEFT WINGER" | "LINKER FLÜGELSTÜRMER" => {
+                Some(Position::LF)
+            }
+            "RF" | "RW" | "RIGHT WING" | "RIGHT WINGER" | "RECHTER FLÜGELSTÜRMER" => {
+                Some(Position::RF)
+            }
+            _ => None,
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for Position {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        let s = String::deserialize(deserializer)?;
+        Position::from_str_compat(&s)
+            .ok_or_else(|| de::Error::custom(format!("Unbekannte Position '{s}'")))
+    }
 }
 
 /// Kompakte Saisonstatistiken eines Spielers (akkumuliert aus gespielten Partien).
