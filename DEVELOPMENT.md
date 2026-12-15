@@ -431,7 +431,7 @@ Budgets werden verschoben und ein `TransferRecord` angelegt. Externe haben Budge
 
 ## 6. Für KI-Agenten: harte Fakten
 
-* **UI-Skills & Design:** Nutze den `impeccable`-Skill für weitreichende UI/UX-Prüfungen oder Frontend-Design-Anpassungen (vorhanden in .agents/skills).
+* **UI-Skills & Design:** Nutze den `impeccable`-Skill für weitreichende UI/UX-Prüfungen oder Frontend-Design-Anpassungen (vorhanden in .agents/skills). `DESIGN.md` im Repository-Root (NVIDIA-Designsystem) dient als verbindliche Design-Referenz für UI-Arbeiten (Layout, Farben, Typografie, Abstände, Komponenten). UI-Ergebnisse gegen `DESIGN.md` prüfen; keine hartkodierten Hex/px/Font-Werte neben den Tokens!
 
 **Befehle vor jedem Commit (alle müssen grün sein):**
 
@@ -512,7 +512,7 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 Tailwind CSS 4 (`@tailwindcss/vite` in `frontend/vite.config.ts`). Es gibt keine handgeschriebenen
 Komponenten-Styles mehr; alles läuft über Utility-Klassen.
 
-**Design-Tokens** (`frontend/src/app.css`, `frontend/index.html`):
+**Design-Tokens** (`frontend/src/app.css`, `frontend/index.html`, sowie verbindlich in `DESIGN.md` im Repo-Root dokumentiert):
 
 - Theme `mint` (grüner Sport-Look, `system-ui`), gesetzt per `data-theme="mint"` auf `<html>`.
 - Dark-Mode ist fest: `data-mode="dark"` auf `<html>` + `@custom-variant dark` in `app.css`
