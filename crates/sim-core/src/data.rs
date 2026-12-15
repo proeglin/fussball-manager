@@ -159,10 +159,10 @@ fn real_squad(def: &ClubDef, squads: Option<&SquadFileDef>, ids: &mut Ids) -> Op
 }
 
 #[derive(Default)]
-struct Ids {
-    club: ClubId,
-    player: PlayerId,
-    matches: MatchId,
+pub(crate) struct Ids {
+    pub(crate) club: ClubId,
+    pub(crate) player: PlayerId,
+    pub(crate) matches: MatchId,
 }
 
 const FIRST: &[&str] = &[
@@ -194,7 +194,7 @@ fn default_budget(strength: u8) -> u64 {
     (1_000_000.0 * 1.12f64.powi(strength as i32 - 40)) as u64
 }
 
-fn derive_short(name: &str) -> String {
+pub(crate) fn derive_short(name: &str) -> String {
     name.chars()
         .filter(|c| c.is_alphabetic())
         .take(3)
@@ -202,7 +202,12 @@ fn derive_short(name: &str) -> String {
         .to_uppercase()
 }
 
-fn generate_squad(def: &ClubDef, tpl: SquadTemplate, ids: &mut Ids, rng: &mut Rng) -> Vec<Player> {
+pub(crate) fn generate_squad(
+    def: &ClubDef,
+    tpl: SquadTemplate,
+    ids: &mut Ids,
+    rng: &mut Rng,
+) -> Vec<Player> {
     let mut players = Vec::new();
     let groups = [
         (Position::GK, tpl.gk),
@@ -353,7 +358,7 @@ fn build_league(
     })
 }
 
-fn new_match(
+pub(crate) fn new_match(
     id: MatchId,
     league: &str,
     matchday: u16,
@@ -373,6 +378,8 @@ fn new_match(
         events: Vec::new(),
         manual: false,
         date,
+        step: 0,
+        winner: None,
     }
 }
 
@@ -417,6 +424,17 @@ pub fn embedded_sources() -> Vec<&'static str> {
 
 pub fn embedded_squads() -> Vec<&'static str> {
     EMBEDDED_SQUADS.iter().map(|(_, s)| *s).collect()
+}
+
+pub fn embedded_league_ids() -> Vec<String> {
+    embedded_sources()
+        .iter()
+        .filter_map(|s| serde_json::from_str::<LeagueDef>(s).ok().map(|d| d.id))
+        .collect()
+}
+
+pub fn embedded_competitions() -> Vec<&'static str> {
+    EMBEDDED_COMPETITIONS.iter().map(|(_, s)| *s).collect()
 }
 
 pub fn embedded_schedules() -> Vec<&'static str> {

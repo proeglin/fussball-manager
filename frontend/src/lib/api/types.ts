@@ -5,8 +5,18 @@ export interface LeagueInfo {
   id: string; name: string; country: string; tier: number; season: string;
   club_count: number; matchday_count: number; clubs: ClubRef[];
 }
+export interface Selection { leagues: string[]; competitions: string[] }
+export interface CatalogEntry { id: string; name: string; kind: "league" | "cup"; country: string }
+export interface StepInfo { label: string; date?: string | null; league_day?: number | null }
+export interface CompetitionInfo {
+  id: string; name: string; country: string; season: string; round_count: number;
+  has_league_phase: boolean; champion_id?: number | null; champion_name?: string | null;
+}
 export interface Overview {
-  current_matchday: number; max_matchday: number; season_over: boolean; leagues: LeagueInfo[];
+  /** Aktueller Kalenderschritt (Liga-Spieltag oder Pokalrunde(n)). */
+  current_matchday: number; max_matchday: number; season_over: boolean;
+  selection: Selection; current_step?: StepInfo | null; calendar: StepInfo[];
+  leagues: LeagueInfo[]; competitions: CompetitionInfo[];
 }
 
 export interface Player {
@@ -24,9 +34,9 @@ export type EventKind =
 export type MatchEvent = { minute: number; club_id: number } & EventKind;
 
 export interface MatchView {
-  id: number; league_id: string; matchday: number;
+  id: number; league_id: string; matchday: number; step: number; round_name?: string | null; knockout: boolean;
   home_id: number; home_name: string; away_id: number; away_name: string;
-  status: "scheduled" | "played"; home_goals: number; away_goals: number;
+  status: "scheduled" | "played"; home_goals: number; away_goals: number; winner_id?: number | null;
   manual: boolean; date?: string | null; events: MatchEvent[];
 }
 export interface TableRow {
@@ -47,4 +57,13 @@ export interface FinishSummary {
 export interface MarketFilter {
   league_id?: string; club_id?: number; position?: Position; min_overall?: number;
   max_value?: number; name?: string; limit?: number;
+}
+
+export interface RoundView {
+  number: number; name: string; date?: string | null; phase: "league_phase" | "knockout"; step: number;
+  generated: boolean; byes: { id: number; name: string }[]; matches: MatchView[];
+}
+export interface CompetitionView {
+  id: string; name: string; country: string; season: string; qualify: number; rounds: RoundView[];
+  league_phase_table?: TableRow[] | null; champion_id?: number | null; champion_name?: string | null;
 }

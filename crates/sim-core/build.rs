@@ -29,6 +29,7 @@ fn main() {
     let mut out = embed(&data.join("leagues"), "EMBEDDED_LEAGUES");
     out.push_str(&embed(&data.join("schedules"), "EMBEDDED_SCHEDULES"));
     out.push_str(&embed(&data.join("squads"), "EMBEDDED_SQUADS"));
+    out.push_str(&embed(&data.join("competitions"), "EMBEDDED_COMPETITIONS"));
     let out_dir = env::var("OUT_DIR").unwrap();
     fs::write(Path::new(&out_dir).join("embedded_leagues.rs"), out).unwrap();
 }

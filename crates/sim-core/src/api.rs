@@ -11,37 +11,58 @@ use serde_json::{json, Value};
 struct MatchView<'a> {
     id: MatchId,
     league_id: &'a str,
+    /// Liga: Spieltag; Wettbewerb: Rundennummer.
     matchday: u16,
+    step: u16,
+    round_name: Option<String>,
+    knockout: bool,
     home_id: ClubId,
-    home_name: &'a str,
+    home_name: String,
     away_id: ClubId,
-    away_name: &'a str,
+    away_name: String,
     status: MatchStatus,
     home_goals: u8,
     away_goals: u8,
+    winner_id: Option<ClubId>,
     manual: bool,
     date: Option<&'a str>,
     events: &'a [Event],
 }
 
-fn match_view<'a>(l: &'a League, m: &'a Match) -> MatchView<'a> {
+fn match_view<'a>(s: &GameState, m: &'a Match) -> MatchView<'a> {
+    let name = |id| s.club_any(id).map_or_else(String::new, |c| c.name.clone());
+    let round = s
+        .competition(&m.league_id)
+        .and_then(|c| c.rounds.get(m.matchday as usize - 1));
     MatchView {
         id: m.id,
         league_id: &m.league_id,
         matchday: m.matchday,
+        step: m.step,
+        round_name: round.map(|r| r.name.clone()),
+        knockout: round.map_or(false, |r| r.phase == RoundPhase::Knockout),
         home_id: m.home,
-        home_name: &l.club(m.home).unwrap().name,
+        home_name: name(m.home),
         away_id: m.away,
-        away_name: &l.club(m.away).unwrap().name,
+        away_name: name(m.away),
         status: m.status,
         home_goals: m.home_goals,
         away_goals: m.away_goals,
+        winner_id: m.winner,
         manual: m.manual,
         date: m.date.as_deref(),
         events: &m.events,
     }
 }
 
+/// Alle Spiele (Ligen und Wettbewerbe), optional auf eine Liga/einen Wettbewerb eingeschränkt.
+fn all_fixtures<'a>(s: &'a GameState, id: Option<&'a str>) -> impl Iterator<Item = &'a Match> {
+    s.leagues
+        .iter()
+        .flat_map(|l| l.fixtures.iter())
+        .chain(s.competitions.iter().flat_map(|c| c.fixtures.iter()))
+        .filter(move |m| id.map_or(true, |i| m.league_id == i))
+}
 #[derive(Deserialize)]
 struct LeagueArgs {
     league_id: LeagueId,
@@ -49,7 +70,7 @@ struct LeagueArgs {
 }
 #[derive(Deserialize)]
 struct MatchdayArgs {
-    league_id: Option<LeagueId>,
+    league_id: Option<String>,
     matchday: Option<u16>,
 }
 #[derive(Deserialize)]
@@ -60,6 +81,12 @@ struct ClubArgs {
 struct SubmitArgs {
     match_id: MatchId,
     events: Vec<Event>,
+    /// Sieger bei K.o.-Remis (optional, sonst automatisch).
+    winner_id: Option<ClubId>,
+}
+#[derive(Deserialize)]
+struct IdArgs {
+    id: String,
 }
 #[derive(Deserialize)]
 struct TransferArgs {
@@ -70,6 +97,9 @@ struct TransferArgs {
 #[derive(Deserialize)]
 struct NewGameArgs {
     seed: Option<u64>,
+    /// Gewählte Ligen/Wettbewerbe; ohne Angabe sind alle aktiv.
+    leagues: Option<Vec<String>>,
+    competitions: Option<Vec<String>>,
 }
 #[derive(Deserialize)]
 struct ImportArgs {
@@ -89,21 +119,102 @@ fn overview(s: &GameState) -> Value {
         "current_matchday": s.current_matchday,
         "max_matchday": s.max_matchday(),
         "season_over": s.season_over(),
+        "selection": s.selection,
+        "current_step": s.current_step().map(|st| json!({"label": st.label, "date": st.date, "league_day": st.league_day})),
+        "calendar": s.calendar.iter().map(|st| json!({"label": st.label, "date": st.date, "league_day": st.league_day})).collect::<Vec<_>>(),
         "leagues": s.leagues.iter().map(|l| json!({
             "id": l.id, "name": l.name, "country": l.country, "tier": l.tier, "season": l.season,
             "club_count": l.clubs.len(), "matchday_count": l.matchday_count,
             "clubs": l.clubs.iter().map(|c| json!({"id": c.id, "name": c.name, "short": c.short, "budget": c.budget})).collect::<Vec<_>>(),
         })).collect::<Vec<_>>(),
+        "competitions": s.competitions.iter().map(|c| json!({
+            "id": c.id, "name": c.name, "country": c.country, "season": c.season,
+            "round_count": c.rounds.len(), "has_league_phase": c.qualify > 0,
+            "champion_id": c.champion(),
+            "champion_name": c.champion().and_then(|id| s.club_any(id)).map(|c| c.name.clone()),
+        })).collect::<Vec<_>>(),
     })
 }
 
+fn club_names(s: &GameState) -> std::collections::HashMap<ClubId, String> {
+    s.leagues
+        .iter()
+        .flat_map(|l| l.clubs.iter())
+        .chain(s.external_clubs.iter())
+        .map(|c| (c.id, c.name.clone()))
+        .collect()
+}
+
+fn competition_view(s: &GameState, c: &Competition) -> Result<Value, String> {
+    let rounds: Vec<Value> = c
+        .rounds
+        .iter()
+        .map(|r| {
+            let matches: Vec<_> = c
+                .fixtures
+                .iter()
+                .filter(|m| m.matchday == r.number)
+                .map(|m| match_view(s, m))
+                .collect();
+            json!({
+                "number": r.number, "name": r.name, "date": r.date, "phase": r.phase,
+                "step": r.step, "generated": r.generated,
+                "byes": r.byes.iter().filter_map(|id| s.club_any(*id)).map(|c| json!({"id": c.id, "name": c.name})).collect::<Vec<_>>(),
+                "matches": matches,
+            })
+        })
+        .collect();
+    let table = if c.qualify > 0 {
+        to_json(&c.league_phase_table(&club_names(s)))?
+    } else {
+        Value::Null
+    };
+    Ok(json!({
+        "id": c.id, "name": c.name, "country": c.country, "season": c.season,
+        "qualify": c.qualify, "rounds": rounds, "league_phase_table": table,
+        "champion_id": c.champion(),
+        "champion_name": c.champion().and_then(|id| s.club_any(id)).map(|c| c.name.clone()),
+    }))
+}
 pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, String> {
     match cmd {
         "overview" => Ok(overview(state)),
         "new_game" => {
-            let NewGameArgs { seed } = args(a)?;
-            *state = GameState::new_embedded(seed.unwrap_or(state.seed));
+            let NewGameArgs {
+                seed,
+                leagues,
+                competitions,
+            } = args(a)?;
+            let selection = match (leagues, competitions) {
+                (None, None) => None,
+                (l, c) => Some(Selection {
+                    leagues: l.unwrap_or_default(),
+                    competitions: c.unwrap_or_default(),
+                }),
+            };
+            *state = GameState::new_embedded_with(seed.unwrap_or(state.seed), selection)?;
             Ok(overview(state))
+        }
+        "catalog" => to_json(&crate::competition::catalog(
+            &crate::data::embedded_sources(),
+            &crate::data::embedded_competitions(),
+        )?),
+        "competition" => {
+            let IdArgs { id } = args(a)?;
+            let c = state.competition(&id).ok_or("Wettbewerb nicht gefunden")?;
+            competition_view(state, c)
+        }
+        "last_results" => {
+            let IdArgs { id } = args(a)?;
+            let last = all_fixtures(state, Some(&id))
+                .filter(|m| m.status == MatchStatus::Played)
+                .map(|m| m.step)
+                .max();
+            let views: Vec<_> = all_fixtures(state, Some(&id))
+                .filter(|m| Some(m.step) == last && m.status == MatchStatus::Played)
+                .map(|m| match_view(state, m))
+                .collect();
+            to_json(&views)
         }
         "export_state" => Ok(json!(
             serde_json::to_string(state).map_err(|e| e.to_string())?
@@ -130,16 +241,9 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
                 matchday,
             } = args(a)?;
             let day = matchday.unwrap_or(state.current_matchday);
-            let views: Vec<_> = state
-                .leagues
-                .iter()
-                .filter(|l| league_id.as_ref().map_or(true, |id| &l.id == id))
-                .flat_map(|l| {
-                    l.fixtures
-                        .iter()
-                        .filter(|m| m.matchday == day)
-                        .map(move |m| match_view(l, m))
-                })
+            let views: Vec<_> = all_fixtures(state, league_id.as_deref())
+                .filter(|m| m.step == day)
+                .map(|m| match_view(state, m))
                 .collect();
             to_json(&views)
         }
@@ -151,8 +255,12 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
             )
         }
         "submit_match" => {
-            let SubmitArgs { match_id, events } = args(a)?;
-            let (h, g) = state.submit_match(match_id, events)?;
+            let SubmitArgs {
+                match_id,
+                events,
+                winner_id,
+            } = args(a)?;
+            let (h, g) = state.submit_match_ext(match_id, events, winner_id)?;
             Ok(json!({"home_goals": h, "away_goals": g}))
         }
         "finish_matchday" => to_json(&state.finish_matchday()?),

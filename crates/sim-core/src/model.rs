@@ -107,6 +107,12 @@ pub struct Match {
     /// Ansetzungsdatum (YYYY-MM-DD), falls im Spielplan hinterlegt.
     #[serde(default)]
     pub date: Option<String>,
+    /// Kalenderschritt (1-basiert), in dem das Spiel stattfindet.
+    #[serde(default)]
+    pub step: u16,
+    /// Sieger bei K.o.-Spielen (auch nach Verlängerung/Elfmeterschießen).
+    #[serde(default)]
+    pub winner: Option<ClubId>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -125,4 +131,61 @@ impl League {
     pub fn club(&self, id: ClubId) -> Option<&Club> {
         self.clubs.iter().find(|c| c.id == id)
     }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RoundPhase {
+    LeaguePhase,
+    Knockout,
+}
+
+/// Runde eines Pokal-/Europapokal-Wettbewerbs (statt Spieltag einer Liga).
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Round {
+    /// 1-basiert, durchgehend über Ligaphase und K.o.-Runden.
+    pub number: u16,
+    pub name: String,
+    pub date: Option<String>,
+    pub phase: RoundPhase,
+    /// Kalenderschritt, dem die Runde zugeordnet ist.
+    pub step: u16,
+    /// Anzahl Teams, die nach der K.o.-Runde noch dabei sind.
+    pub survivors: u16,
+    /// Ob die Paarungen schon ausgelost sind (K.o.-Runden entstehen aus den Siegern der Vorrunde).
+    pub generated: bool,
+    /// Vereine mit Freilos in dieser Runde (sie sind automatisch weiter).
+    pub byes: Vec<ClubId>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Competition {
+    pub id: String,
+    pub name: String,
+    pub country: String,
+    pub season: String,
+    pub rounds: Vec<Round>,
+    pub fixtures: Vec<Match>,
+    pub participants: Vec<ClubId>,
+    /// Setzreihenfolge für die erste K.o.-Runde (nur Pokale ohne Ligaphase).
+    pub seeds: Vec<ClubId>,
+    /// Anzahl Qualifizierter der Ligaphase (0 = keine Ligaphase).
+    pub qualify: u16,
+}
+
+/// Auswahl der simulierten Wettbewerbe (Teil des Spielstands).
+#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Selection {
+    pub leagues: Vec<String>,
+    pub competitions: Vec<String>,
+}
+
+/// Ein Kalenderschritt: ein Liga-Spieltag oder eine Gruppe von Pokalrunden im selben Zeitfenster.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Step {
+    pub label: String,
+    pub date: Option<String>,
+    pub league_day: Option<u16>,
+    /// (Wettbewerbs-ID, Rundennummer)
+    pub rounds: Vec<(String, u16)>,
 }

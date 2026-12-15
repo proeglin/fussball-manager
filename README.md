@@ -102,7 +102,34 @@ Stärke und Marktwert liefert die API nicht: sie werden deterministisch aus FNV-
 Alter berechnet (stabil über Neustarts). Die Kader sind so unvollständig wie TheSportsDB (einige Vereine <20 Spieler,
 einzelne ohne/mit nur einem Torwart).
 
+## Wettbewerbe, Auswahl und Kalender
+
+Zusätzlich zu den 8 Ligen: UEFA Champions League (TheSportsDB-ID 4480), DFB-Pokal (4485), FA Cup (4482),
+Copa del Rey (4483, spanisch), Coppa Italia (4506). Daten (`schedule/league/<id>/2025-2026`, v2-API) sind per
+`build.rs` aus `crates/sim-core/data/competitions/<id>.json` eingebettet (neues Verzeichnis, da Pokale keine Spieltage
+einer Tabelle sind): Stufen mit Datum und Anzahl Weiterkommender, Teilnehmer, bei der CL die komplette Ligaphase
+(8 Spieltage, 144 Spiele) und 17 externe Klubs (ohne Platz in den 8 Ligen, generierter Kader, Stärke geschätzt).
+
+* **Modell:** `Competition` mit `Round`s (Runden statt Spieltage; `RoundPhase::LeaguePhase`/`Knockout`). K.o.-Runden
+  werden erst nach Abschluss der Vorrunde ausgelost. Pro Stufe spielen nur so viele Teams, dass die geplante Zahl
+  Weiterkommender erreicht wird; die Stärksten bekommen ein Freilos (so passen unregelmäßige Teilnehmerzahlen).
+  Pokale enthalten nur Teilnehmer aus den 8 Ligen (FA Cup ab Runde 3, Copa ab Runde 1 mit den Ligavereinen).
+  Einzelspiele statt Hin-/Rückspiel; bei Remis entscheidet ein stärkegewichteter Zufall (oder `winner_id` im Ticker).
+* **Kalender:** `GameState.calendar` ist eine chronologische Liste von `Step`s; `current_matchday` zählt Schritte.
+  Liga-Spieltag k liegt am Median-Datum der Termine aller gewählten Ligen (monoton), jede Pokalrunde an ihrem Datum.
+  Gleichzeitige Rundenzeiten liegen so in der Lücke zwischen zwei Liga-Spieltagen; Pokalrunden verschiedener Wettbewerbe
+  innerhalb von 3 Tagen werden zu einem Schritt zusammengefasst. Jeder Schritt verhält sich wie ein Spieltag
+  (auswählbar für Ticker, Rest simuliert).
+* **Auswahl:** `GameState.selection` (`leagues`, `competitions`; serialisierbar). Der Startbildschirm bietet alle 13
+  Wettbewerbe mit Checkboxen (Default: alle). Nicht gewählte Wettbewerbe haben weder Dashboard-Eintrag noch Schritte
+  noch Spiele; Vereine nicht gewählter Ligen, die in einem gewählten Pokal spielen, sind nur dort als externe Teilnehmer
+  vorhanden (nicht auf dem Transfermarkt). API: `catalog`, `new_game {seed, leagues, competitions}`, `competition {id}`,
+  `last_results {id}`.
+
 ## Stand / offene Punkte
+
+* Pokale: kein Hin-/Rückspiel, keine Qualifikationsrunden/Amateurklubs, keine Pokal-Torschützenliste,
+  CL-Externe haben Platzhalter-Kader und geschätzte Stärken; Auslosung ist zufällig statt reale Paarungen.
 
 * Ligen: reale Vereine, Spielpläne und Kader 2025/26 (verifiziert, s. o.); Stärken und
   Marktwerte sind deterministisch generierte Platzhalter.

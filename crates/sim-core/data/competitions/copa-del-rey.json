@@ -1,0 +1,87 @@
+{
+ "id": "copa-del-rey",
+ "name": "Copa del Rey",
+ "country": "Spanien",
+ "season": "2025/26",
+ "stages": [
+  {
+   "name": "1. Runde",
+   "date": "2025-10-28",
+   "survivors": 64
+  },
+  {
+   "name": "2. Runde",
+   "date": "2025-12-02",
+   "survivors": 32
+  },
+  {
+   "name": "Sechzehntelfinale",
+   "date": "2025-12-16",
+   "survivors": 16
+  },
+  {
+   "name": "Achtelfinale",
+   "date": "2026-01-13",
+   "survivors": 8
+  },
+  {
+   "name": "Viertelfinale",
+   "date": "2026-02-03",
+   "survivors": 4
+  },
+  {
+   "name": "Halbfinale",
+   "date": "2026-02-11",
+   "survivors": 2
+  },
+  {
+   "name": "Finale",
+   "date": "2026-04-18",
+   "survivors": 1
+  }
+ ],
+ "participants": [
+  "Burgos CF",
+  "UD Las Palmas",
+  "Girona FC",
+  "Getafe CF",
+  "Valencia CF",
+  "Real Oviedo",
+  "Granada CF",
+  "Albacete Balompié",
+  "Racing de Santander",
+  "Real Sociedad",
+  "Sevilla FC",
+  "Cultural Leonesa",
+  "Cádiz CF",
+  "SD Huesca",
+  "CD Mirandés",
+  "CD Leganés",
+  "Real Sporting de Gijón",
+  "CA Osasuna",
+  "Rayo Vallecano",
+  "Córdoba CF",
+  "Villarreal CF",
+  "AD Ceuta",
+  "UD Almería",
+  "Real Zaragoza",
+  "SD Eibar",
+  "Real Valladolid",
+  "RCD Mallorca",
+  "Elche CF",
+  "CD Castellón",
+  "RCD Espanyol",
+  "Málaga CF",
+  "Deportivo Alavés",
+  "Levante UD",
+  "Real Betis",
+  "Celta de Vigo",
+  "Deportivo La Coruña",
+  "FC Andorra",
+  "FC Barcelona",
+  "Real Madrid",
+  "Atlético de Madrid",
+  "Athletic Club"
+ ],
+ "external_clubs": []
+}

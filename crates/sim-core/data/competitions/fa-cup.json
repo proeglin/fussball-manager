@@ -1,0 +1,85 @@
+{
+ "id": "fa-cup",
+ "name": "FA Cup",
+ "country": "England",
+ "season": "2025/26",
+ "stages": [
+  {
+   "name": "3. Runde",
+   "date": "2026-01-09",
+   "survivors": 32
+  },
+  {
+   "name": "4. Runde",
+   "date": "2026-02-13",
+   "survivors": 16
+  },
+  {
+   "name": "5. Runde",
+   "date": "2026-03-06",
+   "survivors": 8
+  },
+  {
+   "name": "Viertelfinale",
+   "date": "2026-04-04",
+   "survivors": 4
+  },
+  {
+   "name": "Halbfinale",
+   "date": "2026-04-25",
+   "survivors": 2
+  },
+  {
+   "name": "Finale",
+   "date": "2026-05-16",
+   "survivors": 1
+  }
+ ],
+ "participants": [
+  "Oxford United",
+  "Preston North End",
+  "Wrexham",
+  "Nottingham Forest",
+  "Bristol City",
+  "Watford",
+  "Burnley",
+  "Millwall",
+  "Birmingham City",
+  "Charlton Athletic",
+  "Chelsea",
+  "Leicester City",
+  "Southampton",
+  "Everton",
+  "Sunderland",
+  "Fulham",
+  "Middlesbrough",
+  "Ipswich Town",
+  "Crystal Palace",
+  "Manchester City",
+  "Newcastle United",
+  "AFC Bournemouth",
+  "Sheffield Wednesday",
+  "Brentford",
+  "Stoke City",
+  "Coventry City",
+  "Tottenham Hotspur",
+  "Aston Villa",
+  "Wolverhampton Wanderers",
+  "Derby County",
+  "Leeds United",
+  "Hull City",
+  "Blackburn Rovers",
+  "Manchester United",
+  "Brighton & Hove Albion",
+  "Norwich City",
+  "Portsmouth",
+  "Arsenal",
+  "Sheffield United",
+  "Swansea City",
+  "West Bromwich Albion",
+  "West Ham United",
+  "Queens Park Rangers",
+  "Liverpool"
+ ],
+ "external_clubs": []
+}

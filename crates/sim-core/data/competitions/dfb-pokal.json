@@ -1,0 +1,77 @@
+{
+ "id": "dfb-pokal",
+ "name": "DFB-Pokal",
+ "country": "Deutschland",
+ "season": "2025/26",
+ "stages": [
+  {
+   "name": "1. Runde",
+   "date": "2025-08-15",
+   "survivors": 32
+  },
+  {
+   "name": "2. Runde",
+   "date": "2025-10-28",
+   "survivors": 16
+  },
+  {
+   "name": "Achtelfinale",
+   "date": "2025-12-02",
+   "survivors": 8
+  },
+  {
+   "name": "Viertelfinale",
+   "date": "2026-02-03",
+   "survivors": 4
+  },
+  {
+   "name": "Halbfinale",
+   "date": "2026-04-22",
+   "survivors": 2
+  },
+  {
+   "name": "Finale",
+   "date": "2026-05-23",
+   "survivors": 1
+  }
+ ],
+ "participants": [
+  "1. FC Magdeburg",
+  "Arminia Bielefeld",
+  "SV Werder Bremen",
+  "Bayer 04 Leverkusen",
+  "1. FC Union Berlin",
+  "Eintracht Frankfurt",
+  "RB Leipzig",
+  "Hamburger SV",
+  "FC St. Pauli",
+  "1. FC Heidenheim",
+  "VfL Bochum",
+  "Hannover 96",
+  "SV Darmstadt 98",
+  "TSG Hoffenheim",
+  "VfL Wolfsburg",
+  "1. FC Nürnberg",
+  "SC Freiburg",
+  "Karlsruher SC",
+  "SV Elversberg",
+  "SC Paderborn 07",
+  "1. FC Kaiserslautern",
+  "1. FC Köln",
+  "Borussia Mönchengladbach",
+  "Holstein Kiel",
+  "FC Augsburg",
+  "SpVgg Greuther Fürth",
+  "FC Schalke 04",
+  "Dynamo Dresden",
+  "1. FSV Mainz 05",
+  "Fortuna Düsseldorf",
+  "Borussia Dortmund",
+  "Preußen Münster",
+  "Hertha BSC",
+  "Eintracht Braunschweig",
+  "VfB Stuttgart",
+  "FC Bayern München"
+ ],
+ "external_clubs": []
+}

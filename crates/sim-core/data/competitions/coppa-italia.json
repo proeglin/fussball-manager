@@ -1,0 +1,81 @@
+{
+ "id": "coppa-italia",
+ "name": "Coppa Italia",
+ "country": "Italien",
+ "season": "2025/26",
+ "stages": [
+  {
+   "name": "1. Runde",
+   "date": "2025-08-15",
+   "survivors": 32
+  },
+  {
+   "name": "2. Runde",
+   "date": "2025-09-23",
+   "survivors": 16
+  },
+  {
+   "name": "Achtelfinale",
+   "date": "2025-12-02",
+   "survivors": 8
+  },
+  {
+   "name": "Viertelfinale",
+   "date": "2026-02-04",
+   "survivors": 4
+  },
+  {
+   "name": "Halbfinale",
+   "date": "2026-03-03",
+   "survivors": 2
+  },
+  {
+   "name": "Finale",
+   "date": "2026-05-13",
+   "survivors": 1
+  }
+ ],
+ "participants": [
+  "Virtus Entella",
+  "Padova",
+  "US Avellino 1912",
+  "Pescara Calcio",
+  "FC Empoli",
+  "Reggiana",
+  "US Sassuolo",
+  "US Catanzaro",
+  "US Lecce",
+  "Juve Stabia",
+  "Genua",
+  "Venezia FC",
+  "Mantova",
+  "Como 1907",
+  "Südtirol",
+  "US Cremonese",
+  "Palermo FC",
+  "Cagliari",
+  "AC Monza",
+  "Frosinone Calcio",
+  "AC Mailand",
+  "Bari",
+  "Parma",
+  "Cesena FC",
+  "AC Pisa",
+  "Spezia Calcio",
+  "Sampdoria",
+  "Udinese",
+  "Carrarese Calcio",
+  "FC Turin",
+  "Modena FC",
+  "Hellas Verona",
+  "Juventus",
+  "Atalanta",
+  "Inter Mailand",
+  "SSC Neapel",
+  "FC Bologna",
+  "Lazio Rom",
+  "AS Rom",
+  "ACF Fiorentina"
+ ],
+ "external_clubs": []
+}

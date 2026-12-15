@@ -3,7 +3,11 @@
 
   let { overview, onchange }: { overview: Overview; onchange: () => void } = $props();
 
-  let leagueId = $state(overview.leagues[0]?.id ?? "");
+  // "" = alle Wettbewerbe des aktuellen Kalenderschritts
+  let leagueId = $state("");
+  let winnerId = $state<number | null>(null);
+  const compName = (id: string) =>
+    overview.leagues.find((l) => l.id === id)?.name ?? overview.competitions.find((c) => c.id === id)?.name ?? id;
   let matches = $state<MatchView[]>([]);
   let selected = $state<MatchView | null>(null);
   let squads = $state<Record<number, Squad>>({});
@@ -37,7 +41,7 @@
 
   async function load() {
     try {
-      matches = await api.matchday(leagueId);
+      matches = await api.matchday(leagueId || undefined);
     } catch (e) {
       error = String(e);
     }
@@ -55,6 +59,7 @@
     events = [];
     message = error = "";
     p1 = p2 = null;
+    winnerId = null;
     for (const id of [m.home_id, m.away_id]) squads[id] ??= await api.squad(id);
   }
 
@@ -75,7 +80,7 @@
   async function save() {
     if (!selected) return;
     try {
-      const r = await api.submitMatch(selected.id, events);
+      const r = await api.submitMatch(selected.id, events, winnerId ?? undefined);
       message = `${selected.home_name} ${r.home_goals}:${r.away_goals} ${selected.away_name} gespeichert`;
       selected = null;
       await load();
@@ -87,7 +92,7 @@
   async function finish() {
     try {
       const s = await api.finishMatchday();
-      message = `${s.finished_matchday}. Spieltag abgeschlossen, ${s.simulated} Spiele simuliert.`;
+      message = `Schritt ${s.finished_matchday} abgeschlossen, ${s.simulated} Spiele simuliert.`;
       selected = null;
       onchange();
     } catch (e) {
@@ -109,7 +114,9 @@
 
 <div class="row">
   <select bind:value={leagueId}>
+    <option value="">Alle Wettbewerbe</option>
     {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
+    {#each overview.competitions as c}<option value={c.id}>{c.name}</option>{/each}
   </select>
   <button onclick={finish} disabled={overview.season_over}>Spieltag abschließen (Rest simulieren)</button>
 </div>
@@ -121,11 +128,12 @@
 {:else}
   <div class="grid">
     <section class="card">
-      <h2>{overview.current_matchday}. Spieltag – Spiel wählen</h2>
+      <h2>{overview.current_step?.label ?? `${overview.current_matchday}. Spieltag`} <span class="muted">{overview.current_step?.date ?? ""}</span> – Spiel wählen</h2>
       <table>
         <tbody>
           {#each matches as m}
             <tr class:sel={selected?.id === m.id}>
+              <td class="muted">{compName(m.league_id)}{m.round_name ? ` · ${m.round_name}` : ""}</td>
               <td class="l">{m.home_name}</td>
               <td>{m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}</td>
               <td class="l">{m.away_name}</td>
@@ -136,7 +144,7 @@
               </td>
             </tr>
           {:else}
-            <tr><td class="muted">Keine Spiele in dieser Liga an diesem Spieltag.</td></tr>
+            <tr><td class="muted">Keine Spiele in diesem Schritt.</td></tr>
           {/each}
         </tbody>
       </table>
@@ -177,6 +185,16 @@
           {/if}
           <button onclick={addEvent}>Hinzufügen</button>
         </div>
+        {#if selected.knockout && score[0] === score[1]}
+          <div class="row">
+            <span class="muted">K.o.-Spiel, Remis: wer kommt weiter?</span>
+            <select bind:value={winnerId}>
+              <option value={null}>automatisch (Elfmeterschießen)</option>
+              <option value={selected.home_id}>{selected.home_name}</option>
+              <option value={selected.away_id}>{selected.away_name}</option>
+            </select>
+          </div>
+        {/if}
         <ul>
           {#each events as e, i}
             <li>{e.minute}' {e.club_id === selected.home_id ? selected.home_name : selected.away_name} – {describe(e)}

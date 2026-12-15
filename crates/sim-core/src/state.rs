@@ -1,19 +1,39 @@
 //! Spielzustand: Ligen, aktueller Spieltag, Ticker-Eingabe, automatische Simulation.
+use crate::competition;
 use crate::data;
 use crate::model::*;
 use crate::rng::Rng;
 use crate::sim;
 use crate::transfer::TransferRecord;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct GameState {
     pub seed: u64,
     pub leagues: Vec<League>,
-    /// Aktueller Spieltag (1-basiert); > max_matchday = Saison beendet.
+    /// Pokal-/Europapokal-Wettbewerbe der gewählten Auswahl.
+    #[serde(default)]
+    pub competitions: Vec<Competition>,
+    /// Teilnehmer der Wettbewerbe ohne Platz in einer gewählten Liga (nicht auf dem Transfermarkt).
+    #[serde(default)]
+    pub external_clubs: Vec<Club>,
+    /// Gewählte Wettbewerbe (Ligen + Pokale).
+    #[serde(default)]
+    pub selection: Selection,
+    /// Chronologischer Saisonkalender; current_matchday zählt dessen Schritte.
+    #[serde(default)]
+    pub calendar: Vec<Step>,
+    /// Aktueller Kalenderschritt (1-basiert); > max_matchday = Saison beendet.
     pub current_matchday: u16,
     pub transfers: Vec<TransferRecord>,
     rng: Rng,
+}
+
+#[derive(Clone, Copy)]
+enum Loc {
+    League(usize, usize),
+    Comp(usize, usize),
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -41,34 +61,154 @@ impl GameState {
         schedules: &[P],
         squads: &[Q],
     ) -> Result<Self, String> {
+        Self::new_full(seed, sources, schedules, squads, &[] as &[&str], None)
+    }
+
+    /// Vollständiger Konstruktor: Ligen, Spielpläne, Kader, Wettbewerbe und Auswahl.
+    /// Ohne Auswahl (None) sind alle übergebenen Ligen und Wettbewerbe aktiv.
+    pub fn new_full<S: AsRef<str>, P: AsRef<str>, Q: AsRef<str>, C: AsRef<str>>(
+        seed: u64,
+        sources: &[S],
+        schedules: &[P],
+        squads: &[Q],
+        comps: &[C],
+        selection: Option<Selection>,
+    ) -> Result<Self, String> {
         let mut rng = Rng::new(seed);
-        let leagues = data::build_leagues(sources, schedules, squads, &mut rng)?;
-        Ok(Self {
+        let mut leagues = data::build_leagues(sources, schedules, squads, &mut rng)?;
+        let mut ids = data::Ids::default();
+        for l in &leagues {
+            ids.matches = ids
+                .matches
+                .max(l.fixtures.iter().map(|m| m.id).max().unwrap_or(0));
+            for c in &l.clubs {
+                ids.club = ids.club.max(c.id);
+                ids.player = ids
+                    .player
+                    .max(c.players.iter().map(|p| p.id).max().unwrap_or(0));
+            }
+        }
+        let (mut competitions, generated) = {
+            let all: Vec<&Club> = leagues.iter().flat_map(|l| l.clubs.iter()).collect();
+            competition::build_competitions(comps, &all, &mut ids, &mut rng)?
+        };
+        let selection = match selection {
+            Some(s) => {
+                for id in &s.leagues {
+                    if !leagues.iter().any(|l| &l.id == id) {
+                        return Err(format!("Unbekannte Liga '{id}'"));
+                    }
+                }
+                for id in &s.competitions {
+                    if !competitions.iter().any(|c| &c.id == id) {
+                        return Err(format!("Unbekannter Wettbewerb '{id}'"));
+                    }
+                }
+                s
+            }
+            None => Selection {
+                leagues: leagues.iter().map(|l| l.id.clone()).collect(),
+                competitions: competitions.iter().map(|c| c.id.clone()).collect(),
+            },
+        };
+        competitions.retain(|c| selection.competitions.contains(&c.id));
+        let (kept, dropped): (Vec<League>, Vec<League>) = leagues
+            .drain(..)
+            .partition(|l| selection.leagues.contains(&l.id));
+        leagues = kept;
+        let needed: std::collections::HashSet<ClubId> = competitions
+            .iter()
+            .flat_map(|c| c.participants.iter().copied())
+            .collect();
+        let external_clubs: Vec<Club> = dropped
+            .into_iter()
+            .flat_map(|l| l.clubs)
+            .chain(generated)
+            .filter(|c| needed.contains(&c.id))
+            .collect();
+        let calendar = competition::build_calendar(&mut leagues, &mut competitions);
+        let mut s = Self {
             seed,
             leagues,
+            competitions,
+            external_clubs,
+            selection,
+            calendar,
             current_matchday: 1,
             transfers: Vec::new(),
             rng,
-        })
+        };
+        s.advance_competitions();
+        Ok(s)
     }
 
-    /// Neues Spiel mit den eingebetteten Ligen.
-    pub fn new_embedded(seed: u64) -> Self {
-        Self::new_with_squads(
+    /// Neues Spiel mit den eingebetteten Ligen und Wettbewerben; ohne Auswahl ist alles aktiv.
+    pub fn new_embedded_with(seed: u64, selection: Option<Selection>) -> Result<Self, String> {
+        Self::new_full(
             seed,
             &data::embedded_sources(),
             &data::embedded_schedules(),
             &data::embedded_squads(),
+            &data::embedded_competitions(),
+            selection,
         )
-        .expect("eingebettete Ligadaten sind gültig")
+    }
+
+    /// Neues Spiel mit den eingebetteten Ligen.
+    pub fn new_embedded(seed: u64) -> Self {
+        Self::new_embedded_with(seed, None).expect("eingebettete Daten sind gültig")
+    }
+
+    /// Nur die Ligen, ohne Pokale (Spieltag n = Kalenderschritt n).
+    pub fn new_embedded_leagues_only(seed: u64) -> Self {
+        let sel = Selection {
+            leagues: data::embedded_league_ids(),
+            competitions: Vec::new(),
+        };
+        Self::new_embedded_with(seed, Some(sel)).expect("eingebettete Daten sind gültig")
+    }
+
+    fn advance_competitions(&mut self) {
+        let names: HashMap<ClubId, String> = self
+            .leagues
+            .iter()
+            .flat_map(|l| l.clubs.iter())
+            .chain(self.external_clubs.iter())
+            .map(|c| (c.id, c.name.clone()))
+            .collect();
+        let mut next = self
+            .leagues
+            .iter()
+            .flat_map(|l| l.fixtures.iter())
+            .chain(self.competitions.iter().flat_map(|c| c.fixtures.iter()))
+            .map(|m| m.id)
+            .max()
+            .unwrap_or(0);
+        for c in &mut self.competitions {
+            competition::advance(c, &names, &mut next, &mut self.rng);
+        }
+    }
+
+    /// Verein aus einer gewählten Liga oder ein externer Wettbewerbsteilnehmer.
+    pub fn club_any(&self, id: ClubId) -> Option<&Club> {
+        self.leagues
+            .iter()
+            .find_map(|l| l.club(id))
+            .or_else(|| self.external_clubs.iter().find(|c| c.id == id))
+    }
+
+    pub fn competition(&self, id: &str) -> Option<&Competition> {
+        self.competitions.iter().find(|c| c.id == id)
+    }
+
+    /// Aktueller Kalenderschritt.
+    pub fn current_step(&self) -> Option<&Step> {
+        self.calendar
+            .get((self.current_matchday as usize).checked_sub(1)?)
     }
 
     pub fn max_matchday(&self) -> u16 {
-        self.leagues
-            .iter()
-            .map(|l| l.matchday_count)
-            .max()
-            .unwrap_or(0)
+        self.calendar.len() as u16
     }
 
     pub fn season_over(&self) -> bool {
@@ -98,31 +238,101 @@ impl GameState {
         })
     }
 
-    fn locate_match(&self, id: MatchId) -> Option<(usize, usize)> {
-        self.leagues.iter().enumerate().find_map(|(li, l)| {
-            l.fixtures
-                .iter()
-                .position(|m| m.id == id)
-                .map(|mi| (li, mi))
-        })
+    fn locate_match(&self, id: MatchId) -> Option<Loc> {
+        self.leagues
+            .iter()
+            .enumerate()
+            .find_map(|(li, l)| {
+                l.fixtures
+                    .iter()
+                    .position(|m| m.id == id)
+                    .map(|mi| Loc::League(li, mi))
+            })
+            .or_else(|| {
+                self.competitions.iter().enumerate().find_map(|(ci, c)| {
+                    c.fixtures
+                        .iter()
+                        .position(|m| m.id == id)
+                        .map(|mi| Loc::Comp(ci, mi))
+                })
+            })
+    }
+
+    fn fixture(&self, loc: Loc) -> &Match {
+        match loc {
+            Loc::League(l, m) => &self.leagues[l].fixtures[m],
+            Loc::Comp(c, m) => &self.competitions[c].fixtures[m],
+        }
+    }
+
+    fn fixture_mut(&mut self, loc: Loc) -> &mut Match {
+        match loc {
+            Loc::League(l, m) => &mut self.leagues[l].fixtures[m],
+            Loc::Comp(c, m) => &mut self.competitions[c].fixtures[m],
+        }
+    }
+
+    fn is_knockout(&self, loc: Loc) -> bool {
+        match loc {
+            Loc::League(..) => false,
+            Loc::Comp(c, m) => {
+                let comp = &self.competitions[c];
+                comp.rounds[comp.fixtures[m].matchday as usize - 1].phase == RoundPhase::Knockout
+            }
+        }
+    }
+
+    /// Sieger eines K.o.-Spiels; bei Remis entscheidet der Zufall gewichtet nach Vereinsstärke
+    /// (Verlängerung/Elfmeterschießen), außer `forced` ist angegeben.
+    fn decide_winner(
+        &mut self,
+        home: ClubId,
+        away: ClubId,
+        hg: u8,
+        ag: u8,
+        forced: Option<ClubId>,
+    ) -> Result<ClubId, String> {
+        if hg != ag {
+            return Ok(if hg > ag { home } else { away });
+        }
+        match forced {
+            Some(w) if w == home || w == away => Ok(w),
+            Some(_) => Err("Sieger gehört nicht zum Spiel".into()),
+            None => {
+                let s = |id| self.club_any(id).map_or(50.0, |c| c.strength as f64);
+                let p_home = s(home) / (s(home) + s(away));
+                Ok(if self.rng.chance(p_home) { home } else { away })
+            }
+        }
     }
 
     /// Ergebnis eines gewählten Spiels per Live-Ticker setzen; der Spielstand folgt aus den Tor-Ereignissen.
     pub fn submit_match(
         &mut self,
         match_id: MatchId,
-        mut events: Vec<Event>,
+        events: Vec<Event>,
     ) -> Result<(u8, u8), String> {
-        let (li, mi) = self.locate_match(match_id).ok_or("Spiel nicht gefunden")?;
-        let league = &self.leagues[li];
-        let m = &league.fixtures[mi];
+        self.submit_match_ext(match_id, events, None)
+    }
+
+    /// Wie `submit_match`; `winner` entscheidet ein K.o.-Spiel nach Remis (sonst automatisch).
+    pub fn submit_match_ext(
+        &mut self,
+        match_id: MatchId,
+        mut events: Vec<Event>,
+        winner: Option<ClubId>,
+    ) -> Result<(u8, u8), String> {
+        let loc = self.locate_match(match_id).ok_or("Spiel nicht gefunden")?;
+        let m = self.fixture(loc);
         if m.status == MatchStatus::Played {
             return Err("Spiel wurde bereits gespielt".into());
         }
-        if m.matchday != self.current_matchday {
+        if m.step != self.current_matchday {
             return Err("Nur Spiele des aktuellen Spieltags können eingegeben werden".into());
         }
-        let (home, away) = (league.club(m.home).unwrap(), league.club(m.away).unwrap());
+        let (hid, aid) = (m.home, m.away);
+        let home = self.club_any(hid).ok_or("Verein nicht gefunden")?;
+        let away = self.club_any(aid).ok_or("Verein nicht gefunden")?;
         for e in &events {
             if e.minute > 130 {
                 return Err(format!("Ungültige Minute {}", e.minute));
@@ -163,12 +373,18 @@ impl GameState {
         }
         events.sort_by_key(|e| e.minute);
         let (hg, ag) = sim::score_from_events(home.id, away.id, &events);
-        let m = &mut self.leagues[li].fixtures[mi];
+        let w = if self.is_knockout(loc) {
+            Some(self.decide_winner(hid, aid, hg, ag, winner)?)
+        } else {
+            None
+        };
+        let m = self.fixture_mut(loc);
         m.events = events;
         m.home_goals = hg;
         m.away_goals = ag;
         m.status = MatchStatus::Played;
         m.manual = true;
+        m.winner = w;
         Ok((hg, ag))
     }
 
@@ -178,35 +394,54 @@ impl GameState {
             return Err("Saison ist beendet".into());
         }
         let day = self.current_matchday;
-        let mut simulated = 0;
-        for li in 0..self.leagues.len() {
-            let pending: Vec<usize> = self.leagues[li]
-                .fixtures
-                .iter()
-                .enumerate()
-                .filter(|(_, m)| m.matchday == day && m.status == MatchStatus::Scheduled)
-                .map(|(i, _)| i)
-                .collect();
-            for mi in pending {
-                let outcome = {
-                    let l = &self.leagues[li];
-                    let m = &l.fixtures[mi];
-                    sim::simulate_match(
-                        l.club(m.home).unwrap(),
-                        l.club(m.away).unwrap(),
-                        &mut self.rng,
-                    )
-                };
-                let m = &mut self.leagues[li].fixtures[mi];
-                m.home_goals = outcome.home_goals;
-                m.away_goals = outcome.away_goals;
-                m.events = outcome.events;
-                m.status = MatchStatus::Played;
-                m.manual = false;
-                simulated += 1;
+        let mut pending: Vec<Loc> = Vec::new();
+        for (li, l) in self.leagues.iter().enumerate() {
+            for (mi, m) in l.fixtures.iter().enumerate() {
+                if m.step == day && m.status == MatchStatus::Scheduled {
+                    pending.push(Loc::League(li, mi));
+                }
             }
         }
+        for (ci, c) in self.competitions.iter().enumerate() {
+            for (mi, m) in c.fixtures.iter().enumerate() {
+                if m.step == day && m.status == MatchStatus::Scheduled {
+                    pending.push(Loc::Comp(ci, mi));
+                }
+            }
+        }
+        let simulated = pending.len();
+        for loc in pending {
+            let (hid, aid) = {
+                let m = self.fixture(loc);
+                (m.home, m.away)
+            };
+            let outcome = {
+                let (leagues, ext) = (&self.leagues, &self.external_clubs);
+                let find = |id| {
+                    leagues
+                        .iter()
+                        .find_map(|l| l.club(id))
+                        .or_else(|| ext.iter().find(|c| c.id == id))
+                        .ok_or("Verein nicht gefunden")
+                };
+                let (h, a) = (find(hid)?, find(aid)?);
+                sim::simulate_match(h, a, &mut self.rng)
+            };
+            let w = if self.is_knockout(loc) {
+                Some(self.decide_winner(hid, aid, outcome.home_goals, outcome.away_goals, None)?)
+            } else {
+                None
+            };
+            let m = self.fixture_mut(loc);
+            m.home_goals = outcome.home_goals;
+            m.away_goals = outcome.away_goals;
+            m.events = outcome.events;
+            m.status = MatchStatus::Played;
+            m.manual = false;
+            m.winner = w;
+        }
         self.current_matchday += 1;
+        self.advance_competitions();
         Ok(FinishSummary {
             finished_matchday: day,
             simulated,

@@ -20,13 +20,22 @@ pub struct TableRow {
 }
 
 pub fn compute_table(league: &League) -> Vec<TableRow> {
-    let mut rows: Vec<TableRow> = league
+    let clubs: Vec<(ClubId, String)> = league
         .clubs
         .iter()
-        .map(|c| TableRow {
+        .map(|c| (c.id, c.name.clone()))
+        .collect();
+    table_for(&clubs, &league.fixtures)
+}
+
+/// Tabelle aus beliebigen Vereinen und Spielen (Liga oder Ligaphase eines Europapokals).
+pub fn table_for(clubs: &[(ClubId, String)], fixtures: &[Match]) -> Vec<TableRow> {
+    let mut rows: Vec<TableRow> = clubs
+        .iter()
+        .map(|(id, name)| TableRow {
             rank: 0,
-            club_id: c.id,
-            club_name: c.name.clone(),
+            club_id: *id,
+            club_name: name.clone(),
             played: 0,
             won: 0,
             drawn: 0,
@@ -43,11 +52,7 @@ pub fn compute_table(league: &League) -> Vec<TableRow> {
         .map(|(i, r)| (r.club_id, i))
         .collect();
 
-    for m in league
-        .fixtures
-        .iter()
-        .filter(|m| m.status == MatchStatus::Played)
-    {
+    for m in fixtures.iter().filter(|m| m.status == MatchStatus::Played) {
         let (hg, ag) = (m.home_goals as u16, m.away_goals as u16);
         for (club, gf, ga) in [(m.home, hg, ag), (m.away, ag, hg)] {
             let r = &mut rows[idx[&club]];

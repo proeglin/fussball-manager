@@ -1,5 +1,6 @@
 //! sim-core: reiner Simulationskern ohne Tauri-/Filesystem-/Thread-Abhängigkeit (WASM-tauglich).
 pub mod api;
+pub mod competition;
 pub mod data;
 pub mod model;
 pub mod rng;

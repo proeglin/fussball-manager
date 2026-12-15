@@ -1,0 +1,220 @@
+use sim_core::competition::day_number;
+use sim_core::model::*;
+use sim_core::GameState;
+use std::collections::HashSet;
+
+fn sel(leagues: &[&str], comps: &[&str]) -> Selection {
+    Selection {
+        leagues: leagues.iter().map(|s| s.to_string()).collect(),
+        competitions: comps.iter().map(|s| s.to_string()).collect(),
+    }
+}
+
+#[test]
+fn default_selection_contains_all_thirteen() {
+    let s = GameState::new_embedded(1);
+    assert_eq!(s.selection.leagues.len(), 8);
+    assert_eq!(s.selection.competitions.len(), 5);
+    assert_eq!(s.leagues.len(), 8);
+    assert_eq!(s.competitions.len(), 5);
+}
+
+#[test]
+fn selection_filters_everything_out() {
+    let s = GameState::new_embedded_with(1, Some(sel(&["bundesliga"], &["dfb-pokal"]))).unwrap();
+    assert_eq!(s.leagues.len(), 1);
+    assert_eq!(s.competitions.len(), 1);
+    assert!(s
+        .calendar
+        .iter()
+        .all(|st| st.rounds.iter().all(|(c, _)| c == "dfb-pokal")));
+    // Keine Spiele nicht gewählter Wettbewerbe im Kalender
+    let json = serde_json::to_string(&s.calendar).unwrap();
+    assert!(!json.contains("champions-league") && !json.contains("fa-cup"));
+    // DFB-Pokal-Teilnehmer aus der nicht gewählten 2. Bundesliga sind nur externe Teilnehmer
+    assert!(s.external_clubs.iter().all(|c| c.league_id != "bundesliga"));
+    assert!(s
+        .external_clubs
+        .iter()
+        .any(|c| c.league_id == "bundesliga2"));
+    // Nicht gewählte Liga ist nirgends als Liga vorhanden
+    assert!(s.league("premier-league").is_none());
+    let none = GameState::new_embedded_with(1, Some(sel(&["serie-a"], &[]))).unwrap();
+    assert!(none.competitions.is_empty() && none.external_clubs.is_empty());
+    assert_eq!(none.max_matchday(), 38);
+    assert!(GameState::new_embedded_with(1, Some(sel(&["nope"], &[]))).is_err());
+}
+
+#[test]
+fn knockout_rounds_are_ordered_and_shrink() {
+    let s = GameState::new_embedded(1);
+    for c in &s.competitions {
+        let mut prev_date: Option<&str> = None;
+        let mut prev_step = 0;
+        for (i, r) in c.rounds.iter().enumerate() {
+            assert_eq!(r.number as usize, i + 1);
+            assert!(
+                r.step > prev_step,
+                "{}: Runde {} nicht nach Vorrunde",
+                c.id,
+                r.name
+            );
+            prev_step = r.step;
+            if let (Some(p), Some(d)) = (prev_date, r.date.as_deref()) {
+                assert!(d > p, "{}: Datum {} nicht nach {}", c.id, d, p);
+            }
+            prev_date = r.date.as_deref();
+        }
+        let ko: Vec<&Round> = c
+            .rounds
+            .iter()
+            .filter(|r| r.phase == RoundPhase::Knockout)
+            .collect();
+        assert_eq!(ko.last().unwrap().survivors, 1, "{} endet mit Finale", c.id);
+        assert!(ko.windows(2).all(|w| w[0].survivors > w[1].survivors));
+    }
+    let cl = s.competition("champions-league").unwrap();
+    assert_eq!(
+        cl.rounds
+            .iter()
+            .filter(|r| r.phase == RoundPhase::LeaguePhase)
+            .count(),
+        8
+    );
+    assert_eq!(cl.fixtures.len(), 144);
+}
+
+#[test]
+fn cup_rounds_sit_between_league_days() {
+    let s = GameState::new_embedded(1);
+    let mut last: i64 = i64::MIN;
+    let mut league_days = 0;
+    let mut cup_steps = 0;
+    for st in &s.calendar {
+        let d = day_number(st.date.as_deref().expect("jeder Schritt hat ein Datum")).unwrap();
+        assert!(d >= last, "Kalender nicht chronologisch bei '{}'", st.label);
+        last = d;
+        if st.league_day.is_some() {
+            league_days += 1;
+            assert!(st.rounds.is_empty());
+        } else {
+            cup_steps += 1;
+            assert!(!st.rounds.is_empty());
+        }
+    }
+    assert_eq!(league_days, 46);
+    assert!(cup_steps >= 20);
+    // Jedes Pokalspiel gehört zu genau dem Schritt seiner Runde
+    for c in &s.competitions {
+        for m in &c.fixtures {
+            assert!(s.calendar[m.step as usize - 1]
+                .rounds
+                .contains(&(c.id.clone(), m.matchday)));
+        }
+    }
+}
+
+#[test]
+fn full_season_with_all_competitions_has_champions() {
+    let mut s = GameState::new_embedded(7);
+    let mut guard = 0;
+    while !s.season_over() {
+        s.finish_matchday().unwrap();
+        guard += 1;
+        assert!(guard < 500);
+    }
+    for c in &s.competitions {
+        assert!(
+            c.rounds.iter().all(|r| r.generated),
+            "{} unvollständig",
+            c.id
+        );
+        assert!(c.fixtures.iter().all(|m| m.status == MatchStatus::Played));
+        let champ = c
+            .champion()
+            .unwrap_or_else(|| panic!("{} ohne Sieger", c.id));
+        assert!(c.participants.contains(&champ));
+        // K.o.-Sieger hat in jedem Spiel gewonnen oder war Beteiligter
+        for m in c
+            .fixtures
+            .iter()
+            .filter(|m| c.rounds[m.matchday as usize - 1].phase == RoundPhase::Knockout)
+        {
+            let w = m.winner.expect("K.o.-Spiel mit Sieger");
+            assert!(w == m.home || w == m.away);
+            if m.home_goals != m.away_goals {
+                assert_eq!(
+                    w,
+                    if m.home_goals > m.away_goals {
+                        m.home
+                    } else {
+                        m.away
+                    }
+                );
+            }
+        }
+        let ids: HashSet<_> = c.fixtures.iter().map(|m| m.id).collect();
+        assert_eq!(
+            ids.len(),
+            c.fixtures.len(),
+            "doppelte Match-IDs in {}",
+            c.id
+        );
+    }
+}
+
+#[test]
+fn cup_match_via_ticker_and_state_roundtrip() {
+    let mut s = GameState::new_embedded(3);
+    // Schritt 1 ist eine Pokalrunde (DFB-Pokal 1. Runde im August)
+    let step = s.current_step().unwrap().clone();
+    assert!(step.league_day.is_none());
+    let m = s
+        .competition("dfb-pokal")
+        .unwrap()
+        .fixtures
+        .iter()
+        .find(|m| m.step == 1)
+        .unwrap()
+        .clone();
+    s.submit_match(m.id, vec![]).unwrap();
+    let played = s
+        .competition("dfb-pokal")
+        .unwrap()
+        .fixtures
+        .iter()
+        .find(|x| x.id == m.id)
+        .unwrap();
+    assert_eq!(played.status, MatchStatus::Played);
+    assert!(
+        played.winner.is_some(),
+        "Remis wird per Entscheidung aufgelöst"
+    );
+    let json = serde_json::to_string(&s).unwrap();
+    let back: GameState = serde_json::from_str(&json).unwrap();
+    assert_eq!(back.selection, s.selection);
+    assert_eq!(back.calendar.len(), s.calendar.len());
+    assert_eq!(back.competitions.len(), 5);
+}
+
+#[test]
+fn api_catalog_and_new_game_selection() {
+    use serde_json::json;
+    let mut s = GameState::new_embedded(1);
+    let cat = sim_core::api::dispatch(&mut s, "catalog", json!({})).unwrap();
+    assert_eq!(cat.as_array().unwrap().len(), 13);
+    let ov = sim_core::api::dispatch(
+        &mut s,
+        "new_game",
+        json!({"leagues": ["laliga"], "competitions": ["copa-del-rey"]}),
+    )
+    .unwrap();
+    assert_eq!(ov["leagues"].as_array().unwrap().len(), 1);
+    assert_eq!(ov["competitions"].as_array().unwrap().len(), 1);
+    let md = sim_core::api::dispatch(&mut s, "matchday", json!({})).unwrap();
+    assert!(md
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|m| m["league_id"] == "copa-del-rey" || m["league_id"] == "laliga"));
+}

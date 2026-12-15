@@ -9,5 +9,7 @@ thread_local! {
 /// Gleiche Schnittstelle wie der Tauri-Command `sim_call`: Befehl + JSON-Argumente -> JSON.
 #[wasm_bindgen]
 pub fn call(cmd: &str, args_json: &str) -> Result<String, JsValue> {
-    STATE.with(|s| api::dispatch_json(&mut s.borrow_mut(), cmd, args_json)).map_err(|e| JsValue::from_str(&e))
+    STATE
+        .with(|s| api::dispatch_json(&mut s.borrow_mut(), cmd, args_json))
+        .map_err(|e| JsValue::from_str(&e))
 }

@@ -8,7 +8,7 @@ use sim_core::GameState;
 
 #[test]
 fn loads_all_eight_leagues() {
-    let s = GameState::new_embedded(1);
+    let s = GameState::new_embedded_leagues_only(1);
     let ids: Vec<_> = s.leagues.iter().map(|l| l.id.as_str()).collect();
     assert_eq!(
         ids,
@@ -28,8 +28,16 @@ fn loads_all_eight_leagues() {
         assert_eq!(l.fixtures.len(), l.clubs.len() * (l.clubs.len() - 1));
         for c in &l.clubs {
             // Echte TheSportsDB-Kader: API-ID und Geburtsdatum bleiben erhalten.
-            assert!(c.players.len() >= 16, "{} hat nur {} Spieler", c.name, c.players.len());
-            assert!(c.players.iter().all(|p| p.api_id.is_some() && p.birth_date.is_some()));
+            assert!(
+                c.players.len() >= 16,
+                "{} hat nur {} Spieler",
+                c.name,
+                c.players.len()
+            );
+            assert!(c
+                .players
+                .iter()
+                .all(|p| p.api_id.is_some() && p.birth_date.is_some()));
         }
     }
 }
@@ -48,7 +56,7 @@ fn schedule_is_balanced() {
 
 #[test]
 fn full_season_simulation_and_table() {
-    let mut s = GameState::new_embedded(42);
+    let mut s = GameState::new_embedded_leagues_only(42);
     while !s.season_over() {
         s.finish_matchday().unwrap();
     }
@@ -74,7 +82,7 @@ fn full_season_simulation_and_table() {
 #[test]
 fn simulation_is_deterministic() {
     let run = |seed| {
-        let mut s = GameState::new_embedded(seed);
+        let mut s = GameState::new_embedded_leagues_only(seed);
         s.finish_matchday().unwrap();
         s.leagues[0]
             .fixtures
@@ -88,7 +96,7 @@ fn simulation_is_deterministic() {
 
 #[test]
 fn ticker_input_sets_score_and_rest_is_simulated() {
-    let mut s = GameState::new_embedded(3);
+    let mut s = GameState::new_embedded_leagues_only(3);
     let m = s.leagues[0]
         .fixtures
         .iter()
@@ -144,7 +152,7 @@ fn ticker_input_sets_score_and_rest_is_simulated() {
 
 #[test]
 fn ticker_rejects_foreign_players() {
-    let mut s = GameState::new_embedded(3);
+    let mut s = GameState::new_embedded_leagues_only(3);
     let m = s.leagues[0].fixtures[0].clone();
     let foreign = s.leagues[1].clubs[0].players[0].id;
     let ev = Event {
@@ -157,7 +165,7 @@ fn ticker_rejects_foreign_players() {
 
 #[test]
 fn transfer_moves_player_and_money() {
-    let mut s = GameState::new_embedded(5);
+    let mut s = GameState::new_embedded_leagues_only(5);
     let seller = s.leagues[1].clubs[0].clone(); // 2. Bundesliga
     let buyer = s.leagues[0].clubs[0].clone(); // FC Bayern, ligaübergreifend
     let p = seller.players[0].clone();
@@ -206,7 +214,7 @@ fn state_roundtrip_and_custom_league() {
 
 #[test]
 fn embedded_real_schedules_2025_26() {
-    let s = GameState::new_embedded(1);
+    let s = GameState::new_embedded_leagues_only(1);
     let days: Vec<_> = s
         .leagues
         .iter()
