@@ -2,7 +2,15 @@
   import Logo from "../lib/Logo.svelte";
   import { api, type MatchEvent, type MatchView, type Overview, type Player, type Squad } from "../lib/api";
 
-  let { overview, onchange }: { overview: Overview; onchange: () => void } = $props();
+  let {
+    overview,
+    onchange,
+    onautosave,
+  }: {
+    overview: Overview;
+    onchange: () => void;
+    onautosave?: () => void;
+  } = $props();
 
   // "" = alle Wettbewerbe des aktuellen Kalenderschritts
   let leagueId = $state("");
@@ -85,6 +93,7 @@
       message = `${selected.home_name} ${r.home_goals}:${r.away_goals} ${selected.away_name} gespeichert`;
       selected = null;
       await load();
+      onautosave?.();
     } catch (e) {
       error = String(e);
     }

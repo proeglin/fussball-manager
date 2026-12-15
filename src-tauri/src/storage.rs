@@ -1,0 +1,389 @@
+//! Persistente Spielstand-Speicherung auf Platte für die Tauri-Desktop-App.
+//! Speichert im Tauri-App-Data-Verzeichnis unter `saves/` (`autosave.json` und `slots/*.json`).
+use serde::Serialize;
+use sim_core::save::{from_save_json, parse_save_header, to_save_json, SaveMeta};
+use sim_core::GameState;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::time::{SystemTime, UNIX_EPOCH};
+use tauri::Manager;
+
+#[derive(Clone, Debug, Serialize)]
+pub struct SaveSlotInfo {
+    pub id: String,
+    pub name: String,
+    pub saved_at: String,
+    pub meta: SaveMeta,
+    pub size_bytes: usize,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct LoadedSave {
+    pub overview: serde_json::Value,
+    pub saved_at: String,
+    pub meta: SaveMeta,
+}
+
+/// Liefert das Basisverzeichnis für Spielstände (`<app_data_dir>/saves`).
+/// Optional über `FUSSBALL_SAISON_SAVE_DIR` für isolierte Tests überschreibbar.
+pub fn saves_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    if let Ok(override_dir) = std::env::var("FUSSBALL_SAISON_SAVE_DIR") {
+        let trimmed = override_dir.trim();
+        if !trimmed.is_empty() {
+            let p = PathBuf::from(trimmed);
+            fs::create_dir_all(p.join("slots"))
+                .map_err(|e| format!("Speicherverzeichnis konnte nicht erstellt werden: {e}"))?;
+            return Ok(p);
+        }
+    }
+    let base = app
+        .path()
+        .app_data_dir()
+        .map_err(|e| format!("App-Data-Verzeichnis nicht verfügbar: {e}"))?
+        .join("saves");
+    fs::create_dir_all(base.join("slots"))
+        .map_err(|e| format!("Speicherverzeichnis konnte nicht erstellt werden: {e}"))?;
+    Ok(base)
+}
+
+/// Schreibt eine Datei atomar über eine temporäre `.tmp`-Datei + `rename`.
+pub fn atomic_write(target: &Path, content: &str) -> Result<(), String> {
+    if let Some(parent) = target.parent() {
+        fs::create_dir_all(parent)
+            .map_err(|e| format!("Verzeichnis konnte nicht erstellt werden: {e}"))?;
+    }
+    let file_name = target
+        .file_name()
+        .and_then(|s| s.to_str())
+        .ok_or_else(|| "Ungültiger Ziel-Dateiname".to_string())?;
+    let tmp = target.with_file_name(format!("{file_name}.tmp"));
+    fs::write(&tmp, content.as_bytes())
+        .map_err(|e| format!("Temporäre Spielstand-Datei konnte nicht geschrieben werden: {e}"))?;
+    fs::rename(&tmp, target).map_err(|e| {
+        let _ = fs::remove_file(&tmp);
+        format!("Spielstand konnte nicht atomar gespeichert werden: {e}")
+    })
+}
+
+/// Strenge Validierung einer Slot-ID ohne Path-Traversal (nur ASCII `[a-zA-Z0-9_-]`).
+pub fn validate_slot_id(id: &str) -> Result<&str, String> {
+    if id.is_empty() || id.len() > 96 {
+        return Err("Ungültige Speicherstand-ID.".into());
+    }
+    if !id
+        .bytes()
+        .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+    {
+        return Err("Ungültige Zeichen in der Speicherstand-ID.".into());
+    }
+    Ok(id)
+}
+
+/// Erzeugt eine sichere, dateisystemtaugliche Slug-ID für einen benannten Slot.
+pub fn make_slot_id(slots_dir: &Path, name: &str, saved_at: &str) -> String {
+    let ts: String = saved_at
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .take(15)
+        .collect();
+    let ts_part = if ts.is_empty() {
+        let secs = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        format!("{secs}")
+    } else {
+        ts
+    };
+
+    let mut slug = String::new();
+    let mut prev_dash = false;
+    for ch in name.chars() {
+        let lower = ch.to_ascii_lowercase();
+        let mapped = match lower {
+            'a'..='z' | '0'..='9' => Some(lower),
+            'ä' => {
+                slug.push_str("ae");
+                prev_dash = false;
+                None
+            }
+            'ö' => {
+                slug.push_str("oe");
+                prev_dash = false;
+                None
+            }
+            'ü' => {
+                slug.push_str("ue");
+                prev_dash = false;
+                None
+            }
+            'ß' => {
+                slug.push_str("ss");
+                prev_dash = false;
+                None
+            }
+            _ => {
+                if !prev_dash && !slug.is_empty() {
+                    slug.push('-');
+                    prev_dash = true;
+                }
+                None
+            }
+        };
+        if let Some(c) = mapped {
+            slug.push(c);
+            prev_dash = false;
+        }
+        if slug.len() >= 40 {
+            break;
+        }
+    }
+    let slug = slug.trim_matches('-');
+    let base = if slug.is_empty() {
+        format!("{ts_part}_spielstand")
+    } else {
+        format!("{ts_part}_{slug}")
+    };
+
+    let mut candidate = base.clone();
+    let mut suffix = 2u32;
+    while slots_dir.join(format!("{candidate}.json")).exists() {
+        candidate = format!("{base}-{suffix}");
+        suffix += 1;
+    }
+    candidate
+}
+
+fn fallback_iso_timestamp() -> String {
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0);
+    // Howard Hinnants ziviler Kalenderalgorithmus (UTC, ohne externe Crates).
+    let days = secs.div_euclid(86_400);
+    let rem = secs.rem_euclid(86_400);
+    let hour = rem / 3600;
+    let min = (rem % 3600) / 60;
+    let sec = rem % 60;
+
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = (z - era * 146_097) as u64;
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146_096) / 365;
+    let y = yoe as i64 + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = if m <= 2 { y + 1 } else { y };
+    format!("{year:04}-{m:02}-{d:02}T{hour:02}:{min:02}:{sec:02}Z")
+}
+
+pub fn normalize_timestamp(saved_at: Option<String>) -> String {
+    saved_at
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(fallback_iso_timestamp)
+}
+
+pub fn write_autosave(
+    dir: &Path,
+    state: &GameState,
+    saved_at: Option<String>,
+) -> Result<SaveSlotInfo, String> {
+    let ts = normalize_timestamp(saved_at);
+    let json = to_save_json(state, Some("Auto-Save".into()), Some(ts.clone()))?;
+    let path = dir.join("autosave.json");
+    atomic_write(&path, &json)?;
+    let header = parse_save_header(&json)?;
+    Ok(SaveSlotInfo {
+        id: "autosave".into(),
+        name: "Auto-Save".into(),
+        saved_at: header.saved_at,
+        meta: header.meta,
+        size_bytes: json.len(),
+    })
+}
+
+pub fn read_autosave_info(dir: &Path) -> Result<Option<SaveSlotInfo>, String> {
+    let path = dir.join("autosave.json");
+    if !path.exists() {
+        return Ok(None);
+    }
+    let json = fs::read_to_string(&path)
+        .map_err(|e| format!("Auto-Save konnte nicht gelesen werden: {e}"))?;
+    let header = parse_save_header(&json)?;
+    Ok(Some(SaveSlotInfo {
+        id: "autosave".into(),
+        name: header
+            .meta
+            .name
+            .clone()
+            .unwrap_or_else(|| "Auto-Save".into()),
+        saved_at: header.saved_at,
+        meta: header.meta,
+        size_bytes: json.len(),
+    }))
+}
+
+pub fn read_autosave_file(dir: &Path) -> Result<Option<sim_core::save::SaveFile>, String> {
+    let path = dir.join("autosave.json");
+    if !path.exists() {
+        return Ok(None);
+    }
+    let json = fs::read_to_string(&path)
+        .map_err(|e| format!("Auto-Save konnte nicht gelesen werden: {e}"))?;
+    from_save_json(&json).map(Some)
+}
+
+pub fn list_slots_in_dir(dir: &Path) -> Result<Vec<SaveSlotInfo>, String> {
+    let slots_dir = dir.join("slots");
+    if !slots_dir.exists() {
+        return Ok(Vec::new());
+    }
+    let entries = fs::read_dir(&slots_dir)
+        .map_err(|e| format!("Speicherstände konnten nicht gelesen werden: {e}"))?;
+    let mut items = Vec::new();
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.extension().and_then(|s| s.to_str()) != Some("json") {
+            continue;
+        }
+        let Some(stem) = path.file_stem().and_then(|s| s.to_str()) else {
+            continue;
+        };
+        if validate_slot_id(stem).is_err() {
+            continue;
+        }
+        let Ok(json) = fs::read_to_string(&path) else {
+            continue;
+        };
+        if let Ok(header) = parse_save_header(&json) {
+            let name = header
+                .meta
+                .name
+                .clone()
+                .filter(|s| !s.is_empty())
+                .unwrap_or_else(|| stem.to_string());
+            items.push(SaveSlotInfo {
+                id: stem.to_string(),
+                name,
+                saved_at: header.saved_at,
+                meta: header.meta,
+                size_bytes: json.len(),
+            });
+        }
+    }
+    items.sort_by(|a, b| {
+        b.saved_at
+            .cmp(&a.saved_at)
+            .then_with(|| a.name.cmp(&b.name))
+    });
+    Ok(items)
+}
+
+pub fn write_slot_in_dir(
+    dir: &Path,
+    state: &GameState,
+    name: String,
+    saved_at: Option<String>,
+) -> Result<SaveSlotInfo, String> {
+    let trimmed = name.trim().to_string();
+    if trimmed.is_empty() {
+        return Err("Bitte einen Namen für den Spielstand eingeben.".into());
+    }
+    let slots_dir = dir.join("slots");
+    fs::create_dir_all(&slots_dir)
+        .map_err(|e| format!("Slot-Verzeichnis konnte nicht erstellt werden: {e}"))?;
+    let ts = normalize_timestamp(saved_at);
+    let id = make_slot_id(&slots_dir, &trimmed, &ts);
+    let json = to_save_json(state, Some(trimmed.clone()), Some(ts))?;
+    let path = slots_dir.join(format!("{id}.json"));
+    atomic_write(&path, &json)?;
+    let header = parse_save_header(&json)?;
+    Ok(SaveSlotInfo {
+        id,
+        name: trimmed,
+        saved_at: header.saved_at,
+        meta: header.meta,
+        size_bytes: json.len(),
+    })
+}
+
+pub fn read_slot_in_dir(dir: &Path, id: &str) -> Result<sim_core::save::SaveFile, String> {
+    let clean = validate_slot_id(id)?;
+    let path = dir.join("slots").join(format!("{clean}.json"));
+    if !path.exists() {
+        return Err("Speicherstand nicht gefunden.".into());
+    }
+    let json = fs::read_to_string(&path)
+        .map_err(|e| format!("Speicherstand konnte nicht gelesen werden: {e}"))?;
+    from_save_json(&json)
+}
+
+pub fn delete_slot_in_dir(dir: &Path, id: &str) -> Result<(), String> {
+    let clean = validate_slot_id(id)?;
+    let path = dir.join("slots").join(format!("{clean}.json"));
+    if !path.exists() {
+        return Err("Speicherstand nicht gefunden.".into());
+    }
+    fs::remove_file(&path).map_err(|e| format!("Speicherstand konnte nicht gelöscht werden: {e}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn slot_id_validation_blocks_path_traversal() {
+        assert!(validate_slot_id("../secret").is_err());
+        assert!(validate_slot_id("..\\secret").is_err());
+        assert!(validate_slot_id("foo/bar").is_err());
+        assert!(validate_slot_id("foo.json").is_err());
+        assert!(validate_slot_id("").is_err());
+        assert!(validate_slot_id("20261215T190000Z_saison-2025-26").is_ok());
+    }
+
+    #[test]
+    fn autosave_and_slots_roundtrip_atomically() {
+        let dir = std::env::temp_dir().join(format!("fussball_saison_test_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        let mut state = GameState::new_embedded_with(
+            7,
+            Some(sim_core::Selection {
+                leagues: vec!["bundesliga".into()],
+                competitions: vec![],
+            }),
+        )
+        .unwrap();
+        state.finish_matchday().unwrap();
+
+        let auto_info = write_autosave(&dir, &state, Some("2026-12-15T18:00:00Z".into())).unwrap();
+        assert_eq!(auto_info.meta.matchday, 2);
+        assert!(dir.join("autosave.json").exists());
+        assert!(!dir.join("autosave.json.tmp").exists());
+
+        let loaded_auto = read_autosave_file(&dir).unwrap().unwrap();
+        assert_eq!(loaded_auto.state.current_matchday, 2);
+
+        let slot = write_slot_in_dir(
+            &dir,
+            &state,
+            "Saison 2025/26 – Spieltag 2".into(),
+            Some("2026-12-15T18:05:00Z".into()),
+        )
+        .unwrap();
+        let list = list_slots_in_dir(&dir).unwrap();
+        assert_eq!(list.len(), 1);
+        assert_eq!(list[0].id, slot.id);
+        assert_eq!(list[0].name, "Saison 2025/26 – Spieltag 2");
+
+        let loaded_slot = read_slot_in_dir(&dir, &slot.id).unwrap();
+        assert_eq!(loaded_slot.state.current_matchday, 2);
+
+        delete_slot_in_dir(&dir, &slot.id).unwrap();
+        assert!(list_slots_in_dir(&dir).unwrap().is_empty());
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+}

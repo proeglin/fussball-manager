@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { api, backendName, type Overview } from "./lib/api";
+  import { api, backendName, type LoadedSave, type Overview, type SaveSlotInfo } from "./lib/api";
+  import SaveModal from "./lib/SaveModal.svelte";
+  import { saveStorage } from "./lib/storage";
   import Setup from "./screens/Setup.svelte";
   import Dashboard from "./screens/Dashboard.svelte";
   import Matchday from "./screens/Matchday.svelte";
@@ -9,17 +11,68 @@
   let screen = $state<Screen>("dashboard");
   let overview = $state<Overview | null>(null);
   let error = $state("");
-  // Beim App-Start (und über "Neue Saison") erscheint zuerst die Wettbewerbs-Auswahl.
+  let autosaveNotice = $state("");
+  let initializing = $state(true);
   let setup = $state(true);
+  let hasActiveSeason = $state(false);
+  let saveModalOpen = $state(false);
+  let autosaveInfo = $state<SaveSlotInfo | null>(null);
 
-  async function refresh() {
+  async function persistAutosave() {
+    try {
+      autosaveInfo = await saveStorage.saveAutosave();
+      autosaveNotice = "";
+    } catch (e) {
+      autosaveNotice = `Auto-Save fehlgeschlagen: ${String(e)}`;
+    }
+  }
+
+  async function refreshAndAutosave() {
     try {
       overview = await api.overview();
+      await persistAutosave();
     } catch (e) {
       error = String(e);
     }
   }
-  refresh();
+
+  async function init() {
+    try {
+      const loaded = await saveStorage.loadAutosave();
+      if (loaded) {
+        overview = loaded.overview;
+        hasActiveSeason = true;
+        setup = false;
+        screen = "dashboard";
+        autosaveInfo = await saveStorage.getAutosaveInfo().catch(() => null);
+        return;
+      }
+    } catch (e) {
+      autosaveNotice = `Auto-Save konnte nicht geladen werden (${String(e)}). Starte im Setup.`;
+    }
+    try {
+      overview = await api.overview();
+      hasActiveSeason = false;
+      setup = true;
+    } catch (e) {
+      error = String(e);
+    } finally {
+      initializing = false;
+    }
+  }
+
+  init().finally(() => {
+    initializing = false;
+  });
+
+  function handleSaveLoaded(loaded: LoadedSave) {
+    overview = loaded.overview;
+    hasActiveSeason = true;
+    setup = false;
+    screen = "dashboard";
+    autosaveNotice = "";
+    error = "";
+  }
 
   const tabs: [Screen, string][] = [
     ["dashboard", "Liga-Dashboard"],
@@ -30,7 +83,7 @@
 
 <div class="flex min-h-dvh flex-col bg-nv-surface-dark text-nv-on-dark">
   <header class="sticky top-0 z-30 border-b border-white/15 bg-nv-surface-dark shadow-[0_0_5px_0_rgba(0,0,0,0.3)]">
-    <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 md:px-6">
+    <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 md:px-6">
       <div class="mr-auto flex items-center gap-2.5">
         <span class="inline-block size-3 shrink-0 bg-nv-primary" aria-hidden="true"></span>
         <h1 class="text-lg font-bold tracking-tight text-nv-on-dark md:text-xl">Saison-Simulation</h1>
@@ -51,11 +104,30 @@
             {backendName}
           </span>
         </div>
-        <button class="nv-btn-neutral text-sm" onclick={() => (setup = true)}>Neue Saison</button>
+      {/if}
+
+      {#if !initializing}
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="nv-btn-neutral px-3.5 text-sm"
+            onclick={() => (saveModalOpen = true)}>
+            <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 3h9l3 3v11H4V3z" stroke-linejoin="miter" />
+              <path d="M7 3v5h6V3M7 17v-5h6v5" stroke-linejoin="miter" />
+            </svg>
+            <span>Spielstand</span>
+          </button>
+          {#if overview && !setup}
+            <button type="button" class="nv-btn-neutral px-3.5 text-sm" onclick={() => (setup = true)}>
+              Neue Saison
+            </button>
+          {/if}
+        </div>
       {/if}
     </div>
 
-    {#if !setup}
+    {#if !setup && !initializing}
       <nav
         class="mx-auto flex w-full max-w-7xl gap-1 border-t border-white/10 px-4 md:px-6"
         aria-label="Hauptnavigation">
@@ -75,27 +147,51 @@
   </header>
 
   <main class="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6">
+    {#if autosaveNotice}
+      <p class="mb-4 rounded-[2px] border border-nv-warning-bright bg-nv-warning/15 px-4 py-3 text-sm font-bold text-nv-on-dark">
+        {autosaveNotice}
+      </p>
+    {/if}
+
     {#if error}
       <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-4 font-bold text-nv-on-dark">{error}</p>
+    {:else if initializing}
+      <p class="text-nv-ash">Lade Spielstand …</p>
     {:else if setup}
       <Setup
         current={overview}
+        canCancel={hasActiveSeason}
         onstart={(o) => {
           overview = o;
+          hasActiveSeason = true;
           screen = "dashboard";
           setup = false;
+          autosaveNotice = "";
+          persistAutosave();
         }}
+        oncancel={() => (setup = false)}
       />
     {:else if overview}
       {#if screen === "dashboard"}
         <Dashboard {overview} />
       {:else if screen === "matchday"}
-        <Matchday {overview} onchange={refresh} />
+        <Matchday {overview} onchange={refreshAndAutosave} onautosave={persistAutosave} />
       {:else}
-        <Transfers {overview} onchange={refresh} />
+        <Transfers {overview} onchange={refreshAndAutosave} />
       {/if}
     {:else}
       <p class="text-nv-ash">Lade …</p>
     {/if}
   </main>
 </div>
+
+{#if saveModalOpen}
+  <SaveModal
+    {overview}
+    {hasActiveSeason}
+    {autosaveInfo}
+    onclose={() => (saveModalOpen = false)}
+    onloaded={handleSaveLoaded}
+    onautosaveupdate={(info) => (autosaveInfo = info)}
+  />
+{/if}

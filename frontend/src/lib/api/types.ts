@@ -69,3 +69,28 @@ export interface CompetitionView {
   id: string; name: string; country: string; season: string; qualify: number; rounds: RoundView[];
   league_phase_table?: TableRow[] | null; champion_id?: number | null; champion_name?: string | null;
 }
+
+export interface SaveMeta {
+  name?: string | null;
+  season_label: string;
+  matchday: number;
+  total_steps: number;
+  step_label: string;
+  competitions_count: number;
+  matches_played: number;
+  season_over: boolean;
+}
+
+export interface SaveSlotInfo {
+  id: string;
+  name: string;
+  saved_at: string;
+  meta: SaveMeta;
+  size_bytes: number;
+}
+
+export interface LoadedSave {
+  overview: Overview;
+  saved_at: string;
+  meta: SaveMeta;
+}

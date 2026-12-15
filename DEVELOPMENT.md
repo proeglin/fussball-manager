@@ -96,13 +96,16 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │   │   ├── schedule.rs       Doppelrunde per Kreismethode (Fallback ohne Spielplan-Datei)
 │   │   │   ├── table.rs          Tabellenberechnung, Torschützen
 │   │   │   ├── transfer.rs       Marktsuche, Transferregeln
+│   │   │   ├── save.rs           versioniertes Save-Envelope-Format (`SaveFile`, `SaveMeta`, Validierung)
 │   │   │   └── rng.rs            deterministischer Zufall (seedbar, ohne externe Crates)
 │   │   └── tests/
 │   │       ├── core.rs           Ligen, Spielpläne, Saison, Ticker, Transfers, Determinismus, State-Roundtrip
-│   │       └── competitions.rs   Auswahl, Kalender, K.o.-Runden, CL-Externe, Extern↔Liga-Transfer, API
+│   │       ├── competitions.rs   Auswahl, Kalender, K.o.-Runden, CL-Externe, Extern↔Liga-Transfer, API
+│   │       └── save.rs           SaveFile-Roundtrip (Tabellen/Events/Transfers/Pokale), JSON-Größe, Negativ-Tests
 │   └── sim-wasm/src/lib.rs       wasm-bindgen: `call(cmd, args_json) -> json`; hält den GameState
 ├── src-tauri/                    Tauri-2-Shell
-│   ├── src/lib.rs                `sim_call`-Command; GameState in Mutex (Start: new_embedded(1))
+│   ├── src/lib.rs                `sim_call` + Save-Commands (`save_autosave`, `load_autosave`, Slots)
+│   ├── src/storage.rs            atomare Datei-Persistenz in `<app_data_dir>/saves/` (`.tmp` + `rename`)
 │   ├── src/main.rs               Einstieg
 │   ├── tauri.conf.json           Fenster 1200x800; beforeDevCommand/-BuildCommand rufen npm --prefix frontend auf
 │   ├── build.rs, icons/          Tauri-Build, App-Icons
@@ -121,6 +124,8 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
         │   └── Transfers.svelte  Marktsuche (Filter Liga/Position/Name), Käufer wählen, Transferhistorie
         └── lib/
             ├── SquadModal.svelte Kader-Popup (Torwart/Verteidigung/Mittelfeld/Sturm; Name, Alter, Stärke, Marktwert)
+            ├── SaveModal.svelte  Spielstand-Popup (Auto-Save-Status, benannte Slots, JSON-Export/-Import)
+            ├── storage.ts        einheitliche Save-Persistenz: Tauri-Commands (Desktop) vs. IndexedDB (Browser/PWA)
             ├── format.ts         Formatierer (z. B. eur())
             ├── competitionStyle.ts  Emoji-„Logo“ + Markenfarben je Wettbewerbs-ID (Setup-Karten)
             └── api/
@@ -189,8 +194,10 @@ npm run build:web                       # Produktions-Build nach frontend/dist
 * **CRLF/LF:** Quelldateien liegen teils mit CRLF vor (Windows, Git-Warnung „LF will be replaced by CRLF“ ist
   harmlos). Beim programmatischen Editieren Zeilenenden beachten.
 * **Erster Build dauert** (Tauri/WebView2-Abhängigkeiten); danach inkrementell (~30 s).
-* Beim Start der Desktop-App erscheint zuerst der **Setup-Screen**; der GameState ist bis zum Klick auf „Starten“
-  bereits mit allen 13 Wettbewerben und Seed 1 initialisiert.
+* Beim Start der Desktop-App bzw. PWA wird automatisch nach einem vorhandenen **Auto-Save** gesucht: existiert
+  einer, startet die App direkt im **Liga-Dashboard** der laufenden Saison; andernfalls erscheint der
+  **Setup-Screen** (der GameState ist bis zum Klick auf „Starten“ bereits mit allen 13 Wettbewerben und Seed 1
+  initialisiert).
 
 ---
 
@@ -364,9 +371,46 @@ Wichtige Zusammenhänge:
 `overview` · `catalog` · `new_game {seed?, leagues?, competitions?}` · `competition {id}` · `last_results {id}` ·
 `table {league_id}` · `scorers {league_id, limit}` · `matchday {league_id?, matchday?}` · `squad {club_id}` ·
 `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `market_search {…MarketFilter}` ·
-`transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}`.
+`transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}` ·
+`export_save_json {name?, saved_at?}` · `import_save_json {json}` · `save_meta`.
 `overview` enthält u. a. `current_matchday`, `max_matchday`, `season_over`, `selection`, `current_step`, `calendar`,
 `leagues`, `external_clubs`, `competitions`.
+
+### 5.6 Spielstand-Format & Persistenz (`save.rs`, `src-tauri/src/storage.rs`, `frontend/src/lib/storage.ts`)
+
+* **Versioniertes Save-Envelope (`sim_core::save::SaveFile`):**
+  ```json
+  {
+    "schema_version": 1,
+    "saved_at": "2026-12-15T19:14:00.000Z",
+    "meta": {
+      "name": "Saison 2025/26 – Spieltag 3",
+      "season_label": "2025/26",
+      "matchday": 3,
+      "total_steps": 74,
+      "step_label": "Spieltag 2",
+      "competitions_count": 13,
+      "matches_played": 93,
+      "season_over": false
+    },
+    "state": { "...": "vollständiger GameState" }
+  }
+  ```
+  `from_save_json` validiert JSON-Syntax, Objektstruktur, `schema_version == 1` und semantische Grundbedingungen
+  und liefert klare deutsche Fehlermeldungen ohne Panics. `parse_save_header` liest nur Header/Metadaten für
+  schnelles Slot-Listing. Ein voller 13-Wettbewerbe-Spielstand ist ~1,32–1,43 MB groß.
+* **Tauri-Desktop (`src-tauri/src/storage.rs`):** Speichert im Tauri App-Data-Verzeichnis unter `saves/`
+  (`autosave.json` sowie `slots/<sanitized-id>.json`, optional per Umgebungsvariable `FUSSBALL_SAISON_SAVE_DIR`
+  für isolierte Tests überschreibbar). Alle Schreibvorgänge erfolgen atomar (`.tmp` → `rename`); Slot-IDs werden
+  strikt auf `[a-zA-Z0-9_-]` geprüft (kein Path-Traversal). Tauri-Commands: `save_autosave`, `load_autosave`,
+  `get_autosave_info`, `list_save_slots`, `save_slot`, `load_slot`, `delete_slot`.
+* **Browser / iPad-PWA (`frontend/src/lib/storage.ts`):** Nutzt **IndexedDB** (Datenbank `fussball-saison-saves`,
+  Object Stores `autosave` und `slots`), da große Spielstände (> 1,3 MB) das ~5-MB-`localStorage`-Limit auf iPad
+  Safari schnell überschreiten würden.
+* **Auto-Save & JSON-Austausch:** Nach jeder zustandsverändernden Aktion (Saisonstart, Live-Ticker-Ergebnis,
+  Spieltag-Abschluss, Transfer, Laden/Importieren) wird automatisch gespeichert. Über das Spielstand-Modal
+  (`SaveModal.svelte`) lassen sich benannte Slots verwalten sowie portable `.json`-Dateien exportieren und
+  importieren.
 
 ### 5.1 Ablauf einer Saison
 
@@ -494,7 +538,7 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 |---|---|
 | **Saisonwechsel** | Fehlt: Auf-/Abstieg, neue Saison mit neuen Teilnehmern, Alterung, Vertragslaufzeiten. „Neue Saison“ startet derzeit nur den Setup-Screen und eine frische 2025/26-Saison. |
 | **Aufstellung / Sperren** | Fehlt: Aufstellungen, Formationen; Karten/Verletzungen/Wechsel aus dem Ticker haben keinen Einfluss auf spätere Spiele (keine Sperren, keine Ausfälle). |
-| **Speichern auf Platte** | Fehlt: nur `export_state`/`import_state` (JSON-String); Datei-/IndexedDB-Persistenz muss die Shell (Tauri-FS-Plugin bzw. Browser) liefern. |
+| **Speichern auf Platte** | Umgesetzt: versioniertes `SaveFile` (`schema_version: 1`), Auto-Save + benannte Slots (Tauri App-Data-Verzeichnis atomar bzw. PWA IndexedDB) sowie `.json`-Export/-Import im Spielstand-Modal. |
 | **Pokal-Hin-/Rückspiele** | Pokale und CL-K.o. sind Einzelspiele; echte Zwei-Spiele-Duelle (Auswärtstorregel/Elfmeter) fehlen. Keine Qualifikationsrunden/Amateurklubs; Auslosung zufällig statt realer Paarungen. |
 | **Pokal-Torschützen** | Torschützenliste gibt es nur je Liga; Pokal-/CL-Torschützen fehlen. |
 | **Geschätzte Stärken** | `strength`/`budget_m` der Vereine (inkl. 17 Externe) und alle Spielerstärken/Marktwerte sind deterministisch generiert, keine echten Daten. |

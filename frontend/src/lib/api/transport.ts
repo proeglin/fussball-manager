@@ -1,12 +1,14 @@
 // Transport-Schicht: Tauri-Commands (Desktop) oder WASM (Browser/PWA). Beide sprechen `sim_core::api::dispatch`.
 export type Transport = (cmd: string, args: Record<string, unknown>) => Promise<unknown>;
 
-const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+export const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
-const tauriTransport: Transport = async (cmd, args) => {
+export async function tauriInvoke<R>(command: string, args: Record<string, unknown> = {}): Promise<R> {
   const { invoke } = await import("@tauri-apps/api/core");
-  return invoke("sim_call", { cmd, args });
-};
+  return invoke<R>(command, args);
+}
+
+const tauriTransport: Transport = async (cmd, args) => tauriInvoke("sim_call", { cmd, args });
 
 let wasmCall: Promise<(cmd: string, args: string) => string> | null = null;
 

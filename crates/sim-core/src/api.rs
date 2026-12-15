@@ -1,6 +1,7 @@
 //! Dünne, transportneutrale API: `dispatch(state, "befehl", json-args) -> json`.
 //! Tauri-Commands und ein späteres WASM-Binding rufen beide nur diese Funktion auf.
 use crate::model::*;
+use crate::save;
 use crate::state::GameState;
 use crate::table;
 use crate::transfer::{self, MarketFilter};
@@ -104,6 +105,11 @@ struct NewGameArgs {
 #[derive(Deserialize)]
 struct ImportArgs {
     json: String,
+}
+#[derive(Deserialize)]
+struct ExportSaveArgs {
+    name: Option<String>,
+    saved_at: Option<String>,
 }
 
 fn args<T: for<'de> Deserialize<'de>>(v: Value) -> Result<T, String> {
@@ -226,6 +232,17 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
                 serde_json::from_str(&json).map_err(|e| format!("Spielstand ungültig: {e}"))?;
             Ok(overview(state))
         }
+        "export_save_json" => {
+            let ExportSaveArgs { name, saved_at } = args(a)?;
+            Ok(json!(save::to_save_json(state, name, saved_at)?))
+        }
+        "import_save_json" => {
+            let ImportArgs { json } = args(a)?;
+            let loaded = save::from_save_json(&json)?;
+            *state = loaded.state;
+            Ok(overview(state))
+        }
+        "save_meta" => to_json(&save::build_meta(state, None)),
         "table" => {
             let LeagueArgs { league_id, .. } = args(a)?;
             let l = state.league(&league_id).ok_or("Liga nicht gefunden")?;

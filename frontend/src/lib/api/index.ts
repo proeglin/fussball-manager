@@ -2,7 +2,7 @@ import { transport } from "./transport";
 import type * as T from "./types";
 
 export * from "./types";
-export { backendName } from "./transport";
+export { backendName, isTauri } from "./transport";
 
 const call = <R>(cmd: string, args: Record<string, unknown> = {}) => transport(cmd, args) as Promise<R>;
 
@@ -27,4 +27,8 @@ export const api = {
   transfers: () => call<T.TransferRecord[]>("transfers"),
   exportState: () => call<string>("export_state"),
   importState: (json: string) => call<T.Overview>("import_state", { json }),
+  exportSaveJson: (name?: string, saved_at?: string) =>
+    call<string>("export_save_json", { name, saved_at: saved_at ?? new Date().toISOString() }),
+  importSaveJson: (json: string) => call<T.Overview>("import_save_json", { json }),
+  saveMeta: () => call<T.SaveMeta>("save_meta"),
 };

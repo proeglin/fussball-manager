@@ -2,7 +2,17 @@
   import CompLogo from "../lib/CompLogo.svelte";
   import { api, type CatalogEntry, type Overview, type Selection } from "../lib/api";
 
-  let { current, onstart }: { current: Overview | null; onstart: (o: Overview) => void } = $props();
+  let {
+    current,
+    canCancel = false,
+    onstart,
+    oncancel,
+  }: {
+    current: Overview | null;
+    canCancel?: boolean;
+    onstart: (o: Overview) => void;
+    oncancel?: () => void;
+  } = $props();
 
   let catalog = $state<CatalogEntry[]>([]);
   let chosen = $state<Record<string, boolean>>({});
@@ -120,8 +130,10 @@
       disabled={busy || count === 0}>
       {busy ? "Starte Saison …" : `Saison starten (${count} Wettbewerbe)`}
     </button>
-    {#if current}
-      <button type="button" class="nv-btn-neutral" onclick={() => onstart(current!)}>Abbrechen</button>
+    {#if canCancel && current}
+      <button type="button" class="nv-btn-neutral" onclick={() => (oncancel ? oncancel() : onstart(current!))}>
+        Abbrechen
+      </button>
     {/if}
   </div>
 </section>

@@ -4,6 +4,7 @@ pub mod competition;
 pub mod data;
 pub mod model;
 pub mod rng;
+pub mod save;
 pub mod schedule;
 pub mod sim;
 pub mod state;
