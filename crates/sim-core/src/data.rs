@@ -275,6 +275,7 @@ fn build_league(
     def: &LeagueDef,
     schedule: Option<&ScheduleDef>,
     squads: Option<&SquadFileDef>,
+    overrides: Option<&crate::editor::CustomDatabase>,
     ids: &mut Ids,
     rng: &mut Rng,
 ) -> Result<League, String> {
@@ -320,9 +321,18 @@ fn build_league(
                         };
                         p.extend(generate_squad(c, tpl, ids, rng));
                     }
+                    if let Some(db) = overrides {
+                        crate::editor::apply_club_overrides(&c.name, &mut p, ids, db);
+                    }
                     p
                 }
-                None => generate_squad(c, def.squad_template, ids, rng),
+                None => {
+                    let mut p = generate_squad(c, def.squad_template, ids, rng);
+                    if let Some(db) = overrides {
+                        crate::editor::apply_club_overrides(&c.name, &mut p, ids, db);
+                    }
+                    p
+                }
             },
         };
         clubs.push(Club {
@@ -443,6 +453,16 @@ pub fn build_leagues<S: AsRef<str>, P: AsRef<str>, Q: AsRef<str>>(
     squads: &[Q],
     rng: &mut Rng,
 ) -> Result<Vec<League>, String> {
+    build_leagues_with_overrides(sources, schedules, squads, None, rng)
+}
+
+pub fn build_leagues_with_overrides<S: AsRef<str>, P: AsRef<str>, Q: AsRef<str>>(
+    sources: &[S],
+    schedules: &[P],
+    squads: &[Q],
+    overrides: Option<&crate::editor::CustomDatabase>,
+    rng: &mut Rng,
+) -> Result<Vec<League>, String> {
     let squad_files = parse_squads(squads)?;
     let mut sched: Vec<ScheduleDef> = Vec::new();
     for src in schedules {
@@ -461,7 +481,9 @@ pub fn build_leagues<S: AsRef<str>, P: AsRef<str>, Q: AsRef<str>>(
         }
         let schedule = sched.iter().find(|s| s.league_id == def.id);
         let squad = squad_files.iter().find(|s| s.league_id == def.id);
-        leagues.push(build_league(&def, schedule, squad, &mut ids, rng)?);
+        leagues.push(build_league(
+            &def, schedule, squad, overrides, &mut ids, rng,
+        )?);
     }
     Ok(leagues)
 }

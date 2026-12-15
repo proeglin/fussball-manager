@@ -92,6 +92,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │   │   ├── stats.rs          Statistik-Center: Lese-Aggregation (KPIs, Spieler- & Team-Statistiken)
 │   │   │   ├── api.rs            dispatch(state, cmd, json) -> json; alle Befehle, View-Strukturen
 │   │   │   ├── data.rs           JSON -> Modell, FNV-1a-Stärke/Marktwert, Kadergenerierung, Spielpläne
+│   │   │   ├── editor.rs         Datenbank-Editor & Custom-Database-Overlay (`CustomDatabase`, Validierung, Live-Sync)
 │   │   │   ├── competition.rs    Pokal-Aufbau, K.o.-Auslosung (advance), Kalender (build_calendar), Katalog
 │   │   │   ├── sim.rs            Spielsimulation (Stärke, erwartete Tore, Poisson, Ereignisse)
 │   │   │   ├── schedule.rs       Doppelrunde per Kreismethode (Fallback ohne Spielplan-Datei & Folgesaisons)
@@ -103,6 +104,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │   └── tests/
 │   │       ├── core.rs           Ligen, Spielpläne, Saison, Ticker, Transfers, Determinismus, State-Roundtrip
 │   │       ├── competitions.rs   Auswahl, Kalender, K.o.-Runden, CL-Externe, Extern↔Liga-Transfer, API
+│   │       ├── editor.rs         Datenbank-Editor: 180-Klubs-Suche, Vollständigkeitsprüfung, Persistenz, Mindestkader-Schutz, Reset
 │   │       ├── save.rs           SaveFile-Roundtrip (Tabellen/Events/Transfers/Pokale), JSON-Größe, Negativ-Tests
 │   │       ├── season_rollover.rs Saisonwechsel, Auf-/Abstieg, Transfers, Alterung/Nachwuchs, Berger-Spielplan, Mehr-Saisons & Save-Kompat
 │   │       └── stats.rs          Statistik-Center: Empty State, Filter All/Liga/Pokal, Formeln & Zweikampfschwelle
@@ -129,6 +131,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
         │   └── Stats.svelte      Statistik-Center: KPIs, Top-Scorer/Vorlagen/Zweikämpfe/Karten & Team-Statistiken
         └── lib/
             ├── SquadModal.svelte Kader-Popup (Torwart/Verteidigung/Mittelfeld/Sturm; Name, Alter, Stärke, Marktwert)
+            ├── EditorModal.svelte Datenbank-Editor-Popup (Mannschaftssuche, Spieler hinzufügen/entfernen, Validierung, Reset)
             ├── SaveModal.svelte  Spielstand-Popup (Auto-Save-Status, benannte Slots, JSON-Export/-Import)
             ├── SeasonEndModal.svelte Saisonabschluss-Popup (Meister, Pokalsieger, Auf-/Abstieg, Übergang in nächste Saison)
             ├── storage.ts        einheitliche Save-Persistenz: Tauri-Commands (Desktop) vs. IndexedDB (Browser/PWA)
@@ -393,7 +396,10 @@ Wichtige Zusammenhänge:
 `table {league_id}` · `scorers {league_id, limit}` · `stats_center {competition_id?}` · `matchday {league_id?, matchday?}` · `squad {club_id}` ·
 `match_report {match_id}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `season_summary` · `advance_season` · `season_history` · `market_search {…MarketFilter}` ·
 `transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}` ·
-`export_save_json {name?, saved_at?}` · `import_save_json {json}` · `save_meta`.
+`export_save_json {name?, saved_at?}` · `import_save_json {json}` · `save_meta` ·
+`editor_list_clubs {query?, league?}` · `editor_get_club {club_name}` · `editor_add_player {club_name, name, position, birth_date, strength, market_value}` ·
+`editor_remove_player {club_name, player_key}` · `editor_reset_club {club_name}` · `editor_reset_all` ·
+`export_custom_db` · `import_custom_db {json}`.
 `overview` enthält u. a. `current_matchday`, `max_matchday`, `season_over`, `season_finished`, `season_year`, `season_label`, `next_season_label`, `season_history_count`, `selection`, `current_step`, `calendar`,
 `leagues`, `external_clubs`, `competitions`.
 
@@ -469,6 +475,20 @@ Wichtige Zusammenhänge:
   * Karriereenden ab ~36 (TW ab ~38; sicher ab 40/42) werden durch 17–19-jährige Nachwuchsspieler auf der gleichen Position ersetzt; zusätzlich garantieren Auffüllregeln mindestens 2 Torhüter und 18 Kaderplätze je Verein.
 * **Neuer Spielplan & Pokale:** Alle aktiven Ligen erhalten einen vollständigen Hin- & Rückrunden-Spielplan nach der **Berger-/Kreismethode** (`schedule::round_robin`, `2 * (N - 1)` Spieltage, realistische Daten von Aug `Y` bis Mai `Y+1`). Nationale Pokale nutzen die aktuellen Vereine des Landes; die **UEFA Champions League** qualifiziert dynamisch Titelverteidiger + Top 4 jeder aktiven Tier-1-Liga + europäische Externe und erzeugt die 8 Ligaphasen-Spieltage kollisionsfrei per Kreismethode.
 * **Chronik & Save-Kompatibilität:** Jede abgeschlossene Saison wird inkl. `SeasonRolloverReport` in `GameState::season_history` archiviert. `season_year` und `season_history` tragen `#[serde(default)]`, sodass bestehende v1-Spielstände ohne Migration ladbar bleiben.
+
+### 5.9 Datenbank-Editor & Custom-Database-Overlay (`editor.rs`, `EditorModal.svelte`)
+
+* **Overlay-Architektur (`CustomDatabase`, `schema_version: 1`):** Da die 180 Basis-Vereine (`data/squads/*.json`, 8 Ligen + 18 CL-Externe) per `include_str!` eingebettet sind, speichert der Editor dauerhafte Anpassungen als sauberes Overlay je Vereinsname (`added_players: Vec<CustomPlayerEntry>` + `removed_player_keys: Vec<String>` über stabile Schlüssel `api:<api_id>` bzw. `base:<name>|<birth_date>`). Beim Start jeder neuen Saison wendet `GameState::new_with_overrides(...)` das Overlay automatisch auf alle 180 Vereine an.
+* **Persistenz:**
+  * **Tauri-Desktop (`src-tauri/src/storage.rs`):** Atomar als `<app_data_dir>/custom-db/squad-overrides.json` via `.tmp` → `rename` (optional über `FUSSBALL_SAISON_CUSTOM_DB_DIR` überschreibbar); wird beim App-Start automatisch geladen und bei jeder Editor-Mutation sofort geschrieben.
+  * **Browser / iPad-PWA (`frontend/src/lib/storage.ts`):** IndexedDB-Datenbank `fussball-saison-saves` (Version 2), Object Store `custom_db` (`key = "current"`).
+* **Strikte Vollständigkeits- & Plausibilitätsprüfung (in `sim-core::editor` + UI):**
+  * `name`: getrimmt 2–80 Zeichen, kein Duplikat im selben Verein (Name case-insensitive + gleiches Geburtsdatum).
+  * `position`: Pflichtfeld, zwingend eine der 11 deutschen Taktik-Positionen (`TW`, `IV`, `LV`, `RV`, `DM`, `OM`, `LM`, `RM`, `ST`, `LF`, `RF`).
+  * `birth_date`: Pflichtfeld, gültiges Kalenderdatum `YYYY-MM-DD` (inkl. Schaltjahr-/Monatstage-Prüfung), Alter zur Startsaison 2026/27 (`2026-08-01`) zwischen `15` und `50` Jahren.
+  * `strength`: Pflichtfeld, Ganzzahl `35..=99`.
+  * `market_value`: Pflichtfeld, `100_000..=500_000_000` € (`0.1..=500.0` Mio. €; optionaler „Schätzen“-Button im UI).
+* **Entfern-Schutz & Live-Sync:** Verhindert mit deutscher Fehlermeldung, dass ein Verein unter **11 Spieler** oder **0 Torhüter (`TW`)** fällt. Bei laufender Saison werden neue Spieler sicher mit nächster freier `PlayerId` synchronisiert; entfernte Spieler werden im laufenden Spielstand nur entfernt, wenn keine MatchEvent-/Transfer-Referenzen beschädigt werden (andernfalls greift die Entfernung ab der nächsten neuen Saison). Über `editor_reset_club` / `editor_reset_all` lassen sich einzelne Vereine oder die gesamte Datenbank zurücksetzen.
 
 ### 5.1 Ablauf einer Saison
 

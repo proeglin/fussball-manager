@@ -1,29 +1,51 @@
 mod storage;
 
+use sim_core::editor::CustomDatabase;
 use sim_core::{api, GameState};
 use std::sync::Mutex;
 use storage::{LoadedSave, SaveSlotInfo};
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, Manager, State};
 
 struct Game(Mutex<GameState>);
+struct CustomDb(Mutex<CustomDatabase>);
+
+fn is_custom_db_mutation(cmd: &str) -> bool {
+    matches!(
+        cmd,
+        "editor_add_player"
+            | "editor_remove_player"
+            | "editor_reset_club"
+            | "editor_reset_all"
+            | "import_custom_db"
+    )
+}
 
 /// Einziger Simulations-Command: dünner Durchlauf in `sim_core::api`.
 #[tauri::command]
 fn sim_call(
+    app: AppHandle,
     game: State<Game>,
+    custom_db: State<CustomDb>,
     cmd: String,
     args: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
     let mut state = game.0.lock().map_err(|e| e.to_string())?;
-    api::dispatch(
+    let mut db = custom_db.0.lock().map_err(|e| e.to_string())?;
+    let result = api::dispatch_with_db(
         &mut state,
+        &mut db,
         &cmd,
         if args.is_null() {
             serde_json::json!({})
         } else {
             args
         },
-    )
+    )?;
+    if is_custom_db_mutation(&cmd) {
+        let path = storage::custom_db_path(&app)?;
+        storage::write_custom_db(&path, &db)?;
+    }
+    Ok(result)
 }
 
 #[tauri::command]
@@ -100,7 +122,16 @@ fn delete_slot(app: AppHandle, id: String) -> Result<(), String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .manage(Game(Mutex::new(GameState::new_embedded(1))))
+        .setup(|app| {
+            let db = storage::custom_db_path(app.handle())
+                .and_then(|p| storage::read_custom_db(&p))
+                .unwrap_or_default();
+            let initial_state = GameState::new_with_overrides(1, None, &db)
+                .unwrap_or_else(|_| GameState::new_embedded(1));
+            app.manage(Game(Mutex::new(initial_state)));
+            app.manage(CustomDb(Mutex::new(db)));
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             sim_call,
             save_autosave,

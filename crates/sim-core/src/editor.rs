@@ -1,0 +1,976 @@
+//! Datenbank-Editor & dauerhafte Custom-Database-Overlay-Schicht (`CustomDatabase`).
+//! Alle 180 Basis-Vereine (8 Ligen + 18 CL-Externe) liegen per `include_str!` eingebettet vor;
+//! Änderungen aus dem Editor werden als sauberes Overlay (hinzugefügte / entfernte Spieler)
+//! gespeichert und beim Start jeder neuen Saison automatisch angewendet.
+use crate::competition::CompDef;
+use crate::data::{
+    self, derive_short, generate_squad, real_squad, ClubDef, Ids, LeagueDef, SquadFileDef,
+    SquadTemplate,
+};
+use crate::model::*;
+use crate::rng::Rng;
+use crate::state::GameState;
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, HashSet};
+
+/// Aktuelle Schema-Version für `squad-overrides.json` / IndexedDB `custom_db`.
+pub const CUSTOM_DB_SCHEMA_VERSION: u32 = 1;
+
+/// Stichtag zur Altersberechnung (Saisonstart 2026/27).
+const REFERENCE_DATE: (i32, u32, u32) = (2026, 8, 1);
+
+pub const MIN_SQUAD_SIZE: usize = 11;
+pub const MIN_STRENGTH: i64 = 35;
+pub const MAX_STRENGTH: i64 = 99;
+pub const MIN_MARKET_VALUE: i64 = 100_000;
+pub const MAX_MARKET_VALUE: i64 = 500_000_000;
+pub const MIN_AGE: i32 = 15;
+pub const MAX_AGE: i32 = 50;
+
+fn default_schema_version() -> u32 {
+    CUSTOM_DB_SCHEMA_VERSION
+}
+
+/// Dauerhaft gespeicherte Datenbank-Anpassungen (Overlay über alle 180 Basis-Vereine).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CustomDatabase {
+    #[serde(default = "default_schema_version")]
+    pub schema_version: u32,
+    #[serde(default)]
+    pub clubs: BTreeMap<String, ClubSquadOverrides>,
+}
+
+impl Default for CustomDatabase {
+    fn default() -> Self {
+        Self {
+            schema_version: CUSTOM_DB_SCHEMA_VERSION,
+            clubs: BTreeMap::new(),
+        }
+    }
+}
+
+impl CustomDatabase {
+    pub fn is_empty(&self) -> bool {
+        self.clubs.values().all(ClubSquadOverrides::is_empty)
+    }
+
+    pub fn to_json(&self) -> Result<String, String> {
+        serde_json::to_string_pretty(self)
+            .map_err(|e| format!("Custom-Datenbank konnte nicht serialisiert werden: {e}"))
+    }
+
+    pub fn from_json(raw: &str) -> Result<Self, String> {
+        if raw.trim().is_empty() {
+            return Ok(Self::default());
+        }
+        let db: Self =
+            serde_json::from_str(raw).map_err(|e| format!("Custom-Datenbank ungültig: {e}"))?;
+        if db.schema_version != CUSTOM_DB_SCHEMA_VERSION {
+            return Err(format!(
+                "Nicht unterstützte Custom-Datenbank-Version {} (erwartet: {CUSTOM_DB_SCHEMA_VERSION}).",
+                db.schema_version
+            ));
+        }
+        Ok(db)
+    }
+}
+
+/// Änderungen für einen einzelnen Verein.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ClubSquadOverrides {
+    #[serde(default)]
+    pub added_players: Vec<CustomPlayerEntry>,
+    #[serde(default)]
+    pub removed_player_keys: Vec<String>,
+}
+
+impl ClubSquadOverrides {
+    pub fn is_empty(&self) -> bool {
+        self.added_players.is_empty() && self.removed_player_keys.is_empty()
+    }
+}
+
+/// Vom Benutzer im Editor neu angelegter Spieler.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CustomPlayerEntry {
+    pub id: String,
+    pub name: String,
+    pub position: Position,
+    pub birth_date: String,
+    pub strength: u8,
+    pub market_value: u64,
+}
+
+/// Eingabe für das Anlegen eines neuen Spielers (bewusst tolerant beim Deserialisieren,
+/// damit die Vollständigkeitsprüfung alle fehlenden/ungültigen Felder sauber auf Deutsch meldet).
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct NewPlayerInput {
+    #[serde(default)]
+    pub name: Option<String>,
+    #[serde(default)]
+    pub position: Option<String>,
+    #[serde(default)]
+    pub birth_date: Option<String>,
+    #[serde(default)]
+    pub strength: Option<i64>,
+    #[serde(default)]
+    pub market_value: Option<i64>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct FieldValidationError {
+    pub field: &'static str,
+    pub message: String,
+}
+
+/// Kurzübersicht eines Vereins für die Mannschaftssuche im Editor.
+#[derive(Clone, Debug, Serialize)]
+pub struct EditorClubSummary {
+    pub club_name: String,
+    pub short: String,
+    pub league_id: String,
+    pub league_name: String,
+    pub country: String,
+    pub strength: u8,
+    pub player_count: usize,
+    pub modified: bool,
+    pub added_count: usize,
+    pub removed_count: usize,
+}
+
+/// Ein Spieler in der Editor-Kaderansicht (Basis oder Custom).
+#[derive(Clone, Debug, Serialize)]
+pub struct EditorPlayerView {
+    pub player_key: String,
+    pub is_custom: bool,
+    pub name: String,
+    pub position: Position,
+    pub birth_date: Option<String>,
+    pub age: u8,
+    pub strength: u8,
+    pub market_value: u64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
+}
+
+/// Vollständige Editor-Ansicht eines gewählten Vereins.
+#[derive(Clone, Debug, Serialize)]
+pub struct EditorClubDetail {
+    pub club_name: String,
+    pub short: String,
+    pub league_id: String,
+    pub league_name: String,
+    pub country: String,
+    pub strength: u8,
+    pub player_count: usize,
+    pub modified: bool,
+    pub added_count: usize,
+    pub removed_count: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub live_synced: Option<bool>,
+    pub players: Vec<EditorPlayerView>,
+}
+
+fn fnv1a(s: &str) -> u64 {
+    let mut h = 0xcbf29ce484222325u64;
+    for b in s.bytes() {
+        h ^= b as u64;
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    h
+}
+
+/// Stabiler Schlüssel zur eindeutigen Identifikation eines Basis-Spielers über Neustarts hinweg.
+pub fn base_player_key(api_id: Option<&str>, name: &str, birth_date: Option<&str>) -> String {
+    if let Some(id) = api_id.map(str::trim).filter(|s| !s.is_empty()) {
+        return format!("api:{id}");
+    }
+    format!(
+        "base:{}|{}",
+        name.trim(),
+        birth_date.map(str::trim).unwrap_or("")
+    )
+}
+
+fn is_leap_year(year: i32) -> bool {
+    (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)
+}
+
+fn days_in_month(year: i32, month: u32) -> u32 {
+    match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 => {
+            if is_leap_year(year) {
+                29
+            } else {
+                28
+            }
+        }
+        _ => 0,
+    }
+}
+
+/// Prüft ein Geburtsdatum strikt im Format `YYYY-MM-DD` inkl. Schaltjahr-/Monatstage-Check
+/// und berechnet das Alter zum Saisonstart 2026/27 (`2026-08-01`).
+pub fn validate_birth_date(raw: &str) -> Result<(String, u8), String> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return Err("Bitte ein Geburtsdatum im Format JJJJ-MM-TT eingeben.".into());
+    }
+    let bytes = trimmed.as_bytes();
+    if bytes.len() != 10 || bytes[4] != b'-' || bytes[7] != b'-' {
+        return Err("Ungültiges Geburtsdatum: Format JJJJ-MM-TT erforderlich.".into());
+    }
+    if !bytes[0..4].iter().all(u8::is_ascii_digit)
+        || !bytes[5..7].iter().all(u8::is_ascii_digit)
+        || !bytes[8..10].iter().all(u8::is_ascii_digit)
+    {
+        return Err("Ungültiges Geburtsdatum: Format JJJJ-MM-TT erforderlich.".into());
+    }
+    let year: i32 = trimmed[0..4]
+        .parse()
+        .map_err(|_| "Ungültiges Geburtsjahr.".to_string())?;
+    let month: u32 = trimmed[5..7]
+        .parse()
+        .map_err(|_| "Ungültiger Geburtsmonat.".to_string())?;
+    let day: u32 = trimmed[8..10]
+        .parse()
+        .map_err(|_| "Ungültiger Geburtstag.".to_string())?;
+    if !(1..=12).contains(&month) {
+        return Err("Ungültiges Geburtsdatum: Monat muss zwischen 01 und 12 liegen.".into());
+    }
+    let max_day = days_in_month(year, month);
+    if day < 1 || day > max_day {
+        return Err(format!(
+            "Ungültiges Kalenderdatum ({trimmed}): Monat {month:02} hat im Jahr {year} höchstens {max_day} Tage."
+        ));
+    }
+    let (ry, rm, rd) = REFERENCE_DATE;
+    let mut age = ry - year;
+    if (rm, rd) < (month, day) {
+        age -= 1;
+    }
+    if !(MIN_AGE..=MAX_AGE).contains(&age) {
+        return Err(format!(
+            "Unrealistisches Alter ({age} Jahre zur Saison 2026/27): erlaubt sind {MIN_AGE} bis {MAX_AGE} Jahre."
+        ));
+    }
+    Ok((trimmed.to_string(), age as u8))
+}
+
+/// Parst strikt eine der 11 deutschen Taktik-Positionen (`TW`..`RF`).
+pub fn parse_strict_position(raw: &str) -> Option<Position> {
+    match raw.trim().to_ascii_uppercase().as_str() {
+        "TW" => Some(Position::TW),
+        "IV" => Some(Position::IV),
+        "LV" => Some(Position::LV),
+        "RV" => Some(Position::RV),
+        "DM" => Some(Position::DM),
+        "OM" => Some(Position::OM),
+        "LM" => Some(Position::LM),
+        "RM" => Some(Position::RM),
+        "ST" => Some(Position::ST),
+        "LF" => Some(Position::LF),
+        "RF" => Some(Position::RF),
+        _ => None,
+    }
+}
+
+/// Berechnet das Alter aus einem ISO-Geburtsdatum zum Saisonstart 2026/27 (mit Fallback 26).
+pub fn age_from_iso(born: &str) -> u8 {
+    validate_birth_date(born).map(|(_, age)| age).unwrap_or(26)
+}
+
+/// Vollständigkeits- und Plausibilitätsprüfung für einen neuen Spieler.
+pub fn validate_new_player(
+    club_name: &str,
+    input: &NewPlayerInput,
+    existing_players: &[EditorPlayerView],
+    existing_custom_ids: &[String],
+) -> Result<CustomPlayerEntry, Vec<FieldValidationError>> {
+    let mut errors = Vec::new();
+
+    // 1. Name
+    let cleaned_name = input
+        .name
+        .as_deref()
+        .map(str::trim)
+        .unwrap_or("")
+        .to_string();
+    let name_len = cleaned_name.chars().count();
+    if cleaned_name.is_empty() {
+        errors.push(FieldValidationError {
+            field: "name",
+            message: "Bitte einen Spielernamen eingeben.".into(),
+        });
+    } else if name_len < 2 {
+        errors.push(FieldValidationError {
+            field: "name",
+            message: "Der Spielername muss mindestens 2 Zeichen lang sein.".into(),
+        });
+    } else if name_len > 80 {
+        errors.push(FieldValidationError {
+            field: "name",
+            message: "Der Spielername darf höchstens 80 Zeichen lang sein.".into(),
+        });
+    }
+
+    // 2. Position
+    let parsed_pos = match input.position.as_deref().map(str::trim) {
+        None | Some("") => {
+            errors.push(FieldValidationError {
+                field: "position",
+                message: "Bitte eine Position auswählen.".into(),
+            });
+            None
+        }
+        Some(raw) => match parse_strict_position(raw) {
+            Some(p) => Some(p),
+            None => {
+                errors.push(FieldValidationError {
+                    field: "position",
+                    message: format!(
+                        "Ungültige Position „{raw}“. Erlaubt sind: TW, IV, LV, RV, DM, OM, LM, RM, ST, LF, RF."
+                    ),
+                });
+                None
+            }
+        },
+    };
+
+    // 3. Geburtsdatum
+    let parsed_birth = match input.birth_date.as_deref() {
+        None => {
+            errors.push(FieldValidationError {
+                field: "birth_date",
+                message: "Bitte ein Geburtsdatum im Format JJJJ-MM-TT eingeben.".into(),
+            });
+            None
+        }
+        Some(raw) => match validate_birth_date(raw) {
+            Ok((iso, _age)) => Some(iso),
+            Err(msg) => {
+                errors.push(FieldValidationError {
+                    field: "birth_date",
+                    message: msg,
+                });
+                None
+            }
+        },
+    };
+
+    // 4. Stärke
+    let parsed_strength = match input.strength {
+        None => {
+            errors.push(FieldValidationError {
+                field: "strength",
+                message: format!(
+                    "Bitte eine Stärke zwischen {MIN_STRENGTH} und {MAX_STRENGTH} eingeben."
+                ),
+            });
+            None
+        }
+        Some(v) if !(MIN_STRENGTH..=MAX_STRENGTH).contains(&v) => {
+            errors.push(FieldValidationError {
+                field: "strength",
+                message: format!(
+                    "Stärke muss zwischen {MIN_STRENGTH} und {MAX_STRENGTH} liegen (eingegeben: {v})."
+                ),
+            });
+            None
+        }
+        Some(v) => Some(v as u8),
+    };
+
+    // 5. Marktwert
+    let parsed_market_value = match input.market_value {
+        None => {
+            errors.push(FieldValidationError {
+                field: "market_value",
+                message: "Bitte einen Marktwert größer als 0 € eingeben.".into(),
+            });
+            None
+        }
+        Some(v) if !(MIN_MARKET_VALUE..=MAX_MARKET_VALUE).contains(&v) => {
+            errors.push(FieldValidationError {
+                field: "market_value",
+                message: "Marktwert muss zwischen 0,1 Mio. € und 500 Mio. € liegen.".into(),
+            });
+            None
+        }
+        Some(v) => Some(v as u64),
+    };
+
+    // 6. Duplikat-Prüfung im selben Verein (Name case-insensitive + Geburtsdatum)
+    if !cleaned_name.is_empty() {
+        if let Some(ref bdate) = parsed_birth {
+            let name_lower = cleaned_name.to_lowercase();
+            let duplicate = existing_players.iter().any(|p| {
+                p.name.trim().to_lowercase() == name_lower
+                    && p.birth_date.as_deref().map(str::trim) == Some(bdate.as_str())
+            });
+            if duplicate {
+                errors.push(FieldValidationError {
+                    field: "name",
+                    message: format!(
+                        "Ein Spieler „{cleaned_name}“ mit Geburtsdatum {bdate} existiert in diesem Verein bereits."
+                    ),
+                });
+            }
+        }
+    }
+
+    if !errors.is_empty() {
+        return Err(errors);
+    }
+
+    let position = parsed_pos.unwrap();
+    let birth_date = parsed_birth.unwrap();
+    let strength = parsed_strength.unwrap();
+    let market_value = parsed_market_value.unwrap();
+
+    // Eindeutige, deterministische Custom-ID erzeugen
+    let base_hash = fnv1a(&format!(
+        "{club_name}|{cleaned_name}|{birth_date}|{}",
+        position.code()
+    ));
+    let mut id = format!("custom:{base_hash:016x}");
+    let mut suffix = 2u32;
+    while existing_custom_ids.contains(&id) {
+        id = format!("custom:{base_hash:016x}-{suffix}");
+        suffix += 1;
+    }
+
+    Ok(CustomPlayerEntry {
+        id,
+        name: cleaned_name,
+        position,
+        birth_date,
+        strength,
+        market_value,
+    })
+}
+
+fn format_validation_errors(errors: &[FieldValidationError]) -> String {
+    errors
+        .iter()
+        .map(|e| e.message.as_str())
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+struct BaseClubRecord {
+    club_name: String,
+    short: String,
+    league_id: String,
+    league_name: String,
+    country: String,
+    strength: u8,
+    base_players: Vec<Player>,
+}
+
+/// Lädt alle 180 Basis-Vereine (8 Ligen + 18 CL-Externe) samt ihrer unveränderten Basis-Kader.
+fn load_base_clubs() -> Result<Vec<BaseClubRecord>, String> {
+    let squad_files: Vec<SquadFileDef> = data::parse_squads(&data::embedded_squads())?;
+    let mut ids = Ids::default();
+    let mut rng = Rng::new(1);
+    let mut out = Vec::new();
+    let mut seen_names: HashSet<String> = HashSet::new();
+
+    for src in data::embedded_sources() {
+        let def: LeagueDef =
+            serde_json::from_str(src).map_err(|e| format!("Liga-JSON ungültig: {e}"))?;
+        let squad_file = squad_files.iter().find(|s| s.league_id == def.id);
+        for c in &def.clubs {
+            let players = match real_squad(c, squad_file, &mut ids) {
+                Some(mut p) => {
+                    let gks = p.iter().filter(|pl| pl.position == Position::TW).count();
+                    if gks < 2 {
+                        let tpl = SquadTemplate {
+                            gk: (2 - gks) as u8,
+                            df: 0,
+                            mf: 0,
+                            fw: 0,
+                        };
+                        p.extend(generate_squad(c, tpl, &mut ids, &mut rng));
+                    }
+                    p
+                }
+                None => generate_squad(c, def.squad_template, &mut ids, &mut rng),
+            };
+            seen_names.insert(c.name.clone());
+            out.push(BaseClubRecord {
+                club_name: c.name.clone(),
+                short: c.short.clone().unwrap_or_else(|| derive_short(&c.name)),
+                league_id: def.id.clone(),
+                league_name: def.name.clone(),
+                country: def.country.clone(),
+                strength: c.strength,
+                base_players: players,
+            });
+        }
+    }
+
+    let extern_squads = squad_files.iter().find(|s| s.league_id == "extern");
+    for src in data::embedded_competitions() {
+        let def: CompDef =
+            serde_json::from_str(src).map_err(|e| format!("Wettbewerbsdatei ungültig: {e}"))?;
+        for e in &def.external_clubs {
+            if seen_names.contains(&e.name) {
+                continue;
+            }
+            let cdef = ClubDef {
+                name: e.name.clone(),
+                short: e.short.clone(),
+                strength: e.strength,
+                budget_m: None,
+                players: None,
+            };
+            let mut players = real_squad(&cdef, extern_squads, &mut ids).unwrap_or_else(|| {
+                generate_squad(&cdef, SquadTemplate::default(), &mut ids, &mut rng)
+            });
+            let gks = players
+                .iter()
+                .filter(|p| p.position == Position::TW)
+                .count();
+            if gks < 2 {
+                let tpl = SquadTemplate {
+                    gk: (2 - gks) as u8,
+                    df: 0,
+                    mf: 0,
+                    fw: 0,
+                };
+                players.extend(generate_squad(&cdef, tpl, &mut ids, &mut rng));
+            }
+            seen_names.insert(e.name.clone());
+            out.push(BaseClubRecord {
+                club_name: e.name.clone(),
+                short: e.short.clone().unwrap_or_else(|| derive_short(&e.name)),
+                league_id: "extern".into(),
+                league_name: "CL-Externe".into(),
+                country: "Europa".into(),
+                strength: e.strength,
+                base_players: players,
+            });
+        }
+    }
+
+    Ok(out)
+}
+
+fn effective_players_for(
+    base: &BaseClubRecord,
+    overrides: Option<&ClubSquadOverrides>,
+) -> Vec<EditorPlayerView> {
+    let removed: HashSet<&str> = overrides
+        .map(|o| o.removed_player_keys.iter().map(String::as_str).collect())
+        .unwrap_or_default();
+
+    let mut list: Vec<EditorPlayerView> = base
+        .base_players
+        .iter()
+        .filter_map(|p| {
+            let key = base_player_key(p.api_id.as_deref(), &p.name, p.birth_date.as_deref());
+            if removed.contains(key.as_str()) {
+                return None;
+            }
+            Some(EditorPlayerView {
+                player_key: key,
+                is_custom: false,
+                name: p.name.clone(),
+                position: p.position,
+                birth_date: p.birth_date.clone(),
+                age: p.age,
+                strength: p.overall,
+                market_value: p.market_value,
+                api_id: p.api_id.clone(),
+            })
+        })
+        .collect();
+
+    if let Some(ov) = overrides {
+        for c in &ov.added_players {
+            list.push(EditorPlayerView {
+                player_key: c.id.clone(),
+                is_custom: true,
+                name: c.name.clone(),
+                position: c.position,
+                birth_date: Some(c.birth_date.clone()),
+                age: age_from_iso(&c.birth_date),
+                strength: c.strength,
+                market_value: c.market_value,
+                api_id: None,
+            });
+        }
+    }
+
+    list
+}
+
+fn build_club_detail(
+    base: &BaseClubRecord,
+    db: &CustomDatabase,
+    live_synced: Option<bool>,
+) -> EditorClubDetail {
+    let ov = db.clubs.get(&base.club_name);
+    let players = effective_players_for(base, ov);
+    let added_count = ov.map_or(0, |o| o.added_players.len());
+    let removed_count = ov.map_or(0, |o| o.removed_player_keys.len());
+    let modified = added_count > 0 || removed_count > 0;
+    EditorClubDetail {
+        club_name: base.club_name.clone(),
+        short: base.short.clone(),
+        league_id: base.league_id.clone(),
+        league_name: base.league_name.clone(),
+        country: base.country.clone(),
+        strength: base.strength,
+        player_count: players.len(),
+        modified,
+        added_count,
+        removed_count,
+        live_synced,
+        players,
+    }
+}
+
+/// Wendet `CustomDatabase`-Overrides auf einen frisch geladenen Vereins-Kader an.
+pub(crate) fn apply_club_overrides(
+    club_name: &str,
+    players: &mut Vec<Player>,
+    ids: &mut Ids,
+    db: &CustomDatabase,
+) {
+    let Some(ov) = db.clubs.get(club_name) else {
+        return;
+    };
+    if ov.is_empty() {
+        return;
+    }
+    if !ov.removed_player_keys.is_empty() {
+        let removed: HashSet<&str> = ov.removed_player_keys.iter().map(String::as_str).collect();
+        players.retain(|p| {
+            let key = base_player_key(p.api_id.as_deref(), &p.name, p.birth_date.as_deref());
+            !removed.contains(key.as_str())
+        });
+    }
+    for c in &ov.added_players {
+        ids.player += 1;
+        players.push(Player {
+            id: ids.player,
+            name: c.name.clone(),
+            position: c.position,
+            age: age_from_iso(&c.birth_date),
+            birth_date: Some(c.birth_date.clone()),
+            api_id: None,
+            overall: c.strength,
+            market_value: c.market_value,
+            stats: PlayerStats::default(),
+            suspension: None,
+            injury: None,
+            league_yellow_cards: 0,
+        });
+    }
+}
+
+/// Durchsuchbare Liste aller 180 Vereine (optional nach Suchbegriff und/oder Liga gefiltert).
+pub fn list_clubs(
+    db: &CustomDatabase,
+    query: Option<&str>,
+    league: Option<&str>,
+) -> Result<Vec<EditorClubSummary>, String> {
+    let base_clubs = load_base_clubs()?;
+    let q = query
+        .map(|s| s.trim().to_lowercase())
+        .filter(|s| !s.is_empty());
+    let lg = league
+        .map(|s| s.trim().to_lowercase())
+        .filter(|s| !s.is_empty() && s != "all");
+
+    let mut out = Vec::new();
+    for base in &base_clubs {
+        if let Some(ref lfilter) = lg {
+            if base.league_id.to_lowercase() != *lfilter
+                && base.league_name.to_lowercase() != *lfilter
+            {
+                continue;
+            }
+        }
+        if let Some(ref needle) = q {
+            let matches = base.club_name.to_lowercase().contains(needle)
+                || base.short.to_lowercase().contains(needle)
+                || base.league_name.to_lowercase().contains(needle)
+                || base.country.to_lowercase().contains(needle);
+            if !matches {
+                continue;
+            }
+        }
+        let ov = db.clubs.get(&base.club_name);
+        let players = effective_players_for(base, ov);
+        let added_count = ov.map_or(0, |o| o.added_players.len());
+        let removed_count = ov.map_or(0, |o| o.removed_player_keys.len());
+        out.push(EditorClubSummary {
+            club_name: base.club_name.clone(),
+            short: base.short.clone(),
+            league_id: base.league_id.clone(),
+            league_name: base.league_name.clone(),
+            country: base.country.clone(),
+            strength: base.strength,
+            player_count: players.len(),
+            modified: added_count > 0 || removed_count > 0,
+            added_count,
+            removed_count,
+        });
+    }
+    Ok(out)
+}
+
+/// Liefert den aktuellen Datenbank-Kader eines Vereins (Basis + Overrides).
+pub fn get_club(db: &CustomDatabase, club_name: &str) -> Result<EditorClubDetail, String> {
+    let base_clubs = load_base_clubs()?;
+    let base = base_clubs
+        .iter()
+        .find(|c| c.club_name == club_name)
+        .ok_or_else(|| format!("Verein „{club_name}“ nicht in der Datenbank gefunden."))?;
+    Ok(build_club_detail(base, db, None))
+}
+
+/// Validiert und fügt einen neuen Spieler dauerhaft zur Custom-Datenbank hinzu.
+pub fn add_player(
+    db: &mut CustomDatabase,
+    club_name: &str,
+    input: &NewPlayerInput,
+) -> Result<(EditorClubDetail, CustomPlayerEntry), String> {
+    let base_clubs = load_base_clubs()?;
+    let base = base_clubs
+        .iter()
+        .find(|c| c.club_name == club_name)
+        .ok_or_else(|| format!("Verein „{club_name}“ nicht in der Datenbank gefunden."))?;
+
+    let ov = db.clubs.get(&base.club_name);
+    let existing_players = effective_players_for(base, ov);
+    let existing_custom_ids: Vec<String> = ov
+        .map(|o| o.added_players.iter().map(|p| p.id.clone()).collect())
+        .unwrap_or_default();
+
+    let entry = validate_new_player(
+        &base.club_name,
+        input,
+        &existing_players,
+        &existing_custom_ids,
+    )
+    .map_err(|errs| format_validation_errors(&errs))?;
+
+    db.clubs
+        .entry(base.club_name.clone())
+        .or_default()
+        .added_players
+        .push(entry.clone());
+
+    let detail = build_club_detail(base, db, None);
+    Ok((detail, entry))
+}
+
+/// Entfernt einen Spieler dauerhaft aus der Custom-Datenbank (mit Mindestkader- & Torwart-Schutz).
+pub fn remove_player(
+    db: &mut CustomDatabase,
+    club_name: &str,
+    player_key: &str,
+) -> Result<(EditorClubDetail, EditorPlayerView), String> {
+    let base_clubs = load_base_clubs()?;
+    let base = base_clubs
+        .iter()
+        .find(|c| c.club_name == club_name)
+        .ok_or_else(|| format!("Verein „{club_name}“ nicht in der Datenbank gefunden."))?;
+
+    let current = effective_players_for(base, db.clubs.get(&base.club_name));
+    let target = current
+        .iter()
+        .find(|p| p.player_key == player_key)
+        .cloned()
+        .ok_or_else(|| "Spieler wurde in diesem Verein nicht gefunden.".to_string())?;
+
+    if current.len() <= MIN_SQUAD_SIZE {
+        return Err(format!(
+            "Mindestkader unterschritten: Ein Verein benötigt mindestens {MIN_SQUAD_SIZE} Spieler."
+        ));
+    }
+
+    if target.position == Position::TW {
+        let gk_count = current
+            .iter()
+            .filter(|p| p.position == Position::TW)
+            .count();
+        if gk_count <= 1 {
+            return Err("Mindestens ein Torwart (TW) muss im Kader verbleiben.".into());
+        }
+    }
+
+    let entry = db.clubs.entry(base.club_name.clone()).or_default();
+    if target.is_custom {
+        entry.added_players.retain(|p| p.id != player_key);
+    } else if !entry.removed_player_keys.iter().any(|k| k == player_key) {
+        entry.removed_player_keys.push(player_key.to_string());
+    }
+
+    if entry.is_empty() {
+        db.clubs.remove(&base.club_name);
+    }
+
+    let detail = build_club_detail(base, db, None);
+    Ok((detail, target))
+}
+
+/// Setzt einen einzelnen Verein auf die eingebetteten Standarddaten zurück.
+pub fn reset_club(db: &mut CustomDatabase, club_name: &str) -> Result<EditorClubDetail, String> {
+    let base_clubs = load_base_clubs()?;
+    let base = base_clubs
+        .iter()
+        .find(|c| c.club_name == club_name)
+        .ok_or_else(|| format!("Verein „{club_name}“ nicht in der Datenbank gefunden."))?;
+    db.clubs.remove(&base.club_name);
+    Ok(build_club_detail(base, db, None))
+}
+
+/// Setzt alle Datenbank-Änderungen zurück.
+pub fn reset_all(db: &mut CustomDatabase) {
+    db.clubs.clear();
+}
+
+/// Prüft, ob eine `PlayerId` im laufenden Spielstand bereits in Spielereignissen oder Transfers referenziert ist.
+fn player_is_referenced_in_state(state: &GameState, pid: PlayerId) -> bool {
+    let in_events = state
+        .leagues
+        .iter()
+        .flat_map(|l| l.fixtures.iter())
+        .chain(state.competitions.iter().flat_map(|c| c.fixtures.iter()))
+        .flat_map(|m| m.events.iter())
+        .any(|e| match &e.kind {
+            EventKind::Goal { scorer, assist, .. } => *scorer == pid || *assist == Some(pid),
+            EventKind::YellowCard { player }
+            | EventKind::RedCard { player }
+            | EventKind::Injury { player, .. }
+            | EventKind::PenaltyMissed { player } => *player == pid,
+            EventKind::Substitution {
+                player_out,
+                player_in,
+            } => *player_out == pid || *player_in == pid,
+        });
+    if in_events {
+        return true;
+    }
+    state.transfers.iter().any(|t| t.player_id == pid)
+}
+
+fn max_player_id(state: &GameState) -> PlayerId {
+    state
+        .leagues
+        .iter()
+        .flat_map(|l| l.clubs.iter())
+        .chain(state.external_clubs.iter())
+        .flat_map(|c| c.players.iter())
+        .map(|p| p.id)
+        .max()
+        .unwrap_or(0)
+}
+
+fn find_club_mut_by_name<'a>(state: &'a mut GameState, club_name: &str) -> Option<&'a mut Club> {
+    state
+        .leagues
+        .iter_mut()
+        .flat_map(|l| l.clubs.iter_mut())
+        .chain(state.external_clubs.iter_mut())
+        .find(|c| c.name == club_name)
+}
+
+/// Übernimmt einen neu angelegten Spieler sicher (ohne ID-Konflikt) in einen laufenden Spielstand,
+/// falls der Verein dort aktiv ist.
+pub fn sync_add_to_state(
+    state: &mut GameState,
+    club_name: &str,
+    entry: &CustomPlayerEntry,
+) -> bool {
+    let next_id = max_player_id(state) + 1;
+    let Some(club) = find_club_mut_by_name(state, club_name) else {
+        return false;
+    };
+    let dup = club.players.iter().any(|p| {
+        p.name.eq_ignore_ascii_case(&entry.name)
+            && p.birth_date.as_deref() == Some(entry.birth_date.as_str())
+    });
+    if dup {
+        return false;
+    }
+    club.players.push(Player {
+        id: next_id,
+        name: entry.name.clone(),
+        position: entry.position,
+        age: age_from_iso(&entry.birth_date),
+        birth_date: Some(entry.birth_date.clone()),
+        api_id: None,
+        overall: entry.strength,
+        market_value: entry.market_value,
+        stats: PlayerStats::default(),
+        suspension: None,
+        injury: None,
+        league_yellow_cards: 0,
+    });
+    true
+}
+
+/// Entfernt einen Spieler sicher aus einem laufenden Spielstand, sofern keine Spielereignis-
+/// oder Transfer-Referenzen beschädigt werden und der Mindestkader erhalten bleibt.
+pub fn sync_remove_from_state(
+    state: &mut GameState,
+    club_name: &str,
+    removed: &EditorPlayerView,
+) -> bool {
+    let target_pid = {
+        let club = state
+            .leagues
+            .iter()
+            .flat_map(|l| l.clubs.iter())
+            .chain(state.external_clubs.iter())
+            .find(|c| c.name == club_name);
+        let Some(club) = club else {
+            return false;
+        };
+        if club.players.len() <= MIN_SQUAD_SIZE {
+            return false;
+        }
+        let found = club.players.iter().find(|p| {
+            if removed.is_custom {
+                p.name.eq_ignore_ascii_case(&removed.name)
+                    && p.birth_date.as_deref() == removed.birth_date.as_deref()
+            } else {
+                base_player_key(p.api_id.as_deref(), &p.name, p.birth_date.as_deref())
+                    == removed.player_key
+            }
+        });
+        let Some(player) = found else {
+            return false;
+        };
+        if player.position == Position::TW {
+            let gks = club
+                .players
+                .iter()
+                .filter(|p| p.position == Position::TW)
+                .count();
+            if gks <= 1 {
+                return false;
+            }
+        }
+        player.id
+    };
+
+    if player_is_referenced_in_state(state, target_pid) {
+        return false;
+    }
+
+    if let Some(club) = find_club_mut_by_name(state, club_name) {
+        let before = club.players.len();
+        club.players.retain(|p| p.id != target_pid);
+        return club.players.len() < before;
+    }
+    false
+}

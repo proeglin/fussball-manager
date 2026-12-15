@@ -1,5 +1,6 @@
 //! Dünne, transportneutrale API: `dispatch(state, "befehl", json-args) -> json`.
 //! Tauri-Commands und ein späteres WASM-Binding rufen beide nur diese Funktion auf.
+use crate::editor::{self, CustomDatabase, NewPlayerInput};
 use crate::model::*;
 use crate::save;
 use crate::state::GameState;
@@ -241,6 +242,28 @@ struct ExportSaveArgs {
     name: Option<String>,
     saved_at: Option<String>,
 }
+#[derive(Deserialize)]
+struct EditorListClubsArgs {
+    #[serde(default)]
+    query: Option<String>,
+    #[serde(default)]
+    league: Option<String>,
+}
+#[derive(Deserialize)]
+struct EditorClubArgs {
+    club_name: String,
+}
+#[derive(Deserialize)]
+struct EditorAddPlayerArgs {
+    club_name: String,
+    #[serde(flatten)]
+    input: NewPlayerInput,
+}
+#[derive(Deserialize)]
+struct EditorRemovePlayerArgs {
+    club_name: String,
+    player_key: String,
+}
 
 fn args<T: for<'de> Deserialize<'de>>(v: Value) -> Result<T, String> {
     serde_json::from_value(v).map_err(|e| format!("Ungültige Argumente: {e}"))
@@ -319,6 +342,16 @@ fn competition_view(s: &GameState, c: &Competition) -> Result<Value, String> {
     }))
 }
 pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, String> {
+    let mut empty_db = CustomDatabase::default();
+    dispatch_with_db(state, &mut empty_db, cmd, a)
+}
+
+pub fn dispatch_with_db(
+    state: &mut GameState,
+    db: &mut CustomDatabase,
+    cmd: &str,
+    a: Value,
+) -> Result<Value, String> {
     match cmd {
         "overview" => Ok(overview(state)),
         "new_game" => {
@@ -334,7 +367,7 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
                     competitions: c.unwrap_or_default(),
                 }),
             };
-            *state = GameState::new_embedded_with(seed.unwrap_or(state.seed), selection)?;
+            *state = GameState::new_with_overrides(seed.unwrap_or(state.seed), selection, db)?;
             Ok(overview(state))
         }
         "catalog" => to_json(&crate::competition::catalog(
@@ -454,17 +487,70 @@ pub fn dispatch(state: &mut GameState, cmd: &str, a: Value) -> Result<Value, Str
             to_json(&transfer::transfer(state, player_id, to_club_id, fee)?)
         }
         "transfers" => to_json(&state.transfers),
+        "editor_list_clubs" => {
+            let EditorListClubsArgs { query, league } = args(a)?;
+            to_json(&editor::list_clubs(
+                db,
+                query.as_deref(),
+                league.as_deref(),
+            )?)
+        }
+        "editor_get_club" => {
+            let EditorClubArgs { club_name } = args(a)?;
+            to_json(&editor::get_club(db, &club_name)?)
+        }
+        "editor_add_player" => {
+            let EditorAddPlayerArgs { club_name, input } = args(a)?;
+            let (mut detail, entry) = editor::add_player(db, &club_name, &input)?;
+            let synced = editor::sync_add_to_state(state, &club_name, &entry);
+            detail.live_synced = Some(synced);
+            to_json(&detail)
+        }
+        "editor_remove_player" => {
+            let EditorRemovePlayerArgs {
+                club_name,
+                player_key,
+            } = args(a)?;
+            let (mut detail, removed) = editor::remove_player(db, &club_name, &player_key)?;
+            let synced = editor::sync_remove_from_state(state, &club_name, &removed);
+            detail.live_synced = Some(synced);
+            to_json(&detail)
+        }
+        "editor_reset_club" => {
+            let EditorClubArgs { club_name } = args(a)?;
+            to_json(&editor::reset_club(db, &club_name)?)
+        }
+        "editor_reset_all" => {
+            editor::reset_all(db);
+            Ok(json!({ "ok": true }))
+        }
+        "export_custom_db" => Ok(json!(db.to_json()?)),
+        "import_custom_db" => {
+            let ImportArgs { json } = args(a)?;
+            *db = CustomDatabase::from_json(&json)?;
+            Ok(json!({ "ok": true, "modified_clubs": db.clubs.len() }))
+        }
         other => Err(format!("Unbekannter Befehl '{other}'")),
     }
 }
 
 /// Convenience für String-Transporte (WASM, Tauri): JSON rein, JSON raus.
 pub fn dispatch_json(state: &mut GameState, cmd: &str, args_json: &str) -> Result<String, String> {
+    let mut empty_db = CustomDatabase::default();
+    dispatch_json_with_db(state, &mut empty_db, cmd, args_json)
+}
+
+pub fn dispatch_json_with_db(
+    state: &mut GameState,
+    db: &mut CustomDatabase,
+    cmd: &str,
+    args_json: &str,
+) -> Result<String, String> {
     let a: Value = if args_json.trim().is_empty() {
         Value::Null
     } else {
         serde_json::from_str(args_json).map_err(|e| e.to_string())?
     };
     let a = if a.is_null() { json!({}) } else { a };
-    dispatch(state, cmd, a).map(|v| v.to_string())
+    dispatch_with_db(state, db, cmd, a).map(|v| v.to_string())
 }

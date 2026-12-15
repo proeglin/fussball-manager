@@ -2,6 +2,7 @@
 pub mod api;
 pub mod competition;
 pub mod data;
+pub mod editor;
 pub mod model;
 pub mod rng;
 pub mod save;

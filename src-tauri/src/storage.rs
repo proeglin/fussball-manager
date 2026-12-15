@@ -1,6 +1,7 @@
 //! Persistente Spielstand-Speicherung auf Platte für die Tauri-Desktop-App.
 //! Speichert im Tauri-App-Data-Verzeichnis unter `saves/` (`autosave.json` und `slots/*.json`).
 use serde::Serialize;
+use sim_core::editor::CustomDatabase;
 use sim_core::save::{from_save_json, parse_save_header, to_save_json, SaveMeta};
 use sim_core::GameState;
 use std::fs;
@@ -44,6 +45,44 @@ pub fn saves_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     fs::create_dir_all(base.join("slots"))
         .map_err(|e| format!("Speicherverzeichnis konnte nicht erstellt werden: {e}"))?;
     Ok(base)
+}
+
+/// Liefert den Dateipfad für die dauerhafte Custom-Datenbank (`<app_data_dir>/custom-db/squad-overrides.json`).
+/// Optional über `FUSSBALL_SAISON_CUSTOM_DB_DIR` für isolierte Tests überschreibbar.
+pub fn custom_db_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    if let Ok(override_dir) = std::env::var("FUSSBALL_SAISON_CUSTOM_DB_DIR") {
+        let trimmed = override_dir.trim();
+        if !trimmed.is_empty() {
+            let dir = PathBuf::from(trimmed);
+            fs::create_dir_all(&dir)
+                .map_err(|e| format!("Custom-DB-Verzeichnis konnte nicht erstellt werden: {e}"))?;
+            return Ok(dir.join("squad-overrides.json"));
+        }
+    }
+    let dir = app
+        .path()
+        .app_data_dir()
+        .map_err(|e| format!("App-Data-Verzeichnis nicht verfügbar: {e}"))?
+        .join("custom-db");
+    fs::create_dir_all(&dir)
+        .map_err(|e| format!("Custom-DB-Verzeichnis konnte nicht erstellt werden: {e}"))?;
+    Ok(dir.join("squad-overrides.json"))
+}
+
+/// Liest die dauerhafte Custom-Datenbank (oder liefert eine leere, falls noch nicht vorhanden).
+pub fn read_custom_db(path: &Path) -> Result<CustomDatabase, String> {
+    if !path.exists() {
+        return Ok(CustomDatabase::default());
+    }
+    let raw = fs::read_to_string(path)
+        .map_err(|e| format!("Custom-Datenbank konnte nicht gelesen werden: {e}"))?;
+    CustomDatabase::from_json(&raw)
+}
+
+/// Speichert die Custom-Datenbank atomar (`.tmp` + `rename`).
+pub fn write_custom_db(path: &Path, db: &CustomDatabase) -> Result<(), String> {
+    let json = db.to_json()?;
+    atomic_write(path, &json)
 }
 
 /// Schreibt eine Datei atomar über eine temporäre `.tmp`-Datei + `rename`.
@@ -383,6 +422,38 @@ mod tests {
 
         delete_slot_in_dir(&dir, &slot.id).unwrap();
         assert!(list_slots_in_dir(&dir).unwrap().is_empty());
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn custom_db_roundtrip_atomically() {
+        let dir = std::env::temp_dir().join(format!("fussball_saison_cdb_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        let path = dir.join("squad-overrides.json");
+
+        assert!(read_custom_db(&path).unwrap().is_empty());
+
+        let mut db = CustomDatabase::default();
+        sim_core::editor::add_player(
+            &mut db,
+            "FC Bayern München",
+            &sim_core::editor::NewPlayerInput {
+                name: Some("Tauri Testspieler".into()),
+                position: Some("OM".into()),
+                birth_date: Some("2001-03-14".into()),
+                strength: Some(82),
+                market_value: Some(15_000_000),
+            },
+        )
+        .unwrap();
+
+        write_custom_db(&path, &db).unwrap();
+        assert!(path.exists());
+        assert!(!dir.join("squad-overrides.json.tmp").exists());
+
+        let loaded = read_custom_db(&path).unwrap();
+        assert_eq!(loaded, db);
 
         let _ = fs::remove_dir_all(&dir);
     }

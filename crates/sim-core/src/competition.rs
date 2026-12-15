@@ -139,6 +139,7 @@ pub(crate) fn build_competitions<C: AsRef<str>>(
     sources: &[C],
     clubs: &[&Club],
     squads: &[SquadFileDef],
+    overrides: Option<&crate::editor::CustomDatabase>,
     ids: &mut Ids,
     rng: &mut Rng,
 ) -> Result<(Vec<Competition>, Vec<Club>), String> {
@@ -179,6 +180,9 @@ pub(crate) fn build_competitions<C: AsRef<str>>(
                     fw: 0,
                 };
                 players.extend(generate_squad(&cdef, tpl, ids, rng));
+            }
+            if let Some(db) = overrides {
+                crate::editor::apply_club_overrides(&e.name, &mut players, ids, db);
             }
             externals.push(Club {
                 id: ids.club,

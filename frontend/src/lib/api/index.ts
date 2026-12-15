@@ -36,4 +36,15 @@ export const api = {
     call<string>("export_save_json", { name, saved_at: saved_at ?? new Date().toISOString() }),
   importSaveJson: (json: string) => call<T.Overview>("import_save_json", { json }),
   saveMeta: () => call<T.SaveMeta>("save_meta"),
+  editorListClubs: (query?: string, league?: string) =>
+    call<T.EditorClubSummary[]>("editor_list_clubs", { query, league }),
+  editorGetClub: (club_name: string) => call<T.EditorClubDetail>("editor_get_club", { club_name }),
+  editorAddPlayer: (club_name: string, input: T.NewPlayerInput) =>
+    call<T.EditorClubDetail>("editor_add_player", { club_name, ...input }),
+  editorRemovePlayer: (club_name: string, player_key: string) =>
+    call<T.EditorClubDetail>("editor_remove_player", { club_name, player_key }),
+  editorResetClub: (club_name: string) => call<T.EditorClubDetail>("editor_reset_club", { club_name }),
+  editorResetAll: () => call<{ ok: boolean }>("editor_reset_all"),
+  exportCustomDb: () => call<string>("export_custom_db"),
+  importCustomDb: (json: string) => call<{ ok: boolean; modified_clubs: number }>("import_custom_db", { json }),
 };

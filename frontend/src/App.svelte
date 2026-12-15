@@ -1,8 +1,9 @@
 <script lang="ts">
   import { api, backendName, type AdvanceSeasonResult, type LoadedSave, type Overview, type SaveSlotInfo } from "./lib/api";
+  import EditorModal from "./lib/EditorModal.svelte";
   import SaveModal from "./lib/SaveModal.svelte";
   import SeasonEndModal from "./lib/SeasonEndModal.svelte";
-  import { saveStorage } from "./lib/storage";
+  import { customDbStorage, saveStorage } from "./lib/storage";
   import Setup from "./screens/Setup.svelte";
   import Dashboard from "./screens/Dashboard.svelte";
   import Matchday from "./screens/Matchday.svelte";
@@ -17,6 +18,7 @@
   let initializing = $state(true);
   let setup = $state(true);
   let hasActiveSeason = $state(false);
+  let editorModalOpen = $state(false);
   let saveModalOpen = $state(false);
   let seasonEndModalOpen = $state(false);
   let rolloverNotice = $state("");
@@ -41,6 +43,11 @@
   }
 
   async function init() {
+    try {
+      await customDbStorage.loadIntoCore();
+    } catch {
+      // Custom-DB-Load ist optional (z. B. ohne IndexedDB)
+    }
     try {
       const loaded = await saveStorage.loadAutosave();
       if (loaded) {
@@ -127,6 +134,15 @@
 
       {#if !initializing}
         <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="nv-btn-outline px-3.5 text-sm"
+            onclick={() => (editorModalOpen = true)}>
+            <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z" stroke-linejoin="miter" />
+            </svg>
+            <span>Editor</span>
+          </button>
           <button
             type="button"
             class="nv-btn-neutral px-3.5 text-sm"
@@ -223,6 +239,18 @@
     {/if}
   </main>
 </div>
+
+{#if editorModalOpen}
+  <EditorModal
+    {hasActiveSeason}
+    onclose={() => (editorModalOpen = false)}
+    onmutated={() => {
+      if (hasActiveSeason) {
+        refreshAndAutosave();
+      }
+    }}
+  />
+{/if}
 
 {#if saveModalOpen}
   <SaveModal

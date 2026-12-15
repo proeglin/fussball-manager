@@ -4,10 +4,12 @@ import { api, type LoadedSave, type SaveMeta, type SaveSlotInfo } from "./api";
 import { isTauri, tauriInvoke } from "./api/transport";
 
 const DB_NAME = "fussball-saison-saves";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_AUTOSAVE = "autosave";
 const STORE_SLOTS = "slots";
+const STORE_CUSTOM_DB = "custom_db";
 const AUTOSAVE_KEY = "current";
+const CUSTOM_DB_KEY = "current";
 
 interface StoredRecord {
   id: string;
@@ -15,6 +17,12 @@ interface StoredRecord {
   saved_at: string;
   meta: SaveMeta;
   size_bytes: number;
+  json: string;
+}
+
+interface StoredCustomDbRecord {
+  id: string;
+  updated_at: string;
   json: string;
 }
 
@@ -33,6 +41,9 @@ function openDb(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(STORE_SLOTS)) {
         db.createObjectStore(STORE_SLOTS, { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains(STORE_CUSTOM_DB)) {
+        db.createObjectStore(STORE_CUSTOM_DB, { keyPath: "id" });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -221,6 +232,39 @@ export const saveStorage = {
     const overview = await api.importSaveJson(json);
     const auto = await this.saveAutosave();
     return { overview, saved_at: auto.saved_at, meta: auto.meta };
+  },
+};
+
+/** Dauerhafte Custom-Datenbank-Persistenz: Tauri schreibt automatisch auf Platte; Browser/PWA nutzt IndexedDB `custom_db`. */
+export const customDbStorage = {
+  async loadIntoCore(): Promise<void> {
+    if (isTauri) return;
+    const db = await openDb();
+    const tx = db.transaction(STORE_CUSTOM_DB, "readonly");
+    const rec = await idbReq<StoredCustomDbRecord | undefined>(
+      tx.objectStore(STORE_CUSTOM_DB).get(CUSTOM_DB_KEY),
+    );
+    if (rec?.json) {
+      await api.importCustomDb(rec.json);
+    }
+  },
+
+  async persistFromCore(): Promise<void> {
+    if (isTauri) return;
+    const json = await api.exportCustomDb();
+    const rec: StoredCustomDbRecord = {
+      id: CUSTOM_DB_KEY,
+      updated_at: new Date().toISOString(),
+      json,
+    };
+    const db = await openDb();
+    const tx = db.transaction(STORE_CUSTOM_DB, "readwrite");
+    tx.objectStore(STORE_CUSTOM_DB).put(rec);
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error ?? new Error("Custom-Datenbank konnte nicht in IndexedDB gespeichert werden."));
+      tx.onabort = () => reject(tx.error ?? new Error("IndexedDB-Transaktion abgebrochen."));
+    });
   },
 };
 

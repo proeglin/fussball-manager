@@ -81,8 +81,22 @@ impl GameState {
         comps: &[C],
         selection: Option<Selection>,
     ) -> Result<Self, String> {
+        Self::new_full_with_overrides(seed, sources, schedules, squads, comps, selection, None)
+    }
+
+    /// Vollständiger Konstruktor mit optionaler Custom-Database-Overlay-Schicht.
+    pub fn new_full_with_overrides<S: AsRef<str>, P: AsRef<str>, Q: AsRef<str>, C: AsRef<str>>(
+        seed: u64,
+        sources: &[S],
+        schedules: &[P],
+        squads: &[Q],
+        comps: &[C],
+        selection: Option<Selection>,
+        overrides: Option<&crate::editor::CustomDatabase>,
+    ) -> Result<Self, String> {
         let mut rng = Rng::new(seed);
-        let mut leagues = data::build_leagues(sources, schedules, squads, &mut rng)?;
+        let mut leagues =
+            data::build_leagues_with_overrides(sources, schedules, squads, overrides, &mut rng)?;
         let mut ids = data::Ids::default();
         for l in &leagues {
             ids.matches = ids
@@ -98,7 +112,14 @@ impl GameState {
         let (mut competitions, generated) = {
             let all: Vec<&Club> = leagues.iter().flat_map(|l| l.clubs.iter()).collect();
             let squad_files = data::parse_squads(squads)?;
-            competition::build_competitions(comps, &all, &squad_files, &mut ids, &mut rng)?
+            competition::build_competitions(
+                comps,
+                &all,
+                &squad_files,
+                overrides,
+                &mut ids,
+                &mut rng,
+            )?
         };
         let selection = match selection {
             Some(s) => {
@@ -170,6 +191,23 @@ impl GameState {
             &data::embedded_squads(),
             &data::embedded_competitions(),
             selection,
+        )
+    }
+
+    /// Neues Spiel mit den eingebetteten Daten sowie der dauerhaften Custom-Database-Overlay-Schicht.
+    pub fn new_with_overrides(
+        seed: u64,
+        selection: Option<Selection>,
+        overrides: &crate::editor::CustomDatabase,
+    ) -> Result<Self, String> {
+        Self::new_full_with_overrides(
+            seed,
+            &data::embedded_sources(),
+            &data::embedded_schedules(),
+            &data::embedded_squads(),
+            &data::embedded_competitions(),
+            selection,
+            Some(overrides),
         )
     }
 

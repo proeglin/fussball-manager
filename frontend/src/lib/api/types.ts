@@ -322,3 +322,51 @@ export interface AdvanceSeasonResult {
   archived_summary: SeasonSummary;
   report: SeasonRolloverReport;
 }
+
+export interface EditorClubSummary {
+  club_name: string;
+  short: string;
+  league_id: string;
+  league_name: string;
+  country: string;
+  strength: number;
+  player_count: number;
+  modified: boolean;
+  added_count: number;
+  removed_count: number;
+}
+
+export interface EditorPlayerView {
+  player_key: string;
+  is_custom: boolean;
+  name: string;
+  position: Position;
+  birth_date?: string | null;
+  age: number;
+  strength: number;
+  market_value: number;
+  api_id?: string | null;
+}
+
+export interface EditorClubDetail {
+  club_name: string;
+  short: string;
+  league_id: string;
+  league_name: string;
+  country: string;
+  strength: number;
+  player_count: number;
+  modified: boolean;
+  added_count: number;
+  removed_count: number;
+  live_synced?: boolean | null;
+  players: EditorPlayerView[];
+}
+
+export interface NewPlayerInput {
+  name?: string | null;
+  position?: string | null;
+  birth_date?: string | null;
+  strength?: number | null;
+  market_value?: number | null;
+}
