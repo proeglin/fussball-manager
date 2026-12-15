@@ -3,27 +3,104 @@
   "name": "LaLiga",
   "country": "Spanien",
   "tier": 1,
-  "season": "2025/26",
+  "season": "2026/27",
   "clubs": [
-    { "name": "Real Madrid", "short": "RMA", "strength": 90 },
-    { "name": "FC Barcelona", "short": "BAR", "strength": 88 },
-    { "name": "Atlético de Madrid", "short": "ATM", "strength": 82 },
-    { "name": "Athletic Club", "short": "ATH", "strength": 74 },
-    { "name": "Villarreal CF", "short": "VIL", "strength": 74 },
-    { "name": "Real Sociedad", "short": "RSO", "strength": 73 },
-    { "name": "Real Betis", "short": "BET", "strength": 73 },
-    { "name": "Sevilla FC", "short": "SEV", "strength": 68 },
-    { "name": "Valencia CF", "short": "VAL", "strength": 66 },
-    { "name": "Girona FC", "short": "GIR", "strength": 66 },
-    { "name": "Celta de Vigo", "short": "CEL", "strength": 66 },
-    { "name": "CA Osasuna", "short": "OSA", "strength": 64 },
-    { "name": "Rayo Vallecano", "short": "RAY", "strength": 63 },
-    { "name": "RCD Mallorca", "short": "MLL", "strength": 63 },
-    { "name": "Getafe CF", "short": "GET", "strength": 62 },
-    { "name": "Deportivo Alavés", "short": "ALA", "strength": 61 },
-    { "name": "RCD Espanyol", "short": "ESP", "strength": 60 },
-    { "name": "Elche CF", "short": "ELC", "strength": 57 },
-    { "name": "Levante UD", "short": "LEV", "strength": 57 },
-    { "name": "Real Oviedo", "short": "OVI", "strength": 55 }
+    {
+      "name": "Real Madrid",
+      "short": "RMA",
+      "strength": 90
+    },
+    {
+      "name": "FC Barcelona",
+      "short": "BAR",
+      "strength": 88
+    },
+    {
+      "name": "Atlético de Madrid",
+      "short": "ATM",
+      "strength": 82
+    },
+    {
+      "name": "Athletic Club",
+      "short": "ATH",
+      "strength": 74
+    },
+    {
+      "name": "Villarreal CF",
+      "short": "VIL",
+      "strength": 74
+    },
+    {
+      "name": "Real Betis",
+      "short": "BET",
+      "strength": 73
+    },
+    {
+      "name": "Real Sociedad",
+      "short": "RSO",
+      "strength": 73
+    },
+    {
+      "name": "Sevilla FC",
+      "short": "SEV",
+      "strength": 68
+    },
+    {
+      "name": "Celta de Vigo",
+      "short": "CEL",
+      "strength": 66
+    },
+    {
+      "name": "Valencia CF",
+      "short": "VAL",
+      "strength": 66
+    },
+    {
+      "name": "CA Osasuna",
+      "short": "OSA",
+      "strength": 64
+    },
+    {
+      "name": "Rayo Vallecano",
+      "short": "RAY",
+      "strength": 63
+    },
+    {
+      "name": "Getafe CF",
+      "short": "GET",
+      "strength": 62
+    },
+    {
+      "name": "Deportivo Alavés",
+      "short": "ALA",
+      "strength": 61
+    },
+    {
+      "name": "RCD Espanyol",
+      "short": "ESP",
+      "strength": 60
+    },
+    {
+      "name": "Deportivo La Coruña",
+      "strength": 58
+    },
+    {
+      "name": "Málaga CF",
+      "strength": 58
+    },
+    {
+      "name": "Elche CF",
+      "short": "ELC",
+      "strength": 57
+    },
+    {
+      "name": "Levante UD",
+      "short": "LEV",
+      "strength": 57
+    },
+    {
+      "name": "Racing de Santander",
+      "strength": 57
+    }
   ]
 }

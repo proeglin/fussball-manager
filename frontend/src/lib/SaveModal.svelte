@@ -30,7 +30,7 @@
   let fileInput = $state<HTMLInputElement | null>(null);
 
   function defaultSlotName(meta: SaveMeta | null, ov: Overview | null): string {
-    const season = meta?.season_label ?? ov?.season_label ?? ov?.leagues[0]?.season ?? ov?.competitions[0]?.season ?? "2025/26";
+    const season = meta?.season_label ?? ov?.season_label ?? ov?.leagues[0]?.season ?? ov?.competitions[0]?.season ?? "2026/27";
     if (meta?.season_over ?? ov?.season_over) {
       return `Saison ${season} – Beendet`;
     }

@@ -1,1 +1,2527 @@
-{"league_id":"laliga2","season":"2025/26","source":"TheSportsDB v2 schedule/league/<idLeague>/2025-2026","matchdays":[{"matchday":1,"matches":[{"home":"Burgos CF","away":"Cultural Leonesa","date":"2025-08-15"},{"home":"Real Valladolid","away":"AD Ceuta","date":"2025-08-15"},{"home":"Racing de Santander","away":"CD Castellón","date":"2025-08-16"},{"home":"Málaga CF","away":"SD Eibar","date":"2025-08-16"},{"home":"Granada CF","away":"Deportivo La Coruña","date":"2025-08-16"},{"home":"Real Sociedad B","away":"Real Zaragoza","date":"2025-08-17"},{"home":"Cádiz CF","away":"CD Mirandés","date":"2025-08-17"},{"home":"UD Las Palmas","away":"FC Andorra","date":"2025-08-17"},{"home":"SD Huesca","away":"CD Leganés","date":"2025-08-17"},{"home":"Real Sporting de Gijón","away":"Córdoba CF","date":"2025-08-18"},{"home":"UD Almería","away":"Albacete Balompié","date":"2025-08-18"}]},{"matchday":2,"matches":[{"home":"SD Eibar","away":"Granada CF","date":"2025-08-22"},{"home":"CD Leganés","away":"Cádiz CF","date":"2025-08-22"},{"home":"CD Castellón","away":"Real Valladolid","date":"2025-08-22"},{"home":"CD Mirandés","away":"SD Huesca","date":"2025-08-23"},{"home":"AD Ceuta","away":"Real Sporting de Gijón","date":"2025-08-23"},{"home":"Real Zaragoza","away":"FC Andorra","date":"2025-08-23"},{"home":"Deportivo La Coruña","away":"Burgos CF","date":"2025-08-24"},{"home":"Cultural Leonesa","away":"UD Almería","date":"2025-08-24"},{"home":"Málaga CF","away":"Real Sociedad B","date":"2025-08-24"},{"home":"Albacete Balompié","away":"Racing de Santander","date":"2025-08-25"},{"home":"Córdoba CF","away":"UD Las Palmas","date":"2025-08-25"}]},{"matchday":3,"matches":[{"home":"Real Sociedad B","away":"UD Almería","date":"2025-08-29"},{"home":"Real Sporting de Gijón","away":"Cultural Leonesa","date":"2025-08-29"},{"home":"Racing de Santander","away":"AD Ceuta","date":"2025-08-30"},{"home":"Real Valladolid","away":"Córdoba CF","date":"2025-08-30"},{"home":"CD Castellón","away":"Real Zaragoza","date":"2025-08-30"},{"home":"FC Andorra","away":"Burgos CF","date":"2025-08-31"},{"home":"Cádiz CF","away":"Albacete Balompié","date":"2025-08-31"},{"home":"UD Las Palmas","away":"Málaga CF","date":"2025-08-31"},{"home":"Granada CF","away":"CD Mirandés","date":"2025-08-31"},{"home":"SD Huesca","away":"SD Eibar","date":"2025-09-01"},{"home":"CD Leganés","away":"Deportivo La Coruña","date":"2025-09-01"}]},{"matchday":4,"matches":[{"home":"Albacete Balompié","away":"CD Mirandés","date":"2025-09-05"},{"home":"Córdoba CF","away":"CD Castellón","date":"2025-09-05"},{"home":"Deportivo La Coruña","away":"Real Sporting de Gijón","date":"2025-09-06"},{"home":"Real Zaragoza","away":"Real Valladolid","date":"2025-09-06"},{"home":"Málaga CF","away":"Granada CF","date":"2025-09-06"},{"home":"AD Ceuta","away":"SD Huesca","date":"2025-09-07"},{"home":"Real Sociedad B","away":"Cádiz CF","date":"2025-09-07"},{"home":"Burgos CF","away":"UD Las Palmas","date":"2025-09-07"},{"home":"UD Almería","away":"Racing de Santander","date":"2025-09-07"},{"home":"Cultural Leonesa","away":"CD Leganés","date":"2025-09-07"},{"home":"SD Eibar","away":"FC Andorra","date":"2025-09-08"}]},{"matchday":5,"matches":[{"home":"UD Las Palmas","away":"Real Sociedad B","date":"2025-09-12"},{"home":"Cádiz CF","away":"SD Eibar","date":"2025-09-13"},{"home":"CD Mirandés","away":"Deportivo La Coruña","date":"2025-09-13"},{"home":"SD Huesca","away":"Málaga CF","date":"2025-09-13"},{"home":"Real Valladolid","away":"UD Almería","date":"2025-09-13"},{"home":"FC Andorra","away":"Córdoba CF","date":"2025-09-14"},{"home":"Racing de Santander","away":"Cultural Leonesa","date":"2025-09-14"},{"home":"Real Sporting de Gijón","away":"Burgos CF","date":"2025-09-14"},{"home":"CD Castellón","away":"AD Ceuta","date":"2025-09-14"},{"home":"Granada CF","away":"CD Leganés","date":"2025-09-14"},{"home":"Real Zaragoza","away":"Albacete Balompié","date":"2025-09-15"}]},{"matchday":6,"matches":[{"home":"Deportivo La Coruña","away":"SD Huesca","date":"2025-09-19"},{"home":"Cultural Leonesa","away":"CD Castellón","date":"2025-09-20"},{"home":"CD Leganés","away":"UD Las Palmas","date":"2025-09-20"},{"home":"FC Andorra","away":"CD Mirandés","date":"2025-09-20"},{"home":"UD Almería","away":"Real Sporting de Gijón","date":"2025-09-20"},{"home":"AD Ceuta","away":"Real Zaragoza","date":"2025-09-21"},{"home":"Albacete Balompié","away":"Real Valladolid","date":"2025-09-21"},{"home":"Málaga CF","away":"Cádiz CF","date":"2025-09-21"},{"home":"SD Eibar","away":"Real Sociedad B","date":"2025-09-21"},{"home":"Córdoba CF","away":"Racing de Santander","date":"2025-09-21"},{"home":"Burgos CF","away":"Granada CF","date":"2025-09-22"}]},{"matchday":7,"matches":[{"home":"CD Mirandés","away":"Real Zaragoza","date":"2025-09-26"},{"home":"Racing de Santander","away":"FC Andorra","date":"2025-09-27"},{"home":"SD Eibar","away":"Deportivo La Coruña","date":"2025-09-27"},{"home":"UD Las Palmas","away":"UD Almería","date":"2025-09-27"},{"home":"Real Sociedad B","away":"Córdoba CF","date":"2025-09-28"},{"home":"Burgos CF","away":"Málaga CF","date":"2025-09-28"},{"home":"Cádiz CF","away":"AD Ceuta","date":"2025-09-28"},{"home":"Real Valladolid","away":"Cultural Leonesa","date":"2025-09-28"},{"home":"Real Sporting de Gijón","away":"Albacete Balompié","date":"2025-09-28"},{"home":"SD Huesca","away":"Granada CF","date":"2025-09-28"},{"home":"CD Leganés","away":"CD Castellón","date":"2025-09-29"}]},{"matchday":8,"matches":[{"home":"AD Ceuta","away":"SD Eibar","date":"2025-10-03"},{"home":"Deportivo La Coruña","away":"UD Almería","date":"2025-10-04"},{"home":"FC Andorra","away":"CD Leganés","date":"2025-10-04"},{"home":"SD Huesca","away":"Burgos CF","date":"2025-10-04"},{"home":"Granada CF","away":"Real Sociedad B","date":"2025-10-04"},{"home":"Real Zaragoza","away":"Córdoba CF","date":"2025-10-05"},{"home":"CD Castellón","away":"Real Sporting de Gijón","date":"2025-10-05"},{"home":"Racing de Santander","away":"Málaga CF","date":"2025-10-05"},{"home":"Real Valladolid","away":"CD Mirandés","date":"2025-10-05"},{"home":"UD Las Palmas","away":"Cádiz CF","date":"2025-10-05"},{"home":"Cultural Leonesa","away":"Albacete Balompié","date":"2025-10-06"}]},{"matchday":9,"matches":[{"home":"Granada CF","away":"UD Las Palmas","date":"2025-10-10"},{"home":"CD Mirandés","away":"CD Leganés","date":"2025-10-11"},{"home":"Real Sociedad B","away":"FC Andorra","date":"2025-10-11"},{"home":"UD Almería","away":"Real Zaragoza","date":"2025-10-11"},{"home":"Albacete Balompié","away":"AD Ceuta","date":"2025-10-12"},{"home":"Real Sporting de Gijón","away":"Racing de Santander","date":"2025-10-12"},{"home":"SD Eibar","away":"CD Castellón","date":"2025-10-12"},{"home":"Cádiz CF","away":"SD Huesca","date":"2025-10-12"},{"home":"Burgos CF","away":"Real Valladolid","date":"2025-10-12"},{"home":"Málaga CF","away":"Deportivo La Coruña","date":"2025-10-12"},{"home":"Córdoba CF","away":"Cultural Leonesa","date":"2025-10-13"}]},{"matchday":10,"matches":[{"home":"FC Andorra","away":"Granada CF","date":"2025-10-17"},{"home":"AD Ceuta","away":"CD Mirandés","date":"2025-10-18"},{"home":"Real Zaragoza","away":"Cultural Leonesa","date":"2025-10-18"},{"home":"CD Leganés","away":"Málaga CF","date":"2025-10-19"},{"home":"Real Valladolid","away":"Real Sporting de Gijón","date":"2025-10-19"},{"home":"CD Castellón","away":"Albacete Balompié","date":"2025-10-19"},{"home":"Racing de Santander","away":"Deportivo La Coruña","date":"2025-10-19"},{"home":"Córdoba CF","away":"UD Almería","date":"2025-10-19"},{"home":"UD Las Palmas","away":"SD Eibar","date":"2025-10-19"},{"home":"Cádiz CF","away":"Burgos CF","date":"2025-10-20"},{"home":"Real Sociedad B","away":"SD Huesca","date":"2025-11-05"}]},{"matchday":11,"matches":[{"home":"SD Huesca","away":"UD Las Palmas","date":"2025-10-24"},{"home":"Cultural Leonesa","away":"AD Ceuta","date":"2025-10-25"},{"home":"SD Eibar","away":"CD Leganés","date":"2025-10-25"},{"home":"Albacete Balompié","away":"Córdoba CF","date":"2025-10-25"},{"home":"Granada CF","away":"Cádiz CF","date":"2025-10-25"},{"home":"Burgos CF","away":"Real Sociedad B","date":"2025-10-25"},{"home":"CD Mirandés","away":"Racing de Santander","date":"2025-10-25"},{"home":"Málaga CF","away":"FC Andorra","date":"2025-10-26"},{"home":"Real Sporting de Gijón","away":"Real Zaragoza","date":"2025-10-26"},{"home":"UD Almería","away":"CD Castellón","date":"2025-10-26"},{"home":"Deportivo La Coruña","away":"Real Valladolid","date":"2025-10-26"}]},{"matchday":12,"matches":[{"home":"Racing de Santander","away":"Real Sociedad B","date":"2025-10-31"},{"home":"Cultural Leonesa","away":"CD Mirandés","date":"2025-11-01"},{"home":"Albacete Balompié","away":"SD Huesca","date":"2025-11-01"},{"home":"CD Leganés","away":"Burgos CF","date":"2025-11-01"},{"home":"UD Almería","away":"SD Eibar","date":"2025-11-01"},{"home":"FC Andorra","away":"Cádiz CF","date":"2025-11-02"},{"home":"Real Sporting de Gijón","away":"UD Las Palmas","date":"2025-11-02"},{"home":"Córdoba CF","away":"AD Ceuta","date":"2025-11-02"},{"home":"CD Castellón","away":"Málaga CF","date":"2025-11-02"},{"home":"Real Zaragoza","away":"Deportivo La Coruña","date":"2025-11-02"},{"home":"Real Valladolid","away":"Granada CF","date":"2025-11-03"}]},{"matchday":13,"matches":[{"home":"CD Mirandés","away":"Real Sporting de Gijón","date":"2025-11-07"},{"home":"Real Sociedad B","away":"CD Leganés","date":"2025-11-08"},{"home":"SD Huesca","away":"FC Andorra","date":"2025-11-08"},{"home":"SD Eibar","away":"Albacete Balompié","date":"2025-11-08"},{"home":"Deportivo La Coruña","away":"Cultural Leonesa","date":"2025-11-08"},{"home":"Málaga CF","away":"Córdoba CF","date":"2025-11-08"},{"home":"UD Las Palmas","away":"Racing de Santander","date":"2025-11-09"},{"home":"Granada CF","away":"Real Zaragoza","date":"2025-11-09"},{"home":"Cádiz CF","away":"Real Valladolid","date":"2025-11-09"},{"home":"Burgos CF","away":"CD Castellón","date":"2025-11-10"},{"home":"AD Ceuta","away":"UD Almería","date":"2025-11-26"}]},{"matchday":14,"matches":[{"home":"Real Valladolid","away":"UD Las Palmas","date":"2025-11-14"},{"home":"CD Castellón","away":"Real Sociedad B","date":"2025-11-15"},{"home":"Albacete Balompié","away":"FC Andorra","date":"2025-11-15"},{"home":"Racing de Santander","away":"Granada CF","date":"2025-11-15"},{"home":"AD Ceuta","away":"CD Leganés","date":"2025-11-16"},{"home":"Real Sporting de Gijón","away":"SD Eibar","date":"2025-11-16"},{"home":"UD Almería","away":"Cádiz CF","date":"2025-11-16"},{"home":"CD Mirandés","away":"Burgos CF","date":"2025-11-16"},{"home":"Córdoba CF","away":"Deportivo La Coruña","date":"2025-11-16"},{"home":"Real Zaragoza","away":"SD Huesca","date":"2025-11-16"},{"home":"Cultural Leonesa","away":"Málaga CF","date":"2025-11-17"}]},{"matchday":15,"matches":[{"home":"UD Las Palmas","away":"Albacete Balompié","date":"2025-11-21"},{"home":"FC Andorra","away":"CD Castellón","date":"2025-11-22"},{"home":"SD Eibar","away":"Real Zaragoza","date":"2025-11-22"},{"home":"CD Leganés","away":"UD Almería","date":"2025-11-22"},{"home":"Granada CF","away":"Córdoba CF","date":"2025-11-22"},{"home":"Deportivo La Coruña","away":"AD Ceuta","date":"2025-11-23"},{"home":"Cádiz CF","away":"Cultural Leonesa","date":"2025-11-23"},{"home":"SD Huesca","away":"Real Sporting de Gijón","date":"2025-11-23"},{"home":"Burgos CF","away":"Racing de Santander","date":"2025-11-23"},{"home":"Málaga CF","away":"CD Mirandés","date":"2025-11-23"},{"home":"Real Sociedad B","away":"Real Valladolid","date":"2025-11-24"}]},{"matchday":16,"matches":[{"home":"Real Sporting de Gijón","away":"FC Andorra","date":"2025-11-28"},{"home":"AD Ceuta","away":"Burgos CF","date":"2025-11-29"},{"home":"Cultural Leonesa","away":"Granada CF","date":"2025-11-29"},{"home":"UD Almería","away":"SD Huesca","date":"2025-11-29"},{"home":"Albacete Balompié","away":"Deportivo La Coruña","date":"2025-11-29"},{"home":"Real Valladolid","away":"Málaga CF","date":"2025-11-29"},{"home":"Real Zaragoza","away":"CD Leganés","date":"2025-11-30"},{"home":"Racing de Santander","away":"SD Eibar","date":"2025-11-30"},{"home":"Córdoba CF","away":"Cádiz CF","date":"2025-11-30"},{"home":"CD Mirandés","away":"Real Sociedad B","date":"2025-11-30"},{"home":"CD Castellón","away":"UD Las Palmas","date":"2025-11-30"}]},{"matchday":17,"matches":[{"home":"FC Andorra","away":"UD Almería","date":"2025-12-06"},{"home":"SD Huesca","away":"Real Valladolid","date":"2025-12-06"},{"home":"Real Sociedad B","away":"Real Sporting de Gijón","date":"2025-12-06"},{"home":"Cádiz CF","away":"Racing de Santander","date":"2025-12-07"},{"home":"CD Leganés","away":"Córdoba CF","date":"2025-12-07"},{"home":"SD Eibar","away":"Cultural Leonesa","date":"2025-12-07"},{"home":"Deportivo La Coruña","away":"CD Castellón","date":"2025-12-07"},{"home":"Granada CF","away":"AD Ceuta","date":"2025-12-07"},{"home":"Burgos CF","away":"Albacete Balompié","date":"2025-12-08"},{"home":"UD Las Palmas","away":"CD Mirandés","date":"2025-12-08"},{"home":"Málaga CF","away":"Real Zaragoza","date":"2025-12-08"}]},{"matchday":18,"matches":[{"home":"Cultural Leonesa","away":"SD Huesca","date":"2025-12-12"},{"home":"Córdoba CF","away":"SD Eibar","date":"2025-12-13"},{"home":"Real Sporting de Gijón","away":"Granada CF","date":"2025-12-13"},{"home":"Real Valladolid","away":"FC Andorra","date":"2025-12-13"},{"home":"Racing de Santander","away":"CD Leganés","date":"2025-12-13"},{"home":"Deportivo La Coruña","away":"Real Sociedad B","date":"2025-12-13"},{"home":"Real Zaragoza","away":"Cádiz CF","date":"2025-12-13"},{"home":"Albacete Balompié","away":"Málaga CF","date":"2025-12-14"},{"home":"UD Almería","away":"Burgos CF","date":"2025-12-14"},{"home":"AD Ceuta","away":"UD Las Palmas","date":"2025-12-14"},{"home":"CD Castellón","away":"CD Mirandés","date":"2025-12-15"}]},{"matchday":19,"matches":[{"home":"SD Eibar","away":"Real Valladolid","date":"2025-12-19"},{"home":"FC Andorra","away":"Deportivo La Coruña","date":"2025-12-20"},{"home":"SD Huesca","away":"Racing de Santander","date":"2025-12-20"},{"home":"CD Leganés","away":"Real Sporting de Gijón","date":"2025-12-20"},{"home":"UD Las Palmas","away":"Cultural Leonesa","date":"2025-12-20"},{"home":"Málaga CF","away":"UD Almería","date":"2025-12-21"},{"home":"CD Mirandés","away":"Córdoba CF","date":"2025-12-21"},{"home":"Real Sociedad B","away":"AD Ceuta","date":"2025-12-21"},{"home":"Granada CF","away":"Albacete Balompié","date":"2025-12-21"},{"home":"Burgos CF","away":"Real Zaragoza","date":"2025-12-21"},{"home":"Cádiz CF","away":"CD Castellón","date":"2025-12-21"}]},{"matchday":20,"matches":[{"home":"SD Eibar","away":"CD Mirandés","date":"2026-01-02"},{"home":"Cultural Leonesa","away":"Real Sociedad B","date":"2026-01-03"},{"home":"CD Castellón","away":"SD Huesca","date":"2026-01-03"},{"home":"UD Almería","away":"Granada CF","date":"2026-01-03"},{"home":"Real Valladolid","away":"Racing de Santander","date":"2026-01-03"},{"home":"Córdoba CF","away":"Burgos CF","date":"2026-01-03"},{"home":"Real Sporting de Gijón","away":"Málaga CF","date":"2026-01-04"},{"home":"AD Ceuta","away":"FC Andorra","date":"2026-01-04"},{"home":"Albacete Balompié","away":"CD Leganés","date":"2026-01-04"},{"home":"Real Zaragoza","away":"UD Las Palmas","date":"2026-01-04"},{"home":"Deportivo La Coruña","away":"Cádiz CF","date":"2026-01-04"}]},{"matchday":21,"matches":[{"home":"Cádiz CF","away":"Real Sporting de Gijón","date":"2026-01-09"},{"home":"CD Mirandés","away":"UD Almería","date":"2026-01-10"},{"home":"Real Sociedad B","away":"Albacete Balompié","date":"2026-01-10"},{"home":"Burgos CF","away":"SD Eibar","date":"2026-01-10"},{"home":"UD Las Palmas","away":"Deportivo La Coruña","date":"2026-01-10"},{"home":"FC Andorra","away":"Cultural Leonesa","date":"2026-01-10"},{"home":"Racing de Santander","away":"Real Zaragoza","date":"2026-01-10"},{"home":"CD Leganés","away":"Real Valladolid","date":"2026-01-11"},{"home":"Málaga CF","away":"AD Ceuta","date":"2026-01-11"},{"home":"Granada CF","away":"CD Castellón","date":"2026-01-11"},{"home":"SD Huesca","away":"Córdoba CF","date":"2026-01-12"}]},{"matchday":22,"matches":[{"home":"CD Castellón","away":"CD Leganés","date":"2026-01-16"},{"home":"AD Ceuta","away":"Real Valladolid","date":"2026-01-17"},{"home":"Cultural Leonesa","away":"Real Sporting de Gijón","date":"2026-01-17"},{"home":"Real Zaragoza","away":"Real Sociedad B","date":"2026-01-17"},{"home":"UD Almería","away":"Deportivo La Coruña","date":"2026-01-17"},{"home":"CD Mirandés","away":"FC Andorra","date":"2026-01-18"},{"home":"Racing de Santander","away":"UD Las Palmas","date":"2026-01-18"},{"home":"Albacete Balompié","away":"Cádiz CF","date":"2026-01-18"},{"home":"Burgos CF","away":"SD Huesca","date":"2026-01-18"},{"home":"Córdoba CF","away":"Málaga CF","date":"2026-01-18"},{"home":"Granada CF","away":"SD Eibar","date":"2026-01-19"}]},{"matchday":23,"matches":[{"home":"Málaga CF","away":"Burgos CF","date":"2026-01-23"},{"home":"Real Valladolid","away":"Albacete Balompié","date":"2026-01-24"},{"home":"CD Leganés","away":"Real Sociedad B","date":"2026-01-24"},{"home":"UD Las Palmas","away":"Córdoba CF","date":"2026-01-24"},{"home":"Real Sporting de Gijón","away":"CD Mirandés","date":"2026-01-24"},{"home":"Cádiz CF","away":"Granada CF","date":"2026-01-24"},{"home":"FC Andorra","away":"SD Huesca","date":"2026-01-25"},{"home":"SD Eibar","away":"UD Almería","date":"2026-01-25"},{"home":"Real Zaragoza","away":"CD Castellón","date":"2026-01-25"},{"home":"Deportivo La Coruña","away":"Racing de Santander","date":"2026-01-25"},{"home":"AD Ceuta","away":"Cultural Leonesa","date":"2026-01-26"}]},{"matchday":24,"matches":[{"home":"Real Sociedad B","away":"UD Las Palmas","date":"2026-01-30"},{"home":"Albacete Balompié","away":"Real Zaragoza","date":"2026-01-31"},{"home":"Burgos CF","away":"CD Leganés","date":"2026-01-31"},{"home":"Cultural Leonesa","away":"Deportivo La Coruña","date":"2026-01-31"},{"home":"Córdoba CF","away":"Real Valladolid","date":"2026-01-31"},{"home":"UD Almería","away":"AD Ceuta","date":"2026-02-01"},{"home":"SD Eibar","away":"Real Sporting de Gijón","date":"2026-02-01"},{"home":"CD Castellón","away":"FC Andorra","date":"2026-02-01"},{"home":"SD Huesca","away":"Cádiz CF","date":"2026-02-01"},{"home":"Granada CF","away":"Racing de Santander","date":"2026-02-01"},{"home":"CD Mirandés","away":"Málaga CF","date":"2026-02-02"}]},{"matchday":25,"matches":[{"home":"CD Leganés","away":"Granada CF","date":"2026-02-06"},{"home":"FC Andorra","away":"Real Sociedad B","date":"2026-02-07"},{"home":"UD Las Palmas","away":"Burgos CF","date":"2026-02-07"},{"home":"Real Zaragoza","away":"SD Eibar","date":"2026-02-07"},{"home":"Real Valladolid","away":"CD Castellón","date":"2026-02-08"},{"home":"Deportivo La Coruña","away":"Albacete Balompié","date":"2026-02-08"},{"home":"Cádiz CF","away":"UD Almería","date":"2026-02-08"},{"home":"Real Sporting de Gijón","away":"SD Huesca","date":"2026-02-08"},{"home":"Málaga CF","away":"Cultural Leonesa","date":"2026-02-08"},{"home":"Racing de Santander","away":"CD Mirandés","date":"2026-02-09"},{"home":"AD Ceuta","away":"Córdoba CF","date":"2026-02-25"}]},{"matchday":26,"matches":[{"home":"UD Almería","away":"FC Andorra","date":"2026-02-13"},{"home":"Córdoba CF","away":"CD Leganés","date":"2026-02-14"},{"home":"Burgos CF","away":"Cádiz CF","date":"2026-02-14"},{"home":"Cultural Leonesa","away":"Real Zaragoza","date":"2026-02-14"},{"home":"Granada CF","away":"Real Valladolid","date":"2026-02-14"},{"home":"CD Mirandés","away":"UD Las Palmas","date":"2026-02-15"},{"home":"SD Eibar","away":"Racing de Santander","date":"2026-02-15"},{"home":"SD Huesca","away":"AD Ceuta","date":"2026-02-15"},{"home":"Albacete Balompié","away":"Real Sporting de Gijón","date":"2026-02-15"},{"home":"CD Castellón","away":"Deportivo La Coruña","date":"2026-02-15"},{"home":"Real Sociedad B","away":"Málaga CF","date":"2026-02-16"}]},{"matchday":27,"matches":[{"home":"AD Ceuta","away":"Granada CF","date":"2026-02-20"},{"home":"CD Leganés","away":"Cultural Leonesa","date":"2026-02-21"},{"home":"SD Huesca","away":"CD Mirandés","date":"2026-02-21"},{"home":"Deportivo La Coruña","away":"SD Eibar","date":"2026-02-21"},{"home":"UD Almería","away":"Córdoba CF","date":"2026-02-21"},{"home":"UD Las Palmas","away":"CD Castellón","date":"2026-02-21"},{"home":"Real Sporting de Gijón","away":"Real Valladolid","date":"2026-02-22"},{"home":"FC Andorra","away":"Real Zaragoza","date":"2026-02-22"},{"home":"Racing de Santander","away":"Burgos CF","date":"2026-02-22"},{"home":"Málaga CF","away":"Albacete Balompié","date":"2026-02-22"},{"home":"Cádiz CF","away":"Real Sociedad B","date":"2026-02-23"}]},{"matchday":28,"matches":[{"home":"Albacete Balompié","away":"UD Almería","date":"2026-02-27"},{"home":"Real Zaragoza","away":"Burgos CF","date":"2026-02-28"},{"home":"Real Valladolid","away":"SD Huesca","date":"2026-02-28"},{"home":"Granada CF","away":"Málaga CF","date":"2026-02-28"},{"home":"CD Castellón","away":"Racing de Santander","date":"2026-02-28"},{"home":"Real Sociedad B","away":"Deportivo La Coruña","date":"2026-03-01"},{"home":"CD Mirandés","away":"AD Ceuta","date":"2026-03-01"},{"home":"Cultural Leonesa","away":"UD Las Palmas","date":"2026-03-01"},{"home":"SD Eibar","away":"Cádiz CF","date":"2026-03-01"},{"home":"Real Sporting de Gijón","away":"CD Leganés","date":"2026-03-02"},{"home":"Córdoba CF","away":"FC Andorra","date":"2026-03-02"}]},{"matchday":29,"matches":[{"home":"Cádiz CF","away":"Real Zaragoza","date":"2026-03-06"},{"home":"SD Huesca","away":"Albacete Balompié","date":"2026-03-07"},{"home":"Real Sociedad B","away":"CD Castellón","date":"2026-03-07"},{"home":"Burgos CF","away":"CD Mirandés","date":"2026-03-07"},{"home":"Málaga CF","away":"Real Valladolid","date":"2026-03-07"},{"home":"UD Las Palmas","away":"AD Ceuta","date":"2026-03-08"},{"home":"FC Andorra","away":"Real Sporting de Gijón","date":"2026-03-08"},{"home":"Racing de Santander","away":"Córdoba CF","date":"2026-03-08"},{"home":"CD Leganés","away":"SD Eibar","date":"2026-03-08"},{"home":"Deportivo La Coruña","away":"Granada CF","date":"2026-03-08"},{"home":"UD Almería","away":"Cultural Leonesa","date":"2026-03-09"}]},{"matchday":30,"matches":[{"home":"CD Mirandés","away":"Cádiz CF","date":"2026-03-13"},{"home":"Cultural Leonesa","away":"Racing de Santander","date":"2026-03-14"},{"home":"Real Zaragoza","away":"UD Almería","date":"2026-03-14"},{"home":"Real Valladolid","away":"CD Leganés","date":"2026-03-14"},{"home":"AD Ceuta","away":"Deportivo La Coruña","date":"2026-03-14"},{"home":"Córdoba CF","away":"Real Sociedad B","date":"2026-03-15"},{"home":"Granada CF","away":"FC Andorra","date":"2026-03-15"},{"home":"SD Eibar","away":"Burgos CF","date":"2026-03-15"},{"home":"Málaga CF","away":"SD Huesca","date":"2026-03-15"},{"home":"Real Sporting de Gijón","away":"CD Castellón","date":"2026-03-15"},{"home":"Albacete Balompié","away":"UD Las Palmas","date":"2026-03-16"}]},{"matchday":31,"matches":[{"home":"SD Huesca","away":"UD Almería","date":"2026-03-20"},{"home":"CD Leganés","away":"AD Ceuta","date":"2026-03-21"},{"home":"FC Andorra","away":"SD Eibar","date":"2026-03-21"},{"home":"Racing de Santander","away":"Albacete Balompié","date":"2026-03-21"},{"home":"Cádiz CF","away":"Málaga CF","date":"2026-03-21"},{"home":"Deportivo La Coruña","away":"Real Zaragoza","date":"2026-03-21"},{"home":"Burgos CF","away":"Córdoba CF","date":"2026-03-22"},{"home":"CD Mirandés","away":"Real Valladolid","date":"2026-03-22"},{"home":"Real Sociedad B","away":"Granada CF","date":"2026-03-22"},{"home":"UD Las Palmas","away":"Real Sporting de Gijón","date":"2026-03-22"},{"home":"CD Castellón","away":"Cultural Leonesa","date":"2026-03-23"}]},{"matchday":32,"matches":[{"home":"Córdoba CF","away":"CD Mirandés","date":"2026-03-27"},{"home":"AD Ceuta","away":"Cádiz CF","date":"2026-03-28"},{"home":"Granada CF","away":"SD Huesca","date":"2026-03-28"},{"home":"Real Valladolid","away":"Burgos CF","date":"2026-03-28"},{"home":"Málaga CF","away":"CD Leganés","date":"2026-03-28"},{"home":"Albacete Balompié","away":"CD Castellón","date":"2026-03-28"},{"home":"Real Sporting de Gijón","away":"Deportivo La Coruña","date":"2026-03-28"},{"home":"SD Eibar","away":"UD Las Palmas","date":"2026-03-29"},{"home":"Cultural Leonesa","away":"FC Andorra","date":"2026-03-29"},{"home":"Real Zaragoza","away":"Racing de Santander","date":"2026-03-29"},{"home":"UD Almería","away":"Real Sociedad B","date":"2026-03-29"}]},{"matchday":33,"matches":[{"home":"CD Mirandés","away":"Albacete Balompié","date":"2026-03-31"},{"home":"Deportivo La Coruña","away":"Córdoba CF","date":"2026-03-31"},{"home":"Real Valladolid","away":"Cádiz CF","date":"2026-03-31"},{"home":"FC Andorra","away":"Málaga CF","date":"2026-04-01"},{"home":"Burgos CF","away":"AD Ceuta","date":"2026-04-01"},{"home":"SD Huesca","away":"Cultural Leonesa","date":"2026-04-01"},{"home":"Racing de Santander","away":"Real Sporting de Gijón","date":"2026-04-01"},{"home":"UD Las Palmas","away":"Granada CF","date":"2026-04-02"},{"home":"CD Castellón","away":"UD Almería","date":"2026-04-02"},{"home":"Real Sociedad B","away":"SD Eibar","date":"2026-04-02"},{"home":"CD Leganés","away":"Real Zaragoza","date":"2026-04-02"}]},{"matchday":34,"matches":[{"home":"Cádiz CF","away":"Córdoba CF","date":"2026-04-04"},{"home":"Albacete Balompié","away":"Burgos CF","date":"2026-04-04"},{"home":"Deportivo La Coruña","away":"Málaga CF","date":"2026-04-04"},{"home":"Cultural Leonesa","away":"Real Valladolid","date":"2026-04-04"},{"home":"SD Eibar","away":"AD Ceuta","date":"2026-04-05"},{"home":"FC Andorra","away":"Racing de Santander","date":"2026-04-05"},{"home":"UD Las Palmas","away":"SD Huesca","date":"2026-04-05"},{"home":"UD Almería","away":"CD Leganés","date":"2026-04-05"},{"home":"Real Zaragoza","away":"CD Mirandés","date":"2026-04-05"},{"home":"CD Castellón","away":"Granada CF","date":"2026-04-06"},{"home":"Real Sporting de Gijón","away":"Real Sociedad B","date":"2026-04-06"}]},{"matchday":35,"matches":[{"home":"AD Ceuta","away":"Real Sociedad B","date":"2026-04-10"},{"home":"Burgos CF","away":"Real Sporting de Gijón","date":"2026-04-11"},{"home":"CD Leganés","away":"Albacete Balompié","date":"2026-04-11"},{"home":"Málaga CF","away":"UD Las Palmas","date":"2026-04-11"},{"home":"Córdoba CF","away":"Real Zaragoza","date":"2026-04-11"},{"home":"Granada CF","away":"Cultural Leonesa","date":"2026-04-12"},{"home":"SD Huesca","away":"Deportivo La Coruña","date":"2026-04-12"},{"home":"CD Mirandés","away":"CD Castellón","date":"2026-04-12"},{"home":"Cádiz CF","away":"FC Andorra","date":"2026-04-12"},{"home":"Racing de Santander","away":"UD Almería","date":"2026-04-12"},{"home":"Real Valladolid","away":"SD Eibar","date":"2026-04-13"}]},{"matchday":36,"matches":[{"home":"Real Sociedad B","away":"Racing de Santander","date":"2026-04-17"},{"home":"UD Las Palmas","away":"CD Leganés","date":"2026-04-17"},{"home":"Real Zaragoza","away":"AD Ceuta","date":"2026-04-18"},{"home":"Cultural Leonesa","away":"Córdoba CF","date":"2026-04-18"},{"home":"CD Castellón","away":"Burgos CF","date":"2026-04-18"},{"home":"FC Andorra","away":"Real Valladolid","date":"2026-04-19"},{"home":"Real Sporting de Gijón","away":"Cádiz CF","date":"2026-04-19"},{"home":"SD Eibar","away":"SD Huesca","date":"2026-04-19"},{"home":"Albacete Balompié","away":"Granada CF","date":"2026-04-19"},{"home":"UD Almería","away":"Málaga CF","date":"2026-04-19"},{"home":"Deportivo La Coruña","away":"CD Mirandés","date":"2026-04-20"}]},{"matchday":37,"matches":[{"home":"Albacete Balompié","away":"SD Eibar","date":"2026-04-24"},{"home":"Real Valladolid","away":"Real Sociedad B","date":"2026-04-25"},{"home":"Burgos CF","away":"Deportivo La Coruña","date":"2026-04-25"},{"home":"Málaga CF","away":"CD Castellón","date":"2026-04-25"},{"home":"Córdoba CF","away":"Real Sporting de Gijón","date":"2026-04-26"},{"home":"CD Mirandés","away":"Cultural Leonesa","date":"2026-04-26"},{"home":"Granada CF","away":"UD Almería","date":"2026-04-26"},{"home":"SD Huesca","away":"Real Zaragoza","date":"2026-04-26"},{"home":"CD Leganés","away":"FC Andorra","date":"2026-04-26"},{"home":"AD Ceuta","away":"Racing de Santander","date":"2026-04-26"},{"home":"Cádiz CF","away":"UD Las Palmas","date":"2026-04-27"}]},{"matchday":38,"matches":[{"home":"FC Andorra","away":"Albacete Balompié","date":"2026-05-01"},{"home":"Deportivo La Coruña","away":"CD Leganés","date":"2026-05-01"},{"home":"Real Zaragoza","away":"Granada CF","date":"2026-05-01"},{"home":"Cultural Leonesa","away":"Cádiz CF","date":"2026-05-02"},{"home":"CD Castellón","away":"Córdoba CF","date":"2026-05-02"},{"home":"SD Eibar","away":"Málaga CF","date":"2026-05-02"},{"home":"Racing de Santander","away":"SD Huesca","date":"2026-05-03"},{"home":"Real Sporting de Gijón","away":"AD Ceuta","date":"2026-05-03"},{"home":"Real Sociedad B","away":"Burgos CF","date":"2026-05-03"},{"home":"UD Las Palmas","away":"Real Valladolid","date":"2026-05-03"},{"home":"UD Almería","away":"CD Mirandés","date":"2026-05-04"}]},{"matchday":39,"matches":[{"home":"Cádiz CF","away":"Deportivo La Coruña","date":"2026-05-08"},{"home":"AD Ceuta","away":"CD Castellón","date":"2026-05-09"},{"home":"Burgos CF","away":"UD Almería","date":"2026-05-09"},{"home":"Albacete Balompié","away":"Cultural Leonesa","date":"2026-05-09"},{"home":"Real Valladolid","away":"Real Zaragoza","date":"2026-05-09"},{"home":"Málaga CF","away":"Real Sporting de Gijón","date":"2026-05-09"},{"home":"FC Andorra","away":"UD Las Palmas","date":"2026-05-10"},{"home":"CD Leganés","away":"Racing de Santander","date":"2026-05-10"},{"home":"CD Mirandés","away":"SD Eibar","date":"2026-05-10"},{"home":"Córdoba CF","away":"Granada CF","date":"2026-05-10"},{"home":"SD Huesca","away":"Real Sociedad B","date":"2026-05-11"}]},{"matchday":40,"matches":[{"home":"CD Castellón","away":"Cádiz CF","date":"2026-05-15"},{"home":"Córdoba CF","away":"Albacete Balompié","date":"2026-05-15"},{"home":"Real Sociedad B","away":"CD Mirandés","date":"2026-05-16"},{"home":"AD Ceuta","away":"Málaga CF","date":"2026-05-16"},{"home":"Cultural Leonesa","away":"SD Eibar","date":"2026-05-16"},{"home":"Granada CF","away":"Burgos CF","date":"2026-05-16"},{"home":"UD Almería","away":"UD Las Palmas","date":"2026-05-16"},{"home":"Racing de Santander","away":"Real Valladolid","date":"2026-05-16"},{"home":"Deportivo La Coruña","away":"FC Andorra","date":"2026-05-17"},{"home":"Real Zaragoza","away":"Real Sporting de Gijón","date":"2026-05-17"},{"home":"CD Leganés","away":"SD Huesca","date":"2026-05-18"}]},{"matchday":41,"matches":[{"home":"FC Andorra","away":"AD Ceuta","date":"2026-05-24"},{"home":"Albacete Balompié","away":"Real Sociedad B","date":"2026-05-24"},{"home":"SD Huesca","away":"CD Castellón","date":"2026-05-24"},{"home":"UD Las Palmas","away":"Real Zaragoza","date":"2026-05-24"},{"home":"Real Sporting de Gijón","away":"UD Almería","date":"2026-05-24"},{"home":"Cádiz CF","away":"CD Leganés","date":"2026-05-24"},{"home":"Málaga CF","away":"Racing de Santander","date":"2026-05-24"},{"home":"CD Mirandés","away":"Granada CF","date":"2026-05-24"},{"home":"Real Valladolid","away":"Deportivo La Coruña","date":"2026-05-24"},{"home":"Cultural Leonesa","away":"Burgos CF","date":"2026-05-24"},{"home":"SD Eibar","away":"Córdoba CF","date":"2026-05-24"}]},{"matchday":42,"matches":[{"home":"AD Ceuta","away":"Albacete Balompié","date":"2026-05-30"},{"home":"Real Sociedad B","away":"Cultural Leonesa","date":"2026-05-30"},{"home":"Granada CF","away":"Real Sporting de Gijón","date":"2026-05-30"},{"home":"Real Zaragoza","away":"Málaga CF","date":"2026-05-31"},{"home":"Burgos CF","away":"FC Andorra","date":"2026-05-31"},{"home":"Racing de Santander","away":"Cádiz CF","date":"2026-05-31"},{"home":"UD Almería","away":"Real Valladolid","date":"2026-05-31"},{"home":"CD Castellón","away":"SD Eibar","date":"2026-05-31"},{"home":"Deportivo La Coruña","away":"UD Las Palmas","date":"2026-05-31"},{"home":"Córdoba CF","away":"SD Huesca","date":"2026-05-31"},{"home":"CD Leganés","away":"CD Mirandés","date":"2026-05-31"}]}]}
+{
+ "league_id": "laliga2",
+ "season": "2026/27",
+ "source": "TheSportsDB v2 schedule/league/4400/2026-2027",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Real Sociedad B",
+     "away": "CD Castellón",
+     "date": "2026-08-14"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "Celta Fortuna",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "AD Ceuta",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Real Valladolid",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "Granada CF",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "Córdoba CF",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Girona FC",
+     "away": "CD Leganés",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "CD Tenerife",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Albacete Balompié",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "CE Sabadell",
+     "date": "2026-08-17"
+    },
+    {
+     "home": "UD Almería",
+     "away": "CD Eldense",
+     "date": "2026-08-17"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Córdoba CF",
+     "away": "Girona FC",
+     "date": "2026-08-21"
+    },
+    {
+     "home": "AD Ceuta",
+     "away": "UD Las Palmas",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "Real Sociedad B",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "Cádiz CF",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "CD Leganés",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "CE Sabadell",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "UD Almería",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "Burgos CF",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Real Valladolid",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "FC Andorra",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Granada CF",
+     "away": "RCD Mallorca",
+     "date": "2026-08-24"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "CD Tenerife",
+     "away": "Real Sporting de Gijón",
+     "date": "2026-08-28"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "Real Oviedo",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "CD Eldense",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "UD Almería",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Girona FC",
+     "away": "UD Las Palmas",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "Real Valladolid",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "Granada CF",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "SD Eibar",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "AD Ceuta",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "Real Sociedad B",
+     "date": "2026-08-31"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "CD Castellón",
+     "date": "2026-08-31"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "UD Las Palmas",
+     "away": "CD Leganés",
+     "date": "2026-09-04"
+    },
+    {
+     "home": "AD Ceuta",
+     "away": "Celta Fortuna",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "RCD Mallorca",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "CD Tenerife",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "Girona FC",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "FC Andorra",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "Albacete Balompié",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "Burgos CF",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Granada CF",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "UD Almería",
+     "away": "Cádiz CF",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Córdoba CF",
+     "date": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Burgos CF",
+     "away": "AD Ceuta",
+     "date": "2026-09-11"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "UD Las Palmas",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "UD Almería",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Real Sociedad B",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Girona FC",
+     "away": "CD Castellón",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Granada CF",
+     "away": "Albacete Balompié",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "CD Leganés",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "CE Sabadell",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "CD Eldense",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "Real Oviedo",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "SD Eibar",
+     "date": "2026-09-14"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Albacete Balompié",
+     "away": "Córdoba CF",
+     "date": "2026-09-18"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "CD Tenerife",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "SD Eibar",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "Girona FC",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Real Sporting de Gijón",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "RCD Mallorca",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "AD Ceuta",
+     "away": "Real Valladolid",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "Granada CF",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Real Oviedo",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "UD Almería",
+     "away": "Celta Fortuna",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Burgos CF",
+     "date": "2026-09-20"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Girona FC",
+     "away": "Albacete Balompié",
+     "date": "2026-09-25"
+    },
+    {
+     "home": "AD Ceuta",
+     "away": "Real Sociedad B",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "Cádiz CF",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "CE Sabadell",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "Granada CF",
+     "away": "FC Andorra",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "CD Eldense",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "UD Almería",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "Real Sporting de Gijón",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "Córdoba CF",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "UD Las Palmas",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "CD Castellón",
+     "date": "2026-09-28"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "CD Eldense",
+     "away": "Real Oviedo",
+     "date": "2026-10-02"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "SD Eibar",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "CD Leganés",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "UD Almería",
+     "away": "Burgos CF",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "AD Ceuta",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "FC Andorra",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Girona FC",
+     "away": "RCD Mallorca",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "Granada CF",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "Celta Fortuna",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Real Valladolid",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "CD Tenerife",
+     "date": "2026-10-05"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "CE Sabadell",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "Córdoba CF",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "Real Sociedad B",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "Real Sporting de Gijón",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "CD Castellón",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "UD Las Palmas",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "UD Almería",
+     "away": "CD Leganés",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "Granada CF",
+     "date": "2026-10-12"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "Girona FC",
+     "date": "2026-10-12"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "SD Eibar",
+     "date": "2026-10-12"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "Albacete Balompié",
+     "date": "2026-10-12"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "CD Leganés",
+     "away": "Córdoba CF",
+     "date": "2026-10-16"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "UD Almería",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "Albacete Balompié",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "RCD Mallorca",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "CD Castellón",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "AD Ceuta",
+     "away": "Real Oviedo",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "CE Sabadell",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Girona FC",
+     "away": "FC Andorra",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Granada CF",
+     "away": "Cádiz CF",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "CD Eldense",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "CD Tenerife",
+     "date": "2026-10-19"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Granada CF",
+     "away": "Real Valladolid",
+     "date": "2026-10-23"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "RCD Mallorca",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "SD Eibar",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Girona FC",
+     "away": "Celta Fortuna",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "UD Almería",
+     "away": "Real Oviedo",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Real Sociedad B",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "CD Eldense",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "Real Sporting de Gijón",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "CD Tenerife",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "AD Ceuta",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Burgos CF",
+     "date": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Albacete Balompié",
+     "away": "CE Sabadell",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "Córdoba CF",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "Girona FC",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "UD Almería",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "AD Ceuta",
+     "away": "Real Sporting de Gijón",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "CD Castellón",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "Granada CF",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "FC Andorra",
+     "date": "2026-11-02"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Cádiz CF",
+     "date": "2026-11-02"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "UD Las Palmas",
+     "date": "2026-11-02"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "CD Leganés",
+     "date": "2026-11-02"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Burgos CF",
+     "away": "Celta Fortuna",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "Albacete Balompié",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "Real Oviedo",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "AD Ceuta",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Girona FC",
+     "away": "UD Almería",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "Real Valladolid",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Real Sociedad B",
+     "date": "2026-11-09"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "CD Eldense",
+     "date": "2026-11-09"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "SD Eibar",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "RCD Mallorca",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "Granada CF",
+     "away": "CD Tenerife",
+     "date": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "CD Leganés",
+     "away": "Burgos CF",
+     "date": "2026-11-13"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Córdoba CF",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "Girona FC",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "Real Sporting de Gijón",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "CD Castellón",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "UD Almería",
+     "away": "FC Andorra",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "CE Sabadell",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "AD Ceuta",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Granada CF",
+     "away": "UD Las Palmas",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Cádiz CF",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "Celta Fortuna",
+     "date": "2026-11-16"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "FC Andorra",
+     "away": "CD Leganés",
+     "date": "2026-11-20"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "CD Eldense",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "RCD Mallorca",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Granada CF",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "Cádiz CF",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "Albacete Balompié",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "Real Valladolid",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "Real Oviedo",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Girona FC",
+     "away": "SD Eibar",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "UD Las Palmas",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "AD Ceuta",
+     "away": "UD Almería",
+     "date": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "CD Leganés",
+     "away": "CE Sabadell",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "CD Tenerife",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "Girona FC",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "Real Sociedad B",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Burgos CF",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "FC Andorra",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "Córdoba CF",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Granada CF",
+     "away": "AD Ceuta",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "CD Castellón",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "UD Almería",
+     "away": "Real Sporting de Gijón",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "Celta Fortuna",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "CD Tenerife",
+     "away": "CD Eldense",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "SD Eibar",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Real Oviedo",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "CD Leganés",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "AD Ceuta",
+     "away": "Albacete Balompié",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "UD Almería",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "RCD Mallorca",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Girona FC",
+     "away": "Real Valladolid",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "Granada CF",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "Cádiz CF",
+     "date": "2026-12-07"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "UD Las Palmas",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "UD Almería",
+     "away": "Albacete Balompié",
+     "date": "2026-12-11"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "AD Ceuta",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "CE Sabadell",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "Real Sociedad B",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Celta Fortuna",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "CD Castellón",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Granada CF",
+     "away": "Girona FC",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Burgos CF",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "CD Tenerife",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Real Sporting de Gijón",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "FC Andorra",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "SD Eibar",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "Girona FC",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "UD Las Palmas",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "Córdoba CF",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "UD Almería",
+     "away": "Real Valladolid",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "RCD Mallorca",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "Granada CF",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "Real Oviedo",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Cádiz CF",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "CD Leganés",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "CD Eldense",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "CD Eldense",
+     "away": "AD Ceuta",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "Celta Fortuna",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "Albacete Balompié",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "FC Andorra",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Girona FC",
+     "away": "CE Sabadell",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Granada CF",
+     "away": "UD Almería",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "CD Castellón",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "Burgos CF",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Real Sociedad B",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "CD Tenerife",
+     "date": "2027-01-03"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "Girona FC",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "FC Andorra",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "Cádiz CF",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "SD Eibar",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "Burgos CF",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Real Valladolid",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "Granada CF",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Real Oviedo",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "CD Eldense",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "Córdoba CF",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "UD Almería",
+     "away": "UD Las Palmas",
+     "date": "2027-01-10"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "Burgos CF",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "CD Leganés",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "Albacete Balompié",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "RCD Mallorca",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "CE Sabadell",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "CD Tenerife",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Granada CF",
+     "away": "Real Sociedad B",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "UD Almería",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "AD Ceuta",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Celta Fortuna",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Girona FC",
+     "date": "2027-01-17"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "Albacete Balompié",
+     "away": "Granada CF",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "Real Valladolid",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "SD Eibar",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "AD Ceuta",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "Burgos CF",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "CD Eldense",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Girona FC",
+     "away": "Real Oviedo",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "FC Andorra",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "UD Las Palmas",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "CD Castellón",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "UD Almería",
+     "away": "Córdoba CF",
+     "date": "2027-01-24"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "CD Tenerife",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "CD Leganés",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "CD Castellón",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "RCD Mallorca",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "UD Almería",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Girona FC",
+     "away": "Real Sociedad B",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Granada CF",
+     "away": "CE Sabadell",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "Cádiz CF",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "Celta Fortuna",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Albacete Balompié",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-01-31"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "Albacete Balompié",
+     "away": "Real Valladolid",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "UD Las Palmas",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "Real Oviedo",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "Granada CF",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Burgos CF",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "Girona FC",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "Cádiz CF",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "CD Eldense",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "FC Andorra",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "AD Ceuta",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "UD Almería",
+     "away": "SD Eibar",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "RCD Mallorca",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "CD Castellón",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "UD Almería",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "CD Tenerife",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "Real Sociedad B",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Celta Fortuna",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Girona FC",
+     "away": "Córdoba CF",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Granada CF",
+     "away": "CD Leganés",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "CE Sabadell",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "SD Eibar",
+     "date": "2027-02-14"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "CD Castellón",
+     "away": "Girona FC",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "Cádiz CF",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "Albacete Balompié",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "CD Eldense",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "UD Las Palmas",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "Burgos CF",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Granada CF",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "Real Valladolid",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "FC Andorra",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Real Oviedo",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "UD Almería",
+     "away": "AD Ceuta",
+     "date": "2027-02-21"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "CD Leganés",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "Burgos CF",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "FC Andorra",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "Celta Fortuna",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "UD Almería",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Girona FC",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Granada CF",
+     "away": "Córdoba CF",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Real Sociedad B",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "CD Tenerife",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "SD Eibar",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "CE Sabadell",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "Burgos CF",
+     "away": "RCD Mallorca",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "CD Tenerife",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Albacete Balompié",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "Real Oviedo",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "Real Valladolid",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Girona FC",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "AD Ceuta",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "Cádiz CF",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "CD Eldense",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "UD Almería",
+     "away": "CD Castellón",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Granada CF",
+     "date": "2027-03-07"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "FC Andorra",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "UD Las Palmas",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "Celta Fortuna",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "CE Sabadell",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "Granada CF",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Girona FC",
+     "away": "Burgos CF",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "CD Leganés",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "Córdoba CF",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "SD Eibar",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "UD Almería",
+     "date": "2027-03-14"
+    }
+   ]
+  },
+  {
+   "matchday": 31,
+   "matches": [
+    {
+     "home": "Burgos CF",
+     "away": "CD Tenerife",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "Girona FC",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Celta Fortuna",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "CD Eldense",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Albacete Balompié",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Granada CF",
+     "away": "CD Castellón",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "RCD Mallorca",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "Cádiz CF",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "AD Ceuta",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "UD Almería",
+     "away": "Real Sociedad B",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Real Oviedo",
+     "date": "2027-03-21"
+    }
+   ]
+  },
+  {
+   "matchday": 32,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "Granada CF",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "UD Almería",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "Córdoba CF",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "CD Leganés",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "UD Las Palmas",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "RCD Mallorca",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "Girona FC",
+     "away": "Cádiz CF",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "Real Valladolid",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "Burgos CF",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "FC Andorra",
+     "date": "2027-03-28"
+    }
+   ]
+  },
+  {
+   "matchday": 33,
+   "matches": [
+    {
+     "home": "Burgos CF",
+     "away": "Real Oviedo",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "UD Almería",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "CD Castellón",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "Celta Fortuna",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "CD Eldense",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Granada CF",
+     "away": "SD Eibar",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Girona FC",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "Albacete Balompié",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "CD Tenerife",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "CE Sabadell",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "AD Ceuta",
+     "date": "2027-04-04"
+    }
+   ]
+  },
+  {
+   "matchday": 34,
+   "matches": [
+    {
+     "home": "Albacete Balompié",
+     "away": "AD Ceuta",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "Burgos CF",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "CD Leganés",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "Cádiz CF",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Real Valladolid",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Girona FC",
+     "away": "Granada CF",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "CD Eldense",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "Real Sociedad B",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Córdoba CF",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "UD Almería",
+     "away": "CD Tenerife",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "RCD Mallorca",
+     "date": "2027-04-11"
+    }
+   ]
+  },
+  {
+   "matchday": 35,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "CD Castellón",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "Burgos CF",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "UD Las Palmas",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "Real Sociedad B",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "UD Almería",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "FC Andorra",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "Albacete Balompié",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Granada CF",
+     "away": "Real Oviedo",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "SD Eibar",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "Girona FC",
+     "date": "2027-04-18"
+    }
+   ]
+  },
+  {
+   "matchday": 36,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "CD Eldense",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "CD Leganés",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "Real Valladolid",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "RCD Mallorca",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Córdoba CF",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Girona FC",
+     "away": "CD Tenerife",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "Celta Fortuna",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "Real Oviedo",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "CE Sabadell",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "UD Almería",
+     "away": "Granada CF",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Cádiz CF",
+     "date": "2027-04-25"
+    }
+   ]
+  },
+  {
+   "matchday": 37,
+   "matches": [
+    {
+     "home": "CD Eldense",
+     "away": "UD Almería",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "CD Castellón",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Girona FC",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "AD Ceuta",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "SD Eibar",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "Real Sociedad B",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "UD Las Palmas",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Granada CF",
+     "away": "Burgos CF",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "Albacete Balompié",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "RCD Mallorca",
+     "date": "2027-05-02"
+    }
+   ]
+  },
+  {
+   "matchday": 38,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "Cádiz CF",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "Girona FC",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "FC Andorra",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "Real Valladolid",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "UD Las Palmas",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "Córdoba CF",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Granada CF",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Celta Fortuna",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "Real Oviedo",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "CD Leganés",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "UD Almería",
+     "away": "CE Sabadell",
+     "date": "2027-05-09"
+    }
+   ]
+  },
+  {
+   "matchday": 39,
+   "matches": [
+    {
+     "home": "CD Castellón",
+     "away": "Real Sociedad B",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "Albacete Balompié",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "Burgos CF",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "CD Leganés",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "CE Sabadell",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Girona FC",
+     "away": "CD Eldense",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "CD Tenerife",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "AD Ceuta",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "SD Eibar",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "Granada CF",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "UD Almería",
+     "date": "2027-05-16"
+    }
+   ]
+  },
+  {
+   "matchday": 40,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "Córdoba CF",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Burgos CF",
+     "away": "UD Las Palmas",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "Real Sociedad B",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "FC Andorra",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "Real Valladolid",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "Cádiz CF",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Granada CF",
+     "away": "Celta Fortuna",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "RCD Mallorca",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "CD Castellón",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "UD Almería",
+     "away": "Girona FC",
+     "date": "2027-05-23"
+    }
+   ]
+  },
+  {
+   "matchday": 41,
+   "matches": [
+    {
+     "home": "Burgos CF",
+     "away": "SD Eibar",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "CD Castellón",
+     "away": "Real Oviedo",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "CD Eldense",
+     "away": "Real Valladolid",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "Celta Fortuna",
+     "away": "CD Leganés",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "Cádiz CF",
+     "away": "CD Tenerife",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "FC Andorra",
+     "away": "Granada CF",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "Girona FC",
+     "away": "AD Ceuta",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "RCD Mallorca",
+     "away": "Albacete Balompié",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "Real Sociedad B",
+     "away": "CE Sabadell",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "Real Sporting de Gijón",
+     "away": "UD Almería",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "UD Las Palmas",
+     "away": "Córdoba CF",
+     "date": "2027-05-30"
+    }
+   ]
+  },
+  {
+   "matchday": 42,
+   "matches": [
+    {
+     "home": "AD Ceuta",
+     "away": "Burgos CF",
+     "date": "2027-06-06"
+    },
+    {
+     "home": "Albacete Balompié",
+     "away": "Cádiz CF",
+     "date": "2027-06-06"
+    },
+    {
+     "home": "CD Leganés",
+     "away": "Real Sociedad B",
+     "date": "2027-06-06"
+    },
+    {
+     "home": "CD Tenerife",
+     "away": "Celta Fortuna",
+     "date": "2027-06-06"
+    },
+    {
+     "home": "CE Sabadell",
+     "away": "CD Castellón",
+     "date": "2027-06-06"
+    },
+    {
+     "home": "Córdoba CF",
+     "away": "Real Sporting de Gijón",
+     "date": "2027-06-06"
+    },
+    {
+     "home": "Granada CF",
+     "away": "CD Eldense",
+     "date": "2027-06-06"
+    },
+    {
+     "home": "Real Oviedo",
+     "away": "FC Andorra",
+     "date": "2027-06-06"
+    },
+    {
+     "home": "Real Valladolid",
+     "away": "UD Las Palmas",
+     "date": "2027-06-06"
+    },
+    {
+     "home": "SD Eibar",
+     "away": "Girona FC",
+     "date": "2027-06-06"
+    },
+    {
+     "home": "UD Almería",
+     "away": "RCD Mallorca",
+     "date": "2027-06-06"
+    }
+   ]
+  }
+ ]
+}

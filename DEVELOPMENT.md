@@ -25,9 +25,9 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 * **Transfermarkt:** Spieler zwischen allen Vereinen (auch ligaübergreifend und mit den CL-Externen)
   transferieren, mit Marktwerten und Budgets.
 * **Wettbewerbe:** 8 Ligen (Bundesliga, 2. Bundesliga, Premier League, Championship, LaLiga, LaLiga 2, Serie A,
-  Serie B) + 5 Pokalwettbewerbe (Champions League, DFB-Pokal, FA Cup, Copa del Rey, Coppa Italia) + **17
-  CL-Externe** (CL-Teilnehmer ohne Platz in den 8 Ligen, z. B. PSG, Benfica, Ajax; echte Kader, geschätzte
-  Stärke). Saison 2025/26 mit realen Vereinen, Spielplänen und Kadern.
+  Serie B) + 5 Pokalwettbewerbe (Champions League, DFB-Pokal, FA Cup, Copa del Rey, Coppa Italia) + **18
+  CL-Externe** (CL-Teilnehmer ohne Platz in den 8 Ligen, z. B. PSG, FC Porto, Feyenoord; echte Kader, geschätzte
+  Stärke). Startsaison **2026/27** mit realen Vereinen (180 Klubs, 4.958 Spieler), Spielplänen und Kadern.
 * **Startbildschirm** mit Checkboxen für alle 13 Wettbewerbe; nur gewählte werden simuliert.
 
 ### Architektur
@@ -82,8 +82,8 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │   ├── build.rs              bettet data/{leagues,schedules,squads,competitions}/*.json ein
 │   │   ├── data/
 │   │   │   ├── leagues/NN_name.json        Liga-Definition: Vereine, Stärke, Budget, Kader-Template
-│   │   │   ├── schedules/<liga-id>.json    echter Spielplan 2025/26 (Paarung, Spieltag, Datum)
-│   │   │   ├── squads/NN_name.json         echte Kader (TheSportsDB); 09_europa.json = 17 CL-Externe
+│   │   │   ├── schedules/<liga-id>.json    echter Spielplan 2026/27 (Paarung, Spieltag, Datum)
+│   │   │   ├── squads/NN_name.json         echte Kader (TheSportsDB); 09_europa.json = 18 CL-Externe
 │   │   │   └── competitions/<id>.json      Pokal/CL: Stufen, Teilnehmer, ggf. Ligaphase + externe Klubs
 │   │   ├── src/
 │   │   │   ├── lib.rs            Modul-Exports, re-exportiert model::* und GameState
@@ -229,7 +229,7 @@ Ligen, für die klassischen Liga-Tests).
 1. **Liga-Datei** `crates/sim-core/data/leagues/NN_<name>.json` (NN = Anzeigereihenfolge, danach neu sortiert):
    ```json
    {
-     "id": "ligue-1", "name": "Ligue 1", "country": "Frankreich", "tier": 1, "season": "2025/26",
+     "id": "ligue-1", "name": "Ligue 1", "country": "Frankreich", "tier": 1, "season": "2026/27",
      "squad_template": { "gk": 3, "df": 8, "mf": 8, "fw": 6 },
      "clubs": [ { "name": "Paris Saint-Germain", "short": "PSG", "strength": 87, "budget_m": 300 } ]
    }
@@ -249,12 +249,12 @@ Ligen, für die klassischen Liga-Tests).
 ### 4.3 Neuen Pokal-/Europapokal-Wettbewerb hinzufügen
 
 1. Liga-ID per API suchen (4.4), z. B. `search/league/FA_Cup` → `idLeague`.
-2. Spielplan ziehen: `schedule/league/<id>/2025-2026`; daraus Runden/Daten und Teilnehmer ableiten.
+2. Spielplan ziehen: `schedule/league/<id>/2026-2027`; daraus Runden/Daten und Teilnehmer ableiten.
 3. Datei `crates/sim-core/data/competitions/<slug>.json`:
    ```json
    {
-     "id": "dfb-pokal", "name": "DFB-Pokal", "country": "Deutschland", "season": "2025/26",
-     "stages": [ {"name":"1. Runde","date":"2025-08-15","survivors":32}, ... {"name":"Finale","date":"2026-05-23","survivors":1} ],
+     "id": "dfb-pokal", "name": "DFB-Pokal", "country": "Deutschland", "season": "2026/27",
+     "stages": [ {"name":"1. Runde","date":"2026-08-21","survivors":32}, ... {"name":"Finale","date":"2027-05-29","survivors":1} ],
      "participants": ["FC Bayern München", "..."],
      "external_clubs": []
    }
@@ -281,9 +281,9 @@ Ligen, für die klassischen Liga-Tests).
   | Liga suchen | `search/league/FA_Cup` (Unterstrich statt Leerzeichen; nicht jeder Name trifft: `DFB-Pokal` liefert „No data found“) |
   | Liga-Details | `lookup/league/<idLeague>` |
   | Alle Ligen | `all/leagues` |
-  | Spielplan Saison | `schedule/league/<idLeague>/2025-2026` (Events mit `idHomeTeam`, `idAwayTeam`, `intRound`, `dateEvent`) |
+  | Spielplan Saison | `schedule/league/<idLeague>/2026-2027` (Events mit `idHomeTeam`, `idAwayTeam`, `intRound`, `dateEvent`) |
   | Kader (listPlayersByTeamId) | `list/players/<idTeam>` → `{"list":[{idPlayer, strPlayer, strPosition, dateBorn, ...}]}` |
-  | Teams der Liga | `list/teams/<idLeague>` – **Achtung: aktuelle Saison 2026/27, nicht 2025/26!** |
+  | Teams der Liga | `list/teams/<idLeague>` – aktuelle Saison 2026/27 (inkl. `strBadge` für `logos.json`) |
 
   ```powershell
   $k = (Get-Content ..\.thesportsdb-key -Raw).Trim()
@@ -301,12 +301,17 @@ Ligen, für die klassischen Liga-Tests).
   | LaLiga 2 | 4400 | | Copa del Rey | 4483 |
   | | | | Coppa Italia | 4506 |
 
-* **Vorgehen Spielplan:** `schedule/league/<id>/2025-2026` ziehen; nur reguläre Runden (1..N) übernehmen
+* **Vorgehen Spielplan:** `schedule/league/<id>/2026-2027` ziehen; nur reguläre Runden (1..N) übernehmen
   (Playoff-/Sonderrunden wie 0/160/170/180 verwerfen); Paarung + Datum nach `data/schedules/<liga>.json`;
-  API-Vereinsnamen auf die Anzeigenamen der Liga-Datei mappen und bei Abweichung abbrechen. Erwartete Spieltage:
+  API-Vereinsnamen per `api_team_id` auf die Anzeigenamen der Liga-Datei mappen und bei Abweichung abbrechen. Erwartete Spieltage:
   BL 34, 2. BL 34, PL 38, Championship 46, LaLiga 38, LaLiga 2 42, Serie A 38, Serie B 38.
-* **Vorgehen Kader:** Team-IDs **aus dem 2025/26-Spielplan** (`idHomeTeam`/`idAwayTeam`) nehmen, nicht aus
-  `list/teams`. Je Team `list/players/<idTeam>`; schreiben nach `data/squads/NN_<liga>.json`:
+* **Vorgehen Kader (Delta-Abgleich):** Team-IDs aus `list/teams/<idLeague>` gegen `schedule/league/<id>/2026-2027`
+  prüfen und per Delta-Abgleich gegen bestehende `data/squads/*.json` aktualisieren: Auf-/Absteiger zwischen 1. und 2.
+  Liga in die Ziel-Kaderdatei verschieben, neue Aufsteiger & CL-Externe vollständig ziehen, bestehende Vereine nur bei
+  Kader-Änderungen anfassen, Absteiger entfernen. Roh-Antworten beim Abruf lokal außerhalb des Repos cachen und mit
+  ~300 ms Pause drosseln. Vereine mit nur 1 realem Torwart erhalten beim Laden in `data.rs`/`competition.rs`
+  automatisch einen zweiten deterministisch generierten Torwart. Je Team `list/players/<idTeam>`; schreiben nach
+  `data/squads/NN_<liga>.json`:
   ```json
   { "league_id": "laliga", "source": "...", "clubs": [ { "club": "Girona FC", "api_team_id": "134700",
       "players": [ { "api_id": "34145727", "name": "Paulo Gazzaniga", "position": "GK", "born": "1992-01-02" } ] } ] }
@@ -316,10 +321,11 @@ Ligen, für die klassischen Liga-Tests).
   **Verwerfen:** Manager, (Assistant/Goalkeeping) Coach, CEO, Director, Präsident, leere/unbekannte Position.
   Genauere Strings wie „Centre-Back“, „Second Striker“ fallen unter die Teilstring-Regeln – ein zu enges Mapping
   (nur `defender/midfielder/forward`) verliert den Großteil jedes Kaders (so geschehen bei den CL-Externen).
-* **CL-Externe:** Namen/IDs aus der CL-Spielplan-Antwort (4480) holen, Team-IDs der 17 Externen → `squads/09_europa.json`
-  mit `"league_id": "extern"`.
+* **CL-Externe:** Namen/IDs aus der CL-Ligaphase-Spielplan-Antwort (4480, ab September) holen, Team-IDs der 18 Externen → `squads/09_europa.json`
+  mit `"league_id": "extern"` sowie `strBadge` via `lookup/team/<idTeam>` in `frontend/src/lib/logos.json`.
 * Namen müssen **exakt** zu den Vereinsnamen in Liga-/Pokal-Dateien passen (Zuordnung per String-Gleichheit).
-* Nach Datenänderung: `cargo test -p sim-core` (prüft u. a. Spielplanvollständigkeit, 17 Externe mit ≥ 18 Spielern).
+* Nach Datenänderung: `cargo test -p sim-core` (prüft u. a. Spielplanvollständigkeit, 18 Externe mit ≥ 18 Spielern,
+  ≥ 2 TW je Klub und Logo-Abdeckung in `frontend/src/lib/logos.json`).
 
 ### 4.5 Code-Konventionen
 
@@ -329,7 +335,7 @@ Ligen, für die klassischen Liga-Tests).
   gleiche Saison (Test `simulation_is_deterministic`). Keine Systemzeit, kein `HashMap`-Iterationsreihenfolge-
   Einfluss auf Ergebnisse (sortieren!), keine externen RNG-Crates.
 * **Stärke/Marktwert echter Spieler (FNV-1a, stabil über Neustarts):** `h = fnv1a("{Name}|{Verein}")`;
-  `overall = clamp(Vereinsstärke − 12 + h % 19, 30, 95)`; Alter aus Geburtsdatum relativ zum 01.08.2025 (clamp 15–45,
+  `overall = clamp(Vereinsstärke − 12 + h % 19, 30, 95)`; Alter aus Geburtsdatum relativ zum 01.08.2026 (clamp 15–45,
   Default 26); `market_value = market_value(overall, alter) × (0.8 + ((h>>20) % 41)/100)`, auf 10 000 € gerundet.
   Änderungen an diesen Formeln ändern **alle** Spielerwerte und damit Simulationsergebnisse – nur bewusst und mit
   angepassten Tests.
@@ -368,7 +374,7 @@ Alle Typen in `crates/sim-core/src/model.rs` (serde-serialisierbar). Aliase: `Cl
 
 Wichtige Zusammenhänge:
 
-* `GameState.leagues` enthält nur **gewählte** Ligen; `external_clubs` die Teilnehmer ohne Ligaplatz (17 CL-Externe
+* `GameState.leagues` enthält nur **gewählte** Ligen; `external_clubs` die Teilnehmer ohne Ligaplatz (18 CL-Externe
   + Vereine nicht gewählter Ligen, die in einem gewählten Pokal spielen – letztere behalten ihre Herkunfts-`league_id`).
   Vereinssuche über Ligen **und** Externe: `club_any(id)`, `find_club_mut(id)`, `find_player(id)`.
 * `Match.league_id` ist bei Pokalspielen die Wettbewerbs-ID; `Match.matchday` die Rundennummer; die Zuordnung zum
@@ -394,8 +400,8 @@ Wichtige Zusammenhänge:
     "schema_version": 1,
     "saved_at": "2026-12-15T19:14:00.000Z",
     "meta": {
-      "name": "Saison 2025/26 – Spieltag 3",
-      "season_label": "2025/26",
+      "name": "Saison 2026/27 – Spieltag 3",
+      "season_label": "2026/27",
       "matchday": 3,
       "total_steps": 74,
       "step_label": "Spieltag 2",
@@ -579,8 +585,9 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 
 **Bekannte Fallstricke:**
 
-1. **`list/teams/<idLeague>` liefert die Saison 2026/27** (Aufsteiger/Absteiger!). Die korrekten 2025/26-Teams und
-   Team-IDs kommen aus den Spielplan-Events (`idHomeTeam`/`idAwayTeam`) bzw. aus den vorhandenen Liga-/Schedule-Dateien.
+1. **`list/teams/<idLeague>` liefert stets die aktuelle TheSportsDB-Saison** (`strCurrentSeason`, aktuell 2026/27).
+   Vor einem Saison-Update immer gegen `schedule/league/<idLeague>/<saison>` abgleichen, damit Team-Anzahlen und
+   Spielpläne exakt übereinstimmen.
 2. **Positions-Mapping zu eng:** API-Positionen sind fein (`Centre-Back`, `Defensive Midfield`, `Left Winger`,
    `Second Striker`); nur auf Teilstrings mappen. Staff-Rollen (Manager, Coaches, CEO, Director) herausfiltern.
 3. **Spielplan-Runden:** Playoff-/Sonderrunden (0, 160, 170, 180 …) nicht als reguläre Spieltage zählen.
@@ -607,8 +614,8 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 | **Speichern auf Platte** | Umgesetzt: versioniertes `SaveFile` (`schema_version: 1`), Auto-Save + benannte Slots (Tauri App-Data-Verzeichnis atomar bzw. PWA IndexedDB) sowie `.json`-Export/-Import im Spielstand-Modal. |
 | **Pokal-Hin-/Rückspiele** | Pokale und CL-K.o. sind Einzelspiele; echte Zwei-Spiele-Duelle (Auswärtstorregel/Elfmeter) fehlen. Keine Qualifikationsrunden/Amateurklubs; Auslosung zufällig statt realer Paarungen. |
 | **Pokal-Torschützen** | Torschützenliste gibt es nur je Liga; Pokal-/CL-Torschützen fehlen. |
-| **Geschätzte Stärken** | `strength`/`budget_m` der Vereine (inkl. 17 Externe) und alle Spielerstärken/Marktwerte sind deterministisch generiert, keine echten Daten. |
-| **Kader-Lücken** | Kader sind so vollständig wie TheSportsDB; einzelne Vereine <20 Spieler. FC Copenhagen hat nur 1 echten Torwart (ein generierter wird ergänzt). |
+| **Geschätzte Stärken** | `strength`/`budget_m` der Vereine (inkl. 18 Externe) und alle Spielerstärken/Marktwerte sind deterministisch generiert, keine echten Daten. |
+| **Kader-Lücken** | Kader sind so vollständig wie TheSportsDB (4.958 Spieler über 180 Klubs); 8 Zweitliga-Vereine haben dort nur 1 echten Torwart (ein zweiter wird in `data.rs` deterministisch ergänzt). |
 | Tabellen-Tiebreaker | Punkte, Tordifferenz, Tore – kein direkter Vergleich. |
 | Transfers | Keine Transferfenster, keine KI-Transfers, Spieler außerhalb von Ligen/Externen nicht handelbar. |
 | PWA | Service Worker cached nur grob (Network-first); Icons sind Platzhalter; Browser-Modus nicht im Browser getestet (wasm-pack nicht installiert). |

@@ -27,17 +27,31 @@ fn loads_all_eight_leagues() {
         assert_eq!(l.matchday_count as usize, 2 * (l.clubs.len() - 1));
         assert_eq!(l.fixtures.len(), l.clubs.len() * (l.clubs.len() - 1));
         for c in &l.clubs {
-            // Echte TheSportsDB-Kader: API-ID und Geburtsdatum bleiben erhalten.
+            // Echte TheSportsDB-Kader: API-ID und Geburtsdatum bleiben erhalten (ggf. 1 aufgefüllter Reserve-TW).
             assert!(
                 c.players.len() >= 16,
                 "{} hat nur {} Spieler",
                 c.name,
                 c.players.len()
             );
-            assert!(c
+            let gks = c
                 .players
                 .iter()
-                .all(|p| p.api_id.is_some() && p.birth_date.is_some()));
+                .filter(|p| p.position == Position::GK)
+                .count();
+            assert!(gks >= 2, "{} hat nur {gks} Torhüter", c.name);
+            let real_count = c
+                .players
+                .iter()
+                .filter(|p| p.api_id.is_some() && p.birth_date.is_some())
+                .count();
+            assert!(
+                real_count + 1 >= c.players.len(),
+                "{}: zu viele generierte Spieler ({}/{})",
+                c.name,
+                real_count,
+                c.players.len()
+            );
         }
     }
 }
@@ -187,7 +201,12 @@ fn transfer_moves_player_and_money() {
         seller.budget + p.market_value
     );
     // zu niedriges Angebot / kein Budget
-    let q = s.leagues[0].clubs[1].players[0].clone();
+    let q = s.leagues[0].clubs[0]
+        .players
+        .iter()
+        .max_by_key(|pl| pl.market_value)
+        .unwrap()
+        .clone();
     assert!(dispatch(
         &mut s,
         "transfer",
@@ -204,7 +223,7 @@ fn transfer_moves_player_and_money() {
 
 #[test]
 fn state_roundtrip_and_custom_league() {
-    let custom = r#"{"id":"x","name":"X","country":"Y","tier":1,"season":"2025/26",
+    let custom = r#"{"id":"x","name":"X","country":"Y","tier":1,"season":"2026/27",
         "clubs":[{"name":"A","strength":50},{"name":"B","strength":60},{"name":"C","strength":55}]}"#;
     let mut s = GameState::new(1, &[custom], &[] as &[&str]).unwrap();
     assert_eq!(s.leagues[0].matchday_count, 6); // 3 Teams -> Spielfrei, 2 * 3 Runden
@@ -213,8 +232,10 @@ fn state_roundtrip_and_custom_league() {
 }
 
 #[test]
-fn embedded_real_schedules_2025_26() {
+fn embedded_real_schedules_2026_27() {
     let s = GameState::new_embedded_leagues_only(1);
+    assert_eq!(s.season_year, 2026);
+    assert_eq!(s.season_label(), "2026/27");
     let days: Vec<_> = s
         .leagues
         .iter()
@@ -239,7 +260,105 @@ fn embedded_real_schedules_2025_26() {
         .iter()
         .find(|m| m.matchday == 1 && bl.club(m.home).unwrap().name == "FC Bayern München")
         .unwrap();
-    assert_eq!(bl.club(opener.away).unwrap().name, "RB Leipzig");
-    assert_eq!(opener.date.as_deref(), Some("2025-08-22"));
+    assert_eq!(bl.club(opener.away).unwrap().name, "VfB Stuttgart");
+    assert_eq!(opener.date.as_deref(), Some("2026-08-28"));
     assert_eq!(s.max_matchday(), 46);
+}
+
+#[test]
+fn data_integrity_2026_27_clubs_squads_schedules_and_logos() {
+    use std::collections::{HashMap, HashSet};
+    let s = GameState::new_embedded(1);
+    assert_eq!(s.season_year, 2026);
+    assert_eq!(s.season_label(), "2026/27");
+
+    let logos_path =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../frontend/src/lib/logos.json");
+    let logos_raw = std::fs::read_to_string(&logos_path).expect("logos.json lesbar");
+    let logos_json: serde_json::Value =
+        serde_json::from_str(&logos_raw).expect("logos.json gültiges JSON");
+    let club_logos = logos_json["clubs"]
+        .as_object()
+        .expect("logos.json.clubs Objekt");
+
+    let mut all_club_ids = HashSet::new();
+    for c in s
+        .leagues
+        .iter()
+        .flat_map(|l| l.clubs.iter())
+        .chain(s.external_clubs.iter())
+    {
+        assert!(all_club_ids.insert(c.id), "doppelte Club-ID {}", c.id);
+        let gks = c
+            .players
+            .iter()
+            .filter(|p| p.position == Position::GK)
+            .count();
+        assert!(gks >= 2, "{} hat nur {gks} Torhüter", c.name);
+        assert!(
+            c.players.len() >= 16,
+            "{} hat nur {} Spieler",
+            c.name,
+            c.players.len()
+        );
+        let url = club_logos
+            .get(&c.name)
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        assert!(
+            url.starts_with("https://"),
+            "Fehlendes oder ungültiges Logo für '{}' in logos.json",
+            c.name
+        );
+    }
+    assert_eq!(all_club_ids.len(), 180);
+
+    // Ligen: keine doppelten Paarungen, kein Team doppelt pro Spieltag, alle Teams existent.
+    for l in &s.leagues {
+        assert_eq!(l.season, "2026/27");
+        let mut pairs: HashSet<(u32, u32)> = HashSet::new();
+        let mut by_md: HashMap<u16, HashSet<u32>> = HashMap::new();
+        for m in &l.fixtures {
+            assert_ne!(m.home, m.away);
+            assert!(all_club_ids.contains(&m.home) && all_club_ids.contains(&m.away));
+            assert!(
+                pairs.insert((m.home, m.away)),
+                "{}: doppelte Paarung ({}, {})",
+                l.id,
+                m.home,
+                m.away
+            );
+            let seen = by_md.entry(m.matchday).or_default();
+            assert!(
+                seen.insert(m.home) && seen.insert(m.away),
+                "{} Spieltag {}: Verein doppelt eingeteilt",
+                l.id,
+                m.matchday
+            );
+        }
+    }
+
+    // Pokale & CL: alle Teilnehmer & Paarungen verweisen auf existierende Vereine; CL-Ligaphase kollisionsfrei.
+    for c in &s.competitions {
+        assert_eq!(c.season, "2026/27");
+        for cid in &c.participants {
+            assert!(
+                all_club_ids.contains(cid),
+                "{}: unbekannter Teilnehmer {cid}",
+                c.id
+            );
+        }
+        let mut by_round: HashMap<u16, HashSet<u32>> = HashMap::new();
+        for m in &c.fixtures {
+            assert_ne!(m.home, m.away);
+            assert!(all_club_ids.contains(&m.home) && all_club_ids.contains(&m.away));
+            let seen = by_round.entry(m.matchday).or_default();
+            assert!(
+                seen.insert(m.home) && seen.insert(m.away),
+                "{} Runde {}: Verein doppelt eingeteilt",
+                c.id,
+                m.matchday
+            );
+        }
+    }
 }

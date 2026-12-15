@@ -3,25 +3,94 @@
   "name": "Bundesliga",
   "country": "Deutschland",
   "tier": 1,
-  "season": "2025/26",
+  "season": "2026/27",
   "clubs": [
-    { "name": "FC Bayern München", "short": "FCB", "strength": 90 },
-    { "name": "Bayer 04 Leverkusen", "short": "B04", "strength": 80 },
-    { "name": "Borussia Dortmund", "short": "BVB", "strength": 79 },
-    { "name": "RB Leipzig", "short": "RBL", "strength": 78 },
-    { "name": "VfB Stuttgart", "short": "VFB", "strength": 74 },
-    { "name": "Eintracht Frankfurt", "short": "SGE", "strength": 74 },
-    { "name": "SC Freiburg", "short": "SCF", "strength": 70 },
-    { "name": "TSG Hoffenheim", "short": "TSG", "strength": 69 },
-    { "name": "VfL Wolfsburg", "short": "WOB", "strength": 66 },
-    { "name": "Borussia Mönchengladbach", "short": "BMG", "strength": 66 },
-    { "name": "SV Werder Bremen", "short": "SVW", "strength": 65 },
-    { "name": "1. FSV Mainz 05", "short": "M05", "strength": 65 },
-    { "name": "FC Augsburg", "short": "FCA", "strength": 63 },
-    { "name": "1. FC Union Berlin", "short": "FCU", "strength": 63 },
-    { "name": "1. FC Köln", "short": "KOE", "strength": 62 },
-    { "name": "FC St. Pauli", "short": "STP", "strength": 60 },
-    { "name": "Hamburger SV", "short": "HSV", "strength": 60 },
-    { "name": "1. FC Heidenheim", "short": "HDH", "strength": 59 }
+    {
+      "name": "FC Bayern München",
+      "short": "FCB",
+      "strength": 90
+    },
+    {
+      "name": "Bayer 04 Leverkusen",
+      "short": "B04",
+      "strength": 80
+    },
+    {
+      "name": "Borussia Dortmund",
+      "short": "BVB",
+      "strength": 79
+    },
+    {
+      "name": "RB Leipzig",
+      "short": "RBL",
+      "strength": 78
+    },
+    {
+      "name": "Eintracht Frankfurt",
+      "short": "SGE",
+      "strength": 74
+    },
+    {
+      "name": "VfB Stuttgart",
+      "short": "VFB",
+      "strength": 74
+    },
+    {
+      "name": "SC Freiburg",
+      "short": "SCF",
+      "strength": 70
+    },
+    {
+      "name": "TSG Hoffenheim",
+      "short": "TSG",
+      "strength": 69
+    },
+    {
+      "name": "Borussia Mönchengladbach",
+      "short": "BMG",
+      "strength": 66
+    },
+    {
+      "name": "1. FSV Mainz 05",
+      "short": "M05",
+      "strength": 65
+    },
+    {
+      "name": "SV Werder Bremen",
+      "short": "SVW",
+      "strength": 65
+    },
+    {
+      "name": "1. FC Union Berlin",
+      "short": "FCU",
+      "strength": 63
+    },
+    {
+      "name": "FC Augsburg",
+      "short": "FCA",
+      "strength": 63
+    },
+    {
+      "name": "FC Schalke 04",
+      "strength": 63
+    },
+    {
+      "name": "1. FC Köln",
+      "short": "KOE",
+      "strength": 62
+    },
+    {
+      "name": "Hamburger SV",
+      "short": "HSV",
+      "strength": 60
+    },
+    {
+      "name": "SC Paderborn 07",
+      "strength": 59
+    },
+    {
+      "name": "SV Elversberg",
+      "strength": 59
+    }
   ]
 }

@@ -3,32 +3,112 @@
   "name": "Championship",
   "country": "England",
   "tier": 2,
-  "season": "2025/26",
-  "squad_template": { "gk": 3, "df": 8, "mf": 8, "fw": 6 },
+  "season": "2026/27",
   "clubs": [
-    { "name": "Southampton", "strength": 62 },
-    { "name": "Leicester City", "strength": 62 },
-    { "name": "Ipswich Town", "strength": 62 },
-    { "name": "Coventry City", "strength": 58 },
-    { "name": "Middlesbrough", "strength": 58 },
-    { "name": "Norwich City", "strength": 57 },
-    { "name": "West Bromwich Albion", "strength": 57 },
-    { "name": "Watford", "strength": 55 },
-    { "name": "Sheffield United", "strength": 58 },
-    { "name": "Swansea City", "strength": 54 },
-    { "name": "Stoke City", "strength": 54 },
-    { "name": "Hull City", "strength": 53 },
-    { "name": "Bristol City", "strength": 54 },
-    { "name": "Millwall", "strength": 53 },
-    { "name": "Preston North End", "strength": 52 },
-    { "name": "Blackburn Rovers", "strength": 52 },
-    { "name": "Derby County", "strength": 52 },
-    { "name": "Queens Park Rangers", "strength": 51 },
-    { "name": "Portsmouth", "strength": 52 },
-    { "name": "Birmingham City", "strength": 55 },
-    { "name": "Charlton Athletic", "strength": 51 },
-    { "name": "Oxford United", "strength": 50 },
-    { "name": "Sheffield Wednesday", "strength": 49 },
-    { "name": "Wrexham", "strength": 53 }
-  ]
+    {
+      "name": "West Ham United",
+      "short": "WHU",
+      "strength": 70
+    },
+    {
+      "name": "Wolverhampton Wanderers",
+      "short": "WOL",
+      "strength": 65
+    },
+    {
+      "name": "Southampton",
+      "strength": 62
+    },
+    {
+      "name": "Burnley",
+      "short": "BUR",
+      "strength": 60
+    },
+    {
+      "name": "Middlesbrough",
+      "strength": 58
+    },
+    {
+      "name": "Sheffield United",
+      "strength": 58
+    },
+    {
+      "name": "Norwich City",
+      "strength": 57
+    },
+    {
+      "name": "West Bromwich Albion",
+      "strength": 57
+    },
+    {
+      "name": "Birmingham City",
+      "strength": 55
+    },
+    {
+      "name": "Watford",
+      "strength": 55
+    },
+    {
+      "name": "Bristol City",
+      "strength": 54
+    },
+    {
+      "name": "Stoke City",
+      "strength": 54
+    },
+    {
+      "name": "Swansea City",
+      "strength": 54
+    },
+    {
+      "name": "Cardiff City",
+      "strength": 53
+    },
+    {
+      "name": "Millwall",
+      "strength": 53
+    },
+    {
+      "name": "Wrexham",
+      "strength": 53
+    },
+    {
+      "name": "Blackburn Rovers",
+      "strength": 52
+    },
+    {
+      "name": "Bolton Wanderers",
+      "strength": 52
+    },
+    {
+      "name": "Derby County",
+      "strength": 52
+    },
+    {
+      "name": "Portsmouth",
+      "strength": 52
+    },
+    {
+      "name": "Preston North End",
+      "strength": 52
+    },
+    {
+      "name": "Charlton Athletic",
+      "strength": 51
+    },
+    {
+      "name": "Queens Park Rangers",
+      "strength": 51
+    },
+    {
+      "name": "Lincoln City",
+      "strength": 50
+    }
+  ],
+  "squad_template": {
+    "gk": 3,
+    "df": 8,
+    "mf": 8,
+    "fw": 6
+  }
 }

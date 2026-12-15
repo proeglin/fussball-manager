@@ -2,7 +2,7 @@
  "id": "champions-league",
  "name": "UEFA Champions League",
  "country": "Europa",
- "season": "2025/26",
+ "season": "2026/27",
  "league_phase": {
   "qualify": 24,
   "matchdays": [
@@ -10,94 +10,94 @@
     "matchday": 1,
     "matches": [
      {
-      "home": "PSV Eindhoven",
-      "away": "Union Saint-Gilloise",
-      "date": "2025-09-16"
+      "home": "AEK Athen",
+      "away": "LASK",
+      "date": "2026-09-08"
      },
      {
-      "home": "Athletic Club",
-      "away": "Arsenal",
-      "date": "2025-09-16"
-     },
-     {
-      "home": "Juventus",
-      "away": "Borussia Dortmund",
-      "date": "2025-09-16"
-     },
-     {
-      "home": "Tottenham Hotspur",
+      "home": "Borussia Dortmund",
       "away": "Villarreal CF",
-      "date": "2025-09-16"
+      "date": "2026-09-08"
+     },
+     {
+      "home": "Club Brugge",
+      "away": "Aston Villa",
+      "date": "2026-09-08"
+     },
+     {
+      "home": "FC Porto",
+      "away": "Manchester City",
+      "date": "2026-09-08"
+     },
+     {
+      "home": "Lille OSC",
+      "away": "Real Betis",
+      "date": "2026-09-08"
      },
      {
       "home": "Real Madrid",
-      "away": "Marseille",
-      "date": "2025-09-16"
-     },
-     {
-      "home": "Benfica",
-      "away": "Qarabağ",
-      "date": "2025-09-16"
-     },
-     {
-      "home": "Olympiacos",
-      "away": "Pafos",
-      "date": "2025-09-17"
-     },
-     {
-      "home": "Slavia Prague",
-      "away": "Bodø/Glimt",
-      "date": "2025-09-17"
-     },
-     {
-      "home": "Ajax",
       "away": "Inter Mailand",
-      "date": "2025-09-17"
+      "date": "2026-09-08"
      },
      {
-      "home": "Paris SG",
-      "away": "Atalanta",
-      "date": "2025-09-17"
+      "home": "FC Barcelona",
+      "away": "Feyenoord",
+      "date": "2026-09-09"
      },
      {
       "home": "Liverpool",
       "away": "Atlético de Madrid",
-      "date": "2025-09-17"
+      "date": "2026-09-09"
      },
      {
-      "home": "FC Bayern München",
-      "away": "Chelsea",
-      "date": "2025-09-17"
+      "home": "Paris SG",
+      "away": "Slovan Bratislava",
+      "date": "2026-09-09"
      },
      {
-      "home": "Club Brugge",
-      "away": "Monaco",
-      "date": "2025-09-18"
-     },
-     {
-      "home": "FC Copenhagen",
-      "away": "Bayer 04 Leverkusen",
-      "date": "2025-09-18"
-     },
-     {
-      "home": "Eintracht Frankfurt",
-      "away": "Galatasaray",
-      "date": "2025-09-18"
+      "home": "SSC Neapel",
+      "away": "Arsenal",
+      "date": "2026-09-09"
      },
      {
       "home": "Sporting CP",
-      "away": "Kairat Almaty",
-      "date": "2025-09-18"
+      "away": "Galatasaray",
+      "date": "2026-09-09"
      },
      {
-      "home": "Newcastle United",
-      "away": "FC Barcelona",
-      "date": "2025-09-18"
+      "home": "VfB Stuttgart",
+      "away": "Viking FK",
+      "date": "2026-09-09"
      },
      {
-      "home": "Manchester City",
-      "away": "SSC Neapel",
-      "date": "2025-09-18"
+      "home": "Como 1907",
+      "away": "RB Leipzig",
+      "date": "2026-09-10"
+     },
+     {
+      "home": "FC Bayern München",
+      "away": "Bodø/Glimt",
+      "date": "2026-09-10"
+     },
+     {
+      "home": "Fenerbahçe",
+      "away": "AS Rom",
+      "date": "2026-09-10"
+     },
+     {
+      "home": "Manchester United",
+      "away": "Sabah Baku",
+      "date": "2026-09-10"
+     },
+     {
+      "home": "PSV Eindhoven",
+      "away": "Shakhtar Donetsk",
+      "date": "2026-09-10"
+     },
+     {
+      "home": "Slavia Prague",
+      "away": "RC Lens",
+      "date": "2026-09-10"
      }
     ]
    },
@@ -105,94 +105,94 @@
     "matchday": 2,
     "matches": [
      {
-      "home": "Kairat Almaty",
-      "away": "Real Madrid",
-      "date": "2025-09-30"
-     },
-     {
-      "home": "Atalanta",
-      "away": "Club Brugge",
-      "date": "2025-09-30"
+      "home": "Arsenal",
+      "away": "Lille OSC",
+      "date": "2026-10-13"
      },
      {
       "home": "Atlético de Madrid",
-      "away": "Eintracht Frankfurt",
-      "date": "2025-09-30"
-     },
-     {
-      "home": "Marseille",
-      "away": "Ajax",
-      "date": "2025-09-30"
-     },
-     {
-      "home": "Chelsea",
-      "away": "Benfica",
-      "date": "2025-09-30"
-     },
-     {
-      "home": "Inter Mailand",
-      "away": "Slavia Prague",
-      "date": "2025-09-30"
-     },
-     {
-      "home": "Bodø/Glimt",
-      "away": "Tottenham Hotspur",
-      "date": "2025-09-30"
-     },
-     {
-      "home": "Pafos",
-      "away": "FC Bayern München",
-      "date": "2025-09-30"
+      "away": "Manchester United",
+      "date": "2026-10-13"
      },
      {
       "home": "Galatasaray",
-      "away": "Liverpool",
-      "date": "2025-09-30"
+      "away": "FC Barcelona",
+      "date": "2026-10-13"
      },
      {
-      "home": "Qarabağ",
-      "away": "FC Copenhagen",
-      "date": "2025-10-01"
+      "home": "Inter Mailand",
+      "away": "Club Brugge",
+      "date": "2026-10-13"
      },
      {
-      "home": "Union Saint-Gilloise",
-      "away": "Newcastle United",
-      "date": "2025-10-01"
-     },
-     {
-      "home": "Borussia Dortmund",
-      "away": "Athletic Club",
-      "date": "2025-10-01"
-     },
-     {
-      "home": "FC Barcelona",
-      "away": "Paris SG",
-      "date": "2025-10-01"
-     },
-     {
-      "home": "Monaco",
-      "away": "Manchester City",
-      "date": "2025-10-01"
-     },
-     {
-      "home": "Arsenal",
-      "away": "Olympiacos",
-      "date": "2025-10-01"
-     },
-     {
-      "home": "SSC Neapel",
-      "away": "Sporting CP",
-      "date": "2025-10-01"
-     },
-     {
-      "home": "Bayer 04 Leverkusen",
+      "home": "RB Leipzig",
       "away": "PSV Eindhoven",
-      "date": "2025-10-01"
+      "date": "2026-10-13"
+     },
+     {
+      "home": "RC Lens",
+      "away": "Sporting CP",
+      "date": "2026-10-13"
+     },
+     {
+      "home": "Sabah Baku",
+      "away": "Slavia Prague",
+      "date": "2026-10-13"
+     },
+     {
+      "home": "Viking FK",
+      "away": "FC Bayern München",
+      "date": "2026-10-13"
      },
      {
       "home": "Villarreal CF",
-      "away": "Juventus",
-      "date": "2025-10-01"
+      "away": "SSC Neapel",
+      "date": "2026-10-13"
+     },
+     {
+      "home": "AS Rom",
+      "away": "Real Madrid",
+      "date": "2026-10-14"
+     },
+     {
+      "home": "Aston Villa",
+      "away": "Fenerbahçe",
+      "date": "2026-10-14"
+     },
+     {
+      "home": "Bodø/Glimt",
+      "away": "Borussia Dortmund",
+      "date": "2026-10-14"
+     },
+     {
+      "home": "Feyenoord",
+      "away": "Como 1907",
+      "date": "2026-10-14"
+     },
+     {
+      "home": "LASK",
+      "away": "Liverpool",
+      "date": "2026-10-14"
+     },
+     {
+      "home": "Manchester City",
+      "away": "Paris SG",
+      "date": "2026-10-14"
+     },
+     {
+      "home": "Real Betis",
+      "away": "FC Porto",
+      "date": "2026-10-14"
+     },
+     {
+      "home": "Shakhtar Donetsk",
+      "away": "AEK Athen",
+      "date": "2026-10-14"
+     },
+     {
+      "home": "Slovan Bratislava",
+      "away": "VfB Stuttgart",
+      "date": "2026-10-14"
      }
     ]
    },
@@ -200,94 +200,94 @@
     "matchday": 3,
     "matches": [
      {
-      "home": "Kairat Almaty",
-      "away": "Pafos",
-      "date": "2025-10-21"
+      "home": "AS Rom",
+      "away": "Slovan Bratislava",
+      "date": "2026-10-20"
      },
      {
-      "home": "FC Barcelona",
-      "away": "Olympiacos",
-      "date": "2025-10-21"
+      "home": "FC Porto",
+      "away": "PSV Eindhoven",
+      "date": "2026-10-20"
      },
      {
-      "home": "Union Saint-Gilloise",
-      "away": "Inter Mailand",
-      "date": "2025-10-21"
-     },
-     {
-      "home": "PSV Eindhoven",
-      "away": "SSC Neapel",
-      "date": "2025-10-21"
-     },
-     {
-      "home": "Bayer 04 Leverkusen",
-      "away": "Paris SG",
-      "date": "2025-10-21"
-     },
-     {
-      "home": "Arsenal",
-      "away": "Atlético de Madrid",
-      "date": "2025-10-21"
-     },
-     {
-      "home": "FC Copenhagen",
-      "away": "Borussia Dortmund",
-      "date": "2025-10-21"
-     },
-     {
-      "home": "Villarreal CF",
-      "away": "Manchester City",
-      "date": "2025-10-21"
-     },
-     {
-      "home": "Newcastle United",
-      "away": "Benfica",
-      "date": "2025-10-21"
-     },
-     {
-      "home": "Galatasaray",
-      "away": "Bodø/Glimt",
-      "date": "2025-10-22"
-     },
-     {
-      "home": "Athletic Club",
-      "away": "Qarabağ",
-      "date": "2025-10-22"
-     },
-     {
-      "home": "Monaco",
-      "away": "Tottenham Hotspur",
-      "date": "2025-10-22"
-     },
-     {
-      "home": "Real Madrid",
-      "away": "Juventus",
-      "date": "2025-10-22"
-     },
-     {
-      "home": "Eintracht Frankfurt",
-      "away": "Liverpool",
-      "date": "2025-10-22"
-     },
-     {
-      "home": "Chelsea",
-      "away": "Ajax",
-      "date": "2025-10-22"
-     },
-     {
-      "home": "Atalanta",
+      "home": "Fenerbahçe",
       "away": "Slavia Prague",
-      "date": "2025-10-22"
+      "date": "2026-10-20"
      },
      {
-      "home": "Sporting CP",
-      "away": "Marseille",
-      "date": "2025-10-22"
+      "home": "Liverpool",
+      "away": "Villarreal CF",
+      "date": "2026-10-20"
+     },
+     {
+      "home": "Manchester City",
+      "away": "AEK Athen",
+      "date": "2026-10-20"
+     },
+     {
+      "home": "Paris SG",
+      "away": "FC Barcelona",
+      "date": "2026-10-20"
+     },
+     {
+      "home": "SSC Neapel",
+      "away": "Bodø/Glimt",
+      "date": "2026-10-20"
+     },
+     {
+      "home": "Sabah Baku",
+      "away": "Borussia Dortmund",
+      "date": "2026-10-20"
+     },
+     {
+      "home": "VfB Stuttgart",
+      "away": "Atlético de Madrid",
+      "date": "2026-10-20"
+     },
+     {
+      "home": "Aston Villa",
+      "away": "Viking FK",
+      "date": "2026-10-21"
+     },
+     {
+      "home": "Club Brugge",
+      "away": "RC Lens",
+      "date": "2026-10-21"
+     },
+     {
+      "home": "Como 1907",
+      "away": "Manchester United",
+      "date": "2026-10-21"
      },
      {
       "home": "FC Bayern München",
-      "away": "Club Brugge",
-      "date": "2025-10-22"
+      "away": "Arsenal",
+      "date": "2026-10-21"
+     },
+     {
+      "home": "Inter Mailand",
+      "away": "Shakhtar Donetsk",
+      "date": "2026-10-21"
+     },
+     {
+      "home": "Lille OSC",
+      "away": "Galatasaray",
+      "date": "2026-10-21"
+     },
+     {
+      "home": "Real Betis",
+      "away": "Feyenoord",
+      "date": "2026-10-21"
+     },
+     {
+      "home": "Real Madrid",
+      "away": "RB Leipzig",
+      "date": "2026-10-21"
+     },
+     {
+      "home": "Sporting CP",
+      "away": "LASK",
+      "date": "2026-10-21"
      }
     ]
    },
@@ -295,94 +295,94 @@
     "matchday": 4,
     "matches": [
      {
-      "home": "SSC Neapel",
-      "away": "Eintracht Frankfurt",
-      "date": "2025-11-04"
+      "home": "Atlético de Madrid",
+      "away": "FC Bayern München",
+      "date": "2026-11-03"
+     },
+     {
+      "home": "Bodø/Glimt",
+      "away": "Lille OSC",
+      "date": "2026-11-03"
+     },
+     {
+      "home": "FC Barcelona",
+      "away": "Aston Villa",
+      "date": "2026-11-03"
+     },
+     {
+      "home": "Feyenoord",
+      "away": "Inter Mailand",
+      "date": "2026-11-03"
+     },
+     {
+      "home": "Galatasaray",
+      "away": "VfB Stuttgart",
+      "date": "2026-11-03"
+     },
+     {
+      "home": "LASK",
+      "away": "Slovan Bratislava",
+      "date": "2026-11-03"
+     },
+     {
+      "home": "Manchester United",
+      "away": "AS Rom",
+      "date": "2026-11-03"
+     },
+     {
+      "home": "Shakhtar Donetsk",
+      "away": "Sporting CP",
+      "date": "2026-11-03"
+     },
+     {
+      "home": "Villarreal CF",
+      "away": "Paris SG",
+      "date": "2026-11-03"
+     },
+     {
+      "home": "AEK Athen",
+      "away": "Real Madrid",
+      "date": "2026-11-04"
+     },
+     {
+      "home": "Borussia Dortmund",
+      "away": "Real Betis",
+      "date": "2026-11-04"
+     },
+     {
+      "home": "FC Porto",
+      "away": "SSC Neapel",
+      "date": "2026-11-04"
+     },
+     {
+      "home": "Fenerbahçe",
+      "away": "Liverpool",
+      "date": "2026-11-04"
+     },
+     {
+      "home": "PSV Eindhoven",
+      "away": "Club Brugge",
+      "date": "2026-11-04"
+     },
+     {
+      "home": "RB Leipzig",
+      "away": "Manchester City",
+      "date": "2026-11-04"
+     },
+     {
+      "home": "RC Lens",
+      "away": "Como 1907",
+      "date": "2026-11-04"
      },
      {
       "home": "Slavia Prague",
       "away": "Arsenal",
-      "date": "2025-11-04"
+      "date": "2026-11-04"
      },
      {
-      "home": "Tottenham Hotspur",
-      "away": "FC Copenhagen",
-      "date": "2025-11-04"
-     },
-     {
-      "home": "Liverpool",
-      "away": "Real Madrid",
-      "date": "2025-11-04"
-     },
-     {
-      "home": "Olympiacos",
-      "away": "PSV Eindhoven",
-      "date": "2025-11-04"
-     },
-     {
-      "home": "Atlético de Madrid",
-      "away": "Union Saint-Gilloise",
-      "date": "2025-11-04"
-     },
-     {
-      "home": "Bodø/Glimt",
-      "away": "Monaco",
-      "date": "2025-11-04"
-     },
-     {
-      "home": "Paris SG",
-      "away": "FC Bayern München",
-      "date": "2025-11-04"
-     },
-     {
-      "home": "Juventus",
-      "away": "Sporting CP",
-      "date": "2025-11-04"
-     },
-     {
-      "home": "Qarabağ",
-      "away": "Chelsea",
-      "date": "2025-11-05"
-     },
-     {
-      "home": "Pafos",
-      "away": "Villarreal CF",
-      "date": "2025-11-05"
-     },
-     {
-      "home": "Manchester City",
-      "away": "Borussia Dortmund",
-      "date": "2025-11-05"
-     },
-     {
-      "home": "Club Brugge",
-      "away": "FC Barcelona",
-      "date": "2025-11-05"
-     },
-     {
-      "home": "Ajax",
-      "away": "Galatasaray",
-      "date": "2025-11-05"
-     },
-     {
-      "home": "Newcastle United",
-      "away": "Athletic Club",
-      "date": "2025-11-05"
-     },
-     {
-      "home": "Benfica",
-      "away": "Bayer 04 Leverkusen",
-      "date": "2025-11-05"
-     },
-     {
-      "home": "Inter Mailand",
-      "away": "Kairat Almaty",
-      "date": "2025-11-05"
-     },
-     {
-      "home": "Marseille",
-      "away": "Atalanta",
-      "date": "2025-11-05"
+      "home": "Viking FK",
+      "away": "Sabah Baku",
+      "date": "2026-11-04"
      }
     ]
    },
@@ -390,94 +390,94 @@
     "matchday": 5,
     "matches": [
      {
-      "home": "Ajax",
-      "away": "Benfica",
-      "date": "2025-11-25"
-     },
-     {
-      "home": "Galatasaray",
-      "away": "Union Saint-Gilloise",
-      "date": "2025-11-25"
-     },
-     {
-      "home": "Manchester City",
-      "away": "Bayer 04 Leverkusen",
-      "date": "2025-11-25"
-     },
-     {
-      "home": "Marseille",
-      "away": "Newcastle United",
-      "date": "2025-11-25"
-     },
-     {
-      "home": "Chelsea",
-      "away": "FC Barcelona",
-      "date": "2025-11-25"
-     },
-     {
-      "home": "SSC Neapel",
-      "away": "Qarabağ",
-      "date": "2025-11-25"
-     },
-     {
-      "home": "Borussia Dortmund",
-      "away": "Villarreal CF",
-      "date": "2025-11-25"
-     },
-     {
-      "home": "Slavia Prague",
-      "away": "Athletic Club",
-      "date": "2025-11-25"
+      "home": "Arsenal",
+      "away": "Borussia Dortmund",
+      "date": "2026-11-24"
      },
      {
       "home": "Bodø/Glimt",
-      "away": "Juventus",
-      "date": "2025-11-25"
+      "away": "LASK",
+      "date": "2026-11-24"
      },
      {
-      "home": "FC Copenhagen",
-      "away": "Kairat Almaty",
-      "date": "2025-11-26"
+      "home": "Como 1907",
+      "away": "AEK Athen",
+      "date": "2026-11-24"
      },
      {
-      "home": "Pafos",
-      "away": "Monaco",
-      "date": "2025-11-26"
+      "home": "Feyenoord",
+      "away": "FC Porto",
+      "date": "2026-11-24"
      },
      {
-      "home": "Olympiacos",
-      "away": "Real Madrid",
-      "date": "2025-11-26"
+      "home": "Galatasaray",
+      "away": "Aston Villa",
+      "date": "2026-11-24"
+     },
+     {
+      "home": "Manchester City",
+      "away": "SSC Neapel",
+      "date": "2026-11-24"
+     },
+     {
+      "home": "RB Leipzig",
+      "away": "RC Lens",
+      "date": "2026-11-24"
+     },
+     {
+      "home": "Real Madrid",
+      "away": "PSV Eindhoven",
+      "date": "2026-11-24"
+     },
+     {
+      "home": "Slovan Bratislava",
+      "away": "Real Betis",
+      "date": "2026-11-24"
      },
      {
       "home": "Atlético de Madrid",
-      "away": "Inter Mailand",
-      "date": "2025-11-26"
+      "away": "Viking FK",
+      "date": "2026-11-25"
+     },
+     {
+      "home": "Club Brugge",
+      "away": "Liverpool",
+      "date": "2026-11-25"
+     },
+     {
+      "home": "Inter Mailand",
+      "away": "VfB Stuttgart",
+      "date": "2026-11-25"
+     },
+     {
+      "home": "Lille OSC",
+      "away": "FC Bayern München",
+      "date": "2026-11-25"
      },
      {
       "home": "Paris SG",
-      "away": "Tottenham Hotspur",
-      "date": "2025-11-26"
+      "away": "AS Rom",
+      "date": "2026-11-25"
+     },
+     {
+      "home": "Sabah Baku",
+      "away": "FC Barcelona",
+      "date": "2026-11-25"
+     },
+     {
+      "home": "Shakhtar Donetsk",
+      "away": "Fenerbahçe",
+      "date": "2026-11-25"
+     },
+     {
+      "home": "Slavia Prague",
+      "away": "Villarreal CF",
+      "date": "2026-11-25"
      },
      {
       "home": "Sporting CP",
-      "away": "Club Brugge",
-      "date": "2025-11-26"
-     },
-     {
-      "home": "Arsenal",
-      "away": "FC Bayern München",
-      "date": "2025-11-26"
-     },
-     {
-      "home": "Eintracht Frankfurt",
-      "away": "Atalanta",
-      "date": "2025-11-26"
-     },
-     {
-      "home": "Liverpool",
-      "away": "PSV Eindhoven",
-      "date": "2025-11-26"
+      "away": "Manchester United",
+      "date": "2026-11-25"
      }
     ]
    },
@@ -485,94 +485,94 @@
     "matchday": 6,
     "matches": [
      {
-      "home": "Kairat Almaty",
-      "away": "Olympiacos",
-      "date": "2025-12-09"
+      "home": "AEK Athen",
+      "away": "Galatasaray",
+      "date": "2026-12-08"
      },
      {
-      "home": "FC Bayern München",
+      "home": "AS Rom",
       "away": "Sporting CP",
-      "date": "2025-12-09"
+      "date": "2026-12-08"
+     },
+     {
+      "home": "Aston Villa",
+      "away": "Paris SG",
+      "date": "2026-12-08"
      },
      {
       "home": "FC Barcelona",
-      "away": "Eintracht Frankfurt",
-      "date": "2025-12-09"
+      "away": "Manchester City",
+      "date": "2026-12-08"
      },
      {
-      "home": "Inter Mailand",
-      "away": "Liverpool",
-      "date": "2025-12-09"
-     },
-     {
-      "home": "Atalanta",
-      "away": "Chelsea",
-      "date": "2025-12-09"
-     },
-     {
-      "home": "Union Saint-Gilloise",
-      "away": "Marseille",
-      "date": "2025-12-09"
-     },
-     {
-      "home": "Monaco",
-      "away": "Galatasaray",
-      "date": "2025-12-09"
-     },
-     {
-      "home": "Tottenham Hotspur",
+      "home": "FC Bayern München",
       "away": "Slavia Prague",
-      "date": "2025-12-09"
+      "date": "2026-12-08"
+     },
+     {
+      "home": "Manchester United",
+      "away": "RB Leipzig",
+      "date": "2026-12-08"
+     },
+     {
+      "home": "SSC Neapel",
+      "away": "Club Brugge",
+      "date": "2026-12-08"
+     },
+     {
+      "home": "Viking FK",
+      "away": "Feyenoord",
+      "date": "2026-12-08"
+     },
+     {
+      "home": "Villarreal CF",
+      "away": "Sabah Baku",
+      "date": "2026-12-08"
+     },
+     {
+      "home": "Arsenal",
+      "away": "Real Madrid",
+      "date": "2026-12-09"
+     },
+     {
+      "home": "Borussia Dortmund",
+      "away": "Inter Mailand",
+      "date": "2026-12-09"
+     },
+     {
+      "home": "LASK",
+      "away": "Fenerbahçe",
+      "date": "2026-12-09"
+     },
+     {
+      "home": "Liverpool",
+      "away": "FC Porto",
+      "date": "2026-12-09"
      },
      {
       "home": "PSV Eindhoven",
       "away": "Atlético de Madrid",
-      "date": "2025-12-09"
+      "date": "2026-12-09"
      },
      {
-      "home": "Villarreal CF",
-      "away": "FC Copenhagen",
-      "date": "2025-12-10"
-     },
-     {
-      "home": "Qarabağ",
-      "away": "Ajax",
-      "date": "2025-12-10"
-     },
-     {
-      "home": "Real Madrid",
-      "away": "Manchester City",
-      "date": "2025-12-10"
-     },
-     {
-      "home": "Athletic Club",
-      "away": "Paris SG",
-      "date": "2025-12-10"
-     },
-     {
-      "home": "Club Brugge",
-      "away": "Arsenal",
-      "date": "2025-12-10"
-     },
-     {
-      "home": "Bayer 04 Leverkusen",
-      "away": "Newcastle United",
-      "date": "2025-12-10"
-     },
-     {
-      "home": "Juventus",
-      "away": "Pafos",
-      "date": "2025-12-10"
-     },
-     {
-      "home": "Borussia Dortmund",
+      "home": "RC Lens",
       "away": "Bodø/Glimt",
-      "date": "2025-12-10"
+      "date": "2026-12-09"
      },
      {
-      "home": "Benfica",
-      "away": "SSC Neapel",
-      "date": "2025-12-10"
+      "home": "Real Betis",
+      "away": "Como 1907",
+      "date": "2026-12-09"
+     },
+     {
+      "home": "Slovan Bratislava",
+      "away": "Shakhtar Donetsk",
+      "date": "2026-12-09"
+     },
+     {
+      "home": "VfB Stuttgart",
+      "away": "Lille OSC",
+      "date": "2026-12-09"
      }
     ]
    },
@@ -580,94 +580,94 @@
     "matchday": 7,
     "matches": [
      {
-      "home": "Kairat Almaty",
-      "away": "Club Brugge",
-      "date": "2026-01-20"
+      "home": "AEK Athen",
+      "away": "AS Rom",
+      "date": "2027-01-19"
+     },
+     {
+      "home": "Aston Villa",
+      "away": "Borussia Dortmund",
+      "date": "2027-01-19"
      },
      {
       "home": "Bodø/Glimt",
-      "away": "Manchester City",
-      "date": "2026-01-20"
+      "away": "Atlético de Madrid",
+      "date": "2027-01-19"
      },
      {
-      "home": "Real Madrid",
-      "away": "Monaco",
-      "date": "2026-01-20"
-     },
-     {
-      "home": "Sporting CP",
-      "away": "Paris SG",
-      "date": "2026-01-20"
-     },
-     {
-      "home": "FC Copenhagen",
-      "away": "SSC Neapel",
-      "date": "2026-01-20"
-     },
-     {
-      "home": "Villarreal CF",
-      "away": "Ajax",
-      "date": "2026-01-20"
-     },
-     {
-      "home": "Olympiacos",
-      "away": "Bayer 04 Leverkusen",
-      "date": "2026-01-20"
-     },
-     {
-      "home": "Tottenham Hotspur",
-      "away": "Borussia Dortmund",
-      "date": "2026-01-20"
-     },
-     {
-      "home": "Inter Mailand",
-      "away": "Arsenal",
-      "date": "2026-01-20"
+      "home": "FC Porto",
+      "away": "Slavia Prague",
+      "date": "2027-01-19"
      },
      {
       "home": "Galatasaray",
-      "away": "Atlético de Madrid",
-      "date": "2026-01-21"
+      "away": "Feyenoord",
+      "date": "2027-01-19"
      },
      {
-      "home": "Qarabağ",
-      "away": "Eintracht Frankfurt",
-      "date": "2026-01-21"
-     },
-     {
-      "home": "Slavia Prague",
-      "away": "FC Barcelona",
-      "date": "2026-01-21"
-     },
-     {
-      "home": "Atalanta",
-      "away": "Athletic Club",
-      "date": "2026-01-21"
-     },
-     {
-      "home": "Juventus",
-      "away": "Benfica",
-      "date": "2026-01-21"
-     },
-     {
-      "home": "Chelsea",
-      "away": "Pafos",
-      "date": "2026-01-21"
-     },
-     {
-      "home": "Newcastle United",
-      "away": "PSV Eindhoven",
-      "date": "2026-01-21"
-     },
-     {
-      "home": "FC Bayern München",
-      "away": "Union Saint-Gilloise",
-      "date": "2026-01-21"
-     },
-     {
-      "home": "Marseille",
+      "home": "Inter Mailand",
       "away": "Liverpool",
-      "date": "2026-01-21"
+      "date": "2027-01-19"
+     },
+     {
+      "home": "Lille OSC",
+      "away": "Slovan Bratislava",
+      "date": "2027-01-19"
+     },
+     {
+      "home": "Real Madrid",
+      "away": "LASK",
+      "date": "2027-01-19"
+     },
+     {
+      "home": "VfB Stuttgart",
+      "away": "Club Brugge",
+      "date": "2027-01-19"
+     },
+     {
+      "home": "Como 1907",
+      "away": "Paris SG",
+      "date": "2027-01-20"
+     },
+     {
+      "home": "Fenerbahçe",
+      "away": "Villarreal CF",
+      "date": "2027-01-20"
+     },
+     {
+      "home": "Manchester United",
+      "away": "FC Bayern München",
+      "date": "2027-01-20"
+     },
+     {
+      "home": "RB Leipzig",
+      "away": "Shakhtar Donetsk",
+      "date": "2027-01-20"
+     },
+     {
+      "home": "RC Lens",
+      "away": "Manchester City",
+      "date": "2027-01-20"
+     },
+     {
+      "home": "Real Betis",
+      "away": "Arsenal",
+      "date": "2027-01-20"
+     },
+     {
+      "home": "Sabah Baku",
+      "away": "SSC Neapel",
+      "date": "2027-01-20"
+     },
+     {
+      "home": "Sporting CP",
+      "away": "FC Barcelona",
+      "date": "2027-01-20"
+     },
+     {
+      "home": "Viking FK",
+      "away": "PSV Eindhoven",
+      "date": "2027-01-20"
      }
     ]
    },
@@ -675,94 +675,94 @@
     "matchday": 8,
     "matches": [
      {
-      "home": "SSC Neapel",
-      "away": "Chelsea",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Borussia Dortmund",
-      "away": "Inter Mailand",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Monaco",
-      "away": "Juventus",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Paris SG",
-      "away": "Newcastle United",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Eintracht Frankfurt",
-      "away": "Tottenham Hotspur",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Pafos",
-      "away": "Slavia Prague",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Atlético de Madrid",
-      "away": "Bodø/Glimt",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Manchester City",
-      "away": "Galatasaray",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "PSV Eindhoven",
-      "away": "FC Bayern München",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Bayer 04 Leverkusen",
-      "away": "Villarreal CF",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Athletic Club",
-      "away": "Sporting CP",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Ajax",
-      "away": "Olympiacos",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Union Saint-Gilloise",
-      "away": "Atalanta",
-      "date": "2026-01-28"
+      "home": "AS Rom",
+      "away": "Lille OSC",
+      "date": "2027-01-27"
      },
      {
       "home": "Arsenal",
-      "away": "Kairat Almaty",
-      "date": "2026-01-28"
+      "away": "Sabah Baku",
+      "date": "2027-01-27"
      },
      {
-      "home": "Liverpool",
-      "away": "Qarabağ",
-      "date": "2026-01-28"
+      "home": "Atlético de Madrid",
+      "away": "Fenerbahçe",
+      "date": "2027-01-27"
      },
      {
-      "home": "FC Barcelona",
-      "away": "FC Copenhagen",
-      "date": "2026-01-28"
-     },
-     {
-      "home": "Benfica",
-      "away": "Real Madrid",
-      "date": "2026-01-28"
+      "home": "Borussia Dortmund",
+      "away": "AEK Athen",
+      "date": "2027-01-27"
      },
      {
       "home": "Club Brugge",
-      "away": "Marseille",
-      "date": "2026-01-28"
+      "away": "Bodø/Glimt",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "FC Barcelona",
+      "away": "Como 1907",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "FC Bayern München",
+      "away": "Real Betis",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "Feyenoord",
+      "away": "RB Leipzig",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "LASK",
+      "away": "FC Porto",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "Liverpool",
+      "away": "RC Lens",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "Manchester City",
+      "away": "Sporting CP",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "PSV Eindhoven",
+      "away": "VfB Stuttgart",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "Paris SG",
+      "away": "Galatasaray",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "SSC Neapel",
+      "away": "Viking FK",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "Shakhtar Donetsk",
+      "away": "Real Madrid",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "Slavia Prague",
+      "away": "Aston Villa",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "Slovan Bratislava",
+      "away": "Inter Mailand",
+      "date": "2027-01-27"
+     },
+     {
+      "home": "Villarreal CF",
+      "away": "Manchester United",
+      "date": "2027-01-27"
      }
     ]
    }
@@ -770,144 +770,79 @@
  },
  "stages": [
   {
-   "name": "Play-offs",
-   "date": "2026-02-17",
+   "name": "K.o.-Playoffs",
+   "date": "2027-02-16",
    "survivors": 16
   },
   {
    "name": "Achtelfinale",
-   "date": "2026-03-10",
+   "date": "2027-03-09",
    "survivors": 8
   },
   {
    "name": "Viertelfinale",
-   "date": "2026-04-07",
+   "date": "2027-04-06",
    "survivors": 4
   },
   {
    "name": "Halbfinale",
-   "date": "2026-04-28",
+   "date": "2027-04-27",
    "survivors": 2
   },
   {
    "name": "Finale",
-   "date": "2026-05-30",
+   "date": "2027-06-05",
    "survivors": 1
   }
  ],
  "participants": [
-  "PSV Eindhoven",
-  "Union Saint-Gilloise",
-  "Athletic Club",
-  "Arsenal",
-  "Juventus",
+  "Lille OSC",
+  "Real Betis",
   "Borussia Dortmund",
-  "Tottenham Hotspur",
   "Villarreal CF",
+  "FC Porto",
+  "Manchester City",
   "Real Madrid",
-  "Marseille",
-  "Benfica",
-  "Qarabağ",
-  "Olympiacos",
-  "Pafos",
-  "Slavia Prague",
-  "Bodø/Glimt",
-  "Ajax",
   "Inter Mailand",
-  "Paris SG",
-  "Atalanta",
+  "Club Brugge",
+  "Aston Villa",
+  "AEK Athen",
+  "LASK",
   "Liverpool",
   "Atlético de Madrid",
-  "FC Bayern München",
-  "Chelsea",
-  "Club Brugge",
-  "Monaco",
-  "FC Copenhagen",
-  "Bayer 04 Leverkusen",
-  "Eintracht Frankfurt",
-  "Galatasaray",
+  "Paris SG",
+  "Slovan Bratislava",
+  "VfB Stuttgart",
+  "Viking FK",
   "Sporting CP",
-  "Kairat Almaty",
-  "Newcastle United",
+  "Galatasaray",
+  "SSC Neapel",
+  "Arsenal",
   "FC Barcelona",
-  "Manchester City",
-  "SSC Neapel"
+  "Feyenoord",
+  "Manchester United",
+  "Sabah Baku",
+  "FC Bayern München",
+  "Bodø/Glimt",
+  "PSV Eindhoven",
+  "Shakhtar Donetsk",
+  "Slavia Prague",
+  "RC Lens",
+  "Fenerbahçe",
+  "AS Rom",
+  "Como 1907",
+  "RB Leipzig"
  ],
  "external_clubs": [
-  {
-   "name": "PSV Eindhoven",
-   "short": "PSV",
-   "strength": 74
-  },
-  {
-   "name": "Union Saint-Gilloise",
-   "short": "UNI",
-   "strength": 64
-  },
-  {
-   "name": "Marseille",
-   "short": "MAR",
-   "strength": 73
-  },
-  {
-   "name": "Benfica",
-   "short": "BEN",
-   "strength": 75
-  },
-  {
-   "name": "Qarabağ",
-   "short": "QAR",
-   "strength": 62
-  },
-  {
-   "name": "Olympiacos",
-   "short": "OLY",
-   "strength": 68
-  },
-  {
-   "name": "Pafos",
-   "short": "PAF",
-   "strength": 60
-  },
-  {
-   "name": "Slavia Prague",
-   "short": "SLA",
-   "strength": 64
-  },
-  {
-   "name": "Bodø/Glimt",
-   "short": "BOD",
-   "strength": 64
-  },
-  {
-   "name": "Ajax",
-   "short": "AJA",
-   "strength": 70
-  },
   {
    "name": "Paris SG",
    "short": "PAR",
    "strength": 88
   },
   {
-   "name": "Club Brugge",
-   "short": "CLU",
-   "strength": 70
-  },
-  {
-   "name": "Monaco",
-   "short": "MON",
-   "strength": 73
-  },
-  {
-   "name": "FC Copenhagen",
-   "short": "FCC",
-   "strength": 64
-  },
-  {
-   "name": "Galatasaray",
-   "short": "GAL",
-   "strength": 72
+   "name": "FC Porto",
+   "short": "POR",
+   "strength": 75
   },
   {
    "name": "Sporting CP",
@@ -915,9 +850,79 @@
    "strength": 75
   },
   {
-   "name": "Kairat Almaty",
-   "short": "KAI",
-   "strength": 58
+   "name": "Lille OSC",
+   "short": "LIL",
+   "strength": 74
+  },
+  {
+   "name": "PSV Eindhoven",
+   "short": "PSV",
+   "strength": 74
+  },
+  {
+   "name": "Feyenoord",
+   "short": "FEY",
+   "strength": 73
+  },
+  {
+   "name": "Fenerbahçe",
+   "short": "FEN",
+   "strength": 72
+  },
+  {
+   "name": "Galatasaray",
+   "short": "GAL",
+   "strength": 72
+  },
+  {
+   "name": "RC Lens",
+   "short": "LEN",
+   "strength": 72
+  },
+  {
+   "name": "Club Brugge",
+   "short": "CLU",
+   "strength": 70
+  },
+  {
+   "name": "Shakhtar Donetsk",
+   "short": "SHK",
+   "strength": 69
+  },
+  {
+   "name": "AEK Athen",
+   "short": "AEK",
+   "strength": 67
+  },
+  {
+   "name": "Bodø/Glimt",
+   "short": "BOD",
+   "strength": 64
+  },
+  {
+   "name": "LASK",
+   "short": "LAS",
+   "strength": 64
+  },
+  {
+   "name": "Slavia Prague",
+   "short": "SLA",
+   "strength": 64
+  },
+  {
+   "name": "Slovan Bratislava",
+   "short": "SLB",
+   "strength": 63
+  },
+  {
+   "name": "Viking FK",
+   "short": "VIK",
+   "strength": 62
+  },
+  {
+   "name": "Sabah Baku",
+   "short": "SAB",
+   "strength": 59
   }
  ]
 }

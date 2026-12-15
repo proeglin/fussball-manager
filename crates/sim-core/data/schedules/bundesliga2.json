@@ -1,1 +1,1707 @@
-{"league_id":"bundesliga2","season":"2025/26","source":"TheSportsDB v2 schedule/league/<idLeague>/2025-2026","matchdays":[{"matchday":1,"matches":[{"home":"FC Schalke 04","away":"Hertha BSC","date":"2025-08-01"},{"home":"SC Paderborn 07","away":"Holstein Kiel","date":"2025-08-02"},{"home":"SV Darmstadt 98","away":"VfL Bochum","date":"2025-08-02"},{"home":"SV Elversberg","away":"1. FC Nürnberg","date":"2025-08-02"},{"home":"Karlsruher SC","away":"Preußen Münster","date":"2025-08-02"},{"home":"Arminia Bielefeld","away":"Fortuna Düsseldorf","date":"2025-08-02"},{"home":"SpVgg Greuther Fürth","away":"Dynamo Dresden","date":"2025-08-03"},{"home":"Hannover 96","away":"1. FC Kaiserslautern","date":"2025-08-03"},{"home":"1. FC Magdeburg","away":"Eintracht Braunschweig","date":"2025-08-03"}]},{"matchday":2,"matches":[{"home":"1. FC Nürnberg","away":"SV Darmstadt 98","date":"2025-08-08"},{"home":"Preußen Münster","away":"SC Paderborn 07","date":"2025-08-08"},{"home":"Eintracht Braunschweig","away":"SpVgg Greuther Fürth","date":"2025-08-09"},{"home":"Fortuna Düsseldorf","away":"Hannover 96","date":"2025-08-09"},{"home":"Dynamo Dresden","away":"1. FC Magdeburg","date":"2025-08-09"},{"home":"1. FC Kaiserslautern","away":"FC Schalke 04","date":"2025-08-09"},{"home":"VfL Bochum","away":"SV Elversberg","date":"2025-08-10"},{"home":"Hertha BSC","away":"Karlsruher SC","date":"2025-08-10"},{"home":"Holstein Kiel","away":"Arminia Bielefeld","date":"2025-08-10"}]},{"matchday":3,"matches":[{"home":"SV Elversberg","away":"1. FC Kaiserslautern","date":"2025-08-22"},{"home":"Preußen Münster","away":"1. FC Nürnberg","date":"2025-08-22"},{"home":"Hannover 96","away":"1. FC Magdeburg","date":"2025-08-23"},{"home":"Karlsruher SC","away":"Eintracht Braunschweig","date":"2025-08-23"},{"home":"SC Paderborn 07","away":"Fortuna Düsseldorf","date":"2025-08-23"},{"home":"FC Schalke 04","away":"VfL Bochum","date":"2025-08-23"},{"home":"Arminia Bielefeld","away":"Dynamo Dresden","date":"2025-08-24"},{"home":"SV Darmstadt 98","away":"Hertha BSC","date":"2025-08-24"},{"home":"SpVgg Greuther Fürth","away":"Holstein Kiel","date":"2025-08-24"}]},{"matchday":4,"matches":[{"home":"Hertha BSC","away":"SV Elversberg","date":"2025-08-29"},{"home":"1. FC Nürnberg","away":"SC Paderborn 07","date":"2025-08-29"},{"home":"VfL Bochum","away":"Preußen Münster","date":"2025-08-30"},{"home":"Eintracht Braunschweig","away":"Arminia Bielefeld","date":"2025-08-30"},{"home":"Holstein Kiel","away":"Hannover 96","date":"2025-08-30"},{"home":"Fortuna Düsseldorf","away":"Karlsruher SC","date":"2025-08-30"},{"home":"1. FC Kaiserslautern","away":"SV Darmstadt 98","date":"2025-08-31"},{"home":"1. FC Magdeburg","away":"SpVgg Greuther Fürth","date":"2025-08-31"},{"home":"Dynamo Dresden","away":"FC Schalke 04","date":"2025-08-31"}]},{"matchday":5,"matches":[{"home":"Arminia Bielefeld","away":"1. FC Magdeburg","date":"2025-09-12"},{"home":"SC Paderborn 07","away":"VfL Bochum","date":"2025-09-12"},{"home":"SV Darmstadt 98","away":"Eintracht Braunschweig","date":"2025-09-13"},{"home":"Karlsruher SC","away":"1. FC Nürnberg","date":"2025-09-13"},{"home":"FC Schalke 04","away":"Holstein Kiel","date":"2025-09-13"},{"home":"Hannover 96","away":"Hertha BSC","date":"2025-09-13"},{"home":"SV Elversberg","away":"Dynamo Dresden","date":"2025-09-14"},{"home":"SpVgg Greuther Fürth","away":"1. FC Kaiserslautern","date":"2025-09-14"},{"home":"Preußen Münster","away":"Fortuna Düsseldorf","date":"2025-09-14"}]},{"matchday":6,"matches":[{"home":"Arminia Bielefeld","away":"SpVgg Greuther Fürth","date":"2025-09-19"},{"home":"1. FC Kaiserslautern","away":"Preußen Münster","date":"2025-09-19"},{"home":"Eintracht Braunschweig","away":"SV Elversberg","date":"2025-09-20"},{"home":"Hertha BSC","away":"SC Paderborn 07","date":"2025-09-20"},{"home":"1. FC Magdeburg","away":"FC Schalke 04","date":"2025-09-20"},{"home":"1. FC Nürnberg","away":"VfL Bochum","date":"2025-09-20"},{"home":"Fortuna Düsseldorf","away":"SV Darmstadt 98","date":"2025-09-21"},{"home":"Dynamo Dresden","away":"Hannover 96","date":"2025-09-21"},{"home":"Holstein Kiel","away":"Karlsruher SC","date":"2025-09-21"}]},{"matchday":7,"matches":[{"home":"SV Darmstadt 98","away":"Dynamo Dresden","date":"2025-09-26"},{"home":"FC Schalke 04","away":"SpVgg Greuther Fürth","date":"2025-09-26"},{"home":"SV Elversberg","away":"Holstein Kiel","date":"2025-09-27"},{"home":"Karlsruher SC","away":"1. FC Magdeburg","date":"2025-09-27"},{"home":"SC Paderborn 07","away":"1. FC Kaiserslautern","date":"2025-09-27"},{"home":"VfL Bochum","away":"Fortuna Düsseldorf","date":"2025-09-27"},{"home":"Hannover 96","away":"Arminia Bielefeld","date":"2025-09-28"},{"home":"1. FC Nürnberg","away":"Hertha BSC","date":"2025-09-28"},{"home":"Preußen Münster","away":"Eintracht Braunschweig","date":"2025-09-28"}]},{"matchday":8,"matches":[{"home":"Eintracht Braunschweig","away":"SC Paderborn 07","date":"2025-10-03"},{"home":"Fortuna Düsseldorf","away":"1. FC Nürnberg","date":"2025-10-03"},{"home":"Hertha BSC","away":"Preußen Münster","date":"2025-10-04"},{"home":"Holstein Kiel","away":"SV Darmstadt 98","date":"2025-10-04"},{"home":"1. FC Kaiserslautern","away":"VfL Bochum","date":"2025-10-04"},{"home":"Dynamo Dresden","away":"Karlsruher SC","date":"2025-10-04"},{"home":"Arminia Bielefeld","away":"FC Schalke 04","date":"2025-10-05"},{"home":"SpVgg Greuther Fürth","away":"Hannover 96","date":"2025-10-05"},{"home":"1. FC Magdeburg","away":"SV Elversberg","date":"2025-10-05"}]},{"matchday":9,"matches":[{"home":"Fortuna Düsseldorf","away":"Eintracht Braunschweig","date":"2025-10-17"},{"home":"Hannover 96","away":"FC Schalke 04","date":"2025-10-17"},{"home":"Karlsruher SC","away":"1. FC Kaiserslautern","date":"2025-10-18"},{"home":"SC Paderborn 07","away":"Arminia Bielefeld","date":"2025-10-18"},{"home":"Preußen Münster","away":"Dynamo Dresden","date":"2025-10-18"},{"home":"VfL Bochum","away":"Hertha BSC","date":"2025-10-18"},{"home":"SV Darmstadt 98","away":"1. FC Magdeburg","date":"2025-10-19"},{"home":"SV Elversberg","away":"SpVgg Greuther Fürth","date":"2025-10-19"},{"home":"1. FC Nürnberg","away":"Holstein Kiel","date":"2025-10-19"}]},{"matchday":10,"matches":[{"home":"SpVgg Greuther Fürth","away":"Karlsruher SC","date":"2025-10-24"},{"home":"FC Schalke 04","away":"SV Darmstadt 98","date":"2025-10-24"},{"home":"Arminia Bielefeld","away":"SV Elversberg","date":"2025-10-25"},{"home":"Holstein Kiel","away":"VfL Bochum","date":"2025-10-25"},{"home":"Dynamo Dresden","away":"SC Paderborn 07","date":"2025-10-25"},{"home":"Hertha BSC","away":"Fortuna Düsseldorf","date":"2025-10-25"},{"home":"Eintracht Braunschweig","away":"Hannover 96","date":"2025-10-26"},{"home":"1. FC Kaiserslautern","away":"1. FC Nürnberg","date":"2025-10-26"},{"home":"1. FC Magdeburg","away":"Preußen Münster","date":"2025-10-26"}]},{"matchday":11,"matches":[{"home":"SV Elversberg","away":"Hannover 96","date":"2025-10-31"},{"home":"Preußen Münster","away":"Holstein Kiel","date":"2025-10-31"},{"home":"Hertha BSC","away":"Dynamo Dresden","date":"2025-11-01"},{"home":"Karlsruher SC","away":"FC Schalke 04","date":"2025-11-01"},{"home":"1. FC Nürnberg","away":"Eintracht Braunschweig","date":"2025-11-01"},{"home":"SV Darmstadt 98","away":"Arminia Bielefeld","date":"2025-11-01"},{"home":"VfL Bochum","away":"1. FC Magdeburg","date":"2025-11-02"},{"home":"Fortuna Düsseldorf","away":"1. FC Kaiserslautern","date":"2025-11-02"},{"home":"SC Paderborn 07","away":"SpVgg Greuther Fürth","date":"2025-11-02"}]},{"matchday":12,"matches":[{"home":"SpVgg Greuther Fürth","away":"Preußen Münster","date":"2025-11-07"},{"home":"Dynamo Dresden","away":"1. FC Nürnberg","date":"2025-11-07"},{"home":"Arminia Bielefeld","away":"Karlsruher SC","date":"2025-11-08"},{"home":"Hannover 96","away":"SV Darmstadt 98","date":"2025-11-08"},{"home":"FC Schalke 04","away":"SV Elversberg","date":"2025-11-08"},{"home":"1. FC Kaiserslautern","away":"Hertha BSC","date":"2025-11-08"},{"home":"Eintracht Braunschweig","away":"VfL Bochum","date":"2025-11-09"},{"home":"Holstein Kiel","away":"Fortuna Düsseldorf","date":"2025-11-09"},{"home":"1. FC Magdeburg","away":"SC Paderborn 07","date":"2025-11-09"}]},{"matchday":13,"matches":[{"home":"VfL Bochum","away":"Dynamo Dresden","date":"2025-11-21"},{"home":"Hertha BSC","away":"Eintracht Braunschweig","date":"2025-11-21"},{"home":"Fortuna Düsseldorf","away":"1. FC Magdeburg","date":"2025-11-22"},{"home":"SC Paderborn 07","away":"Hannover 96","date":"2025-11-22"},{"home":"Preußen Münster","away":"FC Schalke 04","date":"2025-11-22"},{"home":"SV Darmstadt 98","away":"SpVgg Greuther Fürth","date":"2025-11-22"},{"home":"1. FC Kaiserslautern","away":"Holstein Kiel","date":"2025-11-23"},{"home":"Karlsruher SC","away":"SV Elversberg","date":"2025-11-23"},{"home":"1. FC Nürnberg","away":"Arminia Bielefeld","date":"2025-11-23"}]},{"matchday":14,"matches":[{"home":"Hannover 96","away":"Karlsruher SC","date":"2025-11-28"},{"home":"FC Schalke 04","away":"SC Paderborn 07","date":"2025-11-28"},{"home":"Eintracht Braunschweig","away":"1. FC Kaiserslautern","date":"2025-11-29"},{"home":"SpVgg Greuther Fürth","away":"VfL Bochum","date":"2025-11-29"},{"home":"Holstein Kiel","away":"Hertha BSC","date":"2025-11-29"},{"home":"1. FC Magdeburg","away":"1. FC Nürnberg","date":"2025-11-29"},{"home":"Arminia Bielefeld","away":"Preußen Münster","date":"2025-11-30"},{"home":"SV Elversberg","away":"SV Darmstadt 98","date":"2025-11-30"},{"home":"Dynamo Dresden","away":"Fortuna Düsseldorf","date":"2025-11-30"}]},{"matchday":15,"matches":[{"home":"Fortuna Düsseldorf","away":"FC Schalke 04","date":"2025-12-05"},{"home":"Preußen Münster","away":"Hannover 96","date":"2025-12-05"},{"home":"VfL Bochum","away":"Arminia Bielefeld","date":"2025-12-06"},{"home":"1. FC Kaiserslautern","away":"Dynamo Dresden","date":"2025-12-06"},{"home":"SC Paderborn 07","away":"SV Elversberg","date":"2025-12-06"},{"home":"SV Darmstadt 98","away":"Karlsruher SC","date":"2025-12-06"},{"home":"Eintracht Braunschweig","away":"Holstein Kiel","date":"2025-12-07"},{"home":"Hertha BSC","away":"1. FC Magdeburg","date":"2025-12-07"},{"home":"1. FC Nürnberg","away":"SpVgg Greuther Fürth","date":"2025-12-07"}]},{"matchday":16,"matches":[{"home":"SpVgg Greuther Fürth","away":"Hertha BSC","date":"2025-12-12"},{"home":"Dynamo Dresden","away":"Eintracht Braunschweig","date":"2025-12-12"},{"home":"Arminia Bielefeld","away":"1. FC Kaiserslautern","date":"2025-12-13"},{"home":"Karlsruher SC","away":"SC Paderborn 07","date":"2025-12-13"},{"home":"1. FC Magdeburg","away":"Holstein Kiel","date":"2025-12-13"},{"home":"Hannover 96","away":"VfL Bochum","date":"2025-12-13"},{"home":"SV Darmstadt 98","away":"Preußen Münster","date":"2025-12-14"},{"home":"SV Elversberg","away":"Fortuna Düsseldorf","date":"2025-12-14"},{"home":"FC Schalke 04","away":"1. FC Nürnberg","date":"2025-12-14"}]},{"matchday":17,"matches":[{"home":"Hertha BSC","away":"Arminia Bielefeld","date":"2025-12-19"},{"home":"SC Paderborn 07","away":"SV Darmstadt 98","date":"2025-12-19"},{"home":"VfL Bochum","away":"Karlsruher SC","date":"2025-12-20"},{"home":"Fortuna Düsseldorf","away":"SpVgg Greuther Fürth","date":"2025-12-20"},{"home":"1. FC Kaiserslautern","away":"1. FC Magdeburg","date":"2025-12-20"},{"home":"Holstein Kiel","away":"Dynamo Dresden","date":"2025-12-20"},{"home":"Eintracht Braunschweig","away":"FC Schalke 04","date":"2025-12-21"},{"home":"1. FC Nürnberg","away":"Hannover 96","date":"2025-12-21"},{"home":"Preußen Münster","away":"SV Elversberg","date":"2025-12-21"}]},{"matchday":18,"matches":[{"home":"Eintracht Braunschweig","away":"1. FC Magdeburg","date":"2026-01-16"},{"home":"Fortuna Düsseldorf","away":"Arminia Bielefeld","date":"2026-01-16"},{"home":"1. FC Nürnberg","away":"SV Elversberg","date":"2026-01-17"},{"home":"Preußen Münster","away":"Karlsruher SC","date":"2026-01-17"},{"home":"Dynamo Dresden","away":"SpVgg Greuther Fürth","date":"2026-01-17"},{"home":"Hertha BSC","away":"FC Schalke 04","date":"2026-01-17"},{"home":"VfL Bochum","away":"SV Darmstadt 98","date":"2026-01-18"},{"home":"Holstein Kiel","away":"SC Paderborn 07","date":"2026-01-18"},{"home":"1. FC Kaiserslautern","away":"Hannover 96","date":"2026-01-18"}]},{"matchday":19,"matches":[{"home":"Arminia Bielefeld","away":"Holstein Kiel","date":"2026-01-23"},{"home":"SV Darmstadt 98","away":"1. FC Nürnberg","date":"2026-01-23"},{"home":"SpVgg Greuther Fürth","away":"Eintracht Braunschweig","date":"2026-01-24"},{"home":"Hannover 96","away":"Fortuna Düsseldorf","date":"2026-01-24"},{"home":"Karlsruher SC","away":"Hertha BSC","date":"2026-01-24"},{"home":"1. FC Magdeburg","away":"Dynamo Dresden","date":"2026-01-24"},{"home":"SV Elversberg","away":"VfL Bochum","date":"2026-01-25"},{"home":"SC Paderborn 07","away":"Preußen Münster","date":"2026-01-25"},{"home":"FC Schalke 04","away":"1. FC Kaiserslautern","date":"2026-01-25"}]},{"matchday":20,"matches":[{"home":"1. FC Magdeburg","away":"Hannover 96","date":"2026-01-30"},{"home":"1. FC Nürnberg","away":"Preußen Münster","date":"2026-01-30"},{"home":"VfL Bochum","away":"FC Schalke 04","date":"2026-01-31"},{"home":"Eintracht Braunschweig","away":"Karlsruher SC","date":"2026-01-31"},{"home":"Holstein Kiel","away":"SpVgg Greuther Fürth","date":"2026-01-31"},{"home":"1. FC Kaiserslautern","away":"SV Elversberg","date":"2026-01-31"},{"home":"Fortuna Düsseldorf","away":"SC Paderborn 07","date":"2026-02-01"},{"home":"Hertha BSC","away":"SV Darmstadt 98","date":"2026-02-01"},{"home":"Dynamo Dresden","away":"Arminia Bielefeld","date":"2026-02-01"}]},{"matchday":21,"matches":[{"home":"SpVgg Greuther Fürth","away":"1. FC Magdeburg","date":"2026-02-06"},{"home":"Preußen Münster","away":"VfL Bochum","date":"2026-02-06"},{"home":"SV Elversberg","away":"Hertha BSC","date":"2026-02-07"},{"home":"SC Paderborn 07","away":"1. FC Nürnberg","date":"2026-02-07"},{"home":"FC Schalke 04","away":"Dynamo Dresden","date":"2026-02-07"},{"home":"SV Darmstadt 98","away":"1. FC Kaiserslautern","date":"2026-02-07"},{"home":"Arminia Bielefeld","away":"Eintracht Braunschweig","date":"2026-02-08"},{"home":"Hannover 96","away":"Holstein Kiel","date":"2026-02-08"},{"home":"Karlsruher SC","away":"Fortuna Düsseldorf","date":"2026-02-08"}]},{"matchday":22,"matches":[{"home":"Fortuna Düsseldorf","away":"Preußen Münster","date":"2026-02-13"},{"home":"1. FC Nürnberg","away":"Karlsruher SC","date":"2026-02-13"},{"home":"Eintracht Braunschweig","away":"SV Darmstadt 98","date":"2026-02-14"},{"home":"Hertha BSC","away":"Hannover 96","date":"2026-02-14"},{"home":"1. FC Kaiserslautern","away":"SpVgg Greuther Fürth","date":"2026-02-14"},{"home":"Dynamo Dresden","away":"SV Elversberg","date":"2026-02-14"},{"home":"VfL Bochum","away":"SC Paderborn 07","date":"2026-02-15"},{"home":"Holstein Kiel","away":"FC Schalke 04","date":"2026-02-15"},{"home":"1. FC Magdeburg","away":"Arminia Bielefeld","date":"2026-02-15"}]},{"matchday":23,"matches":[{"home":"VfL Bochum","away":"1. FC Nürnberg","date":"2026-02-20"},{"home":"SpVgg Greuther Fürth","away":"Arminia Bielefeld","date":"2026-02-20"},{"home":"SV Darmstadt 98","away":"Fortuna Düsseldorf","date":"2026-02-21"},{"home":"SV Elversberg","away":"Eintracht Braunschweig","date":"2026-02-21"},{"home":"Karlsruher SC","away":"Holstein Kiel","date":"2026-02-21"},{"home":"FC Schalke 04","away":"1. FC Magdeburg","date":"2026-02-21"},{"home":"Hannover 96","away":"Dynamo Dresden","date":"2026-02-22"},{"home":"SC Paderborn 07","away":"Hertha BSC","date":"2026-02-22"},{"home":"Preußen Münster","away":"1. FC Kaiserslautern","date":"2026-02-22"}]},{"matchday":24,"matches":[{"home":"Fortuna Düsseldorf","away":"VfL Bochum","date":"2026-02-27"},{"home":"Dynamo Dresden","away":"SV Darmstadt 98","date":"2026-02-27"},{"home":"Arminia Bielefeld","away":"Hannover 96","date":"2026-02-28"},{"home":"Holstein Kiel","away":"SV Elversberg","date":"2026-02-28"},{"home":"1. FC Kaiserslautern","away":"SC Paderborn 07","date":"2026-02-28"},{"home":"SpVgg Greuther Fürth","away":"FC Schalke 04","date":"2026-02-28"},{"home":"Eintracht Braunschweig","away":"Preußen Münster","date":"2026-03-01"},{"home":"Hertha BSC","away":"1. FC Nürnberg","date":"2026-03-01"},{"home":"1. FC Magdeburg","away":"Karlsruher SC","date":"2026-03-01"}]},{"matchday":25,"matches":[{"home":"SV Elversberg","away":"1. FC Magdeburg","date":"2026-03-06"},{"home":"FC Schalke 04","away":"Arminia Bielefeld","date":"2026-03-06"},{"home":"SV Darmstadt 98","away":"Holstein Kiel","date":"2026-03-07"},{"home":"1. FC Nürnberg","away":"Fortuna Düsseldorf","date":"2026-03-07"},{"home":"SC Paderborn 07","away":"Eintracht Braunschweig","date":"2026-03-07"},{"home":"VfL Bochum","away":"1. FC Kaiserslautern","date":"2026-03-07"},{"home":"Hannover 96","away":"SpVgg Greuther Fürth","date":"2026-03-08"},{"home":"Karlsruher SC","away":"Dynamo Dresden","date":"2026-03-08"},{"home":"Preußen Münster","away":"Hertha BSC","date":"2026-03-08"}]},{"matchday":26,"matches":[{"home":"SpVgg Greuther Fürth","away":"SV Elversberg","date":"2026-03-13"},{"home":"1. FC Magdeburg","away":"SV Darmstadt 98","date":"2026-03-13"},{"home":"Arminia Bielefeld","away":"SC Paderborn 07","date":"2026-03-14"},{"home":"Eintracht Braunschweig","away":"Fortuna Düsseldorf","date":"2026-03-14"},{"home":"Holstein Kiel","away":"1. FC Nürnberg","date":"2026-03-14"},{"home":"Hertha BSC","away":"VfL Bochum","date":"2026-03-14"},{"home":"1. FC Kaiserslautern","away":"Karlsruher SC","date":"2026-03-15"},{"home":"FC Schalke 04","away":"Hannover 96","date":"2026-03-15"},{"home":"Dynamo Dresden","away":"Preußen Münster","date":"2026-03-15"}]},{"matchday":27,"matches":[{"home":"Hannover 96","away":"Eintracht Braunschweig","date":"2026-03-20"},{"home":"Karlsruher SC","away":"SpVgg Greuther Fürth","date":"2026-03-20"},{"home":"SV Elversberg","away":"Arminia Bielefeld","date":"2026-03-21"},{"home":"1. FC Nürnberg","away":"1. FC Kaiserslautern","date":"2026-03-21"},{"home":"SC Paderborn 07","away":"Dynamo Dresden","date":"2026-03-21"},{"home":"SV Darmstadt 98","away":"FC Schalke 04","date":"2026-03-21"},{"home":"VfL Bochum","away":"Holstein Kiel","date":"2026-03-22"},{"home":"Fortuna Düsseldorf","away":"Hertha BSC","date":"2026-03-22"},{"home":"Preußen Münster","away":"1. FC Magdeburg","date":"2026-03-22"}]},{"matchday":28,"matches":[{"home":"Arminia Bielefeld","away":"SV Darmstadt 98","date":"2026-04-04"},{"home":"1. FC Kaiserslautern","away":"Fortuna Düsseldorf","date":"2026-04-04"},{"home":"1. FC Magdeburg","away":"VfL Bochum","date":"2026-04-04"},{"home":"Dynamo Dresden","away":"Hertha BSC","date":"2026-04-04"},{"home":"Eintracht Braunschweig","away":"1. FC Nürnberg","date":"2026-04-05"},{"home":"SpVgg Greuther Fürth","away":"SC Paderborn 07","date":"2026-04-05"},{"home":"Hannover 96","away":"SV Elversberg","date":"2026-04-05"},{"home":"Holstein Kiel","away":"Preußen Münster","date":"2026-04-05"},{"home":"FC Schalke 04","away":"Karlsruher SC","date":"2026-04-05"}]},{"matchday":29,"matches":[{"home":"Fortuna Düsseldorf","away":"Holstein Kiel","date":"2026-04-10"},{"home":"Karlsruher SC","away":"Arminia Bielefeld","date":"2026-04-10"},{"home":"Hertha BSC","away":"1. FC Kaiserslautern","date":"2026-04-11"},{"home":"1. FC Nürnberg","away":"Dynamo Dresden","date":"2026-04-11"},{"home":"Preußen Münster","away":"SpVgg Greuther Fürth","date":"2026-04-11"},{"home":"SV Darmstadt 98","away":"Hannover 96","date":"2026-04-11"},{"home":"VfL Bochum","away":"Eintracht Braunschweig","date":"2026-04-12"},{"home":"SV Elversberg","away":"FC Schalke 04","date":"2026-04-12"},{"home":"SC Paderborn 07","away":"1. FC Magdeburg","date":"2026-04-12"}]},{"matchday":30,"matches":[{"home":"SV Elversberg","away":"Karlsruher SC","date":"2026-04-17"},{"home":"Holstein Kiel","away":"1. FC Kaiserslautern","date":"2026-04-17"},{"home":"Arminia Bielefeld","away":"1. FC Nürnberg","date":"2026-04-18"},{"home":"1. FC Magdeburg","away":"Fortuna Düsseldorf","date":"2026-04-18"},{"home":"Dynamo Dresden","away":"VfL Bochum","date":"2026-04-18"},{"home":"Hannover 96","away":"SC Paderborn 07","date":"2026-04-18"},{"home":"Eintracht Braunschweig","away":"Hertha BSC","date":"2026-04-19"},{"home":"SpVgg Greuther Fürth","away":"SV Darmstadt 98","date":"2026-04-19"},{"home":"FC Schalke 04","away":"Preußen Münster","date":"2026-04-19"}]},{"matchday":31,"matches":[{"home":"Fortuna Düsseldorf","away":"Dynamo Dresden","date":"2026-04-24"},{"home":"1. FC Kaiserslautern","away":"Eintracht Braunschweig","date":"2026-04-24"},{"home":"Hertha BSC","away":"Holstein Kiel","date":"2026-04-25"},{"home":"Karlsruher SC","away":"Hannover 96","date":"2026-04-25"},{"home":"Preußen Münster","away":"Arminia Bielefeld","date":"2026-04-25"},{"home":"SV Darmstadt 98","away":"SV Elversberg","date":"2026-04-25"},{"home":"VfL Bochum","away":"SpVgg Greuther Fürth","date":"2026-04-26"},{"home":"1. FC Nürnberg","away":"1. FC Magdeburg","date":"2026-04-26"},{"home":"SC Paderborn 07","away":"FC Schalke 04","date":"2026-04-26"}]},{"matchday":32,"matches":[{"home":"Arminia Bielefeld","away":"VfL Bochum","date":"2026-05-02"},{"home":"Holstein Kiel","away":"Eintracht Braunschweig","date":"2026-05-02"},{"home":"Dynamo Dresden","away":"1. FC Kaiserslautern","date":"2026-05-02"},{"home":"FC Schalke 04","away":"Fortuna Düsseldorf","date":"2026-05-02"},{"home":"SV Elversberg","away":"SC Paderborn 07","date":"2026-05-03"},{"home":"SpVgg Greuther Fürth","away":"1. FC Nürnberg","date":"2026-05-03"},{"home":"Hannover 96","away":"Preußen Münster","date":"2026-05-03"},{"home":"Karlsruher SC","away":"SV Darmstadt 98","date":"2026-05-03"},{"home":"1. FC Magdeburg","away":"Hertha BSC","date":"2026-05-03"}]},{"matchday":33,"matches":[{"home":"1. FC Kaiserslautern","away":"Arminia Bielefeld","date":"2026-05-08"},{"home":"SC Paderborn 07","away":"Karlsruher SC","date":"2026-05-08"},{"home":"VfL Bochum","away":"Hannover 96","date":"2026-05-09"},{"home":"Eintracht Braunschweig","away":"Dynamo Dresden","date":"2026-05-09"},{"home":"Holstein Kiel","away":"1. FC Magdeburg","date":"2026-05-09"},{"home":"1. FC Nürnberg","away":"FC Schalke 04","date":"2026-05-09"},{"home":"Fortuna Düsseldorf","away":"SV Elversberg","date":"2026-05-10"},{"home":"Hertha BSC","away":"SpVgg Greuther Fürth","date":"2026-05-10"},{"home":"Preußen Münster","away":"SV Darmstadt 98","date":"2026-05-10"}]},{"matchday":34,"matches":[{"home":"Arminia Bielefeld","away":"Hertha BSC","date":"2026-05-17"},{"home":"SV Darmstadt 98","away":"SC Paderborn 07","date":"2026-05-17"},{"home":"SV Elversberg","away":"Preußen Münster","date":"2026-05-17"},{"home":"SpVgg Greuther Fürth","away":"Fortuna Düsseldorf","date":"2026-05-17"},{"home":"Hannover 96","away":"1. FC Nürnberg","date":"2026-05-17"},{"home":"Karlsruher SC","away":"VfL Bochum","date":"2026-05-17"},{"home":"1. FC Magdeburg","away":"1. FC Kaiserslautern","date":"2026-05-17"},{"home":"FC Schalke 04","away":"Eintracht Braunschweig","date":"2026-05-17"},{"home":"Dynamo Dresden","away":"Holstein Kiel","date":"2026-05-17"}]}]}
+{
+ "league_id": "bundesliga2",
+ "season": "2026/27",
+ "source": "TheSportsDB v2 schedule/league/4399/2026-2027",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "VfL Bochum",
+     "away": "Hertha BSC",
+     "date": "2026-08-07"
+    },
+    {
+     "home": "1. FC Heidenheim",
+     "away": "VfL Osnabrück",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "Eintracht Braunschweig",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "Arminia Bielefeld",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "Holstein Kiel",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "1. FC Kaiserslautern",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "Dynamo Dresden",
+     "date": "2026-08-09"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "Hannover 96",
+     "date": "2026-08-09"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2026-08-09"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "VfL Bochum",
+     "date": "2026-08-14"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "FC St. Pauli",
+     "date": "2026-08-14"
+    },
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "Karlsruher SC",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "1. FC Heidenheim",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "1. FC Nürnberg",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "1. FC Magdeburg",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "FC Energie Cottbus",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "SV Darmstadt 98",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "VfL Wolfsburg",
+     "date": "2026-08-16"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "Hertha BSC",
+     "date": "2026-08-28"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "VfL Osnabrück",
+     "date": "2026-08-28"
+    },
+    {
+     "home": "1. FC Heidenheim",
+     "away": "Dynamo Dresden",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "Arminia Bielefeld",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "VfL Wolfsburg",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "Holstein Kiel",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "1. FC Kaiserslautern",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "Hannover 96",
+     "date": "2026-08-30"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Arminia Bielefeld",
+     "away": "FC St. Pauli",
+     "date": "2026-09-04"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "Karlsruher SC",
+     "date": "2026-09-04"
+    },
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "SV Darmstadt 98",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "VfL Bochum",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "1. FC Nürnberg",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "FC Energie Cottbus",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "1. FC Magdeburg",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "1. FC Heidenheim",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "Eintracht Braunschweig",
+     "date": "2026-09-06"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "1. FC Nürnberg",
+     "away": "Hannover 96",
+     "date": "2026-09-11"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "Arminia Bielefeld",
+     "date": "2026-09-11"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "1. FC Kaiserslautern",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "Dynamo Dresden",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "VfL Wolfsburg",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "1. FC Heidenheim",
+     "away": "Holstein Kiel",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "FC Energie Cottbus",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "Hertha BSC",
+     "date": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "1. FC Magdeburg",
+     "date": "2026-09-18"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "SV Darmstadt 98",
+     "date": "2026-09-18"
+    },
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "Eintracht Braunschweig",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "Hertha BSC",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "VfL Osnabrück",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "1. FC Nürnberg",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "1. FC Heidenheim",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "FC St. Pauli",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "VfL Bochum",
+     "date": "2026-09-20"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "1. FC Kaiserslautern",
+     "date": "2026-10-09"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "Holstein Kiel",
+     "date": "2026-10-09"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "Hannover 96",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "VfL Wolfsburg",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "FC Energie Cottbus",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "Dynamo Dresden",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "Karlsruher SC",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "Arminia Bielefeld",
+     "date": "2026-10-11"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "FC Energie Cottbus",
+     "away": "1. FC Nürnberg",
+     "date": "2026-10-16"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "Hertha BSC",
+     "date": "2026-10-16"
+    },
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "VfL Bochum",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "FC St. Pauli",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "Eintracht Braunschweig",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "1. FC Heidenheim",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "VfL Osnabrück",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "1. FC Magdeburg",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "SV Darmstadt 98",
+     "date": "2026-10-18"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "SV Darmstadt 98",
+     "away": "FC St. Pauli",
+     "date": "2026-10-23"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "VfL Wolfsburg",
+     "date": "2026-10-23"
+    },
+    {
+     "home": "1. FC Heidenheim",
+     "away": "FC Energie Cottbus",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "Karlsruher SC",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "1. FC Kaiserslautern",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "Arminia Bielefeld",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "Hannover 96",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "Dynamo Dresden",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2026-10-25"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "Arminia Bielefeld",
+     "away": "Eintracht Braunschweig",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "VfL Bochum",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "Hertha BSC",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "1. FC Heidenheim",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "1. FC Magdeburg",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "VfL Osnabrück",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "1. FC Nürnberg",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "Dynamo Dresden",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "Holstein Kiel",
+     "date": "2026-11-01"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Dynamo Dresden",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2026-11-06"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "FC Energie Cottbus",
+     "date": "2026-11-06"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "SV Darmstadt 98",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "VfL Wolfsburg",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "Arminia Bielefeld",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "1. FC Kaiserslautern",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "1. FC Heidenheim",
+     "away": "Hannover 96",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "FC St. Pauli",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "Karlsruher SC",
+     "date": "2026-11-08"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Arminia Bielefeld",
+     "away": "1. FC Magdeburg",
+     "date": "2026-11-20"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "1. FC Heidenheim",
+     "date": "2026-11-20"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "Eintracht Braunschweig",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "VfL Bochum",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "Holstein Kiel",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "Dynamo Dresden",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "Hertha BSC",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "VfL Osnabrück",
+     "date": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "1. FC Nürnberg",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "SV Darmstadt 98",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "FC St. Pauli",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "Karlsruher SC",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "1. FC Kaiserslautern",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "Hannover 96",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "FC Energie Cottbus",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "VfL Wolfsburg",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "Arminia Bielefeld",
+     "date": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Arminia Bielefeld",
+     "away": "Dynamo Dresden",
+     "date": "2026-12-04"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "VfL Osnabrück",
+     "date": "2026-12-04"
+    },
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "VfL Bochum",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "Hertha BSC",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "Holstein Kiel",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "1. FC Heidenheim",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "Eintracht Braunschweig",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "1. FC Magdeburg",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "1. FC Magdeburg",
+     "away": "1. FC Nürnberg",
+     "date": "2026-12-11"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "1. FC Kaiserslautern",
+     "date": "2026-12-11"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "FC Energie Cottbus",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "Karlsruher SC",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "SV Darmstadt 98",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "Hannover 96",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "VfL Wolfsburg",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "1. FC Heidenheim",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "FC St. Pauli",
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "1. FC Nürnberg",
+     "away": "VfL Osnabrück",
+     "date": "2026-12-18"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "Holstein Kiel",
+     "date": "2026-12-18"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "Hertha BSC",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "Dynamo Dresden",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "1. FC Magdeburg",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "Arminia Bielefeld",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "1. FC Heidenheim",
+     "away": "Eintracht Braunschweig",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "1. FC Kaiserslautern",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Arminia Bielefeld",
+     "away": "Hannover 96",
+     "date": "2027-01-15"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "Karlsruher SC",
+     "date": "2027-01-15"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "1. FC Heidenheim",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "FC St. Pauli",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "1. FC Nürnberg",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "VfL Bochum",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "FC Energie Cottbus",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "VfL Wolfsburg",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "SV Darmstadt 98",
+     "date": "2027-01-17"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Dynamo Dresden",
+     "away": "1. FC Nürnberg",
+     "date": "2027-01-22"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "1. FC Magdeburg",
+     "date": "2027-01-22"
+    },
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "VfL Wolfsburg",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "FC Energie Cottbus",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "VfL Bochum",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "1. FC Heidenheim",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "Karlsruher SC",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "SV Darmstadt 98",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "FC St. Pauli",
+     "date": "2027-01-24"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "Hertha BSC",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "VfL Osnabrück",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "Arminia Bielefeld",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "Holstein Kiel",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "1. FC Kaiserslautern",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "Dynamo Dresden",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "Eintracht Braunschweig",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "Hannover 96",
+     "date": "2027-01-31"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "FC St. Pauli",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "1. FC Nürnberg",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "1. FC Heidenheim",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "SV Darmstadt 98",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "Eintracht Braunschweig",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "1. FC Magdeburg",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "FC Energie Cottbus",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "VfL Bochum",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "Karlsruher SC",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "Hertha BSC",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "Holstein Kiel",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "VfL Osnabrück",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "VfL Wolfsburg",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "Arminia Bielefeld",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "Hannover 96",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "1. FC Kaiserslautern",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "Dynamo Dresden",
+     "date": "2027-02-14"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "1. FC Magdeburg",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "SV Darmstadt 98",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "Eintracht Braunschweig",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "Karlsruher SC",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "1. FC Nürnberg",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "VfL Osnabrück",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "1. FC Heidenheim",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "VfL Bochum",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "FC St. Pauli",
+     "date": "2027-02-21"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "Arminia Bielefeld",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "Karlsruher SC",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "1. FC Kaiserslautern",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "FC Energie Cottbus",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "Dynamo Dresden",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "VfL Wolfsburg",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "Hannover 96",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "Holstein Kiel",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "1. FC Heidenheim",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "VfL Bochum",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "VfL Osnabrück",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "SV Darmstadt 98",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "1. FC Magdeburg",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "Eintracht Braunschweig",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "FC St. Pauli",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "Hertha BSC",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "1. FC Nürnberg",
+     "date": "2027-03-02"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "VfL Wolfsburg",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "Dynamo Dresden",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "FC Energie Cottbus",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "Hannover 96",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "Holstein Kiel",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "Karlsruher SC",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "1. FC Kaiserslautern",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "Arminia Bielefeld",
+     "date": "2027-03-07"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "1. FC Nürnberg",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "Hertha BSC",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "Holstein Kiel",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "1. FC Heidenheim",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "SV Darmstadt 98",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "Eintracht Braunschweig",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "1. FC Magdeburg",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "VfL Osnabrück",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "VfL Bochum",
+     "date": "2027-03-14"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "Karlsruher SC",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "SV Darmstadt 98",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "FC St. Pauli",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "Hannover 96",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "Arminia Bielefeld",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "1. FC Kaiserslautern",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "FC Energie Cottbus",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "VfL Wolfsburg",
+     "date": "2027-03-21"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "VfL Osnabrück",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "Holstein Kiel",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "Eintracht Braunschweig",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "1. FC Magdeburg",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "1. FC Heidenheim",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "VfL Bochum",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "1. FC Nürnberg",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "Dynamo Dresden",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "Hertha BSC",
+     "date": "2027-04-04"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "SV Darmstadt 98",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "Arminia Bielefeld",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "1. FC Kaiserslautern",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "1. FC Nürnberg",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "FC Energie Cottbus",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "VfL Wolfsburg",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "Hannover 96",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "FC St. Pauli",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "Karlsruher SC",
+     "date": "2027-04-11"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "Holstein Kiel",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "1. FC Heidenheim",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "1. FC Magdeburg",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "Dynamo Dresden",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "VfL Osnabrück",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "Hertha BSC",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "VfL Bochum",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "Eintracht Braunschweig",
+     "date": "2027-04-18"
+    }
+   ]
+  },
+  {
+   "matchday": 31,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "FC St. Pauli",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "VfL Wolfsburg",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "Arminia Bielefeld",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "SV Darmstadt 98",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "Hannover 96",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "Karlsruher SC",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "1. FC Kaiserslautern",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "1. FC Nürnberg",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "FC Energie Cottbus",
+     "date": "2027-04-25"
+    }
+   ]
+  },
+  {
+   "matchday": 32,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "VfL Bochum",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "Arminia Bielefeld",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "1. FC Magdeburg",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "Dynamo Dresden",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "VfL Osnabrück",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "Holstein Kiel",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "Eintracht Braunschweig",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "Hertha BSC",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2027-05-09"
+    }
+   ]
+  },
+  {
+   "matchday": 33,
+   "matches": [
+    {
+     "home": "1. FC Kaiserslautern",
+     "away": "Hannover 96",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "1. FC Magdeburg",
+     "away": "VfL Bochum",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Arminia Bielefeld",
+     "away": "VfL Wolfsburg",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Dynamo Dresden",
+     "away": "Karlsruher SC",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Eintracht Braunschweig",
+     "away": "1. FC Heidenheim",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Hertha BSC",
+     "away": "FC St. Pauli",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Holstein Kiel",
+     "away": "FC Energie Cottbus",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "SpVgg Greuther Fürth",
+     "away": "SV Darmstadt 98",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "VfL Osnabrück",
+     "away": "1. FC Nürnberg",
+     "date": "2027-05-16"
+    }
+   ]
+  },
+  {
+   "matchday": 34,
+   "matches": [
+    {
+     "home": "1. FC Heidenheim",
+     "away": "1. FC Magdeburg",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "1. FC Nürnberg",
+     "away": "Hertha BSC",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "FC Energie Cottbus",
+     "away": "1. FC Kaiserslautern",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "FC St. Pauli",
+     "away": "Eintracht Braunschweig",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Hannover 96",
+     "away": "Arminia Bielefeld",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Karlsruher SC",
+     "away": "SpVgg Greuther Fürth",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "SV Darmstadt 98",
+     "away": "VfL Osnabrück",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "VfL Bochum",
+     "away": "Holstein Kiel",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "VfL Wolfsburg",
+     "away": "Dynamo Dresden",
+     "date": "2027-05-23"
+    }
+   ]
+  }
+ ]
+}

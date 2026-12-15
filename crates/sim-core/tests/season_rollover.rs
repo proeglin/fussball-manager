@@ -19,7 +19,7 @@ fn full_season_rollover_promotes_relegates_preserves_transfers_and_builds_valid_
         competitions: vec!["dfb-pokal".into(), "champions-league".into()],
     };
     let mut state = GameState::new_embedded_with(42, Some(sel)).expect("new_embedded_with");
-    assert_eq!(state.season_label(), "2025/26");
+    assert_eq!(state.season_label(), "2026/27");
     assert!(state.season_summary().is_err());
 
     // Transfer in Saison 1 durchführen: jungen Spieler aus 2. BL zu einem Bundesliga-Topklub holen.
@@ -43,7 +43,7 @@ fn full_season_rollover_promotes_relegates_preserves_transfers_and_builds_valid_
 
     // Saison-Zusammenfassung prüfen.
     let summary = state.season_summary().expect("season_summary");
-    assert_eq!(summary.season_label, "2025/26");
+    assert_eq!(summary.season_label, "2026/27");
     assert_eq!(summary.leagues.len(), 2);
     assert_eq!(summary.cups.len(), 2);
     assert_eq!(summary.promotion_relegation.len(), 1);
@@ -95,19 +95,19 @@ fn full_season_rollover_promotes_relegates_preserves_transfers_and_builds_valid_
     let res = state
         .advance_to_next_season()
         .expect("advance_to_next_season");
-    assert_eq!(res.previous_season, "2025/26");
-    assert_eq!(res.new_season, "2026/27");
-    assert_eq!(state.season_label(), "2026/27");
+    assert_eq!(res.previous_season, "2026/27");
+    assert_eq!(res.new_season, "2027/28");
+    assert_eq!(state.season_label(), "2027/28");
     assert_eq!(state.current_matchday, 1);
     assert!(!state.season_over());
     assert_eq!(state.season_history.len(), 1);
-    assert_eq!(state.season_history[0].season_label, "2025/26");
+    assert_eq!(state.season_history[0].season_label, "2026/27");
 
     // Liga-Größen und Auf-/Abstieg prüfen.
     let bl_new = state.league("bundesliga").unwrap();
     let bl2_new = state.league("bundesliga2").unwrap();
-    assert_eq!(bl_new.season, "2026/27");
-    assert_eq!(bl2_new.season, "2026/27");
+    assert_eq!(bl_new.season, "2027/28");
+    assert_eq!(bl2_new.season, "2027/28");
     assert_eq!(bl_new.clubs.len(), 18);
     assert_eq!(bl2_new.clubs.len(), 18);
 
@@ -206,7 +206,7 @@ fn full_season_rollover_promotes_relegates_preserves_transfers_and_builds_valid_
             );
             let d = m.date.as_deref().expect("Datum gesetzt");
             assert!(
-                d.starts_with("2026-") || d.starts_with("2027-"),
+                d.starts_with("2027-") || d.starts_with("2028-"),
                 "Unerwartetes Datum {d}"
             );
         }
@@ -215,7 +215,7 @@ fn full_season_rollover_promotes_relegates_preserves_transfers_and_builds_valid_
 
     // CL-Qualifikation: Top 4 der Vorsaison aus der Bundesliga müssen dabei sein.
     let cl_new = state.competition("champions-league").unwrap();
-    assert_eq!(cl_new.season, "2026/27");
+    assert_eq!(cl_new.season, "2027/28");
     for cid in &bl_top4 {
         assert!(
             cl_new.participants.contains(cid),
@@ -227,11 +227,11 @@ fn full_season_rollover_promotes_relegates_preserves_transfers_and_builds_valid_
     simulate_full_season(&mut state);
     assert!(state.season_over());
     let res2 = state.advance_to_next_season().expect("2. Saisonwechsel");
-    assert_eq!(res2.previous_season, "2026/27");
-    assert_eq!(res2.new_season, "2027/28");
+    assert_eq!(res2.previous_season, "2027/28");
+    assert_eq!(res2.new_season, "2028/29");
     assert_eq!(state.season_history.len(), 2);
-    assert_eq!(state.season_history[0].season_label, "2025/26");
-    assert_eq!(state.season_history[1].season_label, "2026/27");
+    assert_eq!(state.season_history[0].season_label, "2026/27");
+    assert_eq!(state.season_history[1].season_label, "2027/28");
 }
 
 #[test]
@@ -256,7 +256,7 @@ fn single_league_season_advances_cleanly_without_promotion_relegation() {
     assert!(summary.leagues[0].promoted.is_empty());
 
     let res = state.advance_to_next_season().expect("advance");
-    assert_eq!(res.new_season, "2026/27");
+    assert_eq!(res.new_season, "2027/28");
     assert_eq!(res.report.clubs_promoted_relegated, 0);
 
     let new_clubs: HashSet<_> = state
@@ -300,12 +300,12 @@ fn save_roundtrip_with_season_history_and_legacy_v1_compat() {
     // API-Dispatch testen: season_summary, advance_season, season_history.
     let api_summary =
         api::dispatch(&mut state, "season_summary", json!({})).expect("api season_summary");
-    assert_eq!(api_summary["season_label"], "2025/26");
+    assert_eq!(api_summary["season_label"], "2026/27");
 
     let api_adv =
         api::dispatch(&mut state, "advance_season", json!({})).expect("api advance_season");
-    assert_eq!(api_adv["new_season"], "2026/27");
-    assert_eq!(api_adv["overview"]["season_label"], "2026/27");
+    assert_eq!(api_adv["new_season"], "2027/28");
+    assert_eq!(api_adv["overview"]["season_label"], "2027/28");
     assert_eq!(api_adv["overview"]["season_history_count"], 1);
 
     let api_hist =
@@ -316,12 +316,12 @@ fn save_roundtrip_with_season_history_and_legacy_v1_compat() {
     let saved_json =
         save::to_save_json(&state, Some("Rollover Test".into()), None).expect("to_save_json");
     let loaded = save::from_save_json(&saved_json).expect("from_save_json");
-    assert_eq!(loaded.meta.season_label, "2026/27");
-    assert_eq!(loaded.state.season_year, 2026);
+    assert_eq!(loaded.meta.season_label, "2027/28");
+    assert_eq!(loaded.state.season_year, 2027);
     assert_eq!(loaded.state.season_history.len(), 1);
-    assert_eq!(loaded.state.season_history[0].season_label, "2025/26");
+    assert_eq!(loaded.state.season_history[0].season_label, "2026/27");
 
-    // Rückwärtskompatibilität: v1-Save ohne `season_year` und `season_history` muss ladbar bleiben.
+    // Rückwärtskompatibilität: v1-Save ohne `season_year` und `season_history` sowie v1-Save mit `season_year = 2025`.
     let mut raw: serde_json::Value = serde_json::from_str(&saved_json).unwrap();
     let st_obj = raw.get_mut("state").unwrap().as_object_mut().unwrap();
     st_obj.remove("season_year");
@@ -330,4 +330,11 @@ fn save_roundtrip_with_season_history_and_legacy_v1_compat() {
     let legacy_loaded = save::from_save_json(&legacy_json).expect("legacy v1 load");
     assert_eq!(legacy_loaded.state.season_year, 2025);
     assert!(legacy_loaded.state.season_history.is_empty());
+
+    let mut raw_2025: serde_json::Value = serde_json::from_str(&saved_json).unwrap();
+    raw_2025["state"]["season_year"] = json!(2025);
+    let legacy_2025 = save::from_save_json(&serde_json::to_string(&raw_2025).unwrap())
+        .expect("v1 save with season_year=2025");
+    assert_eq!(legacy_2025.state.season_year, 2025);
+    assert_eq!(legacy_2025.state.season_label(), "2025/26");
 }

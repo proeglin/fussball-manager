@@ -1,1 +1,2097 @@
-{"league_id":"serie-a","season":"2025/26","source":"TheSportsDB v2 schedule/league/<idLeague>/2025-2026","matchdays":[{"matchday":1,"matches":[{"home":"Genua","away":"US Lecce","date":"2025-08-23"},{"home":"US Sassuolo","away":"SSC Neapel","date":"2025-08-23"},{"home":"AC Mailand","away":"US Cremonese","date":"2025-08-23"},{"home":"AS Rom","away":"FC Bologna","date":"2025-08-23"},{"home":"Cagliari","away":"ACF Fiorentina","date":"2025-08-24"},{"home":"Como 1907","away":"Lazio Rom","date":"2025-08-24"},{"home":"Atalanta","away":"AC Pisa","date":"2025-08-24"},{"home":"Juventus","away":"Parma","date":"2025-08-24"},{"home":"Udinese","away":"Hellas Verona","date":"2025-08-25"},{"home":"Inter Mailand","away":"FC Turin","date":"2025-08-25"}]},{"matchday":2,"matches":[{"home":"US Cremonese","away":"US Sassuolo","date":"2025-08-29"},{"home":"US Lecce","away":"AC Mailand","date":"2025-08-29"},{"home":"FC Bologna","away":"Como 1907","date":"2025-08-30"},{"home":"Parma","away":"Atalanta","date":"2025-08-30"},{"home":"SSC Neapel","away":"Cagliari","date":"2025-08-30"},{"home":"AC Pisa","away":"AS Rom","date":"2025-08-30"},{"home":"Genua","away":"Juventus","date":"2025-08-31"},{"home":"FC Turin","away":"ACF Fiorentina","date":"2025-08-31"},{"home":"Inter Mailand","away":"Udinese","date":"2025-08-31"},{"home":"Lazio Rom","away":"Hellas Verona","date":"2025-08-31"}]},{"matchday":3,"matches":[{"home":"Cagliari","away":"Parma","date":"2025-09-13"},{"home":"Juventus","away":"Inter Mailand","date":"2025-09-13"},{"home":"ACF Fiorentina","away":"SSC Neapel","date":"2025-09-13"},{"home":"AS Rom","away":"FC Turin","date":"2025-09-14"},{"home":"Atalanta","away":"US Lecce","date":"2025-09-14"},{"home":"AC Pisa","away":"Udinese","date":"2025-09-14"},{"home":"US Sassuolo","away":"Lazio Rom","date":"2025-09-14"},{"home":"AC Mailand","away":"FC Bologna","date":"2025-09-14"},{"home":"Hellas Verona","away":"US Cremonese","date":"2025-09-15"},{"home":"Como 1907","away":"Genua","date":"2025-09-15"}]},{"matchday":4,"matches":[{"home":"US Lecce","away":"Cagliari","date":"2025-09-19"},{"home":"FC Bologna","away":"Genua","date":"2025-09-20"},{"home":"Hellas Verona","away":"Juventus","date":"2025-09-20"},{"home":"Udinese","away":"AC Mailand","date":"2025-09-20"},{"home":"Lazio Rom","away":"AS Rom","date":"2025-09-21"},{"home":"US Cremonese","away":"Parma","date":"2025-09-21"},{"home":"FC Turin","away":"Atalanta","date":"2025-09-21"},{"home":"ACF Fiorentina","away":"Como 1907","date":"2025-09-21"},{"home":"Inter Mailand","away":"US Sassuolo","date":"2025-09-21"},{"home":"SSC Neapel","away":"AC Pisa","date":"2025-09-22"}]},{"matchday":5,"matches":[{"home":"Como 1907","away":"US Cremonese","date":"2025-09-27"},{"home":"Juventus","away":"Atalanta","date":"2025-09-27"},{"home":"Cagliari","away":"Inter Mailand","date":"2025-09-27"},{"home":"US Sassuolo","away":"Udinese","date":"2025-09-28"},{"home":"AC Pisa","away":"ACF Fiorentina","date":"2025-09-28"},{"home":"AS Rom","away":"Hellas Verona","date":"2025-09-28"},{"home":"US Lecce","away":"FC Bologna","date":"2025-09-28"},{"home":"AC Mailand","away":"SSC Neapel","date":"2025-09-28"},{"home":"Parma","away":"FC Turin","date":"2025-09-29"},{"home":"Genua","away":"Lazio Rom","date":"2025-09-29"}]},{"matchday":6,"matches":[{"home":"Hellas Verona","away":"US Sassuolo","date":"2025-10-03"},{"home":"Lazio Rom","away":"FC Turin","date":"2025-10-04"},{"home":"Parma","away":"US Lecce","date":"2025-10-04"},{"home":"Inter Mailand","away":"US Cremonese","date":"2025-10-04"},{"home":"Atalanta","away":"Como 1907","date":"2025-10-04"},{"home":"Udinese","away":"Cagliari","date":"2025-10-05"},{"home":"FC Bologna","away":"AC Pisa","date":"2025-10-05"},{"home":"ACF Fiorentina","away":"AS Rom","date":"2025-10-05"},{"home":"SSC Neapel","away":"Genua","date":"2025-10-05"},{"home":"Juventus","away":"AC Mailand","date":"2025-10-05"}]},{"matchday":7,"matches":[{"home":"US Lecce","away":"US Sassuolo","date":"2025-10-18"},{"home":"AC Pisa","away":"Hellas Verona","date":"2025-10-18"},{"home":"FC Turin","away":"SSC Neapel","date":"2025-10-18"},{"home":"AS Rom","away":"Inter Mailand","date":"2025-10-18"},{"home":"Como 1907","away":"Juventus","date":"2025-10-19"},{"home":"Cagliari","away":"FC Bologna","date":"2025-10-19"},{"home":"Genua","away":"Parma","date":"2025-10-19"},{"home":"Atalanta","away":"Lazio Rom","date":"2025-10-19"},{"home":"AC Mailand","away":"ACF Fiorentina","date":"2025-10-19"},{"home":"US Cremonese","away":"Udinese","date":"2025-10-20"}]},{"matchday":8,"matches":[{"home":"AC Mailand","away":"AC Pisa","date":"2025-10-24"},{"home":"Parma","away":"Como 1907","date":"2025-10-25"},{"home":"Udinese","away":"US Lecce","date":"2025-10-25"},{"home":"SSC Neapel","away":"Inter Mailand","date":"2025-10-25"},{"home":"US Cremonese","away":"Atalanta","date":"2025-10-25"},{"home":"FC Turin","away":"Genua","date":"2025-10-26"},{"home":"US Sassuolo","away":"AS Rom","date":"2025-10-26"},{"home":"Hellas Verona","away":"Cagliari","date":"2025-10-26"},{"home":"ACF Fiorentina","away":"FC Bologna","date":"2025-10-26"},{"home":"Lazio Rom","away":"Juventus","date":"2025-10-26"}]},{"matchday":9,"matches":[{"home":"US Lecce","away":"SSC Neapel","date":"2025-10-28"},{"home":"Atalanta","away":"AC Mailand","date":"2025-10-28"},{"home":"Como 1907","away":"Hellas Verona","date":"2025-10-29"},{"home":"Juventus","away":"Udinese","date":"2025-10-29"},{"home":"AS Rom","away":"Parma","date":"2025-10-29"},{"home":"FC Bologna","away":"FC Turin","date":"2025-10-29"},{"home":"Genua","away":"US Cremonese","date":"2025-10-29"},{"home":"Inter Mailand","away":"ACF Fiorentina","date":"2025-10-29"},{"home":"Cagliari","away":"US Sassuolo","date":"2025-10-30"},{"home":"AC Pisa","away":"Lazio Rom","date":"2025-10-30"}]},{"matchday":10,"matches":[{"home":"Udinese","away":"Atalanta","date":"2025-11-01"},{"home":"SSC Neapel","away":"Como 1907","date":"2025-11-01"},{"home":"US Cremonese","away":"Juventus","date":"2025-11-01"},{"home":"Hellas Verona","away":"Inter Mailand","date":"2025-11-02"},{"home":"ACF Fiorentina","away":"US Lecce","date":"2025-11-02"},{"home":"FC Turin","away":"AC Pisa","date":"2025-11-02"},{"home":"Parma","away":"FC Bologna","date":"2025-11-02"},{"home":"AC Mailand","away":"AS Rom","date":"2025-11-02"},{"home":"US Sassuolo","away":"Genua","date":"2025-11-03"},{"home":"Lazio Rom","away":"Cagliari","date":"2025-11-03"}]},{"matchday":11,"matches":[{"home":"AC Pisa","away":"US Cremonese","date":"2025-11-07"},{"home":"Como 1907","away":"Cagliari","date":"2025-11-08"},{"home":"US Lecce","away":"Hellas Verona","date":"2025-11-08"},{"home":"Juventus","away":"FC Turin","date":"2025-11-08"},{"home":"Parma","away":"AC Mailand","date":"2025-11-08"},{"home":"Atalanta","away":"US Sassuolo","date":"2025-11-09"},{"home":"FC Bologna","away":"SSC Neapel","date":"2025-11-09"},{"home":"Genua","away":"ACF Fiorentina","date":"2025-11-09"},{"home":"AS Rom","away":"Udinese","date":"2025-11-09"},{"home":"Inter Mailand","away":"Lazio Rom","date":"2025-11-09"}]},{"matchday":12,"matches":[{"home":"Cagliari","away":"Genua","date":"2025-11-22"},{"home":"Udinese","away":"FC Bologna","date":"2025-11-22"},{"home":"ACF Fiorentina","away":"Juventus","date":"2025-11-22"},{"home":"SSC Neapel","away":"Atalanta","date":"2025-11-22"},{"home":"Hellas Verona","away":"Parma","date":"2025-11-23"},{"home":"US Cremonese","away":"AS Rom","date":"2025-11-23"},{"home":"Lazio Rom","away":"US Lecce","date":"2025-11-23"},{"home":"Inter Mailand","away":"AC Mailand","date":"2025-11-23"},{"home":"FC Turin","away":"Como 1907","date":"2025-11-24"},{"home":"US Sassuolo","away":"AC Pisa","date":"2025-11-24"}]},{"matchday":13,"matches":[{"home":"Como 1907","away":"US Sassuolo","date":"2025-11-28"},{"home":"Genua","away":"Hellas Verona","date":"2025-11-29"},{"home":"Parma","away":"Udinese","date":"2025-11-29"},{"home":"Juventus","away":"Cagliari","date":"2025-11-29"},{"home":"AC Mailand","away":"Lazio Rom","date":"2025-11-29"},{"home":"US Lecce","away":"FC Turin","date":"2025-11-30"},{"home":"AC Pisa","away":"Inter Mailand","date":"2025-11-30"},{"home":"Atalanta","away":"ACF Fiorentina","date":"2025-11-30"},{"home":"AS Rom","away":"SSC Neapel","date":"2025-11-30"},{"home":"FC Bologna","away":"US Cremonese","date":"2025-12-01"}]},{"matchday":14,"matches":[{"home":"US Sassuolo","away":"ACF Fiorentina","date":"2025-12-06"},{"home":"Inter Mailand","away":"Como 1907","date":"2025-12-06"},{"home":"Hellas Verona","away":"Atalanta","date":"2025-12-06"},{"home":"US Cremonese","away":"US Lecce","date":"2025-12-07"},{"home":"Cagliari","away":"AS Rom","date":"2025-12-07"},{"home":"Lazio Rom","away":"FC Bologna","date":"2025-12-07"},{"home":"SSC Neapel","away":"Juventus","date":"2025-12-07"},{"home":"AC Pisa","away":"Parma","date":"2025-12-08"},{"home":"Udinese","away":"Genua","date":"2025-12-08"},{"home":"FC Turin","away":"AC Mailand","date":"2025-12-08"}]},{"matchday":15,"matches":[{"home":"US Lecce","away":"AC Pisa","date":"2025-12-12"},{"home":"FC Turin","away":"US Cremonese","date":"2025-12-13"},{"home":"Parma","away":"Lazio Rom","date":"2025-12-13"},{"home":"Atalanta","away":"Cagliari","date":"2025-12-13"},{"home":"AC Mailand","away":"US Sassuolo","date":"2025-12-14"},{"home":"ACF Fiorentina","away":"Hellas Verona","date":"2025-12-14"},{"home":"Udinese","away":"SSC Neapel","date":"2025-12-14"},{"home":"Genua","away":"Inter Mailand","date":"2025-12-14"},{"home":"FC Bologna","away":"Juventus","date":"2025-12-14"},{"home":"AS Rom","away":"Como 1907","date":"2025-12-15"}]},{"matchday":16,"matches":[{"home":"Lazio Rom","away":"US Cremonese","date":"2025-12-20"},{"home":"Juventus","away":"AS Rom","date":"2025-12-20"},{"home":"Cagliari","away":"AC Pisa","date":"2025-12-21"},{"home":"US Sassuolo","away":"FC Turin","date":"2025-12-21"},{"home":"ACF Fiorentina","away":"Udinese","date":"2025-12-21"},{"home":"Genua","away":"Atalanta","date":"2025-12-21"},{"home":"SSC Neapel","away":"Parma","date":"2026-01-14"},{"home":"Inter Mailand","away":"US Lecce","date":"2026-01-14"},{"home":"Hellas Verona","away":"FC Bologna","date":"2026-01-15"},{"home":"Como 1907","away":"AC Mailand","date":"2026-01-15"}]},{"matchday":17,"matches":[{"home":"Parma","away":"ACF Fiorentina","date":"2025-12-27"},{"home":"US Lecce","away":"Como 1907","date":"2025-12-27"},{"home":"FC Turin","away":"Cagliari","date":"2025-12-27"},{"home":"Udinese","away":"Lazio Rom","date":"2025-12-27"},{"home":"AC Pisa","away":"Juventus","date":"2025-12-27"},{"home":"AC Mailand","away":"Hellas Verona","date":"2025-12-28"},{"home":"US Cremonese","away":"SSC Neapel","date":"2025-12-28"},{"home":"FC Bologna","away":"US Sassuolo","date":"2025-12-28"},{"home":"Atalanta","away":"Inter Mailand","date":"2025-12-28"},{"home":"AS Rom","away":"Genua","date":"2025-12-29"}]},{"matchday":18,"matches":[{"home":"Cagliari","away":"AC Mailand","date":"2026-01-02"},{"home":"Como 1907","away":"Udinese","date":"2026-01-03"},{"home":"Genua","away":"AC Pisa","date":"2026-01-03"},{"home":"US Sassuolo","away":"Parma","date":"2026-01-03"},{"home":"Juventus","away":"US Lecce","date":"2026-01-03"},{"home":"Atalanta","away":"AS Rom","date":"2026-01-03"},{"home":"Lazio Rom","away":"SSC Neapel","date":"2026-01-04"},{"home":"ACF Fiorentina","away":"US Cremonese","date":"2026-01-04"},{"home":"Hellas Verona","away":"FC Turin","date":"2026-01-04"},{"home":"Inter Mailand","away":"FC Bologna","date":"2026-01-04"}]},{"matchday":19,"matches":[{"home":"AC Pisa","away":"Como 1907","date":"2026-01-06"},{"home":"US Lecce","away":"AS Rom","date":"2026-01-06"},{"home":"US Sassuolo","away":"Juventus","date":"2026-01-06"},{"home":"FC Bologna","away":"Atalanta","date":"2026-01-07"},{"home":"SSC Neapel","away":"Hellas Verona","date":"2026-01-07"},{"home":"Lazio Rom","away":"ACF Fiorentina","date":"2026-01-07"},{"home":"Parma","away":"Inter Mailand","date":"2026-01-07"},{"home":"FC Turin","away":"Udinese","date":"2026-01-07"},{"home":"US Cremonese","away":"Cagliari","date":"2026-01-08"},{"home":"AC Mailand","away":"Genua","date":"2026-01-08"}]},{"matchday":20,"matches":[{"home":"Como 1907","away":"FC Bologna","date":"2026-01-10"},{"home":"Udinese","away":"AC Pisa","date":"2026-01-10"},{"home":"AS Rom","away":"US Sassuolo","date":"2026-01-10"},{"home":"Atalanta","away":"FC Turin","date":"2026-01-10"},{"home":"US Lecce","away":"Parma","date":"2026-01-11"},{"home":"ACF Fiorentina","away":"AC Mailand","date":"2026-01-11"},{"home":"Hellas Verona","away":"Lazio Rom","date":"2026-01-11"},{"home":"Inter Mailand","away":"SSC Neapel","date":"2026-01-11"},{"home":"Genua","away":"Cagliari","date":"2026-01-12"},{"home":"Juventus","away":"US Cremonese","date":"2026-01-12"}]},{"matchday":21,"matches":[{"home":"AC Pisa","away":"Atalanta","date":"2026-01-16"},{"home":"Udinese","away":"Inter Mailand","date":"2026-01-17"},{"home":"SSC Neapel","away":"US Sassuolo","date":"2026-01-17"},{"home":"Cagliari","away":"Juventus","date":"2026-01-17"},{"home":"Parma","away":"Genua","date":"2026-01-18"},{"home":"FC Bologna","away":"ACF Fiorentina","date":"2026-01-18"},{"home":"FC Turin","away":"AS Rom","date":"2026-01-18"},{"home":"AC Mailand","away":"US Lecce","date":"2026-01-18"},{"home":"US Cremonese","away":"Hellas Verona","date":"2026-01-19"},{"home":"Lazio Rom","away":"Como 1907","date":"2026-01-19"}]},{"matchday":22,"matches":[{"home":"Inter Mailand","away":"AC Pisa","date":"2026-01-23"},{"home":"Como 1907","away":"FC Turin","date":"2026-01-24"},{"home":"ACF Fiorentina","away":"Cagliari","date":"2026-01-24"},{"home":"US Lecce","away":"Lazio Rom","date":"2026-01-24"},{"home":"US Sassuolo","away":"US Cremonese","date":"2026-01-25"},{"home":"Atalanta","away":"Parma","date":"2026-01-25"},{"home":"Genua","away":"FC Bologna","date":"2026-01-25"},{"home":"Juventus","away":"SSC Neapel","date":"2026-01-25"},{"home":"AS Rom","away":"AC Mailand","date":"2026-01-25"},{"home":"Hellas Verona","away":"Udinese","date":"2026-01-26"}]},{"matchday":23,"matches":[{"home":"Lazio Rom","away":"Genua","date":"2026-01-30"},{"home":"AC Pisa","away":"US Sassuolo","date":"2026-01-31"},{"home":"SSC Neapel","away":"ACF Fiorentina","date":"2026-01-31"},{"home":"Cagliari","away":"Hellas Verona","date":"2026-01-31"},{"home":"FC Turin","away":"US Lecce","date":"2026-02-01"},{"home":"Como 1907","away":"Atalanta","date":"2026-02-01"},{"home":"US Cremonese","away":"Inter Mailand","date":"2026-02-01"},{"home":"Parma","away":"Juventus","date":"2026-02-01"},{"home":"Udinese","away":"AS Rom","date":"2026-02-02"},{"home":"FC Bologna","away":"AC Mailand","date":"2026-02-03"}]},{"matchday":24,"matches":[{"home":"Hellas Verona","away":"AC Pisa","date":"2026-02-06"},{"home":"Genua","away":"SSC Neapel","date":"2026-02-07"},{"home":"ACF Fiorentina","away":"FC Turin","date":"2026-02-07"},{"home":"FC Bologna","away":"Parma","date":"2026-02-08"},{"home":"US Lecce","away":"Udinese","date":"2026-02-08"},{"home":"US Sassuolo","away":"Inter Mailand","date":"2026-02-08"},{"home":"Juventus","away":"Lazio Rom","date":"2026-02-08"},{"home":"Atalanta","away":"US Cremonese","date":"2026-02-09"},{"home":"AS Rom","away":"Cagliari","date":"2026-02-09"},{"home":"AC Mailand","away":"Como 1907","date":"2026-02-18"}]},{"matchday":25,"matches":[{"home":"AC Pisa","away":"AC Mailand","date":"2026-02-13"},{"home":"Como 1907","away":"ACF Fiorentina","date":"2026-02-14"},{"home":"Lazio Rom","away":"Atalanta","date":"2026-02-14"},{"home":"Inter Mailand","away":"Juventus","date":"2026-02-14"},{"home":"Udinese","away":"US Sassuolo","date":"2026-02-15"},{"home":"US Cremonese","away":"Genua","date":"2026-02-15"},{"home":"Parma","away":"Hellas Verona","date":"2026-02-15"},{"home":"FC Turin","away":"FC Bologna","date":"2026-02-15"},{"home":"SSC Neapel","away":"AS Rom","date":"2026-02-15"},{"home":"Cagliari","away":"US Lecce","date":"2026-02-16"}]},{"matchday":26,"matches":[{"home":"US Sassuolo","away":"Hellas Verona","date":"2026-02-20"},{"home":"Juventus","away":"Como 1907","date":"2026-02-21"},{"home":"US Lecce","away":"Inter Mailand","date":"2026-02-21"},{"home":"Cagliari","away":"Lazio Rom","date":"2026-02-21"},{"home":"Genua","away":"FC Turin","date":"2026-02-22"},{"home":"Atalanta","away":"SSC Neapel","date":"2026-02-22"},{"home":"AC Mailand","away":"Parma","date":"2026-02-22"},{"home":"AS Rom","away":"US Cremonese","date":"2026-02-22"},{"home":"ACF Fiorentina","away":"AC Pisa","date":"2026-02-23"},{"home":"FC Bologna","away":"Udinese","date":"2026-02-23"}]},{"matchday":27,"matches":[{"home":"Parma","away":"Cagliari","date":"2026-02-27"},{"home":"Como 1907","away":"US Lecce","date":"2026-02-28"},{"home":"Hellas Verona","away":"SSC Neapel","date":"2026-02-28"},{"home":"Inter Mailand","away":"Genua","date":"2026-02-28"},{"home":"US Cremonese","away":"AC Mailand","date":"2026-03-01"},{"home":"US Sassuolo","away":"Atalanta","date":"2026-03-01"},{"home":"FC Turin","away":"Lazio Rom","date":"2026-03-01"},{"home":"AS Rom","away":"Juventus","date":"2026-03-01"},{"home":"AC Pisa","away":"FC Bologna","date":"2026-03-02"},{"home":"Udinese","away":"ACF Fiorentina","date":"2026-03-02"}]},{"matchday":28,"matches":[{"home":"SSC Neapel","away":"FC Turin","date":"2026-03-06"},{"home":"Cagliari","away":"Como 1907","date":"2026-03-07"},{"home":"Atalanta","away":"Udinese","date":"2026-03-07"},{"home":"Juventus","away":"AC Pisa","date":"2026-03-07"},{"home":"US Lecce","away":"US Cremonese","date":"2026-03-08"},{"home":"FC Bologna","away":"Hellas Verona","date":"2026-03-08"},{"home":"ACF Fiorentina","away":"Parma","date":"2026-03-08"},{"home":"Genua","away":"AS Rom","date":"2026-03-08"},{"home":"AC Mailand","away":"Inter Mailand","date":"2026-03-08"},{"home":"Lazio Rom","away":"US Sassuolo","date":"2026-03-09"}]},{"matchday":29,"matches":[{"home":"FC Turin","away":"Parma","date":"2026-03-13"},{"home":"Inter Mailand","away":"Atalanta","date":"2026-03-14"},{"home":"SSC Neapel","away":"US Lecce","date":"2026-03-14"},{"home":"Udinese","away":"Juventus","date":"2026-03-14"},{"home":"Hellas Verona","away":"Genua","date":"2026-03-15"},{"home":"AC Pisa","away":"Cagliari","date":"2026-03-15"},{"home":"US Sassuolo","away":"FC Bologna","date":"2026-03-15"},{"home":"Como 1907","away":"AS Rom","date":"2026-03-15"},{"home":"Lazio Rom","away":"AC Mailand","date":"2026-03-15"},{"home":"US Cremonese","away":"ACF Fiorentina","date":"2026-03-16"}]},{"matchday":30,"matches":[{"home":"Cagliari","away":"SSC Neapel","date":"2026-03-20"},{"home":"Genua","away":"Udinese","date":"2026-03-20"},{"home":"Parma","away":"US Cremonese","date":"2026-03-21"},{"home":"AC Mailand","away":"FC Turin","date":"2026-03-21"},{"home":"Juventus","away":"US Sassuolo","date":"2026-03-21"},{"home":"Como 1907","away":"AC Pisa","date":"2026-03-22"},{"home":"Atalanta","away":"Hellas Verona","date":"2026-03-22"},{"home":"FC Bologna","away":"Lazio Rom","date":"2026-03-22"},{"home":"AS Rom","away":"US Lecce","date":"2026-03-22"},{"home":"ACF Fiorentina","away":"Inter Mailand","date":"2026-03-22"}]},{"matchday":31,"matches":[{"home":"US Sassuolo","away":"Cagliari","date":"2026-04-04"},{"home":"Hellas Verona","away":"ACF Fiorentina","date":"2026-04-04"},{"home":"Lazio Rom","away":"Parma","date":"2026-04-04"},{"home":"US Cremonese","away":"FC Bologna","date":"2026-04-05"},{"home":"AC Pisa","away":"FC Turin","date":"2026-04-05"},{"home":"Inter Mailand","away":"AS Rom","date":"2026-04-05"},{"home":"Udinese","away":"Como 1907","date":"2026-04-06"},{"home":"US Lecce","away":"Atalanta","date":"2026-04-06"},{"home":"Juventus","away":"Genua","date":"2026-04-06"},{"home":"SSC Neapel","away":"AC Mailand","date":"2026-04-06"}]},{"matchday":32,"matches":[{"home":"AS Rom","away":"AC Pisa","date":"2026-04-10"},{"home":"Cagliari","away":"US Cremonese","date":"2026-04-11"},{"home":"FC Turin","away":"Hellas Verona","date":"2026-04-11"},{"home":"AC Mailand","away":"Udinese","date":"2026-04-11"},{"home":"Atalanta","away":"Juventus","date":"2026-04-11"},{"home":"Genua","away":"US Sassuolo","date":"2026-04-12"},{"home":"Parma","away":"SSC Neapel","date":"2026-04-12"},{"home":"FC Bologna","away":"US Lecce","date":"2026-04-12"},{"home":"Como 1907","away":"Inter Mailand","date":"2026-04-12"},{"home":"ACF Fiorentina","away":"Lazio Rom","date":"2026-04-13"}]},{"matchday":33,"matches":[{"home":"US Sassuolo","away":"Como 1907","date":"2026-04-17"},{"home":"Inter Mailand","away":"Cagliari","date":"2026-04-17"},{"home":"Udinese","away":"Parma","date":"2026-04-18"},{"home":"SSC Neapel","away":"Lazio Rom","date":"2026-04-18"},{"home":"AS Rom","away":"Atalanta","date":"2026-04-18"},{"home":"US Cremonese","away":"FC Turin","date":"2026-04-19"},{"home":"Hellas Verona","away":"AC Mailand","date":"2026-04-19"},{"home":"AC Pisa","away":"Genua","date":"2026-04-19"},{"home":"Juventus","away":"FC Bologna","date":"2026-04-19"},{"home":"US Lecce","away":"ACF Fiorentina","date":"2026-04-20"}]},{"matchday":34,"matches":[{"home":"SSC Neapel","away":"US Cremonese","date":"2026-04-24"},{"home":"Parma","away":"AC Pisa","date":"2026-04-25"},{"home":"FC Bologna","away":"AS Rom","date":"2026-04-25"},{"home":"Hellas Verona","away":"US Lecce","date":"2026-04-25"},{"home":"ACF Fiorentina","away":"US Sassuolo","date":"2026-04-26"},{"home":"Genua","away":"Como 1907","date":"2026-04-26"},{"home":"FC Turin","away":"Inter Mailand","date":"2026-04-26"},{"home":"AC Mailand","away":"Juventus","date":"2026-04-26"},{"home":"Cagliari","away":"Atalanta","date":"2026-04-27"},{"home":"Lazio Rom","away":"Udinese","date":"2026-04-27"}]},{"matchday":35,"matches":[{"home":"AC Pisa","away":"US Lecce","date":"2026-05-01"},{"home":"Udinese","away":"FC Turin","date":"2026-05-02"},{"home":"Como 1907","away":"SSC Neapel","date":"2026-05-02"},{"home":"Atalanta","away":"Genua","date":"2026-05-02"},{"home":"FC Bologna","away":"Cagliari","date":"2026-05-03"},{"home":"US Sassuolo","away":"AC Mailand","date":"2026-05-03"},{"home":"Juventus","away":"Hellas Verona","date":"2026-05-03"},{"home":"Inter Mailand","away":"Parma","date":"2026-05-03"},{"home":"US Cremonese","away":"Lazio Rom","date":"2026-05-04"},{"home":"AS Rom","away":"ACF Fiorentina","date":"2026-05-04"}]},{"matchday":36,"matches":[{"home":"FC Turin","away":"US Sassuolo","date":"2026-05-08"},{"home":"Cagliari","away":"Udinese","date":"2026-05-09"},{"home":"Lazio Rom","away":"Inter Mailand","date":"2026-05-09"},{"home":"US Lecce","away":"Juventus","date":"2026-05-09"},{"home":"Hellas Verona","away":"Como 1907","date":"2026-05-10"},{"home":"US Cremonese","away":"AC Pisa","date":"2026-05-10"},{"home":"ACF Fiorentina","away":"Genua","date":"2026-05-10"},{"home":"Parma","away":"AS Rom","date":"2026-05-10"},{"home":"AC Mailand","away":"Atalanta","date":"2026-05-10"},{"home":"SSC Neapel","away":"FC Bologna","date":"2026-05-11"}]},{"matchday":37,"matches":[{"home":"Como 1907","away":"Parma","date":"2026-05-17"},{"home":"Genua","away":"AC Mailand","date":"2026-05-17"},{"home":"Juventus","away":"ACF Fiorentina","date":"2026-05-17"},{"home":"AC Pisa","away":"SSC Neapel","date":"2026-05-17"},{"home":"AS Rom","away":"Lazio Rom","date":"2026-05-17"},{"home":"Inter Mailand","away":"Hellas Verona","date":"2026-05-17"},{"home":"Atalanta","away":"FC Bologna","date":"2026-05-17"},{"home":"Cagliari","away":"FC Turin","date":"2026-05-17"},{"home":"US Sassuolo","away":"US Lecce","date":"2026-05-17"},{"home":"Udinese","away":"US Cremonese","date":"2026-05-17"}]},{"matchday":38,"matches":[{"home":"ACF Fiorentina","away":"Atalanta","date":"2026-05-22"},{"home":"FC Bologna","away":"Inter Mailand","date":"2026-05-23"},{"home":"Lazio Rom","away":"AC Pisa","date":"2026-05-23"},{"home":"Parma","away":"US Sassuolo","date":"2026-05-24"},{"home":"SSC Neapel","away":"Udinese","date":"2026-05-24"},{"home":"US Cremonese","away":"Como 1907","date":"2026-05-24"},{"home":"US Lecce","away":"Genua","date":"2026-05-24"},{"home":"AC Mailand","away":"Cagliari","date":"2026-05-24"},{"home":"FC Turin","away":"Juventus","date":"2026-05-24"},{"home":"Hellas Verona","away":"AS Rom","date":"2026-05-24"}]}]}
+{
+ "league_id": "serie-a",
+ "season": "2026/27",
+ "source": "TheSportsDB v2 schedule/league/4332/2026-2027",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Genua",
+     "away": "SSC Neapel",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "AC Monza",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Parma",
+     "away": "Cagliari",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Udinese",
+     "away": "Como 1907",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Atalanta",
+     "away": "US Sassuolo",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "FC Turin",
+     "away": "AC Mailand",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "Juventus",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "US Lecce",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "AS Rom",
+     "away": "ACF Fiorentina",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Lazio Rom",
+     "date": "2026-08-24"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "Venezia FC",
+     "date": "2026-08-28"
+    },
+    {
+     "home": "AC Monza",
+     "away": "Udinese",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "Frosinone Calcio",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Juventus",
+     "away": "Parma",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "FC Turin",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Cagliari",
+     "away": "Inter Mailand",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "Genua",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Como 1907",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Atalanta",
+     "away": "FC Bologna",
+     "date": "2026-08-31"
+    },
+    {
+     "home": "US Lecce",
+     "away": "AS Rom",
+     "date": "2026-08-31"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Genua",
+     "away": "Como 1907",
+     "date": "2026-09-04"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "FC Turin",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "AS Rom",
+     "away": "Atalanta",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "SSC Neapel",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "US Sassuolo",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "Venezia FC",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Juventus",
+     "away": "AC Mailand",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Parma",
+     "away": "AC Monza",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Cagliari",
+     "away": "US Lecce",
+     "date": "2026-09-07"
+    },
+    {
+     "home": "Udinese",
+     "away": "Lazio Rom",
+     "date": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Venezia FC",
+     "away": "ACF Fiorentina",
+     "date": "2026-09-11"
+    },
+    {
+     "home": "Atalanta",
+     "away": "Cagliari",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Genua",
+     "away": "Frosinone Calcio",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "AC Mailand",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "FC Bologna",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "US Lecce",
+     "away": "AC Monza",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Juventus",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Como 1907",
+     "away": "Parma",
+     "date": "2026-09-14"
+    },
+    {
+     "home": "FC Turin",
+     "away": "AS Rom",
+     "date": "2026-09-14"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "Udinese",
+     "date": "2026-09-14"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "AC Monza",
+     "away": "US Sassuolo",
+     "date": "2026-09-18"
+    },
+    {
+     "home": "AS Rom",
+     "away": "Inter Mailand",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "FC Turin",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Udinese",
+     "away": "Cagliari",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "Lazio Rom",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "AC Mailand",
+     "away": "US Lecce",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "SSC Neapel",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "Como 1907",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Juventus",
+     "away": "Atalanta",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Parma",
+     "away": "Genua",
+     "date": "2026-09-20"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Genua",
+     "away": "ACF Fiorentina",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "Parma",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Frosinone Calcio",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Cagliari",
+     "away": "Juventus",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Como 1907",
+     "away": "AS Rom",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "AC Monza",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "US Lecce",
+     "away": "FC Bologna",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "AC Mailand",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Atalanta",
+     "away": "Venezia FC",
+     "date": "2026-10-12"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Udinese",
+     "date": "2026-10-12"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Frosinone Calcio",
+     "away": "US Sassuolo",
+     "date": "2026-10-16"
+    },
+    {
+     "home": "AS Rom",
+     "away": "Genua",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Inter Mailand",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "SSC Neapel",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "AC Mailand",
+     "away": "Atalanta",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "Como 1907",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Juventus",
+     "away": "Lazio Rom",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Udinese",
+     "away": "US Lecce",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "AC Monza",
+     "away": "Cagliari",
+     "date": "2026-10-19"
+    },
+    {
+     "home": "Parma",
+     "away": "FC Turin",
+     "date": "2026-10-19"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "FC Turin",
+     "away": "AC Monza",
+     "date": "2026-10-23"
+    },
+    {
+     "home": "Cagliari",
+     "away": "FC Bologna",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Como 1907",
+     "away": "US Sassuolo",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "Parma",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "AS Rom",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Atalanta",
+     "away": "Frosinone Calcio",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Genua",
+     "away": "Venezia FC",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "ACF Fiorentina",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Juventus",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Udinese",
+     "away": "AC Mailand",
+     "date": "2026-10-25"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "AS Rom",
+     "away": "Cagliari",
+     "date": "2026-10-27"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Como 1907",
+     "date": "2026-10-27"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Lazio Rom",
+     "date": "2026-10-27"
+    },
+    {
+     "home": "AC Mailand",
+     "away": "FC Bologna",
+     "date": "2026-10-28"
+    },
+    {
+     "home": "AC Monza",
+     "away": "SSC Neapel",
+     "date": "2026-10-28"
+    },
+    {
+     "home": "Genua",
+     "away": "Juventus",
+     "date": "2026-10-28"
+    },
+    {
+     "home": "Parma",
+     "away": "Udinese",
+     "date": "2026-10-28"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "Inter Mailand",
+     "date": "2026-10-28"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "Atalanta",
+     "date": "2026-10-29"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "US Lecce",
+     "date": "2026-10-29"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "Inter Mailand",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "AC Monza",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Udinese",
+     "away": "AS Rom",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Como 1907",
+     "away": "Venezia FC",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "FC Turin",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Juventus",
+     "away": "SSC Neapel",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "Cagliari",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Genua",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Atalanta",
+     "away": "Parma",
+     "date": "2026-11-02"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "ACF Fiorentina",
+     "date": "2026-11-02"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Venezia FC",
+     "away": "Udinese",
+     "date": "2026-11-06"
+    },
+    {
+     "home": "AS Rom",
+     "away": "US Sassuolo",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Cagliari",
+     "away": "Frosinone Calcio",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "FC Turin",
+     "away": "US Lecce",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Parma",
+     "away": "FC Bologna",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "AC Monza",
+     "away": "Atalanta",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "Juventus",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Genua",
+     "away": "AC Mailand",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "Como 1907",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Lazio Rom",
+     "date": "2026-11-08"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Como 1907",
+     "away": "Cagliari",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "US Lecce",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Parma",
+     "away": "AS Rom",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "FC Turin",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "AC Mailand",
+     "away": "Frosinone Calcio",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Atalanta",
+     "away": "Inter Mailand",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Udinese",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Juventus",
+     "away": "Venezia FC",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Genua",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "AC Monza",
+     "away": "ACF Fiorentina",
+     "date": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Venezia FC",
+     "away": "FC Bologna",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Lazio Rom",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "Parma",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "Genua",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "AS Rom",
+     "away": "AC Monza",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Como 1907",
+     "away": "Juventus",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "SSC Neapel",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Udinese",
+     "away": "ACF Fiorentina",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Cagliari",
+     "away": "AC Mailand",
+     "date": "2026-11-30"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Atalanta",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "FC Bologna",
+     "away": "AS Rom",
+     "date": "2026-12-04"
+    },
+    {
+     "home": "AC Monza",
+     "away": "Como 1907",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "Inter Mailand",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "US Lecce",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "AC Mailand",
+     "away": "Parma",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Genua",
+     "away": "FC Turin",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Juventus",
+     "away": "Udinese",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "Atalanta",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "Cagliari",
+     "date": "2026-12-07"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "US Sassuolo",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Udinese",
+     "away": "Frosinone Calcio",
+     "date": "2026-12-11"
+    },
+    {
+     "home": "Cagliari",
+     "away": "Venezia FC",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Como 1907",
+     "away": "FC Bologna",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "US Lecce",
+     "away": "US Sassuolo",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "FC Turin",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "AS Rom",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Parma",
+     "away": "ACF Fiorentina",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "AC Mailand",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Atalanta",
+     "away": "Genua",
+     "date": "2026-12-14"
+    },
+    {
+     "home": "Juventus",
+     "away": "AC Monza",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "Frosinone Calcio",
+     "away": "Lazio Rom",
+     "date": "2026-12-18"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Inter Mailand",
+     "date": "2026-12-18"
+    },
+    {
+     "home": "AC Mailand",
+     "away": "Como 1907",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "AS Rom",
+     "away": "Juventus",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Parma",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "FC Bologna",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Atalanta",
+     "away": "SSC Neapel",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Cagliari",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Genua",
+     "away": "Udinese",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "AC Monza",
+     "date": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "AC Monza",
+     "away": "AC Mailand",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "Lazio Rom",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "AS Rom",
+     "away": "Frosinone Calcio",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Cagliari",
+     "away": "Genua",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Venezia FC",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Como 1907",
+     "away": "US Lecce",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Juventus",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "US Sassuolo",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Parma",
+     "away": "SSC Neapel",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Udinese",
+     "away": "Atalanta",
+     "date": "2027-01-03"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "ACF Fiorentina",
+     "date": "2027-01-05"
+    },
+    {
+     "home": "Genua",
+     "away": "AC Monza",
+     "date": "2027-01-05"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "AS Rom",
+     "date": "2027-01-05"
+    },
+    {
+     "home": "Atalanta",
+     "away": "Como 1907",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "FC Bologna",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "Juventus",
+     "away": "FC Turin",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "Inter Mailand",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Parma",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Cagliari",
+     "date": "2027-01-07"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Udinese",
+     "date": "2027-01-07"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "AC Monza",
+     "away": "Frosinone Calcio",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "AS Rom",
+     "away": "AC Mailand",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Genua",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "US Lecce",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Como 1907",
+     "away": "Lazio Rom",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Atalanta",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "Juventus",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Parma",
+     "away": "Venezia FC",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Cagliari",
+     "away": "US Sassuolo",
+     "date": "2027-01-11"
+    },
+    {
+     "home": "Udinese",
+     "away": "SSC Neapel",
+     "date": "2027-01-11"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "FC Turin",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Atalanta",
+     "away": "AS Rom",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Cagliari",
+     "away": "Como 1907",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Juventus",
+     "away": "Genua",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "FC Bologna",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Parma",
+     "away": "Inter Mailand",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "ACF Fiorentina",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Udinese",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "AC Monza",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "Frosinone Calcio",
+     "date": "2027-01-17"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "AC Monza",
+     "away": "Lazio Rom",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "US Sassuolo",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "AS Rom",
+     "away": "Udinese",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Como 1907",
+     "away": "SSC Neapel",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Atalanta",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "AC Mailand",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Genua",
+     "away": "Parma",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "Venezia FC",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Juventus",
+     "away": "Cagliari",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "US Lecce",
+     "away": "FC Turin",
+     "date": "2027-01-24"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "Juventus",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "AC Monza",
+     "away": "AS Rom",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Atalanta",
+     "away": "ACF Fiorentina",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Cagliari",
+     "away": "Parma",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Frosinone Calcio",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Genua",
+     "away": "US Lecce",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "Venezia FC",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Inter Mailand",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Como 1907",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Udinese",
+     "away": "FC Bologna",
+     "date": "2027-01-31"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "ACF Fiorentina",
+     "away": "Udinese",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "AS Rom",
+     "away": "FC Turin",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Atalanta",
+     "away": "Lazio Rom",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Como 1907",
+     "away": "AC Monza",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "AC Mailand",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "Cagliari",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Juventus",
+     "away": "US Sassuolo",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Parma",
+     "away": "Frosinone Calcio",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "US Lecce",
+     "away": "SSC Neapel",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "Genua",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "AC Monza",
+     "away": "US Lecce",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "AS Rom",
+     "away": "Parma",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Cagliari",
+     "away": "Lazio Rom",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Como 1907",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "FC Turin",
+     "away": "US Sassuolo",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "ACF Fiorentina",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Genua",
+     "away": "Atalanta",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "AC Mailand",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Juventus",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Udinese",
+     "away": "Venezia FC",
+     "date": "2027-02-14"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "Genua",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "Inter Mailand",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Atalanta",
+     "away": "AC Monza",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Como 1907",
+     "away": "FC Turin",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Juventus",
+     "away": "FC Bologna",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "SSC Neapel",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Frosinone Calcio",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "AS Rom",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Udinese",
+     "away": "Parma",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "Cagliari",
+     "date": "2027-02-21"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "AC Monza",
+     "away": "Juventus",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "AS Rom",
+     "away": "Venezia FC",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Cagliari",
+     "away": "Udinese",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Como 1907",
+     "away": "AC Mailand",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "US Lecce",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "FC Turin",
+     "away": "ACF Fiorentina",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "SSC Neapel",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Genua",
+     "away": "Lazio Rom",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "Atalanta",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Parma",
+     "away": "US Sassuolo",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "Cagliari",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "AC Monza",
+     "away": "Genua",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "Venezia FC",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Atalanta",
+     "away": "FC Turin",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Juventus",
+     "away": "AS Rom",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "Frosinone Calcio",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Parma",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Como 1907",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "FC Bologna",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Udinese",
+     "away": "Inter Mailand",
+     "date": "2027-03-07"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "US Sassuolo",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Cagliari",
+     "away": "ACF Fiorentina",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Como 1907",
+     "away": "Udinese",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "SSC Neapel",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Inter Mailand",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "AC Monza",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Genua",
+     "away": "AS Rom",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "Juventus",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Parma",
+     "away": "US Lecce",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "Atalanta",
+     "date": "2027-03-14"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "AC Monza",
+     "away": "FC Bologna",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "Genua",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "AS Rom",
+     "away": "US Lecce",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Atalanta",
+     "away": "AC Mailand",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "Frosinone Calcio",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Juventus",
+     "away": "Como 1907",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Parma",
+     "away": "Lazio Rom",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Venezia FC",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Cagliari",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Udinese",
+     "away": "FC Turin",
+     "date": "2027-03-21"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "AC Monza",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "AS Rom",
+     "away": "FC Bologna",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Cagliari",
+     "away": "SSC Neapel",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Como 1907",
+     "away": "ACF Fiorentina",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Juventus",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "Udinese",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Genua",
+     "away": "Inter Mailand",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Lazio Rom",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Atalanta",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "Parma",
+     "date": "2027-04-04"
+    }
+   ]
+  },
+  {
+   "matchday": 31,
+   "matches": [
+    {
+     "home": "ACF Fiorentina",
+     "away": "AC Mailand",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Cagliari",
+     "away": "Atalanta",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Venezia FC",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "Genua",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "AS Rom",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Juventus",
+     "away": "US Lecce",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "FC Turin",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Parma",
+     "away": "Como 1907",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "US Sassuolo",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Udinese",
+     "away": "AC Monza",
+     "date": "2027-04-11"
+    }
+   ]
+  },
+  {
+   "matchday": 32,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "SSC Neapel",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "AC Monza",
+     "away": "Inter Mailand",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "ACF Fiorentina",
+     "away": "Parma",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "AS Rom",
+     "away": "Lazio Rom",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Atalanta",
+     "away": "Udinese",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Como 1907",
+     "away": "Frosinone Calcio",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Cagliari",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Genua",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "US Lecce",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "Juventus",
+     "date": "2027-04-18"
+    }
+   ]
+  },
+  {
+   "matchday": 33,
+   "matches": [
+    {
+     "home": "Cagliari",
+     "away": "AC Monza",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "AS Rom",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Genua",
+     "away": "US Sassuolo",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "FC Bologna",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Juventus",
+     "away": "ACF Fiorentina",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "Como 1907",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Parma",
+     "away": "Atalanta",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Udinese",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "US Lecce",
+     "away": "AC Mailand",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "FC Turin",
+     "date": "2027-04-25"
+    }
+   ]
+  },
+  {
+   "matchday": 34,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "Lazio Rom",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "AC Monza",
+     "away": "Venezia FC",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "AS Rom",
+     "away": "SSC Neapel",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Atalanta",
+     "away": "Juventus",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Como 1907",
+     "away": "Inter Mailand",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "ACF Fiorentina",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "FC Turin",
+     "away": "Parma",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Cagliari",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Frosinone Calcio",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Udinese",
+     "away": "Genua",
+     "date": "2027-05-02"
+    }
+   ]
+  },
+  {
+   "matchday": 35,
+   "matches": [
+    {
+     "home": "ACF Fiorentina",
+     "away": "AS Rom",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "FC Turin",
+     "away": "FC Bologna",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "Atalanta",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Genua",
+     "away": "Cagliari",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "US Lecce",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "US Sassuolo",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Parma",
+     "away": "AC Mailand",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "AC Monza",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Udinese",
+     "away": "Juventus",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "Como 1907",
+     "date": "2027-05-09"
+    }
+   ]
+  },
+  {
+   "matchday": 36,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "AS Rom",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "AC Monza",
+     "away": "Parma",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Cagliari",
+     "away": "FC Turin",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Como 1907",
+     "away": "Atalanta",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Frosinone Calcio",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Juventus",
+     "away": "Inter Mailand",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "Udinese",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Genua",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "US Lecce",
+     "away": "ACF Fiorentina",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Venezia FC",
+     "date": "2027-05-16"
+    }
+   ]
+  },
+  {
+   "matchday": 37,
+   "matches": [
+    {
+     "home": "ACF Fiorentina",
+     "away": "AC Monza",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "AS Rom",
+     "away": "Como 1907",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Atalanta",
+     "away": "US Lecce",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "FC Turin",
+     "away": "SSC Neapel",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Frosinone Calcio",
+     "away": "Cagliari",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Genua",
+     "away": "FC Bologna",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Inter Mailand",
+     "away": "Lazio Rom",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Parma",
+     "away": "Juventus",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Udinese",
+     "away": "US Sassuolo",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Venezia FC",
+     "away": "AC Mailand",
+     "date": "2027-05-23"
+    }
+   ]
+  },
+  {
+   "matchday": 38,
+   "matches": [
+    {
+     "home": "AC Mailand",
+     "away": "Udinese",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "AC Monza",
+     "away": "FC Turin",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "Cagliari",
+     "away": "AS Rom",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "Como 1907",
+     "away": "Genua",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "FC Bologna",
+     "away": "Parma",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "Juventus",
+     "away": "Frosinone Calcio",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "Lazio Rom",
+     "away": "ACF Fiorentina",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "SSC Neapel",
+     "away": "Atalanta",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "US Lecce",
+     "away": "Venezia FC",
+     "date": "2027-05-30"
+    },
+    {
+     "home": "US Sassuolo",
+     "away": "Inter Mailand",
+     "date": "2027-05-30"
+    }
+   ]
+  }
+ ]
+}

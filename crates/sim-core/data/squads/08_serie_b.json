@@ -1,235 +1,7 @@
 {
  "league_id": "serie-b",
- "source": "thesportsdb v2 list/players",
+ "source": "TheSportsDB v2 list/players (Saison 2026/27, Liga-ID 4394)",
  "clubs": [
-  {
-   "club": "Pescara Calcio",
-   "api_team_id": "133685",
-   "players": [
-    {
-     "api_id": "34147119",
-     "name": "Andrea Palazzi",
-     "position": "MF",
-     "born": "1996-02-24"
-    },
-    {
-     "api_id": "34147229",
-     "name": "Alessandro Crescenzi",
-     "position": "DF",
-     "born": "1991-09-25"
-    },
-    {
-     "api_id": "34148325",
-     "name": "Antonio Balzano",
-     "position": "DF",
-     "born": "1986-06-13"
-    },
-    {
-     "api_id": "34148341",
-     "name": "Christian Del Grosso",
-     "position": "DF",
-     "born": "1983-03-24"
-    },
-    {
-     "api_id": "34156362",
-     "name": "Salvatore Bocchetti",
-     "position": "DF",
-     "born": "1986-11-30"
-    },
-    {
-     "api_id": "34164227",
-     "name": "Luca Valzania",
-     "position": "MF",
-     "born": "1996-03-05"
-    },
-    {
-     "api_id": "34164464",
-     "name": "Gaetano Letizia",
-     "position": "DF",
-     "born": "1990-06-29"
-    },
-    {
-     "api_id": "34164468",
-     "name": "Ledian Memushaj",
-     "position": "MF",
-     "born": "1986-12-07"
-    },
-    {
-     "api_id": "34169391",
-     "name": "Gabriele Corbo",
-     "position": "DF",
-     "born": "2000-01-11"
-    },
-    {
-     "api_id": "34169502",
-     "name": "Gastón Brugman",
-     "position": "MF",
-     "born": "1992-09-07"
-    },
-    {
-     "api_id": "34170040",
-     "name": "Georgi Tunjov",
-     "position": "MF",
-     "born": "2001-04-17"
-    },
-    {
-     "api_id": "34172014",
-     "name": "Valeri Bojinov",
-     "position": "FW",
-     "born": "1986-02-15"
-    },
-    {
-     "api_id": "34172305",
-     "name": "Massimo Volta",
-     "position": "DF",
-     "born": "1987-05-14"
-    },
-    {
-     "api_id": "34172315",
-     "name": "Gianmarco Cangiano",
-     "position": "FW",
-     "born": "2001-11-16"
-    },
-    {
-     "api_id": "34172347",
-     "name": "Abdallah Basit",
-     "position": "MF",
-     "born": "1999-10-15"
-    },
-    {
-     "api_id": "34172543",
-     "name": "Dejan Vokić",
-     "position": "MF",
-     "born": "1996-06-12"
-    },
-    {
-     "api_id": "34174354",
-     "name": "Lorenzo Meazzi",
-     "position": "FW",
-     "born": "2001-05-28"
-    },
-    {
-     "api_id": "34174368",
-     "name": "Davide Merola",
-     "position": "FW",
-     "born": "2000-03-27"
-    },
-    {
-     "api_id": "34174378",
-     "name": "Davide Zappella",
-     "position": "DF",
-     "born": "1998-04-29"
-    },
-    {
-     "api_id": "34174437",
-     "name": "Gennaro Scognamiglio",
-     "position": "DF",
-     "born": "1987-04-24"
-    },
-    {
-     "api_id": "34174441",
-     "name": "Massimiliano Busellato",
-     "position": "MF",
-     "born": "1993-04-23"
-    },
-    {
-     "api_id": "34174443",
-     "name": "Cristian Galano",
-     "position": "FW",
-     "born": "1991-04-01"
-    },
-    {
-     "api_id": "34174444",
-     "name": "Damir Valencia",
-     "position": "FW",
-     "born": "1997-11-02"
-    },
-    {
-     "api_id": "34174529",
-     "name": "Riccardo Brosco",
-     "position": "DF",
-     "born": "1991-02-03"
-    },
-    {
-     "api_id": "34174534",
-     "name": "Fabio Maistro",
-     "position": "MF",
-     "born": "1998-04-05"
-    },
-    {
-     "api_id": "34193301",
-     "name": "Edoardo Vergani",
-     "position": "FW",
-     "born": "2001-02-06"
-    },
-    {
-     "api_id": "34193589",
-     "name": "Giorgio Altare",
-     "position": "DF",
-     "born": "1998-08-09"
-    },
-    {
-     "api_id": "34240625",
-     "name": "Andrea Ferraris",
-     "position": "FW",
-     "born": "2003-02-22"
-    },
-    {
-     "api_id": "34246375",
-     "name": "Lorenzo Sgarbi",
-     "position": "FW",
-     "born": "2001-03-24"
-    },
-    {
-     "api_id": "34248030",
-     "name": "Giacomo Olzer",
-     "position": "MF",
-     "born": "2001-04-14"
-    },
-    {
-     "api_id": "34274424",
-     "name": "Antonio Di Nardo",
-     "position": "FW",
-     "born": "1998-09-30"
-    },
-    {
-     "api_id": "34301171",
-     "name": "Leonardo Graziani",
-     "position": "MF",
-     "born": "2005-05-21"
-    },
-    {
-     "api_id": "34349092",
-     "name": "Flavio Russo",
-     "position": "FW",
-     "born": "2004-01-01"
-    },
-    {
-     "api_id": "34420050",
-     "name": "Filippo Pellacani",
-     "position": "DF",
-     "born": "1998-02-26"
-    },
-    {
-     "api_id": "34420051",
-     "name": "Matteo Milan",
-     "position": "DF",
-     "born": "2006-02-12"
-    },
-    {
-     "api_id": "34420052",
-     "name": "Giuseppe Saccomanni",
-     "position": "MF",
-     "born": "2006-07-09"
-    },
-    {
-     "api_id": "34420059",
-     "name": "Jacopo Sardo",
-     "position": "MF",
-     "born": "2005-03-08"
-    }
-   ]
-  },
   {
    "club": "Cesena FC",
    "api_team_id": "133669",
@@ -423,572 +195,536 @@
    ]
   },
   {
-   "club": "Virtus Entella",
-   "api_team_id": "134633",
+   "club": "Sampdoria",
+   "api_team_id": "133683",
    "players": [
     {
-     "api_id": "34147114",
-     "name": "Francesco Forte",
-     "position": "FW",
-     "born": "1993-05-01"
+     "api_id": "34146064",
+     "name": "Kevin Mbabu",
+     "position": "DF",
+     "born": "1995-04-19"
     },
     {
-     "api_id": "34148318",
-     "name": "Simone Colombi",
+     "api_id": "34147035",
+     "name": "Liam Henderson",
+     "position": "MF",
+     "born": "1996-04-25"
+    },
+    {
+     "api_id": "34147301",
+     "name": "Massimo Coda",
+     "position": "FW",
+     "born": "1988-11-10"
+    },
+    {
+     "api_id": "34149035",
+     "name": "Jordan Ferri",
+     "position": "MF",
+     "born": "1992-03-12"
+    },
+    {
+     "api_id": "34163625",
+     "name": "Lorenzo Insigne",
+     "position": "FW",
+     "born": "1991-06-04"
+    },
+    {
+     "api_id": "34164263",
+     "name": "Alex Ferrari",
+     "position": "DF",
+     "born": "1994-07-01"
+    },
+    {
+     "api_id": "34164452",
+     "name": "Antonin Barak",
+     "position": "MF",
+     "born": "1994-12-03"
+    },
+    {
+     "api_id": "34164562",
+     "name": "Fabio Depaoli",
+     "position": "DF",
+     "born": "1997-04-24"
+    },
+    {
+     "api_id": "34164577",
+     "name": "Antonino La Gumina",
+     "position": "FW",
+     "born": "1996-03-06"
+    },
+    {
+     "api_id": "34169500",
+     "name": "Yann Karamoh",
+     "position": "FW",
+     "born": "1998-07-08"
+    },
+    {
+     "api_id": "34169570",
+     "name": "Gennaro Tutino",
+     "position": "FW",
+     "born": "1996-08-20"
+    },
+    {
+     "api_id": "34172345",
+     "name": "Yari Verschaeren",
+     "position": "MF",
+     "born": "2001-07-12"
+    },
+    {
+     "api_id": "34172404",
+     "name": "Nicola Ravaglia",
      "position": "GK",
-     "born": "1991-07-01"
+     "born": "1988-12-12"
     },
     {
-     "api_id": "34172619",
-     "name": "Luca Vignali",
+     "api_id": "34174263",
+     "name": "Salvatore Esposito",
      "position": "MF",
-     "born": "1996-01-11"
+     "born": "2000-10-07"
     },
     {
-     "api_id": "34172631",
-     "name": "Lucas Felippe",
-     "position": "MF",
-     "born": "2000-05-03"
-    },
-    {
-     "api_id": "34174293",
-     "name": "Andrea Tiritiello",
+     "api_id": "34174380",
+     "name": "Mattia Viti",
      "position": "DF",
-     "born": "1995-03-28"
+     "born": "2002-01-24"
     },
     {
-     "api_id": "34192674",
-     "name": "Luca Parodi",
+     "api_id": "34174540",
+     "name": "Luca Ravanelli",
      "position": "DF",
-     "born": "1995-04-06"
+     "born": "1997-01-06"
     },
     {
-     "api_id": "34220129",
-     "name": "Leonardo Benedetti",
-     "position": "MF",
-     "born": "2000-06-06"
-    },
-    {
-     "api_id": "34229928",
-     "name": "Ivan Marconi",
-     "position": "DF",
-     "born": "1989-10-25"
-    },
-    {
-     "api_id": "34276385",
-     "name": "Niccolò Squizzato",
-     "position": "MF",
-     "born": "2002-01-07"
-    },
-    {
-     "api_id": "34278073",
-     "name": "Mattia Motolese",
-     "position": "DF",
-     "born": "2004-04-13"
-    },
-    {
-     "api_id": "34279487",
-     "name": "Giacomo Corona",
-     "position": "FW",
-     "born": "2004-02-24"
-    },
-    {
-     "api_id": "34293093",
-     "name": "Riccardo Turicchia",
-     "position": "DF",
-     "born": "2003-02-05"
-    },
-    {
-     "api_id": "34349076",
-     "name": "Federico Del Frate",
+     "api_id": "34175862",
+     "name": "Peter Vindahl",
      "position": "GK",
-     "born": "1995-12-21"
+     "born": "1998-02-16"
     },
     {
-     "api_id": "34349077",
-     "name": "Francesco Mezzoni",
-     "position": "MF",
-     "born": "2000-05-27"
-    },
-    {
-     "api_id": "34349078",
-     "name": "Andrea Franzoni",
-     "position": "MF",
-     "born": "1997-03-24"
-    },
-    {
-     "api_id": "34349080",
-     "name": "Bernat Guiu",
-     "position": "FW",
-     "born": "2000-09-20"
-    },
-    {
-     "api_id": "34432856",
-     "name": "Davide Bariti",
-     "position": "MF",
-     "born": "1991-09-07"
-    },
-    {
-     "api_id": "34432857",
-     "name": "Matteo Casarotto",
-     "position": "FW",
-     "born": "1998-05-07"
-    },
-    {
-     "api_id": "34433999",
-     "name": "Luigi Cuppone",
-     "position": "FW",
-     "born": "1997-08-06"
-    },
-    {
-     "api_id": "34437688",
-     "name": "Mattia Alborghetti",
+     "api_id": "34175941",
+     "name": "Stefan Gartenmann",
      "position": "DF",
-     "born": "1998-10-01"
+     "born": "1997-02-02"
     },
     {
-     "api_id": "34437689",
-     "name": "Nicolas Previtali",
+     "api_id": "34177950",
+     "name": "Alessandro Di Pardo",
      "position": "DF",
-     "born": "2004-11-20"
+     "born": "1999-07-18"
     },
     {
-     "api_id": "34437691",
-     "name": "Gabriele Costa",
+     "api_id": "34178318",
+     "name": "Oliver Abildgaard",
      "position": "MF",
-     "born": "2004-12-10"
+     "born": "1996-06-10"
     },
     {
-     "api_id": "34437693",
-     "name": "Tommaso Annoni",
-     "position": "MF",
-     "born": "2007-12-17"
-    },
-    {
-     "api_id": "34437695",
-     "name": "Stefano Di Mario",
-     "position": "MF",
-     "born": "2004-10-17"
-    },
-    {
-     "api_id": "34437696",
-     "name": "Mattia Tirelli",
+     "api_id": "34192439",
+     "name": "Danel Sinani",
      "position": "FW",
-     "born": "2002-06-30"
+     "born": "1997-04-05"
     },
     {
-     "api_id": "34439182",
-     "name": "Marwane Kritta",
+     "api_id": "34193299",
+     "name": "Filippo Delli Carri",
      "position": "DF",
-     "born": "2002-02-08"
+     "born": "1999-05-03"
+    },
+    {
+     "api_id": "34200498",
+     "name": "Bjorn Meijer",
+     "position": "DF",
+     "born": "2003-03-18"
+    },
+    {
+     "api_id": "34201890",
+     "name": "Elia Tantalocchi",
+     "position": "GK",
+     "born": "2004-06-30"
+    },
+    {
+     "api_id": "34203586",
+     "name": "Lorenzo Malagrida",
+     "position": "MF",
+     "born": "2003-10-24"
+    },
+    {
+     "api_id": "34215661",
+     "name": "Simone Pafundi",
+     "position": "MF",
+     "born": "2006-03-14"
+    },
+    {
+     "api_id": "34218473",
+     "name": "Tobias Lauritsen",
+     "position": "FW",
+     "born": "1997-08-30"
+    },
+    {
+     "api_id": "34219797",
+     "name": "Stefano Girelli",
+     "position": "MF",
+     "born": "2001-01-09"
+    },
+    {
+     "api_id": "34220164",
+     "name": "Antoine Makoumbou",
+     "position": "MF",
+     "born": "1998-07-18"
+    },
+    {
+     "api_id": "34229895",
+     "name": "Alessandro Bellemo",
+     "position": "MF",
+     "born": "1995-08-07"
+    },
+    {
+     "api_id": "34242451",
+     "name": "Tjaš Begić",
+     "position": "FW",
+     "born": "2003-06-30"
+    },
+    {
+     "api_id": "34244698",
+     "name": "Stipe Vulikic",
+     "position": "DF",
+     "born": "2001-01-23"
+    },
+    {
+     "api_id": "34245744",
+     "name": "Manuel Cicconi",
+     "position": "MF",
+     "born": "1997-06-27"
+    },
+    {
+     "api_id": "34259486",
+     "name": "Víctor Narro",
+     "position": "FW",
+     "born": "1999-05-27"
+    },
+    {
+     "api_id": "34272349",
+     "name": "Samuele Massolo",
+     "position": "GK",
+     "born": "1996-05-04"
+    },
+    {
+     "api_id": "34276955",
+     "name": "Nikola Sekulov",
+     "position": "FW",
+     "born": "2002-02-18"
+    },
+    {
+     "api_id": "34348172",
+     "name": "Francesco Conti",
+     "position": "DF",
+     "born": "2004-10-23"
+    },
+    {
+     "api_id": "34348173",
+     "name": "Simone Leonardi",
+     "position": "FW",
+     "born": "2005-07-18"
+    },
+    {
+     "api_id": "34349298",
+     "name": "Lorenzo Paratici",
+     "position": "FW",
+     "born": "2008-10-21"
+    },
+    {
+     "api_id": "34439191",
+     "name": "Andrey Nikolaev Krastev",
+     "position": "GK",
+     "born": "2008-08-04"
     }
    ]
   },
   {
-   "club": "Juve Stabia",
-   "api_team_id": "133696",
+   "club": "Ascoli Calcio",
+   "api_team_id": "133686",
    "players": [
     {
-     "api_id": "34148421",
-     "name": "Alessandro Mastalli",
+     "api_id": "34147122",
+     "name": "Enrico Baldini",
      "position": "MF",
-     "born": "1996-02-07"
+     "born": "1996-11-13"
     },
     {
-     "api_id": "34164494",
-     "name": "Giovanni Volpicelli",
-     "position": "MF",
-     "born": "1999-09-24"
-    },
-    {
-     "api_id": "34174356",
-     "name": "Tomi Petrović",
+     "api_id": "34147181",
+     "name": "Giacomo Beretta",
      "position": "FW",
-     "born": "1999-03-11"
+     "born": "1992-03-14"
     },
     {
-     "api_id": "34174364",
-     "name": "Francesco Donati",
+     "api_id": "34147221",
+     "name": "Matteo Ricci",
+     "position": "MF",
+     "born": "1994-05-27"
+    },
+    {
+     "api_id": "34147869",
+     "name": "Tommaso Bianchi",
+     "position": "MF",
+     "born": "1988-11-01"
+    },
+    {
+     "api_id": "34147873",
+     "name": "Giuseppe Bellusci",
      "position": "DF",
-     "born": "2001-01-20"
+     "born": "1989-08-21"
     },
     {
-     "api_id": "34174367",
-     "name": "Kevin Piscopo",
-     "position": "MF",
-     "born": "1998-02-06"
-    },
-    {
-     "api_id": "34222149",
-     "name": "Lorenzo Carissoni",
-     "position": "DF",
-     "born": "1997-02-07"
-    },
-    {
-     "api_id": "34236461",
-     "name": "Nicola Mosti",
-     "position": "MF",
-     "born": "1998-02-07"
-    },
-    {
-     "api_id": "34236495",
-     "name": "Thomas Battistella",
-     "position": "MF",
-     "born": "2001-07-29"
-    },
-    {
-     "api_id": "34245765",
-     "name": "Daniele Mignanelli",
-     "position": "DF",
-     "born": "1993-05-10"
-    },
-    {
-     "api_id": "34245767",
-     "name": "Christian Pierobon",
-     "position": "MF",
-     "born": "2002-03-26"
-    },
-    {
-     "api_id": "34274312",
-     "name": "Leonardo Candellone",
+     "api_id": "34148434",
+     "name": "Simone Andrea Ganz",
      "position": "FW",
-     "born": "1997-09-15"
+     "born": "1993-09-21"
     },
     {
-     "api_id": "34285742",
-     "name": "Marco Bellich",
+     "api_id": "34148448",
+     "name": "Lorenzo Venuti",
      "position": "DF",
-     "born": "1999-05-05"
+     "born": "1995-04-12"
     },
     {
-     "api_id": "34287744",
-     "name": "Marco Ruggero",
+     "api_id": "34155640",
+     "name": "Eric Botteghin",
      "position": "DF",
-     "born": "2000-06-01"
+     "born": "1987-08-31"
     },
     {
-     "api_id": "34297935",
-     "name": "Paolo Vismara",
+     "api_id": "34161360",
+     "name": "Lorenzo Rosseti",
+     "position": "FW",
+     "born": "1994-08-05"
+    },
+    {
+     "api_id": "34162110",
+     "name": "Fabrizio Caligara",
+     "position": "MF",
+     "born": "2000-04-12"
+    },
+    {
+     "api_id": "34164380",
+     "name": "Erick Ferigra",
+     "position": "DF",
+     "born": "1999-02-07"
+    },
+    {
+     "api_id": "34164461",
+     "name": "Mirko Eramo",
+     "position": "MF",
+     "born": "1989-07-12"
+    },
+    {
+     "api_id": "34169566",
+     "name": "Andrea Danzi",
+     "position": "MF",
+     "born": "1999-02-25"
+    },
+    {
+     "api_id": "34170042",
+     "name": "Vincenzo Millico",
+     "position": "FW",
+     "born": "2000-08-12"
+    },
+    {
+     "api_id": "34172311",
+     "name": "Oliver Kragl",
+     "position": "MF",
+     "born": "1990-05-12"
+    },
+    {
+     "api_id": "34172571",
+     "name": "Gian Marco Crespi",
      "position": "GK",
+     "born": "2001-06-28"
+    },
+    {
+     "api_id": "34172607",
+     "name": "Gennaro Acampora",
+     "position": "MF",
+     "born": "1994-03-19"
+    },
+    {
+     "api_id": "34174276",
+     "name": "Daniele Puttini",
+     "position": "DF",
+     "born": "1996-06-08"
+    },
+    {
+     "api_id": "34174280",
+     "name": "Cosimo Chiricò",
+     "position": "FW",
+     "born": "1991-10-05"
+    },
+    {
+     "api_id": "34174281",
+     "name": "Davide Petrucci",
+     "position": "MF",
+     "born": "1991-10-05"
+    },
+    {
+     "api_id": "34174351",
+     "name": "Matteo Brunori",
+     "position": "FW",
+     "born": "1994-11-01"
+    },
+    {
+     "api_id": "34174393",
+     "name": "Samuele Damiani",
+     "position": "MF",
+     "born": "1998-01-30"
+    },
+    {
+     "api_id": "34174537",
+     "name": "Marcos Curado",
+     "position": "DF",
+     "born": "1995-05-09"
+    },
+    {
+     "api_id": "34174552",
+     "name": "Niccolò Tofanari",
+     "position": "DF",
+     "born": "1998-05-12"
+    },
+    {
+     "api_id": "34174553",
+     "name": "Danilo Quaranta",
+     "position": "DF",
+     "born": "1997-03-23"
+    },
+    {
+     "api_id": "34174554",
+     "name": "Alberto Gerbo",
+     "position": "MF",
+     "born": "1989-11-09"
+    },
+    {
+     "api_id": "34200638",
+     "name": "Tommaso Milanese",
+     "position": "MF",
+     "born": "2002-07-31"
+    },
+    {
+     "api_id": "34218807",
+     "name": "Federico Gattoni",
+     "position": "DF",
+     "born": "1999-02-16"
+    },
+    {
+     "api_id": "34229838",
+     "name": "Marcello Falzerano",
+     "position": "MF",
+     "born": "1991-04-12"
+    },
+    {
+     "api_id": "34229839",
+     "name": "Samuel Giovane",
+     "position": "MF",
      "born": "2003-03-28"
     },
     {
-     "api_id": "34298356",
-     "name": "Filippo Reale",
-     "position": "FW",
-     "born": "2006-02-24"
+     "api_id": "34229921",
+     "name": "Abdoul Guiébré",
+     "position": "DF",
+     "born": "1997-07-17"
     },
     {
-     "api_id": "34349081",
-     "name": "Nermin Karić",
+     "api_id": "34229936",
+     "name": "Andrea Oliveri",
      "position": "MF",
-     "born": "1999-06-23"
+     "born": "2003-01-14"
     },
     {
-     "api_id": "34434109",
-     "name": "Alessandro Louati",
+     "api_id": "34229964",
+     "name": "Erdis Kraja",
      "position": "MF",
-     "born": "2003-01-11"
-    }
-   ]
-  },
-  {
-   "club": "AC Monza",
-   "api_team_id": "134270",
-   "players": [
-    {
-     "api_id": "34162167",
-     "name": "Keita Baldé",
-     "position": "FW",
-     "born": "1995-03-08"
+     "born": "2000-07-07"
     },
     {
-     "api_id": "34162312",
-     "name": "Patrick Cutrone",
-     "position": "FW",
-     "born": "1998-01-03"
-    },
-    {
-     "api_id": "34164232",
-     "name": "Matteo Pessina",
+     "api_id": "34235016",
+     "name": "Giovanni Corradini",
      "position": "MF",
-     "born": "1997-04-21"
+     "born": "2002-11-12"
     },
     {
-     "api_id": "34169540",
-     "name": "Demba Thiam",
+     "api_id": "34235037",
+     "name": "Federico Dionisi",
+     "position": "FW",
+     "born": "1987-06-16"
+    },
+    {
+     "api_id": "34235039",
+     "name": "Jacopo Tarantino",
+     "position": "FW",
+     "born": "2005-02-15"
+    },
+    {
+     "api_id": "34236478",
+     "name": "Simone D'Uffizi",
+     "position": "FW",
+     "born": "2004-09-15"
+    },
+    {
+     "api_id": "34252167",
+     "name": "Samuele Vitale",
      "position": "GK",
-     "born": "1998-03-09"
+     "born": "2002-08-10"
     },
     {
-     "api_id": "34172569",
-     "name": "Andrea Carboni",
+     "api_id": "34273819",
+     "name": "Manuel Nicoletti",
      "position": "DF",
-     "born": "2001-02-04"
+     "born": "1998-12-09"
     },
     {
-     "api_id": "34174270",
-     "name": "Andrea Colpani",
+     "api_id": "34301798",
+     "name": "Sergiu Perciun",
      "position": "MF",
-     "born": "1999-05-11"
+     "born": "2006-04-23"
     },
     {
-     "api_id": "34174433",
-     "name": "Patrick Ciurria",
-     "position": "FW",
-     "born": "1995-02-09"
-    },
-    {
-     "api_id": "34174530",
-     "name": "Dany Mota",
-     "position": "FW",
-     "born": "1998-05-02"
-    },
-    {
-     "api_id": "34174557",
-     "name": "Michael Folorunsho",
+     "api_id": "34303956",
+     "name": "Giacomo De Pieri",
      "position": "MF",
-     "born": "1998-02-07"
+     "born": "2006-12-29"
     },
     {
-     "api_id": "34176186",
-     "name": "Noel Törnqvist",
+     "api_id": "34437728",
+     "name": "Davide Barosi",
      "position": "GK",
-     "born": "2002-02-01"
+     "born": "2000-03-30"
     },
     {
-     "api_id": "34176973",
-     "name": "Valentin Antov",
-     "position": "DF",
-     "born": "2000-11-09"
-    },
-    {
-     "api_id": "34178287",
-     "name": "Ricardo Mangas",
-     "position": "DF",
-     "born": "1998-03-19"
-    },
-    {
-     "api_id": "34179446",
-     "name": "Idrissa Touré",
+     "api_id": "34439168",
+     "name": "Andrea Silipo",
      "position": "MF",
-     "born": "1998-04-29"
+     "born": "2001-04-17"
     },
     {
-     "api_id": "34195006",
-     "name": "Cyril Ngonge",
+     "api_id": "34439169",
+     "name": "Luca Lo Scalzo",
+     "position": "MF",
+     "born": "2007-01-01"
+    },
+    {
+     "api_id": "34439170",
+     "name": "Amine Chakir",
      "position": "FW",
-     "born": "2000-05-26"
+     "born": "2000-10-29"
     },
     {
-     "api_id": "34200191",
-     "name": "Samuele Birindelli",
+     "api_id": "34439171",
+     "name": "Nicholas Rizzo",
      "position": "DF",
-     "born": "1999-07-19"
+     "born": "2000-03-11"
     },
     {
-     "api_id": "34226337",
-     "name": "Jan Ziolkowski",
-     "position": "DF",
-     "born": "2005-06-05"
-    },
-    {
-     "api_id": "34227238",
-     "name": "Omari Forson",
-     "position": "MF",
-     "born": "2004-07-20"
-    },
-    {
-     "api_id": "34229905",
-     "name": "Lorenzo Lucchesi",
-     "position": "DF",
-     "born": "2003-05-09"
-    },
-    {
-     "api_id": "34231625",
-     "name": "Exequiel Zeballos",
+     "api_id": "34439172",
+     "name": "Don Bolsius",
      "position": "FW",
-     "born": "2002-04-24"
-    },
-    {
-     "api_id": "34244625",
-     "name": "Adam Bakoune",
-     "position": "DF",
-     "born": "2006-02-06"
-    },
-    {
-     "api_id": "34247805",
-     "name": "Ebenezer Akinsanmiro",
-     "position": "MF",
-     "born": "2004-11-25"
-    },
-    {
-     "api_id": "34248370",
-     "name": "Saba Goglichidze",
-     "position": "DF",
-     "born": "2004-06-25"
-    },
-    {
-     "api_id": "34265112",
-     "name": "Kevin Martins",
-     "position": "FW",
-     "born": "2005-01-31"
-    },
-    {
-     "api_id": "34294370",
-     "name": "Leonardo Colombo",
-     "position": "MF",
-     "born": "2005-06-04"
-    },
-    {
-     "api_id": "34294658",
-     "name": "Jay Robinson",
-     "position": "FW",
-     "born": "2007-03-15"
-    },
-    {
-     "api_id": "34297656",
-     "name": "Manga Foe Ondoa",
-     "position": "MF",
-     "born": "2005-12-12"
-    },
-    {
-     "api_id": "34301989",
-     "name": "Eddy Kouadio",
-     "position": "DF",
-     "born": "2006-05-07"
-    },
-    {
-     "api_id": "34346107",
-     "name": "Aljaž Strajnar",
-     "position": "GK",
-     "born": "2007-08-16"
-    },
-    {
-     "api_id": "34419690",
-     "name": "Gustavo Varela",
-     "position": "FW",
-     "born": "2005-01-30"
-    }
-   ]
-  },
-  {
-   "club": "Mantova",
-   "api_team_id": "133845",
-   "players": [
-    {
-     "api_id": "34147002",
-     "name": "Mattia Aramu",
-     "position": "MF",
-     "born": "1995-05-14"
-    },
-    {
-     "api_id": "34148236",
-     "name": "Simone Aldrovandi",
-     "position": "DF",
-     "born": "1994-04-02"
-    },
-    {
-     "api_id": "34148280",
-     "name": "Siqueira Luciano",
-     "position": "MF",
-     "born": "1975-12-03"
-    },
-    {
-     "api_id": "34169399",
-     "name": "Lorenzo Andrenacci",
-     "position": "GK",
-     "born": "1995-01-02"
-    },
-    {
-     "api_id": "34169479",
-     "name": "Žan Majer",
-     "position": "MF",
-     "born": "1992-07-25"
-    },
-    {
-     "api_id": "34192662",
-     "name": "Valerio Mantovani",
-     "position": "DF",
-     "born": "1996-04-18"
-    },
-    {
-     "api_id": "34192668",
-     "name": "Mirko Bruccini",
-     "position": "MF",
-     "born": "1986-01-18"
-    },
-    {
-     "api_id": "34193309",
-     "name": "Simone Trimboli",
-     "position": "MF",
-     "born": "2002-04-19"
-    },
-    {
-     "api_id": "34235017",
-     "name": "Rachid Kouda",
-     "position": "MF",
-     "born": "2002-07-25"
-    },
-    {
-     "api_id": "34242846",
-     "name": "Matteo Solini",
-     "position": "DF",
-     "born": "1993-03-09"
-    },
-    {
-     "api_id": "34270506",
-     "name": "Francesco Galuppini",
-     "position": "FW",
-     "born": "1993-10-17"
-    },
-    {
-     "api_id": "34288147",
-     "name": "Davis Mensah",
-     "position": "FW",
-     "born": "1991-08-02"
-    },
-    {
-     "api_id": "34291229",
-     "name": "Francesco Ruocco",
-     "position": "FW",
-     "born": "2001-03-23"
-    },
-    {
-     "api_id": "34294850",
-     "name": "Davide Bragantini",
-     "position": "FW",
-     "born": "2003-08-17"
-    },
-    {
-     "api_id": "34300441",
-     "name": "Cristiano Bani",
-     "position": "MF",
-     "born": "1999-01-14"
-    },
-    {
-     "api_id": "34348324",
-     "name": "Cesar Falletti",
-     "position": "MF",
-     "born": "1992-12-02"
-    },
-    {
-     "api_id": "34349089",
-     "name": "Nicolò Radaelli",
-     "position": "DF",
-     "born": "2003-01-24"
-    },
-    {
-     "api_id": "34349090",
-     "name": "Stefano Cella",
-     "position": "DF",
-     "born": "2001-07-27"
-    },
-    {
-     "api_id": "34419869",
-     "name": "Eman Kospo",
-     "position": "DF",
-     "born": "2007-05-17"
+     "born": "1998-11-29"
     }
    ]
   },
@@ -1251,920 +987,1046 @@
    ]
   },
   {
-   "club": "Padova",
-   "api_team_id": "135950",
+   "club": "Juve Stabia",
+   "api_team_id": "133696",
    "players": [
     {
-     "api_id": "34147097",
-     "name": "Lorenzo Crisetig",
+     "api_id": "34148421",
+     "name": "Alessandro Mastalli",
      "position": "MF",
-     "born": "1993-01-20"
+     "born": "1996-02-07"
     },
     {
-     "api_id": "34147129",
-     "name": "Antonio Donnarumma",
+     "api_id": "34164494",
+     "name": "Giovanni Volpicelli",
+     "position": "MF",
+     "born": "1999-09-24"
+    },
+    {
+     "api_id": "34174356",
+     "name": "Tomi Petrović",
+     "position": "FW",
+     "born": "1999-03-11"
+    },
+    {
+     "api_id": "34174364",
+     "name": "Francesco Donati",
+     "position": "DF",
+     "born": "2001-01-20"
+    },
+    {
+     "api_id": "34174367",
+     "name": "Kevin Piscopo",
+     "position": "MF",
+     "born": "1998-02-06"
+    },
+    {
+     "api_id": "34222149",
+     "name": "Lorenzo Carissoni",
+     "position": "DF",
+     "born": "1997-02-07"
+    },
+    {
+     "api_id": "34236461",
+     "name": "Nicola Mosti",
+     "position": "MF",
+     "born": "1998-02-07"
+    },
+    {
+     "api_id": "34236495",
+     "name": "Thomas Battistella",
+     "position": "MF",
+     "born": "2001-07-29"
+    },
+    {
+     "api_id": "34245765",
+     "name": "Daniele Mignanelli",
+     "position": "DF",
+     "born": "1993-05-10"
+    },
+    {
+     "api_id": "34245767",
+     "name": "Christian Pierobon",
+     "position": "MF",
+     "born": "2002-03-26"
+    },
+    {
+     "api_id": "34274312",
+     "name": "Leonardo Candellone",
+     "position": "FW",
+     "born": "1997-09-15"
+    },
+    {
+     "api_id": "34285742",
+     "name": "Marco Bellich",
+     "position": "DF",
+     "born": "1999-05-05"
+    },
+    {
+     "api_id": "34287744",
+     "name": "Marco Ruggero",
+     "position": "DF",
+     "born": "2000-06-01"
+    },
+    {
+     "api_id": "34297935",
+     "name": "Paolo Vismara",
      "position": "GK",
-     "born": "1990-07-07"
+     "born": "2003-03-28"
     },
     {
-     "api_id": "34147224",
-     "name": "Gianluca Caprari",
+     "api_id": "34298356",
+     "name": "Filippo Reale",
      "position": "FW",
-     "born": "1993-07-30"
+     "born": "2006-02-24"
     },
     {
-     "api_id": "34148348",
-     "name": "Daniele Baselli",
+     "api_id": "34349081",
+     "name": "Nermin Karić",
      "position": "MF",
-     "born": "1993-03-12"
+     "born": "1999-06-23"
     },
     {
-     "api_id": "34163683",
-     "name": "Antonio Barreca",
-     "position": "DF",
-     "born": "1995-03-18"
-    },
-    {
-     "api_id": "34164431",
-     "name": "Kevin Lasagna",
-     "position": "FW",
-     "born": "1992-08-10"
-    },
-    {
-     "api_id": "34169445",
-     "name": "Paolo Ghiglione",
-     "position": "FW",
-     "born": "1997-02-02"
-    },
-    {
-     "api_id": "34172675",
-     "name": "Jacopo Dezi",
+     "api_id": "34434109",
+     "name": "Alessandro Louati",
      "position": "MF",
-     "born": "1992-02-10"
-    },
-    {
-     "api_id": "34174515",
-     "name": "Niko Kirwan",
-     "position": "MF",
-     "born": "1995-09-04"
-    },
-    {
-     "api_id": "34174586",
-     "name": "Francesco Belli",
-     "position": "DF",
-     "born": "1994-03-16"
-    },
-    {
-     "api_id": "34178453",
-     "name": "Cristian Buonaiuto",
-     "position": "MF",
-     "born": "1992-12-29"
-    },
-    {
-     "api_id": "34220568",
-     "name": "Alessandro Sorrentino",
-     "position": "GK",
-     "born": "2002-04-03"
-    },
-    {
-     "api_id": "34229855",
-     "name": "Nicolas Galazzi",
-     "position": "MF",
-     "born": "2000-12-18"
-    },
-    {
-     "api_id": "34245833",
-     "name": "Mattia Bortolussi",
-     "position": "FW",
-     "born": "1996-05-02"
-    },
-    {
-     "api_id": "34245840",
-     "name": "Luca Villa",
-     "position": "DF",
-     "born": "1999-11-14"
-    },
-    {
-     "api_id": "34245841",
-     "name": "Carlo Faedo",
-     "position": "DF",
-     "born": "1999-05-18"
-    },
-    {
-     "api_id": "34245842",
-     "name": "Kevin Varas Marcillo",
-     "position": "MF",
-     "born": "1993-05-26"
-    },
-    {
-     "api_id": "34245843",
-     "name": "Marco Perrotta",
-     "position": "DF",
-     "born": "1994-02-14"
-    },
-    {
-     "api_id": "34245844",
-     "name": "Alessandro Capelli",
-     "position": "MF",
-     "born": "1997-04-20"
-    },
-    {
-     "api_id": "34245846",
-     "name": "Alberto Spagnoli",
-     "position": "FW",
-     "born": "1994-10-02"
-    },
-    {
-     "api_id": "34434241",
-     "name": "Pietro Fusi",
-     "position": "MF",
-     "born": "1998-01-21"
-    },
-    {
-     "api_id": "34434242",
-     "name": "Nicola Valente",
-     "position": "FW",
-     "born": "1991-10-06"
-    },
-    {
-     "api_id": "34434243",
-     "name": "Alessandro Seghetti",
-     "position": "FW",
-     "born": "2004-01-11"
-    },
-    {
-     "api_id": "34434244",
-     "name": "Edoardo Caporello",
-     "position": "MF",
-     "born": "2006-07-24"
-    },
-    {
-     "api_id": "34434245",
-     "name": "Louis Nascimento Mouquet",
-     "position": "GK",
-     "born": "2004-07-21"
-    },
-    {
-     "api_id": "34434246",
-     "name": "Alessandro Boi",
-     "position": "DF",
-     "born": "2005-03-01"
-    },
-    {
-     "api_id": "34434247",
-     "name": "Nicolò Bensi",
-     "position": "GK",
-     "born": "2009-08-29"
-    },
-    {
-     "api_id": "34434248",
-     "name": "Jonathan Silva Pertinhes",
-     "position": "MF",
-     "born": "2004-04-24"
+     "born": "2003-01-11"
     }
    ]
   },
   {
-   "club": "Palermo FC",
-   "api_team_id": "138166",
+   "club": "Modena FC",
+   "api_team_id": "133700",
    "players": [
     {
-     "api_id": "34147089",
-     "name": "Francesco Bardi",
+     "api_id": "34147629",
+     "name": "Balint Bajner",
+     "position": "FW",
+     "born": "1990-11-18"
+    },
+    {
+     "api_id": "34148219",
+     "name": "Andrea Belotti",
+     "position": "FW",
+     "born": "1993-12-20"
+    },
+    {
+     "api_id": "34148322",
+     "name": "Simone Gozzi",
+     "position": "DF",
+     "born": "1986-04-13"
+    },
+    {
+     "api_id": "34148340",
+     "name": "Mattia Caldara",
+     "position": "DF",
+     "born": "1994-05-05"
+    },
+    {
+     "api_id": "34164266",
+     "name": "Grégoire Defrel",
+     "position": "FW",
+     "born": "1991-06-17"
+    },
+    {
+     "api_id": "34164438",
+     "name": "Francesco Zampano",
+     "position": "DF",
+     "born": "1993-09-30"
+    },
+    {
+     "api_id": "34170219",
+     "name": "Leandro Chichizola",
      "position": "GK",
-     "born": "1992-11-18"
+     "born": "1990-03-27"
     },
     {
-     "api_id": "34147128",
-     "name": "Mattia Perin",
-     "position": "GK",
-     "born": "1992-11-10"
-    },
-    {
-     "api_id": "34147222",
-     "name": "Luca Mazzitelli",
+     "api_id": "34174267",
+     "name": "Marco Armellino",
      "position": "MF",
-     "born": "1995-11-15"
+     "born": "1989-08-21"
     },
     {
-     "api_id": "34147227",
-     "name": "Francesco Di Mariano",
+     "api_id": "34174315",
+     "name": "Ettore Gliozzi",
      "position": "FW",
-     "born": "1996-04-20"
+     "born": "1995-09-23"
     },
     {
-     "api_id": "34148043",
-     "name": "Federico Barba",
+     "api_id": "34174474",
+     "name": "Gabriele Ferrarini",
      "position": "DF",
-     "born": "1993-09-01"
+     "born": "2000-04-09"
     },
     {
-     "api_id": "34148587",
-     "name": "Jesse Joronen",
-     "position": "GK",
-     "born": "1993-03-21"
-    },
-    {
-     "api_id": "34163494",
-     "name": "Giangiacomo Magnani",
-     "position": "DF",
-     "born": "1995-10-04"
-    },
-    {
-     "api_id": "34164348",
-     "name": "Alfred Gomis",
-     "position": "GK",
-     "born": "1993-09-05"
-    },
-    {
-     "api_id": "34164476",
-     "name": "Fabio Lucioni",
-     "position": "DF",
-     "born": "1987-09-25"
-    },
-    {
-     "api_id": "34164513",
-     "name": "Mamadou Coulibaly",
-     "position": "MF",
-     "born": "1999-02-03"
-    },
-    {
-     "api_id": "34164561",
-     "name": "Mattia Bani",
-     "position": "DF",
-     "born": "1993-12-10"
-    },
-    {
-     "api_id": "34169222",
-     "name": "Joel Pohjanpalo",
+     "api_id": "34174497",
+     "name": "Luca Strizzolo",
      "position": "FW",
-     "born": "1994-09-13"
+     "born": "1992-04-29"
     },
     {
-     "api_id": "34169501",
-     "name": "Hernani",
-     "position": "MF",
-     "born": "1994-03-27"
-    },
-    {
-     "api_id": "34169509",
-     "name": "Tommaso Augello",
+     "api_id": "34174499",
+     "name": "Davide Adorni",
      "position": "DF",
-     "born": "1994-08-30"
+     "born": "1992-08-09"
     },
     {
-     "api_id": "34169542",
-     "name": "Federico Di Francesco",
-     "position": "FW",
-     "born": "1994-06-14"
-    },
-    {
-     "api_id": "34170502",
-     "name": "Dennis Johnsen",
-     "position": "FW",
-     "born": "1998-02-17"
-    },
-    {
-     "api_id": "34172346",
-     "name": "Roberto Insigne",
-     "position": "FW",
-     "born": "1994-05-11"
-    },
-    {
-     "api_id": "34172610",
-     "name": "Emmanuel Gyasi",
-     "position": "FW",
-     "born": "1994-01-11"
-    },
-    {
-     "api_id": "34172614",
-     "name": "Nahuell Estévez",
-     "position": "MF",
-     "born": "1995-11-14"
-    },
-    {
-     "api_id": "34172621",
-     "name": "Jacopo Segre",
-     "position": "MF",
-     "born": "1997-02-17"
-    },
-    {
-     "api_id": "34174264",
-     "name": "Gabriel Espeto",
-     "position": "FW",
-     "born": "1997-04-18"
-    },
-    {
-     "api_id": "34174386",
-     "name": "Leo Štulac",
-     "position": "MF",
-     "born": "1994-09-26"
-    },
-    {
-     "api_id": "34174473",
-     "name": "Pietro Ceccaroni",
-     "position": "DF",
-     "born": "1995-12-21"
-    },
-    {
-     "api_id": "34174574",
-     "name": "Davide Bettella",
-     "position": "DF",
-     "born": "2000-04-07"
-    },
-    {
-     "api_id": "34193355",
-     "name": "Claudio Gomes",
-     "position": "MF",
-     "born": "2000-07-23"
-    },
-    {
-     "api_id": "34200192",
-     "name": "Filippo Ranocchia",
-     "position": "MF",
-     "born": "2001-05-14"
-    },
-    {
-     "api_id": "34216746",
-     "name": "Tommaso Cassandro",
-     "position": "DF",
-     "born": "2000-01-09"
-    },
-    {
-     "api_id": "34223816",
-     "name": "Kristoffer Lund",
-     "position": "DF",
-     "born": "2002-05-14"
-    },
-    {
-     "api_id": "34228352",
-     "name": "Niccolò Pierozzi",
-     "position": "DF",
-     "born": "2001-09-12"
-    },
-    {
-     "api_id": "34229870",
-     "name": "Antonio Palumbo",
-     "position": "MF",
-     "born": "1996-08-06"
-    },
-    {
-     "api_id": "34229896",
-     "name": "Alessandro Gabrielloni",
-     "position": "FW",
-     "born": "1994-07-10"
-    },
-    {
-     "api_id": "34229916",
-     "name": "Mirko Pigliacelli",
-     "position": "GK",
-     "born": "1993-06-30"
-    },
-    {
-     "api_id": "34235041",
-     "name": "Edoardo Soleri",
-     "position": "FW",
-     "born": "1997-10-19"
-    },
-    {
-     "api_id": "34245839",
-     "name": "Mattia Fortin",
-     "position": "GK",
-     "born": "2003-07-08"
-    },
-    {
-     "api_id": "34252175",
-     "name": "Andrea Bozzolan",
-     "position": "DF",
-     "born": "2004-02-23"
-    },
-    {
-     "api_id": "34290624",
-     "name": "Patryk Peda",
-     "position": "DF",
-     "born": "2002-04-16"
-    },
-    {
-     "api_id": "34296620",
-     "name": "Manfredi Nespola",
-     "position": "GK",
-     "born": "2005-02-16"
-    },
-    {
-     "api_id": "34301586",
-     "name": "Dominic Vavassori",
-     "position": "FW",
-     "born": "2005-12-09"
-    }
-   ]
-  },
-  {
-   "club": "Reggiana",
-   "api_team_id": "137121",
-   "players": [
-    {
-     "api_id": "34147164",
-     "name": "Mario Sampirisi",
-     "position": "DF",
-     "born": "1992-10-31"
-    },
-    {
-     "api_id": "34174223",
-     "name": "Manolo Portanova",
-     "position": "MF",
-     "born": "2000-06-02"
-    },
-    {
-     "api_id": "34174257",
-     "name": "Przemysław Szymiński",
-     "position": "DF",
-     "born": "1994-06-24"
-    },
-    {
-     "api_id": "34174272",
-     "name": "Andrea Papetti",
-     "position": "DF",
-     "born": "2002-07-03"
-    },
-    {
-     "api_id": "34174377",
-     "name": "Riccardo Fiamozzi",
-     "position": "DF",
-     "born": "1993-05-18"
-    },
-    {
-     "api_id": "34174451",
-     "name": "Massimo Bertagnoli",
-     "position": "MF",
-     "born": "1999-02-26"
-    },
-    {
-     "api_id": "34174509",
-     "name": "Riccardo Martinelli",
-     "position": "DF",
-     "born": "1991-04-30"
-    },
-    {
-     "api_id": "34174511",
-     "name": "Marcos Espeche",
-     "position": "DF",
-     "born": "1985-06-18"
-    },
-    {
-     "api_id": "34174513",
-     "name": "Igor Radrezza",
-     "position": "MF",
-     "born": "1993-06-06"
-    },
-    {
-     "api_id": "34174514",
-     "name": "Simone Muratore",
-     "position": "MF",
-     "born": "1998-05-30"
-    },
-    {
-     "api_id": "34174517",
-     "name": "Davide Voltan",
-     "position": "FW",
-     "born": "1995-04-15"
-    },
-    {
-     "api_id": "34174539",
-     "name": "Fausto Rossi",
-     "position": "MF",
-     "born": "1990-12-03"
-    },
-    {
-     "api_id": "34174544",
-     "name": "Lorenzo Libutti",
-     "position": "DF",
-     "born": "1997-09-17"
-    },
-    {
-     "api_id": "34174545",
-     "name": "Ivan Varone",
-     "position": "MF",
-     "born": "1992-10-11"
-    },
-    {
-     "api_id": "34174567",
-     "name": "Filippo Nardi",
-     "position": "MF",
-     "born": "1998-03-03"
-    },
-    {
-     "api_id": "34174580",
-     "name": "Giacomo Venturi",
-     "position": "GK",
-     "born": "1992-01-02"
-    },
-    {
-     "api_id": "34175692",
-     "name": "Thomas Henry",
-     "position": "FW",
-     "born": "1994-09-20"
-    },
-    {
-     "api_id": "34179940",
-     "name": "Cedric Gondo",
-     "position": "FW",
-     "born": "1996-11-25"
-    },
-    {
-     "api_id": "34220550",
-     "name": "Mathis Lambourde",
-     "position": "FW",
-     "born": "2006-01-09"
-    },
-    {
-     "api_id": "34226362",
-     "name": "Mateus Vanelli Lusuardi",
-     "position": "DF",
-     "born": "2004-01-08"
-    },
-    {
-     "api_id": "34229865",
-     "name": "Manuel Marras",
-     "position": "FW",
-     "born": "1993-07-09"
-    },
-    {
-     "api_id": "34229889",
-     "name": "Natan Girma",
-     "position": "MF",
-     "born": "2001-12-11"
-    },
-    {
-     "api_id": "34229892",
-     "name": "Elvis Kabashi",
-     "position": "MF",
-     "born": "1994-02-20"
-    },
-    {
-     "api_id": "34229893",
-     "name": "Paolo Rozzio",
-     "position": "DF",
-     "born": "1992-07-22"
-    },
-    {
-     "api_id": "34229942",
-     "name": "Matteo Rover",
-     "position": "FW",
-     "born": "1999-02-20"
-    },
-    {
-     "api_id": "34229950",
-     "name": "Stefano Pettinari",
-     "position": "FW",
-     "born": "1992-01-27"
-    },
-    {
-     "api_id": "34236486",
-     "name": "Gianluca Saro",
-     "position": "GK",
-     "born": "2000-06-25"
-    },
-    {
-     "api_id": "34247846",
-     "name": "Matteo Maggio",
-     "position": "FW",
-     "born": "2002-01-06"
-    },
-    {
-     "api_id": "34247847",
-     "name": "Giacomo Cavallini",
-     "position": "DF",
-     "born": "2004-11-16"
-    },
-    {
-     "api_id": "34280101",
-     "name": "Charlys",
-     "position": "MF",
-     "born": "2004-02-19"
-    },
-    {
-     "api_id": "34433926",
-     "name": "Filip Brekalo",
-     "position": "DF",
-     "born": "2003-01-20"
-    },
-    {
-     "api_id": "34433927",
-     "name": "Edoardo Cavaliere",
-     "position": "FW",
-     "born": "2006-05-30"
-    },
-    {
-     "api_id": "34433928",
-     "name": "Noa Kljajic",
-     "position": "FW",
-     "born": "2006-05-19"
-    },
-    {
-     "api_id": "34433929",
-     "name": "Oumar Conte",
-     "position": "FW",
-     "born": "2007-01-14"
-    },
-    {
-     "api_id": "34433930",
-     "name": "Damiano Basili",
-     "position": "MF",
-     "born": "2004-02-02"
-    },
-    {
-     "api_id": "34433931",
-     "name": "Shaibu Nuhu",
-     "position": "MF",
-     "born": "2004-01-01"
-    },
-    {
-     "api_id": "34433932",
-     "name": "Francesco Vallarelli",
-     "position": "MF",
-     "born": "2005-05-16"
-    },
-    {
-     "api_id": "34433933",
-     "name": "Matteo Enza",
-     "position": "GK",
-     "born": "2007-04-09"
-    },
-    {
-     "api_id": "34433935",
-     "name": "Tomas Lepri",
-     "position": "DF",
-     "born": "2003-04-22"
-    },
-    {
-     "api_id": "34433936",
-     "name": "Martín Suárez Debattista",
-     "position": "MF",
-     "born": "2004-06-16"
-    }
-   ]
-  },
-  {
-   "club": "Spezia Calcio",
-   "api_team_id": "133879",
-   "players": [
-    {
-     "api_id": "34148148",
-     "name": "Jacopo Sala",
-     "position": "MF",
-     "born": "1991-12-05"
-    },
-    {
-     "api_id": "34148437",
-     "name": "Stefano Gori",
-     "position": "GK",
-     "born": "1996-03-09"
-    },
-    {
-     "api_id": "34161401",
-     "name": "Aleš Matějů",
-     "position": "DF",
-     "born": "1996-06-03"
-    },
-    {
-     "api_id": "34169401",
-     "name": "Andrea Cistana",
-     "position": "DF",
-     "born": "1997-04-01"
-    },
-    {
-     "api_id": "34169431",
-     "name": "Szymon Żurkowski",
-     "position": "MF",
-     "born": "1997-09-25"
-    },
-    {
-     "api_id": "34169447",
-     "name": "Francesco Cassata",
-     "position": "MF",
-     "born": "1997-07-16"
-    },
-    {
-     "api_id": "34172541",
-     "name": "Giuseppe Di Serio",
-     "position": "FW",
-     "born": "2001-07-20"
-    },
-    {
-     "api_id": "34174060",
-     "name": "Salvador Canals",
-     "position": "DF",
-     "born": "1998-01-21"
-    },
-    {
-     "api_id": "34177767",
-     "name": "Diego Falcinelli",
-     "position": "FW",
-     "born": "1991-06-26"
-    },
-    {
-     "api_id": "34192919",
-     "name": "Petko Hristov",
-     "position": "DF",
-     "born": "1999-03-01"
-    },
-    {
-     "api_id": "34193444",
-     "name": "Petar Zovko",
-     "position": "GK",
-     "born": "2002-03-25"
-    },
-    {
-     "api_id": "34193471",
-     "name": "Niccolò Pietra",
-     "position": "MF",
-     "born": "2003-09-28"
-    },
-    {
-     "api_id": "34193472",
-     "name": "Diego Zuppel",
-     "position": "FW",
-     "born": "2002-11-01"
-    },
-    {
-     "api_id": "34215607",
-     "name": "Fallou Sarr",
-     "position": "GK",
-     "born": "1997-01-05"
-    },
-    {
-     "api_id": "34229922",
-     "name": "Antonio Candela",
-     "position": "DF",
-     "born": "2000-04-27"
-    },
-    {
-     "api_id": "34235014",
-     "name": "Laurens Serpe",
-     "position": "DF",
-     "born": "2001-02-07"
-    },
-    {
-     "api_id": "34235018",
-     "name": "Pietro Candelari",
-     "position": "MF",
-     "born": "2005-01-21"
-    },
-    {
-     "api_id": "34236460",
-     "name": "Sergio Kalaj",
-     "position": "DF",
-     "born": "2000-01-28"
-    },
-    {
-     "api_id": "34245301",
-     "name": "Jérémy Oyono",
-     "position": "DF",
-     "born": "2001-04-12"
-    },
-    {
-     "api_id": "34245762",
-     "name": "Gabriele Artistico",
-     "position": "FW",
-     "born": "2002-07-14"
-    },
-    {
-     "api_id": "34249803",
-     "name": "Giuseppe Ciocci",
-     "position": "GK",
-     "born": "2002-01-24"
-    },
-    {
-     "api_id": "34250767",
-     "name": "Vanja Vlahović",
-     "position": "FW",
-     "born": "2004-03-23"
-    }
-   ]
-  },
-  {
-   "club": "Carrarese Calcio",
-   "api_team_id": "134666",
-   "players": [
-    {
-     "api_id": "34147110",
-     "name": "Niccolo Belloni",
-     "position": "MF",
-     "born": "1994-07-10"
-    },
-    {
-     "api_id": "34147199",
-     "name": "Giuseppe Panico",
-     "position": "FW",
-     "born": "1997-05-10"
-    },
-    {
-     "api_id": "34148050",
-     "name": "Francesco Tavano",
-     "position": "FW",
-     "born": "1979-03-02"
-    },
-    {
-     "api_id": "34148100",
-     "name": "Bartosz Salamon",
-     "position": "DF",
-     "born": "1991-05-01"
-    },
-    {
-     "api_id": "34148355",
-     "name": "Mario Pugliese",
+     "api_id": "34174550",
+     "name": "Mario Gargiulo",
      "position": "MF",
      "born": "1996-03-26"
     },
     {
-     "api_id": "34148463",
-     "name": "Leonardo Capezzi",
-     "position": "MF",
-     "born": "1995-03-28"
-    },
-    {
-     "api_id": "34168179",
-     "name": "Ernesto Torregrossa",
+     "api_id": "34175220",
+     "name": "Luca Zanimacchia",
      "position": "FW",
-     "born": "1992-06-28"
+     "born": "1998-07-19"
     },
     {
-     "api_id": "34173033",
-     "name": "Filippo Melegoni",
+     "api_id": "34217568",
+     "name": "Giuseppe Ambrosino",
+     "position": "FW",
+     "born": "2003-09-10"
+    },
+    {
+     "api_id": "34217571",
+     "name": "Matteo Cotali",
+     "position": "DF",
+     "born": "1997-04-22"
+    },
+    {
+     "api_id": "34220140",
+     "name": "Giuseppe Caso",
+     "position": "FW",
+     "born": "1998-12-09"
+    },
+    {
+     "api_id": "34220165",
+     "name": "Paulo Dentello Azzi",
+     "position": "DF",
+     "born": "1994-07-15"
+    },
+    {
+     "api_id": "34229869",
+     "name": "Fabio Ponsi",
+     "position": "DF",
+     "born": "2001-02-12"
+    },
+    {
+     "api_id": "34229873",
+     "name": "Edoardo Duca",
      "position": "MF",
-     "born": "1999-02-18"
+     "born": "1997-05-30"
     },
     {
-     "api_id": "34192727",
-     "name": "Semuel Pizzignacco",
+     "api_id": "34229960",
+     "name": "Shady Oukhadda",
+     "position": "DF",
+     "born": "1999-01-17"
+    },
+    {
+     "api_id": "34229961",
+     "name": "Antonio Pergreffi",
+     "position": "DF",
+     "born": "1988-05-06"
+    },
+    {
+     "api_id": "34229963",
+     "name": "Jacopo Manconi",
+     "position": "FW",
+     "born": "1994-04-24"
+    },
+    {
+     "api_id": "34235431",
+     "name": "Alessandro Dellavalle",
+     "position": "DF",
+     "born": "2004-05-11"
+    },
+    {
+     "api_id": "34236496",
+     "name": "Simone Santoro",
+     "position": "MF",
+     "born": "1999-09-20"
+    },
+    {
+     "api_id": "34250904",
+     "name": "Bryant Nieling",
+     "position": "DF",
+     "born": "2002-10-31"
+    },
+    {
+     "api_id": "34296430",
+     "name": "Daniel Tonoli",
+     "position": "DF",
+     "born": "2002-08-22"
+    },
+    {
+     "api_id": "34433995",
+     "name": "Steven Nador",
+     "position": "DF",
+     "born": "2002-06-23"
+    },
+    {
+     "api_id": "34433996",
+     "name": "Giannis Sarris",
+     "position": "MF",
+     "born": "2007-03-20"
+    },
+    {
+     "api_id": "34433997",
+     "name": "Michele Pezzolato",
      "position": "GK",
-     "born": "2001-09-01"
+     "born": "2004-02-28"
     },
     {
-     "api_id": "34229515",
-     "name": "Fabio Andrea Ruggeri",
+     "api_id": "34433998",
+     "name": "Abdullah Laidani",
+     "position": "GK",
+     "born": "2003-04-26"
+    }
+   ]
+  },
+  {
+   "club": "Mantova",
+   "api_team_id": "133845",
+   "players": [
+    {
+     "api_id": "34147002",
+     "name": "Mattia Aramu",
+     "position": "MF",
+     "born": "1995-05-14"
+    },
+    {
+     "api_id": "34148236",
+     "name": "Simone Aldrovandi",
      "position": "DF",
-     "born": "2004-12-13"
+     "born": "1994-04-02"
     },
     {
-     "api_id": "34229874",
-     "name": "Fabio Abiuso",
-     "position": "FW",
-     "born": "2003-02-02"
-    },
-    {
-     "api_id": "34236497",
-     "name": "Kleis Bozhanaj",
+     "api_id": "34148280",
+     "name": "Siqueira Luciano",
      "position": "MF",
-     "born": "2001-03-01"
+     "born": "1975-12-03"
     },
     {
-     "api_id": "34245741",
-     "name": "Riccardo Palmieri",
+     "api_id": "34169399",
+     "name": "Lorenzo Andrenacci",
+     "position": "GK",
+     "born": "1995-01-02"
+    },
+    {
+     "api_id": "34169479",
+     "name": "Žan Majer",
      "position": "MF",
-     "born": "1995-09-26"
+     "born": "1992-07-25"
     },
     {
-     "api_id": "34245743",
-     "name": "Nicolás Schiavi",
-     "position": "MF",
-     "born": "1995-02-01"
-    },
-    {
-     "api_id": "34245746",
-     "name": "Marco Imperiale",
+     "api_id": "34192662",
+     "name": "Valerio Mantovani",
      "position": "DF",
-     "born": "1999-05-01"
+     "born": "1996-04-18"
     },
     {
-     "api_id": "34247777",
-     "name": "Emanuele Zuelli",
+     "api_id": "34192668",
+     "name": "Mirko Bruccini",
      "position": "MF",
-     "born": "2001-11-22"
+     "born": "1986-01-18"
     },
     {
-     "api_id": "34249708",
-     "name": "Jonas Rouhi",
+     "api_id": "34193309",
+     "name": "Simone Trimboli",
+     "position": "MF",
+     "born": "2002-04-19"
+    },
+    {
+     "api_id": "34235017",
+     "name": "Rachid Kouda",
+     "position": "MF",
+     "born": "2002-07-25"
+    },
+    {
+     "api_id": "34242846",
+     "name": "Matteo Solini",
      "position": "DF",
-     "born": "2004-01-07"
+     "born": "1993-03-09"
     },
     {
-     "api_id": "34252537",
-     "name": "Tommaso Rubino",
+     "api_id": "34270506",
+     "name": "Francesco Galuppini",
+     "position": "FW",
+     "born": "1993-10-17"
+    },
+    {
+     "api_id": "34288147",
+     "name": "Davis Mensah",
+     "position": "FW",
+     "born": "1991-08-02"
+    },
+    {
+     "api_id": "34291229",
+     "name": "Francesco Ruocco",
+     "position": "FW",
+     "born": "2001-03-23"
+    },
+    {
+     "api_id": "34294850",
+     "name": "Davide Bragantini",
+     "position": "FW",
+     "born": "2003-08-17"
+    },
+    {
+     "api_id": "34300441",
+     "name": "Cristiano Bani",
      "position": "MF",
-     "born": "2006-11-10"
+     "born": "1999-01-14"
     },
     {
-     "api_id": "34277976",
-     "name": "Federico Accornero",
-     "position": "FW",
-     "born": "2004-02-05"
+     "api_id": "34348324",
+     "name": "Cesar Falletti",
+     "position": "MF",
+     "born": "1992-12-02"
     },
     {
-     "api_id": "34432402",
-     "name": "Mattia Finotto",
+     "api_id": "34349089",
+     "name": "Nicolò Radaelli",
+     "position": "DF",
+     "born": "2003-01-24"
+    },
+    {
+     "api_id": "34349090",
+     "name": "Stefano Cella",
+     "position": "DF",
+     "born": "2001-07-27"
+    },
+    {
+     "api_id": "34419869",
+     "name": "Eman Kospo",
+     "position": "DF",
+     "born": "2007-05-17"
+    }
+   ]
+  },
+  {
+   "club": "US Avellino 1912",
+   "api_team_id": "133858",
+   "players": [
+    {
+     "api_id": "34147172",
+     "name": "Armando Izzo",
+     "position": "DF",
+     "born": "1992-03-02"
+    },
+    {
+     "api_id": "34152619",
+     "name": "Benjamin Mokulu Tembe",
      "position": "FW",
-     "born": "1992-12-28"
+     "born": "1989-10-11"
+    },
+    {
+     "api_id": "34163493",
+     "name": "Andrea Favilli",
+     "position": "FW",
+     "born": "1997-05-17"
+    },
+    {
+     "api_id": "34173034",
+     "name": "Claudiu Micovschi",
+     "position": "MF",
+     "born": "1999-06-19"
+    },
+    {
+     "api_id": "34174219",
+     "name": "Martin Palumbo",
+     "position": "MF",
+     "born": "2002-03-05"
+    },
+    {
+     "api_id": "34174265",
+     "name": "Marco Sala",
+     "position": "MF",
+     "born": "1999-06-04"
+    },
+    {
+     "api_id": "34174450",
+     "name": "Luca Palmiero",
+     "position": "MF",
+     "born": "1996-05-01"
+    },
+    {
+     "api_id": "34174453",
+     "name": "Ramzi Aya",
+     "position": "DF",
+     "born": "1990-08-02"
+    },
+    {
+     "api_id": "34195516",
+     "name": "Lorenco Šimić",
+     "position": "DF",
+     "born": "1996-07-15"
+    },
+    {
+     "api_id": "34202610",
+     "name": "Walid Cheddira",
+     "position": "FW",
+     "born": "1998-01-22"
+    },
+    {
+     "api_id": "34218392",
+     "name": "Filippo Missori",
+     "position": "DF",
+     "born": "2004-03-24"
+    },
+    {
+     "api_id": "34222384",
+     "name": "Tommaso Martinelli",
+     "position": "GK",
+     "born": "2006-01-06"
+    },
+    {
+     "api_id": "34222420",
+     "name": "Giacomo Faticanti",
+     "position": "MF",
+     "born": "2004-07-31"
+    },
+    {
+     "api_id": "34223327",
+     "name": "Daniel Fila",
+     "position": "FW",
+     "born": "2002-08-21"
+    },
+    {
+     "api_id": "34229854",
+     "name": "Michele Besaggio",
+     "position": "MF",
+     "born": "2002-04-28"
+    },
+    {
+     "api_id": "34229860",
+     "name": "Luca Pandolfi",
+     "position": "FW",
+     "born": "1998-03-14"
+    },
+    {
+     "api_id": "34229902",
+     "name": "Antony Iannarilli",
+     "position": "GK",
+     "born": "1990-12-18"
+    },
+    {
+     "api_id": "34229932",
+     "name": "Michael Venturi",
+     "position": "DF",
+     "born": "1999-01-23"
+    },
+    {
+     "api_id": "34229939",
+     "name": "Tommaso Biasci",
+     "position": "FW",
+     "born": "1994-11-10"
+    },
+    {
+     "api_id": "34229970",
+     "name": "Dimitris Sounas",
+     "position": "MF",
+     "born": "1994-08-12"
+    },
+    {
+     "api_id": "34231966",
+     "name": "Patrick Enrici",
+     "position": "DF",
+     "born": "2001-05-02"
+    },
+    {
+     "api_id": "34245763",
+     "name": "Paolo Frascatore",
+     "position": "DF",
+     "born": "1992-01-04"
+    },
+    {
+     "api_id": "34245764",
+     "name": "Michele Rocca",
+     "position": "MF",
+     "born": "1996-02-06"
+    },
+    {
+     "api_id": "34245768",
+     "name": "Cosimo Patierno",
+     "position": "FW",
+     "born": "1991-03-01"
+    },
+    {
+     "api_id": "34245837",
+     "name": "Emanuele Adamo",
+     "position": "MF",
+     "born": "1998-07-19"
+    },
+    {
+     "api_id": "34275205",
+     "name": "Raffaele Russo",
+     "position": "FW",
+     "born": "1999-02-25"
+    },
+    {
+     "api_id": "34277641",
+     "name": "Jacopo Sassi",
+     "position": "GK",
+     "born": "2003-07-24"
+    },
+    {
+     "api_id": "34278962",
+     "name": "Justin Kumi",
+     "position": "MF",
+     "born": "2004-07-16"
+    },
+    {
+     "api_id": "34281882",
+     "name": "Tommaso Cancellotti",
+     "position": "DF",
+     "born": "1992-05-22"
+    },
+    {
+     "api_id": "34300990",
+     "name": "Luca Di Maggio",
+     "position": "MF",
+     "born": "2005-03-31"
+    },
+    {
+     "api_id": "34301159",
+     "name": "Thomas Berenbruch",
+     "position": "MF",
+     "born": "2005-05-31"
+    },
+    {
+     "api_id": "34301410",
+     "name": "Francesco Maisto",
+     "position": "MF",
+     "born": "2003-10-21"
+    },
+    {
+     "api_id": "34419838",
+     "name": "Brando Moruzzi",
+     "position": "DF",
+     "born": "2004-01-01"
+    },
+    {
+     "api_id": "34439189",
+     "name": "Raffaele Russo",
+     "position": "MF",
+     "born": "1999-02-25"
+    },
+    {
+     "api_id": "34439190",
+     "name": "Alessandro Di Bitonto",
+     "position": "DF",
+     "born": "2005-10-08"
+    }
+   ]
+  },
+  {
+   "club": "AC Pisa",
+   "api_team_id": "133859",
+   "players": [
+    {
+     "api_id": "34147190",
+     "name": "Antonio Caracciolo",
+     "position": "DF",
+     "born": "1990-06-30"
+    },
+    {
+     "api_id": "34147247",
+     "name": "Arturo Calabresi",
+     "position": "DF",
+     "born": "1996-03-17"
+    },
+    {
+     "api_id": "34148426",
+     "name": "Andrea Petagna",
+     "position": "FW",
+     "born": "1995-06-30"
+    },
+    {
+     "api_id": "34148455",
+     "name": "Juan Cuadrado",
+     "position": "MF",
+     "born": "1988-05-26"
+    },
+    {
+     "api_id": "34163615",
+     "name": "Raúl Albiol",
+     "position": "DF",
+     "born": "1985-09-04"
+    },
+    {
+     "api_id": "34164398",
+     "name": "Simone Scuffet",
+     "position": "GK",
+     "born": "1996-05-31"
+    },
+    {
+     "api_id": "34164511",
+     "name": "Nícolas Andrade",
+     "position": "GK",
+     "born": "1988-04-12"
+    },
+    {
+     "api_id": "34169512",
+     "name": "Mehdi Léris",
+     "position": "MF",
+     "born": "1998-05-23"
+    },
+    {
+     "api_id": "34171826",
+     "name": "Tomás Esteves",
+     "position": "DF",
+     "born": "2000-04-03"
+    },
+    {
+     "api_id": "34172565",
+     "name": "Matteo Tramoni",
+     "position": "MF",
+     "born": "2000-01-20"
+    },
+    {
+     "api_id": "34174399",
+     "name": "Stefano Moreo",
+     "position": "FW",
+     "born": "1993-06-30"
+    },
+    {
+     "api_id": "34216988",
+     "name": "Filip Stojilković",
+     "position": "FW",
+     "born": "2000-01-04"
+    },
+    {
+     "api_id": "34221420",
+     "name": "Felipe Loyola",
+     "position": "DF",
+     "born": "2000-11-09"
+    },
+    {
+     "api_id": "34222147",
+     "name": "Filippo Pittarello",
+     "position": "FW",
+     "born": "1996-10-09"
+    },
+    {
+     "api_id": "34229898",
+     "name": "Leonardo Loria",
+     "position": "GK",
+     "born": "1999-03-28"
+    },
+    {
+     "api_id": "34229899",
+     "name": "Simone Canestrelli",
+     "position": "DF",
+     "born": "2000-09-11"
+    },
+    {
+     "api_id": "34229962",
+     "name": "Nicholas Bonfanti",
+     "position": "FW",
+     "born": "2002-03-28"
+    },
+    {
+     "api_id": "34230870",
+     "name": "Rosen Bozhinov",
+     "position": "DF",
+     "born": "2005-01-23"
+    },
+    {
+     "api_id": "34237370",
+     "name": "Henrik Wendel Meister",
+     "position": "FW",
+     "born": "2003-11-17"
+    },
+    {
+     "api_id": "34245766",
+     "name": "Giuseppe Leone",
+     "position": "MF",
+     "born": "2001-05-05"
+    },
+    {
+     "api_id": "34247662",
+     "name": "İsak Vural",
+     "position": "MF",
+     "born": "2006-05-28"
+    },
+    {
+     "api_id": "34275207",
+     "name": "Alessandro Confente",
+     "position": "GK",
+     "born": "1998-06-07"
+    },
+    {
+     "api_id": "34280105",
+     "name": "Ichem Ferrah",
+     "position": "FW",
+     "born": "2005-09-23"
+    },
+    {
+     "api_id": "34281414",
+     "name": "Francesco Coppola",
+     "position": "DF",
+     "born": "2005-04-11"
+    },
+    {
+     "api_id": "34286842",
+     "name": "Simone Zanon",
+     "position": "MF",
+     "born": "2001-08-30"
+    },
+    {
+     "api_id": "34291335",
+     "name": "Gabriele Piccinini",
+     "position": "MF",
+     "born": "2001-04-06"
+    },
+    {
+     "api_id": "34300941",
+     "name": "Andrea Primasso",
+     "position": "DF",
+     "born": "2005-10-10"
+    },
+    {
+     "api_id": "34301968",
+     "name": "Daniel Denoon",
+     "position": "DF",
+     "born": "2004-01-28"
+    },
+    {
+     "api_id": "34349085",
+     "name": "Samuele Angori",
+     "position": "MF",
+     "born": "2003-10-07"
+    },
+    {
+     "api_id": "34433918",
+     "name": "Emanuele Rao",
+     "position": "FW",
+     "born": "2006-03-28"
+    },
+    {
+     "api_id": "34433937",
+     "name": "Tommaso Marras",
+     "position": "FW",
+     "born": "2004-02-23"
+    },
+    {
+     "api_id": "34434108",
+     "name": "Omar Correia",
+     "position": "MF",
+     "born": "2000-04-10"
+    },
+    {
+     "api_id": "34439178",
+     "name": "Andrea Primasso",
+     "position": "DF",
+     "born": "2005-10-10"
+    },
+    {
+     "api_id": "34439179",
+     "name": "Ante Vuković",
+     "position": "GK",
+     "born": "2004-08-10"
+    },
+    {
+     "api_id": "34439180",
+     "name": "Louis Buffon",
+     "position": "FW",
+     "born": "2007-12-28"
+    }
+   ]
+  },
+  {
+   "club": "SS Arezzo",
+   "api_team_id": "134212",
+   "players": [
+    {
+     "api_id": "34147276",
+     "name": "Alberto Cerri",
+     "position": "FW",
+     "born": "1996-04-16"
+    },
+    {
+     "api_id": "34148037",
+     "name": "Alberto Pelagotti",
+     "position": "GK",
+     "born": "1989-03-09"
+    },
+    {
+     "api_id": "34148168",
+     "name": "Artur Ionita",
+     "position": "MF",
+     "born": "1990-08-17"
+    },
+    {
+     "api_id": "34148271",
+     "name": "Andrea Seculin",
+     "position": "GK",
+     "born": "1990-07-14"
+    },
+    {
+     "api_id": "34148297",
+     "name": "Dario Del Fabro",
+     "position": "DF",
+     "born": "1995-03-24"
+    },
+    {
+     "api_id": "34148492",
+     "name": "Amidu Salifu",
+     "position": "MF",
+     "born": "1992-09-20"
+    },
+    {
+     "api_id": "34164429",
+     "name": "Mauro Coppolaro",
+     "position": "DF",
+     "born": "1997-03-10"
+    },
+    {
+     "api_id": "34169406",
+     "name": "Mattia Viviani",
+     "position": "MF",
+     "born": "2000-09-04"
+    },
+    {
+     "api_id": "34169533",
+     "name": "Gian Marco Ferrari",
+     "position": "DF",
+     "born": "1992-02-15"
+    },
+    {
+     "api_id": "34172499",
+     "name": "Julian Illanes",
+     "position": "DF",
+     "born": "1997-03-10"
+    },
+    {
+     "api_id": "34174331",
+     "name": "Marco Chiosa",
+     "position": "DF",
+     "born": "1993-11-19"
+    },
+    {
+     "api_id": "34174335",
+     "name": "Filippo De Col",
+     "position": "DF",
+     "born": "1993-10-28"
+    },
+    {
+     "api_id": "34174396",
+     "name": "Leonardo Mancuso",
+     "position": "FW",
+     "born": "1992-05-26"
+    },
+    {
+     "api_id": "34174480",
+     "name": "Alessandro Capello",
+     "position": "FW",
+     "born": "1995-12-12"
+    },
+    {
+     "api_id": "34174551",
+     "name": "Camillo Tavernelli",
+     "position": "FW",
+     "born": "1999-07-10"
+    },
+    {
+     "api_id": "34229878",
+     "name": "Andrea Cagnano",
+     "position": "DF",
+     "born": "1998-06-17"
+    },
+    {
+     "api_id": "34229901",
+     "name": "Alessandro Arena",
+     "position": "FW",
+     "born": "2000-08-03"
+    },
+    {
+     "api_id": "34229951",
+     "name": "Muhamed Varela Djamanca",
+     "position": "FW",
+     "born": "1998-03-17"
+    },
+    {
+     "api_id": "34273222",
+     "name": "Pietro Cianci",
+     "position": "FW",
+     "born": "1996-02-02"
+    },
+    {
+     "api_id": "34276032",
+     "name": "Shaka Mawuli Eklu",
+     "position": "MF",
+     "born": "1998-05-16"
+    },
+    {
+     "api_id": "34278459",
+     "name": "Alessandro Renzi",
+     "position": "MF",
+     "born": "2004-01-27"
+    },
+    {
+     "api_id": "34298847",
+     "name": "Mattia Sala",
+     "position": "MF",
+     "born": "2005-03-25"
+    },
+    {
+     "api_id": "34301524",
+     "name": "Gennaro Iaccarino",
+     "position": "MF",
+     "born": "2003-07-01"
+    },
+    {
+     "api_id": "34348449",
+     "name": "Emiliano Pattarello",
+     "position": "FW",
+     "born": "1999-07-30"
+    },
+    {
+     "api_id": "34420606",
+     "name": "Alessandro Nunziante",
+     "position": "GK",
+     "born": "2007-03-14"
+    },
+    {
+     "api_id": "34421227",
+     "name": "Davide Mancini",
+     "position": "DF",
+     "born": "2005-05-02"
+    },
+    {
+     "api_id": "34439173",
+     "name": "Alessandro Renzi",
+     "position": "DF",
+     "born": "2004-01-27"
+    },
+    {
+     "api_id": "34439174",
+     "name": "Samuele Righetti",
+     "position": "DF",
+     "born": "2001-10-10"
+    },
+    {
+     "api_id": "34439175",
+     "name": "Luca Chierico",
+     "position": "MF",
+     "born": "2001-09-26"
+    },
+    {
+     "api_id": "34439176",
+     "name": "Giuseppe Kevin Leone",
+     "position": "MF",
+     "born": "2005-03-28"
+    },
+    {
+     "api_id": "34439177",
+     "name": "Matteo Gilli",
+     "position": "DF",
+     "born": "1997-03-03"
     }
    ]
   },
@@ -2321,6 +2183,354 @@
      "name": "Andrea Oliviero",
      "position": "FW",
      "born": "2006-03-16"
+    }
+   ]
+  },
+  {
+   "club": "US Cremonese",
+   "api_team_id": "134224",
+   "players": [
+    {
+     "api_id": "34147088",
+     "name": "Federico Bonazzoli",
+     "position": "FW",
+     "born": "1997-05-21"
+    },
+    {
+     "api_id": "34148033",
+     "name": "Matteo Bianchetti",
+     "position": "DF",
+     "born": "1993-03-17"
+    },
+    {
+     "api_id": "34148204",
+     "name": "Andrea Fulignati",
+     "position": "GK",
+     "born": "1994-10-31"
+    },
+    {
+     "api_id": "34148382",
+     "name": "Alberto Grassi",
+     "position": "MF",
+     "born": "1995-03-07"
+    },
+    {
+     "api_id": "34155631",
+     "name": "Morten Thorsby",
+     "position": "MF",
+     "born": "1996-05-05"
+    },
+    {
+     "api_id": "34164426",
+     "name": "Simone Pontisso",
+     "position": "MF",
+     "born": "1997-03-20"
+    },
+    {
+     "api_id": "34164436",
+     "name": "Giuseppe Pezzella",
+     "position": "DF",
+     "born": "1997-11-29"
+    },
+    {
+     "api_id": "34164498",
+     "name": "Federico Ceccherini",
+     "position": "DF",
+     "born": "1992-05-11"
+    },
+    {
+     "api_id": "34169493",
+     "name": "Sebastiano Luperto",
+     "position": "DF",
+     "born": "1996-09-06"
+    },
+    {
+     "api_id": "34172389",
+     "name": "Marco Festa",
+     "position": "GK",
+     "born": "1992-06-06"
+    },
+    {
+     "api_id": "34174412",
+     "name": "Alessandro Vogliacco",
+     "position": "DF",
+     "born": "1998-09-14"
+    },
+    {
+     "api_id": "34174458",
+     "name": "Milan Đurić",
+     "position": "FW",
+     "born": "1990-05-22"
+    },
+    {
+     "api_id": "34174487",
+     "name": "Jari Vandeputte",
+     "position": "MF",
+     "born": "1996-02-14"
+    },
+    {
+     "api_id": "34174972",
+     "name": "Warren Bondo",
+     "position": "MF",
+     "born": "2003-09-15"
+    },
+    {
+     "api_id": "34192580",
+     "name": "Manuel De Luca",
+     "position": "FW",
+     "born": "1998-07-17"
+    },
+    {
+     "api_id": "34200188",
+     "name": "Federico Baschirotto",
+     "position": "DF",
+     "born": "1996-09-20"
+    },
+    {
+     "api_id": "34202436",
+     "name": "Tommaso Barbieri",
+     "position": "DF",
+     "born": "2002-08-26"
+    },
+    {
+     "api_id": "34227063",
+     "name": "Michele Collocolo",
+     "position": "MF",
+     "born": "1999-11-08"
+    },
+    {
+     "api_id": "34229871",
+     "name": "Fabio Gerli",
+     "position": "MF",
+     "born": "1996-12-23"
+    },
+    {
+     "api_id": "34229875",
+     "name": "Salvatore Elia",
+     "position": "MF",
+     "born": "1999-06-30"
+    },
+    {
+     "api_id": "34229919",
+     "name": "Marco Nasti",
+     "position": "FW",
+     "born": "2003-09-17"
+    },
+    {
+     "api_id": "34240652",
+     "name": "Lapo Nava",
+     "position": "GK",
+     "born": "2004-01-22"
+    },
+    {
+     "api_id": "34242844",
+     "name": "Fellipe Jack",
+     "position": "DF",
+     "born": "2006-01-12"
+    },
+    {
+     "api_id": "34245836",
+     "name": "Tommaso Berti",
+     "position": "MF",
+     "born": "2004-03-07"
+    },
+    {
+     "api_id": "34259052",
+     "name": "Federico Agazzi",
+     "position": "GK",
+     "born": "2004-04-18"
+    },
+    {
+     "api_id": "34296809",
+     "name": "Yuri Rocchetti",
+     "position": "DF",
+     "born": "2003-06-15"
+    },
+    {
+     "api_id": "34300430",
+     "name": "David Stuckler",
+     "position": "FW",
+     "born": "2004-10-07"
+    },
+    {
+     "api_id": "34300439",
+     "name": "Francesco Folino",
+     "position": "DF",
+     "born": "2002-01-23"
+    },
+    {
+     "api_id": "34301295",
+     "name": "Adin Licina",
+     "position": "MF",
+     "born": "2007-01-06"
+    },
+    {
+     "api_id": "34438952",
+     "name": "Adrian Lickūnas",
+     "position": "FW",
+     "born": "2006-03-28"
+    }
+   ]
+  },
+  {
+   "club": "Virtus Entella",
+   "api_team_id": "134633",
+   "players": [
+    {
+     "api_id": "34147114",
+     "name": "Francesco Forte",
+     "position": "FW",
+     "born": "1993-05-01"
+    },
+    {
+     "api_id": "34148318",
+     "name": "Simone Colombi",
+     "position": "GK",
+     "born": "1991-07-01"
+    },
+    {
+     "api_id": "34172619",
+     "name": "Luca Vignali",
+     "position": "MF",
+     "born": "1996-01-11"
+    },
+    {
+     "api_id": "34172631",
+     "name": "Lucas Felippe",
+     "position": "MF",
+     "born": "2000-05-03"
+    },
+    {
+     "api_id": "34174293",
+     "name": "Andrea Tiritiello",
+     "position": "DF",
+     "born": "1995-03-28"
+    },
+    {
+     "api_id": "34192674",
+     "name": "Luca Parodi",
+     "position": "DF",
+     "born": "1995-04-06"
+    },
+    {
+     "api_id": "34220129",
+     "name": "Leonardo Benedetti",
+     "position": "MF",
+     "born": "2000-06-06"
+    },
+    {
+     "api_id": "34229928",
+     "name": "Ivan Marconi",
+     "position": "DF",
+     "born": "1989-10-25"
+    },
+    {
+     "api_id": "34276385",
+     "name": "Niccolò Squizzato",
+     "position": "MF",
+     "born": "2002-01-07"
+    },
+    {
+     "api_id": "34278073",
+     "name": "Mattia Motolese",
+     "position": "DF",
+     "born": "2004-04-13"
+    },
+    {
+     "api_id": "34279487",
+     "name": "Giacomo Corona",
+     "position": "FW",
+     "born": "2004-02-24"
+    },
+    {
+     "api_id": "34293093",
+     "name": "Riccardo Turicchia",
+     "position": "DF",
+     "born": "2003-02-05"
+    },
+    {
+     "api_id": "34349076",
+     "name": "Federico Del Frate",
+     "position": "GK",
+     "born": "1995-12-21"
+    },
+    {
+     "api_id": "34349077",
+     "name": "Francesco Mezzoni",
+     "position": "MF",
+     "born": "2000-05-27"
+    },
+    {
+     "api_id": "34349078",
+     "name": "Andrea Franzoni",
+     "position": "MF",
+     "born": "1997-03-24"
+    },
+    {
+     "api_id": "34349080",
+     "name": "Bernat Guiu",
+     "position": "FW",
+     "born": "2000-09-20"
+    },
+    {
+     "api_id": "34432856",
+     "name": "Davide Bariti",
+     "position": "MF",
+     "born": "1991-09-07"
+    },
+    {
+     "api_id": "34432857",
+     "name": "Matteo Casarotto",
+     "position": "FW",
+     "born": "1998-05-07"
+    },
+    {
+     "api_id": "34433999",
+     "name": "Luigi Cuppone",
+     "position": "FW",
+     "born": "1997-08-06"
+    },
+    {
+     "api_id": "34437688",
+     "name": "Mattia Alborghetti",
+     "position": "DF",
+     "born": "1998-10-01"
+    },
+    {
+     "api_id": "34437689",
+     "name": "Nicolas Previtali",
+     "position": "DF",
+     "born": "2004-11-20"
+    },
+    {
+     "api_id": "34437691",
+     "name": "Gabriele Costa",
+     "position": "MF",
+     "born": "2004-12-10"
+    },
+    {
+     "api_id": "34437693",
+     "name": "Tommaso Annoni",
+     "position": "MF",
+     "born": "2007-12-17"
+    },
+    {
+     "api_id": "34437695",
+     "name": "Stefano Di Mario",
+     "position": "MF",
+     "born": "2004-10-17"
+    },
+    {
+     "api_id": "34437696",
+     "name": "Mattia Tirelli",
+     "position": "FW",
+     "born": "2002-06-30"
+    },
+    {
+     "api_id": "34439182",
+     "name": "Marwane Kritta",
+     "position": "DF",
+     "born": "2002-02-08"
     }
    ]
   },
@@ -2583,1244 +2793,1070 @@
    ]
   },
   {
-   "club": "Frosinone Calcio",
-   "api_team_id": "133818",
+   "club": "Carrarese Calcio",
+   "api_team_id": "134666",
    "players": [
     {
-     "api_id": "34155135",
-     "name": "Kevin Akpoguma",
-     "position": "DF",
-     "born": "1995-04-19"
-    },
-    {
-     "api_id": "34169207",
-     "name": "Florian Grillitsch",
+     "api_id": "34147110",
+     "name": "Niccolo Belloni",
      "position": "MF",
-     "born": "1995-08-07"
+     "born": "1994-07-10"
     },
     {
-     "api_id": "34169432",
-     "name": "Aleksa Terzić",
-     "position": "DF",
-     "born": "1999-08-17"
-    },
-    {
-     "api_id": "34173889",
-     "name": "Romano Schmid",
-     "position": "MF",
-     "born": "2000-01-27"
-    },
-    {
-     "api_id": "34174422",
-     "name": "Giacomo Calò",
-     "position": "MF",
-     "born": "1997-02-05"
-    },
-    {
-     "api_id": "34192653",
-     "name": "Matteo Pisseri",
-     "position": "GK",
-     "born": "1991-11-21"
-    },
-    {
-     "api_id": "34193505",
-     "name": "Ben Lhassine Kone",
-     "position": "MF",
-     "born": "2000-03-14"
-    },
-    {
-     "api_id": "34194581",
-     "name": "Alessio Zerbin",
+     "api_id": "34147199",
+     "name": "Giuseppe Panico",
      "position": "FW",
-     "born": "1999-03-03"
+     "born": "1997-05-10"
     },
     {
-     "api_id": "34198519",
-     "name": "Wisdom Amey",
-     "position": "DF",
-     "born": "2005-08-11"
-    },
-    {
-     "api_id": "34198520",
-     "name": "Antonio Raimondo",
+     "api_id": "34148050",
+     "name": "Francesco Tavano",
      "position": "FW",
-     "born": "2004-03-18"
+     "born": "1979-03-02"
     },
     {
-     "api_id": "34200122",
-     "name": "Enzo Tchato",
+     "api_id": "34148100",
+     "name": "Bartosz Salamon",
      "position": "DF",
-     "born": "2002-11-23"
+     "born": "1991-05-01"
     },
     {
-     "api_id": "34220135",
-     "name": "Anthony Oyono",
-     "position": "DF",
-     "born": "2001-04-12"
-    },
-    {
-     "api_id": "34220136",
-     "name": "Ilario Monterisi",
-     "position": "DF",
-     "born": "2001-12-19"
-    },
-    {
-     "api_id": "34220137",
-     "name": "Francesco Gelli",
-     "position": "MF",
-     "born": "1996-10-15"
-    },
-    {
-     "api_id": "34220141",
-     "name": "Lorenzo Palmisani",
-     "position": "GK",
-     "born": "2004-06-12"
-    },
-    {
-     "api_id": "34220708",
-     "name": "Anouar El Azzouzi",
-     "position": "DF",
-     "born": "2001-05-29"
-    },
-    {
-     "api_id": "34222406",
-     "name": "Seydou Fini",
-     "position": "FW",
-     "born": "2006-06-02"
-    },
-    {
-     "api_id": "34226363",
-     "name": "Giorgi Kvernadze",
-     "position": "FW",
-     "born": "2003-02-07"
-    },
-    {
-     "api_id": "34226915",
-     "name": "Giorgio Cittadini",
-     "position": "DF",
-     "born": "2002-04-18"
-    },
-    {
-     "api_id": "34228039",
-     "name": "Farès Ghedjemis",
-     "position": "FW",
-     "born": "2002-09-06"
-    },
-    {
-     "api_id": "34229419",
-     "name": "Tomáš Bobček",
-     "position": "FW",
-     "born": "2001-09-08"
-    },
-    {
-     "api_id": "34229930",
-     "name": "Patrizio Masini",
-     "position": "MF",
-     "born": "2001-01-27"
-    },
-    {
-     "api_id": "34232756",
-     "name": "Daniel Bîrligea",
-     "position": "FW",
-     "born": "2000-04-19"
-    },
-    {
-     "api_id": "34235040",
-     "name": "Sebastiano Desplanches",
-     "position": "GK",
-     "born": "2003-03-11"
-    },
-    {
-     "api_id": "34247638",
-     "name": "Omar Fayed",
-     "position": "DF",
-     "born": "2003-07-04"
-    },
-    {
-     "api_id": "34247661",
-     "name": "Matteo Cichella",
-     "position": "MF",
-     "born": "2005-10-04"
-    },
-    {
-     "api_id": "34278572",
-     "name": "Luis Hasa",
-     "position": "FW",
-     "born": "2004-01-06"
-    },
-    {
-     "api_id": "34293789",
-     "name": "Gabriele Bracaglia",
-     "position": "DF",
-     "born": "2003-07-19"
-    },
-    {
-     "api_id": "34294343",
-     "name": "Gabriele Calvani",
-     "position": "DF",
-     "born": "2004-01-12"
-    }
-   ]
-  },
-  {
-   "club": "US Avellino 1912",
-   "api_team_id": "133858",
-   "players": [
-    {
-     "api_id": "34147172",
-     "name": "Armando Izzo",
-     "position": "DF",
-     "born": "1992-03-02"
-    },
-    {
-     "api_id": "34152619",
-     "name": "Benjamin Mokulu Tembe",
-     "position": "FW",
-     "born": "1989-10-11"
-    },
-    {
-     "api_id": "34163493",
-     "name": "Andrea Favilli",
-     "position": "FW",
-     "born": "1997-05-17"
-    },
-    {
-     "api_id": "34173034",
-     "name": "Claudiu Micovschi",
-     "position": "MF",
-     "born": "1999-06-19"
-    },
-    {
-     "api_id": "34174219",
-     "name": "Martin Palumbo",
-     "position": "MF",
-     "born": "2002-03-05"
-    },
-    {
-     "api_id": "34174265",
-     "name": "Marco Sala",
-     "position": "MF",
-     "born": "1999-06-04"
-    },
-    {
-     "api_id": "34174450",
-     "name": "Luca Palmiero",
-     "position": "MF",
-     "born": "1996-05-01"
-    },
-    {
-     "api_id": "34174453",
-     "name": "Ramzi Aya",
-     "position": "DF",
-     "born": "1990-08-02"
-    },
-    {
-     "api_id": "34195516",
-     "name": "Lorenco Šimić",
-     "position": "DF",
-     "born": "1996-07-15"
-    },
-    {
-     "api_id": "34202610",
-     "name": "Walid Cheddira",
-     "position": "FW",
-     "born": "1998-01-22"
-    },
-    {
-     "api_id": "34218392",
-     "name": "Filippo Missori",
-     "position": "DF",
-     "born": "2004-03-24"
-    },
-    {
-     "api_id": "34222384",
-     "name": "Tommaso Martinelli",
-     "position": "GK",
-     "born": "2006-01-06"
-    },
-    {
-     "api_id": "34222420",
-     "name": "Giacomo Faticanti",
-     "position": "MF",
-     "born": "2004-07-31"
-    },
-    {
-     "api_id": "34223327",
-     "name": "Daniel Fila",
-     "position": "FW",
-     "born": "2002-08-21"
-    },
-    {
-     "api_id": "34229854",
-     "name": "Michele Besaggio",
-     "position": "MF",
-     "born": "2002-04-28"
-    },
-    {
-     "api_id": "34229860",
-     "name": "Luca Pandolfi",
-     "position": "FW",
-     "born": "1998-03-14"
-    },
-    {
-     "api_id": "34229902",
-     "name": "Antony Iannarilli",
-     "position": "GK",
-     "born": "1990-12-18"
-    },
-    {
-     "api_id": "34229932",
-     "name": "Michael Venturi",
-     "position": "DF",
-     "born": "1999-01-23"
-    },
-    {
-     "api_id": "34229939",
-     "name": "Tommaso Biasci",
-     "position": "FW",
-     "born": "1994-11-10"
-    },
-    {
-     "api_id": "34229970",
-     "name": "Dimitris Sounas",
-     "position": "MF",
-     "born": "1994-08-12"
-    },
-    {
-     "api_id": "34231966",
-     "name": "Patrick Enrici",
-     "position": "DF",
-     "born": "2001-05-02"
-    },
-    {
-     "api_id": "34245763",
-     "name": "Paolo Frascatore",
-     "position": "DF",
-     "born": "1992-01-04"
-    },
-    {
-     "api_id": "34245764",
-     "name": "Michele Rocca",
-     "position": "MF",
-     "born": "1996-02-06"
-    },
-    {
-     "api_id": "34245768",
-     "name": "Cosimo Patierno",
-     "position": "FW",
-     "born": "1991-03-01"
-    },
-    {
-     "api_id": "34245837",
-     "name": "Emanuele Adamo",
-     "position": "MF",
-     "born": "1998-07-19"
-    },
-    {
-     "api_id": "34275205",
-     "name": "Raffaele Russo",
-     "position": "FW",
-     "born": "1999-02-25"
-    },
-    {
-     "api_id": "34277641",
-     "name": "Jacopo Sassi",
-     "position": "GK",
-     "born": "2003-07-24"
-    },
-    {
-     "api_id": "34278962",
-     "name": "Justin Kumi",
-     "position": "MF",
-     "born": "2004-07-16"
-    },
-    {
-     "api_id": "34281882",
-     "name": "Tommaso Cancellotti",
-     "position": "DF",
-     "born": "1992-05-22"
-    },
-    {
-     "api_id": "34300990",
-     "name": "Luca Di Maggio",
-     "position": "MF",
-     "born": "2005-03-31"
-    },
-    {
-     "api_id": "34301159",
-     "name": "Thomas Berenbruch",
-     "position": "MF",
-     "born": "2005-05-31"
-    },
-    {
-     "api_id": "34301410",
-     "name": "Francesco Maisto",
-     "position": "MF",
-     "born": "2003-10-21"
-    },
-    {
-     "api_id": "34419838",
-     "name": "Brando Moruzzi",
-     "position": "DF",
-     "born": "2004-01-01"
-    },
-    {
-     "api_id": "34439189",
-     "name": "Raffaele Russo",
-     "position": "MF",
-     "born": "1999-02-25"
-    },
-    {
-     "api_id": "34439190",
-     "name": "Alessandro Di Bitonto",
-     "position": "DF",
-     "born": "2005-10-08"
-    }
-   ]
-  },
-  {
-   "club": "Venezia FC",
-   "api_team_id": "134234",
-   "players": [
-    {
-     "api_id": "34147063",
-     "name": "Juan Jesus",
-     "position": "DF",
-     "born": "1991-06-10"
-    },
-    {
-     "api_id": "34155687",
-     "name": "Ridgeciano Haps",
-     "position": "DF",
-     "born": "1993-06-12"
-    },
-    {
-     "api_id": "34164275",
-     "name": "Alfred Duncan",
-     "position": "MF",
-     "born": "1993-03-10"
-    },
-    {
-     "api_id": "34170311",
-     "name": "Thierry Correia",
-     "position": "DF",
-     "born": "1999-03-09"
-    },
-    {
-     "api_id": "34170618",
-     "name": "John Yeboah",
-     "position": "FW",
-     "born": "2000-06-23"
-    },
-    {
-     "api_id": "34172304",
-     "name": "Lorenzo Montipò",
-     "position": "GK",
-     "born": "1996-02-20"
-    },
-    {
-     "api_id": "34172383",
-     "name": "Simon Sohm",
-     "position": "MF",
-     "born": "2001-04-11"
-    },
-    {
-     "api_id": "34172482",
-     "name": "Filip Stankovic",
-     "position": "GK",
-     "born": "2002-02-25"
-    },
-    {
-     "api_id": "34172845",
-     "name": "Kike Pérez",
-     "position": "MF",
-     "born": "1997-02-14"
-    },
-    {
-     "api_id": "34173243",
-     "name": "Toma Bašić",
-     "position": "MF",
-     "born": "1996-11-25"
-    },
-    {
-     "api_id": "34174481",
-     "name": "Matteo Grandi",
-     "position": "GK",
-     "born": "1992-10-12"
-    },
-    {
-     "api_id": "34174535",
-     "name": "Pasquale Mazzocchi",
-     "position": "DF",
-     "born": "1995-07-27"
-    },
-    {
-     "api_id": "34174733",
-     "name": "Armel Bella-Kotchap",
-     "position": "DF",
-     "born": "2001-12-11"
-    },
-    {
-     "api_id": "34175828",
-     "name": "Andrea Adorante",
-     "position": "FW",
-     "born": "2000-02-05"
-    },
-    {
-     "api_id": "34177835",
-     "name": "Bartol Franjić",
-     "position": "MF",
-     "born": "2000-01-14"
-    },
-    {
-     "api_id": "34180861",
-     "name": "Gianluca Busio",
-     "position": "MF",
-     "born": "2002-05-28"
-    },
-    {
-     "api_id": "34193287",
-     "name": "Þórir Jóhann Helgason",
-     "position": "MF",
-     "born": "2000-09-28"
-    },
-    {
-     "api_id": "34195005",
-     "name": "Marin Šverko",
-     "position": "DF",
-     "born": "1998-02-04"
-    },
-    {
-     "api_id": "34216999",
-     "name": "Lion Lauberbach",
-     "position": "FW",
-     "born": "1998-02-15"
-    },
-    {
-     "api_id": "34218166",
-     "name": "Akor Adams",
-     "position": "FW",
-     "born": "2000-01-29"
-    },
-    {
-     "api_id": "34219881",
-     "name": "Simone Panada",
-     "position": "MF",
-     "born": "2002-06-02"
-    },
-    {
-     "api_id": "34220613",
-     "name": "Richie Sagrado Sebastiao",
-     "position": "DF",
-     "born": "2004-01-30"
-    },
-    {
-     "api_id": "34220652",
-     "name": "Joël Schingtienne",
-     "position": "DF",
-     "born": "2002-08-14"
-    },
-    {
-     "api_id": "34223775",
-     "name": "Albion Rrahmani",
-     "position": "FW",
-     "born": "2000-08-31"
-    },
-    {
-     "api_id": "34231599",
-     "name": "Matías Moreno",
-     "position": "DF",
-     "born": "2003-09-24"
-    },
-    {
-     "api_id": "34236865",
-     "name": "Antoine Hainaut",
-     "position": "MF",
-     "born": "2002-02-18"
-    },
-    {
-     "api_id": "34242158",
-     "name": "Lamine Fanne",
-     "position": "MF",
-     "born": "2004-01-30"
-    },
-    {
-     "api_id": "34250993",
-     "name": "Redouane Halhal",
-     "position": "DF",
-     "born": "2003-03-05"
-    },
-    {
-     "api_id": "34259450",
-     "name": "Toni Fernández",
-     "position": "FW",
-     "born": "2008-07-15"
-    },
-    {
-     "api_id": "34349084",
-     "name": "Matteo Dagasso",
-     "position": "MF",
-     "born": "2004-04-01"
-    },
-    {
-     "api_id": "34349237",
-     "name": "Kornel Lisman",
-     "position": "FW",
-     "born": "2006-02-20"
-    }
-   ]
-  },
-  {
-   "club": "Bari",
-   "api_team_id": "133688",
-   "players": [
-    {
-     "api_id": "34145471",
-     "name": "Libor Kozak",
-     "position": "FW",
-     "born": "1989-05-30"
-    },
-    {
-     "api_id": "34147085",
-     "name": "Ruben Botta",
-     "position": "MF",
-     "born": "1990-01-31"
-    },
-    {
-     "api_id": "34147876",
-     "name": "Mirco Antenucci",
-     "position": "FW",
-     "born": "1984-09-08"
-    },
-    {
-     "api_id": "34148224",
-     "name": "Nicola Bellomo",
-     "position": "MF",
-     "born": "1991-02-18"
-    },
-    {
-     "api_id": "34148357",
-     "name": "Franco Brienza",
-     "position": "FW",
-     "born": "1979-03-19"
-    },
-    {
-     "api_id": "34152569",
-     "name": "Jeremy Menez",
-     "position": "MF",
-     "born": "1987-05-07"
-    },
-    {
-     "api_id": "34164371",
-     "name": "Francesco Vicari",
-     "position": "DF",
-     "born": "1994-08-03"
-    },
-    {
-     "api_id": "34169427",
-     "name": "Gaetano Castrovilli",
-     "position": "MF",
-     "born": "1997-02-17"
-    },
-    {
-     "api_id": "34174275",
-     "name": "Raffaele Pucino",
-     "position": "DF",
-     "born": "1991-05-03"
-    },
-    {
-     "api_id": "34174360",
-     "name": "Raffaele Maiello",
-     "position": "MF",
-     "born": "1991-07-10"
-    },
-    {
-     "api_id": "34174425",
-     "name": "Gianvito Misuraca",
-     "position": "MF",
-     "born": "1990-04-02"
-    },
-    {
-     "api_id": "34174508",
-     "name": "Michele Cerofolini",
-     "position": "GK",
-     "born": "1999-01-04"
-    },
-    {
-     "api_id": "34175795",
-     "name": "Giacomo Ricci",
-     "position": "DF",
-     "born": "1996-09-02"
-    },
-    {
-     "api_id": "34179916",
-     "name": "Ebrima Darboe",
-     "position": "MF",
-     "born": "2001-06-06"
-    },
-    {
-     "api_id": "34192245",
-     "name": "Lukas Grgic",
-     "position": "MF",
-     "born": "1995-08-17"
-    },
-    {
-     "api_id": "34192699",
-     "name": "Damir Ceter",
-     "position": "FW",
-     "born": "1997-11-02"
-    },
-    {
-     "api_id": "34216002",
-     "name": "Matthias Braunöder",
-     "position": "MF",
-     "born": "2002-03-27"
-    },
-    {
-     "api_id": "34229918",
-     "name": "Karlo Lulić",
-     "position": "MF",
-     "born": "1996-05-10"
-    },
-    {
-     "api_id": "34229920",
-     "name": "Mehdi Dorval",
-     "position": "DF",
-     "born": "2001-02-09"
-    },
-    {
-     "api_id": "34229923",
-     "name": "Giuseppe Sibilli",
-     "position": "FW",
-     "born": "1996-08-07"
-    },
-    {
-     "api_id": "34229924",
-     "name": "Valerio Di Cesare",
-     "position": "DF",
-     "born": "1983-05-23"
-    },
-    {
-     "api_id": "34229925",
-     "name": "Emmanuele Matino",
-     "position": "DF",
-     "born": "1998-10-07"
-    },
-    {
-     "api_id": "34229956",
-     "name": "Gregorio Morachioli",
-     "position": "FW",
-     "born": "2000-02-27"
-    },
-    {
-     "api_id": "34229966",
-     "name": "Anthony Partipilo",
-     "position": "FW",
-     "born": "1994-10-27"
-    },
-    {
-     "api_id": "34236475",
-     "name": "Ismail Achik",
-     "position": "FW",
-     "born": "2000-07-30"
-    },
-    {
-     "api_id": "34236476",
-     "name": "Marco Pissardo",
-     "position": "GK",
-     "born": "1998-01-08"
-    },
-    {
-     "api_id": "34433915",
-     "name": "Pantaleo Spadavecchia",
-     "position": "DF",
-     "born": "2007-02-09"
-    },
-    {
-     "api_id": "34433916",
-     "name": "Luca Sassarini",
-     "position": "DF",
-     "born": "2007-05-03"
-    },
-    {
-     "api_id": "34433917",
-     "name": "Michele Sanrocco",
-     "position": "GK",
-     "born": "2007-10-16"
-    },
-    {
-     "api_id": "34433919",
-     "name": "Indrit Mavraj",
-     "position": "DF",
-     "born": "2006-01-23"
-    },
-    {
-     "api_id": "34433920",
-     "name": "Balla Manè",
-     "position": "DF",
-     "born": "2003-11-19"
-    },
-    {
-     "api_id": "34433921",
-     "name": "Sheriff Kassama",
-     "position": "DF",
-     "born": "2004-09-16"
-    },
-    {
-     "api_id": "34433922",
-     "name": "Vincenzo Onofrietti",
-     "position": "MF",
-     "born": "2005-05-04"
-    },
-    {
-     "api_id": "34433923",
-     "name": "Vincenzo Colangiuli",
-     "position": "MF",
-     "born": "2005-06-01"
-    },
-    {
-     "api_id": "34433924",
-     "name": "Riccardo Burgio",
-     "position": "MF",
-     "born": "2001-05-05"
-    }
-   ]
-  },
-  {
-   "club": "Sampdoria",
-   "api_team_id": "133683",
-   "players": [
-    {
-     "api_id": "34146064",
-     "name": "Kevin Mbabu",
-     "position": "DF",
-     "born": "1995-04-19"
-    },
-    {
-     "api_id": "34147035",
-     "name": "Liam Henderson",
-     "position": "MF",
-     "born": "1996-04-25"
-    },
-    {
-     "api_id": "34147301",
-     "name": "Massimo Coda",
-     "position": "FW",
-     "born": "1988-11-10"
-    },
-    {
-     "api_id": "34149035",
-     "name": "Jordan Ferri",
-     "position": "MF",
-     "born": "1992-03-12"
-    },
-    {
-     "api_id": "34163625",
-     "name": "Lorenzo Insigne",
-     "position": "FW",
-     "born": "1991-06-04"
-    },
-    {
-     "api_id": "34164263",
-     "name": "Alex Ferrari",
-     "position": "DF",
-     "born": "1994-07-01"
-    },
-    {
-     "api_id": "34164452",
-     "name": "Antonin Barak",
-     "position": "MF",
-     "born": "1994-12-03"
-    },
-    {
-     "api_id": "34164562",
-     "name": "Fabio Depaoli",
-     "position": "DF",
-     "born": "1997-04-24"
-    },
-    {
-     "api_id": "34164577",
-     "name": "Antonino La Gumina",
-     "position": "FW",
-     "born": "1996-03-06"
-    },
-    {
-     "api_id": "34169500",
-     "name": "Yann Karamoh",
-     "position": "FW",
-     "born": "1998-07-08"
-    },
-    {
-     "api_id": "34169570",
-     "name": "Gennaro Tutino",
-     "position": "FW",
-     "born": "1996-08-20"
-    },
-    {
-     "api_id": "34172345",
-     "name": "Yari Verschaeren",
-     "position": "MF",
-     "born": "2001-07-12"
-    },
-    {
-     "api_id": "34172404",
-     "name": "Nicola Ravaglia",
-     "position": "GK",
-     "born": "1988-12-12"
-    },
-    {
-     "api_id": "34174263",
-     "name": "Salvatore Esposito",
-     "position": "MF",
-     "born": "2000-10-07"
-    },
-    {
-     "api_id": "34174380",
-     "name": "Mattia Viti",
-     "position": "DF",
-     "born": "2002-01-24"
-    },
-    {
-     "api_id": "34174540",
-     "name": "Luca Ravanelli",
-     "position": "DF",
-     "born": "1997-01-06"
-    },
-    {
-     "api_id": "34175862",
-     "name": "Peter Vindahl",
-     "position": "GK",
-     "born": "1998-02-16"
-    },
-    {
-     "api_id": "34175941",
-     "name": "Stefan Gartenmann",
-     "position": "DF",
-     "born": "1997-02-02"
-    },
-    {
-     "api_id": "34177950",
-     "name": "Alessandro Di Pardo",
-     "position": "DF",
-     "born": "1999-07-18"
-    },
-    {
-     "api_id": "34178318",
-     "name": "Oliver Abildgaard",
-     "position": "MF",
-     "born": "1996-06-10"
-    },
-    {
-     "api_id": "34192439",
-     "name": "Danel Sinani",
-     "position": "FW",
-     "born": "1997-04-05"
-    },
-    {
-     "api_id": "34193299",
-     "name": "Filippo Delli Carri",
-     "position": "DF",
-     "born": "1999-05-03"
-    },
-    {
-     "api_id": "34200498",
-     "name": "Bjorn Meijer",
-     "position": "DF",
-     "born": "2003-03-18"
-    },
-    {
-     "api_id": "34201890",
-     "name": "Elia Tantalocchi",
-     "position": "GK",
-     "born": "2004-06-30"
-    },
-    {
-     "api_id": "34203586",
-     "name": "Lorenzo Malagrida",
-     "position": "MF",
-     "born": "2003-10-24"
-    },
-    {
-     "api_id": "34215661",
-     "name": "Simone Pafundi",
-     "position": "MF",
-     "born": "2006-03-14"
-    },
-    {
-     "api_id": "34218473",
-     "name": "Tobias Lauritsen",
-     "position": "FW",
-     "born": "1997-08-30"
-    },
-    {
-     "api_id": "34219797",
-     "name": "Stefano Girelli",
-     "position": "MF",
-     "born": "2001-01-09"
-    },
-    {
-     "api_id": "34220164",
-     "name": "Antoine Makoumbou",
-     "position": "MF",
-     "born": "1998-07-18"
-    },
-    {
-     "api_id": "34229895",
-     "name": "Alessandro Bellemo",
-     "position": "MF",
-     "born": "1995-08-07"
-    },
-    {
-     "api_id": "34242451",
-     "name": "Tjaš Begić",
-     "position": "FW",
-     "born": "2003-06-30"
-    },
-    {
-     "api_id": "34244698",
-     "name": "Stipe Vulikic",
-     "position": "DF",
-     "born": "2001-01-23"
-    },
-    {
-     "api_id": "34245744",
-     "name": "Manuel Cicconi",
-     "position": "MF",
-     "born": "1997-06-27"
-    },
-    {
-     "api_id": "34259486",
-     "name": "Víctor Narro",
-     "position": "FW",
-     "born": "1999-05-27"
-    },
-    {
-     "api_id": "34272349",
-     "name": "Samuele Massolo",
-     "position": "GK",
-     "born": "1996-05-04"
-    },
-    {
-     "api_id": "34276955",
-     "name": "Nikola Sekulov",
-     "position": "FW",
-     "born": "2002-02-18"
-    },
-    {
-     "api_id": "34348172",
-     "name": "Francesco Conti",
-     "position": "DF",
-     "born": "2004-10-23"
-    },
-    {
-     "api_id": "34348173",
-     "name": "Simone Leonardi",
-     "position": "FW",
-     "born": "2005-07-18"
-    },
-    {
-     "api_id": "34349298",
-     "name": "Lorenzo Paratici",
-     "position": "FW",
-     "born": "2008-10-21"
-    },
-    {
-     "api_id": "34439191",
-     "name": "Andrey Nikolaev Krastev",
-     "position": "GK",
-     "born": "2008-08-04"
-    }
-   ]
-  },
-  {
-   "club": "Modena FC",
-   "api_team_id": "133700",
-   "players": [
-    {
-     "api_id": "34147629",
-     "name": "Balint Bajner",
-     "position": "FW",
-     "born": "1990-11-18"
-    },
-    {
-     "api_id": "34148219",
-     "name": "Andrea Belotti",
-     "position": "FW",
-     "born": "1993-12-20"
-    },
-    {
-     "api_id": "34148322",
-     "name": "Simone Gozzi",
-     "position": "DF",
-     "born": "1986-04-13"
-    },
-    {
-     "api_id": "34148340",
-     "name": "Mattia Caldara",
-     "position": "DF",
-     "born": "1994-05-05"
-    },
-    {
-     "api_id": "34164266",
-     "name": "Grégoire Defrel",
-     "position": "FW",
-     "born": "1991-06-17"
-    },
-    {
-     "api_id": "34164438",
-     "name": "Francesco Zampano",
-     "position": "DF",
-     "born": "1993-09-30"
-    },
-    {
-     "api_id": "34170219",
-     "name": "Leandro Chichizola",
-     "position": "GK",
-     "born": "1990-03-27"
-    },
-    {
-     "api_id": "34174267",
-     "name": "Marco Armellino",
-     "position": "MF",
-     "born": "1989-08-21"
-    },
-    {
-     "api_id": "34174315",
-     "name": "Ettore Gliozzi",
-     "position": "FW",
-     "born": "1995-09-23"
-    },
-    {
-     "api_id": "34174474",
-     "name": "Gabriele Ferrarini",
-     "position": "DF",
-     "born": "2000-04-09"
-    },
-    {
-     "api_id": "34174497",
-     "name": "Luca Strizzolo",
-     "position": "FW",
-     "born": "1992-04-29"
-    },
-    {
-     "api_id": "34174499",
-     "name": "Davide Adorni",
-     "position": "DF",
-     "born": "1992-08-09"
-    },
-    {
-     "api_id": "34174550",
-     "name": "Mario Gargiulo",
+     "api_id": "34148355",
+     "name": "Mario Pugliese",
      "position": "MF",
      "born": "1996-03-26"
     },
     {
-     "api_id": "34175220",
-     "name": "Luca Zanimacchia",
-     "position": "FW",
-     "born": "1998-07-19"
-    },
-    {
-     "api_id": "34217568",
-     "name": "Giuseppe Ambrosino",
-     "position": "FW",
-     "born": "2003-09-10"
-    },
-    {
-     "api_id": "34217571",
-     "name": "Matteo Cotali",
-     "position": "DF",
-     "born": "1997-04-22"
-    },
-    {
-     "api_id": "34220140",
-     "name": "Giuseppe Caso",
-     "position": "FW",
-     "born": "1998-12-09"
-    },
-    {
-     "api_id": "34220165",
-     "name": "Paulo Dentello Azzi",
-     "position": "DF",
-     "born": "1994-07-15"
-    },
-    {
-     "api_id": "34229869",
-     "name": "Fabio Ponsi",
-     "position": "DF",
-     "born": "2001-02-12"
-    },
-    {
-     "api_id": "34229873",
-     "name": "Edoardo Duca",
+     "api_id": "34148463",
+     "name": "Leonardo Capezzi",
      "position": "MF",
-     "born": "1997-05-30"
+     "born": "1995-03-28"
     },
     {
-     "api_id": "34229960",
-     "name": "Shady Oukhadda",
-     "position": "DF",
-     "born": "1999-01-17"
-    },
-    {
-     "api_id": "34229961",
-     "name": "Antonio Pergreffi",
-     "position": "DF",
-     "born": "1988-05-06"
-    },
-    {
-     "api_id": "34229963",
-     "name": "Jacopo Manconi",
+     "api_id": "34168179",
+     "name": "Ernesto Torregrossa",
      "position": "FW",
-     "born": "1994-04-24"
+     "born": "1992-06-28"
     },
     {
-     "api_id": "34235431",
-     "name": "Alessandro Dellavalle",
-     "position": "DF",
-     "born": "2004-05-11"
-    },
-    {
-     "api_id": "34236496",
-     "name": "Simone Santoro",
+     "api_id": "34173033",
+     "name": "Filippo Melegoni",
      "position": "MF",
-     "born": "1999-09-20"
+     "born": "1999-02-18"
     },
     {
-     "api_id": "34250904",
-     "name": "Bryant Nieling",
-     "position": "DF",
-     "born": "2002-10-31"
-    },
-    {
-     "api_id": "34296430",
-     "name": "Daniel Tonoli",
-     "position": "DF",
-     "born": "2002-08-22"
-    },
-    {
-     "api_id": "34433995",
-     "name": "Steven Nador",
-     "position": "DF",
-     "born": "2002-06-23"
-    },
-    {
-     "api_id": "34433996",
-     "name": "Giannis Sarris",
-     "position": "MF",
-     "born": "2007-03-20"
-    },
-    {
-     "api_id": "34433997",
-     "name": "Michele Pezzolato",
+     "api_id": "34192727",
+     "name": "Semuel Pizzignacco",
      "position": "GK",
-     "born": "2004-02-28"
+     "born": "2001-09-01"
     },
     {
-     "api_id": "34433998",
-     "name": "Abdullah Laidani",
+     "api_id": "34229515",
+     "name": "Fabio Andrea Ruggeri",
+     "position": "DF",
+     "born": "2004-12-13"
+    },
+    {
+     "api_id": "34229874",
+     "name": "Fabio Abiuso",
+     "position": "FW",
+     "born": "2003-02-02"
+    },
+    {
+     "api_id": "34236497",
+     "name": "Kleis Bozhanaj",
+     "position": "MF",
+     "born": "2001-03-01"
+    },
+    {
+     "api_id": "34245741",
+     "name": "Riccardo Palmieri",
+     "position": "MF",
+     "born": "1995-09-26"
+    },
+    {
+     "api_id": "34245743",
+     "name": "Nicolás Schiavi",
+     "position": "MF",
+     "born": "1995-02-01"
+    },
+    {
+     "api_id": "34245746",
+     "name": "Marco Imperiale",
+     "position": "DF",
+     "born": "1999-05-01"
+    },
+    {
+     "api_id": "34247777",
+     "name": "Emanuele Zuelli",
+     "position": "MF",
+     "born": "2001-11-22"
+    },
+    {
+     "api_id": "34249708",
+     "name": "Jonas Rouhi",
+     "position": "DF",
+     "born": "2004-01-07"
+    },
+    {
+     "api_id": "34252537",
+     "name": "Tommaso Rubino",
+     "position": "MF",
+     "born": "2006-11-10"
+    },
+    {
+     "api_id": "34277976",
+     "name": "Federico Accornero",
+     "position": "FW",
+     "born": "2004-02-05"
+    },
+    {
+     "api_id": "34432402",
+     "name": "Mattia Finotto",
+     "position": "FW",
+     "born": "1992-12-28"
+    }
+   ]
+  },
+  {
+   "club": "Benevento Calcio",
+   "api_team_id": "134688",
+   "players": [
+    {
+     "api_id": "34147007",
+     "name": "Simone Verdi",
+     "position": "FW",
+     "born": "1992-07-12"
+    },
+    {
+     "api_id": "34147158",
+     "name": "Riccardo Improta",
+     "position": "FW",
+     "born": "1993-12-19"
+    },
+    {
+     "api_id": "34148310",
+     "name": "Marco Sau",
+     "position": "FW",
+     "born": "1987-12-03"
+    },
+    {
+     "api_id": "34155294",
+     "name": "Luca Caldirola",
+     "position": "DF",
+     "born": "1991-02-01"
+    },
+    {
+     "api_id": "34164231",
+     "name": "Marco Tumminello",
+     "position": "FW",
+     "born": "1998-11-06"
+    },
+    {
+     "api_id": "34164343",
+     "name": "Pasquale Schiattarella",
+     "position": "MF",
+     "born": "1987-05-30"
+    },
+    {
+     "api_id": "34164462",
+     "name": "Luca Antei",
+     "position": "DF",
+     "born": "1992-04-19"
+    },
+    {
+     "api_id": "34164470",
+     "name": "Pier Graziano Gori",
      "position": "GK",
-     "born": "2003-04-26"
+     "born": "1980-05-10"
+    },
+    {
+     "api_id": "34164553",
+     "name": "Camillo Ciano",
+     "position": "FW",
+     "born": "1990-02-22"
+    },
+    {
+     "api_id": "34171315",
+     "name": "David Okereke",
+     "position": "FW",
+     "born": "1997-08-29"
+    },
+    {
+     "api_id": "34172537",
+     "name": "Nicolò Manfredini",
+     "position": "GK",
+     "born": "1988-05-01"
+    },
+    {
+     "api_id": "34172538",
+     "name": "Andrés Tello",
+     "position": "MF",
+     "born": "1996-09-06"
+    },
+    {
+     "api_id": "34173011",
+     "name": "Christian Pastina",
+     "position": "DF",
+     "born": "2001-02-15"
+    },
+    {
+     "api_id": "34173199",
+     "name": "Igor Lucatelli",
+     "position": "GK",
+     "born": "2003-08-21"
+    },
+    {
+     "api_id": "34174266",
+     "name": "Leonardo Sernicola",
+     "position": "MF",
+     "born": "1997-07-30"
+    },
+    {
+     "api_id": "34174485",
+     "name": "Pietro Beruatto",
+     "position": "DF",
+     "born": "1998-12-21"
+    },
+    {
+     "api_id": "34192650",
+     "name": "Stefano Scognamillo",
+     "position": "DF",
+     "born": "1994-05-04"
+    },
+    {
+     "api_id": "34192664",
+     "name": "Edoardo Pierozzi",
+     "position": "DF",
+     "born": "2001-09-12"
+    },
+    {
+     "api_id": "34229927",
+     "name": "Mattia Maita",
+     "position": "MF",
+     "born": "1994-07-29"
+    },
+    {
+     "api_id": "34229954",
+     "name": "Eric Lanini",
+     "position": "FW",
+     "born": "1994-02-25"
+    },
+    {
+     "api_id": "34231965",
+     "name": "Gianmarco Vannucchi",
+     "position": "GK",
+     "born": "1995-07-30"
+    },
+    {
+     "api_id": "34236489",
+     "name": "Christian Dalle Mura",
+     "position": "DF",
+     "born": "2002-02-02"
+    },
+    {
+     "api_id": "34245742",
+     "name": "Luigi Cherubini",
+     "position": "FW",
+     "born": "2004-01-15"
+    },
+    {
+     "api_id": "34247860",
+     "name": "Christian Kouan Oulaï",
+     "position": "MF",
+     "born": "1999-12-20"
+    },
+    {
+     "api_id": "34277061",
+     "name": "Antonis Siatounis",
+     "position": "MF",
+     "born": "2002-08-26"
+    },
+    {
+     "api_id": "34278936",
+     "name": "Mattia Mannini",
+     "position": "DF",
+     "born": "2006-07-08"
+    },
+    {
+     "api_id": "34439183",
+     "name": "Pietro Saio",
+     "position": "DF",
+     "born": "2003-08-04"
+    },
+    {
+     "api_id": "34439184",
+     "name": "Francesco Paolo Salvemini",
+     "position": "FW",
+     "born": "1996-09-25"
+    },
+    {
+     "api_id": "34439185",
+     "name": "Davide Lamesta",
+     "position": "MF",
+     "born": "2000-04-19"
+    },
+    {
+     "api_id": "34439186",
+     "name": "Emanuele Schimmenti",
+     "position": "MF",
+     "born": "2002-04-03"
+    },
+    {
+     "api_id": "34439187",
+     "name": "Angelo Talia",
+     "position": "MF",
+     "born": "2003-03-10"
+    },
+    {
+     "api_id": "34439188",
+     "name": "Antonio Prisco",
+     "position": "MF",
+     "born": "2004-04-08"
+    }
+   ]
+  },
+  {
+   "club": "Hellas Verona",
+   "api_team_id": "134784",
+   "players": [
+    {
+     "api_id": "34148287",
+     "name": "Caleb Ekuban",
+     "position": "FW",
+     "born": "1994-03-23"
+    },
+    {
+     "api_id": "34152679",
+     "name": "Jean-Daniel Akpa Akpro",
+     "position": "MF",
+     "born": "1992-10-11"
+    },
+    {
+     "api_id": "34163484",
+     "name": "Suat Serdar",
+     "position": "MF",
+     "born": "1997-04-11"
+    },
+    {
+     "api_id": "34169567",
+     "name": "Paweł Dawidowicz",
+     "position": "DF",
+     "born": "1995-05-20"
+    },
+    {
+     "api_id": "34170421",
+     "name": "Tomáš Suslov",
+     "position": "FW",
+     "born": "2002-06-07"
+    },
+    {
+     "api_id": "34171979",
+     "name": "Antoine Bernède",
+     "position": "MF",
+     "born": "1999-05-26"
+    },
+    {
+     "api_id": "34172556",
+     "name": "Gabriele Zappa",
+     "position": "DF",
+     "born": "1999-12-22"
+    },
+    {
+     "api_id": "34173543",
+     "name": "Domagoj Bradarić",
+     "position": "DF",
+     "born": "1999-12-10"
+    },
+    {
+     "api_id": "34174205",
+     "name": "Abdoulrahmane Harroui",
+     "position": "MF",
+     "born": "1998-01-13"
+    },
+    {
+     "api_id": "34174260",
+     "name": "Grigoris Kastanos",
+     "position": "MF",
+     "born": "1998-01-30"
+    },
+    {
+     "api_id": "34174274",
+     "name": "Nicola Leali",
+     "position": "GK",
+     "born": "1993-02-17"
+    },
+    {
+     "api_id": "34174519",
+     "name": "Simone Perilli",
+     "position": "GK",
+     "born": "1995-01-07"
+    },
+    {
+     "api_id": "34176076",
+     "name": "Amin Sarr",
+     "position": "FW",
+     "born": "2001-03-11"
+    },
+    {
+     "api_id": "34195363",
+     "name": "Kacper Sezonienko",
+     "position": "FW",
+     "born": "2003-03-23"
+    },
+    {
+     "api_id": "34199025",
+     "name": "Martin Frese",
+     "position": "DF",
+     "born": "1998-01-04"
+    },
+    {
+     "api_id": "34220291",
+     "name": "Samuele Mulattieri",
+     "position": "FW",
+     "born": "2000-10-07"
+    },
+    {
+     "api_id": "34220832",
+     "name": "Tobias Slotsager",
+     "position": "DF",
+     "born": "2006-01-01"
+    },
+    {
+     "api_id": "34225588",
+     "name": "Andrias Edmundsson",
+     "position": "DF",
+     "born": "2000-12-18"
+    },
+    {
+     "api_id": "34226726",
+     "name": "Seid Korač",
+     "position": "DF",
+     "born": "2001-10-20"
+    },
+    {
+     "api_id": "34229947",
+     "name": "Mattia Compagnon",
+     "position": "MF",
+     "born": "2001-11-06"
+    },
+    {
+     "api_id": "34229953",
+     "name": "Nunzio Lella",
+     "position": "MF",
+     "born": "2000-07-28"
+    },
+    {
+     "api_id": "34244291",
+     "name": "Daniel Mosquera",
+     "position": "FW",
+     "born": "1999-10-20"
+    },
+    {
+     "api_id": "34244600",
+     "name": "Dailon Livramento",
+     "position": "FW",
+     "born": "2001-05-04"
+    },
+    {
+     "api_id": "34276841",
+     "name": "Mattia Chiesa",
+     "position": "GK",
+     "born": "2000-07-16"
+    },
+    {
+     "api_id": "34278467",
+     "name": "Giacomo Toniolo",
+     "position": "GK",
+     "born": "2004-04-01"
+    },
+    {
+     "api_id": "34299892",
+     "name": "Junior Ajayi",
+     "position": "FW",
+     "born": "2004-10-11"
+    },
+    {
+     "api_id": "34349071",
+     "name": "Nicolo Calabrese",
+     "position": "DF",
+     "born": "2004-11-16"
+    },
+    {
+     "api_id": "34419919",
+     "name": "Cham Fallou",
+     "position": "DF",
+     "born": "2006-02-14"
+    },
+    {
+     "api_id": "34419957",
+     "name": "Edoardo Iannoni",
+     "position": "MF",
+     "born": "2001-04-11"
+    },
+    {
+     "api_id": "34421237",
+     "name": "Davide De Battisti",
+     "position": "DF",
+     "born": "2006-03-21"
+    },
+    {
+     "api_id": "34421238",
+     "name": "Ioan Vermeșan",
+     "position": "FW",
+     "born": "2006-10-18"
+    },
+    {
+     "api_id": "34433925",
+     "name": "Charlys Lima Pontes",
+     "position": "MF",
+     "born": "2004-02-19"
+    }
+   ]
+  },
+  {
+   "club": "Padova",
+   "api_team_id": "135950",
+   "players": [
+    {
+     "api_id": "34147097",
+     "name": "Lorenzo Crisetig",
+     "position": "MF",
+     "born": "1993-01-20"
+    },
+    {
+     "api_id": "34147129",
+     "name": "Antonio Donnarumma",
+     "position": "GK",
+     "born": "1990-07-07"
+    },
+    {
+     "api_id": "34147224",
+     "name": "Gianluca Caprari",
+     "position": "FW",
+     "born": "1993-07-30"
+    },
+    {
+     "api_id": "34148348",
+     "name": "Daniele Baselli",
+     "position": "MF",
+     "born": "1993-03-12"
+    },
+    {
+     "api_id": "34163683",
+     "name": "Antonio Barreca",
+     "position": "DF",
+     "born": "1995-03-18"
+    },
+    {
+     "api_id": "34164431",
+     "name": "Kevin Lasagna",
+     "position": "FW",
+     "born": "1992-08-10"
+    },
+    {
+     "api_id": "34169445",
+     "name": "Paolo Ghiglione",
+     "position": "FW",
+     "born": "1997-02-02"
+    },
+    {
+     "api_id": "34172675",
+     "name": "Jacopo Dezi",
+     "position": "MF",
+     "born": "1992-02-10"
+    },
+    {
+     "api_id": "34174515",
+     "name": "Niko Kirwan",
+     "position": "MF",
+     "born": "1995-09-04"
+    },
+    {
+     "api_id": "34174586",
+     "name": "Francesco Belli",
+     "position": "DF",
+     "born": "1994-03-16"
+    },
+    {
+     "api_id": "34178453",
+     "name": "Cristian Buonaiuto",
+     "position": "MF",
+     "born": "1992-12-29"
+    },
+    {
+     "api_id": "34220568",
+     "name": "Alessandro Sorrentino",
+     "position": "GK",
+     "born": "2002-04-03"
+    },
+    {
+     "api_id": "34229855",
+     "name": "Nicolas Galazzi",
+     "position": "MF",
+     "born": "2000-12-18"
+    },
+    {
+     "api_id": "34245833",
+     "name": "Mattia Bortolussi",
+     "position": "FW",
+     "born": "1996-05-02"
+    },
+    {
+     "api_id": "34245840",
+     "name": "Luca Villa",
+     "position": "DF",
+     "born": "1999-11-14"
+    },
+    {
+     "api_id": "34245841",
+     "name": "Carlo Faedo",
+     "position": "DF",
+     "born": "1999-05-18"
+    },
+    {
+     "api_id": "34245842",
+     "name": "Kevin Varas Marcillo",
+     "position": "MF",
+     "born": "1993-05-26"
+    },
+    {
+     "api_id": "34245843",
+     "name": "Marco Perrotta",
+     "position": "DF",
+     "born": "1994-02-14"
+    },
+    {
+     "api_id": "34245844",
+     "name": "Alessandro Capelli",
+     "position": "MF",
+     "born": "1997-04-20"
+    },
+    {
+     "api_id": "34245846",
+     "name": "Alberto Spagnoli",
+     "position": "FW",
+     "born": "1994-10-02"
+    },
+    {
+     "api_id": "34434241",
+     "name": "Pietro Fusi",
+     "position": "MF",
+     "born": "1998-01-21"
+    },
+    {
+     "api_id": "34434242",
+     "name": "Nicola Valente",
+     "position": "FW",
+     "born": "1991-10-06"
+    },
+    {
+     "api_id": "34434243",
+     "name": "Alessandro Seghetti",
+     "position": "FW",
+     "born": "2004-01-11"
+    },
+    {
+     "api_id": "34434244",
+     "name": "Edoardo Caporello",
+     "position": "MF",
+     "born": "2006-07-24"
+    },
+    {
+     "api_id": "34434245",
+     "name": "Louis Nascimento Mouquet",
+     "position": "GK",
+     "born": "2004-07-21"
+    },
+    {
+     "api_id": "34434246",
+     "name": "Alessandro Boi",
+     "position": "DF",
+     "born": "2005-03-01"
+    },
+    {
+     "api_id": "34434247",
+     "name": "Nicolò Bensi",
+     "position": "GK",
+     "born": "2009-08-29"
+    },
+    {
+     "api_id": "34434248",
+     "name": "Jonathan Silva Pertinhes",
+     "position": "MF",
+     "born": "2004-04-24"
+    }
+   ]
+  },
+  {
+   "club": "LR Vicenza",
+   "api_team_id": "137255",
+   "players": [
+    {
+     "api_id": "34148158",
+     "name": "Mattia Valoti",
+     "position": "MF",
+     "born": "1993-09-06"
+    },
+    {
+     "api_id": "34148241",
+     "name": "Nicolò Brighenti",
+     "position": "DF",
+     "born": "1989-08-01"
+    },
+    {
+     "api_id": "34148242",
+     "name": "Filippo Costa",
+     "position": "MF",
+     "born": "1995-05-21"
+    },
+    {
+     "api_id": "34164261",
+     "name": "Maxime Leverbe",
+     "position": "DF",
+     "born": "1997-02-15"
+    },
+    {
+     "api_id": "34172390",
+     "name": "Giuseppe Cuomo",
+     "position": "DF",
+     "born": "1998-02-02"
+    },
+    {
+     "api_id": "34172540",
+     "name": "Gabriele Moncini",
+     "position": "FW",
+     "born": "1996-04-26"
+    },
+    {
+     "api_id": "34172608",
+     "name": "Riccardo Marchizza",
+     "position": "DF",
+     "born": "1998-03-26"
+    },
+    {
+     "api_id": "34174278",
+     "name": "Michele Cavion",
+     "position": "MF",
+     "born": "1994-12-08"
+    },
+    {
+     "api_id": "34174353",
+     "name": "Claudio Morra",
+     "position": "FW",
+     "born": "1995-01-22"
+    },
+    {
+     "api_id": "34174507",
+     "name": "Frank Tsadjout",
+     "position": "FW",
+     "born": "1999-07-28"
+    },
+    {
+     "api_id": "34192723",
+     "name": "Loris Zonta",
+     "position": "MF",
+     "born": "1997-05-22"
+    },
+    {
+     "api_id": "34221682",
+     "name": "Tommaso Corazza",
+     "position": "MF",
+     "born": "2004-06-29"
+    },
+    {
+     "api_id": "34229884",
+     "name": "Nicola Rauti",
+     "position": "FW",
+     "born": "2000-04-17"
+    },
+    {
+     "api_id": "34229959",
+     "name": "Riccardo Gagno",
+     "position": "GK",
+     "born": "1997-07-26"
+    },
+    {
+     "api_id": "34273573",
+     "name": "Marco Carraro",
+     "position": "MF",
+     "born": "1998-01-09"
+    },
+    {
+     "api_id": "34279115",
+     "name": "Filippo Alessio",
+     "position": "FW",
+     "born": "2004-12-24"
+    },
+    {
+     "api_id": "34349066",
+     "name": "Lorenzo Caferri",
+     "position": "MF",
+     "born": "1999-04-26"
+    },
+    {
+     "api_id": "34349067",
+     "name": "Thomas Sandon",
+     "position": "DF",
+     "born": "2003-07-11"
+    },
+    {
+     "api_id": "34419791",
+     "name": "Alessandro Pietrelli",
+     "position": "MF",
+     "born": "2003-01-05"
+    },
+    {
+     "api_id": "34437710",
+     "name": "Giulio Pellizzari",
+     "position": "MF",
+     "born": "2004-03-26"
+    },
+    {
+     "api_id": "34437711",
+     "name": "Raul Talarico",
+     "position": "MF",
+     "born": "2002-05-31"
+    },
+    {
+     "api_id": "34437713",
+     "name": "Matteo Della Morte",
+     "position": "FW",
+     "born": "1999-10-13"
+    }
+   ]
+  },
+  {
+   "club": "Palermo FC",
+   "api_team_id": "138166",
+   "players": [
+    {
+     "api_id": "34147089",
+     "name": "Francesco Bardi",
+     "position": "GK",
+     "born": "1992-11-18"
+    },
+    {
+     "api_id": "34147128",
+     "name": "Mattia Perin",
+     "position": "GK",
+     "born": "1992-11-10"
+    },
+    {
+     "api_id": "34147222",
+     "name": "Luca Mazzitelli",
+     "position": "MF",
+     "born": "1995-11-15"
+    },
+    {
+     "api_id": "34147227",
+     "name": "Francesco Di Mariano",
+     "position": "FW",
+     "born": "1996-04-20"
+    },
+    {
+     "api_id": "34148043",
+     "name": "Federico Barba",
+     "position": "DF",
+     "born": "1993-09-01"
+    },
+    {
+     "api_id": "34148587",
+     "name": "Jesse Joronen",
+     "position": "GK",
+     "born": "1993-03-21"
+    },
+    {
+     "api_id": "34163494",
+     "name": "Giangiacomo Magnani",
+     "position": "DF",
+     "born": "1995-10-04"
+    },
+    {
+     "api_id": "34164348",
+     "name": "Alfred Gomis",
+     "position": "GK",
+     "born": "1993-09-05"
+    },
+    {
+     "api_id": "34164476",
+     "name": "Fabio Lucioni",
+     "position": "DF",
+     "born": "1987-09-25"
+    },
+    {
+     "api_id": "34164513",
+     "name": "Mamadou Coulibaly",
+     "position": "MF",
+     "born": "1999-02-03"
+    },
+    {
+     "api_id": "34164561",
+     "name": "Mattia Bani",
+     "position": "DF",
+     "born": "1993-12-10"
+    },
+    {
+     "api_id": "34169222",
+     "name": "Joel Pohjanpalo",
+     "position": "FW",
+     "born": "1994-09-13"
+    },
+    {
+     "api_id": "34169501",
+     "name": "Hernani",
+     "position": "MF",
+     "born": "1994-03-27"
+    },
+    {
+     "api_id": "34169509",
+     "name": "Tommaso Augello",
+     "position": "DF",
+     "born": "1994-08-30"
+    },
+    {
+     "api_id": "34169542",
+     "name": "Federico Di Francesco",
+     "position": "FW",
+     "born": "1994-06-14"
+    },
+    {
+     "api_id": "34170502",
+     "name": "Dennis Johnsen",
+     "position": "FW",
+     "born": "1998-02-17"
+    },
+    {
+     "api_id": "34172346",
+     "name": "Roberto Insigne",
+     "position": "FW",
+     "born": "1994-05-11"
+    },
+    {
+     "api_id": "34172610",
+     "name": "Emmanuel Gyasi",
+     "position": "FW",
+     "born": "1994-01-11"
+    },
+    {
+     "api_id": "34172614",
+     "name": "Nahuell Estévez",
+     "position": "MF",
+     "born": "1995-11-14"
+    },
+    {
+     "api_id": "34172621",
+     "name": "Jacopo Segre",
+     "position": "MF",
+     "born": "1997-02-17"
+    },
+    {
+     "api_id": "34174264",
+     "name": "Gabriel Espeto",
+     "position": "FW",
+     "born": "1997-04-18"
+    },
+    {
+     "api_id": "34174386",
+     "name": "Leo Štulac",
+     "position": "MF",
+     "born": "1994-09-26"
+    },
+    {
+     "api_id": "34174473",
+     "name": "Pietro Ceccaroni",
+     "position": "DF",
+     "born": "1995-12-21"
+    },
+    {
+     "api_id": "34174574",
+     "name": "Davide Bettella",
+     "position": "DF",
+     "born": "2000-04-07"
+    },
+    {
+     "api_id": "34193355",
+     "name": "Claudio Gomes",
+     "position": "MF",
+     "born": "2000-07-23"
+    },
+    {
+     "api_id": "34200192",
+     "name": "Filippo Ranocchia",
+     "position": "MF",
+     "born": "2001-05-14"
+    },
+    {
+     "api_id": "34216746",
+     "name": "Tommaso Cassandro",
+     "position": "DF",
+     "born": "2000-01-09"
+    },
+    {
+     "api_id": "34223816",
+     "name": "Kristoffer Lund",
+     "position": "DF",
+     "born": "2002-05-14"
+    },
+    {
+     "api_id": "34228352",
+     "name": "Niccolò Pierozzi",
+     "position": "DF",
+     "born": "2001-09-12"
+    },
+    {
+     "api_id": "34229870",
+     "name": "Antonio Palumbo",
+     "position": "MF",
+     "born": "1996-08-06"
+    },
+    {
+     "api_id": "34229896",
+     "name": "Alessandro Gabrielloni",
+     "position": "FW",
+     "born": "1994-07-10"
+    },
+    {
+     "api_id": "34229916",
+     "name": "Mirko Pigliacelli",
+     "position": "GK",
+     "born": "1993-06-30"
+    },
+    {
+     "api_id": "34235041",
+     "name": "Edoardo Soleri",
+     "position": "FW",
+     "born": "1997-10-19"
+    },
+    {
+     "api_id": "34245839",
+     "name": "Mattia Fortin",
+     "position": "GK",
+     "born": "2003-07-08"
+    },
+    {
+     "api_id": "34252175",
+     "name": "Andrea Bozzolan",
+     "position": "DF",
+     "born": "2004-02-23"
+    },
+    {
+     "api_id": "34290624",
+     "name": "Patryk Peda",
+     "position": "DF",
+     "born": "2002-04-16"
+    },
+    {
+     "api_id": "34296620",
+     "name": "Manfredi Nespola",
+     "position": "GK",
+     "born": "2005-02-16"
+    },
+    {
+     "api_id": "34301586",
+     "name": "Dominic Vavassori",
+     "position": "FW",
+     "born": "2005-12-09"
     }
    ]
   }

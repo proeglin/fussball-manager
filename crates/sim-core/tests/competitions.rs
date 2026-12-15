@@ -166,11 +166,12 @@ fn full_season_with_all_competitions_has_champions() {
 #[test]
 fn cup_match_via_ticker_and_state_roundtrip() {
     let mut s = GameState::new_embedded(3);
-    // Schritt 1 ist eine Pokalrunde (DFB-Pokal 1. Runde im August)
+    // Schritt 1 ist eine Pokalrunde (Coppa Italia 1. Runde im August 2026)
     let step = s.current_step().unwrap().clone();
     assert!(step.league_day.is_none());
+    let comp_id = step.rounds[0].0.clone();
     let m = s
-        .competition("dfb-pokal")
+        .competition(&comp_id)
         .unwrap()
         .fixtures
         .iter()
@@ -179,7 +180,7 @@ fn cup_match_via_ticker_and_state_roundtrip() {
         .clone();
     s.submit_match(m.id, vec![]).unwrap();
     let played = s
-        .competition("dfb-pokal")
+        .competition(&comp_id)
         .unwrap()
         .fixtures
         .iter()
@@ -222,7 +223,7 @@ fn api_catalog_and_new_game_selection() {
 #[test]
 fn external_clubs_have_real_complete_squads() {
     let s = GameState::new_embedded(1);
-    assert_eq!(s.external_clubs.len(), 17);
+    assert_eq!(s.external_clubs.len(), 18);
     for c in &s.external_clubs {
         assert!(c.players.len() >= 18, "{}: {}", c.name, c.players.len());
         let gks = c
@@ -248,7 +249,7 @@ fn external_clubs_have_real_complete_squads() {
         .flat_map(|c| &c.players)
         .filter(|p| p.api_id.is_some())
         .count();
-    assert!(ext_with_id > 17 * 18);
+    assert!(ext_with_id > 18 * 18);
 }
 
 #[test]

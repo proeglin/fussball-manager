@@ -27,8 +27,8 @@ pub struct GameState {
     pub calendar: Vec<Step>,
     /// Aktueller Kalenderschritt (1-basiert); > max_matchday = Saison beendet.
     pub current_matchday: u16,
-    /// Startjahr der aktuellen Saison (z. B. 2025 für "2025/26").
-    #[serde(default = "crate::season::default_season_year")]
+    /// Startjahr der aktuellen Saison (z. B. 2026 für "2026/27").
+    #[serde(default = "crate::season::legacy_default_season_year")]
     pub season_year: u16,
     /// Chronik abgeschlossener Saisons.
     #[serde(default)]

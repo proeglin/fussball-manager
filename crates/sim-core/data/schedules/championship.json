@@ -1,1 +1,2997 @@
-{"league_id":"championship","season":"2025/26","source":"TheSportsDB v2 schedule/league/<idLeague>/2025-2026","matchdays":[{"matchday":1,"matches":[{"home":"Birmingham City","away":"Ipswich Town","date":"2025-08-08"},{"home":"Coventry City","away":"Hull City","date":"2025-08-09"},{"home":"Southampton","away":"Wrexham","date":"2025-08-09"},{"home":"Charlton Athletic","away":"Watford","date":"2025-08-09"},{"home":"West Bromwich Albion","away":"Blackburn Rovers","date":"2025-08-09"},{"home":"Stoke City","away":"Derby County","date":"2025-08-09"},{"home":"Middlesbrough","away":"Swansea City","date":"2025-08-09"},{"home":"Queens Park Rangers","away":"Preston North End","date":"2025-08-09"},{"home":"Oxford United","away":"Portsmouth","date":"2025-08-09"},{"home":"Norwich City","away":"Millwall","date":"2025-08-09"},{"home":"Sheffield United","away":"Bristol City","date":"2025-08-09"},{"home":"Leicester City","away":"Sheffield Wednesday","date":"2025-08-10"}]},{"matchday":2,"matches":[{"home":"Wrexham","away":"West Bromwich Albion","date":"2025-08-16"},{"home":"Portsmouth","away":"Norwich City","date":"2025-08-16"},{"home":"Derby County","away":"Coventry City","date":"2025-08-16"},{"home":"Millwall","away":"Middlesbrough","date":"2025-08-16"},{"home":"Bristol City","away":"Charlton Athletic","date":"2025-08-16"},{"home":"Preston North End","away":"Leicester City","date":"2025-08-16"},{"home":"Blackburn Rovers","away":"Birmingham City","date":"2025-08-16"},{"home":"Watford","away":"Queens Park Rangers","date":"2025-08-16"},{"home":"Sheffield Wednesday","away":"Stoke City","date":"2025-08-16"},{"home":"Swansea City","away":"Sheffield United","date":"2025-08-16"},{"home":"Ipswich Town","away":"Southampton","date":"2025-08-17"},{"home":"Hull City","away":"Oxford United","date":"2025-08-17"}]},{"matchday":3,"matches":[{"home":"Derby County","away":"Bristol City","date":"2025-08-22"},{"home":"Swansea City","away":"Watford","date":"2025-08-23"},{"home":"Charlton Athletic","away":"Leicester City","date":"2025-08-23"},{"home":"Hull City","away":"Blackburn Rovers","date":"2025-08-23"},{"home":"West Bromwich Albion","away":"Portsmouth","date":"2025-08-23"},{"home":"Southampton","away":"Stoke City","date":"2025-08-23"},{"home":"Preston North End","away":"Ipswich Town","date":"2025-08-23"},{"home":"Sheffield United","away":"Millwall","date":"2025-08-23"},{"home":"Norwich City","away":"Middlesbrough","date":"2025-08-23"},{"home":"Birmingham City","away":"Oxford United","date":"2025-08-23"},{"home":"Wrexham","away":"Sheffield Wednesday","date":"2025-08-23"},{"home":"Coventry City","away":"Queens Park Rangers","date":"2025-08-23"}]},{"matchday":4,"matches":[{"home":"Leicester City","away":"Birmingham City","date":"2025-08-29"},{"home":"Queens Park Rangers","away":"Charlton Athletic","date":"2025-08-30"},{"home":"Stoke City","away":"West Bromwich Albion","date":"2025-08-30"},{"home":"Middlesbrough","away":"Sheffield United","date":"2025-08-30"},{"home":"Millwall","away":"Wrexham","date":"2025-08-30"},{"home":"Oxford United","away":"Coventry City","date":"2025-08-30"},{"home":"Portsmouth","away":"Preston North End","date":"2025-08-30"},{"home":"Bristol City","away":"Hull City","date":"2025-08-30"},{"home":"Blackburn Rovers","away":"Norwich City","date":"2025-08-30"},{"home":"Watford","away":"Southampton","date":"2025-08-30"},{"home":"Ipswich Town","away":"Derby County","date":"2025-08-30"},{"home":"Sheffield Wednesday","away":"Swansea City","date":"2025-08-30"}]},{"matchday":5,"matches":[{"home":"Ipswich Town","away":"Sheffield United","date":"2025-09-12"},{"home":"Charlton Athletic","away":"Millwall","date":"2025-09-13"},{"home":"Preston North End","away":"Middlesbrough","date":"2025-09-13"},{"home":"Oxford United","away":"Leicester City","date":"2025-09-13"},{"home":"Sheffield Wednesday","away":"Bristol City","date":"2025-09-13"},{"home":"Swansea City","away":"Hull City","date":"2025-09-13"},{"home":"West Bromwich Albion","away":"Derby County","date":"2025-09-13"},{"home":"Stoke City","away":"Birmingham City","date":"2025-09-13"},{"home":"Watford","away":"Blackburn Rovers","date":"2025-09-13"},{"home":"Coventry City","away":"Norwich City","date":"2025-09-13"},{"home":"Wrexham","away":"Queens Park Rangers","date":"2025-09-13"},{"home":"Southampton","away":"Portsmouth","date":"2025-09-14"}]},{"matchday":6,"matches":[{"home":"Middlesbrough","away":"West Bromwich Albion","date":"2025-09-19"},{"home":"Leicester City","away":"Coventry City","date":"2025-09-20"},{"home":"Birmingham City","away":"Swansea City","date":"2025-09-20"},{"home":"Queens Park Rangers","away":"Stoke City","date":"2025-09-20"},{"home":"Sheffield United","away":"Charlton Athletic","date":"2025-09-20"},{"home":"Portsmouth","away":"Sheffield Wednesday","date":"2025-09-20"},{"home":"Norwich City","away":"Wrexham","date":"2025-09-20"},{"home":"Hull City","away":"Southampton","date":"2025-09-20"},{"home":"Derby County","away":"Preston North End","date":"2025-09-20"},{"home":"Bristol City","away":"Oxford United","date":"2025-09-21"},{"home":"Millwall","away":"Watford","date":"2025-09-22"},{"home":"Blackburn Rovers","away":"Ipswich Town","date":"2025-12-02"}]},{"matchday":7,"matches":[{"home":"West Bromwich Albion","away":"Leicester City","date":"2025-09-26"},{"home":"Swansea City","away":"Millwall","date":"2025-09-27"},{"home":"Coventry City","away":"Birmingham City","date":"2025-09-27"},{"home":"Wrexham","away":"Derby County","date":"2025-09-27"},{"home":"Stoke City","away":"Norwich City","date":"2025-09-27"},{"home":"Watford","away":"Hull City","date":"2025-09-27"},{"home":"Southampton","away":"Middlesbrough","date":"2025-09-27"},{"home":"Ipswich Town","away":"Portsmouth","date":"2025-09-27"},{"home":"Charlton Athletic","away":"Blackburn Rovers","date":"2025-09-27"},{"home":"Sheffield Wednesday","away":"Queens Park Rangers","date":"2025-09-27"},{"home":"Preston North End","away":"Bristol City","date":"2025-09-27"},{"home":"Oxford United","away":"Sheffield United","date":"2025-09-27"}]},{"matchday":8,"matches":[{"home":"Leicester City","away":"Wrexham","date":"2025-09-30"},{"home":"Sheffield United","away":"Southampton","date":"2025-09-30"},{"home":"Birmingham City","away":"Sheffield Wednesday","date":"2025-09-30"},{"home":"Bristol City","away":"Ipswich Town","date":"2025-09-30"},{"home":"Hull City","away":"Preston North End","date":"2025-09-30"},{"home":"Middlesbrough","away":"Stoke City","date":"2025-09-30"},{"home":"Blackburn Rovers","away":"Swansea City","date":"2025-09-30"},{"home":"Derby County","away":"Charlton Athletic","date":"2025-09-30"},{"home":"Norwich City","away":"West Bromwich Albion","date":"2025-10-01"},{"home":"Portsmouth","away":"Watford","date":"2025-10-01"},{"home":"Millwall","away":"Coventry City","date":"2025-10-01"},{"home":"Queens Park Rangers","away":"Oxford United","date":"2025-10-01"}]},{"matchday":9,"matches":[{"home":"Wrexham","away":"Birmingham City","date":"2025-10-03"},{"home":"Blackburn Rovers","away":"Stoke City","date":"2025-10-04"},{"home":"Hull City","away":"Sheffield United","date":"2025-10-04"},{"home":"Sheffield Wednesday","away":"Coventry City","date":"2025-10-04"},{"home":"Millwall","away":"West Bromwich Albion","date":"2025-10-04"},{"home":"Portsmouth","away":"Middlesbrough","date":"2025-10-04"},{"home":"Preston North End","away":"Charlton Athletic","date":"2025-10-04"},{"home":"Bristol City","away":"Queens Park Rangers","date":"2025-10-04"},{"home":"Derby County","away":"Southampton","date":"2025-10-04"},{"home":"Watford","away":"Oxford United","date":"2025-10-04"},{"home":"Swansea City","away":"Leicester City","date":"2025-10-04"},{"home":"Ipswich Town","away":"Norwich City","date":"2025-10-05"}]},{"matchday":10,"matches":[{"home":"Middlesbrough","away":"Ipswich Town","date":"2025-10-17"},{"home":"Southampton","away":"Swansea City","date":"2025-10-18"},{"home":"Queens Park Rangers","away":"Millwall","date":"2025-10-18"},{"home":"Oxford United","away":"Derby County","date":"2025-10-18"},{"home":"Charlton Athletic","away":"Sheffield Wednesday","date":"2025-10-18"},{"home":"West Bromwich Albion","away":"Preston North End","date":"2025-10-18"},{"home":"Stoke City","away":"Wrexham","date":"2025-10-18"},{"home":"Norwich City","away":"Bristol City","date":"2025-10-18"},{"home":"Birmingham City","away":"Hull City","date":"2025-10-18"},{"home":"Sheffield United","away":"Watford","date":"2025-10-18"},{"home":"Coventry City","away":"Blackburn Rovers","date":"2025-10-18"},{"home":"Leicester City","away":"Portsmouth","date":"2025-10-18"}]},{"matchday":11,"matches":[{"home":"Millwall","away":"Stoke City","date":"2025-10-21"},{"home":"Portsmouth","away":"Coventry City","date":"2025-10-21"},{"home":"Preston North End","away":"Birmingham City","date":"2025-10-21"},{"home":"Derby County","away":"Norwich City","date":"2025-10-21"},{"home":"Blackburn Rovers","away":"Sheffield United","date":"2025-10-21"},{"home":"Hull City","away":"Leicester City","date":"2025-10-21"},{"home":"Ipswich Town","away":"Charlton Athletic","date":"2025-10-21"},{"home":"Bristol City","away":"Southampton","date":"2025-10-21"},{"home":"Swansea City","away":"Queens Park Rangers","date":"2025-10-22"},{"home":"Watford","away":"West Bromwich Albion","date":"2025-10-22"},{"home":"Wrexham","away":"Oxford United","date":"2025-10-22"},{"home":"Sheffield Wednesday","away":"Middlesbrough","date":"2025-10-22"}]},{"matchday":12,"matches":[{"home":"Preston North End","away":"Sheffield United","date":"2025-10-24"},{"home":"Coventry City","away":"Watford","date":"2025-10-25"},{"home":"Portsmouth","away":"Stoke City","date":"2025-10-25"},{"home":"Ipswich Town","away":"West Bromwich Albion","date":"2025-10-25"},{"home":"Millwall","away":"Leicester City","date":"2025-10-25"},{"home":"Bristol City","away":"Birmingham City","date":"2025-10-25"},{"home":"Hull City","away":"Charlton Athletic","date":"2025-10-25"},{"home":"Middlesbrough","away":"Wrexham","date":"2025-10-25"},{"home":"Blackburn Rovers","away":"Southampton","date":"2025-10-25"},{"home":"Derby County","away":"Queens Park Rangers","date":"2025-10-25"},{"home":"Sheffield Wednesday","away":"Oxford United","date":"2025-10-25"},{"home":"Swansea City","away":"Norwich City","date":"2025-10-25"}]},{"matchday":13,"matches":[{"home":"Wrexham","away":"Coventry City","date":"2025-10-31"},{"home":"West Bromwich Albion","away":"Sheffield Wednesday","date":"2025-11-01"},{"home":"Norwich City","away":"Hull City","date":"2025-11-01"},{"home":"Leicester City","away":"Blackburn Rovers","date":"2025-11-01"},{"home":"Southampton","away":"Preston North End","date":"2025-11-01"},{"home":"Charlton Athletic","away":"Swansea City","date":"2025-11-01"},{"home":"Queens Park Rangers","away":"Ipswich Town","date":"2025-11-01"},{"home":"Stoke City","away":"Bristol City","date":"2025-11-01"},{"home":"Watford","away":"Middlesbrough","date":"2025-11-01"},{"home":"Sheffield United","away":"Derby County","date":"2025-11-01"},{"home":"Birmingham City","away":"Portsmouth","date":"2025-11-01"},{"home":"Oxford United","away":"Millwall","date":"2025-11-01"}]},{"matchday":14,"matches":[{"home":"Leicester City","away":"Middlesbrough","date":"2025-11-04"},{"home":"Oxford United","away":"Stoke City","date":"2025-11-04"},{"home":"Birmingham City","away":"Millwall","date":"2025-11-04"},{"home":"Bristol City","away":"Blackburn Rovers","date":"2025-11-04"},{"home":"Derby County","away":"Hull City","date":"2025-11-04"},{"home":"Charlton Athletic","away":"West Bromwich Albion","date":"2025-11-04"},{"home":"Ipswich Town","away":"Watford","date":"2025-11-04"},{"home":"Coventry City","away":"Sheffield United","date":"2025-11-04"},{"home":"Sheffield Wednesday","away":"Norwich City","date":"2025-11-05"},{"home":"Queens Park Rangers","away":"Southampton","date":"2025-11-05"},{"home":"Preston North End","away":"Swansea City","date":"2025-11-05"},{"home":"Portsmouth","away":"Wrexham","date":"2025-11-05"}]},{"matchday":15,"matches":[{"home":"Watford","away":"Bristol City","date":"2025-11-07"},{"home":"Millwall","away":"Preston North End","date":"2025-11-08"},{"home":"Blackburn Rovers","away":"Derby County","date":"2025-11-08"},{"home":"Hull City","away":"Portsmouth","date":"2025-11-08"},{"home":"Sheffield United","away":"Queens Park Rangers","date":"2025-11-08"},{"home":"Norwich City","away":"Leicester City","date":"2025-11-08"},{"home":"Wrexham","away":"Charlton Athletic","date":"2025-11-08"},{"home":"Stoke City","away":"Coventry City","date":"2025-11-08"},{"home":"Middlesbrough","away":"Birmingham City","date":"2025-11-08"},{"home":"Swansea City","away":"Ipswich Town","date":"2025-11-08"},{"home":"West Bromwich Albion","away":"Oxford United","date":"2025-11-08"},{"home":"Southampton","away":"Sheffield Wednesday","date":"2025-11-08"}]},{"matchday":16,"matches":[{"home":"Preston North End","away":"Blackburn Rovers","date":"2025-11-21"},{"home":"Charlton Athletic","away":"Southampton","date":"2025-11-22"},{"home":"Coventry City","away":"West Bromwich Albion","date":"2025-11-22"},{"home":"Bristol City","away":"Swansea City","date":"2025-11-22"},{"home":"Ipswich Town","away":"Wrexham","date":"2025-11-22"},{"home":"Queens Park Rangers","away":"Hull City","date":"2025-11-22"},{"home":"Derby County","away":"Watford","date":"2025-11-22"},{"home":"Leicester City","away":"Stoke City","date":"2025-11-22"},{"home":"Oxford United","away":"Middlesbrough","date":"2025-11-22"},{"home":"Birmingham City","away":"Norwich City","date":"2025-11-22"},{"home":"Portsmouth","away":"Millwall","date":"2025-11-22"},{"home":"Sheffield Wednesday","away":"Sheffield United","date":"2025-11-23"}]},{"matchday":17,"matches":[{"home":"Stoke City","away":"Charlton Athletic","date":"2025-11-25"},{"home":"Hull City","away":"Ipswich Town","date":"2025-11-25"},{"home":"Watford","away":"Preston North End","date":"2025-11-25"},{"home":"Middlesbrough","away":"Coventry City","date":"2025-11-25"},{"home":"Swansea City","away":"Derby County","date":"2025-11-25"},{"home":"Norwich City","away":"Oxford United","date":"2025-11-25"},{"home":"Southampton","away":"Leicester City","date":"2025-11-25"},{"home":"Sheffield United","away":"Portsmouth","date":"2025-11-26"},{"home":"Millwall","away":"Sheffield Wednesday","date":"2025-11-26"},{"home":"Blackburn Rovers","away":"Queens Park Rangers","date":"2025-11-26"},{"home":"Wrexham","away":"Bristol City","date":"2025-11-26"},{"home":"West Bromwich Albion","away":"Birmingham City","date":"2025-11-26"}]},{"matchday":18,"matches":[{"home":"Oxford United","away":"Ipswich Town","date":"2025-11-28"},{"home":"Portsmouth","away":"Bristol City","date":"2025-11-29"},{"home":"Leicester City","away":"Sheffield United","date":"2025-11-29"},{"home":"Stoke City","away":"Hull City","date":"2025-11-29"},{"home":"Norwich City","away":"Queens Park Rangers","date":"2025-11-29"},{"home":"Wrexham","away":"Blackburn Rovers","date":"2025-11-29"},{"home":"Millwall","away":"Southampton","date":"2025-11-29"},{"home":"Coventry City","away":"Charlton Athletic","date":"2025-11-29"},{"home":"Middlesbrough","away":"Derby County","date":"2025-11-29"},{"home":"West Bromwich Albion","away":"Swansea City","date":"2025-11-29"},{"home":"Sheffield Wednesday","away":"Preston North End","date":"2025-11-29"},{"home":"Birmingham City","away":"Watford","date":"2025-12-01"}]},{"matchday":19,"matches":[{"home":"Hull City","away":"Middlesbrough","date":"2025-12-05"},{"home":"Watford","away":"Norwich City","date":"2025-12-06"},{"home":"Derby County","away":"Leicester City","date":"2025-12-06"},{"home":"Swansea City","away":"Oxford United","date":"2025-12-06"},{"home":"Southampton","away":"Birmingham City","date":"2025-12-06"},{"home":"Ipswich Town","away":"Coventry City","date":"2025-12-06"},{"home":"Queens Park Rangers","away":"West Bromwich Albion","date":"2025-12-06"},{"home":"Sheffield United","away":"Stoke City","date":"2025-12-06"},{"home":"Preston North End","away":"Wrexham","date":"2025-12-06"},{"home":"Bristol City","away":"Millwall","date":"2025-12-06"},{"home":"Blackburn Rovers","away":"Sheffield Wednesday","date":"2026-02-03"},{"home":"Charlton Athletic","away":"Portsmouth","date":"2026-02-17"}]},{"matchday":20,"matches":[{"home":"Preston North End","away":"Coventry City","date":"2025-12-09"},{"home":"Sheffield United","away":"Norwich City","date":"2025-12-09"},{"home":"Blackburn Rovers","away":"Oxford United","date":"2025-12-09"},{"home":"Watford","away":"Sheffield Wednesday","date":"2025-12-09"},{"home":"Southampton","away":"West Bromwich Albion","date":"2025-12-09"},{"home":"Charlton Athletic","away":"Middlesbrough","date":"2025-12-09"},{"home":"Swansea City","away":"Portsmouth","date":"2025-12-09"},{"home":"Queens Park Rangers","away":"Birmingham City","date":"2025-12-09"},{"home":"Ipswich Town","away":"Stoke City","date":"2025-12-10"},{"home":"Derby County","away":"Millwall","date":"2025-12-10"},{"home":"Bristol City","away":"Leicester City","date":"2025-12-10"},{"home":"Hull City","away":"Wrexham","date":"2025-12-10"}]},{"matchday":21,"matches":[{"home":"West Bromwich Albion","away":"Sheffield United","date":"2025-12-12"},{"home":"Norwich City","away":"Southampton","date":"2025-12-13"},{"home":"Oxford United","away":"Preston North End","date":"2025-12-13"},{"home":"Stoke City","away":"Swansea City","date":"2025-12-13"},{"home":"Birmingham City","away":"Charlton Athletic","date":"2025-12-13"},{"home":"Portsmouth","away":"Blackburn Rovers","date":"2025-12-13"},{"home":"Coventry City","away":"Bristol City","date":"2025-12-13"},{"home":"Leicester City","away":"Ipswich Town","date":"2025-12-13"},{"home":"Millwall","away":"Hull City","date":"2025-12-13"},{"home":"Wrexham","away":"Watford","date":"2025-12-13"},{"home":"Middlesbrough","away":"Queens Park Rangers","date":"2025-12-13"},{"home":"Sheffield Wednesday","away":"Derby County","date":"2025-12-15"}]},{"matchday":22,"matches":[{"home":"Swansea City","away":"Wrexham","date":"2025-12-19"},{"home":"Southampton","away":"Coventry City","date":"2025-12-20"},{"home":"Blackburn Rovers","away":"Millwall","date":"2025-12-20"},{"home":"Preston North End","away":"Norwich City","date":"2025-12-20"},{"home":"Charlton Athletic","away":"Oxford United","date":"2025-12-20"},{"home":"Ipswich Town","away":"Sheffield Wednesday","date":"2025-12-20"},{"home":"Watford","away":"Stoke City","date":"2025-12-20"},{"home":"Hull City","away":"West Bromwich Albion","date":"2025-12-20"},{"home":"Derby County","away":"Portsmouth","date":"2025-12-20"},{"home":"Queens Park Rangers","away":"Leicester City","date":"2025-12-20"},{"home":"Sheffield United","away":"Birmingham City","date":"2025-12-20"},{"home":"Bristol City","away":"Middlesbrough","date":"2025-12-20"}]},{"matchday":23,"matches":[{"home":"Birmingham City","away":"Derby County","date":"2025-12-26"},{"home":"Millwall","away":"Ipswich Town","date":"2025-12-26"},{"home":"Norwich City","away":"Charlton Athletic","date":"2025-12-26"},{"home":"Portsmouth","away":"Queens Park Rangers","date":"2025-12-26"},{"home":"Coventry City","away":"Swansea City","date":"2025-12-26"},{"home":"Leicester City","away":"Watford","date":"2025-12-26"},{"home":"Oxford United","away":"Southampton","date":"2025-12-26"},{"home":"Stoke City","away":"Preston North End","date":"2025-12-26"},{"home":"Middlesbrough","away":"Blackburn Rovers","date":"2025-12-26"},{"home":"West Bromwich Albion","away":"Bristol City","date":"2025-12-26"},{"home":"Sheffield Wednesday","away":"Hull City","date":"2025-12-26"},{"home":"Wrexham","away":"Sheffield United","date":"2025-12-26"}]},{"matchday":24,"matches":[{"home":"Coventry City","away":"Ipswich Town","date":"2025-12-29"},{"home":"Sheffield Wednesday","away":"Blackburn Rovers","date":"2025-12-29"},{"home":"West Bromwich Albion","away":"Queens Park Rangers","date":"2025-12-29"},{"home":"Stoke City","away":"Sheffield United","date":"2025-12-29"},{"home":"Middlesbrough","away":"Hull City","date":"2025-12-29"},{"home":"Oxford United","away":"Swansea City","date":"2025-12-29"},{"home":"Millwall","away":"Bristol City","date":"2025-12-29"},{"home":"Leicester City","away":"Derby County","date":"2025-12-29"},{"home":"Wrexham","away":"Preston North End","date":"2025-12-29"},{"home":"Portsmouth","away":"Charlton Athletic","date":"2025-12-29"},{"home":"Norwich City","away":"Watford","date":"2025-12-29"},{"home":"Birmingham City","away":"Southampton","date":"2025-12-29"}]},{"matchday":25,"matches":[{"home":"Blackburn Rovers","away":"Wrexham","date":"2026-01-01"},{"home":"Bristol City","away":"Portsmouth","date":"2026-01-01"},{"home":"Swansea City","away":"West Bromwich Albion","date":"2026-01-01"},{"home":"Preston North End","away":"Sheffield Wednesday","date":"2026-01-01"},{"home":"Watford","away":"Birmingham City","date":"2026-01-01"},{"home":"Hull City","away":"Stoke City","date":"2026-01-01"},{"home":"Queens Park Rangers","away":"Norwich City","date":"2026-01-01"},{"home":"Derby County","away":"Middlesbrough","date":"2026-01-01"},{"home":"Southampton","away":"Millwall","date":"2026-01-01"},{"home":"Ipswich Town","away":"Oxford United","date":"2026-01-01"},{"home":"Charlton Athletic","away":"Coventry City","date":"2026-01-01"},{"home":"Sheffield United","away":"Leicester City","date":"2026-01-01"}]},{"matchday":26,"matches":[{"home":"Queens Park Rangers","away":"Sheffield Wednesday","date":"2026-01-04"},{"home":"Birmingham City","away":"Coventry City","date":"2026-01-04"},{"home":"Derby County","away":"Wrexham","date":"2026-01-04"},{"home":"Blackburn Rovers","away":"Charlton Athletic","date":"2026-01-04"},{"home":"Middlesbrough","away":"Southampton","date":"2026-01-04"},{"home":"Bristol City","away":"Preston North End","date":"2026-01-04"},{"home":"Norwich City","away":"Stoke City","date":"2026-01-04"},{"home":"Millwall","away":"Swansea City","date":"2026-01-04"},{"home":"Leicester City","away":"West Bromwich Albion","date":"2026-01-05"},{"home":"Hull City","away":"Watford","date":"2026-02-03"},{"home":"Sheffield United","away":"Oxford United","date":"2026-02-03"},{"home":"Portsmouth","away":"Ipswich Town","date":"2026-04-14"}]},{"matchday":27,"matches":[{"home":"West Bromwich Albion","away":"Middlesbrough","date":"2026-01-16"},{"home":"Coventry City","away":"Leicester City","date":"2026-01-17"},{"home":"Watford","away":"Millwall","date":"2026-01-17"},{"home":"Ipswich Town","away":"Blackburn Rovers","date":"2026-01-17"},{"home":"Oxford United","away":"Bristol City","date":"2026-01-17"},{"home":"Wrexham","away":"Norwich City","date":"2026-01-17"},{"home":"Preston North End","away":"Derby County","date":"2026-01-17"},{"home":"Charlton Athletic","away":"Sheffield United","date":"2026-01-17"},{"home":"Sheffield Wednesday","away":"Portsmouth","date":"2026-01-17"},{"home":"Southampton","away":"Hull City","date":"2026-01-17"},{"home":"Stoke City","away":"Queens Park Rangers","date":"2026-01-17"},{"home":"Swansea City","away":"Birmingham City","date":"2026-01-17"}]},{"matchday":28,"matches":[{"home":"Ipswich Town","away":"Bristol City","date":"2026-01-20"},{"home":"West Bromwich Albion","away":"Norwich City","date":"2026-01-20"},{"home":"Sheffield Wednesday","away":"Birmingham City","date":"2026-01-20"},{"home":"Swansea City","away":"Blackburn Rovers","date":"2026-01-20"},{"home":"Preston North End","away":"Hull City","date":"2026-01-20"},{"home":"Coventry City","away":"Millwall","date":"2026-01-20"},{"home":"Oxford United","away":"Queens Park Rangers","date":"2026-01-20"},{"home":"Charlton Athletic","away":"Derby County","date":"2026-01-20"},{"home":"Wrexham","away":"Leicester City","date":"2026-01-20"},{"home":"Southampton","away":"Sheffield United","date":"2026-01-21"},{"home":"Watford","away":"Portsmouth","date":"2026-01-21"},{"home":"Stoke City","away":"Middlesbrough","date":"2026-01-21"}]},{"matchday":29,"matches":[{"home":"Derby County","away":"West Bromwich Albion","date":"2026-01-23"},{"home":"Middlesbrough","away":"Preston North End","date":"2026-01-24"},{"home":"Millwall","away":"Charlton Athletic","date":"2026-01-24"},{"home":"Blackburn Rovers","away":"Watford","date":"2026-01-24"},{"home":"Queens Park Rangers","away":"Wrexham","date":"2026-01-24"},{"home":"Hull City","away":"Swansea City","date":"2026-01-24"},{"home":"Leicester City","away":"Oxford United","date":"2026-01-24"},{"home":"Sheffield United","away":"Ipswich Town","date":"2026-01-24"},{"home":"Birmingham City","away":"Stoke City","date":"2026-01-24"},{"home":"Bristol City","away":"Sheffield Wednesday","date":"2026-01-24"},{"home":"Portsmouth","away":"Southampton","date":"2026-01-25"},{"home":"Norwich City","away":"Coventry City","date":"2026-01-26"}]},{"matchday":30,"matches":[{"home":"Bristol City","away":"Derby County","date":"2026-01-30"},{"home":"Leicester City","away":"Charlton Athletic","date":"2026-01-31"},{"home":"Stoke City","away":"Southampton","date":"2026-01-31"},{"home":"Sheffield Wednesday","away":"Wrexham","date":"2026-01-31"},{"home":"Portsmouth","away":"West Bromwich Albion","date":"2026-01-31"},{"home":"Millwall","away":"Sheffield United","date":"2026-01-31"},{"home":"Oxford United","away":"Birmingham City","date":"2026-01-31"},{"home":"Middlesbrough","away":"Norwich City","date":"2026-01-31"},{"home":"Watford","away":"Swansea City","date":"2026-01-31"},{"home":"Queens Park Rangers","away":"Coventry City","date":"2026-01-31"},{"home":"Blackburn Rovers","away":"Hull City","date":"2026-01-31"},{"home":"Ipswich Town","away":"Preston North End","date":"2026-01-31"}]},{"matchday":31,"matches":[{"home":"Charlton Athletic","away":"Queens Park Rangers","date":"2026-02-06"},{"home":"Southampton","away":"Watford","date":"2026-02-07"},{"home":"Derby County","away":"Ipswich Town","date":"2026-02-07"},{"home":"Norwich City","away":"Blackburn Rovers","date":"2026-02-07"},{"home":"West Bromwich Albion","away":"Stoke City","date":"2026-02-07"},{"home":"Hull City","away":"Bristol City","date":"2026-02-07"},{"home":"Wrexham","away":"Millwall","date":"2026-02-07"},{"home":"Coventry City","away":"Oxford United","date":"2026-02-07"},{"home":"Preston North End","away":"Portsmouth","date":"2026-02-07"},{"home":"Birmingham City","away":"Leicester City","date":"2026-02-07"},{"home":"Swansea City","away":"Sheffield Wednesday","date":"2026-02-08"},{"home":"Sheffield United","away":"Middlesbrough","date":"2026-02-09"}]},{"matchday":32,"matches":[{"home":"Oxford United","away":"Norwich City","date":"2026-02-10"},{"home":"Leicester City","away":"Southampton","date":"2026-02-10"},{"home":"Birmingham City","away":"West Bromwich Albion","date":"2026-02-10"},{"home":"Charlton Athletic","away":"Stoke City","date":"2026-02-11"},{"home":"Preston North End","away":"Watford","date":"2026-02-14"},{"home":"Portsmouth","away":"Sheffield United","date":"2026-02-14"},{"home":"Derby County","away":"Swansea City","date":"2026-02-14"},{"home":"Queens Park Rangers","away":"Blackburn Rovers","date":"2026-02-14"},{"home":"Sheffield Wednesday","away":"Millwall","date":"2026-02-14"},{"home":"Coventry City","away":"Middlesbrough","date":"2026-02-16"},{"home":"Bristol City","away":"Wrexham","date":"2026-02-17"},{"home":"Ipswich Town","away":"Hull City","date":"2026-03-03"}]},{"matchday":33,"matches":[{"home":"Blackburn Rovers","away":"Preston North End","date":"2026-02-20"},{"home":"West Bromwich Albion","away":"Coventry City","date":"2026-02-21"},{"home":"Stoke City","away":"Leicester City","date":"2026-02-21"},{"home":"Hull City","away":"Queens Park Rangers","date":"2026-02-21"},{"home":"Swansea City","away":"Bristol City","date":"2026-02-21"},{"home":"Southampton","away":"Charlton Athletic","date":"2026-02-21"},{"home":"Watford","away":"Derby County","date":"2026-02-21"},{"home":"Middlesbrough","away":"Oxford United","date":"2026-02-21"},{"home":"Millwall","away":"Portsmouth","date":"2026-02-21"},{"home":"Wrexham","away":"Ipswich Town","date":"2026-02-21"},{"home":"Norwich City","away":"Birmingham City","date":"2026-02-21"},{"home":"Sheffield United","away":"Sheffield Wednesday","date":"2026-02-22"}]},{"matchday":34,"matches":[{"home":"Swansea City","away":"Preston North End","date":"2026-02-24"},{"home":"Wrexham","away":"Portsmouth","date":"2026-02-24"},{"home":"Middlesbrough","away":"Leicester City","date":"2026-02-24"},{"home":"Watford","away":"Ipswich Town","date":"2026-02-24"},{"home":"Hull City","away":"Derby County","date":"2026-02-24"},{"home":"West Bromwich Albion","away":"Charlton Athletic","date":"2026-02-24"},{"home":"Blackburn Rovers","away":"Bristol City","date":"2026-02-24"},{"home":"Southampton","away":"Queens Park Rangers","date":"2026-02-24"},{"home":"Millwall","away":"Birmingham City","date":"2026-02-25"},{"home":"Norwich City","away":"Sheffield Wednesday","date":"2026-02-25"},{"home":"Sheffield United","away":"Coventry City","date":"2026-02-25"},{"home":"Stoke City","away":"Oxford United","date":"2026-02-25"}]},{"matchday":35,"matches":[{"home":"Bristol City","away":"Watford","date":"2026-02-27"},{"home":"Portsmouth","away":"Hull City","date":"2026-02-28"},{"home":"Leicester City","away":"Norwich City","date":"2026-02-28"},{"home":"Derby County","away":"Blackburn Rovers","date":"2026-02-28"},{"home":"Preston North End","away":"Millwall","date":"2026-02-28"},{"home":"Oxford United","away":"West Bromwich Albion","date":"2026-02-28"},{"home":"Coventry City","away":"Stoke City","date":"2026-02-28"},{"home":"Queens Park Rangers","away":"Sheffield United","date":"2026-02-28"},{"home":"Ipswich Town","away":"Swansea City","date":"2026-02-28"},{"home":"Charlton Athletic","away":"Wrexham","date":"2026-02-28"},{"home":"Sheffield Wednesday","away":"Southampton","date":"2026-02-28"},{"home":"Birmingham City","away":"Middlesbrough","date":"2026-03-02"}]},{"matchday":36,"matches":[{"home":"Preston North End","away":"Oxford United","date":"2026-03-06"},{"home":"Hull City","away":"Millwall","date":"2026-03-07"},{"home":"Blackburn Rovers","away":"Portsmouth","date":"2026-03-07"},{"home":"Swansea City","away":"Stoke City","date":"2026-03-07"},{"home":"Charlton Athletic","away":"Birmingham City","date":"2026-03-07"},{"home":"Ipswich Town","away":"Leicester City","date":"2026-03-07"},{"home":"Derby County","away":"Sheffield Wednesday","date":"2026-03-07"},{"home":"Bristol City","away":"Coventry City","date":"2026-03-07"},{"home":"Sheffield United","away":"West Bromwich Albion","date":"2026-03-07"},{"home":"Queens Park Rangers","away":"Middlesbrough","date":"2026-03-08"},{"home":"Watford","away":"Wrexham","date":"2026-03-17"},{"home":"Southampton","away":"Norwich City","date":"2026-03-18"}]},{"matchday":37,"matches":[{"home":"Portsmouth","away":"Swansea City","date":"2026-03-10"},{"home":"Wrexham","away":"Hull City","date":"2026-03-10"},{"home":"Leicester City","away":"Bristol City","date":"2026-03-10"},{"home":"Millwall","away":"Derby County","date":"2026-03-10"},{"home":"Sheffield Wednesday","away":"Watford","date":"2026-03-10"},{"home":"Stoke City","away":"Ipswich Town","date":"2026-03-10"},{"home":"Norwich City","away":"Sheffield United","date":"2026-03-11"},{"home":"Birmingham City","away":"Queens Park Rangers","date":"2026-03-11"},{"home":"West Bromwich Albion","away":"Southampton","date":"2026-03-11"},{"home":"Middlesbrough","away":"Charlton Athletic","date":"2026-03-11"},{"home":"Oxford United","away":"Blackburn Rovers","date":"2026-03-11"},{"home":"Coventry City","away":"Preston North End","date":"2026-03-11"}]},{"matchday":38,"matches":[{"home":"Wrexham","away":"Swansea City","date":"2026-03-13"},{"home":"Coventry City","away":"Southampton","date":"2026-03-14"},{"home":"Oxford United","away":"Charlton Athletic","date":"2026-03-14"},{"home":"Middlesbrough","away":"Bristol City","date":"2026-03-14"},{"home":"Millwall","away":"Blackburn Rovers","date":"2026-03-14"},{"home":"Leicester City","away":"Queens Park Rangers","date":"2026-03-14"},{"home":"Birmingham City","away":"Sheffield United","date":"2026-03-14"},{"home":"Norwich City","away":"Preston North End","date":"2026-03-14"},{"home":"West Bromwich Albion","away":"Hull City","date":"2026-03-14"},{"home":"Stoke City","away":"Watford","date":"2026-03-14"},{"home":"Sheffield Wednesday","away":"Ipswich Town","date":"2026-03-14"},{"home":"Portsmouth","away":"Derby County","date":"2026-03-16"}]},{"matchday":39,"matches":[{"home":"Preston North End","away":"Stoke City","date":"2026-03-20"},{"home":"Ipswich Town","away":"Millwall","date":"2026-03-21"},{"home":"Derby County","away":"Birmingham City","date":"2026-03-21"},{"home":"Blackburn Rovers","away":"Middlesbrough","date":"2026-03-21"},{"home":"Charlton Athletic","away":"Norwich City","date":"2026-03-21"},{"home":"Southampton","away":"Oxford United","date":"2026-03-21"},{"home":"Watford","away":"Leicester City","date":"2026-03-21"},{"home":"Hull City","away":"Sheffield Wednesday","date":"2026-03-21"},{"home":"Queens Park Rangers","away":"Portsmouth","date":"2026-03-21"},{"home":"Sheffield United","away":"Wrexham","date":"2026-03-21"},{"home":"Bristol City","away":"West Bromwich Albion","date":"2026-03-21"},{"home":"Swansea City","away":"Coventry City","date":"2026-03-21"}]},{"matchday":40,"matches":[{"home":"Middlesbrough","away":"Millwall","date":"2026-04-03"},{"home":"Norwich City","away":"Portsmouth","date":"2026-04-03"},{"home":"Birmingham City","away":"Blackburn Rovers","date":"2026-04-03"},{"home":"Sheffield United","away":"Swansea City","date":"2026-04-03"},{"home":"Leicester City","away":"Preston North End","date":"2026-04-03"},{"home":"Oxford United","away":"Hull City","date":"2026-04-03"},{"home":"Queens Park Rangers","away":"Watford","date":"2026-04-03"},{"home":"West Bromwich Albion","away":"Wrexham","date":"2026-04-03"},{"home":"Stoke City","away":"Sheffield Wednesday","date":"2026-04-03"},{"home":"Charlton Athletic","away":"Bristol City","date":"2026-04-03"},{"home":"Coventry City","away":"Derby County","date":"2026-04-03"},{"home":"Southampton","away":"Ipswich Town","date":"2026-04-28"}]},{"matchday":41,"matches":[{"home":"Portsmouth","away":"Oxford United","date":"2026-04-06"},{"home":"Millwall","away":"Norwich City","date":"2026-04-06"},{"home":"Sheffield Wednesday","away":"Leicester City","date":"2026-04-06"},{"home":"Ipswich Town","away":"Birmingham City","date":"2026-04-06"},{"home":"Watford","away":"Charlton Athletic","date":"2026-04-06"},{"home":"Derby County","away":"Stoke City","date":"2026-04-06"},{"home":"Blackburn Rovers","away":"West Bromwich Albion","date":"2026-04-06"},{"home":"Preston North End","away":"Queens Park Rangers","date":"2026-04-06"},{"home":"Bristol City","away":"Sheffield United","date":"2026-04-06"},{"home":"Swansea City","away":"Middlesbrough","date":"2026-04-06"},{"home":"Hull City","away":"Coventry City","date":"2026-04-06"},{"home":"Wrexham","away":"Southampton","date":"2026-04-07"}]},{"matchday":42,"matches":[{"home":"West Bromwich Albion","away":"Millwall","date":"2026-04-10"},{"home":"Norwich City","away":"Ipswich Town","date":"2026-04-11"},{"home":"Coventry City","away":"Sheffield Wednesday","date":"2026-04-11"},{"home":"Queens Park Rangers","away":"Bristol City","date":"2026-04-11"},{"home":"Leicester City","away":"Swansea City","date":"2026-04-11"},{"home":"Sheffield United","away":"Hull City","date":"2026-04-11"},{"home":"Oxford United","away":"Watford","date":"2026-04-11"},{"home":"Middlesbrough","away":"Portsmouth","date":"2026-04-11"},{"home":"Stoke City","away":"Blackburn Rovers","date":"2026-04-11"},{"home":"Southampton","away":"Derby County","date":"2026-04-11"},{"home":"Charlton Athletic","away":"Preston North End","date":"2026-04-11"},{"home":"Birmingham City","away":"Wrexham","date":"2026-04-12"}]},{"matchday":43,"matches":[{"home":"Blackburn Rovers","away":"Coventry City","date":"2026-04-17"},{"home":"Derby County","away":"Oxford United","date":"2026-04-18"},{"home":"Millwall","away":"Queens Park Rangers","date":"2026-04-18"},{"home":"Portsmouth","away":"Leicester City","date":"2026-04-18"},{"home":"Sheffield Wednesday","away":"Charlton Athletic","date":"2026-04-18"},{"home":"Swansea City","away":"Southampton","date":"2026-04-18"},{"home":"Watford","away":"Sheffield United","date":"2026-04-18"},{"home":"Hull City","away":"Birmingham City","date":"2026-04-18"},{"home":"Wrexham","away":"Stoke City","date":"2026-04-18"},{"home":"Preston North End","away":"West Bromwich Albion","date":"2026-04-18"},{"home":"Bristol City","away":"Norwich City","date":"2026-04-18"},{"home":"Ipswich Town","away":"Middlesbrough","date":"2026-04-19"}]},{"matchday":44,"matches":[{"home":"Norwich City","away":"Derby County","date":"2026-04-21"},{"home":"Oxford United","away":"Wrexham","date":"2026-04-21"},{"home":"Coventry City","away":"Portsmouth","date":"2026-04-21"},{"home":"Queens Park Rangers","away":"Swansea City","date":"2026-04-21"},{"home":"West Bromwich Albion","away":"Watford","date":"2026-04-21"},{"home":"Southampton","away":"Bristol City","date":"2026-04-21"},{"home":"Stoke City","away":"Millwall","date":"2026-04-21"},{"home":"Leicester City","away":"Hull City","date":"2026-04-21"},{"home":"Middlesbrough","away":"Sheffield Wednesday","date":"2026-04-22"},{"home":"Charlton Athletic","away":"Ipswich Town","date":"2026-04-22"},{"home":"Birmingham City","away":"Preston North End","date":"2026-04-22"},{"home":"Sheffield United","away":"Blackburn Rovers","date":"2026-04-22"}]},{"matchday":45,"matches":[{"home":"Southampton","away":"Blackburn Rovers","date":"2026-04-14"},{"home":"Leicester City","away":"Millwall","date":"2026-04-24"},{"home":"Charlton Athletic","away":"Hull City","date":"2026-04-25"},{"home":"West Bromwich Albion","away":"Ipswich Town","date":"2026-04-25"},{"home":"Middlesbrough","away":"Watford","date":"2026-04-25"},{"home":"Sheffield United","away":"Preston North End","date":"2026-04-25"},{"home":"Birmingham City","away":"Bristol City","date":"2026-04-25"},{"home":"Norwich City","away":"Swansea City","date":"2026-04-25"},{"home":"Oxford United","away":"Sheffield Wednesday","date":"2026-04-25"},{"home":"Stoke City","away":"Portsmouth","date":"2026-04-25"},{"home":"Queens Park Rangers","away":"Derby County","date":"2026-04-25"},{"home":"Coventry City","away":"Wrexham","date":"2026-04-26"}]},{"matchday":46,"matches":[{"home":"Blackburn Rovers","away":"Leicester City","date":"2026-05-02"},{"home":"Watford","away":"Coventry City","date":"2026-05-02"},{"home":"Hull City","away":"Norwich City","date":"2026-05-02"},{"home":"Derby County","away":"Sheffield United","date":"2026-05-02"},{"home":"Ipswich Town","away":"Queens Park Rangers","date":"2026-05-02"},{"home":"Sheffield Wednesday","away":"West Bromwich Albion","date":"2026-05-02"},{"home":"Millwall","away":"Oxford United","date":"2026-05-02"},{"home":"Wrexham","away":"Middlesbrough","date":"2026-05-02"},{"home":"Bristol City","away":"Stoke City","date":"2026-05-02"},{"home":"Swansea City","away":"Charlton Athletic","date":"2026-05-02"},{"home":"Portsmouth","away":"Birmingham City","date":"2026-05-02"},{"home":"Preston North End","away":"Southampton","date":"2026-05-02"}]}]}
+{
+ "league_id": "championship",
+ "season": "2026/27",
+ "source": "TheSportsDB v2 schedule/league/4329/2026-2027",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Blackburn Rovers",
+     "date": "2026-08-14"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Preston North End",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Millwall",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Derby County",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Lincoln City",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Norwich City",
+     "away": "West Bromwich Albion",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Queens Park Rangers",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Birmingham City",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Swansea City",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Burnley",
+     "away": "West Ham United",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Watford",
+     "away": "Southampton",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Wrexham",
+     "date": "2026-08-17"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Bristol City",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Middlesbrough",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Derby County",
+     "away": "Cardiff City",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Portsmouth",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Millwall",
+     "away": "Norwich City",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Bolton Wanderers",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Southampton",
+     "away": "Stoke City",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Sheffield United",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Charlton Athletic",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Watford",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Burnley",
+     "date": "2026-08-23"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Wrexham",
+     "away": "Birmingham City",
+     "date": "2026-08-28"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Queens Park Rangers",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Lincoln City",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Portsmouth",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Sheffield United",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Preston North End",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Derby County",
+     "away": "Swansea City",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "West Bromwich Albion",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Burnley",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Southampton",
+     "away": "Millwall",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Watford",
+     "away": "West Ham United",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Stoke City",
+     "date": "2026-08-29"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Southampton",
+     "date": "2026-09-01"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Blackburn Rovers",
+     "date": "2026-09-01"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Derby County",
+     "date": "2026-09-01"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Bristol City",
+     "date": "2026-09-01"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Bolton Wanderers",
+     "date": "2026-09-01"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Norwich City",
+     "date": "2026-09-01"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Watford",
+     "date": "2026-09-01"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-09-01"
+    },
+    {
+     "home": "Burnley",
+     "away": "Middlesbrough",
+     "date": "2026-09-02"
+    },
+    {
+     "home": "Millwall",
+     "away": "Wrexham",
+     "date": "2026-09-02"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Cardiff City",
+     "date": "2026-09-02"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Charlton Athletic",
+     "date": "2026-09-02"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Burnley",
+     "away": "Bristol City",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Southampton",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Millwall",
+     "away": "Bolton Wanderers",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Cardiff City",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Blackburn Rovers",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Middlesbrough",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Norwich City",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Charlton Athletic",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Wrexham",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Watford",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Derby County",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Birmingham City",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-09-06"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Blackburn Rovers",
+     "away": "Sheffield United",
+     "date": "2026-09-08"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "West Ham United",
+     "date": "2026-09-08"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Stoke City",
+     "date": "2026-09-08"
+    },
+    {
+     "home": "Southampton",
+     "away": "Swansea City",
+     "date": "2026-09-08"
+    },
+    {
+     "home": "Watford",
+     "away": "Preston North End",
+     "date": "2026-09-08"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Burnley",
+     "date": "2026-09-08"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Queens Park Rangers",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "Derby County",
+     "away": "West Bromwich Albion",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Birmingham City",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Lincoln City",
+     "date": "2026-09-15"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Millwall",
+     "date": "2026-09-15"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Portsmouth",
+     "date": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "West Ham United",
+     "away": "Wrexham",
+     "date": "2026-09-11"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Millwall",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Cardiff City",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Portsmouth",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Derby County",
+     "away": "Birmingham City",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Norwich City",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Lincoln City",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Southampton",
+     "away": "Bristol City",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Burnley",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Watford",
+     "away": "Stoke City",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Queens Park Rangers",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Bristol City",
+     "away": "Watford",
+     "date": "2026-09-18"
+    },
+    {
+     "home": "Birmingham City",
+     "away": "Middlesbrough",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Burnley",
+     "away": "Derby County",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Charlton Athletic",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Swansea City",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Millwall",
+     "away": "West Ham United",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Blackburn Rovers",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Preston North End",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Sheffield United",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Southampton",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Bolton Wanderers",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "West Bromwich Albion",
+     "date": "2026-09-20"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "West Ham United",
+     "away": "Queens Park Rangers",
+     "date": "2026-10-09"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Cardiff City",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Stoke City",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Bristol City",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Derby County",
+     "away": "Wrexham",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Millwall",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Lincoln City",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Norwich City",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Watford",
+     "away": "Burnley",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Birmingham City",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Southampton",
+     "away": "Portsmouth",
+     "date": "2026-10-11"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Preston North End",
+     "date": "2026-10-13"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Blackburn Rovers",
+     "date": "2026-10-13"
+    },
+    {
+     "home": "Burnley",
+     "away": "Charlton Athletic",
+     "date": "2026-10-13"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Watford",
+     "date": "2026-10-13"
+    },
+    {
+     "home": "Millwall",
+     "away": "Swansea City",
+     "date": "2026-10-13"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Middlesbrough",
+     "date": "2026-10-13"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Bolton Wanderers",
+     "date": "2026-10-13"
+    },
+    {
+     "home": "Wrexham",
+     "away": "West Bromwich Albion",
+     "date": "2026-10-13"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "West Ham United",
+     "date": "2026-10-14"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Southampton",
+     "date": "2026-10-14"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Sheffield United",
+     "date": "2026-10-14"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Derby County",
+     "date": "2026-10-14"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Burnley",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-10-16"
+    },
+    {
+     "home": "Birmingham City",
+     "away": "Queens Park Rangers",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Sheffield United",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Derby County",
+     "away": "Stoke City",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Cardiff City",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Millwall",
+     "away": "Lincoln City",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Portsmouth",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Southampton",
+     "away": "Bolton Wanderers",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Swansea City",
+     "away": "West Ham United",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Watford",
+     "away": "Charlton Athletic",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Blackburn Rovers",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Preston North End",
+     "date": "2026-10-17"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Bolton Wanderers",
+     "away": "Middlesbrough",
+     "date": "2026-10-23"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Wrexham",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Birmingham City",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Norwich City",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Burnley",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Millwall",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Preston North End",
+     "away": "West Bromwich Albion",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Swansea City",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Derby County",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Bristol City",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Southampton",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Watford",
+     "date": "2026-10-24"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Sheffield United",
+     "away": "Wrexham",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Bristol City",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Burnley",
+     "away": "Portsmouth",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Birmingham City",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Charlton Athletic",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Millwall",
+     "away": "Derby County",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Watford",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Southampton",
+     "away": "Queens Park Rangers",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Preston North End",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Blackburn Rovers",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "West Ham United",
+     "away": "West Bromwich Albion",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Cardiff City",
+     "date": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Millwall",
+     "date": "2026-11-03"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Stoke City",
+     "date": "2026-11-03"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Bolton Wanderers",
+     "date": "2026-11-03"
+    },
+    {
+     "home": "Derby County",
+     "away": "Norwich City",
+     "date": "2026-11-03"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Swansea City",
+     "date": "2026-11-03"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Sheffield United",
+     "date": "2026-11-03"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Burnley",
+     "date": "2026-11-03"
+    },
+    {
+     "home": "Watford",
+     "away": "Lincoln City",
+     "date": "2026-11-03"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Southampton",
+     "date": "2026-11-03"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-11-04"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "West Ham United",
+     "date": "2026-11-04"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Middlesbrough",
+     "date": "2026-11-04"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Derby County",
+     "away": "Bolton Wanderers",
+     "date": "2026-11-06"
+    },
+    {
+     "home": "Birmingham City",
+     "away": "Swansea City",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "West Ham United",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Norwich City",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Burnley",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Sheffield United",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Stoke City",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Southampton",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Lincoln City",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Watford",
+     "away": "Middlesbrough",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Millwall",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "Bolton Wanderers",
+     "away": "Portsmouth",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Wrexham",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Bristol City",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Millwall",
+     "away": "Queens Park Rangers",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Cardiff City",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Watford",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Southampton",
+     "away": "Derby County",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Birmingham City",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Swansea City",
+     "away": "West Bromwich Albion",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Preston North End",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Charlton Athletic",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Burnley",
+     "away": "Blackburn Rovers",
+     "date": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Bristol City",
+     "away": "Wrexham",
+     "date": "2026-11-24"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Preston North End",
+     "date": "2026-11-24"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Lincoln City",
+     "date": "2026-11-24"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Swansea City",
+     "date": "2026-11-24"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Queens Park Rangers",
+     "date": "2026-11-24"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "West Ham United",
+     "date": "2026-11-24"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Southampton",
+     "date": "2026-11-24"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Derby County",
+     "date": "2026-11-24"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "West Bromwich Albion",
+     "date": "2026-11-25"
+    },
+    {
+     "home": "Burnley",
+     "away": "Birmingham City",
+     "date": "2026-11-25"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Millwall",
+     "date": "2026-11-25"
+    },
+    {
+     "home": "Watford",
+     "away": "Blackburn Rovers",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Southampton",
+     "away": "Middlesbrough",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Birmingham City",
+     "away": "Bolton Wanderers",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Charlton Athletic",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Derby County",
+     "away": "Watford",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Millwall",
+     "away": "Burnley",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Norwich City",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Sheffield United",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Bristol City",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Stoke City",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Portsmouth",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Cardiff City",
+     "date": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Sheffield United",
+     "away": "West Ham United",
+     "date": "2026-12-04"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Blackburn Rovers",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Swansea City",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Lincoln City",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Birmingham City",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Derby County",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Wrexham",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "West Bromwich Albion",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Queens Park Rangers",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Watford",
+     "away": "Millwall",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Southampton",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Burnley",
+     "away": "Preston North End",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Watford",
+     "date": "2026-12-08"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Norwich City",
+     "date": "2026-12-08"
+    },
+    {
+     "home": "Millwall",
+     "away": "Sheffield United",
+     "date": "2026-12-08"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-12-08"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Bolton Wanderers",
+     "date": "2026-12-08"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Cardiff City",
+     "date": "2026-12-08"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Middlesbrough",
+     "date": "2026-12-08"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Charlton Athletic",
+     "date": "2026-12-08"
+    },
+    {
+     "home": "Derby County",
+     "away": "Bristol City",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Stoke City",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Portsmouth",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "Southampton",
+     "away": "Burnley",
+     "date": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Bolton Wanderers",
+     "away": "Wrexham",
+     "date": "2026-12-11"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Derby County",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Southampton",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Swansea City",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Birmingham City",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Middlesbrough",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Watford",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Burnley",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Stoke City",
+     "away": "West Bromwich Albion",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Bristol City",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Millwall",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Norwich City",
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "West Bromwich Albion",
+     "away": "Sheffield United",
+     "date": "2026-12-18"
+    },
+    {
+     "home": "Birmingham City",
+     "away": "West Ham United",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Cardiff City",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Burnley",
+     "away": "Stoke City",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Derby County",
+     "away": "Lincoln City",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Portsmouth",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Millwall",
+     "away": "Charlton Athletic",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Southampton",
+     "away": "Blackburn Rovers",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Preston North End",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Watford",
+     "away": "Bolton Wanderers",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Queens Park Rangers",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "Blackburn Rovers",
+     "away": "Birmingham City",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Burnley",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Millwall",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Southampton",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "West Bromwich Albion",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Watford",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Derby County",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Bristol City",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Middlesbrough",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Wrexham",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Norwich City",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Swansea City",
+     "date": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Cardiff City",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Stoke City",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "Burnley",
+     "away": "Lincoln City",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "Derby County",
+     "away": "Sheffield United",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Bolton Wanderers",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "Millwall",
+     "away": "Portsmouth",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Charlton Athletic",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "Southampton",
+     "away": "West Ham United",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Queens Park Rangers",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "Watford",
+     "away": "Wolverhampton Wanderers",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Preston North End",
+     "date": "2026-12-29"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Blackburn Rovers",
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Portsmouth",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "Bristol City",
+     "away": "West Ham United",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "Burnley",
+     "away": "Sheffield United",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "Derby County",
+     "away": "Blackburn Rovers",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Preston North End",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "Millwall",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Lincoln City",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "Southampton",
+     "away": "Cardiff City",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Charlton Athletic",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "Watford",
+     "away": "Queens Park Rangers",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Stoke City",
+     "date": "2027-01-01"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Bolton Wanderers",
+     "date": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "Blackburn Rovers",
+     "away": "West Bromwich Albion",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Southampton",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Middlesbrough",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Watford",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Millwall",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Norwich City",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Wrexham",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Birmingham City",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Bristol City",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Derby County",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Swansea City",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Burnley",
+     "date": "2027-01-16"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Lincoln City",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Swansea City",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Bolton Wanderers",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Middlesbrough",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Derby County",
+     "away": "Millwall",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Burnley",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Stoke City",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Southampton",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Watford",
+     "away": "Norwich City",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "West Ham United",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Sheffield United",
+     "date": "2027-01-23"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "Bolton Wanderers",
+     "away": "Charlton Athletic",
+     "date": "2027-01-26"
+    },
+    {
+     "home": "Burnley",
+     "away": "Queens Park Rangers",
+     "date": "2027-01-26"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Watford",
+     "date": "2027-01-26"
+    },
+    {
+     "home": "Millwall",
+     "away": "Birmingham City",
+     "date": "2027-01-26"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Derby County",
+     "date": "2027-01-26"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Preston North End",
+     "date": "2027-01-26"
+    },
+    {
+     "home": "Southampton",
+     "away": "West Bromwich Albion",
+     "date": "2027-01-26"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Blackburn Rovers",
+     "date": "2027-01-26"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Wrexham",
+     "date": "2027-01-27"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Portsmouth",
+     "date": "2027-01-27"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Cardiff City",
+     "date": "2027-01-27"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Bristol City",
+     "date": "2027-01-27"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "Bolton Wanderers",
+     "away": "Derby County",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Burnley",
+     "away": "Cardiff City",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Queens Park Rangers",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Watford",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Millwall",
+     "away": "West Bromwich Albion",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Bristol City",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Charlton Athletic",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Southampton",
+     "away": "Preston North End",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Portsmouth",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Birmingham City",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Blackburn Rovers",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Wrexham",
+     "date": "2027-01-30"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Stoke City",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Burnley",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Middlesbrough",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Norwich City",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Derby County",
+     "away": "Southampton",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Bolton Wanderers",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Preston North End",
+     "away": "West Ham United",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Millwall",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Watford",
+     "away": "Sheffield United",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Swansea City",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Lincoln City",
+     "date": "2027-02-06"
+    }
+   ]
+  },
+  {
+   "matchday": 31,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Derby County",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Southampton",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Burnley",
+     "away": "Swansea City",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Bolton Wanderers",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Preston North End",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Millwall",
+     "away": "Blackburn Rovers",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Middlesbrough",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Charlton Athletic",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "West Bromwich Albion",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Watford",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Sheffield United",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Wrexham",
+     "away": "West Ham United",
+     "date": "2027-02-13"
+    }
+   ]
+  },
+  {
+   "matchday": 32,
+   "matches": [
+    {
+     "home": "Blackburn Rovers",
+     "away": "Bristol City",
+     "date": "2027-02-16"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Burnley",
+     "date": "2027-02-16"
+    },
+    {
+     "home": "Derby County",
+     "away": "Queens Park Rangers",
+     "date": "2027-02-16"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Birmingham City",
+     "date": "2027-02-16"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Portsmouth",
+     "date": "2027-02-16"
+    },
+    {
+     "home": "Watford",
+     "away": "Cardiff City",
+     "date": "2027-02-16"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Wrexham",
+     "date": "2027-02-16"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Lincoln City",
+     "date": "2027-02-16"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-02-17"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Stoke City",
+     "date": "2027-02-17"
+    },
+    {
+     "home": "Southampton",
+     "away": "Norwich City",
+     "date": "2027-02-17"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Millwall",
+     "date": "2027-02-17"
+    }
+   ]
+  },
+  {
+   "matchday": 33,
+   "matches": [
+    {
+     "home": "Blackburn Rovers",
+     "away": "Portsmouth",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Norwich City",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Cardiff City",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Derby County",
+     "away": "Burnley",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Birmingham City",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Queens Park Rangers",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Stoke City",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Southampton",
+     "away": "Wrexham",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Lincoln City",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Watford",
+     "away": "Bristol City",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Millwall",
+     "date": "2027-02-21"
+    }
+   ]
+  },
+  {
+   "matchday": 34,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "West Bromwich Albion",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Charlton Athletic",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Burnley",
+     "away": "Watford",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Blackburn Rovers",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Sheffield United",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Millwall",
+     "away": "Preston North End",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Swansea City",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "West Ham United",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Bolton Wanderers",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Middlesbrough",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Derby County",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Southampton",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 35,
+   "matches": [
+    {
+     "home": "Bolton Wanderers",
+     "away": "Queens Park Rangers",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Birmingham City",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Burnley",
+     "away": "West Bromwich Albion",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Derby County",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "West Ham United",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Blackburn Rovers",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Millwall",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Watford",
+     "away": "Wrexham",
+     "date": "2027-03-02"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Lincoln City",
+     "date": "2027-03-03"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Swansea City",
+     "date": "2027-03-03"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Southampton",
+     "date": "2027-03-03"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Preston North End",
+     "date": "2027-03-03"
+    }
+   ]
+  },
+  {
+   "matchday": 36,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Sheffield United",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Derby County",
+     "away": "Charlton Athletic",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Middlesbrough",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Millwall",
+     "away": "Bristol City",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Bolton Wanderers",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Portsmouth",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Southampton",
+     "away": "Watford",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Stoke City",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Norwich City",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Burnley",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Cardiff City",
+     "date": "2027-03-06"
+    }
+   ]
+  },
+  {
+   "matchday": 37,
+   "matches": [
+    {
+     "home": "Bolton Wanderers",
+     "away": "Birmingham City",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Bristol City",
+     "away": "West Bromwich Albion",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Burnley",
+     "away": "Millwall",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Swansea City",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Blackburn Rovers",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Southampton",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Preston North End",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Wrexham",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Queens Park Rangers",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Stoke City",
+     "away": "West Ham United",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Watford",
+     "away": "Derby County",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Lincoln City",
+     "date": "2027-03-13"
+    }
+   ]
+  },
+  {
+   "matchday": 38,
+   "matches": [
+    {
+     "home": "Derby County",
+     "away": "Middlesbrough",
+     "date": "2027-03-16"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Cardiff City",
+     "date": "2027-03-16"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Burnley",
+     "date": "2027-03-16"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Stoke City",
+     "date": "2027-03-16"
+    },
+    {
+     "home": "Southampton",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-03-16"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Bristol City",
+     "date": "2027-03-16"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Portsmouth",
+     "date": "2027-03-16"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Norwich City",
+     "date": "2027-03-16"
+    },
+    {
+     "home": "Birmingham City",
+     "away": "Charlton Athletic",
+     "date": "2027-03-17"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Bolton Wanderers",
+     "date": "2027-03-17"
+    },
+    {
+     "home": "Millwall",
+     "away": "Watford",
+     "date": "2027-03-17"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Sheffield United",
+     "date": "2027-03-17"
+    }
+   ]
+  },
+  {
+   "matchday": 39,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Blackburn Rovers",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Queens Park Rangers",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Burnley",
+     "away": "Bolton Wanderers",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Derby County",
+     "away": "Preston North End",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Sheffield United",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Millwall",
+     "away": "Cardiff City",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Norwich City",
+     "away": "West Ham United",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Southampton",
+     "away": "Charlton Athletic",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Watford",
+     "away": "Portsmouth",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Lincoln City",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Stoke City",
+     "date": "2027-03-20"
+    }
+   ]
+  },
+  {
+   "matchday": 40,
+   "matches": [
+    {
+     "home": "Blackburn Rovers",
+     "away": "Southampton",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Watford",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Bristol City",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Millwall",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Derby County",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Middlesbrough",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Swansea City",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Wrexham",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "West Bromwich Albion",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Burnley",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Birmingham City",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Norwich City",
+     "date": "2027-04-03"
+    }
+   ]
+  },
+  {
+   "matchday": 41,
+   "matches": [
+    {
+     "home": "Burnley",
+     "away": "Wrexham",
+     "date": "2027-04-06"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Bristol City",
+     "date": "2027-04-06"
+    },
+    {
+     "home": "Millwall",
+     "away": "Middlesbrough",
+     "date": "2027-04-06"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-04-06"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Charlton Athletic",
+     "date": "2027-04-06"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Cardiff City",
+     "date": "2027-04-06"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Southampton",
+     "date": "2027-04-06"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Bolton Wanderers",
+     "date": "2027-04-06"
+    },
+    {
+     "home": "Birmingham City",
+     "away": "Norwich City",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Watford",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Blackburn Rovers",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Derby County",
+     "date": "2027-04-07"
+    }
+   ]
+  },
+  {
+   "matchday": 42,
+   "matches": [
+    {
+     "home": "Blackburn Rovers",
+     "away": "Preston North End",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Bolton Wanderers",
+     "away": "Millwall",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Burnley",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Portsmouth",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Stoke City",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Derby County",
+     "away": "West Ham United",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Queens Park Rangers",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Sheffield United",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Southampton",
+     "away": "Lincoln City",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Watford",
+     "away": "West Bromwich Albion",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Birmingham City",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Swansea City",
+     "date": "2027-04-10"
+    }
+   ]
+  },
+  {
+   "matchday": 43,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Wrexham",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Burnley",
+     "away": "Norwich City",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Bolton Wanderers",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Millwall",
+     "away": "Southampton",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Bristol City",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Charlton Athletic",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Blackburn Rovers",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Cardiff City",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Derby County",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Middlesbrough",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Watford",
+     "date": "2027-04-17"
+    }
+   ]
+  },
+  {
+   "matchday": 44,
+   "matches": [
+    {
+     "home": "Bolton Wanderers",
+     "away": "Sheffield United",
+     "date": "2027-04-20"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "West Bromwich Albion",
+     "date": "2027-04-20"
+    },
+    {
+     "home": "Derby County",
+     "away": "Portsmouth",
+     "date": "2027-04-20"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "Burnley",
+     "date": "2027-04-20"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Stoke City",
+     "date": "2027-04-20"
+    },
+    {
+     "home": "Southampton",
+     "away": "Birmingham City",
+     "date": "2027-04-20"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "West Ham United",
+     "date": "2027-04-20"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Millwall",
+     "date": "2027-04-20"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Lincoln City",
+     "date": "2027-04-21"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Preston North End",
+     "date": "2027-04-21"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "Queens Park Rangers",
+     "date": "2027-04-21"
+    },
+    {
+     "home": "Watford",
+     "away": "Swansea City",
+     "date": "2027-04-21"
+    }
+   ]
+  },
+  {
+   "matchday": 45,
+   "matches": [
+    {
+     "home": "Bolton Wanderers",
+     "away": "Swansea City",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Bristol City",
+     "away": "Derby County",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Burnley",
+     "away": "Southampton",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Cardiff City",
+     "away": "West Bromwich Albion",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Charlton Athletic",
+     "away": "Wrexham",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Middlesbrough",
+     "away": "West Ham United",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Norwich City",
+     "away": "Blackburn Rovers",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Portsmouth",
+     "away": "Preston North End",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Sheffield United",
+     "away": "Millwall",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Stoke City",
+     "away": "Lincoln City",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Watford",
+     "away": "Birmingham City",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Wolverhampton Wanderers",
+     "away": "Queens Park Rangers",
+     "date": "2027-04-24"
+    }
+   ]
+  },
+  {
+   "matchday": 46,
+   "matches": [
+    {
+     "home": "Birmingham City",
+     "away": "Burnley",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Blackburn Rovers",
+     "away": "Watford",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Derby County",
+     "away": "Wolverhampton Wanderers",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Lincoln City",
+     "away": "Charlton Athletic",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Millwall",
+     "away": "Stoke City",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Preston North End",
+     "away": "Cardiff City",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Queens Park Rangers",
+     "away": "Norwich City",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Southampton",
+     "away": "Sheffield United",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Swansea City",
+     "away": "Middlesbrough",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "West Bromwich Albion",
+     "away": "Bolton Wanderers",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "West Ham United",
+     "away": "Portsmouth",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Wrexham",
+     "away": "Bristol City",
+     "date": "2027-05-01"
+    }
+   ]
+  }
+ ]
+}

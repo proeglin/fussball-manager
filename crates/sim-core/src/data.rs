@@ -101,8 +101,8 @@ pub struct RealPlayerDef {
     pub born: Option<String>,
 }
 
-/// Stichtag für die Altersberechnung (Saisonstart 2025/26).
-const REFERENCE_DATE: (i32, u32, u32) = (2025, 8, 1);
+/// Stichtag für die Altersberechnung (Saisonstart 2026/27).
+const REFERENCE_DATE: (i32, u32, u32) = (2026, 8, 1);
 
 fn fnv1a(s: &str) -> u64 {
     let mut h = 0xcbf29ce484222325u64;
@@ -301,7 +301,20 @@ fn build_league(
                 })
                 .collect(),
             None => match real_squad(c, squads, ids) {
-                Some(p) => p,
+                Some(mut p) => {
+                    // Echte Kader haben teils Lücken auf der Torwartposition: auf 2 Torhüter auffüllen.
+                    let gks = p.iter().filter(|pl| pl.position == Position::GK).count();
+                    if gks < 2 {
+                        let tpl = SquadTemplate {
+                            gk: (2 - gks) as u8,
+                            df: 0,
+                            mf: 0,
+                            fw: 0,
+                        };
+                        p.extend(generate_squad(c, tpl, ids, rng));
+                    }
+                    p
+                }
                 None => generate_squad(c, def.squad_template, ids, rng),
             },
         };

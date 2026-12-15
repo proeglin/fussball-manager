@@ -3,27 +3,104 @@
   "name": "Serie A",
   "country": "Italien",
   "tier": 1,
-  "season": "2025/26",
+  "season": "2026/27",
   "clubs": [
-    { "name": "Inter Mailand", "short": "INT", "strength": 85 },
-    { "name": "SSC Neapel", "short": "NAP", "strength": 81 },
-    { "name": "Juventus", "short": "JUV", "strength": 80 },
-    { "name": "AC Mailand", "short": "MIL", "strength": 79 },
-    { "name": "Atalanta", "short": "ATA", "strength": 78 },
-    { "name": "AS Rom", "short": "ROM", "strength": 76 },
-    { "name": "Lazio Rom", "short": "LAZ", "strength": 74 },
-    { "name": "FC Bologna", "short": "BOL", "strength": 71 },
-    { "name": "ACF Fiorentina", "short": "FIO", "strength": 70 },
-    { "name": "FC Turin", "short": "TOR", "strength": 65 },
-    { "name": "Udinese", "short": "UDI", "strength": 62 },
-    { "name": "Genua", "short": "GEN", "strength": 62 },
-    { "name": "Como 1907", "short": "COM", "strength": 63 },
-    { "name": "US Sassuolo", "short": "SAS", "strength": 60 },
-    { "name": "Cagliari", "short": "CAG", "strength": 58 },
-    { "name": "Parma", "short": "PAR", "strength": 58 },
-    { "name": "US Lecce", "short": "LEC", "strength": 56 },
-    { "name": "Hellas Verona", "short": "VER", "strength": 55 },
-    { "name": "US Cremonese", "short": "CRE", "strength": 53 },
-    { "name": "AC Pisa", "short": "PIS", "strength": 53 }
+    {
+      "name": "Inter Mailand",
+      "short": "INT",
+      "strength": 85
+    },
+    {
+      "name": "SSC Neapel",
+      "short": "NAP",
+      "strength": 81
+    },
+    {
+      "name": "Juventus",
+      "short": "JUV",
+      "strength": 80
+    },
+    {
+      "name": "AC Mailand",
+      "short": "MIL",
+      "strength": 79
+    },
+    {
+      "name": "Atalanta",
+      "short": "ATA",
+      "strength": 78
+    },
+    {
+      "name": "AS Rom",
+      "short": "ROM",
+      "strength": 76
+    },
+    {
+      "name": "Lazio Rom",
+      "short": "LAZ",
+      "strength": 74
+    },
+    {
+      "name": "FC Bologna",
+      "short": "BOL",
+      "strength": 71
+    },
+    {
+      "name": "ACF Fiorentina",
+      "short": "FIO",
+      "strength": 70
+    },
+    {
+      "name": "FC Turin",
+      "short": "TOR",
+      "strength": 65
+    },
+    {
+      "name": "Como 1907",
+      "short": "COM",
+      "strength": 63
+    },
+    {
+      "name": "Genua",
+      "short": "GEN",
+      "strength": 62
+    },
+    {
+      "name": "Udinese",
+      "short": "UDI",
+      "strength": 62
+    },
+    {
+      "name": "US Sassuolo",
+      "short": "SAS",
+      "strength": 60
+    },
+    {
+      "name": "AC Monza",
+      "strength": 58
+    },
+    {
+      "name": "Cagliari",
+      "short": "CAG",
+      "strength": 58
+    },
+    {
+      "name": "Parma",
+      "short": "PAR",
+      "strength": 58
+    },
+    {
+      "name": "Venezia FC",
+      "strength": 58
+    },
+    {
+      "name": "Frosinone Calcio",
+      "strength": 57
+    },
+    {
+      "name": "US Lecce",
+      "short": "LEC",
+      "strength": 56
+    }
   ]
 }

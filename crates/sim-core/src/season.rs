@@ -9,19 +9,20 @@ use crate::table::{self, TableRow};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 
-/// Standard-Startjahr (Saison 2025/26) für Rückwärtskompatibilität mit v1-Spielständen.
-pub const DEFAULT_SEASON_YEAR: u16 = 2025;
+/// Standard-Startjahr (Saison 2026/27).
+pub const DEFAULT_SEASON_YEAR: u16 = 2026;
 
-pub(crate) fn default_season_year() -> u16 {
-    DEFAULT_SEASON_YEAR
+/// Rückwärtskompatibles Default-Startjahr für ältere v1-Spielstände ohne `season_year`.
+pub(crate) fn legacy_default_season_year() -> u16 {
+    2025
 }
 
-/// Formatiert ein Saison-Startjahr als Label (z. B. `2025` -> `"2025/26"`).
+/// Formatiert ein Saison-Startjahr als Label (z. B. `2026` -> `"2026/27"`).
 pub fn format_season_label(year: u16) -> String {
     format!("{year}/{:02}", (year + 1) % 100)
 }
 
-/// Liest das Startjahr aus einem Saison-Label (z. B. `"2025/26"` -> `Some(2025)`).
+/// Liest das Startjahr aus einem Saison-Label (z. B. `"2026/27"` -> `Some(2026)`).
 pub fn parse_season_year(label: &str) -> Option<u16> {
     let prefix = label.split('/').next()?.trim();
     if prefix.len() == 4 {
