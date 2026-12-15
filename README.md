@@ -67,15 +67,30 @@ Neue Datei `crates/sim-core/data/leagues/NN_name.json` anlegen – kein Code nö
 }
 ```
 
+* Optional: Spielplan in `crates/sim-core/data/schedules/<liga-id>.json` (`{"league_id", "matchdays":[{"matchday":1,
+  "matches":[{"home","away","date"}]}]}`, Vereinsnamen exakt wie in der Liga-Datei). Ohne Spielplandatei wird eine
+  Doppelrunde generiert.
 * `id` eindeutig; `strength` 1–99 steuert generierte Kader (Spielerstärke, Marktwert aus Stärke + Alter).
 * Optional pro Verein: `short`, `budget_m` (Mio. €), `players: [{name, position, age, overall, market_value?}]`
   für einen expliziten Kader statt Generierung; `squad_template` ist optional (Default 3/8/8/6).
-* Spielplan (Doppelrunde) wird automatisch erzeugt. Zur Laufzeit lassen sich Ligen auch ohne Einbettung laden:
+* Zur Laufzeit lassen sich Ligen auch ohne Einbettung laden:
   `GameState::new(seed, &[json_strings])`.
+
+## Datenverifikation (Saison 2025/26)
+
+Vereine und Spielpläne wurden gegen TheSportsDB (v2-API, Premium-Key, nicht im Repo) geprüft:
+`schedule/league/<idLeague>/2025-2026` je Liga (IDs: BL 4331, 2. BL 4399, PL 4328, Championship 4329, LaLiga 4335,
+LaLiga 2 4400, Serie A 4332, Serie B 4394). Aus den regulären Runden (1..N; Playoff-Runden wie 0/160/170/180
+ausgeschlossen) wurde die Teilnehmermenge je Liga gebildet und 1:1 mit den Vereinen der Liga-Dateien abgeglichen
+(Mapping API-Name -> Anzeigename, Abbruch bei Abweichung). `list/teams` taugt dafür nicht: es liefert die aktuelle
+Saison 2026/27 (Auf-/Absteiger). Ergebnis: alle 8 Vereinslisten stimmten; es waren keine Korrekturen nötig.
+Aus den Events entstanden die `data/schedules/*.json` (nur Paarung, Spieltag, Datum; keine Ergebnisse):
+BL 34, 2. BL 34, PL 38, Championship 46, LaLiga 38, LaLiga 2 42, Serie A 38, Serie B 38 Spieltage
+(jeweils vollständig, keine Duplikate). Stärken/Marktwerte/Kader liefert die API nicht und bleiben Platzhalter.
 
 ## Stand / offene Punkte
 
-* Ligen: reale Vereine der Saison 2025/26 (aus dem Gedächtnis, vor Release prüfen); Kader, Namen, Stärken,
+* Ligen: reale Vereine und Spielpläne 2025/26 (verifiziert, s. o.); Kader, Namen, Stärken,
   Marktwerte sind generierte Platzhalter.
 * Kein Saisonwechsel (Auf-/Abstieg, neue Saison), keine Alterung/Vertragslaufzeiten, keine Transferfenster/KI-Transfers.
 * Verletzungen/Sperren/Wechsel sind reine Ticker-Daten ohne Einfluss auf spätere Simulationen; Aufstellungen fehlen.

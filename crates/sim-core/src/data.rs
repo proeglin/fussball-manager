@@ -54,6 +54,26 @@ pub struct PlayerDef {
     pub market_value: Option<u64>,
 }
 
+/// Echter Spielplan einer Liga: Spieltage mit Paarungen (Vereinsnamen wie in der Liga-Datei).
+#[derive(Debug, Deserialize)]
+pub struct ScheduleDef {
+    pub league_id: String,
+    pub matchdays: Vec<MatchdayDef>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct MatchdayDef {
+    pub matchday: u16,
+    pub matches: Vec<FixtureDef>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct FixtureDef {
+    pub home: String,
+    pub away: String,
+    pub date: Option<String>,
+}
+
 #[derive(Default)]
 struct Ids {
     club: ClubId,
@@ -121,7 +141,7 @@ fn generate_squad(def: &ClubDef, tpl: SquadTemplate, ids: &mut Ids, rng: &mut Rn
     players
 }
 
-fn build_league(def: &LeagueDef, ids: &mut Ids, rng: &mut Rng) -> Result<League, String> {
+fn build_league(def: &LeagueDef, schedule: Option<&ScheduleDef>, ids: &mut Ids, rng: &mut Rng) -> Result<League, String> {
     if def.clubs.len() < 2 {
         return Err(format!("Liga '{}' braucht mindestens 2 Vereine", def.id));
     }
@@ -156,26 +176,38 @@ fn build_league(def: &LeagueDef, ids: &mut Ids, rng: &mut Rng) -> Result<League,
         });
     }
 
-    let mut order: Vec<ClubId> = clubs.iter().map(|c| c.id).collect();
-    rng.shuffle(&mut order);
-    let rounds = schedule::round_robin(&order);
     let mut fixtures = Vec::new();
-    for (i, pairs) in rounds.iter().enumerate() {
-        for (home, away) in pairs {
-            ids.matches += 1;
-            fixtures.push(Match {
-                id: ids.matches,
-                league_id: def.id.clone(),
-                matchday: i as u16 + 1,
-                home: *home,
-                away: *away,
-                status: MatchStatus::Scheduled,
-                home_goals: 0,
-                away_goals: 0,
-                events: Vec::new(),
-                manual: false,
-            });
+    let matchday_count;
+    if let Some(sch) = schedule {
+        let mut count = 0;
+        for day in &sch.matchdays {
+            count = count.max(day.matchday);
+            for f in &day.matches {
+                let find = |n: &str| {
+                    clubs.iter().find(|c| c.name == n).map(|c| c.id).ok_or_else(|| {
+                        format!("Spielplan '{}': unbekannter Verein '{n}'", def.id)
+                    })
+                };
+                let (home, away) = (find(&f.home)?, find(&f.away)?);
+                if home == away {
+                    return Err(format!("Spielplan '{}': Verein spielt gegen sich selbst ({})", def.id, f.home));
+                }
+                ids.matches += 1;
+                fixtures.push(new_match(ids.matches, &def.id, day.matchday, home, away, f.date.clone()));
+            }
         }
+        matchday_count = count;
+    } else {
+        let mut order: Vec<ClubId> = clubs.iter().map(|c| c.id).collect();
+        rng.shuffle(&mut order);
+        let rounds = schedule::round_robin(&order);
+        for (i, pairs) in rounds.iter().enumerate() {
+            for (home, away) in pairs {
+                ids.matches += 1;
+                fixtures.push(new_match(ids.matches, &def.id, i as u16 + 1, *home, *away, None));
+            }
+        }
+        matchday_count = rounds.len() as u16;
     }
     Ok(League {
         id: def.id.clone(),
@@ -185,12 +217,36 @@ fn build_league(def: &LeagueDef, ids: &mut Ids, rng: &mut Rng) -> Result<League,
         season: def.season.clone(),
         clubs,
         fixtures,
-        matchday_count: rounds.len() as u16,
+        matchday_count,
     })
 }
 
-/// Baut alle Ligen aus JSON-Strings.
-pub fn build_leagues<S: AsRef<str>>(sources: &[S], rng: &mut Rng) -> Result<Vec<League>, String> {
+fn new_match(id: MatchId, league: &str, matchday: u16, home: ClubId, away: ClubId, date: Option<String>) -> Match {
+    Match {
+        id,
+        league_id: league.to_string(),
+        matchday,
+        home,
+        away,
+        status: MatchStatus::Scheduled,
+        home_goals: 0,
+        away_goals: 0,
+        events: Vec::new(),
+        manual: false,
+        date,
+    }
+}
+
+/// Baut alle Ligen aus JSON-Strings. Ligen ohne Spielplan bekommen einen generierten Doppelrunden-Plan.
+pub fn build_leagues<S: AsRef<str>, P: AsRef<str>>(
+    sources: &[S],
+    schedules: &[P],
+    rng: &mut Rng,
+) -> Result<Vec<League>, String> {
+    let mut sched: Vec<ScheduleDef> = Vec::new();
+    for src in schedules {
+        sched.push(serde_json::from_str(src.as_ref()).map_err(|e| format!("Spielplan-JSON ungültig: {e}"))?);
+    }
     let mut ids = Ids::default();
     let mut leagues: Vec<League> = Vec::new();
     for src in sources {
@@ -198,11 +254,16 @@ pub fn build_leagues<S: AsRef<str>>(sources: &[S], rng: &mut Rng) -> Result<Vec<
         if leagues.iter().any(|l| l.id == def.id) {
             return Err(format!("Doppelte Liga-ID '{}'", def.id));
         }
-        leagues.push(build_league(&def, &mut ids, rng)?);
+        let schedule = sched.iter().find(|s| s.league_id == def.id);
+        leagues.push(build_league(&def, schedule, &mut ids, rng)?);
     }
     Ok(leagues)
 }
 
 pub fn embedded_sources() -> Vec<&'static str> {
     EMBEDDED_LEAGUES.iter().map(|(_, s)| *s).collect()
+}
+
+pub fn embedded_schedules() -> Vec<&'static str> {
+    EMBEDDED_SCHEDULES.iter().map(|(_, s)| *s).collect()
 }

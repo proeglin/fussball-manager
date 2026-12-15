@@ -87,6 +87,9 @@ pub struct Match {
     pub events: Vec<Event>,
     /// true = Ergebnis per Live-Ticker eingegeben, false = automatisch simuliert.
     pub manual: bool,
+    /// Ansetzungsdatum (YYYY-MM-DD), falls im Spielplan hinterlegt.
+    #[serde(default)]
+    pub date: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

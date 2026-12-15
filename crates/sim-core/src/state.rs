@@ -25,16 +25,16 @@ pub struct FinishSummary {
 }
 
 impl GameState {
-    /// Neues Spiel aus beliebigen Liga-JSONs.
-    pub fn new<S: AsRef<str>>(seed: u64, sources: &[S]) -> Result<Self, String> {
+    /// Neues Spiel aus beliebigen Liga-JSONs (+ optionalen Spielplan-JSONs).
+    pub fn new<S: AsRef<str>, P: AsRef<str>>(seed: u64, sources: &[S], schedules: &[P]) -> Result<Self, String> {
         let mut rng = Rng::new(seed);
-        let leagues = data::build_leagues(sources, &mut rng)?;
+        let leagues = data::build_leagues(sources, schedules, &mut rng)?;
         Ok(Self { seed, leagues, current_matchday: 1, transfers: Vec::new(), rng })
     }
 
     /// Neues Spiel mit den eingebetteten Ligen.
     pub fn new_embedded(seed: u64) -> Self {
-        Self::new(seed, &data::embedded_sources()).expect("eingebettete Ligadaten sind gültig")
+        Self::new(seed, &data::embedded_sources(), &data::embedded_schedules()).expect("eingebettete Ligadaten sind gültig")
     }
 
     pub fn max_matchday(&self) -> u16 {

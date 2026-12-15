@@ -119,8 +119,24 @@ fn transfer_moves_player_and_money() {
 fn state_roundtrip_and_custom_league() {
     let custom = r#"{"id":"x","name":"X","country":"Y","tier":1,"season":"2025/26",
         "clubs":[{"name":"A","strength":50},{"name":"B","strength":60},{"name":"C","strength":55}]}"#;
-    let mut s = GameState::new(1, &[custom]).unwrap();
+    let mut s = GameState::new(1, &[custom], &[] as &[&str]).unwrap();
     assert_eq!(s.leagues[0].matchday_count, 6); // 3 Teams -> Spielfrei, 2 * 3 Runden
     let exported = dispatch(&mut s, "export_state", json!({})).unwrap();
     dispatch(&mut s, "import_state", json!({"json": exported})).unwrap();
+}
+
+#[test]
+fn embedded_real_schedules_2025_26() {
+    let s = GameState::new_embedded(1);
+    let days: Vec<_> = s.leagues.iter().map(|l| (l.id.as_str(), l.matchday_count)).collect();
+    assert_eq!(
+        days,
+        [("bundesliga", 34), ("bundesliga2", 34), ("premier-league", 38), ("championship", 46),
+         ("laliga", 38), ("laliga2", 42), ("serie-a", 38), ("serie-b", 38)]
+    );
+    let bl = &s.leagues[0];
+    let opener = bl.fixtures.iter().find(|m| m.matchday == 1 && bl.club(m.home).unwrap().name == "FC Bayern München").unwrap();
+    assert_eq!(bl.club(opener.away).unwrap().name, "RB Leipzig");
+    assert_eq!(opener.date.as_deref(), Some("2025-08-22"));
+    assert_eq!(s.max_matchday(), 46);
 }

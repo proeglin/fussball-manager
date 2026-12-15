@@ -27,7 +27,7 @@ export interface MatchView {
   id: number; league_id: string; matchday: number;
   home_id: number; home_name: string; away_id: number; away_name: string;
   status: "scheduled" | "played"; home_goals: number; away_goals: number;
-  manual: boolean; events: MatchEvent[];
+  manual: boolean; date?: string | null; events: MatchEvent[];
 }
 export interface TableRow {
   rank: number; club_id: number; club_name: string; played: number; won: number; drawn: number; lost: number;

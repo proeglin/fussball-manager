@@ -20,6 +20,7 @@ struct MatchView<'a> {
     home_goals: u8,
     away_goals: u8,
     manual: bool,
+    date: Option<&'a str>,
     events: &'a [Event],
 }
 
@@ -36,6 +37,7 @@ fn match_view<'a>(l: &'a League, m: &'a Match) -> MatchView<'a> {
         home_goals: m.home_goals,
         away_goals: m.away_goals,
         manual: m.manual,
+        date: m.date.as_deref(),
         events: &m.events,
     }
 }
