@@ -95,10 +95,37 @@ impl ClubSquadOverrides {
 pub struct CustomPlayerEntry {
     pub id: String,
     pub name: String,
+    #[serde(default)]
+    pub first_name: String,
+    #[serde(default)]
+    pub last_name: String,
     pub position: Position,
     pub birth_date: String,
     pub strength: u8,
     pub market_value: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attributes: Option<PlayerAttributes>,
+}
+
+impl CustomPlayerEntry {
+    pub fn effective_names(&self) -> (String, String) {
+        if self.first_name.is_empty() && self.last_name.is_empty() {
+            split_display_name(&self.name)
+        } else {
+            (self.first_name.clone(), self.last_name.clone())
+        }
+    }
+
+    pub fn effective_attributes(&self) -> PlayerAttributes {
+        match self.attributes {
+            Some(a) if a.matches_position(self.position) && a.all_in_range() => a,
+            _ => PlayerAttributes::from_overall(
+                self.position,
+                self.strength,
+                fnv1a(&format!("{}|{}", self.id, self.name)),
+            ),
+        }
+    }
 }
 
 /// Eingabe für das Anlegen eines neuen Spielers (bewusst tolerant beim Deserialisieren,
@@ -108,6 +135,10 @@ pub struct NewPlayerInput {
     #[serde(default)]
     pub name: Option<String>,
     #[serde(default)]
+    pub first_name: Option<String>,
+    #[serde(default)]
+    pub last_name: Option<String>,
+    #[serde(default)]
     pub position: Option<String>,
     #[serde(default)]
     pub birth_date: Option<String>,
@@ -115,6 +146,8 @@ pub struct NewPlayerInput {
     pub strength: Option<i64>,
     #[serde(default)]
     pub market_value: Option<i64>,
+    #[serde(default)]
+    pub attributes: Option<serde_json::Value>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -144,11 +177,14 @@ pub struct EditorPlayerView {
     pub player_key: String,
     pub is_custom: bool,
     pub name: String,
+    pub first_name: String,
+    pub last_name: String,
     pub position: Position,
     pub birth_date: Option<String>,
     pub age: u8,
     pub strength: u8,
     pub market_value: u64,
+    pub attributes: PlayerAttributes,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
 }
@@ -282,6 +318,192 @@ pub fn age_from_iso(born: &str) -> u8 {
     validate_birth_date(born).map(|(_, age)| age).unwrap_or(26)
 }
 
+fn read_attr_u8(
+    obj: &serde_json::Map<String, serde_json::Value>,
+    key: &str,
+    label: &str,
+    errors: &mut Vec<FieldValidationError>,
+) -> Option<u8> {
+    let Some(val) = obj.get(key) else {
+        errors.push(FieldValidationError {
+            field: "attributes",
+            message: format!("Detailwert „{label}“ fehlt (1–99 erforderlich)."),
+        });
+        return None;
+    };
+    let n = val
+        .as_i64()
+        .or_else(|| val.as_f64().filter(|f| f.fract() == 0.0).map(|f| f as i64));
+    match n {
+        Some(v) if (1..=99).contains(&v) => Some(v as u8),
+        _ => {
+            errors.push(FieldValidationError {
+                field: "attributes",
+                message: format!(
+                    "Detailwert „{label}“ muss eine ganze Zahl zwischen 1 und 99 sein."
+                ),
+            });
+            None
+        }
+    }
+}
+
+fn validate_attributes(
+    pos: Position,
+    raw: Option<&serde_json::Value>,
+    errors: &mut Vec<FieldValidationError>,
+) -> Option<PlayerAttributes> {
+    let Some(val) = raw else {
+        errors.push(FieldValidationError {
+            field: "attributes",
+            message: "Bitte alle positionsabhängigen Detailwerte (1–99) vollständig ausfüllen."
+                .into(),
+        });
+        return None;
+    };
+    let Some(obj) = val.as_object() else {
+        errors.push(FieldValidationError {
+            field: "attributes",
+            message: "Detailwerte haben ein ungültiges Format.".into(),
+        });
+        return None;
+    };
+
+    let expected_kind = match pos.line() {
+        PositionGroup::Torwart => "goalkeeper",
+        PositionGroup::Verteidigung => "defender",
+        PositionGroup::Mittelfeld => "midfielder",
+        PositionGroup::Sturm => "forward",
+    };
+    if let Some(kind) = obj.get("kind").and_then(|v| v.as_str()) {
+        if kind != expected_kind {
+            errors.push(FieldValidationError {
+                field: "attributes",
+                message: format!(
+                    "Detailwerte passen nicht zur Position {} (erwartet: {expected_kind}, erhalten: {kind}).",
+                    pos.code()
+                ),
+            });
+            return None;
+        }
+    }
+
+    let before = errors.len();
+    match pos.line() {
+        PositionGroup::Torwart => {
+            let diving = read_attr_u8(obj, "diving", "Hechten", errors);
+            let handling = read_attr_u8(obj, "handling", "Ballsicherheit", errors);
+            let kicking = read_attr_u8(obj, "kicking", "Abschlag", errors);
+            let positioning = read_attr_u8(obj, "positioning", "Stellungsspiel", errors);
+            let reflexes = read_attr_u8(obj, "reflexes", "Reflexe", errors);
+            if errors.len() == before {
+                Some(PlayerAttributes::Goalkeeper {
+                    diving: diving?,
+                    handling: handling?,
+                    kicking: kicking?,
+                    positioning: positioning?,
+                    reflexes: reflexes?,
+                })
+            } else {
+                None
+            }
+        }
+        PositionGroup::Verteidigung => {
+            let pace = read_attr_u8(obj, "pace", "Tempo", errors);
+            let shooting = read_attr_u8(obj, "shooting", "Schießen", errors);
+            let passing = read_attr_u8(obj, "passing", "Passen", errors);
+            let dribbling = read_attr_u8(obj, "dribbling", "Dribbling", errors);
+            let defending = read_attr_u8(obj, "defending", "Defensive", errors);
+            let physicality = read_attr_u8(obj, "physicality", "Physis", errors);
+            let awareness = read_attr_u8(obj, "awareness", "Defensivbewusstsein", errors);
+            let standing_tackle = read_attr_u8(obj, "standing_tackle", "Faire Zweikämpfe", errors);
+            let sliding_tackle = read_attr_u8(obj, "sliding_tackle", "Grätsche", errors);
+            if errors.len() == before {
+                Some(PlayerAttributes::Defender {
+                    main: OutfieldMainAttributes {
+                        pace: pace?,
+                        shooting: shooting?,
+                        passing: passing?,
+                        dribbling: dribbling?,
+                        defending: defending?,
+                        physicality: physicality?,
+                    },
+                    awareness: awareness?,
+                    standing_tackle: standing_tackle?,
+                    sliding_tackle: sliding_tackle?,
+                })
+            } else {
+                None
+            }
+        }
+        PositionGroup::Mittelfeld => {
+            let pace = read_attr_u8(obj, "pace", "Tempo", errors);
+            let shooting = read_attr_u8(obj, "shooting", "Schießen", errors);
+            let passing = read_attr_u8(obj, "passing", "Passen", errors);
+            let dribbling = read_attr_u8(obj, "dribbling", "Dribbling", errors);
+            let defending = read_attr_u8(obj, "defending", "Defensive", errors);
+            let physicality = read_attr_u8(obj, "physicality", "Physis", errors);
+            let skill_dribbling = read_attr_u8(obj, "skill_dribbling", "Technik-Dribbling", errors);
+            let curve = read_attr_u8(obj, "curve", "Effet", errors);
+            let fk_accuracy = read_attr_u8(obj, "fk_accuracy", "Freistoßpräzision", errors);
+            let long_passing = read_attr_u8(obj, "long_passing", "Lange Pässe", errors);
+            let ball_control = read_attr_u8(obj, "ball_control", "Ballkontrolle", errors);
+            if errors.len() == before {
+                Some(PlayerAttributes::Midfielder {
+                    main: OutfieldMainAttributes {
+                        pace: pace?,
+                        shooting: shooting?,
+                        passing: passing?,
+                        dribbling: dribbling?,
+                        defending: defending?,
+                        physicality: physicality?,
+                    },
+                    skill_dribbling: skill_dribbling?,
+                    curve: curve?,
+                    fk_accuracy: fk_accuracy?,
+                    long_passing: long_passing?,
+                    ball_control: ball_control?,
+                })
+            } else {
+                None
+            }
+        }
+        PositionGroup::Sturm => {
+            let pace = read_attr_u8(obj, "pace", "Tempo", errors);
+            let shooting = read_attr_u8(obj, "shooting", "Schießen", errors);
+            let passing = read_attr_u8(obj, "passing", "Passen", errors);
+            let dribbling = read_attr_u8(obj, "dribbling", "Dribbling", errors);
+            let defending = read_attr_u8(obj, "defending", "Defensive", errors);
+            let physicality = read_attr_u8(obj, "physicality", "Physis", errors);
+            let crossing = read_attr_u8(obj, "crossing", "Flanken", errors);
+            let finishing = read_attr_u8(obj, "finishing", "Abschluss", errors);
+            let heading_accuracy =
+                read_attr_u8(obj, "heading_accuracy", "Kopfballpräzision", errors);
+            let short_passing = read_attr_u8(obj, "short_passing", "Kurze Pässe", errors);
+            let volleys = read_attr_u8(obj, "volleys", "Volleys", errors);
+            if errors.len() == before {
+                Some(PlayerAttributes::Forward {
+                    main: OutfieldMainAttributes {
+                        pace: pace?,
+                        shooting: shooting?,
+                        passing: passing?,
+                        dribbling: dribbling?,
+                        defending: defending?,
+                        physicality: physicality?,
+                    },
+                    crossing: crossing?,
+                    finishing: finishing?,
+                    heading_accuracy: heading_accuracy?,
+                    short_passing: short_passing?,
+                    volleys: volleys?,
+                })
+            } else {
+                None
+            }
+        }
+    }
+}
+
 /// Vollständigkeits- und Plausibilitätsprüfung für einen neuen Spieler.
 pub fn validate_new_player(
     club_name: &str,
@@ -291,27 +513,56 @@ pub fn validate_new_player(
 ) -> Result<CustomPlayerEntry, Vec<FieldValidationError>> {
     let mut errors = Vec::new();
 
-    // 1. Name
-    let cleaned_name = input
-        .name
-        .as_deref()
-        .map(str::trim)
-        .unwrap_or("")
-        .to_string();
+    // 1. Name (Vorname optional bei Künstlername; Nachname/Künstlername Pflicht; Fallback auf legacy `name`)
+    let has_split = input.first_name.is_some() || input.last_name.is_some();
+    let (cleaned_first, cleaned_last, cleaned_name) = if has_split {
+        let f = input
+            .first_name
+            .as_deref()
+            .map(str::trim)
+            .unwrap_or("")
+            .to_string();
+        let l = input
+            .last_name
+            .as_deref()
+            .map(str::trim)
+            .unwrap_or("")
+            .to_string();
+        if l.is_empty() {
+            errors.push(FieldValidationError {
+                field: "last_name",
+                message: "Bitte einen Nachnamen oder Künstlernamen eingeben.".into(),
+            });
+        }
+        let disp = compose_display_name(&f, &l);
+        (f, l, disp)
+    } else {
+        let full = input
+            .name
+            .as_deref()
+            .map(str::trim)
+            .unwrap_or("")
+            .to_string();
+        let (f, l) = split_display_name(&full);
+        (f, l, full)
+    };
+
     let name_len = cleaned_name.chars().count();
     if cleaned_name.is_empty() {
-        errors.push(FieldValidationError {
-            field: "name",
-            message: "Bitte einen Spielernamen eingeben.".into(),
-        });
+        if !has_split {
+            errors.push(FieldValidationError {
+                field: "name",
+                message: "Bitte einen Spielernamen eingeben.".into(),
+            });
+        }
     } else if name_len < 2 {
         errors.push(FieldValidationError {
-            field: "name",
+            field: if has_split { "last_name" } else { "name" },
             message: "Der Spielername muss mindestens 2 Zeichen lang sein.".into(),
         });
     } else if name_len > 80 {
         errors.push(FieldValidationError {
-            field: "name",
+            field: if has_split { "last_name" } else { "name" },
             message: "Der Spielername darf höchstens 80 Zeichen lang sein.".into(),
         });
     }
@@ -402,7 +653,14 @@ pub fn validate_new_player(
         Some(v) => Some(v as u64),
     };
 
-    // 6. Duplikat-Prüfung im selben Verein (Name case-insensitive + Geburtsdatum)
+    // 6. Positionsabhängige Detailattribute (strikt 1..=99)
+    let parsed_attributes = if let Some(pos) = parsed_pos {
+        validate_attributes(pos, input.attributes.as_ref(), &mut errors)
+    } else {
+        None
+    };
+
+    // 7. Duplikat-Prüfung im selben Verein (Name case-insensitive + Geburtsdatum)
     if !cleaned_name.is_empty() {
         if let Some(ref bdate) = parsed_birth {
             let name_lower = cleaned_name.to_lowercase();
@@ -429,6 +687,7 @@ pub fn validate_new_player(
     let birth_date = parsed_birth.unwrap();
     let strength = parsed_strength.unwrap();
     let market_value = parsed_market_value.unwrap();
+    let attributes = parsed_attributes.unwrap();
 
     // Eindeutige, deterministische Custom-ID erzeugen
     let base_hash = fnv1a(&format!(
@@ -445,10 +704,13 @@ pub fn validate_new_player(
     Ok(CustomPlayerEntry {
         id,
         name: cleaned_name,
+        first_name: cleaned_first,
+        last_name: cleaned_last,
         position,
         birth_date,
         strength,
         market_value,
+        attributes: Some(attributes),
     })
 }
 
@@ -579,11 +841,14 @@ fn effective_players_for(
                 player_key: key,
                 is_custom: false,
                 name: p.name.clone(),
+                first_name: p.first_name.clone(),
+                last_name: p.last_name.clone(),
                 position: p.position,
                 birth_date: p.birth_date.clone(),
                 age: p.age,
                 strength: p.overall,
                 market_value: p.market_value,
+                attributes: p.attributes,
                 api_id: p.api_id.clone(),
             })
         })
@@ -591,15 +856,19 @@ fn effective_players_for(
 
     if let Some(ov) = overrides {
         for c in &ov.added_players {
+            let (first_name, last_name) = c.effective_names();
             list.push(EditorPlayerView {
                 player_key: c.id.clone(),
                 is_custom: true,
                 name: c.name.clone(),
+                first_name,
+                last_name,
                 position: c.position,
                 birth_date: Some(c.birth_date.clone()),
                 age: age_from_iso(&c.birth_date),
                 strength: c.strength,
                 market_value: c.market_value,
+                attributes: c.effective_attributes(),
                 api_id: None,
             });
         }
@@ -656,15 +925,19 @@ pub(crate) fn apply_club_overrides(
     }
     for c in &ov.added_players {
         ids.player += 1;
+        let (first_name, last_name) = c.effective_names();
         players.push(Player {
             id: ids.player,
             name: c.name.clone(),
+            first_name,
+            last_name,
             position: c.position,
             age: age_from_iso(&c.birth_date),
             birth_date: Some(c.birth_date.clone()),
             api_id: None,
             overall: c.strength,
             market_value: c.market_value,
+            attributes: c.effective_attributes(),
             stats: PlayerStats::default(),
             suspension: None,
             injury: None,
@@ -901,15 +1174,19 @@ pub fn sync_add_to_state(
     if dup {
         return false;
     }
+    let (first_name, last_name) = entry.effective_names();
     club.players.push(Player {
         id: next_id,
         name: entry.name.clone(),
+        first_name,
+        last_name,
         position: entry.position,
         age: age_from_iso(&entry.birth_date),
         birth_date: Some(entry.birth_date.clone()),
         api_id: None,
         overall: entry.strength,
         market_value: entry.market_value,
+        attributes: entry.effective_attributes(),
         stats: PlayerStats::default(),
         suspension: None,
         injury: None,

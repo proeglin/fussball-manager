@@ -462,3 +462,98 @@ fn market_search_supports_exact_positions_and_position_groups() {
     assert!(abw_positions.contains("LV"));
     assert!(abw_positions.contains("RV"));
 }
+
+#[test]
+fn fc27_attributes_and_stage_names_data_integrity() {
+    let squad_files = sim_core::data::parse_squads(&sim_core::data::embedded_squads()).unwrap();
+    let mut total = 0usize;
+    let mut common_names = 0usize;
+    for file in &squad_files {
+        for club in &file.clubs {
+            for p in &club.players {
+                total += 1;
+                assert!(
+                    !p.name.trim().is_empty(),
+                    "Leerer Anzeigename bei Verein {}",
+                    club.club
+                );
+                let attrs = p.attributes.expect("Jeder Spieler braucht FC-27-Attribute");
+                assert!(
+                    attrs.matches_position(p.position),
+                    "Attribut-Variante passt nicht zu Position {:?} bei {}",
+                    p.position,
+                    p.name
+                );
+                assert!(
+                    attrs.all_in_range(),
+                    "Attribut außerhalb 1..=99 bei {}",
+                    p.name
+                );
+                if p.first_name.as_deref() == Some("") {
+                    common_names += 1;
+                    assert_eq!(
+                        p.last_name.as_deref(),
+                        Some(p.name.as_str()),
+                        "Künstlername inkonsistent bei {}",
+                        p.name
+                    );
+                }
+            }
+        }
+    }
+    assert_eq!(total, 4958);
+    assert!(
+        common_names >= 800,
+        "Erwartete mindestens 800 Künstlernamen, gefunden: {common_names}"
+    );
+
+    // Stichproben im geladenen GameState
+    let state = GameState::new_embedded(1);
+    let find = |needle: &str| {
+        state
+            .leagues
+            .iter()
+            .flat_map(|l| l.clubs.iter())
+            .chain(state.external_clubs.iter())
+            .flat_map(|c| c.players.iter())
+            .find(|p| p.name == needle)
+            .cloned()
+    };
+
+    let kane = find("Harry Kane").expect("Harry Kane vorhanden");
+    assert_eq!(kane.overall, 90);
+    assert_eq!(kane.first_name, "Harry");
+    assert_eq!(kane.last_name, "Kane");
+    assert!(matches!(
+        kane.attributes,
+        PlayerAttributes::Forward { finishing: 96, .. }
+    ));
+
+    let neuer = find("Manuel Neuer").expect("Manuel Neuer vorhanden");
+    assert_eq!(neuer.overall, 81);
+    assert!(matches!(
+        neuer.attributes,
+        PlayerAttributes::Goalkeeper { kicking: 87, .. }
+    ));
+
+    let rodri = find("Rodri").expect("Rodri vorhanden");
+    assert_eq!(rodri.overall, 90);
+    assert_eq!(rodri.first_name, "");
+    assert_eq!(rodri.last_name, "Rodri");
+    assert!(matches!(
+        rodri.attributes,
+        PlayerAttributes::Midfielder {
+            long_passing: 91,
+            ..
+        }
+    ));
+
+    let vini = find("Vini Jr.").expect("Vini Jr. vorhanden");
+    assert_eq!(vini.overall, 89);
+    assert_eq!(vini.first_name, "");
+    assert_eq!(vini.last_name, "Vini Jr.");
+    assert!(matches!(
+        vini.attributes,
+        PlayerAttributes::Forward { finishing: 87, .. }
+    ));
+}

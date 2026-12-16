@@ -194,7 +194,7 @@ als npm-Dev-Dependency in `frontend/`.
 
 ```powershell
 git clone <repo-url> fussball-manager; cd fussball-manager       # bzw. das Worktree-Verzeichnis (jiaolong)
-cargo test --workspace                  # 1. Workspace bauen + testen (53 Tests; bettet die JSON-Daten ein)
+cargo test --workspace                  # 1. Workspace bauen + testen (56 Tests; bettet die JSON-Daten ein)
 npm run setup                           # 2. = npm --prefix frontend install
 npm --prefix frontend run check         # 3. svelte-check: 0 Fehler (2 bekannte Warnungen)
 
@@ -211,7 +211,7 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 node frontend/node_modules/@tauri-apps/cli/tauri.js build
 
 # 4d. Browser/PWA ohne Tauri (WASM-Release-Build + Vite-Bundle)
-npm --prefix frontend run wasm          # wasm-pack --release -> frontend/public/wasm/ (~1,85 MB roh / ~459 KB gzip)
+npm --prefix frontend run wasm          # wasm-pack --release -> frontend/public/wasm/ (~2,86 MB roh / ~624,8 KB gzip)
 npm --prefix frontend run build:web     # Produktions-Build nach frontend/dist (oder: npm --prefix frontend run build:pwa)
 npm --prefix frontend run preview -- --host 127.0.0.1 --port 4173   # lokaler PWA-Preview-Server
 npm run dev:web                         # Entwicklungsserver http://localhost:1420
@@ -220,7 +220,7 @@ npm run dev:web                         # Entwicklungsserver http://localhost:14
 ### Browser-PWA, Offline-Caching & Auf dem iPad installieren (PWA)
 
 * **Subpath-fähiger Build:** `frontend/vite.config.ts` nutzt `base: env.VITE_BASE_PATH || "./"`; `index.html`, `manifest.webmanifest`, `transport.ts` und `sw.js` lösen alle Pfade relativ (`./` bzw. `self.registration.scope`) auf. Damit funktioniert derselbe Build unter `/`, unter `/<repo>/` (GitHub Pages) und in Tauri.
-* **WASM-Größe & Optimierung:** `crates/sim-wasm` wird im Release-Profil (`opt-level = "s"`, `lto = true`, zzgl. `wasm-opt` durch `wasm-pack`) gebaut. Die fertige `sim_wasm_bg.wasm` (inkl. aller 180 Klubs, 4.958 Spieler, Spielpläne & Pokale) ist **~1,85 MB roh (1.944.666 Bytes)** bzw. **~459 KB gzipped (470.116 Bytes)** groß.
+* **WASM-Größe & Optimierung:** `crates/sim-wasm` wird im Release-Profil (`opt-level = "s"`, `lto = true`, zzgl. `wasm-opt` durch `wasm-pack`) gebaut. Die fertige `sim_wasm_bg.wasm` (inkl. aller 180 Klubs, 4.958 Spieler mit EA-SPORTS-FC-27-Detailattributen, Spielplänen & Pokalen) ist **~2,86 MB roh (3.000.000 Bytes)** bzw. **~624,8 KB gzipped (639.747 Bytes)** groß.
 * **Service Worker & Offline-Betrieb (`frontend/public/sw.js`):** Wird ausschließlich im Browser-Produktionsbuild registriert (`./sw.js`, Scope `./`, niemals in Tauri). Precached App-Shell, `manifest.webmanifest`, alle Icons unter `./icons/` sowie `./wasm/sim_wasm.js` + `./wasm/sim_wasm_bg.wasm` relativ zur Scope-URL. Navigations-/HTML-Anfragen laufen **Network-First** (mit Cache-Fallback), gehashte Vite-Assets (`./assets/`) **Cache-First**, WASM/Manifest/Icons **Stale-While-Revalidate**. Externe Vereinslogos (`thesportsdb.com`) werden in einem eigenen Cache (`saison-logos-v1`) zwischengespeichert und offline sauber abgefangen, sodass die App komplett offline startet und Spielstände + Editor-Daten aus **IndexedDB** lädt.
 * **Auf dem iPad installieren (PWA):**
   * **Weg A (Empfohlen, dauerhaft mit HTTPS) – GitHub Pages:** Repo pushen, in GitHub unter *Settings → Pages → Source: GitHub Actions* aktivieren (`.github/workflows/deploy-pwa.yml` baut WASM + `frontend/dist` inkl. `.nojekyll` und deployt automatisch). Die URL auf dem iPad in **Safari** öffnen → **Teilen → Zum Home-Bildschirm** → ab dann komplett offline im Vollbild (`display: standalone`, `viewport-fit=cover` + `env(safe-area-inset-*)`).
@@ -253,7 +253,7 @@ npm run dev:web                         # Entwicklungsserver http://localhost:14
 
 ```powershell
 cargo fmt --all -- --check              # Formatierung (Fix: cargo fmt --all); Ausgabe leer = ok
-cargo test --workspace                  # alle 53 Workspace-Tests (50 in sim-core über 8 Suiten + 3 in src-tauri)
+cargo test --workspace                  # alle 56 Workspace-Tests (53 in sim-core über 8 Suiten + 3 in src-tauri)
 npm --prefix frontend run check         # svelte-check -> "0 errors" (2 bekannte state_referenced_locally-Warnungen)
 cargo check -p sim-wasm --target wasm32-unknown-unknown   # Kern muss WASM-kompatibel bleiben
 npm run build:web                       # optional: Vite-Produktionsbuild
@@ -379,11 +379,7 @@ Ligen, für die klassischen Liga-Tests).
 * **Determinismus:** Alles Zufällige läuft über `rng::Rng` (Seed im `GameState`); gleiche Seed + gleiche Eingaben =
   gleiche Saison (Test `simulation_is_deterministic`). Keine Systemzeit, kein `HashMap`-Iterationsreihenfolge-
   Einfluss auf Ergebnisse (sortieren!), keine externen RNG-Crates.
-* **Stärke/Marktwert echter Spieler (FNV-1a, stabil über Neustarts):** `h = fnv1a("{Name}|{Verein}")`;
-  `overall = clamp(Vereinsstärke − 12 + h % 19, 30, 95)`; Alter aus Geburtsdatum relativ zum 01.08.2026 (clamp 15–45,
-  Default 26); `market_value = market_value(overall, alter) × (0.8 + ((h>>20) % 41)/100)`, auf 10 000 € gerundet.
-  Änderungen an diesen Formeln ändern **alle** Spielerwerte und damit Simulationsergebnisse – nur bewusst und mit
-  angepassten Tests.
+* **Spielerwerte & Künstlername-Regel (EA SPORTS FC 27 + FNV-1a-Fallback):** Alle 9 Kaderdateien (`crates/sim-core/data/squads/*.json`) wurden gegen `players_fc27.csv` (nur `Men's Football`; in `.gitignore`, nicht im Repo) gematcht: **4.320 / 4.958 Spieler (87,13 %)** nutzen echte FC-27-Gesamtstärken (`overall`) und positions-spezifische `PlayerAttributes` (`1..=99`), **638 Spieler (12,87 %)** nutzen den deterministischen FNV-1a-Fallback (`overall = clamp(Vereinsstärke − 12 + h % 19, 30, 95)` + `PlayerAttributes::from_overall`). **Künstlername-Regel:** Ist `common_name` in FC 27 gesetzt (**922 Spieler**, z. B. `Rodri`, `Pedri`, `Vini Jr.`, `Vitinha`, `Koke`, `Lamine Yamal`), gilt `first_name = ""`, `last_name = common_name`, `name = common_name`; sonst `first_name`/`last_name` getrennt und `name = "<first_name> <last_name>"`. `market_value(overall, age)` ist auf echte FC-27-Ratings inkl. abgestufter Veteranen-Faktoren (`32..=34: 0.45`, `35..=37: 0.25`, `>= 38: 0.12`, geklemmt auf `50.000..=250.000.000 €`) kalibriert.
 * IDs: `ClubId`/`PlayerId`/`MatchId` sind fortlaufende `u32`; `Ids` zählt über Ligen und Wettbewerbe weiter.
 * Neue API-Befehle: in `api.rs::dispatch` ergänzen, Argument-Struct mit `#[derive(Deserialize)]`, im Frontend
   `lib/api/index.ts` + `types.ts` spiegeln, Test in `tests/` hinzufügen.
@@ -399,7 +395,8 @@ Alle Typen in `crates/sim-core/src/model.rs` (serde-serialisierbar). Aliase: `Cl
 | Typ | Felder / Bedeutung |
 |---|---|
 | `Position` | 11 deutsche Taktik-Positionen: `TW` (Torwart), `IV` (Innenverteidiger), `LV` (Linker Verteidiger), `RV` (Rechter Verteidiger), `DM` (Defensives Mittelfeld), `OM` (Offensives Mittelfeld), `LM` (Linkes Mittelfeld), `RM` (Rechtes Mittelfeld), `ST` (Stürmer), `LF` (Linker Flügelstürmer), `RF` (Rechter Flügelstürmer). `Position::line()` gruppiert in `PositionGroup` (`Torwart`, `Verteidigung`, `Mittelfeld`, `Sturm`); `label_de()` liefert den deutschen Vollnamen. **v1-Save-Aliase:** Custom-`Deserialize` mappt ältere Spielstände mit `"GK"`/`"DF"`/`"MF"`/`"FW"` (sowie englische Bezeichnungen) verlustfrei auf `TW`/`IV`/`DM`/`ST`. |
-| `Player` | `id`, `name`, `position`, `age`, `birth_date?`, `api_id?` (TheSportsDB-`idPlayer`; generierte Spieler: `None`), `overall` (1–99), `market_value` (€), `stats` (`PlayerStats`, `#[serde(default)]`, nur serialisiert wenn nicht leer), `suspension?` (`Option<SuspensionStatus>`, `#[serde(default)]`), `injury?` (`Option<InjuryStatus>`, `#[serde(default)]`), `league_yellow_cards` (`u16`, `#[serde(default)]`) |
+| `Player` | `id`, `name` (Anzeigename), `first_name` (leer `""` bei Künstlername), `last_name` (Nachname oder `common_name`), `position`, `age`, `birth_date?`, `api_id?` (TheSportsDB-`idPlayer`; generierte Spieler: `None`), `overall` (1–99, FC 27), `market_value` (€), `attributes` (`PlayerAttributes`, positions-spezifisches Serde-Enum mit v1-Fallback beim Laden alter Saves), `stats` (`PlayerStats`, `#[serde(default)]`, nur serialisiert wenn nicht leer), `suspension?` (`Option<SuspensionStatus>`, `#[serde(default)]`), `injury?` (`Option<InjuryStatus>`, `#[serde(default)]`), `league_yellow_cards` (`u16`, `#[serde(default)]`) |
+| `PlayerAttributes` | Intern getaggtes Enum (`kind`: `goalkeeper` \| `defender` \| `midfielder` \| `forward`, alle Werte `u8` in `1..=99`): **TW** 5 Torwartwerte (`diving`, `handling`, `kicking`, `positioning`, `reflexes`); **Verteidigung** 6 Hauptwerte (`pace`, `shooting`, `passing`, `dribbling`, `defending`, `physicality`) + 3 Defensive (`awareness`, `standing_tackle`, `sliding_tackle`); **Mittelfeld** 6 Hauptwerte + 5 Technik (`skill_dribbling`, `curve`, `fk_accuracy`, `long_passing`, `ball_control`); **Angriff** 6 Hauptwerte + 5 Angriff (`crossing`, `finishing`, `heading_accuracy`, `short_passing`, `volleys`). Fließen in `sim.rs` (Teil-Ratings, Torschützen-/Vorlagen-/Zweikampf-/Karten-Gewichte) ein und entwickeln sich in `season.rs` mit `overall` mit. |
 | `SuspensionStatus` / `SuspensionReason` | Aktive Spielsperre: `reason` (`red_card` \| `second_yellow` \| `yellow_accumulation`) und `matches_remaining: u8` |
 | `InjuryStatus` | Aktive Verletzung: `kind` (z. B. „Muskelverletzung“, „Bänderdehnung“, „Knieverletzung“) und `matches_remaining: u8` |
 | `PlayerStats` | Akkumulierte Saisonstatistiken je Spieler: `appearances`, `goals`, `assists`, `yellow_cards`, `red_cards`, `duels_won`, `duels_total` |
@@ -434,7 +431,7 @@ Wichtige Zusammenhänge:
 `match_report {match_id}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `season_summary` · `advance_season` · `season_history` · `market_search {…MarketFilter}` ·
 `transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}` ·
 `export_save_json {name?, saved_at?}` · `import_save_json {json}` · `save_meta` ·
-`editor_list_clubs {query?, league?}` · `editor_get_club {club_name}` · `editor_add_player {club_name, name, position, birth_date, strength, market_value}` ·
+`editor_list_clubs {query?, league?}` · `editor_get_club {club_name}` · `editor_add_player {club_name, first_name?, last_name?, name?, position, birth_date, strength, market_value, attributes}` ·
 `editor_remove_player {club_name, player_key}` · `editor_reset_club {club_name}` · `editor_reset_all` ·
 `export_custom_db` · `import_custom_db {json}`.
 `overview` enthält u. a. `current_matchday`, `max_matchday`, `season_over`, `season_finished`, `season_year`, `season_label`, `next_season_label`, `season_history_count`, `selection`, `current_step`, `calendar`,

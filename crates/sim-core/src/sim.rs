@@ -44,12 +44,221 @@ const CHANCE_SLOPE: f64 = 0.018;
 const BASE_CONVERSION: f64 = 0.125;
 const CONVERSION_SLOPE: f64 = 0.012;
 
+fn gk_effective_rating(p: &Player) -> f64 {
+    let ovr = p.overall as f64;
+    match p.attributes {
+        PlayerAttributes::Goalkeeper {
+            diving,
+            handling,
+            kicking,
+            positioning,
+            reflexes,
+        } => {
+            let detail = 0.22 * diving as f64
+                + 0.18 * handling as f64
+                + 0.12 * kicking as f64
+                + 0.24 * positioning as f64
+                + 0.24 * reflexes as f64;
+            0.55 * ovr + 0.45 * detail
+        }
+        _ => ovr,
+    }
+}
+
+fn def_effective_rating(p: &Player) -> f64 {
+    let ovr = p.overall as f64;
+    match p.attributes {
+        PlayerAttributes::Defender {
+            main,
+            awareness,
+            standing_tackle,
+            sliding_tackle,
+        } => {
+            let detail = 0.28 * main.defending as f64
+                + 0.18 * main.physicality as f64
+                + 0.22 * awareness as f64
+                + 0.18 * standing_tackle as f64
+                + 0.14 * sliding_tackle as f64;
+            0.60 * ovr + 0.40 * detail
+        }
+        _ => ovr,
+    }
+}
+
+fn mid_effective_rating(p: &Player) -> f64 {
+    let ovr = p.overall as f64;
+    match p.attributes {
+        PlayerAttributes::Midfielder {
+            main,
+            skill_dribbling,
+            curve,
+            fk_accuracy,
+            long_passing,
+            ball_control,
+        } => {
+            let detail = 0.24 * main.passing as f64
+                + 0.18 * main.dribbling as f64
+                + 0.16 * skill_dribbling as f64
+                + 0.16 * long_passing as f64
+                + 0.16 * ball_control as f64
+                + 0.06 * curve as f64
+                + 0.04 * fk_accuracy as f64;
+            0.60 * ovr + 0.40 * detail
+        }
+        _ => ovr,
+    }
+}
+
+fn att_effective_rating(p: &Player) -> f64 {
+    let ovr = p.overall as f64;
+    match p.attributes {
+        PlayerAttributes::Forward {
+            main,
+            crossing,
+            finishing,
+            heading_accuracy,
+            volleys,
+            ..
+        } => {
+            let detail = 0.24 * main.shooting as f64
+                + 0.14 * main.pace as f64
+                + 0.26 * finishing as f64
+                + 0.12 * heading_accuracy as f64
+                + 0.12 * volleys as f64
+                + 0.12 * crossing as f64;
+            0.60 * ovr + 0.40 * detail
+        }
+        _ => ovr,
+    }
+}
+
+fn effective_rating_for_group(p: &Player, group: PositionGroup) -> f64 {
+    match group {
+        PositionGroup::Torwart => gk_effective_rating(p),
+        PositionGroup::Verteidigung => def_effective_rating(p),
+        PositionGroup::Mittelfeld => mid_effective_rating(p),
+        PositionGroup::Sturm => att_effective_rating(p),
+    }
+}
+
+fn goal_attr_factor(p: &Player) -> f64 {
+    let base = (p.overall as f64).max(30.0);
+    let score = match p.attributes {
+        PlayerAttributes::Forward {
+            main,
+            finishing,
+            heading_accuracy,
+            volleys,
+            ..
+        } => {
+            0.35 * finishing as f64
+                + 0.30 * main.shooting as f64
+                + 0.15 * main.pace as f64
+                + 0.10 * heading_accuracy as f64
+                + 0.10 * volleys as f64
+        }
+        PlayerAttributes::Midfielder {
+            main,
+            fk_accuracy,
+            curve,
+            ..
+        } => 0.65 * main.shooting as f64 + 0.20 * curve as f64 + 0.15 * fk_accuracy as f64,
+        PlayerAttributes::Defender { main, .. } => {
+            0.6 * main.shooting as f64 + 0.4 * main.physicality as f64
+        }
+        PlayerAttributes::Goalkeeper { .. } => base,
+    };
+    (score / base).clamp(0.75, 1.35)
+}
+
+fn assist_attr_factor(p: &Player) -> f64 {
+    let base = (p.overall as f64).max(30.0);
+    let score = match p.attributes {
+        PlayerAttributes::Midfielder {
+            main,
+            skill_dribbling,
+            curve,
+            long_passing,
+            ball_control,
+            ..
+        } => {
+            0.30 * main.passing as f64
+                + 0.22 * long_passing as f64
+                + 0.20 * ball_control as f64
+                + 0.15 * skill_dribbling as f64
+                + 0.13 * curve as f64
+        }
+        PlayerAttributes::Forward {
+            main,
+            crossing,
+            short_passing,
+            ..
+        } => 0.40 * main.passing as f64 + 0.35 * crossing as f64 + 0.25 * short_passing as f64,
+        PlayerAttributes::Defender { main, .. } => {
+            0.70 * main.passing as f64 + 0.30 * main.pace as f64
+        }
+        PlayerAttributes::Goalkeeper { kicking, .. } => kicking as f64,
+    };
+    (score / base).clamp(0.75, 1.35)
+}
+
+fn card_attr_factor(p: &Player) -> f64 {
+    match p.attributes {
+        PlayerAttributes::Defender {
+            main,
+            awareness,
+            standing_tackle,
+            sliding_tackle,
+        } => {
+            // Hohes Defensivbewusstsein & faire Zweikämpfe senken das Kartenrisiko leicht;
+            // ausgeprägte Grätsche/Physis erhöht es leicht (zentriert um 1.0).
+            let clean = 0.55 * awareness as f64 + 0.45 * standing_tackle as f64;
+            let aggro = 0.55 * sliding_tackle as f64 + 0.45 * main.physicality as f64;
+            (1.0 + (aggro - clean) * 0.006).clamp(0.82, 1.22)
+        }
+        PlayerAttributes::Midfielder { main, .. } => {
+            let delta = (main.physicality as f64 - main.defending as f64) * 0.003;
+            (1.0 + delta).clamp(0.88, 1.15)
+        }
+        _ => 1.0,
+    }
+}
+
+fn duel_attr_factor(p: &Player) -> f64 {
+    let base = (p.overall as f64).max(30.0);
+    let score = match p.attributes {
+        PlayerAttributes::Defender {
+            main,
+            awareness,
+            standing_tackle,
+            ..
+        } => {
+            0.35 * main.physicality as f64
+                + 0.30 * main.defending as f64
+                + 0.20 * standing_tackle as f64
+                + 0.15 * awareness as f64
+        }
+        PlayerAttributes::Midfielder {
+            main, ball_control, ..
+        } => {
+            0.40 * main.physicality as f64
+                + 0.30 * main.defending as f64
+                + 0.30 * ball_control as f64
+        }
+        PlayerAttributes::Forward { main, .. } => {
+            0.55 * main.physicality as f64 + 0.45 * main.dribbling as f64
+        }
+        PlayerAttributes::Goalkeeper { handling, .. } => handling as f64,
+    };
+    (score / base).clamp(0.82, 1.22)
+}
+
 fn top_n_group(club: &Club, group: PositionGroup, n: usize) -> Vec<f64> {
     let mut v: Vec<f64> = club
         .players
         .iter()
         .filter(|p| p.position.line() == group && p.is_available())
-        .map(|p| p.overall as f64)
+        .map(|p| effective_rating_for_group(p, group))
         .collect();
     v.sort_by(|a, b| b.partial_cmp(a).unwrap_or(std::cmp::Ordering::Equal));
     v.truncate(n);
@@ -293,13 +502,16 @@ pub fn select_lineup(club: &Club, rng: &mut Rng) -> Lineup {
     } else if emergency_gk {
         (gk_players[0].overall as f64 * 0.65).max(30.0)
     } else {
-        gk_players[0].overall as f64
+        gk_effective_rating(gk_players[0])
     };
-    let avg_or = |v: &[&Player]| -> f64 {
+    let avg_or = |v: &[&Player], group: PositionGroup| -> f64 {
         let base = if v.is_empty() {
             all_avg * 0.85
         } else {
-            v.iter().map(|p| p.overall as f64).sum::<f64>() / v.len() as f64
+            v.iter()
+                .map(|p| effective_rating_for_group(p, group))
+                .sum::<f64>()
+                / v.len() as f64
         };
         (base * shortfall_factor).max(30.0)
     };
@@ -308,9 +520,9 @@ pub fn select_lineup(club: &Club, rng: &mut Rng) -> Lineup {
         starters,
         ratings: LineupRatings {
             gk: (gk_rating * shortfall_factor).max(30.0),
-            def: avg_or(&def_players),
-            mid: avg_or(&mid_players),
-            att: avg_or(&att_players),
+            def: avg_or(&def_players, PositionGroup::Verteidigung),
+            mid: avg_or(&mid_players, PositionGroup::Mittelfeld),
+            att: avg_or(&att_players, PositionGroup::Sturm),
         },
     }
 }
@@ -424,11 +636,12 @@ fn gen_discipline(
             0,
             |pl| {
                 // Bereits verwarnte Spieler agieren vorsichtiger -> realistische Gelb-Rot-Quote
-                if yellow_counts.get(&pl.id).copied().unwrap_or(0) >= 1 {
+                let caution = if yellow_counts.get(&pl.id).copied().unwrap_or(0) >= 1 {
                     0.22
                 } else {
                     1.0
-                }
+                };
+                caution * card_attr_factor(pl)
             },
             rng,
         ) else {
@@ -464,7 +677,10 @@ fn gen_discipline(
             .filter(|p| latest_yellow.get(&p.id).copied().unwrap_or(0) < 88)
             .collect();
         if !cands.is_empty() {
-            let weights: Vec<f64> = cands.iter().map(|p| card_pos_weight(p.position)).collect();
+            let weights: Vec<f64> = cands
+                .iter()
+                .map(|p| card_pos_weight(p.position) * card_attr_factor(p))
+                .collect();
             if let Some(idx) = rng.weighted_index(&weights) {
                 let p = cands[idx];
                 let min_start = latest_yellow
@@ -690,7 +906,7 @@ fn gen_goals(
             minute,
             goal_pos_weight,
             2,
-            |_| 1.0,
+            goal_attr_factor,
             rng,
         ) else {
             continue;
@@ -705,7 +921,7 @@ fn gen_goals(
                 minute,
                 assist_pos_weight,
                 2,
-                |_| 1.0,
+                assist_attr_factor,
                 rng,
             )
             .map(|p| p.id)
@@ -756,7 +972,7 @@ fn distribute_duels(
                 .get(&p.id)
                 .map_or(1.0, |&m| (m.max(5) as f64 / 90.0).min(1.0));
             let noise = (1.0 + rng.standard_normal() * 0.15).clamp(0.6, 1.4);
-            (pos_w * play_frac * noise).max(0.05)
+            (pos_w * duel_attr_factor(p) * play_frac * noise).max(0.05)
         })
         .collect();
     let total_w: f64 = weights.iter().sum();

@@ -2,14 +2,14 @@
 
 Interaktive Fußball-Saison-Simulation (kein klassischer Manager) für **Windows-Desktop (Tauri 2)** und **Browser / offlinefähige iPad-PWA (WebAssembly)**.
 
-* **Startsaison 2026/27:** 8 Ligen (Bundesliga, 2. Bundesliga, Premier League, Championship, LaLiga, LaLiga 2, Serie A, Serie B) + 5 Pokalwettbewerbe (UEFA Champions League, DFB-Pokal, FA Cup, Copa del Rey, Coppa Italia) – insgesamt **180 Klubs** (inkl. **18 CL-Externe**) und **4.958 Spieler** mit realen TheSportsDB-Kadern, Spielplänen und Logos.
-* **11 deutsche Taktik-Positionen:** `TW`, `IV`, `LV`, `RV`, `DM`, `OM`, `LM`, `RM`, `ST`, `LF`, `RF` (gruppiert in Torwart, Verteidigung, Mittelfeld, Sturm).
+* **Startsaison 2026/27 & EA-SPORTS-FC-27-Spielerwerte:** 8 Ligen (Bundesliga, 2. Bundesliga, Premier League, Championship, LaLiga, LaLiga 2, Serie A, Serie B) + 5 Pokalwettbewerbe (UEFA Champions League, DFB-Pokal, FA Cup, Copa del Rey, Coppa Italia) – insgesamt **180 Klubs** (inkl. **18 CL-Externe**) und **4.958 Spieler** mit realen TheSportsDB-Kadern, Spielplänen, Logos und **EA-SPORTS-FC-27-Detailattributen** (4.320 / 4.958 = **87,13 %** direkt gematcht, 638 deterministischer Fallback, 922 Künstlernamen).
+* **11 deutsche Taktik-Positionen & Detailattribute:** `TW`, `IV`, `LV`, `RV`, `DM`, `OM`, `LM`, `RM`, `ST`, `LF`, `RF` (gruppiert in Torwart, Verteidigung, Mittelfeld, Sturm) mit positions-spezifischen Detailwerten (TW: 5 Torwartwerte; Verteidigung: 6 Hauptwerte + 3 Defensive; Mittelfeld: 6 Hauptwerte + 5 Technik; Sturm: 6 Hauptwerte + 5 Angriff), anklickbar im Kader-Modal, Transfermarkt und Datenbank-Editor.
 * **Live-Ticker & stärkebasierte Simulation:** Pro Spieltag/Pokalschritt einzelne Spiele auswählen und per Live-Ticker eintragen (Tore mit Minute/Schütze/Vorlage, Elfmeter, Eigentore, Gelbe/Rote Karten, Wechsel, Verletzungen) – alle übrigen Spiele werden stärkebasiert anhand verfügbarer Startelf-Ratings, Heimvorteil, Tagesform, Chancenverwertung, Zweikämpfen und Disziplin simuliert, inkl. detailliertem **Spielbericht**.
 * **Sperren & Verletzungen:** Glatte Rote (2–3 Spiele), Gelb-Rot (1 Spiel), 5./10./15. Liga-Gelbe (1 Spiel) und Verletzungen aus Simulation oder Live-Ticker sperren Spieler automatisch aus der Startelf und bauen sich je Vereinsspiel wieder ab.
 * **Transfermarkt:** Ligaübergreifende Transfers inkl. aller 18 CL-Externen mit Positions-/Positionsgruppen-Filter, Marktwerten, Budgets und Transferhistorie.
 * **Statistik-Center & Saison-Chronik:** Wettbewerbsfilter, KPIs, Top-Scorer, Tore, Vorlagen, Zweikämpfe (mit dynamischer Mindestschwelle), Fairplay/Karten, Team-Statistiken sowie archivierte Meister, Pokalsieger und Auf-/Absteiger.
 * **Saisonwechsel & Auf-/Abstieg:** Nahtloser Übergang in Folgesaisons mit direktem Auf-/Abstieg (DE 2, EN/ES/IT 3), Prämien, Spieler-Alterung (+1 Jahr), Stärke-Entwicklung, Karriereenden & Nachwuchs, Berger-Spielplänen und dynamischer CL-Qualifikation.
-* **Persistenz & Datenbank-Editor:** Automatisches Speichern (Auto-Save), benannte Spielstand-Slots und portabler `.json`-Export/-Import (Tauri-Dateisystem bzw. Browser-IndexedDB) sowie ein dauerhafter **Datenbank-Editor** (Spieler hinzufügen/entfernen, Validierung, Reset) für alle 180 Klubs.
+* **Persistenz & Datenbank-Editor:** Automatisches Speichern (Auto-Save), benannte Spielstand-Slots und portabler `.json`-Export/-Import (Tauri-Dateisystem bzw. Browser-IndexedDB) sowie ein dauerhafter **Datenbank-Editor** (Vorname optional bei Künstlername, Nachname/Künstlername, positionsabhängige Detailwerte 1–99 inkl. „Werte aus Stärke vorschlagen“, Validierung, Reset) für alle 180 Klubs.
 * **Design-System:** NVIDIA Dark-First UI (`#000000`/`#1a1a1a`, Akzent `#76b900`, touch-first ≥ 44 px), dokumentiert in [DESIGN.md](DESIGN.md).
 
 > Ausführliche Entwickler-Dokumentation (Setup, Repo-Struktur, Workflows, Datenmodell, API-Referenz, Persistenz, Hinweise für KI-Agenten, Roadmap): **[DEVELOPMENT.md](DEVELOPMENT.md)** · UI-Designsystem: **[DESIGN.md](DESIGN.md)**.
@@ -44,7 +44,7 @@ Das Frontend spricht ausschließlich `api.*` (`frontend/src/lib/api`). Welcher T
 Voraussetzungen: Rust (stable), Node ≥ 20; für Tauri unter Windows WebView2 + MSVC Build Tools.
 
 ```powershell
-cargo test --workspace                 # alle 53 Workspace-Tests (50 in sim-core, 3 in src-tauri)
+cargo test --workspace                 # alle 56 Workspace-Tests (53 in sim-core, 3 in src-tauri)
 npm run setup                          # Frontend-Abhängigkeiten (npm --prefix frontend install)
 npm --prefix frontend run check        # Svelte-/TypeScript-Prüfung (0 Fehler)
 
@@ -104,7 +104,7 @@ Mit `-Build` wird der WASM- und Web-Build vorher frisch erzeugt. Falls `cloudfla
 ## Datenbasis (Saison 2026/27) & eigene Ligen
 
 * **Verifizierte Ligen & Spielpläne (2026/27):** Alle 8 Ligen (BL 34, 2. BL 34, PL 38, Championship 46, LaLiga 38, LaLiga 2 42, Serie A 38, Serie B 38 Spieltage) sowie 5 Pokale/CL (18 externe CL-Klubs) basieren auf TheSportsDB v2 (`crates/sim-core/data/{leagues,schedules,squads,competitions}/`, per `build.rs` eingebettet).
-* **Kader (4.958 Spieler über 180 Klubs):** BL 487, 2. BL 493, PL 552, Championship 657, LaLiga 521, LaLiga 2 557, Serie A 550, Serie B 623, Europa/CL-Externe 518. Alter relativ zum Stichtag `01.08.2026`; Stärken und Marktwerte werden deterministisch aus FNV-1a(Name|Verein), Vereinsstärke und Alter berechnet (stabil über Neustarts). Vereine mit nur 1 realem Torwart erhalten beim Laden automatisch einen zweiten generierten Torwart.
+* **Kader (4.958 Spieler über 180 Klubs):** BL 487, 2. BL 493, PL 552, Championship 657, LaLiga 521, LaLiga 2 557, Serie A 550, Serie B 623, Europa/CL-Externe 518. Alter relativ zum Stichtag `01.08.2026`. **4.320 Spieler (87,13 %)** tragen echte **EA-SPORTS-FC-27-Gesamtstärken & positions-spezifische Detailattribute** (`PlayerAttributes`), die übrigen **638 Spieler (12,87 %)** erhalten deterministisch abgeleitete Werte (FNV-1a-Fallback); **922 Spieler** mit Künstlername (`common_name`) sind mit `first_name = ""`, `last_name = common_name` abgelegt. Vereine mit nur 1 realem Torwart erhalten beim Laden automatisch einen zweiten generierten Torwart.
 * **Neue Liga hinzufügen:** Eine neue JSON-Datei `crates/sim-core/data/leagues/NN_name.json` (plus optional `data/schedules/<liga-id>.json` und `data/squads/NN_name.json`) genügt – `build.rs` bettet sie automatisch ein. Details und Formatbeispiele siehe [DEVELOPMENT.md](DEVELOPMENT.md#42-neue-liga-hinzufügen-reine-daten-kein-code).
 
 ## Offene Punkte

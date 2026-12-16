@@ -1,5 +1,6 @@
 <script lang="ts">
   import Logo from "../lib/Logo.svelte";
+  import PlayerAttributesPanel from "../lib/PlayerAttributesPanel.svelte";
   import { api, type MarketEntry, type Overview, type PositionFilter, type TransferRecord } from "../lib/api";
   import { injuryShortText, suspensionShortText } from "../lib/availability";
   import { eur } from "../lib/format";
@@ -16,8 +17,13 @@
   let results = $state<MarketEntry[]>([]);
   let history = $state<TransferRecord[]>([]);
   let buyer = $state<Record<number, number>>({});
+  let expandedPlayerId = $state<number | null>(null);
   let message = $state("");
   let error = $state("");
+
+  function togglePlayer(id: number) {
+    expandedPlayerId = expandedPlayerId === id ? null : id;
+  }
 
   async function search() {
     try {
@@ -107,7 +113,8 @@
           {#each results as p (p.id)}
             {@const susp = suspensionShortText(p)}
             {@const inj = injuryShortText(p)}
-            <tr>
+            {@const expanded = expandedPlayerId === p.id}
+            <tr class={expanded ? "bg-nv-primary/10" : ""}>
               <td>
                 <span
                   class="nv-badge {positionBadgeClass(p.position)}"
@@ -117,7 +124,20 @@
               </td>
               <td>
                 <div class="flex flex-wrap items-center gap-1.5 whitespace-normal">
-                  <span class="font-bold text-nv-on-dark">{p.name}</span>
+                  <button
+                    type="button"
+                    class="touch -my-1.5 inline-flex items-center gap-1.5 py-1.5 text-left font-bold text-nv-on-dark hover:text-nv-primary"
+                    aria-expanded={expanded}
+                    onclick={() => togglePlayer(p.id)}>
+                    <svg
+                      viewBox="0 0 12 12"
+                      class="size-3 shrink-0 text-nv-primary transition-transform {expanded ? 'rotate-90' : ''}"
+                      fill="currentColor"
+                      aria-hidden="true">
+                      <path d="M3 2l6 4-6 4V2z" />
+                    </svg>
+                    <span>{p.name}</span>
+                  </button>
                   {#if susp}
                     <span class="nv-badge border border-nv-error bg-nv-error/20 text-[11px] text-nv-on-dark">{susp}</span>
                   {/if}
@@ -149,6 +169,19 @@
                 </div>
               </td>
             </tr>
+            {#if expanded}
+              <tr class="bg-black/40">
+                <td colspan="7" class="p-3 whitespace-normal">
+                  <PlayerAttributesPanel
+                    name={p.name}
+                    firstName={p.first_name}
+                    lastName={p.last_name}
+                    position={p.position}
+                    overall={p.overall}
+                    attributes={p.attributes} />
+                </td>
+              </tr>
+            {/if}
           {:else}
             <tr><td colspan="7" class="py-4 text-sm text-nv-ash">Keine Spieler für diesen Filter gefunden.</td></tr>
           {/each}

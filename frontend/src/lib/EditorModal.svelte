@@ -11,6 +11,12 @@
   } from "./api";
   import { eur } from "./format";
   import Logo from "./Logo.svelte";
+  import PlayerAttributesPanel from "./PlayerAttributesPanel.svelte";
+  import {
+    attributeKindForPosition,
+    attributeSectionsForPosition,
+    suggestAttributesFromStrength,
+  } from "./attributes";
   import { ALL_POSITIONS, POSITION_GROUPS, positionBadgeClass, positionGroupOf, positionLabel } from "./positions";
   import { customDbStorage } from "./storage";
 
@@ -39,13 +45,26 @@
 
   // Formular: Neuen Spieler hinzufügen
   let formOpen = $state(true);
-  let inputName = $state("");
+  let inputFirstName = $state("");
+  let inputLastName = $state("");
   let inputPosition = $state<"" | Position>("");
   let inputBirthDate = $state("");
   let inputStrength = $state<string | number | null>("");
   let inputMarketValueM = $state<string | number | null>("");
-  let fieldErrors = $state<Partial<Record<"name" | "position" | "birth_date" | "strength" | "market_value", string>>>({});
+  let inputAttrs = $state<Record<string, string | number | null>>({});
+  let attrErrors = $state<Record<string, string>>({});
+  let fieldErrors = $state<Partial<Record<"first_name" | "last_name" | "position" | "birth_date" | "strength" | "market_value" | "attributes", string>>>({});
   let formErrorSummary = $state("");
+
+  // Aufklappbare Detailwerte in der Editor-Kaderliste
+  let expandedPlayerKey = $state<string | null>(null);
+
+  const activeAttrSections = $derived(inputPosition ? attributeSectionsForPosition(inputPosition) : []);
+  const composedDisplayName = $derived.by(() => {
+    const f = inputFirstName.trim();
+    const l = inputLastName.trim();
+    return f ? `${f} ${l}`.trim() : l;
+  });
 
   // Inline-Bestätigungen
   let confirmRemoveKey = $state<string | null>(null);
@@ -100,6 +119,7 @@
     selectedClubName = clubName;
     confirmRemoveKey = null;
     confirmResetClub = false;
+    expandedPlayerKey = null;
     bannerError = "";
     loadingClub = true;
     try {
@@ -154,30 +174,96 @@
     const age = calcAgeAtSeasonStart(inputBirthDate) ?? 24;
     const base = 50_000 * Math.pow(1.17, Math.round(strVal) - 40);
     const ageFactor =
-      age <= 21 ? 1.3 : age <= 25 ? 1.1 : age <= 28 ? 1.0 : age <= 31 ? 0.75 : 0.45;
-    const eurVal = Math.max(100_000, Math.min(500_000_000, Math.round((base * ageFactor) / 100_000) * 100_000));
+      age <= 21
+        ? 1.3
+        : age <= 25
+          ? 1.1
+          : age <= 28
+            ? 1.0
+            : age <= 31
+              ? 0.75
+              : age <= 34
+                ? 0.45
+                : age <= 37
+                  ? 0.25
+                  : 0.12;
+    const eurVal = Math.max(100_000, Math.min(250_000_000, Math.round((base * ageFactor) / 100_000) * 100_000));
     inputMarketValueM = (eurVal / 1_000_000).toFixed(1);
     const next = { ...fieldErrors };
     delete next.market_value;
     fieldErrors = next;
   }
 
+  function suggestAttributes() {
+    if (!inputPosition) {
+      fieldErrors = {
+        ...fieldErrors,
+        position: "Für den Vorschlag zuerst eine Position auswählen.",
+      };
+      return;
+    }
+    const strVal = Number(inputStrength);
+    if (!Number.isFinite(strVal) || strVal < 35 || strVal > 99) {
+      fieldErrors = {
+        ...fieldErrors,
+        strength: "Für den Vorschlag zuerst eine gültige Stärke (35–99) eingeben.",
+      };
+      return;
+    }
+    const suggested = suggestAttributesFromStrength(inputPosition, strVal) as unknown as Record<string, unknown>;
+    const nextAttrs: Record<string, string | number | null> = {};
+    for (const sec of attributeSectionsForPosition(inputPosition)) {
+      for (const f of sec.fields) {
+        const v = suggested[f.key];
+        nextAttrs[f.key] = typeof v === "number" ? v : "";
+      }
+    }
+    inputAttrs = nextAttrs;
+    attrErrors = {};
+    clearFieldError("attributes");
+  }
+
+  function handlePositionChange() {
+    clearFieldError("position");
+    attrErrors = {};
+    clearFieldError("attributes");
+    if (!inputPosition) {
+      inputAttrs = {};
+      return;
+    }
+    // Behalte vorhandene kompatible Werte (z. B. die 6 Hauptwerte beim Wechsel zwischen Feldpositionen)
+    const next: Record<string, string | number | null> = {};
+    for (const sec of attributeSectionsForPosition(inputPosition)) {
+      for (const f of sec.fields) {
+        next[f.key] = inputAttrs[f.key] ?? "";
+      }
+    }
+    inputAttrs = next;
+  }
+
   function validateForm(): {
     name: string;
+    first_name: string;
+    last_name: string;
     position: Position;
     birth_date: string;
     strength: number;
     market_value: number;
+    attributes: Record<string, unknown>;
   } | null {
-    const errs: Partial<Record<"name" | "position" | "birth_date" | "strength" | "market_value", string>> = {};
+    const errs: Partial<Record<"first_name" | "last_name" | "position" | "birth_date" | "strength" | "market_value" | "attributes", string>> = {};
+    const nextAttrErrors: Record<string, string> = {};
 
-    const trimmedName = inputName.trim();
-    if (!trimmedName) {
-      errs.name = "Bitte einen Spielernamen eingeben.";
-    } else if (trimmedName.length < 2) {
-      errs.name = "Der Spielername muss mindestens 2 Zeichen lang sein.";
-    } else if (trimmedName.length > 80) {
-      errs.name = "Der Spielername darf höchstens 80 Zeichen lang sein.";
+    const trimmedFirst = inputFirstName.trim();
+    const trimmedLast = inputLastName.trim();
+    const displayName = trimmedFirst ? `${trimmedFirst} ${trimmedLast}`.trim() : trimmedLast;
+
+    if (!trimmedLast) {
+      errs.last_name = "Bitte einen Nachnamen oder Künstlernamen eingeben.";
+    } else if (displayName.length < 2) {
+      errs.last_name = "Der Spielername muss mindestens 2 Zeichen lang sein.";
+    } else if (displayName.length > 80) {
+      errs.last_name = "Der Spielername darf höchstens 80 Zeichen lang sein.";
     }
 
     if (!inputPosition || !ALL_POSITIONS.includes(inputPosition)) {
@@ -212,43 +298,77 @@
       errs.market_value = "Marktwert muss zwischen 0,1 Mio. € und 500 Mio. € liegen.";
     }
 
-    if (!errs.name && !errs.birth_date && clubDetail) {
-      const lower = trimmedName.toLowerCase();
+    const parsedAttrs: Record<string, unknown> = {};
+    if (inputPosition && ALL_POSITIONS.includes(inputPosition)) {
+      parsedAttrs.kind = attributeKindForPosition(inputPosition);
+      for (const sec of attributeSectionsForPosition(inputPosition)) {
+        for (const f of sec.fields) {
+          const raw = String(inputAttrs[f.key] ?? "").trim();
+          const num = Number(raw);
+          if (!raw || !Number.isInteger(num) || num < 1 || num > 99) {
+            nextAttrErrors[f.key] = "1–99";
+          } else {
+            parsedAttrs[f.key] = num;
+          }
+        }
+      }
+      const missingCount = Object.keys(nextAttrErrors).length;
+      if (missingCount > 0) {
+        errs.attributes = `${missingCount} Detailwert${missingCount === 1 ? "" : "e"} fehlt oder liegt außerhalb 1–99 (Tipp: „Werte aus Stärke vorschlagen“).`;
+      }
+    }
+
+    if (!errs.last_name && !errs.birth_date && clubDetail) {
+      const lower = displayName.toLowerCase();
       const dup = clubDetail.players.some(
         (p) => p.name.trim().toLowerCase() === lower && (p.birth_date ?? "").trim() === trimmedDate,
       );
       if (dup) {
-        errs.name = `„${trimmedName}“ (${trimmedDate}) existiert in diesem Verein bereits.`;
+        errs.last_name = `„${displayName}“ (${trimmedDate}) existiert in diesem Verein bereits.`;
       }
     }
 
     fieldErrors = errs;
+    attrErrors = nextAttrErrors;
     const count = Object.keys(errs).length;
     if (count > 0) {
       formErrorSummary =
         count === 1
           ? "Bitte das markierte Pflichtfeld korrigieren."
-          : `Bitte alle ${count} markierten Pflichtfelder vollständig und gültig ausfüllen.`;
+          : `Bitte alle ${count} markierten Pflichtbereiche vollständig und gültig ausfüllen.`;
       return null;
     }
 
     formErrorSummary = "";
     return {
-      name: trimmedName,
+      name: displayName,
+      first_name: trimmedFirst,
+      last_name: trimmedLast,
       position: inputPosition as Position,
       birth_date: trimmedDate,
       strength: strNum,
       market_value: Math.round(mvNum * 1_000_000),
+      attributes: parsedAttrs,
     };
   }
 
-  function clearFieldError(field: "name" | "position" | "birth_date" | "strength" | "market_value") {
+  function clearFieldError(field: "first_name" | "last_name" | "position" | "birth_date" | "strength" | "market_value" | "attributes") {
     if (!fieldErrors[field]) return;
     const next = { ...fieldErrors };
     delete next[field];
     fieldErrors = next;
     if (Object.keys(next).length === 0) {
       formErrorSummary = "";
+    }
+  }
+
+  function clearAttrError(key: string) {
+    if (!attrErrors[key]) return;
+    const next = { ...attrErrors };
+    delete next[key];
+    attrErrors = next;
+    if (Object.keys(next).length === 0) {
+      clearFieldError("attributes");
     }
   }
 
@@ -268,11 +388,14 @@
       clubDetail = updated;
       updateClubSummaryFromDetail(updated);
       onmutated?.();
-      inputName = "";
+      inputFirstName = "";
+      inputLastName = "";
       inputPosition = "";
       inputBirthDate = "";
       inputStrength = "";
       inputMarketValueM = "";
+      inputAttrs = {};
+      attrErrors = {};
       fieldErrors = {};
       formErrorSummary = "";
       const syncHint =
@@ -594,23 +717,46 @@
                     {/if}
 
                     <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                      <!-- Name -->
-                      <div class="space-y-1 sm:col-span-2">
-                        <label for="editor-player-name" class="block text-xs font-bold uppercase tracking-wider text-nv-ash">
-                          Name <span class="text-nv-primary">*</span>
+                      <!-- Vorname (optional bei Künstlername) -->
+                      <div class="space-y-1">
+                        <label for="editor-player-firstname" class="block text-xs font-bold uppercase tracking-wider text-nv-ash">
+                          Vorname <span class="font-normal normal-case text-nv-stone">(leer bei Künstlername)</span>
                         </label>
                         <input
-                          id="editor-player-name"
+                          id="editor-player-firstname"
                           type="text"
-                          maxlength="80"
-                          placeholder="z. B. Lukas Weber"
-                          class="nv-field w-full {fieldErrors.name ? 'border-nv-error!' : ''}"
-                          aria-invalid={fieldErrors.name ? "true" : undefined}
-                          bind:value={inputName}
-                          oninput={() => clearFieldError("name")}
+                          maxlength="40"
+                          placeholder="z. B. Lukas (leer für Rodri / Vini Jr.)"
+                          class="nv-field w-full"
+                          bind:value={inputFirstName}
+                          oninput={() => clearFieldError("last_name")}
                           disabled={busy} />
-                        {#if fieldErrors.name}
-                          <p class="text-xs font-bold text-[#ff8a8a]">{fieldErrors.name}</p>
+                      </div>
+
+                      <!-- Nachname / Künstlername -->
+                      <div class="space-y-1">
+                        <label for="editor-player-lastname" class="block text-xs font-bold uppercase tracking-wider text-nv-ash">
+                          Nachname / Künstlername <span class="text-nv-primary">*</span>
+                        </label>
+                        <input
+                          id="editor-player-lastname"
+                          type="text"
+                          maxlength="60"
+                          placeholder="z. B. Weber oder Pedri"
+                          class="nv-field w-full {fieldErrors.last_name ? 'border-nv-error!' : ''}"
+                          aria-invalid={fieldErrors.last_name ? "true" : undefined}
+                          bind:value={inputLastName}
+                          oninput={() => clearFieldError("last_name")}
+                          disabled={busy} />
+                        {#if fieldErrors.last_name}
+                          <p class="text-xs font-bold text-[#ff8a8a]">{fieldErrors.last_name}</p>
+                        {:else if composedDisplayName}
+                          <p class="text-[11px] text-nv-ash">
+                            Anzeigename: <strong class="text-nv-on-dark">{composedDisplayName}</strong>
+                            {#if !inputFirstName.trim()}
+                              <span class="ml-1 text-nv-primary">(Künstlername)</span>
+                            {/if}
+                          </p>
                         {/if}
                       </div>
 
@@ -624,7 +770,7 @@
                           class="nv-field w-full {fieldErrors.position ? 'border-nv-error!' : ''}"
                           aria-invalid={fieldErrors.position ? "true" : undefined}
                           bind:value={inputPosition}
-                          onchange={() => clearFieldError("position")}
+                          onchange={handlePositionChange}
                           disabled={busy}>
                           <option value="">Position wählen …</option>
                           {#each ALL_POSITIONS as pos (pos)}
@@ -709,6 +855,70 @@
                       </div>
                     </div>
 
+                    <!-- Positionsabhängige Detailwerte (FC 27) -->
+                    <div class="space-y-3 rounded-[2px] border border-white/12 bg-[#111111] p-3.5">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h5 class="text-xs font-bold uppercase tracking-wider text-nv-on-dark">
+                            Detailattribute (1–99) <span class="text-nv-primary">*</span>
+                          </h5>
+                          <p class="text-[11px] text-nv-ash">
+                            {#if inputPosition}
+                              Positionsgruppe: {positionLabel(inputPosition)} ({inputPosition})
+                            {:else}
+                              Bitte zuerst eine Position wählen, um die passenden Detailwerte anzuzeigen.
+                            {/if}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          class="nv-btn-outline min-h-11 px-3 py-1.5 text-xs"
+                          onclick={suggestAttributes}
+                          disabled={busy || !inputPosition}>
+                          Werte aus Stärke vorschlagen
+                        </button>
+                      </div>
+
+                      {#if fieldErrors.attributes}
+                        <p class="text-xs font-bold text-[#ff8a8a]">{fieldErrors.attributes}</p>
+                      {/if}
+
+                      {#if inputPosition}
+                        <div class="space-y-3">
+                          {#each activeAttrSections as sec (sec.title)}
+                            <div class="space-y-2">
+                              <div class="text-[11px] font-bold uppercase tracking-wider text-nv-ash">
+                                {sec.title}
+                              </div>
+                              <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                                {#each sec.fields as f (f.key)}
+                                  <div class="space-y-1">
+                                    <label
+                                      for="editor-attr-{f.key}"
+                                      class="block truncate text-[11px] font-bold text-nv-on-dark-mute">
+                                      {f.label}
+                                    </label>
+                                    <input
+                                      id="editor-attr-{f.key}"
+                                      type="number"
+                                      min="1"
+                                      max="99"
+                                      step="1"
+                                      placeholder="1–99"
+                                      class="nv-field nv-num w-full py-1.5 text-sm {attrErrors[f.key] ? 'border-nv-error!' : ''}"
+                                      aria-invalid={attrErrors[f.key] ? "true" : undefined}
+                                      bind:value={inputAttrs[f.key]}
+                                      oninput={() => clearAttrError(f.key)}
+                                      disabled={busy} />
+                                  </div>
+                                {/each}
+                              </div>
+                            </div>
+                          {/each}
+                        </div>
+                      {/if}
+                    </div>
+
                     <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3">
                       <span class="text-xs text-nv-ash">Alle mit <span class="text-nv-primary">*</span> markierten Felder sind Pflicht.</span>
                       <button type="submit" class="nv-btn-primary px-6" disabled={busy}>
@@ -743,10 +953,24 @@
                         </thead>
                         <tbody>
                           {#each list as p (p.player_key)}
-                            <tr>
+                            {@const expanded = expandedPlayerKey === p.player_key}
+                            <tr class={expanded ? "bg-nv-primary/10" : ""}>
                               <td>
                                 <div class="flex items-center gap-2 whitespace-normal">
-                                  <span class="font-bold text-nv-on-dark">{p.name}</span>
+                                  <button
+                                    type="button"
+                                    class="touch -my-1.5 inline-flex items-center gap-1.5 py-1.5 text-left font-bold text-nv-on-dark hover:text-nv-primary"
+                                    aria-expanded={expanded}
+                                    onclick={() => (expandedPlayerKey = expanded ? null : p.player_key)}>
+                                    <svg
+                                      viewBox="0 0 12 12"
+                                      class="size-3 shrink-0 text-nv-primary transition-transform {expanded ? 'rotate-90' : ''}"
+                                      fill="currentColor"
+                                      aria-hidden="true">
+                                      <path d="M3 2l6 4-6 4V2z" />
+                                    </svg>
+                                    <span>{p.name}</span>
+                                  </button>
                                   {#if p.is_custom}
                                     <span class="nv-badge bg-nv-primary text-[10px] text-nv-on-primary">NEU</span>
                                   {/if}
@@ -795,6 +1019,19 @@
                                 {/if}
                               </td>
                             </tr>
+                            {#if expanded}
+                              <tr class="bg-black/40">
+                                <td colspan="7" class="p-3 whitespace-normal">
+                                  <PlayerAttributesPanel
+                                    name={p.name}
+                                    firstName={p.first_name}
+                                    lastName={p.last_name}
+                                    position={p.position}
+                                    overall={p.strength}
+                                    attributes={p.attributes} />
+                                </td>
+                              </tr>
+                            {/if}
                           {:else}
                             <tr><td colspan="7" class="text-nv-ash">Keine Spieler</td></tr>
                           {/each}

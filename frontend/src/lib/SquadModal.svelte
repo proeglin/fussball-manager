@@ -1,6 +1,7 @@
 <script lang="ts">
   import { eur } from "./format";
   import Logo from "./Logo.svelte";
+  import PlayerAttributesPanel from "./PlayerAttributesPanel.svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { api, type Player, type PositionGroupFilter, type Squad } from "./api";
   import { POSITION_GROUPS, positionBadgeClass, positionGroupOf, positionLabel } from "./positions";
@@ -17,10 +18,16 @@
 
   let squad = $state<Squad | null>(null);
   let error = $state("");
+  let expandedPlayerId = $state<number | null>(null);
+
+  function togglePlayer(id: number) {
+    expandedPlayerId = expandedPlayerId === id ? null : id;
+  }
 
   $effect(() => {
     const id = clubId;
     squad = null;
+    expandedPlayerId = null;
     api.squad(id).then((s) => (squad = s)).catch((e) => (error = String(e)));
   });
 
@@ -119,12 +126,33 @@
                         {@const yc = totalYellowCards(p)}
                         {@const threat = isYellowThreat(p)}
                         {@const out = isUnavailable(p)}
-                        <tr>
+                        {@const expanded = expandedPlayerId === p.id}
+                        <tr
+                          class="cursor-pointer transition-colors {expanded
+                            ? 'bg-nv-primary/10'
+                            : 'hover:bg-white/[0.04]'}"
+                          onclick={() => togglePlayer(p.id)}>
                           <td>
                             <div class="flex flex-col gap-1 whitespace-normal">
-                              <span class="font-bold {out ? 'text-nv-on-dark-mute' : 'text-nv-on-dark'}">{p.name}</span>
+                              <button
+                                type="button"
+                                class="touch -my-1.5 flex w-full items-center gap-2 py-1.5 text-left"
+                                aria-expanded={expanded}
+                                onclick={(e) => {
+                                  e.stopPropagation();
+                                  togglePlayer(p.id);
+                                }}>
+                                <svg
+                                  viewBox="0 0 12 12"
+                                  class="size-3 shrink-0 text-nv-primary transition-transform {expanded ? 'rotate-90' : ''}"
+                                  fill="currentColor"
+                                  aria-hidden="true">
+                                  <path d="M3 2l6 4-6 4V2z" />
+                                </svg>
+                                <span class="font-bold {out ? 'text-nv-on-dark-mute' : 'text-nv-on-dark'}">{p.name}</span>
+                              </button>
                               {#if suspText || injText || yc > 0}
-                                <div class="flex flex-wrap items-center gap-1.5">
+                                <div class="flex flex-wrap items-center gap-1.5 pl-5">
                                   {#if suspText}
                                     <span class="nv-badge border border-nv-error bg-nv-error/20 text-[11px] text-nv-on-dark">
                                       {suspText}
@@ -168,6 +196,19 @@
                           </td>
                           <td class="num font-semibold">{eur(p.market_value)}</td>
                         </tr>
+                        {#if expanded}
+                          <tr class="bg-black/40">
+                            <td colspan="6" class="p-3 whitespace-normal">
+                              <PlayerAttributesPanel
+                                name={p.name}
+                                firstName={p.first_name}
+                                lastName={p.last_name}
+                                position={p.position}
+                                overall={p.overall}
+                                attributes={p.attributes} />
+                            </td>
+                          </tr>
+                        {/if}
                       {:else}
                         <tr><td colspan="6" class="text-nv-ash">Keine Spieler</td></tr>
                       {/each}

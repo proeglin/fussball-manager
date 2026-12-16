@@ -50,8 +50,59 @@ export interface InjuryStatus {
   matches_remaining: number;
 }
 
+export interface OutfieldMainAttributes {
+  pace: number;
+  shooting: number;
+  passing: number;
+  dribbling: number;
+  defending: number;
+  physicality: number;
+}
+
+export type PlayerAttributes =
+  | {
+      kind: "goalkeeper";
+      diving: number;
+      handling: number;
+      kicking: number;
+      positioning: number;
+      reflexes: number;
+    }
+  | ({
+      kind: "defender";
+      awareness: number;
+      standing_tackle: number;
+      sliding_tackle: number;
+    } & OutfieldMainAttributes)
+  | ({
+      kind: "midfielder";
+      skill_dribbling: number;
+      curve: number;
+      fk_accuracy: number;
+      long_passing: number;
+      ball_control: number;
+    } & OutfieldMainAttributes)
+  | ({
+      kind: "forward";
+      crossing: number;
+      finishing: number;
+      heading_accuracy: number;
+      short_passing: number;
+      volleys: number;
+    } & OutfieldMainAttributes);
+
 export interface Player {
-  id: number; name: string; position: Position; age: number; birth_date?: string | null; api_id?: string | null; overall: number; market_value: number;
+  id: number;
+  name: string;
+  first_name?: string;
+  last_name?: string;
+  position: Position;
+  age: number;
+  birth_date?: string | null;
+  api_id?: string | null;
+  overall: number;
+  market_value: number;
+  attributes?: PlayerAttributes;
   stats?: PlayerStats;
   suspension?: SuspensionStatus | null;
   injury?: InjuryStatus | null;
@@ -340,11 +391,14 @@ export interface EditorPlayerView {
   player_key: string;
   is_custom: boolean;
   name: string;
+  first_name: string;
+  last_name: string;
   position: Position;
   birth_date?: string | null;
   age: number;
   strength: number;
   market_value: number;
+  attributes: PlayerAttributes;
   api_id?: string | null;
 }
 
@@ -365,8 +419,11 @@ export interface EditorClubDetail {
 
 export interface NewPlayerInput {
   name?: string | null;
+  first_name?: string | null;
+  last_name?: string | null;
   position?: string | null;
   birth_date?: string | null;
   strength?: number | null;
   market_value?: number | null;
+  attributes?: PlayerAttributes | Record<string, unknown> | null;
 }

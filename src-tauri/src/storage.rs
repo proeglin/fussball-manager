@@ -440,10 +440,26 @@ mod tests {
             "FC Bayern München",
             &sim_core::editor::NewPlayerInput {
                 name: Some("Tauri Testspieler".into()),
+                first_name: None,
+                last_name: None,
                 position: Some("OM".into()),
                 birth_date: Some("2001-03-14".into()),
                 strength: Some(82),
                 market_value: Some(15_000_000),
+                attributes: Some(serde_json::json!({
+                    "kind": "midfielder",
+                    "pace": 80,
+                    "shooting": 78,
+                    "passing": 84,
+                    "dribbling": 85,
+                    "defending": 55,
+                    "physicality": 70,
+                    "skill_dribbling": 85,
+                    "curve": 80,
+                    "fk_accuracy": 76,
+                    "long_passing": 82,
+                    "ball_control": 85
+                })),
             },
         )
         .unwrap();

@@ -3,13 +3,33 @@ use sim_core::api;
 use sim_core::editor::{self, CustomDatabase, NewPlayerInput};
 use sim_core::{GameState, Position, Selection};
 
+fn valid_forward_attrs() -> serde_json::Value {
+    json!({
+        "kind": "forward",
+        "pace": 84,
+        "shooting": 82,
+        "passing": 73,
+        "dribbling": 80,
+        "defending": 40,
+        "physicality": 76,
+        "crossing": 70,
+        "finishing": 85,
+        "heading_accuracy": 79,
+        "short_passing": 75,
+        "volleys": 78
+    })
+}
+
 fn valid_input() -> NewPlayerInput {
     NewPlayerInput {
         name: Some("Lukas Testspieler".into()),
+        first_name: None,
+        last_name: None,
         position: Some("ST".into()),
         birth_date: Some("2004-02-29".into()), // gültiges Schaltjahr-Datum -> 22 Jahre am 01.08.2026
         strength: Some(81),
         market_value: Some(18_500_000),
+        attributes: Some(valid_forward_attrs()),
     }
 }
 
@@ -258,7 +278,21 @@ fn api_dispatch_with_db_applies_overrides_to_new_game_and_live_state() {
             "position": "OM",
             "birth_date": "2002-05-10",
             "strength": 84,
-            "market_value": 25_000_000
+            "market_value": 25_000_000,
+            "attributes": {
+                "kind": "midfielder",
+                "pace": 82,
+                "shooting": 80,
+                "passing": 86,
+                "dribbling": 87,
+                "defending": 58,
+                "physicality": 71,
+                "skill_dribbling": 88,
+                "curve": 83,
+                "fk_accuracy": 79,
+                "long_passing": 84,
+                "ball_control": 87
+            }
         }),
     )
     .unwrap();
@@ -292,4 +326,103 @@ fn api_dispatch_with_db_applies_overrides_to_new_game_and_live_state() {
     // Reset all per API
     api::dispatch_with_db(&mut state, &mut db, "editor_reset_all", json!({})).unwrap();
     assert!(db.is_empty());
+}
+
+#[test]
+fn editor_validates_position_attributes_and_stage_names_and_loads_legacy_overrides() {
+    let mut db = CustomDatabase::default();
+    let club = "FC Bayern München";
+
+    // 1. Fehlende Detailwerte -> abgelehnt
+    let mut missing = valid_input();
+    missing.attributes = None;
+    let err = editor::add_player(&mut db, club, &missing).unwrap_err();
+    assert!(err.contains("Detailwerte"), "err={err}");
+
+    // 2. Falscher Attribut-Typ für Position (TW-Werte für ST) -> abgelehnt
+    let mut wrong_kind = valid_input();
+    wrong_kind.attributes = Some(json!({
+        "kind": "goalkeeper",
+        "diving": 80,
+        "handling": 80,
+        "kicking": 80,
+        "positioning": 80,
+        "reflexes": 80
+    }));
+    let err = editor::add_player(&mut db, club, &wrong_kind).unwrap_err();
+    assert!(err.contains("passen nicht zur Position"), "err={err}");
+
+    // 3. Wert außerhalb 1..=99 -> abgelehnt
+    let mut bad_val = valid_input();
+    bad_val.attributes = Some(json!({
+        "kind": "forward",
+        "pace": 100,
+        "shooting": 80,
+        "passing": 70,
+        "dribbling": 80,
+        "defending": 40,
+        "physicality": 75,
+        "crossing": 70,
+        "finishing": 85,
+        "heading_accuracy": 75,
+        "short_passing": 72,
+        "volleys": 77
+    }));
+    let err = editor::add_player(&mut db, club, &bad_val).unwrap_err();
+    assert!(err.contains("Tempo"), "err={err}");
+
+    // 4. Künstlername (leerer Vorname erlaubt!) + gültige Torwartwerte
+    let stage_name_gk = NewPlayerInput {
+        name: None,
+        first_name: Some("".into()),
+        last_name: Some("Dida".into()),
+        position: Some("TW".into()),
+        birth_date: Some("2000-07-07".into()),
+        strength: Some(84),
+        market_value: Some(18_000_000),
+        attributes: Some(json!({
+            "kind": "goalkeeper",
+            "diving": 86,
+            "handling": 83,
+            "kicking": 79,
+            "positioning": 84,
+            "reflexes": 87
+        })),
+    };
+    let (_, entry) = editor::add_player(&mut db, club, &stage_name_gk).unwrap();
+    assert_eq!(entry.name, "Dida");
+    assert_eq!(entry.first_name, "");
+    assert_eq!(entry.last_name, "Dida");
+    assert!(entry.effective_attributes().matches_position(Position::TW));
+
+    // 5. Abwärtskompatibilität: alter Custom-Override ohne attributes / first_name / last_name lädt sauber
+    let legacy_json = r#"{
+        "schema_version": 1,
+        "clubs": {
+            "FC Bayern München": {
+                "added_players": [
+                    {
+                        "id": "custom:legacy01",
+                        "name": "Max Altbestand",
+                        "position": "IV",
+                        "birth_date": "1999-04-12",
+                        "strength": 79,
+                        "market_value": 10000000
+                    }
+                ],
+                "removed_player_keys": []
+            }
+        }
+    }"#;
+    let legacy_db = CustomDatabase::from_json(legacy_json).unwrap();
+    let detail = editor::get_club(&legacy_db, club).unwrap();
+    let legacy_p = detail
+        .players
+        .iter()
+        .find(|p| p.name == "Max Altbestand")
+        .expect("Legacy-Custom-Spieler geladen");
+    assert_eq!(legacy_p.first_name, "Max");
+    assert_eq!(legacy_p.last_name, "Altbestand");
+    assert!(legacy_p.attributes.matches_position(Position::IV));
+    assert!(legacy_p.attributes.all_in_range());
 }

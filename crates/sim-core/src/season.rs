@@ -436,18 +436,24 @@ fn generate_youth_player(
     let age = rng.range(17, 19) as u8;
     let overall = (club_strength as i32 - rng.range(8, 16)).clamp(42, 78) as u8;
     let name = data::generate_player_name(rng);
+    let (first_name, last_name) = split_display_name(&name);
     let birth_year = new_season_year as i32 - age as i32;
     let birth_month = rng.range(1, 12);
     let birth_day = rng.range(1, 28);
+    let attr_seed =
+        (*next_player_id as u64).wrapping_mul(0x9e3779b97f4a7c15) ^ (new_season_year as u64);
     Player {
         id: *next_player_id,
         name,
+        first_name,
+        last_name,
         position: pos,
         age,
         birth_date: Some(format!("{birth_year:04}-{birth_month:02}-{birth_day:02}")),
         api_id: None,
         overall,
         market_value: market_value(overall, age).max(50_000),
+        attributes: PlayerAttributes::from_overall(pos, overall, attr_seed),
         stats: PlayerStats::default(),
         suspension: None,
         injury: None,
@@ -486,6 +492,8 @@ fn update_club_squad_for_new_season(
             report.players_declined += 1;
         }
         p.overall = new_ovr;
+        p.attributes
+            .adjust_for_delta(new_ovr as i32 - old_ovr as i32, rng);
         p.market_value = market_value(p.overall, p.age).max(50_000);
         kept_players.push(p);
     }

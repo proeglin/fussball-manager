@@ -26,15 +26,20 @@ fn make_club(id: ClubId, name: &str, overall: u8) -> Club {
         for i in 0..count {
             pid += 1;
             let rating = overall.saturating_sub((i as u8) * 2).max(30);
+            let pname = format!("{name} {:?} {}", pos, i + 1);
+            let (first_name, last_name) = split_display_name(&pname);
             players.push(Player {
                 id: pid,
-                name: format!("{name} {:?} {}", pos, i + 1),
+                name: pname,
+                first_name,
+                last_name,
                 position: pos,
                 age: 25,
                 birth_date: None,
                 api_id: None,
                 overall: rating,
                 market_value: 1_000_000,
+                attributes: PlayerAttributes::from_overall(pos, rating, pid as u64),
                 stats: PlayerStats::default(),
                 suspension: None,
                 injury: None,

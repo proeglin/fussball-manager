@@ -222,9 +222,9 @@ fn full_13_competitions_save_json_size_check() {
         json_full.len() as f64 / 1024.0,
         json_full.len() as f64 / (1024.0 * 1024.0)
     );
-    // Bleibt schlank unter 5 MB (iPad/PWA-Budget)
+    // Bleibt schlank unter 6 MB (iPad/PWA-Budget inkl. FC-27-Detailattributen für 4.958 Spieler)
     assert!(
-        json_full.len() < 5 * 1024 * 1024,
+        json_full.len() < 6 * 1024 * 1024,
         "Vollsaison-Save zu groß: {} bytes",
         json_full.len()
     );
@@ -338,4 +338,46 @@ fn backwards_compatible_with_legacy_v1_save_positions() {
     assert_eq!(loaded_players[1].position, Position::IV);
     assert_eq!(loaded_players[2].position, Position::DM);
     assert_eq!(loaded_players[3].position, Position::ST);
+}
+
+#[test]
+fn backwards_compatible_with_legacy_v1_save_without_attributes_or_split_names() {
+    let state = GameState::new_embedded_leagues_only(19);
+    let json_str = to_save_json(&state, Some("LegacyNoAttrs".into()), None).unwrap();
+    let mut raw: serde_json::Value = serde_json::from_str(&json_str).unwrap();
+
+    if let Some(leagues) = raw["state"]["leagues"].as_array_mut() {
+        for l in leagues {
+            if let Some(clubs) = l["clubs"].as_array_mut() {
+                for c in clubs {
+                    if let Some(players) = c["players"].as_array_mut() {
+                        for p in players {
+                            if let Some(obj) = p.as_object_mut() {
+                                obj.remove("attributes");
+                                obj.remove("first_name");
+                                obj.remove("last_name");
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    let legacy_json = serde_json::to_string(&raw).unwrap();
+    let loaded = from_save_json(&legacy_json).unwrap();
+    for l in &loaded.state.leagues {
+        for c in &l.clubs {
+            for p in &c.players {
+                assert!(
+                    p.attributes.matches_position(p.position),
+                    "Legacy-Fallback-Attribute passen nicht zu {:?} bei {}",
+                    p.position,
+                    p.name
+                );
+                assert!(p.attributes.all_in_range());
+                assert!(!p.last_name.is_empty());
+            }
+        }
+    }
 }

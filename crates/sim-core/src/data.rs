@@ -96,9 +96,19 @@ pub struct ClubSquadDef {
 pub struct RealPlayerDef {
     pub api_id: Option<String>,
     pub name: String,
+    #[serde(default)]
+    pub first_name: Option<String>,
+    #[serde(default)]
+    pub last_name: Option<String>,
     pub position: Position,
     /// ISO-Datum `JJJJ-MM-TT`.
     pub born: Option<String>,
+    /// Echte Gesamtstärke (EA SPORTS FC 27), sonst FNV-1a-Fallback.
+    #[serde(default)]
+    pub overall: Option<u8>,
+    /// Echte Detailattribute (EA SPORTS FC 27), sonst deterministisch aus `overall` abgeleitet.
+    #[serde(default)]
+    pub attributes: Option<PlayerAttributes>,
 }
 
 /// Stichtag für die Altersberechnung (Saisonstart 2026/27).
@@ -124,7 +134,7 @@ fn age_from(born: Option<&str>) -> Option<u8> {
     u8::try_from(age).ok()
 }
 
-/// Kader aus echten Daten; Stärke und Marktwert werden deterministisch aus Name + Verein gehasht.
+/// Kader aus echten Daten (EA SPORTS FC 27 Werte, mit deterministischem FNV-1a-Fallback).
 pub(crate) fn real_squad(
     def: &ClubDef,
     squads: Option<&SquadFileDef>,
@@ -142,20 +152,36 @@ pub(crate) fn real_squad(
                 ids.player += 1;
                 let age = age_from(p.born.as_deref()).unwrap_or(26).clamp(15, 45);
                 let h = fnv1a(&format!("{}|{}", p.name, def.name));
-                let overall = (def.strength as i32 - 12 + (h % 19) as i32).clamp(30, 95) as u8;
-                let value_noise = 0.8 + ((h >> 20) % 41) as f64 / 100.0;
-                let market_value = ((market_value(overall, age) as f64 * value_noise / 10_000.0)
+                let overall = p.overall.map(|v| v.clamp(1, 99)).unwrap_or_else(|| {
+                    (def.strength as i32 - 12 + (h % 19) as i32).clamp(30, 95) as u8
+                });
+                let value_noise = 0.92 + ((h >> 20) % 17) as f64 / 100.0;
+                let market_value = (((market_value(overall, age) as f64 * value_noise / 10_000.0)
                     .round() as u64)
-                    * 10_000;
+                    * 10_000)
+                    .clamp(50_000, 250_000_000);
+                let (first_name, last_name) = match (&p.first_name, &p.last_name) {
+                    (Some(fn_), Some(ln_)) if !ln_.trim().is_empty() => {
+                        (fn_.trim().to_string(), ln_.trim().to_string())
+                    }
+                    _ => split_display_name(&p.name),
+                };
+                let attributes = match p.attributes {
+                    Some(a) if a.matches_position(p.position) && a.all_in_range() => a,
+                    _ => PlayerAttributes::from_overall(p.position, overall, h),
+                };
                 Player {
                     id: ids.player,
                     name: p.name.clone(),
+                    first_name,
+                    last_name,
                     position: p.position,
                     age,
                     birth_date: p.born.clone(),
                     api_id: p.api_id.clone(),
                     overall,
                     market_value,
+                    attributes,
                     stats: PlayerStats::default(),
                     suspension: None,
                     injury: None,
@@ -194,7 +220,7 @@ pub(crate) fn generate_player_name(rng: &mut Rng) -> String {
     )
 }
 
-/// Marktwert (Euro) aus Stärke und Alter.
+/// Marktwert (Euro) aus echter Gesamtstärke und Alter (kalibriert auf FC-27-Ratings).
 pub fn market_value(overall: u8, age: u8) -> u64 {
     let base = 50_000.0 * 1.17f64.powi(overall as i32 - 40);
     let age_factor = match age {
@@ -202,9 +228,11 @@ pub fn market_value(overall: u8, age: u8) -> u64 {
         22..=25 => 1.1,
         26..=28 => 1.0,
         29..=31 => 0.75,
-        _ => 0.45,
+        32..=34 => 0.45,
+        35..=37 => 0.25,
+        _ => 0.12,
     };
-    ((base * age_factor / 10_000.0).round() as u64) * 10_000
+    (((base * age_factor / 10_000.0).round() as u64) * 10_000).clamp(50_000, 250_000_000)
 }
 
 pub(crate) fn default_budget(strength: u8) -> u64 {
@@ -246,21 +274,24 @@ pub(crate) fn generate_squad(
         for (idx, overall) in overalls.into_iter().enumerate() {
             let pos = positions[idx % positions.len()];
             let age = rng.range(18, 36) as u8;
-            let name = format!(
-                "{} {}",
-                FIRST[rng.range(0, FIRST.len() as i32 - 1) as usize],
-                LAST[rng.range(0, LAST.len() as i32 - 1) as usize]
-            );
+            let first_name = FIRST[rng.range(0, FIRST.len() as i32 - 1) as usize].to_string();
+            let last_name = LAST[rng.range(0, LAST.len() as i32 - 1) as usize].to_string();
+            let name = format!("{first_name} {last_name}");
             ids.player += 1;
+            let ovr = overall as u8;
+            let attr_seed = fnv1a(&format!("{name}|{}|{}", def.name, ids.player));
             players.push(Player {
                 id: ids.player,
                 name,
+                first_name,
+                last_name,
                 position: pos,
                 age,
                 birth_date: None,
                 api_id: None,
-                overall: overall as u8,
-                market_value: market_value(overall as u8, age),
+                overall: ovr,
+                market_value: market_value(ovr, age),
+                attributes: PlayerAttributes::from_overall(pos, ovr, attr_seed),
                 stats: PlayerStats::default(),
                 suspension: None,
                 injury: None,
@@ -290,9 +321,13 @@ fn build_league(
                 .iter()
                 .map(|p| {
                     ids.player += 1;
+                    let (first_name, last_name) = split_display_name(&p.name);
+                    let attr_seed = fnv1a(&format!("{}|{}|{}", p.name, c.name, ids.player));
                     Player {
                         id: ids.player,
                         name: p.name.clone(),
+                        first_name,
+                        last_name,
                         position: p.position,
                         age: p.age,
                         birth_date: None,
@@ -301,6 +336,9 @@ fn build_league(
                         market_value: p
                             .market_value
                             .unwrap_or_else(|| market_value(p.overall, p.age)),
+                        attributes: PlayerAttributes::from_overall(
+                            p.position, p.overall, attr_seed,
+                        ),
                         stats: PlayerStats::default(),
                         suspension: None,
                         injury: None,

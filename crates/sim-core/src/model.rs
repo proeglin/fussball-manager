@@ -235,10 +235,360 @@ pub struct InjuryStatus {
     pub matches_remaining: u8,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+/// 6 Hauptwerte für Feldspieler (1..=99, EA SPORTS FC 27).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct OutfieldMainAttributes {
+    pub pace: u8,
+    pub shooting: u8,
+    pub passing: u8,
+    pub dribbling: u8,
+    pub defending: u8,
+    pub physicality: u8,
+}
+
+impl OutfieldMainAttributes {
+    pub fn all_in_range(&self) -> bool {
+        [
+            self.pace,
+            self.shooting,
+            self.passing,
+            self.dribbling,
+            self.defending,
+            self.physicality,
+        ]
+        .iter()
+        .all(|&v| (1..=99).contains(&v))
+    }
+
+    fn adjust(&mut self, delta: i32, rng: &mut crate::rng::Rng) {
+        let shift = |v: u8, d: i32, r: &mut crate::rng::Rng| -> u8 {
+            let jitter = if d == 0 { 0 } else { r.range(-1, 1) };
+            (v as i32 + d + jitter).clamp(1, 99) as u8
+        };
+        self.pace = shift(self.pace, delta, rng);
+        self.shooting = shift(self.shooting, delta, rng);
+        self.passing = shift(self.passing, delta, rng);
+        self.dribbling = shift(self.dribbling, delta, rng);
+        self.defending = shift(self.defending, delta, rng);
+        self.physicality = shift(self.physicality, delta, rng);
+    }
+}
+
+/// Positions-spezifische Detailattribute (1..=99, EA SPORTS FC 27).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum PlayerAttributes {
+    /// Torwart (`TW`): 5 Goalkeeping-Werte.
+    Goalkeeper {
+        diving: u8,
+        handling: u8,
+        kicking: u8,
+        positioning: u8,
+        reflexes: u8,
+    },
+    /// Verteidigung (`IV`, `LV`, `RV`): 6 Hauptwerte + 3 Detailwerte Defensive.
+    Defender {
+        #[serde(flatten)]
+        main: OutfieldMainAttributes,
+        awareness: u8,
+        standing_tackle: u8,
+        sliding_tackle: u8,
+    },
+    /// Mittelfeld (`DM`, `OM`, `LM`, `RM`): 6 Hauptwerte + 5 Detailwerte Technik.
+    Midfielder {
+        #[serde(flatten)]
+        main: OutfieldMainAttributes,
+        skill_dribbling: u8,
+        curve: u8,
+        fk_accuracy: u8,
+        long_passing: u8,
+        ball_control: u8,
+    },
+    /// Angriff / Sturm (`ST`, `LF`, `RF`): 6 Hauptwerte + 5 Detailwerte Angriff.
+    Forward {
+        #[serde(flatten)]
+        main: OutfieldMainAttributes,
+        crossing: u8,
+        finishing: u8,
+        heading_accuracy: u8,
+        short_passing: u8,
+        volleys: u8,
+    },
+}
+
+impl PlayerAttributes {
+    /// Leitet deterministisch plausible, positions-typische Detailattribute aus Position und Gesamtstärke ab.
+    pub fn from_overall(pos: Position, overall: u8, seed: u64) -> Self {
+        let ovr = overall.clamp(1, 99) as i32;
+        let jitter = |idx: u32, offset: i32| -> u8 {
+            let j = ((seed >> ((idx * 5) % 48)) % 9) as i32 - 4;
+            (ovr + offset + j).clamp(15, 99) as u8
+        };
+        match pos.line() {
+            PositionGroup::Torwart => PlayerAttributes::Goalkeeper {
+                diving: jitter(0, 1),
+                handling: jitter(1, -1),
+                kicking: jitter(2, -3),
+                positioning: jitter(3, 0),
+                reflexes: jitter(4, 2),
+            },
+            PositionGroup::Verteidigung => {
+                let is_wb = matches!(pos, Position::LV | Position::RV);
+                PlayerAttributes::Defender {
+                    main: OutfieldMainAttributes {
+                        pace: jitter(0, if is_wb { 3 } else { -6 }),
+                        shooting: jitter(1, if is_wb { -16 } else { -24 }),
+                        passing: jitter(2, if is_wb { -4 } else { -11 }),
+                        dribbling: jitter(3, if is_wb { -3 } else { -12 }),
+                        defending: jitter(4, if is_wb { -2 } else { 2 }),
+                        physicality: jitter(5, if is_wb { -2 } else { 3 }),
+                    },
+                    awareness: jitter(6, if is_wb { -2 } else { 2 }),
+                    standing_tackle: jitter(7, if is_wb { -1 } else { 3 }),
+                    sliding_tackle: jitter(8, if is_wb { -2 } else { 1 }),
+                }
+            }
+            PositionGroup::Mittelfeld => {
+                let is_dm = pos == Position::DM;
+                let is_wing = matches!(pos, Position::LM | Position::RM);
+                PlayerAttributes::Midfielder {
+                    main: OutfieldMainAttributes {
+                        pace: jitter(
+                            0,
+                            if is_wing {
+                                5
+                            } else if is_dm {
+                                -5
+                            } else {
+                                0
+                            },
+                        ),
+                        shooting: jitter(1, if is_dm { -11 } else { -4 }),
+                        passing: jitter(2, 1),
+                        dribbling: jitter(3, if is_dm { -3 } else { 2 }),
+                        defending: jitter(4, if is_dm { 2 } else { -18 }),
+                        physicality: jitter(5, if is_dm { 2 } else { -8 }),
+                    },
+                    skill_dribbling: jitter(6, if is_dm { -4 } else { 3 }),
+                    curve: jitter(7, if is_dm { -7 } else { 0 }),
+                    fk_accuracy: jitter(8, if is_dm { -11 } else { -4 }),
+                    long_passing: jitter(9, if is_dm { 1 } else { -1 }),
+                    ball_control: jitter(10, 2),
+                }
+            }
+            PositionGroup::Sturm => {
+                let is_wing = matches!(pos, Position::LF | Position::RF);
+                PlayerAttributes::Forward {
+                    main: OutfieldMainAttributes {
+                        pace: jitter(0, if is_wing { 6 } else { 1 }),
+                        shooting: jitter(1, if is_wing { -2 } else { 2 }),
+                        passing: jitter(2, if is_wing { -4 } else { -10 }),
+                        dribbling: jitter(3, if is_wing { 4 } else { -1 }),
+                        defending: jitter(4, -30),
+                        physicality: jitter(5, if is_wing { -10 } else { -2 }),
+                    },
+                    crossing: jitter(6, if is_wing { 1 } else { -12 }),
+                    finishing: jitter(7, if is_wing { -1 } else { 3 }),
+                    heading_accuracy: jitter(8, if is_wing { -12 } else { 1 }),
+                    short_passing: jitter(9, if is_wing { -2 } else { -4 }),
+                    volleys: jitter(10, if is_wing { -4 } else { 0 }),
+                }
+            }
+        }
+    }
+
+    /// Prüft, ob die Attribut-Variante zur Positionsgruppe passt.
+    pub fn matches_position(&self, pos: Position) -> bool {
+        matches!(
+            (self, pos.line()),
+            (PlayerAttributes::Goalkeeper { .. }, PositionGroup::Torwart)
+                | (
+                    PlayerAttributes::Defender { .. },
+                    PositionGroup::Verteidigung
+                )
+                | (
+                    PlayerAttributes::Midfielder { .. },
+                    PositionGroup::Mittelfeld
+                )
+                | (PlayerAttributes::Forward { .. }, PositionGroup::Sturm)
+        )
+    }
+
+    /// Prüft, ob alle gespeicherten Attributwerte im gültigen Bereich `1..=99` liegen.
+    pub fn all_in_range(&self) -> bool {
+        match self {
+            PlayerAttributes::Goalkeeper {
+                diving,
+                handling,
+                kicking,
+                positioning,
+                reflexes,
+            } => [diving, handling, kicking, positioning, reflexes]
+                .iter()
+                .all(|&&v| (1..=99).contains(&v)),
+            PlayerAttributes::Defender {
+                main,
+                awareness,
+                standing_tackle,
+                sliding_tackle,
+            } => {
+                main.all_in_range()
+                    && [awareness, standing_tackle, sliding_tackle]
+                        .iter()
+                        .all(|&&v| (1..=99).contains(&v))
+            }
+            PlayerAttributes::Midfielder {
+                main,
+                skill_dribbling,
+                curve,
+                fk_accuracy,
+                long_passing,
+                ball_control,
+            } => {
+                main.all_in_range()
+                    && [
+                        skill_dribbling,
+                        curve,
+                        fk_accuracy,
+                        long_passing,
+                        ball_control,
+                    ]
+                    .iter()
+                    .all(|&&v| (1..=99).contains(&v))
+            }
+            PlayerAttributes::Forward {
+                main,
+                crossing,
+                finishing,
+                heading_accuracy,
+                short_passing,
+                volleys,
+            } => {
+                main.all_in_range()
+                    && [
+                        crossing,
+                        finishing,
+                        heading_accuracy,
+                        short_passing,
+                        volleys,
+                    ]
+                    .iter()
+                    .all(|&&v| (1..=99).contains(&v))
+            }
+        }
+    }
+
+    /// Passt alle Detailattribute beim Saisonwechsel konsistent zur Gesamtstärke-Änderung an.
+    pub fn adjust_for_delta(&mut self, delta: i32, rng: &mut crate::rng::Rng) {
+        if delta == 0 {
+            return;
+        }
+        let shift = |v: &mut u8, d: i32, r: &mut crate::rng::Rng| {
+            let jitter = r.range(-1, 1);
+            *v = (*v as i32 + d + jitter).clamp(1, 99) as u8;
+        };
+        match self {
+            PlayerAttributes::Goalkeeper {
+                diving,
+                handling,
+                kicking,
+                positioning,
+                reflexes,
+            } => {
+                shift(diving, delta, rng);
+                shift(handling, delta, rng);
+                shift(kicking, delta, rng);
+                shift(positioning, delta, rng);
+                shift(reflexes, delta, rng);
+            }
+            PlayerAttributes::Defender {
+                main,
+                awareness,
+                standing_tackle,
+                sliding_tackle,
+            } => {
+                main.adjust(delta, rng);
+                shift(awareness, delta, rng);
+                shift(standing_tackle, delta, rng);
+                shift(sliding_tackle, delta, rng);
+            }
+            PlayerAttributes::Midfielder {
+                main,
+                skill_dribbling,
+                curve,
+                fk_accuracy,
+                long_passing,
+                ball_control,
+            } => {
+                main.adjust(delta, rng);
+                shift(skill_dribbling, delta, rng);
+                shift(curve, delta, rng);
+                shift(fk_accuracy, delta, rng);
+                shift(long_passing, delta, rng);
+                shift(ball_control, delta, rng);
+            }
+            PlayerAttributes::Forward {
+                main,
+                crossing,
+                finishing,
+                heading_accuracy,
+                short_passing,
+                volleys,
+            } => {
+                main.adjust(delta, rng);
+                shift(crossing, delta, rng);
+                shift(finishing, delta, rng);
+                shift(heading_accuracy, delta, rng);
+                shift(short_passing, delta, rng);
+                shift(volleys, delta, rng);
+            }
+        }
+    }
+}
+
+/// Zerlegt einen Anzeigenamen in `(first_name, last_name)`.
+/// Einzelwort-Namen (Künstlernamen) erhalten `first_name = ""` und `last_name = name`.
+pub fn split_display_name(display_name: &str) -> (String, String) {
+    let trimmed = display_name.trim();
+    match trimmed.split_once(char::is_whitespace) {
+        Some((first, rest)) => (first.trim().to_string(), rest.trim().to_string()),
+        None => (String::new(), trimmed.to_string()),
+    }
+}
+
+/// Bildet den Anzeigenamen aus Vor- und Nachname/Künstlername.
+pub fn compose_display_name(first_name: &str, last_name: &str) -> String {
+    let f = first_name.trim();
+    let l = last_name.trim();
+    if f.is_empty() {
+        l.to_string()
+    } else if l.is_empty() {
+        f.to_string()
+    } else {
+        format!("{f} {l}")
+    }
+}
+
+fn fnv1a_model(s: &str) -> u64 {
+    let mut h = 0xcbf29ce484222325u64;
+    for b in s.bytes() {
+        h ^= b as u64;
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    h
+}
+
+#[derive(Clone, Debug, Serialize)]
 pub struct Player {
     pub id: PlayerId,
+    /// Anzeigename (`common_name` bei Künstlername, sonst `"<first_name> <last_name>"`).
     pub name: String,
+    /// Vorname (leer `""` bei Künstlername / `common_name`).
+    #[serde(default)]
+    pub first_name: String,
+    /// Nachname oder Künstlername (`common_name`).
+    #[serde(default)]
+    pub last_name: String,
     pub position: Position,
     pub age: u8,
     /// Geburtsdatum (ISO), falls bekannt.
@@ -251,6 +601,8 @@ pub struct Player {
     pub overall: u8,
     /// Marktwert in Euro.
     pub market_value: u64,
+    /// Positions-spezifische Detailattribute (EA SPORTS FC 27).
+    pub attributes: PlayerAttributes,
     /// Akkumulierte Saisonstatistiken.
     #[serde(default, skip_serializing_if = "PlayerStats::is_empty")]
     pub stats: PlayerStats,
@@ -263,6 +615,73 @@ pub struct Player {
     /// Akkumulierte Gelbe Karten im Ligabetrieb (für Gelbsperre bei 5., 10., 15., ...).
     #[serde(default, skip_serializing_if = "is_zero_u16")]
     pub league_yellow_cards: u16,
+}
+
+#[derive(Deserialize)]
+struct PlayerWire {
+    id: PlayerId,
+    name: String,
+    #[serde(default)]
+    first_name: String,
+    #[serde(default)]
+    last_name: String,
+    position: Position,
+    age: u8,
+    #[serde(default)]
+    birth_date: Option<String>,
+    #[serde(default)]
+    api_id: Option<String>,
+    overall: u8,
+    market_value: u64,
+    #[serde(default)]
+    attributes: Option<PlayerAttributes>,
+    #[serde(default)]
+    stats: PlayerStats,
+    #[serde(default)]
+    suspension: Option<SuspensionStatus>,
+    #[serde(default)]
+    injury: Option<InjuryStatus>,
+    #[serde(default)]
+    league_yellow_cards: u16,
+}
+
+impl<'de> Deserialize<'de> for Player {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        let w = PlayerWire::deserialize(deserializer)?;
+        let (first_name, last_name) = if w.first_name.is_empty() && w.last_name.is_empty() {
+            split_display_name(&w.name)
+        } else {
+            (w.first_name, w.last_name)
+        };
+        let attributes = match w.attributes {
+            Some(a) if a.matches_position(w.position) => a,
+            _ => PlayerAttributes::from_overall(
+                w.position,
+                w.overall,
+                fnv1a_model(&format!("{}|{}", w.name, w.id)),
+            ),
+        };
+        Ok(Player {
+            id: w.id,
+            name: w.name,
+            first_name,
+            last_name,
+            position: w.position,
+            age: w.age,
+            birth_date: w.birth_date,
+            api_id: w.api_id,
+            overall: w.overall,
+            market_value: w.market_value,
+            attributes,
+            stats: w.stats,
+            suspension: w.suspension,
+            injury: w.injury,
+            league_yellow_cards: w.league_yellow_cards,
+        })
+    }
 }
 
 impl Player {
