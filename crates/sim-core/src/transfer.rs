@@ -59,6 +59,38 @@ impl<'de> Deserialize<'de> for PositionFilter {
     }
 }
 
+/// Berechnet die realistische Ablöseforderung aus Marktwert und Vertrags-Restlaufzeit.
+/// - `contract_until <= season_year`: ablösefrei (`0 €`).
+/// - `contract_until == season_year + 1` (letztes Vertragsjahr): deutlicher Rabatt (~55 %).
+/// - `2..=3` Jahre Restlaufzeit: ~100 % des Marktwerts.
+/// - `>= 4` Jahre Restlaufzeit: leichter Aufschlag (~115 %).
+pub fn transfer_fee(market_value: u64, contract_until: u16, season_year: u16) -> u64 {
+    let years_left = contract_until.saturating_sub(season_year);
+    let factor = match years_left {
+        0 => return 0,
+        1 => 0.55,
+        2 | 3 => return market_value,
+        _ => 1.15,
+    };
+    let raw = market_value as f64 * factor;
+    let step = if raw >= 1_000_000.0 {
+        100_000.0
+    } else {
+        50_000.0
+    };
+    (((raw / step).round() as u64) * step as u64).max(50_000)
+}
+
+/// Berechnet das neue Vertragsende beim Käuferverein nach einem Transfer (`season_year + 3..=5` je nach Alter).
+pub fn new_contract_until(age: u8, season_year: u16) -> u16 {
+    let years = match age {
+        0..=24 => 5,
+        25..=29 => 4,
+        _ => 3,
+    };
+    season_year.saturating_add(years)
+}
+
 #[derive(Clone, Debug, Default, Deserialize)]
 pub struct MarketFilter {
     pub league_id: Option<LeagueId>,
@@ -67,6 +99,9 @@ pub struct MarketFilter {
     pub min_overall: Option<u8>,
     pub max_value: Option<u64>,
     pub name: Option<String>,
+    /// Nur auslaufende/ablösefreie Verträge (`contract_until <= season_year + 1`).
+    #[serde(default)]
+    pub expiring_only: bool,
     pub limit: Option<usize>,
 }
 
@@ -77,10 +112,13 @@ pub struct MarketEntry {
     pub club_id: ClubId,
     pub club_name: String,
     pub league_id: LeagueId,
+    /// Tatsächliche Ablöseforderung inkl. Vertragslaufzeit-Modifikator (0 € bei ablösefrei).
+    pub transfer_fee: u64,
 }
 
 pub fn search_market(state: &GameState, f: &MarketFilter) -> Vec<MarketEntry> {
     let needle = f.name.as_ref().map(|n| n.to_lowercase());
+    let season_year = state.season_year;
     // Auch Wettbewerbsteilnehmer außerhalb der gewählten Ligen sind Teil des Marktes (league_id = ihre Herkunftsliga, "extern" bei Europapokal-Gästen).
     let mut out: Vec<MarketEntry> = state
         .leagues
@@ -91,6 +129,7 @@ pub fn search_market(state: &GameState, f: &MarketFilter) -> Vec<MarketEntry> {
         .filter(|c| f.club_id.map_or(true, |id| c.id == id))
         .flat_map(|c| {
             c.players.iter().map(move |p| MarketEntry {
+                transfer_fee: transfer_fee(p.market_value, p.contract_until, season_year),
                 player: p.clone(),
                 club_id: c.id,
                 club_name: c.name.clone(),
@@ -100,6 +139,7 @@ pub fn search_market(state: &GameState, f: &MarketFilter) -> Vec<MarketEntry> {
         .filter(|e| f.position.map_or(true, |pf| pf.matches(e.player.position)))
         .filter(|e| f.min_overall.map_or(true, |m| e.player.overall >= m))
         .filter(|e| f.max_value.map_or(true, |m| e.player.market_value <= m))
+        .filter(|e| !f.expiring_only || e.player.contract_until <= season_year + 1)
         .filter(|e| {
             needle
                 .as_ref()
@@ -116,24 +156,29 @@ pub fn search_market(state: &GameState, f: &MarketFilter) -> Vec<MarketEntry> {
     out
 }
 
-/// Führt einen Transfer aus. `fee` = None -> Marktwert.
+/// Führt einen Transfer aus. `fee` = None -> berechnete Ablöseforderung (`transfer_fee`).
 pub fn transfer(
     state: &mut GameState,
     player_id: PlayerId,
     to_club: ClubId,
     fee: Option<u64>,
 ) -> Result<TransferRecord, String> {
-    let (from_club, value, name) = {
+    let (from_club, value, contract_until, name) = {
         let (club, p) = state
             .find_player(player_id)
             .ok_or("Spieler nicht gefunden")?;
-        (club.id, p.market_value, p.name.clone())
+        (club.id, p.market_value, p.contract_until, p.name.clone())
     };
     if from_club == to_club {
         return Err("Spieler gehört bereits diesem Verein".into());
     }
-    let fee = fee.unwrap_or(value);
-    let min_fee = (value as f64 * MIN_FEE_FACTOR) as u64;
+    let asking_fee = transfer_fee(value, contract_until, state.season_year);
+    let fee = fee.unwrap_or(asking_fee);
+    let min_fee = if asking_fee == 0 {
+        0
+    } else {
+        (asking_fee as f64 * MIN_FEE_FACTOR) as u64
+    };
     if fee < min_fee {
         return Err(format!("Angebot zu niedrig (mindestens {min_fee} €)"));
     }
@@ -157,7 +202,8 @@ pub fn transfer(
         }
     }
 
-    let player = {
+    let season_year = state.season_year;
+    let mut player = {
         let seller = state.find_club_mut(from_club).unwrap();
         let pos = seller
             .players
@@ -167,6 +213,7 @@ pub fn transfer(
         seller.budget += fee;
         seller.players.remove(pos)
     };
+    player.contract_until = new_contract_until(player.age, season_year);
     let buyer = state.find_club_mut(to_club).unwrap();
     buyer.budget -= fee;
     buyer.players.push(player);

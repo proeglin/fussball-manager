@@ -29,6 +29,7 @@ fn valid_input() -> NewPlayerInput {
         birth_date: Some("2004-02-29".into()), // gültiges Schaltjahr-Datum -> 22 Jahre am 01.08.2026
         strength: Some(81),
         market_value: Some(18_500_000),
+        contract_until: Some(2030),
         attributes: Some(valid_forward_attrs()),
     }
 }
@@ -66,6 +67,7 @@ fn validation_rejects_incomplete_or_invalid_player_inputs() {
     assert!(err.contains("Geburtsdatum"), "err={err}");
     assert!(err.contains("Stärke"), "err={err}");
     assert!(err.contains("Marktwert"), "err={err}");
+    assert!(err.contains("Vertragsende"), "err={err}");
 
     // Zu kurzer Name (1 Zeichen)
     let mut inp = valid_input();
@@ -121,6 +123,17 @@ fn validation_rejects_incomplete_or_invalid_player_inputs() {
         let mut inp = valid_input();
         inp.market_value = Some(bad_mv);
         assert!(editor::add_player(&mut db, club, &inp).is_err());
+    }
+
+    // Vertragsende außerhalb 2027..=2036 oder fehlend
+    for bad_cu in [None, Some(2025), Some(2026), Some(2037)] {
+        let mut inp = valid_input();
+        inp.contract_until = bad_cu;
+        assert!(
+            editor::add_player(&mut db, club, &inp).is_err(),
+            "contract_until {:?} muss abgelehnt werden",
+            bad_cu
+        );
     }
 
     // Gültiger Spieler wird akzeptiert
@@ -283,6 +296,7 @@ fn api_dispatch_with_db_applies_overrides_to_new_game_and_live_state() {
             "birth_date": "2002-05-10",
             "strength": 84,
             "market_value": 25_000_000,
+            "contract_until": 2030,
             "attributes": {
                 "kind": "midfielder",
                 "pace": 82,
@@ -384,6 +398,7 @@ fn editor_validates_position_attributes_and_stage_names_and_loads_legacy_overrid
         birth_date: Some("2000-07-07".into()),
         strength: Some(84),
         market_value: Some(18_000_000),
+        contract_until: Some(2029),
         attributes: Some(json!({
             "kind": "goalkeeper",
             "diving": 86,
@@ -427,6 +442,7 @@ fn editor_validates_position_attributes_and_stage_names_and_loads_legacy_overrid
         .expect("Legacy-Custom-Spieler geladen");
     assert_eq!(legacy_p.first_name, "Max");
     assert_eq!(legacy_p.last_name, "Altbestand");
+    assert_eq!(legacy_p.contract_until, 2029);
     assert!(legacy_p.attributes.matches_position(Position::IV));
     assert!(legacy_p.attributes.all_in_range());
 }

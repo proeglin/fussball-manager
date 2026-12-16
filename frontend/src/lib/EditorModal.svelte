@@ -51,9 +51,10 @@
   let inputBirthDate = $state("");
   let inputStrength = $state<string | number | null>("");
   let inputMarketValueM = $state<string | number | null>("");
+  let inputContractUntil = $state<string | number | null>("");
   let inputAttrs = $state<Record<string, string | number | null>>({});
   let attrErrors = $state<Record<string, string>>({});
-  let fieldErrors = $state<Partial<Record<"first_name" | "last_name" | "position" | "birth_date" | "strength" | "market_value" | "attributes", string>>>({});
+  let fieldErrors = $state<Partial<Record<"first_name" | "last_name" | "position" | "birth_date" | "strength" | "market_value" | "contract_until" | "attributes", string>>>({});
   let formErrorSummary = $state("");
 
   // Aufklappbare Detailwerte in der Editor-Kaderliste
@@ -172,25 +173,37 @@
       return;
     }
     const age = calcAgeAtSeasonStart(inputBirthDate) ?? 24;
-    const base = 50_000 * Math.pow(1.17, Math.round(strVal) - 40);
+    const base = 50_000 * Math.pow(1.185, Math.round(strVal) - 44);
     const ageFactor =
-      age <= 21
-        ? 1.3
-        : age <= 25
-          ? 1.1
-          : age <= 28
-            ? 1.0
-            : age <= 31
-              ? 0.75
-              : age <= 34
-                ? 0.45
-                : age <= 37
-                  ? 0.25
-                  : 0.12;
-    const eurVal = Math.max(100_000, Math.min(250_000_000, Math.round((base * ageFactor) / 100_000) * 100_000));
+      age <= 18
+        ? 1.15
+        : age <= 21
+          ? 1.25
+          : age <= 25
+            ? 1.12
+            : age <= 28
+              ? 1.0
+              : age <= 30
+                ? 0.78
+                : age <= 32
+                  ? 0.55
+                  : age <= 34
+                    ? 0.35
+                    : age <= 36
+                      ? 0.2
+                      : 0.12;
+    const clubStr = clubDetail?.strength ?? 78;
+    const clubFactor = Math.max(0.8, Math.min(1.08, 0.8 + (clubStr - 60) * 0.01));
+    const raw = base * ageFactor * clubFactor;
+    const step = raw >= 1_000_000 ? 100_000 : 50_000;
+    const eurVal = Math.max(100_000, Math.min(180_000_000, Math.round(raw / step) * step));
     inputMarketValueM = (eurVal / 1_000_000).toFixed(1);
+    if (!String(inputContractUntil ?? "").trim()) {
+      inputContractUntil = age <= 24 ? 2030 : age <= 30 ? 2029 : 2028;
+    }
     const next = { ...fieldErrors };
     delete next.market_value;
+    delete next.contract_until;
     fieldErrors = next;
   }
 
@@ -249,9 +262,10 @@
     birth_date: string;
     strength: number;
     market_value: number;
+    contract_until: number;
     attributes: Record<string, unknown>;
   } | null {
-    const errs: Partial<Record<"first_name" | "last_name" | "position" | "birth_date" | "strength" | "market_value" | "attributes", string>> = {};
+    const errs: Partial<Record<"first_name" | "last_name" | "position" | "birth_date" | "strength" | "market_value" | "contract_until" | "attributes", string>> = {};
     const nextAttrErrors: Record<string, string> = {};
 
     const trimmedFirst = inputFirstName.trim();
@@ -296,6 +310,14 @@
       errs.market_value = "Bitte einen Marktwert größer als 0 Mio. € eingeben.";
     } else if (mvNum < 0.1 || mvNum > 500) {
       errs.market_value = "Marktwert muss zwischen 0,1 Mio. € und 500 Mio. € liegen.";
+    }
+
+    const cuRaw = String(inputContractUntil ?? "").trim();
+    const cuNum = Number(cuRaw);
+    if (!cuRaw || !Number.isInteger(cuNum)) {
+      errs.contract_until = "Bitte ein Vertragsende (Jahr 2027–2036) eingeben.";
+    } else if (cuNum < 2027 || cuNum > 2036) {
+      errs.contract_until = "Vertragsende muss zwischen 2027 und 2036 liegen.";
     }
 
     const parsedAttrs: Record<string, unknown> = {};
@@ -348,11 +370,12 @@
       birth_date: trimmedDate,
       strength: strNum,
       market_value: Math.round(mvNum * 1_000_000),
+      contract_until: cuNum,
       attributes: parsedAttrs,
     };
   }
 
-  function clearFieldError(field: "first_name" | "last_name" | "position" | "birth_date" | "strength" | "market_value" | "attributes") {
+  function clearFieldError(field: "first_name" | "last_name" | "position" | "birth_date" | "strength" | "market_value" | "contract_until" | "attributes") {
     if (!fieldErrors[field]) return;
     const next = { ...fieldErrors };
     delete next[field];
@@ -394,6 +417,7 @@
       inputBirthDate = "";
       inputStrength = "";
       inputMarketValueM = "";
+      inputContractUntil = "";
       inputAttrs = {};
       attrErrors = {};
       fieldErrors = {};
@@ -853,6 +877,28 @@
                           <p class="text-xs font-bold text-[#ff8a8a]">{fieldErrors.market_value}</p>
                         {/if}
                       </div>
+
+                      <!-- Vertrag bis (Jahr) -->
+                      <div class="space-y-1">
+                        <label for="editor-player-contract" class="block text-xs font-bold uppercase tracking-wider text-nv-ash">
+                          Vertrag bis (Jahr) <span class="text-nv-primary">*</span>
+                        </label>
+                        <input
+                          id="editor-player-contract"
+                          type="number"
+                          min="2027"
+                          max="2036"
+                          step="1"
+                          placeholder="z. B. 2029 (2027–2036)"
+                          class="nv-field nv-num w-full {fieldErrors.contract_until ? 'border-nv-error!' : ''}"
+                          aria-invalid={fieldErrors.contract_until ? "true" : undefined}
+                          bind:value={inputContractUntil}
+                          oninput={() => clearFieldError("contract_until")}
+                          disabled={busy} />
+                        {#if fieldErrors.contract_until}
+                          <p class="text-xs font-bold text-[#ff8a8a]">{fieldErrors.contract_until}</p>
+                        {/if}
+                      </div>
                     </div>
 
                     <!-- Positionsabhängige Detailwerte (FC 27) -->
@@ -948,6 +994,7 @@
                             <th>Geboren</th>
                             <th class="num">Stärke</th>
                             <th class="num">Marktwert</th>
+                            <th class="num">Vertrag</th>
                             <th class="num">Aktion</th>
                           </tr>
                         </thead>
@@ -989,6 +1036,9 @@
                                 <span class="nv-badge bg-nv-primary text-nv-on-primary">{p.strength}</span>
                               </td>
                               <td class="num font-semibold">{eur(p.market_value)}</td>
+                              <td class="num nv-num {p.contract_until <= 2027 ? 'font-bold text-nv-warning-bright' : 'text-nv-on-dark-mute'}">
+                                bis {p.contract_until}
+                              </td>
                               <td class="num">
                                 {#if confirmRemoveKey === p.player_key}
                                   <div class="inline-flex items-center justify-end gap-1.5">
@@ -1021,7 +1071,7 @@
                             </tr>
                             {#if expanded}
                               <tr class="bg-black/40">
-                                <td colspan="7" class="p-3 whitespace-normal">
+                                <td colspan="8" class="p-3 whitespace-normal">
                                   <PlayerAttributesPanel
                                     name={p.name}
                                     firstName={p.first_name}
@@ -1033,7 +1083,7 @@
                               </tr>
                             {/if}
                           {:else}
-                            <tr><td colspan="7" class="text-nv-ash">Keine Spieler</td></tr>
+                            <tr><td colspan="8" class="text-nv-ash">Keine Spieler</td></tr>
                           {/each}
                         </tbody>
                       </table>

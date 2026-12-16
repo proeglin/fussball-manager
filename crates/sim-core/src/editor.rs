@@ -24,6 +24,8 @@ pub const MIN_STRENGTH: i64 = 35;
 pub const MAX_STRENGTH: i64 = 99;
 pub const MIN_MARKET_VALUE: i64 = 100_000;
 pub const MAX_MARKET_VALUE: i64 = 500_000_000;
+pub const MIN_CONTRACT_UNTIL: i64 = 2027;
+pub const MAX_CONTRACT_UNTIL: i64 = 2036;
 pub const MIN_AGE: i32 = 15;
 pub const MAX_AGE: i32 = 50;
 
@@ -103,6 +105,8 @@ pub struct CustomPlayerEntry {
     pub birth_date: String,
     pub strength: u8,
     pub market_value: u64,
+    #[serde(default = "default_contract_until")]
+    pub contract_until: u16,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub attributes: Option<PlayerAttributes>,
 }
@@ -147,6 +151,8 @@ pub struct NewPlayerInput {
     #[serde(default)]
     pub market_value: Option<i64>,
     #[serde(default)]
+    pub contract_until: Option<i64>,
+    #[serde(default)]
     pub attributes: Option<serde_json::Value>,
 }
 
@@ -184,6 +190,7 @@ pub struct EditorPlayerView {
     pub age: u8,
     pub strength: u8,
     pub market_value: u64,
+    pub contract_until: u16,
     pub attributes: PlayerAttributes,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
@@ -653,6 +660,29 @@ pub fn validate_new_player(
         Some(v) => Some(v as u64),
     };
 
+    // 5b. Vertragslaufzeit (Pflichtfeld 2027..=2036)
+    let parsed_contract_until = match input.contract_until {
+        None => {
+            errors.push(FieldValidationError {
+                field: "contract_until",
+                message: format!(
+                    "Bitte ein Vertragsende zwischen {MIN_CONTRACT_UNTIL} und {MAX_CONTRACT_UNTIL} eingeben."
+                ),
+            });
+            None
+        }
+        Some(v) if !(MIN_CONTRACT_UNTIL..=MAX_CONTRACT_UNTIL).contains(&v) => {
+            errors.push(FieldValidationError {
+                field: "contract_until",
+                message: format!(
+                    "Vertragsende muss zwischen {MIN_CONTRACT_UNTIL} und {MAX_CONTRACT_UNTIL} liegen (eingegeben: {v})."
+                ),
+            });
+            None
+        }
+        Some(v) => Some(v as u16),
+    };
+
     // 6. Positionsabhängige Detailattribute (strikt 1..=99)
     let parsed_attributes = if let Some(pos) = parsed_pos {
         validate_attributes(pos, input.attributes.as_ref(), &mut errors)
@@ -687,6 +717,7 @@ pub fn validate_new_player(
     let birth_date = parsed_birth.unwrap();
     let strength = parsed_strength.unwrap();
     let market_value = parsed_market_value.unwrap();
+    let contract_until = parsed_contract_until.unwrap();
     let attributes = parsed_attributes.unwrap();
 
     // Eindeutige, deterministische Custom-ID erzeugen
@@ -710,6 +741,7 @@ pub fn validate_new_player(
         birth_date,
         strength,
         market_value,
+        contract_until,
         attributes: Some(attributes),
     })
 }
@@ -745,7 +777,7 @@ fn load_base_clubs() -> Result<Vec<BaseClubRecord>, String> {
             serde_json::from_str(src).map_err(|e| format!("Liga-JSON ungültig: {e}"))?;
         let squad_file = squad_files.iter().find(|s| s.league_id == def.id);
         for c in &def.clubs {
-            let players = match real_squad(c, squad_file, &mut ids) {
+            let players = match real_squad(c, def.tier, squad_file, &mut ids) {
                 Some(mut p) => {
                     let gks = p.iter().filter(|pl| pl.position == Position::TW).count();
                     if gks < 2 {
@@ -789,7 +821,7 @@ fn load_base_clubs() -> Result<Vec<BaseClubRecord>, String> {
                 budget_m: None,
                 players: None,
             };
-            let mut players = real_squad(&cdef, extern_squads, &mut ids).unwrap_or_else(|| {
+            let mut players = real_squad(&cdef, 1, extern_squads, &mut ids).unwrap_or_else(|| {
                 generate_squad(&cdef, SquadTemplate::default(), &mut ids, &mut rng)
             });
             let gks = players
@@ -848,6 +880,7 @@ fn effective_players_for(
                 age: p.age,
                 strength: p.overall,
                 market_value: p.market_value,
+                contract_until: p.contract_until,
                 attributes: p.attributes,
                 api_id: p.api_id.clone(),
             })
@@ -868,6 +901,7 @@ fn effective_players_for(
                 age: age_from_iso(&c.birth_date),
                 strength: c.strength,
                 market_value: c.market_value,
+                contract_until: c.contract_until,
                 attributes: c.effective_attributes(),
                 api_id: None,
             });
@@ -937,6 +971,7 @@ pub(crate) fn apply_club_overrides(
             api_id: None,
             overall: c.strength,
             market_value: c.market_value,
+            contract_until: c.contract_until,
             attributes: c.effective_attributes(),
             stats: PlayerStats::default(),
             suspension: None,
@@ -1186,6 +1221,7 @@ pub fn sync_add_to_state(
         api_id: None,
         overall: entry.strength,
         market_value: entry.market_value,
+        contract_until: entry.contract_until,
         attributes: entry.effective_attributes(),
         stats: PlayerStats::default(),
         suspension: None,

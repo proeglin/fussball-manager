@@ -184,22 +184,31 @@ fn transfer_moves_player_and_money() {
     let seller = s.leagues[1].clubs[0].clone(); // 2. Bundesliga
     let buyer = s.leagues[0].clubs[0].clone(); // FC Bayern, ligaübergreifend
     let p = seller.players[0].clone();
+    let expected_fee =
+        sim_core::transfer::transfer_fee(p.market_value, p.contract_until, s.season_year);
     let r = dispatch(
         &mut s,
         "transfer",
         json!({"player_id": p.id, "to_club_id": buyer.id}),
     )
     .unwrap();
-    assert_eq!(r["fee"].as_u64().unwrap(), p.market_value);
-    let (new_club, _) = s.find_player(p.id).unwrap();
+    assert_eq!(r["fee"].as_u64().unwrap(), expected_fee);
+    let (new_club, moved) = s.find_player(p.id).unwrap();
     assert_eq!(new_club.id, buyer.id);
+    assert!(
+        (s.season_year + 3..=s.season_year + 5).contains(&moved.contract_until),
+        "Neuer Vertrag nach Transfer erwartet in {}..={}, bekam {}",
+        s.season_year + 3,
+        s.season_year + 5,
+        moved.contract_until
+    );
     assert_eq!(
         s.find_club(buyer.id).unwrap().1.budget,
-        buyer.budget - p.market_value
+        buyer.budget - expected_fee
     );
     assert_eq!(
         s.find_club(seller.id).unwrap().1.budget,
-        seller.budget + p.market_value
+        seller.budget + expected_fee
     );
     // zu niedriges Angebot / kein Budget
     let q = s.leagues[0].clubs[0]

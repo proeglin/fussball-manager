@@ -446,6 +446,7 @@ mod tests {
                 birth_date: Some("2001-03-14".into()),
                 strength: Some(82),
                 market_value: Some(15_000_000),
+                contract_until: Some(2030),
                 attributes: Some(serde_json::json!({
                     "kind": "midfielder",
                     "pace": 80,

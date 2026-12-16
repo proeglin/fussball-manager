@@ -102,13 +102,14 @@ export interface Player {
   api_id?: string | null;
   overall: number;
   market_value: number;
+  contract_until: number;
   attributes?: PlayerAttributes;
   stats?: PlayerStats;
   suspension?: SuspensionStatus | null;
   injury?: InjuryStatus | null;
   league_yellow_cards?: number;
 }
-export interface MarketEntry extends Player { club_id: number; club_name: string; league_id: string }
+export interface MarketEntry extends Player { club_id: number; club_name: string; league_id: string; transfer_fee: number }
 
 export type EventKind =
   | { type: "goal"; scorer: number; assist?: number | null; penalty?: boolean; own_goal?: boolean }
@@ -175,6 +176,7 @@ export interface TableRow {
 export interface ScorerRow { player_id: number; name: string; club_id: number; club_name: string; goals: number; assists: number }
 export interface Squad {
   club: { id: number; name: string; short: string; budget: number; league_id: string };
+  season_year?: number;
   players: Player[];
 }
 export interface TransferRecord {
@@ -185,7 +187,7 @@ export interface FinishSummary {
 }
 export interface MarketFilter {
   league_id?: string; club_id?: number; position?: PositionFilter; min_overall?: number;
-  max_value?: number; name?: string; limit?: number;
+  max_value?: number; name?: string; expiring_only?: boolean; limit?: number;
 }
 
 export interface RoundView {
@@ -354,6 +356,8 @@ export interface SeasonRolloverReport {
   players_improved: number;
   players_declined: number;
   clubs_promoted_relegated: number;
+  contracts_renewed?: number;
+  contracts_expired?: number;
 }
 
 export interface SeasonSummary {
@@ -398,6 +402,7 @@ export interface EditorPlayerView {
   age: number;
   strength: number;
   market_value: number;
+  contract_until: number;
   attributes: PlayerAttributes;
   api_id?: string | null;
 }
@@ -425,5 +430,6 @@ export interface NewPlayerInput {
   birth_date?: string | null;
   strength?: number | null;
   market_value?: number | null;
+  contract_until?: number | null;
   attributes?: PlayerAttributes | Record<string, unknown> | null;
 }

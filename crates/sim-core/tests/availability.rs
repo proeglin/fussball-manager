@@ -344,6 +344,7 @@ fn absence_of_star_player_lowers_team_rating_and_thin_squad_fallback_is_safe() {
                 api_id: None,
                 overall: ov,
                 market_value: 1_000_000,
+                contract_until: 2029,
                 attributes: PlayerAttributes::from_overall(pos, ov, pid as u64),
                 stats: PlayerStats::default(),
                 suspension: None,

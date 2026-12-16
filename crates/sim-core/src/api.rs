@@ -441,7 +441,7 @@ pub fn dispatch_with_db(
             let ClubArgs { club_id } = args(a)?;
             let c = state.club_any(club_id).ok_or("Verein nicht gefunden")?;
             Ok(
-                json!({"club": {"id": c.id, "name": c.name, "short": c.short, "budget": c.budget, "league_id": c.league_id}, "players": c.players}),
+                json!({"club": {"id": c.id, "name": c.name, "short": c.short, "budget": c.budget, "league_id": c.league_id}, "season_year": state.season_year, "players": c.players}),
             )
         }
         "match_report" => {

@@ -164,9 +164,13 @@ pub(crate) fn build_competitions<C: AsRef<str>>(
                 budget_m: None,
                 players: None,
             };
-            let mut players =
-                real_squad(&cdef, squads.iter().find(|s| s.league_id == "extern"), ids)
-                    .unwrap_or_else(|| generate_squad(&cdef, SquadTemplate::default(), ids, rng));
+            let mut players = real_squad(
+                &cdef,
+                1,
+                squads.iter().find(|s| s.league_id == "extern"),
+                ids,
+            )
+            .unwrap_or_else(|| generate_squad(&cdef, SquadTemplate::default(), ids, rng));
             ensure_playable_squad(&cdef, &mut players, ids, rng);
             if let Some(db) = overrides {
                 crate::editor::apply_club_overrides(&e.name, &mut players, ids, db);

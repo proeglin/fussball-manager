@@ -578,6 +578,11 @@ fn fnv1a_model(s: &str) -> u64 {
     h
 }
 
+/// Rückwärtskompatibles Default-Vertragsende (für v1-Saves & Custom-DB-Einträge ohne `contract_until`).
+pub fn default_contract_until() -> u16 {
+    2029
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct Player {
     pub id: PlayerId,
@@ -601,6 +606,9 @@ pub struct Player {
     pub overall: u8,
     /// Marktwert in Euro.
     pub market_value: u64,
+    /// Vertragsende-Jahr (z. B. 2027..=2031 zur Startsaison 2026/27).
+    #[serde(default = "default_contract_until")]
+    pub contract_until: u16,
     /// Positions-spezifische Detailattribute (EA SPORTS FC 27).
     pub attributes: PlayerAttributes,
     /// Akkumulierte Saisonstatistiken.
@@ -633,6 +641,8 @@ struct PlayerWire {
     api_id: Option<String>,
     overall: u8,
     market_value: u64,
+    #[serde(default = "default_contract_until")]
+    contract_until: u16,
     #[serde(default)]
     attributes: Option<PlayerAttributes>,
     #[serde(default)]
@@ -675,6 +685,7 @@ impl<'de> Deserialize<'de> for Player {
             api_id: w.api_id,
             overall: w.overall,
             market_value: w.market_value,
+            contract_until: w.contract_until,
             attributes,
             stats: w.stats,
             suspension: w.suspension,

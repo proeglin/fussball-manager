@@ -28,8 +28,9 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 * **Dashboard & Statistik-Center:** Tabellen, Ergebnisse, Torschützen, Pokal-/CL-Ansichten, klickbare Vereine
   (**Kader-Modal**, gruppiert nach Torwart/Verteidigung/Mittelfeld/Sturm) sowie ein eigenes **Statistik-Center**
   (KPIs, Top-Scorer, Vorlagen, Zweikämpfe, Fairplay, Team-Statistiken und Saison-Chronik).
-* **Transfermarkt:** Spieler zwischen allen Vereinen (auch ligaübergreifend und mit den 26 CL-/EL-Externen)
-  transferieren, mit Positions-/Positionsgruppen-Filter, Marktwerten und Budgets.
+* **Transfermarkt & Vertragslaufzeiten:** Spieler zwischen allen 288 Vereinen (auch ligaübergreifend und mit den 26 CL-/EL-Externen)
+  transferieren, mit Positions-/Positionsgruppen-Filter, Filter „Nur auslaufende Verträge“, kalibrierten Marktwerten (`100 Tsd.–180 Mio. €`),
+  Vertragslaufzeiten (`contract_until`), restlaufzeitabhängiger Ablöse (`0 €` ablösefrei / ~`55 %` auslaufend / `100 %` / ~`115 %` ≥ 4 J.) und Budgets.
 * **Saisonwechsel & Auf-/Abstieg:** Am Saisonende fasst `SeasonEndModal` Meister, Pokalsieger und Auf-/Absteiger
   zusammen und startet nahtlos die nächste Saison (Auf-/Abstieg, Prämien, Alterung/Entwicklung/Nachwuchs,
   Berger-Spielpläne für alle 14 Ligen, dynamische CL- & Europa-League-Qualifikation, Chronik).
@@ -254,7 +255,7 @@ npm run dev:web                         # Entwicklungsserver http://localhost:14
 
 ```powershell
 cargo fmt --all -- --check              # Formatierung (Fix: cargo fmt --all); Ausgabe leer = ok
-cargo test --workspace                  # alle 61 Workspace-Tests (58 in sim-core über 8 Suiten + 3 in src-tauri)
+cargo test --workspace                  # alle 65 Workspace-Tests (62 in sim-core über 9 Suiten + 3 in src-tauri)
 npm --prefix frontend run check         # svelte-check -> "0 errors" (2 bekannte state_referenced_locally-Warnungen)
 cargo check -p sim-wasm --target wasm32-unknown-unknown   # Kern muss WASM-kompatibel bleiben
 npm run build:web                       # optional: Vite-Produktionsbuild
@@ -399,7 +400,7 @@ Alle Typen in `crates/sim-core/src/model.rs` (serde-serialisierbar). Aliase: `Cl
 | Typ | Felder / Bedeutung |
 |---|---|
 | `Position` | 11 deutsche Taktik-Positionen: `TW` (Torwart), `IV` (Innenverteidiger), `LV` (Linker Verteidiger), `RV` (Rechter Verteidiger), `DM` (Defensives Mittelfeld), `OM` (Offensives Mittelfeld), `LM` (Linkes Mittelfeld), `RM` (Rechtes Mittelfeld), `ST` (Stürmer), `LF` (Linker Flügelstürmer), `RF` (Rechter Flügelstürmer). `Position::line()` gruppiert in `PositionGroup` (`Torwart`, `Verteidigung`, `Mittelfeld`, `Sturm`); `label_de()` liefert den deutschen Vollnamen. **v1-Save-Aliase:** Custom-`Deserialize` mappt ältere Spielstände mit `"GK"`/`"DF"`/`"MF"`/`"FW"` (sowie englische Bezeichnungen) verlustfrei auf `TW`/`IV`/`DM`/`ST`. |
-| `Player` | `id`, `name` (Anzeigename), `first_name` (leer `""` bei Künstlername), `last_name` (Nachname oder `common_name`), `position`, `age`, `birth_date?`, `api_id?` (TheSportsDB-`idPlayer`; generierte Spieler: `None`), `overall` (1–99, FC 27), `market_value` (€), `attributes` (`PlayerAttributes`, positions-spezifisches Serde-Enum mit v1-Fallback beim Laden alter Saves), `stats` (`PlayerStats`, `#[serde(default)]`, nur serialisiert wenn nicht leer), `suspension?` (`Option<SuspensionStatus>`, `#[serde(default)]`), `injury?` (`Option<InjuryStatus>`, `#[serde(default)]`), `league_yellow_cards` (`u16`, `#[serde(default)]`) |
+| `Player` | `id`, `name` (Anzeigename), `first_name` (leer `""` bei Künstlername), `last_name` (Nachname oder `common_name`), `position`, `age`, `birth_date?`, `api_id?` (TheSportsDB-`idPlayer`; generierte Spieler: `None`), `overall` (1–99, FC 27), `market_value` (€, kalibriert `100 Tsd.–180 Mio. €`), `contract_until` (`u16`, Vertragsende-Jahr, `#[serde(default = "default_contract_until")]` = `2029` für v1-Save-Kompat), `attributes` (`PlayerAttributes`, positions-spezifisches Serde-Enum mit v1-Fallback beim Laden alter Saves), `stats` (`PlayerStats`, `#[serde(default)]`, nur serialisiert wenn nicht leer), `suspension?` (`Option<SuspensionStatus>`, `#[serde(default)]`), `injury?` (`Option<InjuryStatus>`, `#[serde(default)]`), `league_yellow_cards` (`u16`, `#[serde(default)]`) |
 | `PlayerAttributes` | Intern getaggtes Enum (`kind`: `goalkeeper` \| `defender` \| `midfielder` \| `forward`, alle Werte `u8` in `1..=99`): **TW** 5 Torwartwerte (`diving`, `handling`, `kicking`, `positioning`, `reflexes`); **Verteidigung** 6 Hauptwerte (`pace`, `shooting`, `passing`, `dribbling`, `defending`, `physicality`) + 3 Defensive (`awareness`, `standing_tackle`, `sliding_tackle`); **Mittelfeld** 6 Hauptwerte + 5 Technik (`skill_dribbling`, `curve`, `fk_accuracy`, `long_passing`, `ball_control`); **Angriff** 6 Hauptwerte + 5 Angriff (`crossing`, `finishing`, `heading_accuracy`, `short_passing`, `volleys`). Fließen in `sim.rs` (Teil-Ratings, Torschützen-/Vorlagen-/Zweikampf-/Karten-Gewichte) ein und entwickeln sich in `season.rs` mit `overall` mit. |
 | `SuspensionStatus` / `SuspensionReason` | Aktive Spielsperre: `reason` (`red_card` \| `second_yellow` \| `yellow_accumulation`) und `matches_remaining: u8` |
 | `InjuryStatus` | Aktive Verletzung: `kind` (z. B. „Muskelverletzung“, „Bänderdehnung“, „Knieverletzung“) und `matches_remaining: u8` |
@@ -416,7 +417,7 @@ Alle Typen in `crates/sim-core/src/model.rs` (serde-serialisierbar). Aliase: `Cl
 | `Step` | `label`, `date?`, `league_day?` (Liga-Spieltag k), `rounds: Vec<(Wettbewerbs-ID, Rundennr)>` |
 | `GameState` (`state.rs`) | `seed`, `season_year`, `season_history`, `leagues`, `competitions`, `external_clubs`, `selection`, `calendar: Vec<Step>`, `current_matchday` (= aktueller Kalenderschritt, 1-basiert), `transfers`, interner `rng` und ID-Zähler |
 | `TransferRecord` | `matchday`, `player_id`, `player_name`, `from_club`, `to_club`, `fee` |
-| `MarketFilter` / `MarketEntry` | Filter: `league_id`, `club_id`, `position` (`PositionFilter`: exakte Detail-Position `TW`…`RF` **oder** Positionsgruppe `TW`/`Torwart`, `ABW`/`Verteidigung`, `MF`/`Mittelfeld`, `ST_GRP`/`Sturm`), `min_overall`, `max_value`, `name`, `limit`; Eintrag = Player (flatten) + `club_id`, `club_name`, `league_id` |
+| `MarketFilter` / `MarketEntry` | Filter: `league_id`, `club_id`, `position` (`PositionFilter`: exakte Detail-Position `TW`…`RF` **oder** Positionsgruppe `TW`/`Torwart`, `ABW`/`Verteidigung`, `MF`/`Mittelfeld`, `ST_GRP`/`Sturm`), `min_overall`, `max_value`, `name`, `expiring_only` (`bool`, `contract_until <= season_year + 1`), `limit`; Eintrag = Player (flatten) + `club_id`, `club_name`, `league_id`, `transfer_fee` (Ablöse inkl. Restlaufzeit-Modifikator) |
 
 Wichtige Zusammenhänge:
 
@@ -588,7 +589,8 @@ Budgets werden verschoben und ein `TransferRecord` angelegt. Externe haben Budge
 * **Spieler-Alterung, Entwicklung, Karriereenden & Nachwuchs (`advance_to_next_season`):**
   * Alle Spieler altern um **+1 Jahr** (`season_year += 1`); `PlayerStats`, `league_yellow_cards`, Sperren und Verletzungen werden zurückgesetzt.
   * Deterministische Stärke-Entwicklung (gedeckt auf `35..=99`): Talente (≤ 22) `+0..+4`, Prime (23–29) `-1..+2`, Erfahrene (30–33) `-2..+1`, Veteranen (≥ 34) `-1..-4` (Torhüter langsamer); Marktwerte werden neu berechnet.
-  * Karriereenden ab ~36 (TW ab ~38; sicher ab 40/42) werden durch 17–19-jährige Nachwuchsspieler auf der gleichen Position ersetzt; zusätzlich garantieren Auffüllregeln mindestens 2 Torhüter und 18 Kaderplätze je Verein.
+  * Karriereenden ab ~36 (TW ab ~38; sicher ab 40/42) werden durch 17–19-jährige Nachwuchsspieler auf der gleichen Position ersetzt (mit 4–5-Jahres-Vertrag `new_season_year + 4..=5`); zusätzlich garantieren Auffüllregeln mindestens 2 Torhüter und 18 Kaderplätze je Verein.
+  * **Vertragslaufzeiten beim Saisonwechsel:** Verträge mit `contract_until <= new_season_year` werden zu einem Großteil realistisch verlängert (`+2..=4` Jahre je nach Alter), während vereinzelte Rand-/Veteranen-Verträge auf `contract_until == new_season_year` (ablösefrei für `0 €` auf dem Transfermarkt) auslaufen, ohne jemals den Mindestkader (18 Spieler / 2 TW) zu unterschreiten (`SeasonRolloverReport::{contracts_renewed, contracts_expired}`).
 * **Neuer Spielplan & Pokale:** Alle aktiven Ligen erhalten einen vollständigen Hin- & Rückrunden-Spielplan nach der **Berger-/Kreismethode** (`schedule::round_robin`, `2 * (N - 1)` Spieltage, realistische Daten von Aug `Y` bis Mai `Y+1`). Nationale Pokale nutzen die aktuellen Vereine des Landes; die **UEFA Champions League** qualifiziert dynamisch Titelverteidiger + Top 4 jeder aktiven Tier-1-Liga + europäische Externe und erzeugt die 8 Ligaphasen-Spieltage kollisionsfrei per Kreismethode.
 * **Chronik & Save-Kompatibilität:** Jede abgeschlossene Saison wird inkl. `SeasonRolloverReport` in `GameState::season_history` archiviert. `season_year` und `season_history` tragen `#[serde(default)]`, sodass bestehende v1-Spielstände ohne Migration ladbar bleiben.
 
@@ -603,7 +605,8 @@ Budgets werden verschoben und ein `TransferRecord` angelegt. Externe haben Budge
   * `position`: Pflichtfeld, zwingend eine der 11 deutschen Taktik-Positionen (`TW`, `IV`, `LV`, `RV`, `DM`, `OM`, `LM`, `RM`, `ST`, `LF`, `RF`).
   * `birth_date`: Pflichtfeld, gültiges Kalenderdatum `YYYY-MM-DD` (inkl. Schaltjahr-/Monatstage-Prüfung), Alter zur Startsaison 2026/27 (`2026-08-01`) zwischen `15` und `50` Jahren.
   * `strength`: Pflichtfeld, Ganzzahl `35..=99`.
-  * `market_value`: Pflichtfeld, `100_000..=500_000_000` € (`0.1..=500.0` Mio. €; optionaler „Schätzen“-Button im UI).
+  * `market_value`: Pflichtfeld, `100_000..=500_000_000` € (`0.1..=500.0` Mio. €; optionaler „Schätzen“-Button im UI schlägt Marktwert & Vertragslaufzeit vor).
+  * `contract_until`: Pflichtfeld, Ganzzahl `2027..=2036` (alte Custom-Overrides ohne `contract_until` laden via `#[serde(default = "default_contract_until")]` als `2029` sauber weiter).
 * **Entfern-Schutz & Live-Sync:** Verhindert mit deutscher Fehlermeldung, dass ein Verein unter **11 Spieler** oder **0 Torhüter (`TW`)** fällt. Bei laufender Saison werden neue Spieler sicher mit nächster freier `PlayerId` synchronisiert; entfernte Spieler werden im laufenden Spielstand nur entfernt, wenn keine MatchEvent-/Transfer-Referenzen beschädigt werden (andernfalls greift die Entfernung ab der nächsten neuen Saison). Über `editor_reset_club` / `editor_reset_all` lassen sich einzelne Vereine oder die gesamte Datenbank zurücksetzen.
 
 ---
@@ -675,7 +678,7 @@ Nur noch tatsächlich offene Themen (bereits umgesetzt: 2026/27-Datenbasis, 11 d
 
 | Thema | Offener Punkt |
 |---|---|
-| **Relegation & Verträge** | Relegations-Playoffs (z. B. Platz 16 vs. Platz 3 in DE, Playoffs in EN/ES/IT) und Spieler-Vertragslaufzeiten / ablösefreie Wechsel fehlen noch. |
+| **Relegation** | Relegations-Playoffs (z. B. Platz 16 vs. Platz 3 in DE, Playoffs in EN/ES/IT) fehlen noch (Vertragslaufzeiten & ablösefreie Wechsel sind in Meilenstein 2 umgesetzt). |
 | **Manuelle Aufstellung** | Startelf wird derzeit automatisch aus verfügbaren Spielern nach Stärke/Position gebildet; manuelle Aufstellungs- und Formationswahl fehlt noch. |
 | **Pokal-Modus** | Pokale und CL-K.o. sind Einzelspiele statt Hin-/Rückspiel; keine Qualifikationsrunden/Amateurklubs; K.o.-Auslosung ist zufällig statt realer Paarungen. |
 | **Pokal-Torschützen im Dashboard** | Im Statistik-Center per Wettbewerbsfilter bereits abrufbar; ein eigener Pokal-/CL-Torschützen-Tab im Dashboard fehlt noch. |

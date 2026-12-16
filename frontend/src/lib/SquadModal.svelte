@@ -32,6 +32,7 @@
   });
 
   const absences = $derived(absenceCounts(squad?.players ?? []));
+  const seasonYear = $derived(squad?.season_year ?? 2026);
 
   const byGroup = (groupId: PositionGroupFilter): Player[] =>
     (squad?.players ?? [])
@@ -117,6 +118,7 @@
                         <th>Geboren</th>
                         <th class="num">Stärke</th>
                         <th class="num">Marktwert</th>
+                        <th class="num">Vertrag</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -195,10 +197,27 @@
                             <span class="nv-badge bg-nv-primary text-nv-on-primary">{p.overall}</span>
                           </td>
                           <td class="num font-semibold">{eur(p.market_value)}</td>
+                          <td class="num">
+                            {#if p.contract_until <= seasonYear}
+                              <span
+                                class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-[11px] text-nv-primary"
+                                title="Vertrag ausgelaufen – ablösefrei">
+                                Ablösefrei
+                              </span>
+                            {:else if p.contract_until <= seasonYear + 1}
+                              <span
+                                class="nv-num font-bold text-nv-warning-bright"
+                                title="Auslaufender Vertrag">
+                                bis {p.contract_until}
+                              </span>
+                            {:else}
+                              <span class="nv-num text-nv-on-dark-mute">bis {p.contract_until}</span>
+                            {/if}
+                          </td>
                         </tr>
                         {#if expanded}
                           <tr class="bg-black/40">
-                            <td colspan="6" class="p-3 whitespace-normal">
+                            <td colspan="7" class="p-3 whitespace-normal">
                               <PlayerAttributesPanel
                                 name={p.name}
                                 firstName={p.first_name}
@@ -210,7 +229,7 @@
                           </tr>
                         {/if}
                       {:else}
-                        <tr><td colspan="6" class="text-nv-ash">Keine Spieler</td></tr>
+                        <tr><td colspan="7" class="text-nv-ash">Keine Spieler</td></tr>
                       {/each}
                     </tbody>
                   </table>

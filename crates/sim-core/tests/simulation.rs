@@ -39,6 +39,7 @@ fn make_club(id: ClubId, name: &str, overall: u8) -> Club {
                 api_id: None,
                 overall: rating,
                 market_value: 1_000_000,
+                contract_until: 2029,
                 attributes: PlayerAttributes::from_overall(pos, rating, pid as u64),
                 stats: PlayerStats::default(),
                 suspension: None,

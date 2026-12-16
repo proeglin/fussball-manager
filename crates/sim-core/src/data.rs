@@ -57,6 +57,8 @@ pub struct PlayerDef {
     pub age: u8,
     pub overall: u8,
     pub market_value: Option<u64>,
+    #[serde(default)]
+    pub contract_until: Option<u16>,
 }
 
 /// Echter Spielplan einer Liga: Spieltage mit Paarungen (Vereinsnamen wie in der Liga-Datei).
@@ -106,6 +108,9 @@ pub struct RealPlayerDef {
     /// Echte Gesamtstärke (EA SPORTS FC 27), sonst FNV-1a-Fallback.
     #[serde(default)]
     pub overall: Option<u8>,
+    /// Vertragsende-Jahr (z. B. 2027..=2031).
+    #[serde(default)]
+    pub contract_until: Option<u16>,
     /// Echte Detailattribute (EA SPORTS FC 27), sonst deterministisch aus `overall` abgeleitet.
     #[serde(default)]
     pub attributes: Option<PlayerAttributes>,
@@ -134,9 +139,66 @@ fn age_from(born: Option<&str>) -> Option<u8> {
     u8::try_from(age).ok()
 }
 
+/// Deterministische Fallback-Vertragslaufzeit für generierte oder unvollständige Spieler.
+pub(crate) fn fallback_contract_until(
+    seed_key: &str,
+    age: u8,
+    overall: u8,
+    club_strength: u8,
+    season_year: u16,
+) -> u16 {
+    let h = fnv1a(seed_key);
+    let roll = (h >> 8) % 100;
+    let years: u16 = if age >= 33 {
+        if roll < 44 {
+            1
+        } else if roll < 88 {
+            2
+        } else {
+            3
+        }
+    } else if (age <= 24 && overall + 2 >= club_strength) || overall >= 82 {
+        if roll < 5 {
+            1
+        } else if roll < 15 {
+            2
+        } else if roll < 42 {
+            3
+        } else if roll < 76 {
+            4
+        } else {
+            5
+        }
+    } else if overall + 4 < club_strength {
+        if roll < 20 {
+            1
+        } else if roll < 52 {
+            2
+        } else if roll < 80 {
+            3
+        } else if roll < 95 {
+            4
+        } else {
+            5
+        }
+    } else if roll < 13 {
+        1
+    } else if roll < 42 {
+        2
+    } else if roll < 74 {
+        3
+    } else if roll < 94 {
+        4
+    } else {
+        5
+    };
+    season_year.saturating_add(years)
+}
+
 /// Kader aus echten Daten (EA SPORTS FC 27 Werte, mit deterministischem FNV-1a-Fallback).
 pub(crate) fn real_squad(
     def: &ClubDef,
+    tier: u8,
     squads: Option<&SquadFileDef>,
     ids: &mut Ids,
 ) -> Option<Vec<Player>> {
@@ -155,11 +217,29 @@ pub(crate) fn real_squad(
                 let overall = p.overall.map(|v| v.clamp(1, 99)).unwrap_or_else(|| {
                     (def.strength as i32 - 12 + (h % 19) as i32).clamp(30, 95) as u8
                 });
-                let value_noise = 0.92 + ((h >> 20) % 17) as f64 / 100.0;
-                let market_value = (((market_value(overall, age) as f64 * value_noise / 10_000.0)
-                    .round() as u64)
-                    * 10_000)
-                    .clamp(50_000, 250_000_000);
+                let base_mv = market_value_for_club(overall, age, tier, def.strength);
+                let value_noise = 0.95 + ((h >> 20) % 11) as f64 / 100.0;
+                let raw_mv = base_mv as f64 * value_noise;
+                let step = if raw_mv >= 1_000_000.0 {
+                    100_000.0
+                } else {
+                    50_000.0
+                };
+                let market_value =
+                    (((raw_mv / step).round() as u64) * step as u64).clamp(100_000, 180_000_000);
+                let contract_until = p.contract_until.filter(|&y| y >= 2027).unwrap_or_else(|| {
+                    fallback_contract_until(
+                        &format!(
+                            "contract|{}|{}",
+                            p.api_id.as_deref().unwrap_or(&p.name),
+                            def.name
+                        ),
+                        age,
+                        overall,
+                        def.strength,
+                        2026,
+                    )
+                });
                 let (first_name, last_name) = match (&p.first_name, &p.last_name) {
                     (Some(fn_), Some(ln_)) if !ln_.trim().is_empty() => {
                         (fn_.trim().to_string(), ln_.trim().to_string())
@@ -181,6 +261,7 @@ pub(crate) fn real_squad(
                     api_id: p.api_id.clone(),
                     overall,
                     market_value,
+                    contract_until,
                     attributes,
                     stats: PlayerStats::default(),
                     suspension: None,
@@ -220,19 +301,34 @@ pub(crate) fn generate_player_name(rng: &mut Rng) -> String {
     )
 }
 
-/// Marktwert (Euro) aus echter Gesamtstärke und Alter (kalibriert auf FC-27-Ratings).
+/// Marktwert (Euro) aus echter Gesamtstärke und Alter (kalibriert auf FC-27-Ratings, 100 Tsd. – 180 Mio. €).
 pub fn market_value(overall: u8, age: u8) -> u64 {
-    let base = 50_000.0 * 1.17f64.powi(overall as i32 - 40);
+    market_value_for_club(overall, age, 1, 78)
+}
+
+/// Marktwert (Euro) zusätzlich gewichtet nach Liganiveau (`tier`) und Vereinsstärke (`club_strength`).
+pub fn market_value_for_club(overall: u8, age: u8, tier: u8, club_strength: u8) -> u64 {
+    let base = 50_000.0 * 1.185f64.powi(overall as i32 - 44);
     let age_factor = match age {
-        0..=21 => 1.3,
-        22..=25 => 1.1,
-        26..=28 => 1.0,
-        29..=31 => 0.75,
-        32..=34 => 0.45,
-        35..=37 => 0.25,
+        0..=18 => 1.15,
+        19..=21 => 1.25,
+        22..=25 => 1.12,
+        26..=28 => 1.00,
+        29..=30 => 0.78,
+        31..=32 => 0.55,
+        33..=34 => 0.35,
+        35..=36 => 0.20,
         _ => 0.12,
     };
-    (((base * age_factor / 10_000.0).round() as u64) * 10_000).clamp(50_000, 250_000_000)
+    let tier_factor = if tier <= 1 { 1.0 } else { 0.78 };
+    let club_factor = (0.80 + (club_strength as f64 - 60.0) * 0.01).clamp(0.80, 1.08);
+    let raw = base * age_factor * tier_factor * club_factor;
+    let step = if raw >= 1_000_000.0 {
+        100_000.0
+    } else {
+        50_000.0
+    };
+    (((raw / step).round() as u64) * step as u64).clamp(100_000, 180_000_000)
 }
 
 pub(crate) fn default_budget(strength: u8) -> u64 {
@@ -280,6 +376,13 @@ pub(crate) fn generate_squad(
             ids.player += 1;
             let ovr = overall as u8;
             let attr_seed = fnv1a(&format!("{name}|{}|{}", def.name, ids.player));
+            let contract_until = fallback_contract_until(
+                &format!("gen|{name}|{}|{}", def.name, ids.player),
+                age,
+                ovr,
+                def.strength,
+                2026,
+            );
             players.push(Player {
                 id: ids.player,
                 name,
@@ -290,7 +393,8 @@ pub(crate) fn generate_squad(
                 birth_date: None,
                 api_id: None,
                 overall: ovr,
-                market_value: market_value(ovr, age),
+                market_value: market_value_for_club(ovr, age, 1, def.strength),
+                contract_until,
                 attributes: PlayerAttributes::from_overall(pos, ovr, attr_seed),
                 stats: PlayerStats::default(),
                 suspension: None,
@@ -383,9 +487,18 @@ fn build_league(
                         birth_date: None,
                         api_id: None,
                         overall: p.overall,
-                        market_value: p
-                            .market_value
-                            .unwrap_or_else(|| market_value(p.overall, p.age)),
+                        market_value: p.market_value.unwrap_or_else(|| {
+                            market_value_for_club(p.overall, p.age, def.tier, c.strength)
+                        }),
+                        contract_until: p.contract_until.unwrap_or_else(|| {
+                            fallback_contract_until(
+                                &format!("def|{}|{}", p.name, c.name),
+                                p.age,
+                                p.overall,
+                                c.strength,
+                                2026,
+                            )
+                        }),
                         attributes: PlayerAttributes::from_overall(
                             p.position, p.overall, attr_seed,
                         ),
@@ -396,7 +509,7 @@ fn build_league(
                     }
                 })
                 .collect(),
-            None => match real_squad(c, squads, ids) {
+            None => match real_squad(c, def.tier, squads, ids) {
                 Some(mut p) => {
                     ensure_playable_squad(c, &mut p, ids, rng);
                     if let Some(db) = overrides {

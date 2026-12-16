@@ -14,6 +14,7 @@
   let leagueId = $state("");
   let position = $state<PositionFilter | "">("");
   let name = $state("");
+  let expiringOnly = $state(false);
   let results = $state<MarketEntry[]>([]);
   let history = $state<TransferRecord[]>([]);
   let buyer = $state<Record<number, number>>({});
@@ -31,6 +32,7 @@
         league_id: leagueId || undefined,
         position: position || undefined,
         name: name || undefined,
+        expiring_only: expiringOnly || undefined,
         limit: 50,
       });
       history = (await api.transfers()).slice().reverse();
@@ -40,12 +42,18 @@
   }
   search();
 
+  function toggleExpiring() {
+    expiringOnly = !expiringOnly;
+    search();
+  }
+
   async function buy(p: MarketEntry) {
     const to = buyer[p.id];
     if (!to) return (error = "Käuferverein wählen");
     try {
       const r = await api.transfer(p.id, to);
-      message = `${r.player_name}: ${clubName(r.from_club)} → ${clubName(r.to_club)} für ${eur(r.fee)}`;
+      const feeLabel = r.fee === 0 ? "ablösefrei (0 €)" : `für ${eur(r.fee)}`;
+      message = `${r.player_name}: ${clubName(r.from_club)} → ${clubName(r.to_club)} ${feeLabel}`;
       error = "";
       await search();
       onchange();
@@ -55,31 +63,50 @@
   }
 </script>
 
-<div class="nv-panel mb-5 grid gap-2.5 p-3.5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr_auto]">
-  <select class="nv-field w-full" bind:value={leagueId} onchange={search} aria-label="Liga">
-    <option value="">Alle Ligen</option>
-    {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
-    <option value="extern">Europapokal-Gäste (extern)</option>
-  </select>
-  <select class="nv-field w-full" bind:value={position} onchange={search} aria-label="Position">
-    <option value="">Alle Positionen</option>
-    <optgroup label="Mannschaftsteile">
-      {#each POSITION_GROUPS as g}
-        <option value={g.id}>{g.label} ({g.positions.join(", ")})</option>
-      {/each}
-    </optgroup>
-    <optgroup label="Einzelpositionen">
-      {#each ALL_POSITIONS as p}
-        <option value={p}>{p} – {positionLabel(p)}</option>
-      {/each}
-    </optgroup>
-  </select>
-  <input
-    class="nv-field w-full"
-    placeholder="Spielername suchen …"
-    bind:value={name}
-    onkeydown={(e) => e.key === "Enter" && search()} />
-  <button type="button" class="nv-btn-primary" onclick={search}>Suchen</button>
+<div class="nv-panel mb-5 space-y-2.5 p-3.5">
+  <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr_auto]">
+    <select class="nv-field w-full" bind:value={leagueId} onchange={search} aria-label="Liga">
+      <option value="">Alle Ligen</option>
+      {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
+      <option value="extern">Europapokal-Gäste (extern)</option>
+    </select>
+    <select class="nv-field w-full" bind:value={position} onchange={search} aria-label="Position">
+      <option value="">Alle Positionen</option>
+      <optgroup label="Mannschaftsteile">
+        {#each POSITION_GROUPS as g}
+          <option value={g.id}>{g.label} ({g.positions.join(", ")})</option>
+        {/each}
+      </optgroup>
+      <optgroup label="Einzelpositionen">
+        {#each ALL_POSITIONS as p}
+          <option value={p}>{p} – {positionLabel(p)}</option>
+        {/each}
+      </optgroup>
+    </select>
+    <input
+      class="nv-field w-full"
+      placeholder="Spielername suchen …"
+      bind:value={name}
+      onkeydown={(e) => e.key === "Enter" && search()} />
+    <button type="button" class="nv-btn-primary" onclick={search}>Suchen</button>
+  </div>
+  <div class="flex flex-wrap items-center gap-2 pt-0.5">
+    <button
+      type="button"
+      class="touch inline-flex min-h-11 items-center gap-2 rounded-[2px] border px-3.5 text-xs font-bold uppercase tracking-wider transition-colors {expiringOnly
+        ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+        : 'border-white/20 bg-[#111111] text-nv-on-dark hover:border-nv-warning-bright/70'}"
+      aria-pressed={expiringOnly}
+      onclick={toggleExpiring}>
+      <span
+        class="inline-block size-2 {expiringOnly ? 'bg-black' : 'bg-nv-warning-bright'}"
+        aria-hidden="true"></span>
+      <span>Nur auslaufende Verträge</span>
+    </button>
+    <span class="text-xs text-nv-ash">
+      Ablöse berücksichtigt Restlaufzeit (Auslaufend ≈ 55 %, Ablösefrei = 0 €, ≥ 4 J. ≈ 115 %).
+    </span>
+  </div>
 </div>
 
 {#if message}
@@ -89,8 +116,8 @@
   <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-3.5 font-bold text-nv-on-dark">{error}</p>
 {/if}
 
-<div class="grid items-start gap-5 xl:grid-cols-[2.2fr_1fr]">
-  <section class="nv-panel relative p-4 md:p-5">
+<div class="grid items-start gap-5 xl:grid-cols-[2.5fr_1fr]">
+  <section class="nv-panel relative min-w-0 p-4 md:p-5">
     <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h2 class="text-lg font-bold text-nv-on-dark">Spieler (nach Marktwert)</h2>
@@ -105,6 +132,8 @@
             <th class="num">Alter</th>
             <th class="num">Stärke</th>
             <th class="num">Marktwert</th>
+            <th>Vertrag</th>
+            <th class="num">Ablöse</th>
             <th>Verein</th>
             <th>Transfer (Käufer &amp; Budget)</th>
           </tr>
@@ -114,6 +143,8 @@
             {@const susp = suspensionShortText(p)}
             {@const inj = injuryShortText(p)}
             {@const expanded = expandedPlayerId === p.id}
+            {@const isFree = p.contract_until <= overview.season_year}
+            {@const isExpiring = !isFree && p.contract_until <= overview.season_year + 1}
             <tr class={expanded ? "bg-nv-primary/10" : ""}>
               <td>
                 <span
@@ -150,7 +181,23 @@
               </td>
               <td class="num">{p.age}</td>
               <td class="num"><span class="nv-badge bg-nv-primary text-nv-on-primary">{p.overall}</span></td>
-              <td class="num font-semibold">{eur(p.market_value)}</td>
+              <td class="num font-semibold text-nv-on-dark-mute">{eur(p.market_value)}</td>
+              <td>
+                {#if isFree}
+                  <span class="nv-badge border border-nv-primary bg-nv-primary/15 text-[11px] text-nv-primary">
+                    Ablösefrei
+                  </span>
+                {:else if isExpiring}
+                  <span class="nv-badge nv-num border border-nv-warning-bright/60 bg-nv-warning-bright/15 text-[11px] text-nv-warning-bright">
+                    Auslaufend ({p.contract_until})
+                  </span>
+                {:else}
+                  <span class="nv-num text-xs text-nv-on-dark-mute">bis {p.contract_until}</span>
+                {/if}
+              </td>
+              <td class="num font-bold {isFree || isExpiring ? 'text-nv-primary' : 'text-nv-on-dark'}">
+                {p.transfer_fee === 0 ? "0 €" : eur(p.transfer_fee)}
+              </td>
               <td>
                 <span class="inline-flex items-center gap-2">
                   <Logo name={p.club_name} size={20} />
@@ -159,7 +206,7 @@
               </td>
               <td>
                 <div class="flex items-center gap-2">
-                  <select class="nv-field nv-num min-w-52 py-1.5 text-sm" bind:value={buyer[p.id]} aria-label="Käuferverein">
+                  <select class="nv-field nv-num min-w-44 py-1.5 text-sm" bind:value={buyer[p.id]} aria-label="Käuferverein">
                     <option value={undefined}>Käufer wählen …</option>
                     {#each clubs.filter((c) => c.id !== p.club_id) as c}
                       <option value={c.id}>{c.name} ({eur(c.budget)})</option>
@@ -171,7 +218,7 @@
             </tr>
             {#if expanded}
               <tr class="bg-black/40">
-                <td colspan="7" class="p-3 whitespace-normal">
+                <td colspan="9" class="p-3 whitespace-normal">
                   <PlayerAttributesPanel
                     name={p.name}
                     firstName={p.first_name}
@@ -183,14 +230,14 @@
               </tr>
             {/if}
           {:else}
-            <tr><td colspan="7" class="py-4 text-sm text-nv-ash">Keine Spieler für diesen Filter gefunden.</td></tr>
+            <tr><td colspan="9" class="py-4 text-sm text-nv-ash">Keine Spieler für diesen Filter gefunden.</td></tr>
           {/each}
         </tbody>
       </table>
     </div>
   </section>
 
-  <section class="nv-panel p-4 md:p-5">
+  <section class="nv-panel min-w-0 p-4 md:p-5">
     <div class="mb-3 flex items-center justify-between gap-2 border-b border-white/12 pb-2">
       <h2 class="text-lg font-bold text-nv-on-dark">Getätigte Transfers</h2>
       <span class="nv-badge nv-num border border-white/15 bg-[#111111] text-nv-ash">{history.length}</span>

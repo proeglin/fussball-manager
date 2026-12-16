@@ -1,6 +1,6 @@
 //! Saisonabschluss, Auf- & Abstieg, Spieler-Entwicklung/Nachwuchs und Saisonwechsel.
 use crate::competition::{self, civil_from_days, days_from_civil};
-use crate::data::{self, default_budget, market_value, new_match};
+use crate::data::{self, default_budget, market_value_for_club, new_match};
 use crate::model::*;
 use crate::rng::Rng;
 use crate::schedule;
@@ -95,6 +95,10 @@ pub struct SeasonRolloverReport {
     pub players_improved: usize,
     pub players_declined: usize,
     pub clubs_promoted_relegated: usize,
+    #[serde(default)]
+    pub contracts_renewed: usize,
+    #[serde(default)]
+    pub contracts_expired: usize,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -429,6 +433,7 @@ fn generate_youth_player(
     next_player_id: &mut PlayerId,
     pos: Position,
     club_strength: u8,
+    league_tier: u8,
     new_season_year: u16,
     rng: &mut Rng,
 ) -> Player {
@@ -440,6 +445,7 @@ fn generate_youth_player(
     let birth_year = new_season_year as i32 - age as i32;
     let birth_month = rng.range(1, 12);
     let birth_day = rng.range(1, 28);
+    let contract_until = new_season_year.saturating_add(rng.range(4, 5) as u16);
     let attr_seed =
         (*next_player_id as u64).wrapping_mul(0x9e3779b97f4a7c15) ^ (new_season_year as u64);
     Player {
@@ -452,7 +458,8 @@ fn generate_youth_player(
         birth_date: Some(format!("{birth_year:04}-{birth_month:02}-{birth_day:02}")),
         api_id: None,
         overall,
-        market_value: market_value(overall, age).max(50_000),
+        market_value: market_value_for_club(overall, age, league_tier, club_strength),
+        contract_until,
         attributes: PlayerAttributes::from_overall(pos, overall, attr_seed),
         stats: PlayerStats::default(),
         suspension: None,
@@ -463,6 +470,7 @@ fn generate_youth_player(
 
 fn update_club_squad_for_new_season(
     club: &mut Club,
+    league_tier: u8,
     new_season_year: u16,
     next_player_id: &mut PlayerId,
     rng: &mut Rng,
@@ -494,7 +502,33 @@ fn update_club_squad_for_new_season(
         p.overall = new_ovr;
         p.attributes
             .adjust_for_delta(new_ovr as i32 - old_ovr as i32, rng);
-        p.market_value = market_value(p.overall, p.age).max(50_000);
+        p.market_value = market_value_for_club(p.overall, p.age, league_tier, club.strength);
+
+        // Auslaufende Verträge (`contract_until <= new_season_year`):
+        // Großteil wird realistisch verlängert (+2 bis +4 Jahre je nach Alter),
+        // vereinzelte Rand-/Veteranen-Verträge laufen auf `new_season_year` (ablösefrei!) aus.
+        if p.contract_until <= new_season_year {
+            let renew_prob = if p.overall + 3 >= club.strength && p.age <= 31 {
+                0.92
+            } else if p.age >= 33 || p.overall + 6 < club.strength {
+                0.55
+            } else {
+                0.80
+            };
+            if rng.chance(renew_prob) {
+                let ext: u16 = match p.age {
+                    0..=25 => rng.range(3, 4) as u16,
+                    26..=30 => rng.range(2, 4) as u16,
+                    _ => 2,
+                };
+                p.contract_until = new_season_year.saturating_add(ext);
+                report.contracts_renewed += 1;
+            } else {
+                p.contract_until = new_season_year;
+                report.contracts_expired += 1;
+            }
+        }
+
         kept_players.push(p);
     }
 
@@ -504,6 +538,7 @@ fn update_club_squad_for_new_season(
             next_player_id,
             pos,
             club.strength,
+            league_tier,
             new_season_year,
             rng,
         ));
@@ -520,6 +555,7 @@ fn update_club_squad_for_new_season(
             next_player_id,
             Position::TW,
             club.strength,
+            league_tier,
             new_season_year,
             rng,
         ));
@@ -548,6 +584,7 @@ fn update_club_squad_for_new_season(
             next_player_id,
             pos,
             club.strength,
+            league_tier,
             new_season_year,
             rng,
         ));
@@ -700,9 +737,11 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
 
     let mut rng = state.rng_mut().clone();
     for league in &mut state.leagues {
+        let tier = league.tier;
         for club in &mut league.clubs {
             update_club_squad_for_new_season(
                 club,
+                tier,
                 new_season_year,
                 &mut next_player_id,
                 &mut rng,
@@ -713,6 +752,7 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
     for club in &mut state.external_clubs {
         update_club_squad_for_new_season(
             club,
+            1,
             new_season_year,
             &mut next_player_id,
             &mut rng,
