@@ -35,7 +35,12 @@
   let leagueId = $state("");
   let winnerId = $state<number | null>(null);
   const compName = (id: string) =>
-    overview.leagues.find((l) => l.id === id)?.name ?? overview.competitions.find((c) => c.id === id)?.name ?? id;
+    overview.leagues.find((l) => l.id === id)?.name ??
+    overview.competitions.find((c) => c.id === id)?.name ??
+    overview.postseason?.find((p) => p.id === id)?.name ??
+    id;
+  const isPostseasonMatch = (id: string) =>
+    (overview.postseason ?? []).some((p) => p.id === id);
   let matches = $state<MatchView[]>([]);
   let selected = $state<MatchView | null>(null);
   let lineupOpen = $state(false);
@@ -277,6 +282,7 @@
       <option value="">Alle Wettbewerbe</option>
       {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
       {#each overview.competitions as c}<option value={c.id}>{c.name}</option>{/each}
+      {#each overview.postseason ?? [] as p}<option value={p.id}>{p.name}</option>{/each}
     </select>
     <button
       type="button"
@@ -321,8 +327,13 @@
                   : 'border-white/15 bg-[#101010] text-nv-on-dark hover:border-nv-primary'}"
               onclick={() => select(m)}>
               <span class="min-w-0 flex-1">
-                <span class="block truncate text-xs text-nv-ash">
-                  {compName(m.league_id)}{m.round_name ? ` · ${m.round_name}` : ""}
+                <span class="flex items-center gap-1.5 truncate text-xs text-nv-ash">
+                  {#if isPostseasonMatch(m.league_id)}
+                    <span class="nv-badge border border-nv-warning-bright/60 bg-nv-warning-bright/15 px-1.5 py-0 text-[10px] text-nv-warning-bright">
+                      Postseason
+                    </span>
+                  {/if}
+                  <span class="truncate">{compName(m.league_id)}{m.round_name ? ` · ${m.round_name}` : ""}</span>
                 </span>
                 <span class="mt-0.5 flex items-center gap-1.5 text-sm font-bold text-nv-on-dark">
                   <Logo name={m.home_name} size={18} />
@@ -377,6 +388,14 @@
             <span>{selected.away_name}</span>
             <Logo name={selected.away_name} size={32} />
           </div>
+          {#if selected.prior_home_goals != null && selected.prior_away_goals != null}
+            <div class="w-full border-t border-white/10 pt-2 text-xs text-nv-ash">
+              Hinspiel: {selected.away_name} {selected.prior_away_goals}:{selected.prior_home_goals} {selected.home_name}
+              · <strong class="nv-num text-nv-warning-bright">
+                Gesamt: {score[0] + selected.prior_home_goals}:{score[1] + selected.prior_away_goals}
+              </strong>
+            </div>
+          {/if}
         </div>
 
         <div class="nv-subpanel flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5">
@@ -629,10 +648,12 @@
 
         <button type="button" class="nv-btn-outline w-full" onclick={addEvent}>Ereignis hinzufügen</button>
 
-        {#if selected.knockout && score[0] === score[1]}
+        {#if selected.knockout && score[0] + (selected.prior_home_goals ?? 0) === score[1] + (selected.prior_away_goals ?? 0)}
           <div class="nv-subpanel space-y-2 p-3">
             <span class="block text-xs font-bold uppercase tracking-wider text-nv-warning-bright">
-              K.o.-Spiel, Remis: Wer kommt weiter?
+              {selected.prior_home_goals != null
+                ? "Relegation, Gesamt-Remis: Wer gewinnt das Elfmeterschießen?"
+                : "K.o.-Spiel, Remis: Wer kommt weiter?"}
             </span>
             <select class="nv-field w-full" bind:value={winnerId}>
               <option value={null}>automatisch (Elfmeterschießen)</option>

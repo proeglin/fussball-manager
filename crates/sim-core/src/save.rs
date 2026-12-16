@@ -53,6 +53,7 @@ pub fn build_meta(state: &GameState, name: Option<String>) -> SaveMeta {
         .iter()
         .flat_map(|l| l.fixtures.iter())
         .chain(state.competitions.iter().flat_map(|c| c.fixtures.iter()))
+        .chain(state.postseason.iter().flat_map(|t| t.fixtures.iter()))
         .filter(|m| m.status == MatchStatus::Played)
         .count();
 

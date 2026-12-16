@@ -221,6 +221,12 @@
                           </ul>
                         </div>
                       </div>
+                      {#if pr.playoff_note}
+                        <div class="mt-3 flex items-center gap-2 rounded-[2px] border border-nv-warning-bright/45 bg-nv-warning-bright/10 px-3 py-2 text-xs text-nv-on-dark">
+                          <span class="nv-badge shrink-0 bg-nv-warning-bright text-nv-ink">Entscheidung</span>
+                          <span class="nv-num font-semibold">{pr.playoff_note}</span>
+                        </div>
+                      {/if}
                     </div>
                   {/each}
                 </div>

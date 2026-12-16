@@ -8,7 +8,7 @@ Interaktive Fußball-Saison-Simulation (kein klassischer Manager) für **Windows
 * **Sperren & Verletzungen:** Glatte Rote (2–3 Spiele), Gelb-Rot (1 Spiel), 5./10./15. Liga-Gelbe (1 Spiel) und Verletzungen aus Simulation oder Live-Ticker sperren Spieler automatisch aus der Startelf und bauen sich je Vereinsspiel wieder ab.
 * **Transfermarkt & Vertragslaufzeiten:** Alle **8.418 Spieler** über **288 Vereine** besitzen realistische Vertragslaufzeiten (`contract_until`, ~15,3 % auslaufende Verträge `bis 2027`) und nach FC-27-Gesamtstärke, Alter und Liga-/Klubniveau kalibrierte Marktwerte (`100 Tsd.–180 Mio. €`). Ligaübergreifende Transfers inkl. aller 26 CL-/EL-Externen mit Positions-/Positionsgruppen-Filter, Filter **„Nur auslaufende Verträge“**, restlaufzeitabhängiger **Ablöse** (`Ablösefrei` = `0 €`, `Auslaufend` ≈ `55 %`, normal `100 %`, ≥ 4 Jahre ≈ `115 %`), automatischem Neuvertrag nach Kauf (`+3–5 Jahre`), Budgets und Transferhistorie.
 * **Statistik-Center & Saison-Chronik:** Wettbewerbsfilter, KPIs, Top-Scorer, Tore, Vorlagen, Zweikämpfe (mit dynamischer Mindestschwelle), Fairplay/Karten, Team-Statistiken sowie archivierte Meister, Pokalsieger und Auf-/Absteiger – inkl. **Player-Cartoon-Grafiken** (`strCartoon` aus TheSportsDB, **3.155 / 8.418 Spieler = 37,48 %**, schlanke CDN-URL-Map mit automatischem Offline-Initialen-Fallback) in der Mannschaftsübersicht (`26×26 px`) und den Spieler-Ranglisten (`40×40 px`).
-* **Saisonwechsel & Auf-/Abstieg:** Nahtloser Übergang in Folgesaisons mit direktem Auf-/Abstieg (DE 2, EN/ES/IT 3; Einzel-Ligen wechseln sauber ohne Auf-/Abstieg), Prämien, Spieler-Alterung (+1 Jahr), Stärke-Entwicklung, Karriereenden & Nachwuchs (4–5-Jahres-Verträge), automatischen Vertragsverlängerungen (+2–4 Jahre) und vereinzelten ablösefreien Vertragsenden (bei garantiertem Mindestkader ≥ 18 Spieler / 2 TW), Berger-Spielplänen für alle 14 Ligen und dynamischer CL- & Europa-League-Qualifikation.
+* **Saisonwechsel, Relegation & Aufstiegs-Playoffs:** Nach allen regulären Spieltagen starten für aktive 1./2.-Liga-Paare automatisch 2 Postseason-Runden – voll spielbar im Live-Ticker (inkl. Startaufstellung) oder per Simulation: **Bundesliga-Relegation** (16. Bundesliga vs. 3. 2. Bundesliga als Hin- & Rückspiel ohne Auswärtstorregel, bei Gesamt-Remis Elfmeterschießen im Rückspiel) sowie **Aufstiegs-Playoffs** der Plätze 3–6 in **Championship**, **LaLiga 2** und **Serie B** (Halbfinale `3. vs. 6.` / `4. vs. 5.` → Finale um den 3. Aufstiegsplatz). Einzel-Ligen ohne 2. Liga wechseln sauber ohne Postseason. Beim Saisonwechsel folgen Prämien, Spieler-Alterung (+1 Jahr), Stärke-Entwicklung, Karriereenden & Nachwuchs (4–5-Jahres-Verträge), automatische Vertragsverlängerungen (+2–4 Jahre) und vereinzelte ablösefreie Vertragsenden (bei garantiertem Mindestkader ≥ 18 Spieler / 2 TW), Berger-Spielpläne für alle 14 Ligen und dynamische CL- & Europa-League-Qualifikation.
 * **Persistenz & Datenbank-Editor:** Automatisches Speichern (Auto-Save), benannte Spielstand-Slots und portabler `.json`-Export/-Import (Tauri-Dateisystem bzw. Browser-IndexedDB) sowie ein dauerhafter **Datenbank-Editor** (Vorname optional bei Künstlername, Nachname/Künstlername, positionsabhängige Detailwerte 1–99 inkl. „Werte aus Stärke vorschlagen“, Validierung, Reset) für alle 288 Klubs.
 * **Design-System:** NVIDIA Dark-First UI (`#000000`/`#1a1a1a`, Akzent `#76b900`, touch-first ≥ 44 px), dokumentiert in [DESIGN.md](DESIGN.md).
 
@@ -44,7 +44,7 @@ Das Frontend spricht ausschließlich `api.*` (`frontend/src/lib/api`). Welcher T
 Voraussetzungen: Rust (stable), Node ≥ 20; für Tauri unter Windows WebView2 + MSVC Build Tools.
 
 ```powershell
-cargo test --workspace                 # alle 66 Workspace-Tests (63 in sim-core, 3 in src-tauri)
+cargo test --workspace                 # alle 71 Workspace-Tests (68 in sim-core, 3 in src-tauri)
 npm run setup                          # Frontend-Abhängigkeiten (npm --prefix frontend install)
 npm --prefix frontend run check        # Svelte-/TypeScript-Prüfung (0 Fehler)
 
@@ -109,8 +109,7 @@ Mit `-Build` wird der WASM- und Web-Build vorher frisch erzeugt. Falls `cloudfla
 
 ## Offene Punkte
 
-* **Saisonwechsel:** Relegations-Playoffs fehlen noch (Vertragslaufzeiten & ablösefreie Wechsel sind integriert).
-* **Taktik:** Individuelle Spielanweisungen / Pressing-Regler und In-Game-Wechselvorschläge fehlen noch (optionale Startaufstellung & Formationen `4-3-3`, `4-4-2`, `4-2-3-1` sind integriert).
+* **Taktik:** Individuelle Spielanweisungen / Pressing-Regler und In-Game-Wechselvorschläge fehlen noch (optionale Startaufstellung & Formationen `4-3-3`, `4-4-2`, `4-2-3-1` sowie Relegation & Aufstiegs-Playoffs sind integriert).
 * **Pokale:** Einzelspiele statt Hin-/Rückspiel, keine Qualifikationsrunden/Amateurklubs, zufällige Auslosung statt realer Paarungen; Pokal-Torschützen sind im Statistik-Center filterbar, aber noch nicht als eigener Dashboard-Tab.
 * **Transfers & Tabelle:** Keine Transferfenster, keine KI-Transfers; Tabellen-Tiebreaker sind Punkte, Tordifferenz, Tore (kein direkter Vergleich).
 * **Daten & Qualität:** Vereins-/Spielerstärken und Marktwerte sind deterministisch geschätzt; keine Frontend-Unit-Tests.

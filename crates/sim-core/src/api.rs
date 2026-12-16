@@ -133,6 +133,11 @@ struct MatchView<'a> {
     home_lineup: Option<&'a MatchLineup>,
     #[serde(skip_serializing_if = "Option::is_none")]
     away_lineup: Option<&'a MatchLineup>,
+    /// Tore aus dem Hinspiel (bei zweibeiniger Relegation, aus Sicht von Heim/Gast im Rückspiel).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    prior_home_goals: Option<u8>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    prior_away_goals: Option<u8>,
 }
 
 #[derive(Serialize)]
@@ -186,13 +191,29 @@ fn match_view<'a>(s: &GameState, m: &'a Match) -> MatchView<'a> {
     let round = s
         .competition(&m.league_id)
         .and_then(|c| c.rounds.get(m.matchday as usize - 1));
+    let postseason_tie = s.postseason_tie(&m.league_id);
+    let round_name = round
+        .map(|r| r.name.clone())
+        .or_else(|| postseason_tie.map(|t| t.round_name(m.matchday).to_string()));
+    let knockout = round
+        .map(|r| r.phase == RoundPhase::Knockout)
+        .or_else(|| {
+            postseason_tie.map(|t| match t.kind {
+                PostseasonKind::PromotionPlayoffs => true,
+                PostseasonKind::RelegationTwoLegged => m.matchday == 2,
+            })
+        })
+        .unwrap_or(false);
+    let (prior_home_goals, prior_away_goals) = postseason_tie
+        .and_then(|t| t.prior_leg_goals_for(m))
+        .map_or((None, None), |(h, a)| (Some(h), Some(a)));
     MatchView {
         id: m.id,
         league_id: &m.league_id,
         matchday: m.matchday,
         step: m.step,
-        round_name: round.map(|r| r.name.clone()),
-        knockout: round.map_or(false, |r| r.phase == RoundPhase::Knockout),
+        round_name,
+        knockout,
         home_id: m.home,
         home_name: name(m.home),
         away_id: m.away,
@@ -207,6 +228,8 @@ fn match_view<'a>(s: &GameState, m: &'a Match) -> MatchView<'a> {
         stats: m.stats.as_ref(),
         home_lineup: m.home_lineup.as_ref(),
         away_lineup: m.away_lineup.as_ref(),
+        prior_home_goals,
+        prior_away_goals,
     }
 }
 
@@ -323,11 +346,25 @@ fn match_report_view<'a>(s: &GameState, m: &'a Match) -> MatchReportView<'a> {
     let round = s
         .competition(&m.league_id)
         .and_then(|c| c.rounds.get(m.matchday as usize - 1));
+    let postseason_tie = s.postseason_tie(&m.league_id);
     let competition_name = s
         .league(&m.league_id)
         .map(|l| l.name.clone())
         .or_else(|| s.competition(&m.league_id).map(|c| c.name.clone()))
+        .or_else(|| postseason_tie.map(|t| t.name.clone()))
         .unwrap_or_else(|| m.league_id.clone());
+    let round_name = round
+        .map(|r| r.name.clone())
+        .or_else(|| postseason_tie.map(|t| t.round_name(m.matchday).to_string()));
+    let knockout = round
+        .map(|r| r.phase == RoundPhase::Knockout)
+        .or_else(|| {
+            postseason_tie.map(|t| match t.kind {
+                PostseasonKind::PromotionPlayoffs => true,
+                PostseasonKind::RelegationTwoLegged => m.matchday == 2,
+            })
+        })
+        .unwrap_or(false);
 
     let events = m
         .events
@@ -373,8 +410,8 @@ fn match_report_view<'a>(s: &GameState, m: &'a Match) -> MatchReportView<'a> {
         competition_name,
         matchday: m.matchday,
         step: m.step,
-        round_name: round.map(|r| r.name.clone()),
-        knockout: round.map_or(false, |r| r.phase == RoundPhase::Knockout),
+        round_name,
+        knockout,
         home_id: m.home,
         home_name: club_name(m.home),
         away_id: m.away,
@@ -398,12 +435,13 @@ fn match_report_view<'a>(s: &GameState, m: &'a Match) -> MatchReportView<'a> {
     }
 }
 
-/// Alle Spiele (Ligen und Wettbewerbe), optional auf eine Liga/einen Wettbewerb eingeschränkt.
+/// Alle Spiele (Ligen, Wettbewerbe und Postseason), optional auf eine ID eingeschränkt.
 fn all_fixtures<'a>(s: &'a GameState, id: Option<&'a str>) -> impl Iterator<Item = &'a Match> {
     s.leagues
         .iter()
         .flat_map(|l| l.fixtures.iter())
         .chain(s.competitions.iter().flat_map(|c| c.fixtures.iter()))
+        .chain(s.postseason.iter().flat_map(|t| t.fixtures.iter()))
         .filter(move |m| id.map_or(true, |i| m.league_id == i))
 }
 #[derive(Deserialize)]
@@ -539,6 +577,11 @@ fn overview(s: &GameState) -> Value {
             "round_count": c.rounds.len(), "has_league_phase": c.qualify > 0,
             "champion_id": c.champion(),
             "champion_name": c.champion().and_then(|id| s.club_any(id)).map(|c| c.name.clone()),
+        })).collect::<Vec<_>>(),
+        "postseason": s.postseason.iter().map(|t| json!({
+            "id": t.id, "name": t.name, "country": t.country, "kind": t.kind,
+            "upper_league_id": t.upper_league_id, "lower_league_id": t.lower_league_id,
+            "round1_step": t.round1_step, "round2_step": t.round2_step,
         })).collect::<Vec<_>>(),
     })
 }

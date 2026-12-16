@@ -552,6 +552,11 @@
                           <span class="nv-badge bg-nv-error text-nv-on-dark">↓ {c.club_name}</span>
                         {/each}
                       </div>
+                      {#if pr.playoff_note}
+                        <p class="nv-num mt-2 border-t border-white/10 pt-1.5 text-[11px] font-semibold text-nv-warning-bright">
+                          {pr.playoff_note}
+                        </p>
+                      {/if}
                     </div>
                   {/each}
                 </div>

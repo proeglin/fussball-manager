@@ -50,10 +50,19 @@
   });
 
   type Zone = "promo" | "playoff" | "relegation" | null;
+  const PLAYOFF_SECOND_TIERS = new Set(["championship", "laliga2", "serie-b"]);
+
+  function clSpotCount(id: string): number {
+    if (id === "bundesliga" || id === "premier-league" || id === "laliga" || id === "serie-a") return 4;
+    if (id === "ligue-1") return 3;
+    if (id === "eredivisie" || id === "primeira-liga" || id === "super-lig") return 2;
+    return 1;
+  }
+
   function leagueZone(rank: number, total: number): Zone {
     if (!currentLeague || total < 6) return null;
     if (currentLeague.tier === 1) {
-      if (rank <= 4) return "promo";
+      if (rank <= clSpotCount(currentLeague.id)) return "promo";
       if (currentLeague.id === "bundesliga") {
         if (rank === total - 2) return "playoff";
         if (rank >= total - 1) return "relegation";
@@ -63,14 +72,32 @@
       return null;
     }
     if (rank <= 2) return "promo";
-    if (rank === 3) return "playoff";
     if (currentLeague.id === "bundesliga2") {
-      if (rank === total - 2) return "playoff";
+      if (rank === 3) return "playoff";
       if (rank >= total - 1) return "relegation";
-    } else if (rank >= total - 2) {
-      return "relegation";
+      return null;
     }
+    if (PLAYOFF_SECOND_TIERS.has(currentLeague.id)) {
+      if (rank >= 3 && rank <= 6) return "playoff";
+      if (rank >= total - 2) return "relegation";
+      return null;
+    }
+    if (rank === 3) return "playoff";
+    if (rank >= total - 2) return "relegation";
     return null;
+  }
+
+  function playoffLegendLabel(id: string): string | null {
+    if (id === "bundesliga") return "Relegation (Platz 16)";
+    if (id === "bundesliga2") return "Relegation (Platz 3)";
+    if (PLAYOFF_SECOND_TIERS.has(id)) return "Aufstiegs-Playoffs (3–6)";
+    return null;
+  }
+
+  function relegationLegendLabel(id: string, tier: number): string {
+    if (id === "bundesliga") return "Direkter Abstieg (17–18)";
+    if (id === "premier-league" || id === "laliga" || id === "serie-a") return "Direkter Abstieg (18–20)";
+    return tier === 1 ? "Abstieg" : "Abstiegszone";
   }
 
   function zoneBarClass(z: Zone): string {
@@ -323,20 +350,21 @@
       </div>
 
       {#if currentLeague}
+        {@const poLabel = playoffLegendLabel(currentLeague.id)}
         <div class="mt-3 flex flex-wrap gap-4 text-xs text-nv-ash">
           <span class="inline-flex items-center gap-1.5">
             <span class="inline-block size-2.5 bg-nv-primary"></span>
-            {currentLeague.tier === 1 ? "Champions League" : "Aufstieg"}
+            {currentLeague.tier === 1 ? "Champions League" : "Direkter Aufstieg (1–2)"}
           </span>
-          {#if currentLeague.tier === 2 || currentLeague.id === "bundesliga"}
+          {#if poLabel}
             <span class="inline-flex items-center gap-1.5">
               <span class="inline-block size-2.5 bg-nv-warning-bright"></span>
-              Relegation
+              {poLabel}
             </span>
           {/if}
           <span class="inline-flex items-center gap-1.5">
             <span class="inline-block size-2.5 bg-nv-error"></span>
-            Abstieg
+            {relegationLegendLabel(currentLeague.id, currentLeague.tier)}
           </span>
         </div>
       {/if}

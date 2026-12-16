@@ -161,6 +161,8 @@ pub fn stats_center(
                 (l.id.clone(), l.name.clone(), true)
             } else if let Some(c) = state.competition(id) {
                 (c.id.clone(), c.name.clone(), true)
+            } else if let Some(t) = state.postseason_tie(id) {
+                (t.id.clone(), t.name.clone(), true)
             } else {
                 return Err(format!("Wettbewerb '{id}' nicht gefunden"));
             }
@@ -177,6 +179,12 @@ pub fn stats_center(
                 .iter()
                 .map(|c| (c.id.as_str(), c.name.as_str())),
         )
+        .chain(
+            state
+                .postseason
+                .iter()
+                .map(|t| (t.id.as_str(), t.name.as_str())),
+        )
         .collect();
 
     let club_name = |id: ClubId| -> String {
@@ -190,6 +198,7 @@ pub fn stats_center(
         .iter()
         .flat_map(|l| l.fixtures.iter())
         .chain(state.competitions.iter().flat_map(|c| c.fixtures.iter()))
+        .chain(state.postseason.iter().flat_map(|t| t.fixtures.iter()))
         .filter(|m| m.status == MatchStatus::Played)
         .filter(|m| filter_id.map_or(true, |id| m.league_id == id))
         .collect();

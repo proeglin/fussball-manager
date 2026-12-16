@@ -258,7 +258,7 @@ npm run dev:web                         # Entwicklungsserver http://localhost:14
 
 ```powershell
 cargo fmt --all -- --check              # Formatierung (Fix: cargo fmt --all); Ausgabe leer = ok
-cargo test --workspace                  # alle 66 Workspace-Tests (63 in sim-core über 10 Suiten + 3 in src-tauri)
+cargo test --workspace                  # alle 71 Workspace-Tests (68 in sim-core über 11 Suiten + 3 in src-tauri)
 npm --prefix frontend run check         # svelte-check -> "0 errors" (2 bekannte state_referenced_locally-Warnungen)
 cargo check -p sim-wasm --target wasm32-unknown-unknown   # Kern muss WASM-kompatibel bleiben
 npm run build:web                       # optional: Vite-Produktionsbuild
@@ -586,10 +586,11 @@ Budgets werden verschoben und ein `TransferRecord` angelegt. Externe haben Budge
 ### 5.8 Saisonwechsel & Auf-/Abstieg (`season.rs`, `SeasonEndModal.svelte`)
 
 * **Saisonabschluss (`season_summary`):** Sobald `season_finished == true` (`current_matchday > max_matchday`), liefert `season_summary` Meister (inkl. Punkten), Torschützenkönig, Pokalsieger samt Finalergebnis sowie die Auf- & Abstiegs-Bewegungen (`PromotionRelegationEntry`).
-* **Auf- & Abstiegsregeln:** Immer wenn **beide** Ligen eines Landes aktiv sind, wechseln die direkten Auf- und Absteiger sauber die Liga (`club.league_id` wird aktualisiert; Spieler, Transfers und Budgets bleiben vollständig erhalten):
-  * **Deutschland** (Bundesliga ↔ 2. Bundesliga): **2** direkte Auf-/Absteiger (Plätze 17–18 ↔ 1–2).
-  * **England** (Premier League ↔ Championship), **Spanien** (LaLiga ↔ LaLiga 2) und **Italien** (Serie A ↔ Serie B): je **3** direkte Auf-/Absteiger.
-  * Ist nur eine Liga eines Landes aktiv, findet dort kein Tausch statt.
+* **Auf- & Abstiegsregeln inkl. Relegation & Aufstiegs-Playoffs (`GameState::postseason`):** Immer wenn **beide** Ligen eines Landes aktiv sind, erzeugt `sim-core` nach Abschluss des letzten regulären Kalenderschritts automatisch 2 Postseason-Runden (`PostseasonTie`, `#[serde(default)]` für v1-Save-Kompatibilität) und hängt sie an `calendar` an (`season_finished` wird erst danach `true`). Alle Partien sind vollwertige `Match`-Objekte (Live-Ticker, Startaufstellung, Spielbericht, Simulation):
+  * **Deutschland** (`bundesliga` ↔ `bundesliga2`): Plätze **17–18** steigen direkt ab, **1–2** direkt auf. **Relegation** (`relegation-bundesliga`, `RelegationTwoLegged`): **16. Bundesliga vs. 3. 2. Bundesliga** als **Hin- & Rückspiel** (Hinspiel beim Bundesligisten, Rückspiel beim Zweitligisten; Gesamt-Tordifferenz ohne Auswärtstorregel, bei Gleichstand Elfmeterschießen im Rückspiel). Liga-Größen bleiben exakt `18 / 18`.
+  * **England** (`premier-league` ↔ `championship`), **Spanien** (`laliga` ↔ `laliga2`) und **Italien** (`serie-a` ↔ `serie-b`): Plätze **18–20** steigen direkt ab, **1–2** direkt auf. **Aufstiegs-Playoffs** (`PromotionPlayoffs`) der Plätze **3–6**: Halbfinale (`3. vs. 6.`, `4. vs. 5.`) → Finale (neutraler Platz) um den 3. Aufstiegsplatz. Liga-Größen bleiben exakt `20 / 24`, `20 / 22`, `20 / 20`.
+  * Die 6 Einzel-Ligen ohne 2. Liga (Ligue 1, Eredivisie, Danish Superliga, Eliteserien, Primeira Liga, Süper Lig) sowie isoliert gewählte Ligen überspringen die Postseason sauber ohne Fehler.
+  * `PromotionRelegationEntry::playoff_note` (`#[serde(default)]`) hält die Entscheidung kompakt für `SeasonEndModal` und die Chronik in `Stats.svelte` fest; `Dashboard.svelte` markiert Relegations- und Playoff-Ränge (Platz 16 BL, Platz 3 2. BL, Plätze 3–6 Championship/LaLiga 2/Serie B) in Amber samt Legende.
 * **Prämien & Budget-Auffrischung:** Moderates Grundbudget für die neue Transferphase (`default_budget / 4`, min. 1 Mio. €) plus Boni für Meister (15 Mio. € Tier 1 / 5 Mio. € Tier 2), Pokalsieger (20 Mio. € CL / 8 Mio. € national), Aufsteiger (10 Mio. €) und Absteiger (3 Mio. €).
 * **Spieler-Alterung, Entwicklung, Karriereenden & Nachwuchs (`advance_to_next_season`):**
   * Alle Spieler altern um **+1 Jahr** (`season_year += 1`); `PlayerStats`, `league_yellow_cards`, Sperren und Verletzungen werden zurückgesetzt.
@@ -683,8 +684,6 @@ Nur noch tatsächlich offene Themen (bereits umgesetzt: 2026/27-Datenbasis, 11 d
 
 | Thema | Offener Punkt |
 |---|---|
-| **Relegation** | Relegations-Playoffs (z. B. Platz 16 vs. Platz 3 in DE, Playoffs in EN/ES/IT) fehlen noch (Vertragslaufzeiten & ablösefreie Wechsel sind in Meilenstein 2 umgesetzt). |
-| **Manuelle Aufstellung** | Startelf wird derzeit automatisch aus verfügbaren Spielern nach Stärke/Position gebildet; manuelle Aufstellungs- und Formationswahl fehlt noch. |
 | **Pokal-Modus** | Pokale und CL-K.o. sind Einzelspiele statt Hin-/Rückspiel; keine Qualifikationsrunden/Amateurklubs; K.o.-Auslosung ist zufällig statt realer Paarungen. |
 | **Pokal-Torschützen im Dashboard** | Im Statistik-Center per Wettbewerbsfilter bereits abrufbar; ein eigener Pokal-/CL-Torschützen-Tab im Dashboard fehlt noch. |
 | **Transferfenster & KI-Transfers** | Keine zeitlichen Transferfenster, keine automatischen KI-Transfers, Spieler außerhalb der 180 Klubs nicht handelbar. |

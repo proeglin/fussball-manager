@@ -74,6 +74,16 @@ export interface CompetitionInfo {
   id: string; name: string; country: string; season: string; round_count: number;
   has_league_phase: boolean; champion_id?: number | null; champion_name?: string | null;
 }
+export interface PostseasonInfo {
+  id: string;
+  name: string;
+  country: string;
+  kind: "relegation_two_legged" | "promotion_playoffs";
+  upper_league_id: string;
+  lower_league_id: string;
+  round1_step: number;
+  round2_step: number;
+}
 export interface Overview {
   /** Aktueller Kalenderschritt (Liga-Spieltag oder Pokalrunde(n)). */
   current_matchday: number; max_matchday: number; season_over: boolean;
@@ -84,6 +94,7 @@ export interface Overview {
   season_history_count: number;
   selection: Selection; current_step?: StepInfo | null; calendar: StepInfo[];
   leagues: LeagueInfo[]; competitions: CompetitionInfo[];
+  postseason?: PostseasonInfo[];
   /** Wettbewerbsteilnehmer ausserhalb der gewaehlten Ligen (league_id = Herkunftsliga bzw. "extern"). */
   external_clubs: { id: number; name: string; short: string; budget: number; league_id: string }[];
 }
@@ -199,6 +210,8 @@ export interface MatchView {
   stats?: MatchStats | null;
   home_lineup?: MatchLineup | null;
   away_lineup?: MatchLineup | null;
+  prior_home_goals?: number | null;
+  prior_away_goals?: number | null;
 }
 
 export type MatchReportEvent = MatchEvent & {
@@ -413,6 +426,7 @@ export interface PromotionRelegationEntry {
   lower_league_name: string;
   promoted: ClubSummary[];
   relegated: ClubSummary[];
+  playoff_note?: string | null;
 }
 
 export interface SeasonRolloverReport {

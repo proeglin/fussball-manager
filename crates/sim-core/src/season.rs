@@ -86,6 +86,8 @@ pub struct PromotionRelegationEntry {
     pub lower_league_name: String,
     pub promoted: Vec<ClubSummary>,
     pub relegated: Vec<ClubSummary>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub playoff_note: Option<String>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -137,6 +139,87 @@ struct LeaguePair {
     upper_idx: usize,
     lower_idx: usize,
     spots: usize,
+}
+
+pub(crate) struct PostseasonSpec {
+    pub id: String,
+    pub name: String,
+    pub country: String,
+    pub upper_league_id: LeagueId,
+    pub lower_league_id: LeagueId,
+    pub kind: PostseasonKind,
+    pub participants: Vec<ClubId>,
+}
+
+/// Bestimmt alle Postseason-Serien (Relegation / Aufstiegs-Playoffs) für aktive 1./2.-Liga-Paare.
+pub(crate) fn collect_postseason_specs(leagues: &[League]) -> Vec<PostseasonSpec> {
+    let pairs = find_league_pairs(leagues);
+    let mut specs = Vec::new();
+    for p in pairs {
+        let upper = &leagues[p.upper_idx];
+        let lower = &leagues[p.lower_idx];
+        let upper_table = table::compute_table(upper);
+        let lower_table = table::compute_table(lower);
+
+        match (upper.id.as_str(), lower.id.as_str()) {
+            ("bundesliga", "bundesliga2") => {
+                if upper_table.len() >= 4 && lower_table.len() >= 3 {
+                    let upper_16 = upper_table[upper_table.len() - 3].club_id;
+                    let lower_3 = lower_table[2].club_id;
+                    specs.push(PostseasonSpec {
+                        id: "relegation-bundesliga".into(),
+                        name: "Bundesliga-Relegation".into(),
+                        country: upper.country.clone(),
+                        upper_league_id: upper.id.clone(),
+                        lower_league_id: lower.id.clone(),
+                        kind: PostseasonKind::RelegationTwoLegged,
+                        participants: vec![upper_16, lower_3],
+                    });
+                }
+            }
+            ("premier-league", "championship") => {
+                if upper_table.len() >= 4 && lower_table.len() >= 6 {
+                    specs.push(PostseasonSpec {
+                        id: "playoffs-championship".into(),
+                        name: "Championship-Playoffs".into(),
+                        country: upper.country.clone(),
+                        upper_league_id: upper.id.clone(),
+                        lower_league_id: lower.id.clone(),
+                        kind: PostseasonKind::PromotionPlayoffs,
+                        participants: lower_table[2..6].iter().map(|r| r.club_id).collect(),
+                    });
+                }
+            }
+            ("laliga", "laliga2") => {
+                if upper_table.len() >= 4 && lower_table.len() >= 6 {
+                    specs.push(PostseasonSpec {
+                        id: "playoffs-laliga2".into(),
+                        name: "LaLiga-2-Playoffs".into(),
+                        country: upper.country.clone(),
+                        upper_league_id: upper.id.clone(),
+                        lower_league_id: lower.id.clone(),
+                        kind: PostseasonKind::PromotionPlayoffs,
+                        participants: lower_table[2..6].iter().map(|r| r.club_id).collect(),
+                    });
+                }
+            }
+            ("serie-a", "serie-b") => {
+                if upper_table.len() >= 4 && lower_table.len() >= 6 {
+                    specs.push(PostseasonSpec {
+                        id: "playoffs-serie-b".into(),
+                        name: "Serie-B-Playoffs".into(),
+                        country: upper.country.clone(),
+                        upper_league_id: upper.id.clone(),
+                        lower_league_id: lower.id.clone(),
+                        kind: PostseasonKind::PromotionPlayoffs,
+                        participants: lower_table[2..6].iter().map(|r| r.club_id).collect(),
+                    });
+                }
+            }
+            _ => {}
+        }
+    }
+    specs
 }
 
 fn find_league_pairs(leagues: &[League]) -> Vec<LeaguePair> {
@@ -235,24 +318,158 @@ pub fn build_season_summary(state: &GameState) -> Result<SeasonSummary, String> 
         let upper_table = &tables[p.upper_idx];
         let lower_table = &tables[p.lower_idx];
 
-        let relegated: Vec<ClubSummary> = upper_table
+        let club_summary = |cid: ClubId| ClubSummary {
+            club_id: cid,
+            club_name: state
+                .club_any(cid)
+                .map_or_else(String::new, |c| c.name.clone()),
+        };
+
+        let matching_tie = state
+            .postseason
             .iter()
-            .rev()
-            .take(p.spots)
-            .rev()
-            .map(|r| ClubSummary {
-                club_id: r.club_id,
-                club_name: r.club_name.clone(),
-            })
-            .collect();
-        let promoted: Vec<ClubSummary> = lower_table
-            .iter()
-            .take(p.spots)
-            .map(|r| ClubSummary {
-                club_id: r.club_id,
-                club_name: r.club_name.clone(),
-            })
-            .collect();
+            .find(|t| t.upper_league_id == upper.id && t.lower_league_id == lower.id);
+
+        let (relegated, promoted, playoff_note) = match matching_tie {
+            Some(tie) if tie.kind == PostseasonKind::RelegationTwoLegged => {
+                // Direkt: Plätze 17–18 ab, Plätze 1–2 auf; Relegation: 16. vs. 3.
+                let mut rel: Vec<ClubSummary> = upper_table
+                    .iter()
+                    .rev()
+                    .take(2)
+                    .rev()
+                    .map(|r| ClubSummary {
+                        club_id: r.club_id,
+                        club_name: r.club_name.clone(),
+                    })
+                    .collect();
+                let mut pro: Vec<ClubSummary> = lower_table
+                    .iter()
+                    .take(2)
+                    .map(|r| ClubSummary {
+                        club_id: r.club_id,
+                        club_name: r.club_name.clone(),
+                    })
+                    .collect();
+
+                let mut note = None;
+                let leg1 = tie
+                    .fixtures
+                    .iter()
+                    .find(|m| m.matchday == 1 && m.status == MatchStatus::Played);
+                let leg2 = tie
+                    .fixtures
+                    .iter()
+                    .find(|m| m.matchday == 2 && m.status == MatchStatus::Played);
+                if let (Some(l1), Some(l2)) = (leg1, leg2) {
+                    let upper_16 = tie.participants[0];
+                    let lower_3 = tie.participants[1];
+                    let upper_agg = l1.home_goals as u16 + l2.away_goals as u16;
+                    let lower_agg = l1.away_goals as u16 + l2.home_goals as u16;
+                    let penalties = upper_agg == lower_agg;
+                    let winner_id = l2.winner.unwrap_or(if lower_agg > upper_agg {
+                        lower_3
+                    } else {
+                        upper_16
+                    });
+                    let u_sum = club_summary(upper_16);
+                    let l_sum = club_summary(lower_3);
+                    let pen_txt = if penalties { " n. E." } else { "" };
+                    if winner_id == lower_3 {
+                        rel.insert(0, u_sum.clone());
+                        pro.push(l_sum.clone());
+                        note = Some(format!(
+                            "Relegation gewonnen (Aufstieg): {} – {} {}:{} ges.{}",
+                            l_sum.club_name, u_sum.club_name, lower_agg, upper_agg, pen_txt
+                        ));
+                    } else {
+                        note = Some(format!(
+                            "Relegation gewonnen (Klassenerhalt): {} – {} {}:{} ges.{}",
+                            u_sum.club_name, l_sum.club_name, upper_agg, lower_agg, pen_txt
+                        ));
+                    }
+                }
+                (rel, pro, note)
+            }
+            Some(tie) if tie.kind == PostseasonKind::PromotionPlayoffs => {
+                // Direkt: Plätze 18–20 ab (3), Plätze 1–2 auf (2) + Playoff-Sieger (1) = 3.
+                let rel: Vec<ClubSummary> = upper_table
+                    .iter()
+                    .rev()
+                    .take(p.spots)
+                    .rev()
+                    .map(|r| ClubSummary {
+                        club_id: r.club_id,
+                        club_name: r.club_name.clone(),
+                    })
+                    .collect();
+                let mut pro: Vec<ClubSummary> = lower_table
+                    .iter()
+                    .take(2)
+                    .map(|r| ClubSummary {
+                        club_id: r.club_id,
+                        club_name: r.club_name.clone(),
+                    })
+                    .collect();
+                let mut note = None;
+                if let Some(fin) = tie
+                    .fixtures
+                    .iter()
+                    .find(|m| m.matchday == 2 && m.status == MatchStatus::Played)
+                {
+                    let winner_id = fin.winner.unwrap_or_else(|| {
+                        if fin.home_goals >= fin.away_goals {
+                            fin.home
+                        } else {
+                            fin.away
+                        }
+                    });
+                    let loser_id = if winner_id == fin.home {
+                        fin.away
+                    } else {
+                        fin.home
+                    };
+                    let (wg, lg) = if winner_id == fin.home {
+                        (fin.home_goals, fin.away_goals)
+                    } else {
+                        (fin.away_goals, fin.home_goals)
+                    };
+                    let pen_txt = if wg == lg { " n. E." } else { "" };
+                    let w_sum = club_summary(winner_id);
+                    let l_sum = club_summary(loser_id);
+                    if !pro.iter().any(|c| c.club_id == winner_id) {
+                        pro.push(w_sum.clone());
+                    }
+                    note = Some(format!(
+                        "Playoff-Sieger: {} ({}:{}{} vs. {})",
+                        w_sum.club_name, wg, lg, pen_txt, l_sum.club_name
+                    ));
+                }
+                (rel, pro, note)
+            }
+            _ => {
+                // Fallback (z. B. älterer v1-Save ohne Postseason): direkte Plätze.
+                let rel: Vec<ClubSummary> = upper_table
+                    .iter()
+                    .rev()
+                    .take(p.spots)
+                    .rev()
+                    .map(|r| ClubSummary {
+                        club_id: r.club_id,
+                        club_name: r.club_name.clone(),
+                    })
+                    .collect();
+                let pro: Vec<ClubSummary> = lower_table
+                    .iter()
+                    .take(p.spots)
+                    .map(|r| ClubSummary {
+                        club_id: r.club_id,
+                        club_name: r.club_name.clone(),
+                    })
+                    .collect();
+                (rel, pro, None)
+            }
+        };
 
         relegated_by_league.insert(p.upper_idx, relegated.clone());
         promoted_by_league.insert(p.lower_idx, promoted.clone());
@@ -265,6 +482,7 @@ pub fn build_season_summary(state: &GameState) -> Result<SeasonSummary, String> 
             lower_league_name: lower.name.clone(),
             promoted,
             relegated,
+            playoff_note,
         });
     }
 
@@ -1053,9 +1271,10 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
         }
     }
 
-    // 8. RNG zurückschreiben, Saisonjahr erhöhen, Kalender neu bauen und erste Pokalrunden auslosen.
+    // 8. RNG zurückschreiben, Saisonjahr erhöhen, Postseason zurücksetzen, Kalender neu bauen und erste Pokalrunden auslosen.
     *state.rng_mut() = rng;
     state.season_year = new_season_year;
+    state.postseason.clear();
     state.calendar = competition::build_calendar(&mut state.leagues, &mut state.competitions);
     state.current_matchday = 1;
     state.advance_competitions();

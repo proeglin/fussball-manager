@@ -1172,3 +1172,60 @@ pub struct Step {
     /// (Wettbewerbs-ID, Rundennummer)
     pub rounds: Vec<(String, u16)>,
 }
+
+/// Art einer Postseason-Entscheidungsserie zwischen 1. und 2. Liga.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PostseasonKind {
+    /// Zweibeinige Relegation (z. B. 16. Bundesliga vs. 3. 2. Bundesliga): Hin- & Rückspiel ohne Auswärtstorregel.
+    RelegationTwoLegged,
+    /// Aufstiegs-Playoffs der Plätze 3–6 der 2. Liga: Halbfinale (3 vs. 6, 4 vs. 5) -> Finale.
+    PromotionPlayoffs,
+}
+
+/// Eine automatisch erzeugte Postseason-Serie (Relegation oder Aufstiegs-Playoffs).
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PostseasonTie {
+    pub id: String,
+    pub name: String,
+    pub country: String,
+    pub upper_league_id: LeagueId,
+    pub lower_league_id: LeagueId,
+    pub kind: PostseasonKind,
+    /// Teilnehmer-IDs:
+    /// - `RelegationTwoLegged`: `[upper_16, lower_3]`
+    /// - `PromotionPlayoffs`: `[lower_3, lower_4, lower_5, lower_6]`
+    pub participants: Vec<ClubId>,
+    /// Spiele der Serie (`matchday = 1`: Hinspiel / Halbfinale, `matchday = 2`: Rückspiel / Finale).
+    pub fixtures: Vec<Match>,
+    pub round1_step: u16,
+    pub round2_step: u16,
+    #[serde(default)]
+    pub round2_generated: bool,
+}
+
+impl PostseasonTie {
+    /// Rundenbezeichnung für ein Spiel dieser Postseason-Serie.
+    pub fn round_name(&self, round: u16) -> &'static str {
+        match (self.kind, round) {
+            (PostseasonKind::RelegationTwoLegged, 1) => "Hinspiel",
+            (PostseasonKind::RelegationTwoLegged, _) => "Rückspiel",
+            (PostseasonKind::PromotionPlayoffs, 1) => "Halbfinale",
+            (PostseasonKind::PromotionPlayoffs, _) => "Finale",
+        }
+    }
+
+    /// Liefert bei einer zweibeinigen Relegation für das Rückspiel die Tore aus dem Hinspiel
+    /// aus Sicht des Rückspiel-Heimteams und Rückspiel-Gastteams `(prior_home_goals, prior_away_goals)`.
+    pub fn prior_leg_goals_for(&self, m: &Match) -> Option<(u8, u8)> {
+        if self.kind != PostseasonKind::RelegationTwoLegged || m.matchday != 2 {
+            return None;
+        }
+        let leg1 = self
+            .fixtures
+            .iter()
+            .find(|f| f.matchday == 1 && f.status == MatchStatus::Played)?;
+        // Im Hinspiel war `m.away` Heimteam und `m.home` Gastteam.
+        Some((leg1.away_goals, leg1.home_goals))
+    }
+}

@@ -33,6 +33,9 @@ pub struct GameState {
     /// Chronik abgeschlossener Saisons.
     #[serde(default)]
     pub season_history: Vec<SeasonSummary>,
+    /// Automatisch erzeugte Postseason-Serien (Relegation & Aufstiegs-Playoffs) nach den regulären Spieltagen.
+    #[serde(default)]
+    pub postseason: Vec<PostseasonTie>,
     pub transfers: Vec<TransferRecord>,
     rng: Rng,
 }
@@ -41,6 +44,7 @@ pub struct GameState {
 enum Loc {
     League(usize, usize),
     Comp(usize, usize),
+    Postseason(usize, usize),
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -175,6 +179,7 @@ impl GameState {
             current_matchday: 1,
             season_year,
             season_history: Vec::new(),
+            postseason: Vec::new(),
             transfers: Vec::new(),
             rng,
         };
@@ -237,16 +242,207 @@ impl GameState {
             .chain(self.external_clubs.iter())
             .map(|c| (c.id, c.name.clone()))
             .collect();
-        let mut next = self
-            .leagues
+        let mut next = self.max_match_id();
+        for c in &mut self.competitions {
+            competition::advance(c, &names, &mut next, &mut self.rng);
+        }
+    }
+
+    pub(crate) fn max_match_id(&self) -> MatchId {
+        self.leagues
             .iter()
             .flat_map(|l| l.fixtures.iter())
             .chain(self.competitions.iter().flat_map(|c| c.fixtures.iter()))
+            .chain(self.postseason.iter().flat_map(|t| t.fixtures.iter()))
             .map(|m| m.id)
             .max()
-            .unwrap_or(0);
-        for c in &mut self.competitions {
-            competition::advance(c, &names, &mut next, &mut self.rng);
+            .unwrap_or(0)
+    }
+
+    pub fn postseason_tie(&self, id: &str) -> Option<&PostseasonTie> {
+        self.postseason.iter().find(|t| t.id == id)
+    }
+
+    /// Erzeugt nach Abschluss aller regulären Kalenderschritte automatisch Relegation & Aufstiegs-Playoffs
+    /// für alle aktiven 1./2.-Liga-Paare (Deutschland, England, Spanien, Italien).
+    fn maybe_generate_postseason(&mut self) {
+        if !self.postseason.is_empty() || self.current_matchday <= self.calendar.len() as u16 {
+            return;
+        }
+
+        let specs = season::collect_postseason_specs(&self.leagues);
+        if specs.is_empty() {
+            return;
+        }
+
+        let last_day = self
+            .calendar
+            .iter()
+            .rev()
+            .find_map(|s| s.date.as_deref().and_then(competition::day_number))
+            .unwrap_or_else(|| competition::days_from_civil(self.season_year as i64 + 1, 5, 22));
+        let r1_date = Some(competition::civil_from_days(last_day + 4));
+        let r2_date = Some(competition::civil_from_days(last_day + 8));
+
+        let round1_step = self.calendar.len() as u16 + 1;
+        let round2_step = round1_step + 1;
+
+        let has_rel = specs
+            .iter()
+            .any(|s| s.kind == PostseasonKind::RelegationTwoLegged);
+        let has_po = specs
+            .iter()
+            .any(|s| s.kind == PostseasonKind::PromotionPlayoffs);
+
+        let r1_label = match (has_rel, has_po) {
+            (true, true) => "Relegation & Playoffs – Runde 1: Hinspiel / Halbfinale",
+            (true, false) => "Relegation – Hinspiel",
+            (false, true) => "Aufstiegs-Playoffs – Halbfinale",
+            (false, false) => return,
+        };
+        let r2_label = match (has_rel, has_po) {
+            (true, true) => "Relegation & Playoffs – Runde 2: Rückspiel / Finale",
+            (true, false) => "Relegation – Rückspiel",
+            (false, true) => "Aufstiegs-Playoffs – Finale",
+            (false, false) => return,
+        };
+
+        let r1_rounds: Vec<(String, u16)> = specs.iter().map(|s| (s.id.clone(), 1)).collect();
+        let r2_rounds: Vec<(String, u16)> = specs.iter().map(|s| (s.id.clone(), 2)).collect();
+
+        self.calendar.push(Step {
+            label: r1_label.into(),
+            date: r1_date.clone(),
+            league_day: None,
+            rounds: r1_rounds,
+        });
+        self.calendar.push(Step {
+            label: r2_label.into(),
+            date: r2_date.clone(),
+            league_day: None,
+            rounds: r2_rounds,
+        });
+
+        let mut next_id = self.max_match_id();
+        for spec in specs {
+            let mut fixtures = Vec::new();
+            match spec.kind {
+                PostseasonKind::RelegationTwoLegged => {
+                    next_id += 1;
+                    let mut leg1 = data::new_match(
+                        next_id,
+                        &spec.id,
+                        1,
+                        spec.participants[0],
+                        spec.participants[1],
+                        r1_date.clone(),
+                    );
+                    leg1.step = round1_step;
+                    fixtures.push(leg1);
+                }
+                PostseasonKind::PromotionPlayoffs => {
+                    // Halbfinale 1: 3. vs. 6.
+                    next_id += 1;
+                    let mut sf1 = data::new_match(
+                        next_id,
+                        &spec.id,
+                        1,
+                        spec.participants[0],
+                        spec.participants[3],
+                        r1_date.clone(),
+                    );
+                    sf1.step = round1_step;
+                    fixtures.push(sf1);
+
+                    // Halbfinale 2: 4. vs. 5.
+                    next_id += 1;
+                    let mut sf2 = data::new_match(
+                        next_id,
+                        &spec.id,
+                        1,
+                        spec.participants[1],
+                        spec.participants[2],
+                        r1_date.clone(),
+                    );
+                    sf2.step = round1_step;
+                    fixtures.push(sf2);
+                }
+            }
+            self.postseason.push(PostseasonTie {
+                id: spec.id,
+                name: spec.name,
+                country: spec.country,
+                upper_league_id: spec.upper_league_id,
+                lower_league_id: spec.lower_league_id,
+                kind: spec.kind,
+                participants: spec.participants,
+                fixtures,
+                round1_step,
+                round2_step,
+                round2_generated: false,
+            });
+        }
+    }
+
+    /// Erzeugt Runde 2 der Postseason (Rückspiel der Relegation bzw. Playoff-Finale), sobald Runde 1 abgeschlossen ist.
+    fn advance_postseason(&mut self) {
+        if self.postseason.is_empty() {
+            return;
+        }
+        let mut next_id = self.max_match_id();
+        let calendar = &self.calendar;
+        for tie in &mut self.postseason {
+            if tie.round2_generated {
+                continue;
+            }
+            let r1_matches: Vec<&Match> = tie.fixtures.iter().filter(|m| m.matchday == 1).collect();
+            if r1_matches.is_empty() || r1_matches.iter().any(|m| m.status != MatchStatus::Played) {
+                continue;
+            }
+            let r2_date = calendar
+                .get((tie.round2_step as usize).saturating_sub(1))
+                .and_then(|s| s.date.clone());
+            match tie.kind {
+                PostseasonKind::RelegationTwoLegged => {
+                    // Rückspiel beim Zweitligisten (participants[1] Heim vs. participants[0] Gast).
+                    next_id += 1;
+                    let mut leg2 = data::new_match(
+                        next_id,
+                        &tie.id,
+                        2,
+                        tie.participants[1],
+                        tie.participants[0],
+                        r2_date,
+                    );
+                    leg2.step = tie.round2_step;
+                    tie.fixtures.push(leg2);
+                    tie.round2_generated = true;
+                }
+                PostseasonKind::PromotionPlayoffs => {
+                    if r1_matches.len() < 2 {
+                        continue;
+                    }
+                    let w1 = r1_matches[0].winner.unwrap_or_else(|| {
+                        if r1_matches[0].home_goals >= r1_matches[0].away_goals {
+                            r1_matches[0].home
+                        } else {
+                            r1_matches[0].away
+                        }
+                    });
+                    let w2 = r1_matches[1].winner.unwrap_or_else(|| {
+                        if r1_matches[1].home_goals >= r1_matches[1].away_goals {
+                            r1_matches[1].home
+                        } else {
+                            r1_matches[1].away
+                        }
+                    });
+                    next_id += 1;
+                    let mut fin = data::new_match(next_id, &tie.id, 2, w1, w2, r2_date);
+                    fin.step = tie.round2_step;
+                    tie.fixtures.push(fin);
+                    tie.round2_generated = true;
+                }
+            }
         }
     }
 
@@ -335,12 +531,21 @@ impl GameState {
                         .map(|mi| Loc::Comp(ci, mi))
                 })
             })
+            .or_else(|| {
+                self.postseason.iter().enumerate().find_map(|(ti, t)| {
+                    t.fixtures
+                        .iter()
+                        .position(|m| m.id == id)
+                        .map(|mi| Loc::Postseason(ti, mi))
+                })
+            })
     }
 
     fn fixture(&self, loc: Loc) -> &Match {
         match loc {
             Loc::League(l, m) => &self.leagues[l].fixtures[m],
             Loc::Comp(c, m) => &self.competitions[c].fixtures[m],
+            Loc::Postseason(t, m) => &self.postseason[t].fixtures[m],
         }
     }
 
@@ -348,6 +553,7 @@ impl GameState {
         match loc {
             Loc::League(l, m) => &mut self.leagues[l].fixtures[m],
             Loc::Comp(c, m) => &mut self.competitions[c].fixtures[m],
+            Loc::Postseason(t, m) => &mut self.postseason[t].fixtures[m],
         }
     }
 
@@ -357,6 +563,13 @@ impl GameState {
             Loc::Comp(c, m) => {
                 let comp = &self.competitions[c];
                 comp.rounds[comp.fixtures[m].matchday as usize - 1].phase == RoundPhase::Knockout
+            }
+            Loc::Postseason(t, m) => {
+                let tie = &self.postseason[t];
+                match tie.kind {
+                    PostseasonKind::PromotionPlayoffs => true,
+                    PostseasonKind::RelegationTwoLegged => tie.fixtures[m].matchday == 2,
+                }
             }
         }
     }
@@ -368,6 +581,10 @@ impl GameState {
                 let comp = &self.competitions[c];
                 let round = &comp.rounds[comp.fixtures[m].matchday as usize - 1];
                 round.phase == RoundPhase::Knockout && round.survivors == 1
+            }
+            Loc::Postseason(t, m) => {
+                let tie = &self.postseason[t];
+                tie.kind == PostseasonKind::PromotionPlayoffs && tie.fixtures[m].matchday == 2
             }
         }
     }
@@ -519,14 +736,14 @@ impl GameState {
         }
     }
 
-    /// Sieger eines K.o.-Spiels; bei Remis entscheidet der Zufall gewichtet nach Vereinsstärke
-    /// (Verlängerung/Elfmeterschießen), außer `forced` ist angegeben.
+    /// Sieger eines K.o.-Spiels (oder einer zweibeinigen Relegation nach Gesamt-Toren);
+    /// bei Gleichstand entscheidet der Zufall gewichtet nach Vereinsstärke (Elfmeterschießen), außer `forced` ist angegeben.
     fn decide_winner(
         &mut self,
         home: ClubId,
         away: ClubId,
-        hg: u8,
-        ag: u8,
+        hg: u16,
+        ag: u16,
         forced: Option<ClubId>,
     ) -> Result<ClubId, String> {
         if hg != ag {
@@ -541,6 +758,33 @@ impl GameState {
                 Ok(if self.rng.chance(p_home) { home } else { away })
             }
         }
+    }
+
+    /// Entscheidet den Sieger für `loc` (inkl. Gesamt-Tordifferenz ohne Auswärtstorregel beim Relegations-Rückspiel).
+    fn resolve_match_winner(
+        &mut self,
+        loc: Loc,
+        home: ClubId,
+        away: ClubId,
+        hg: u8,
+        ag: u8,
+        forced: Option<ClubId>,
+    ) -> Result<Option<ClubId>, String> {
+        if !self.is_knockout(loc) {
+            return Ok(None);
+        }
+        let (eff_h, eff_a) = match loc {
+            Loc::Postseason(ti, mi) => {
+                let tie = &self.postseason[ti];
+                if let Some((ph, pa)) = tie.prior_leg_goals_for(&tie.fixtures[mi]) {
+                    (ph as u16 + hg as u16, pa as u16 + ag as u16)
+                } else {
+                    (hg as u16, ag as u16)
+                }
+            }
+            _ => (hg as u16, ag as u16),
+        };
+        Ok(Some(self.decide_winner(home, away, eff_h, eff_a, forced)?))
     }
 
     /// Speichert eine benutzerdefinierte Startaufstellung (Formation + exakt 11 verfügbare Spieler)
@@ -691,11 +935,7 @@ impl GameState {
         }
         events.sort_by_key(|e| e.minute);
         let (hg, ag) = sim::score_from_events(home.id, away.id, &events);
-        let w = if self.is_knockout(loc) {
-            Some(self.decide_winner(hid, aid, hg, ag, winner)?)
-        } else {
-            None
-        };
+        let w = self.resolve_match_winner(loc, hid, aid, hg, ag, winner)?;
         let mut manual_deltas: HashMap<(ClubId, PlayerId), PlayerStats> = HashMap::new();
         {
             let m = self.fixture(loc);
@@ -803,6 +1043,17 @@ impl GameState {
                 }
             }
         }
+        for (ti, t) in self.postseason.iter().enumerate() {
+            for (mi, m) in t.fixtures.iter().enumerate() {
+                if m.step == day {
+                    let loc = Loc::Postseason(ti, mi);
+                    all_day_locs.push(loc);
+                    if m.status == MatchStatus::Scheduled {
+                        pending.push(loc);
+                    }
+                }
+            }
+        }
         let simulated = pending.len();
         for loc in pending {
             let (hid, aid, home_lineup, away_lineup) = {
@@ -829,11 +1080,14 @@ impl GameState {
                     &mut self.rng,
                 )
             };
-            let w = if self.is_knockout(loc) {
-                Some(self.decide_winner(hid, aid, outcome.home_goals, outcome.away_goals, None)?)
-            } else {
-                None
-            };
+            let w = self.resolve_match_winner(
+                loc,
+                hid,
+                aid,
+                outcome.home_goals,
+                outcome.away_goals,
+                None,
+            )?;
             let m = self.fixture_mut(loc);
             m.home_goals = outcome.home_goals;
             m.away_goals = outcome.away_goals;
@@ -865,6 +1119,8 @@ impl GameState {
 
         self.current_matchday += 1;
         self.advance_competitions();
+        self.advance_postseason();
+        self.maybe_generate_postseason();
         Ok(FinishSummary {
             finished_matchday: day,
             simulated,
