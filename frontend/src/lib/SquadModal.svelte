@@ -1,6 +1,7 @@
 <script lang="ts">
   import { eur } from "./format";
   import Logo from "./Logo.svelte";
+  import PlayerAvatar from "./PlayerAvatar.svelte";
   import PlayerAttributesPanel from "./PlayerAttributesPanel.svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { api, type Player, type PositionGroupFilter, type Squad } from "./api";
@@ -151,6 +152,7 @@
                                   aria-hidden="true">
                                   <path d="M3 2l6 4-6 4V2z" />
                                 </svg>
+                                <PlayerAvatar apiId={p.api_id} name={p.name} size={26} />
                                 <span class="font-bold {out ? 'text-nv-on-dark-mute' : 'text-nv-on-dark'}">{p.name}</span>
                               </button>
                               {#if suspText || injText || yc > 0}

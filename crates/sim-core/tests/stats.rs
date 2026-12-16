@@ -112,6 +112,11 @@ fn stats_center_aggregates_all_league_and_cup_with_valid_formulas() {
                     >= (w[1].scorer_points, w[1].goals, w[1].assists)
             );
         }
+        // Mindestens ein Spieler in den Ranglisten besitzt eine TheSportsDB-api_id (für Player-Cartoons)
+        assert!(
+            view.scorers.iter().any(|p| p.api_id.is_some()),
+            "stats_center sollte api_id für echte Spieler mitliefern"
+        );
         // Zweikampf-Mindestschwelle & Sortierung
         assert!(view.duel_min_threshold >= 5);
         for p in &view.duels {

@@ -3,6 +3,7 @@
   import MatchReportModal from "../lib/MatchReportModal.svelte";
   import Logo from "../lib/Logo.svelte";
   import CompLogo from "../lib/CompLogo.svelte";
+  import PlayerAvatar from "../lib/PlayerAvatar.svelte";
   import {
     api,
     type Overview,
@@ -710,22 +711,25 @@
                 <tr>
                   <td class="num"><span class="text-nv-ash">{idx + 1}</span></td>
                   <td>
-                    <div class="flex max-w-[150px] flex-col gap-0.5 lg:max-w-none">
-                      <span class="truncate font-bold text-nv-on-dark">{p.player_name}</span>
-                      {#if susp || inj}
-                        <div class="flex flex-wrap gap-1 whitespace-normal">
-                          {#if susp}
-                            <span class="nv-badge border border-nv-error bg-nv-error/20 text-[10px] text-nv-on-dark">
-                              {susp}
-                            </span>
-                          {/if}
-                          {#if inj}
-                            <span class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 text-[10px] text-nv-warning-bright">
-                              {inj}
-                            </span>
-                          {/if}
-                        </div>
-                      {/if}
+                    <div class="flex items-center gap-2.5">
+                      <PlayerAvatar apiId={p.api_id} name={p.player_name} size={40} />
+                      <div class="flex min-w-0 max-w-[140px] flex-col gap-0.5 lg:max-w-none">
+                        <span class="truncate font-bold text-nv-on-dark">{p.player_name}</span>
+                        {#if susp || inj}
+                          <div class="flex flex-wrap gap-1 whitespace-normal">
+                            {#if susp}
+                              <span class="nv-badge border border-nv-error bg-nv-error/20 text-[10px] text-nv-on-dark">
+                                {susp}
+                              </span>
+                            {/if}
+                            {#if inj}
+                              <span class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 text-[10px] text-nv-warning-bright">
+                                {inj}
+                              </span>
+                            {/if}
+                          </div>
+                        {/if}
+                      </div>
                     </div>
                   </td>
                   <td>

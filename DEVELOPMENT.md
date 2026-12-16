@@ -159,6 +159,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
             ├── SaveModal.svelte        Spielstand-Popup (Auto-Save-Status, benannte Slots, JSON-Export/-Import)
             ├── SeasonEndModal.svelte   Saisonabschluss-Popup (Meister, Pokalsieger, Auf-/Abstieg, Übergang in nächste Saison)
             ├── Logo.svelte, CompLogo.svelte, logos.json  Vereins- und Wettbewerbslogos (TheSportsDB-URLs)
+            ├── PlayerAvatar.svelte, playerCartoons.json  Player-Cartoon-Grafiken (`strCartoon`-CDN-Map, 3.155 / 8.418 Spieler = 37,48 %, ~274 KB) + Offline-Initialen-Fallback
             ├── positions.ts            Metadaten, Gruppen, Farben & Sortierung für die 11 deutschen Taktik-Positionen
             ├── availability.ts         Formatierung & Badges für Sperren (`suspension`) und Verletzungen (`injury`)
             ├── storage.ts              einheitliche Persistenz (Saves + Custom-DB): Tauri-Commands (Desktop) vs. IndexedDB (Browser/PWA)
@@ -374,6 +375,7 @@ Ligen, für die klassischen Liga-Tests).
 * **CL-Externe:** Namen/IDs aus der CL-Ligaphase-Spielplan-Antwort (4480, ab September) holen, Team-IDs der 18 Externen → `squads/09_europa.json`
   mit `"league_id": "extern"` sowie `strBadge` via `lookup/team/<idTeam>` in `frontend/src/lib/logos.json`.
 * Namen müssen **exakt** zu den Vereinsnamen in Liga-/Pokal-Dateien passen (Zuordnung per String-Gleichheit).
+* **Player-Cartoons (`frontend/src/lib/playerCartoons.json` & `PlayerAvatar.svelte`):** Da v2 `list/players/<idTeam>` das Feld `strCartoon` nicht ausliefert, werden die Player-Cartoon-URLs über den TheSportsDB-v1-Endpunkt `https://www.thesportsdb.com/api/v1/json/<key>/lookup_all_players.php?id=<idTeam>` für alle **288 Vereine** abgerufen (gedrosselt, lokal außerhalb des Repos gecacht). Abdeckung über alle **8.418 Spieler**: **3.155 / 8.418 (37,48 %)** mit `strCartoon` (~274 KB kompakte URL-Map `{ "<api_id>": "<URL>" }`, keine PNGs im Repo/WASM). `PlayerAvatar.svelte` rendert sie im Kader-Modal (`26×26 px`) und Statistik-Center (`40×40 px`) mit `loading="lazy"` und automatischem NVIDIA-Initialen-Fallback bei fehlender Grafik oder Offline-Modus.
 * Nach Datenänderung: `cargo test -p sim-core` (prüft u. a. Spielplanvollständigkeit, 18 Externe mit ≥ 18 Spielern,
   ≥ 2 TW je Klub und Logo-Abdeckung in `frontend/src/lib/logos.json`).
 

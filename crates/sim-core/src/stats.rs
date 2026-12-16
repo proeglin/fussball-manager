@@ -34,6 +34,8 @@ pub struct StatsSummary {
 #[derive(Clone, Debug, Serialize)]
 pub struct PlayerStatRow {
     pub player_id: PlayerId,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub api_id: Option<String>,
     pub player_name: String,
     pub club_id: ClubId,
     pub club_name: String,
@@ -384,6 +386,7 @@ pub fn stats_center(
 
             all_rows.push(PlayerStatRow {
                 player_id: p.id,
+                api_id: p.api_id.clone(),
                 player_name: p.name.clone(),
                 club_id: club.id,
                 club_name: club.name.clone(),

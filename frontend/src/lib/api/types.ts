@@ -251,6 +251,7 @@ export interface StatsSummary {
 
 export interface PlayerStatRow {
   player_id: number;
+  api_id?: string | null;
   player_name: string;
   club_id: number;
   club_name: string;
