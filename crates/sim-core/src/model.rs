@@ -798,6 +798,273 @@ pub struct MatchStats {
     pub away_red_cards: u8,
 }
 
+/// Taktische Grundformation für Startaufstellungen.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Formation {
+    #[default]
+    #[serde(rename = "4-3-3", alias = "F433")]
+    F433,
+    #[serde(rename = "4-4-2", alias = "F442")]
+    F442,
+    #[serde(rename = "4-2-3-1", alias = "F4231")]
+    F4231,
+}
+
+/// Ein taktischer Slot (1 von 11) innerhalb einer `Formation`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FormationSlot {
+    pub label: &'static str,
+    pub group: PositionGroup,
+    pub preferred: &'static [Position],
+    pub secondary: &'static [Position],
+}
+
+/// Passgenauigkeit eines Spielers auf einem taktischen Formations-Slot.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PositionFit {
+    /// Hauptposition (100 % Stärke).
+    Natural,
+    /// Verwandte Position / Linie (leichte Einbuße, −6 %).
+    Related,
+    /// Fremde Linie oder Feldspieler im Tor / TW im Feld (−15 % bzw. −35 %).
+    OutOfPosition,
+}
+
+const SLOTS_433: [FormationSlot; 11] = [
+    FormationSlot {
+        label: "TW",
+        group: PositionGroup::Torwart,
+        preferred: &[Position::TW],
+        secondary: &[],
+    },
+    FormationSlot {
+        label: "LV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::LV],
+        secondary: &[Position::RV, Position::IV, Position::LM],
+    },
+    FormationSlot {
+        label: "IV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::IV],
+        secondary: &[Position::LV, Position::RV, Position::DM],
+    },
+    FormationSlot {
+        label: "IV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::IV],
+        secondary: &[Position::LV, Position::RV, Position::DM],
+    },
+    FormationSlot {
+        label: "RV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::RV],
+        secondary: &[Position::LV, Position::IV, Position::RM],
+    },
+    FormationSlot {
+        label: "DM",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::DM],
+        secondary: &[Position::OM, Position::IV, Position::LM, Position::RM],
+    },
+    FormationSlot {
+        label: "DM/OM",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::DM, Position::OM],
+        secondary: &[Position::LM, Position::RM],
+    },
+    FormationSlot {
+        label: "OM",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::OM],
+        secondary: &[Position::DM, Position::LM, Position::RM, Position::ST],
+    },
+    FormationSlot {
+        label: "LF",
+        group: PositionGroup::Sturm,
+        preferred: &[Position::LF],
+        secondary: &[Position::LM, Position::RF, Position::ST],
+    },
+    FormationSlot {
+        label: "ST",
+        group: PositionGroup::Sturm,
+        preferred: &[Position::ST],
+        secondary: &[Position::LF, Position::RF, Position::OM],
+    },
+    FormationSlot {
+        label: "RF",
+        group: PositionGroup::Sturm,
+        preferred: &[Position::RF],
+        secondary: &[Position::RM, Position::LF, Position::ST],
+    },
+];
+
+const SLOTS_442: [FormationSlot; 11] = [
+    FormationSlot {
+        label: "TW",
+        group: PositionGroup::Torwart,
+        preferred: &[Position::TW],
+        secondary: &[],
+    },
+    FormationSlot {
+        label: "LV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::LV],
+        secondary: &[Position::RV, Position::IV, Position::LM],
+    },
+    FormationSlot {
+        label: "IV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::IV],
+        secondary: &[Position::LV, Position::RV, Position::DM],
+    },
+    FormationSlot {
+        label: "IV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::IV],
+        secondary: &[Position::LV, Position::RV, Position::DM],
+    },
+    FormationSlot {
+        label: "RV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::RV],
+        secondary: &[Position::LV, Position::IV, Position::RM],
+    },
+    FormationSlot {
+        label: "LM",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::LM],
+        secondary: &[Position::LF, Position::DM, Position::OM, Position::RM],
+    },
+    FormationSlot {
+        label: "DM",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::DM],
+        secondary: &[Position::OM, Position::IV, Position::LM, Position::RM],
+    },
+    FormationSlot {
+        label: "OM",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::OM],
+        secondary: &[Position::DM, Position::LM, Position::RM, Position::ST],
+    },
+    FormationSlot {
+        label: "RM",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::RM],
+        secondary: &[Position::RF, Position::DM, Position::OM, Position::LM],
+    },
+    FormationSlot {
+        label: "ST",
+        group: PositionGroup::Sturm,
+        preferred: &[Position::ST],
+        secondary: &[Position::LF, Position::RF, Position::OM],
+    },
+    FormationSlot {
+        label: "ST",
+        group: PositionGroup::Sturm,
+        preferred: &[Position::ST],
+        secondary: &[Position::LF, Position::RF, Position::OM],
+    },
+];
+
+const SLOTS_4231: [FormationSlot; 11] = [
+    FormationSlot {
+        label: "TW",
+        group: PositionGroup::Torwart,
+        preferred: &[Position::TW],
+        secondary: &[],
+    },
+    FormationSlot {
+        label: "LV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::LV],
+        secondary: &[Position::RV, Position::IV, Position::LM],
+    },
+    FormationSlot {
+        label: "IV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::IV],
+        secondary: &[Position::LV, Position::RV, Position::DM],
+    },
+    FormationSlot {
+        label: "IV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::IV],
+        secondary: &[Position::LV, Position::RV, Position::DM],
+    },
+    FormationSlot {
+        label: "RV",
+        group: PositionGroup::Verteidigung,
+        preferred: &[Position::RV],
+        secondary: &[Position::LV, Position::IV, Position::RM],
+    },
+    FormationSlot {
+        label: "DM",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::DM],
+        secondary: &[Position::OM, Position::IV, Position::LM, Position::RM],
+    },
+    FormationSlot {
+        label: "DM",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::DM],
+        secondary: &[Position::OM, Position::IV, Position::LM, Position::RM],
+    },
+    FormationSlot {
+        label: "LM/LF",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::LM, Position::LF],
+        secondary: &[Position::OM, Position::RM, Position::RF],
+    },
+    FormationSlot {
+        label: "OM",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::OM],
+        secondary: &[Position::DM, Position::LM, Position::RM, Position::ST],
+    },
+    FormationSlot {
+        label: "RM/RF",
+        group: PositionGroup::Mittelfeld,
+        preferred: &[Position::RM, Position::RF],
+        secondary: &[Position::OM, Position::LM, Position::LF],
+    },
+    FormationSlot {
+        label: "ST",
+        group: PositionGroup::Sturm,
+        preferred: &[Position::ST],
+        secondary: &[Position::LF, Position::RF, Position::OM],
+    },
+];
+
+impl Formation {
+    pub const ALL: [Formation; 3] = [Formation::F433, Formation::F442, Formation::F4231];
+
+    pub fn code(self) -> &'static str {
+        match self {
+            Formation::F433 => "4-3-3",
+            Formation::F442 => "4-4-2",
+            Formation::F4231 => "4-2-3-1",
+        }
+    }
+
+    pub fn slots(self) -> &'static [FormationSlot; 11] {
+        match self {
+            Formation::F433 => &SLOTS_433,
+            Formation::F442 => &SLOTS_442,
+            Formation::F4231 => &SLOTS_4231,
+        }
+    }
+}
+
+/// Gespeicherte Startaufstellung (Formation + exakt 11 eindeutige Spieler-IDs in Slot-Reihenfolge).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MatchLineup {
+    pub formation: Formation,
+    pub starter_ids: Vec<PlayerId>,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Match {
     pub id: MatchId,
@@ -823,6 +1090,12 @@ pub struct Match {
     /// Kompakte Spielstatistiken (Torchancen, Zweikämpfe, Karten).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stats: Option<MatchStats>,
+    /// Optionale benutzerdefinierte Startaufstellung Heim (v1-Save-kompatibel).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub home_lineup: Option<MatchLineup>,
+    /// Optionale benutzerdefinierte Startaufstellung Gast (v1-Save-kompatibel).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub away_lineup: Option<MatchLineup>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

@@ -543,6 +543,83 @@ impl GameState {
         }
     }
 
+    /// Speichert eine benutzerdefinierte Startaufstellung (Formation + exakt 11 verfügbare Spieler)
+    /// für ein noch nicht abgeschlossenes Spiel.
+    pub fn set_match_lineup(
+        &mut self,
+        match_id: MatchId,
+        is_home: bool,
+        formation: Formation,
+        starter_ids: Vec<PlayerId>,
+    ) -> Result<MatchLineup, String> {
+        let loc = self.locate_match(match_id).ok_or("Spiel nicht gefunden")?;
+        let (status, club_id) = {
+            let m = self.fixture(loc);
+            (m.status, if is_home { m.home } else { m.away })
+        };
+        if status == MatchStatus::Played {
+            return Err("Aufstellung kann nach Spielende nicht mehr geändert werden".into());
+        }
+        if starter_ids.len() != 11 {
+            return Err(format!(
+                "Eine Startaufstellung muss genau 11 Spieler enthalten (erhalten: {})",
+                starter_ids.len()
+            ));
+        }
+        let club = self.club_any(club_id).ok_or("Verein nicht gefunden")?;
+        let mut seen = BTreeSet::new();
+        for &pid in &starter_ids {
+            if !seen.insert(pid) {
+                return Err(format!(
+                    "Doppelter Spieler (#{pid}) in der Startaufstellung"
+                ));
+            }
+            let player = club
+                .players
+                .iter()
+                .find(|p| p.id == pid)
+                .ok_or_else(|| format!("Spieler #{pid} gehört nicht zu {}", club.name))?;
+            if player.is_suspended() {
+                return Err(format!(
+                    "{} ist gesperrt und kann nicht aufgestellt werden",
+                    player.name
+                ));
+            }
+            if player.is_injured() {
+                return Err(format!(
+                    "{} ist verletzt und kann nicht aufgestellt werden",
+                    player.name
+                ));
+            }
+        }
+        let lineup = MatchLineup {
+            formation,
+            starter_ids,
+        };
+        let m = self.fixture_mut(loc);
+        if is_home {
+            m.home_lineup = Some(lineup.clone());
+        } else {
+            m.away_lineup = Some(lineup.clone());
+        }
+        Ok(lineup)
+    }
+
+    /// Entfernt eine benutzerdefinierte Startaufstellung eines noch offenen Spiels (zurück auf Auto).
+    pub fn clear_match_lineup(&mut self, match_id: MatchId, is_home: bool) -> Result<(), String> {
+        let loc = self.locate_match(match_id).ok_or("Spiel nicht gefunden")?;
+        if self.fixture(loc).status == MatchStatus::Played {
+            return Err("Aufstellung kann nach Spielende nicht mehr geändert werden".into());
+        }
+        let m = self.fixture_mut(loc);
+        if is_home {
+            m.home_lineup = None;
+        } else {
+            m.away_lineup = None;
+        }
+        Ok(())
+    }
+
     /// Ergebnis eines gewählten Spiels per Live-Ticker setzen; der Spielstand folgt aus den Tor-Ereignissen.
     pub fn submit_match(
         &mut self,
@@ -620,6 +697,19 @@ impl GameState {
             None
         };
         let mut manual_deltas: HashMap<(ClubId, PlayerId), PlayerStats> = HashMap::new();
+        {
+            let m = self.fixture(loc);
+            if let Some(hl) = &m.home_lineup {
+                for &pid in &hl.starter_ids {
+                    manual_deltas.entry((hid, pid)).or_default().appearances = 1;
+                }
+            }
+            if let Some(al) = &m.away_lineup {
+                for &pid in &al.starter_ids {
+                    manual_deltas.entry((aid, pid)).or_default().appearances = 1;
+                }
+            }
+        }
         sim::accumulate_event_stats(&events, &mut manual_deltas);
         for e in &events {
             let pids: Vec<PlayerId> = match &e.kind {
@@ -715,9 +805,9 @@ impl GameState {
         }
         let simulated = pending.len();
         for loc in pending {
-            let (hid, aid) = {
+            let (hid, aid, home_lineup, away_lineup) = {
                 let m = self.fixture(loc);
-                (m.home, m.away)
+                (m.home, m.away, m.home_lineup.clone(), m.away_lineup.clone())
             };
             let neutral_venue = self.is_neutral_final(loc);
             let outcome = {
@@ -730,10 +820,12 @@ impl GameState {
                         .ok_or("Verein nicht gefunden")
                 };
                 let (h, a) = (find(hid)?, find(aid)?);
-                sim::simulate_match_with_options(
+                sim::simulate_match_with_lineups(
                     h,
                     a,
                     sim::SimOptions { neutral_venue },
+                    home_lineup.as_ref(),
+                    away_lineup.as_ref(),
                     &mut self.rng,
                 )
             };

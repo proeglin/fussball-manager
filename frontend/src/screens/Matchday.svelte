@@ -1,7 +1,16 @@
 <script lang="ts">
   import Logo from "../lib/Logo.svelte";
+  import LineupModal from "../lib/LineupModal.svelte";
   import MatchReportModal from "../lib/MatchReportModal.svelte";
-  import { api, type MatchEvent, type MatchView, type Overview, type Player, type Squad } from "../lib/api";
+  import {
+    api,
+    type MatchEvent,
+    type MatchLineupOptions,
+    type MatchView,
+    type Overview,
+    type Player,
+    type Squad,
+  } from "../lib/api";
   import {
     injuryBadgeText,
     injuryShortText,
@@ -29,6 +38,7 @@
     overview.leagues.find((l) => l.id === id)?.name ?? overview.competitions.find((c) => c.id === id)?.name ?? id;
   let matches = $state<MatchView[]>([]);
   let selected = $state<MatchView | null>(null);
+  let lineupOpen = $state(false);
   let reportMatchId = $state<number | null>(null);
   let squads = $state<Record<number, Squad>>({});
   let events = $state<MatchEvent[]>([]);
@@ -54,9 +64,33 @@
   ];
 
   const clubId = $derived(selected ? (side === "home" ? selected.home_id : selected.away_id) : 0);
+  const activeLineup = $derived(
+    selected ? (side === "home" ? selected.home_lineup ?? null : selected.away_lineup ?? null) : null,
+  );
+  const hasCustomLineup = $derived(Boolean(selected?.home_lineup || selected?.away_lineup));
   const players = $derived.by<Player[]>(() => {
     const raw = squads[clubId]?.players ?? [];
-    return [...raw].sort((a, b) => Number(isUnavailable(a)) - Number(isUnavailable(b)) || b.overall - a.overall);
+    const starterOrder = new Map<number, number>();
+    if (activeLineup) {
+      activeLineup.starter_ids.forEach((id, idx) => starterOrder.set(id, idx));
+    }
+    return [...raw].sort((a, b) => {
+      const aStarter = starterOrder.has(a.id);
+      const bStarter = starterOrder.has(b.id);
+      if (aStarter !== bStarter) return aStarter ? -1 : 1;
+      if (aStarter && bStarter) return (starterOrder.get(a.id) ?? 0) - (starterOrder.get(b.id) ?? 0);
+      return Number(isUnavailable(a)) - Number(isUnavailable(b)) || b.overall - a.overall;
+    });
+  });
+  const starterPlayers = $derived.by<Player[]>(() => {
+    if (!activeLineup) return [];
+    const byId = new Map((squads[clubId]?.players ?? []).map((p) => [p.id, p]));
+    return activeLineup.starter_ids.map((id) => byId.get(id)).filter((p): p is Player => Boolean(p));
+  });
+  const nonStarterPlayers = $derived.by<Player[]>(() => {
+    if (!activeLineup) return players;
+    const set = new Set(activeLineup.starter_ids);
+    return players.filter((p) => !set.has(p.id));
   });
   const homeAbsences = $derived<Player[]>(
     selected ? (squads[selected.home_id]?.players ?? []).filter(isUnavailable) : [],
@@ -97,12 +131,22 @@
     load();
   });
 
+  async function handleLineupSaved(updated: MatchLineupOptions) {
+    await load();
+    if (selected && selected.id === updated.match_id) {
+      const fresh = matches.find((m) => m.id === updated.match_id);
+      if (fresh) selected = fresh;
+    }
+    onautosave?.();
+  }
+
   async function select(m: MatchView) {
     if (m.status === "played") {
       reportMatchId = m.id;
       return;
     }
     selected = m;
+    lineupOpen = false;
     events = [];
     message = error = "";
     p1 = p2 = null;
@@ -294,8 +338,16 @@
               </span>
 
               {#if isOpen}
-                <span class="nv-badge {isSelected ? 'bg-nv-primary text-nv-on-primary' : 'border border-nv-primary/60 bg-nv-primary/15 text-nv-primary'}">
-                  Ticker
+                <span class="flex items-center gap-1.5">
+                  {#if m.home_lineup || m.away_lineup}
+                    <span
+                      class="inline-block size-2 bg-nv-primary"
+                      title="Eigene Startaufstellung gesetzt"
+                      aria-label="Eigene Startaufstellung gesetzt"></span>
+                  {/if}
+                  <span class="nv-badge {isSelected ? 'bg-nv-primary text-nv-on-primary' : 'border border-nv-primary/60 bg-nv-primary/15 text-nv-primary'}">
+                    Ticker
+                  </span>
                 </span>
               {:else if m.manual}
                 <span class="nv-badge bg-nv-primary text-nv-on-primary">Ticker · Bericht</span>
@@ -325,6 +377,36 @@
             <span>{selected.away_name}</span>
             <Logo name={selected.away_name} size={32} />
           </div>
+        </div>
+
+        <div class="nv-subpanel flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5">
+          <div class="min-w-0 space-y-0.5 text-xs">
+            <span class="block font-bold uppercase tracking-wider text-nv-ash">Taktik &amp; Startelf</span>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-nv-on-dark">
+              {#if selected.home_lineup}
+                <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
+                  Heim: {selected.home_lineup.formation} · Eigene Aufstellung
+                </span>
+              {/if}
+              {#if selected.away_lineup}
+                <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
+                  Gast: {selected.away_lineup.formation} · Eigene Aufstellung
+                </span>
+              {/if}
+              {#if !selected.home_lineup && !selected.away_lineup}
+                <span class="text-nv-ash">Automatik (optional vor Anpfiff anpassbar)</span>
+              {/if}
+            </div>
+          </div>
+          <button
+            type="button"
+            class="nv-btn-outline shrink-0 text-sm"
+            onclick={() => (lineupOpen = true)}>
+            {#if hasCustomLineup}
+              <span class="inline-block size-2 bg-nv-primary" aria-hidden="true"></span>
+            {/if}
+            Aufstellung
+          </button>
         </div>
 
         <div class="nv-subpanel space-y-2 p-3 text-xs">
@@ -477,16 +559,42 @@
         <div class="grid gap-2 sm:grid-cols-2">
           <select class="nv-field w-full" bind:value={p1} aria-label="Spieler">
             <option value={null}>{type === "goal" ? "Torschütze" : type === "substitution" ? "Raus" : "Spieler"}</option>
-            {#each players as p (p.id)}
-              <option value={p.id} disabled={isUnavailable(p)}>{optionLabel(p)}</option>
-            {/each}
+            {#if activeLineup && starterPlayers.length > 0}
+              <optgroup label="Startelf ({activeLineup.formation})">
+                {#each starterPlayers as p (p.id)}
+                  <option value={p.id} disabled={isUnavailable(p)}>{optionLabel(p)}</option>
+                {/each}
+              </optgroup>
+              <optgroup label="Bank &amp; Kader">
+                {#each nonStarterPlayers as p (p.id)}
+                  <option value={p.id} disabled={isUnavailable(p)}>{optionLabel(p)}</option>
+                {/each}
+              </optgroup>
+            {:else}
+              {#each players as p (p.id)}
+                <option value={p.id} disabled={isUnavailable(p)}>{optionLabel(p)}</option>
+              {/each}
+            {/if}
           </select>
           {#if (type === "goal" && !ownGoal) || type === "substitution"}
             <select class="nv-field w-full" bind:value={p2} aria-label="Zweiter Spieler">
               <option value={null}>{type === "goal" ? "Vorlage (optional)" : "Rein"}</option>
-              {#each players.filter((p) => p.id !== p1) as p (p.id)}
-                <option value={p.id} disabled={isUnavailable(p)}>{optionLabel(p)}</option>
-              {/each}
+              {#if activeLineup && starterPlayers.length > 0}
+                <optgroup label="Startelf ({activeLineup.formation})">
+                  {#each starterPlayers.filter((p) => p.id !== p1) as p (p.id)}
+                    <option value={p.id} disabled={isUnavailable(p)}>{optionLabel(p)}</option>
+                  {/each}
+                </optgroup>
+                <optgroup label="Bank &amp; Kader">
+                  {#each nonStarterPlayers.filter((p) => p.id !== p1) as p (p.id)}
+                    <option value={p.id} disabled={isUnavailable(p)}>{optionLabel(p)}</option>
+                  {/each}
+                </optgroup>
+              {:else}
+                {#each players.filter((p) => p.id !== p1) as p (p.id)}
+                  <option value={p.id} disabled={isUnavailable(p)}>{optionLabel(p)}</option>
+                {/each}
+              {/if}
             </select>
           {/if}
         </div>
@@ -564,6 +672,14 @@
       </section>
     {/if}
   </div>
+{/if}
+
+{#if lineupOpen && selected}
+  <LineupModal
+    matchId={selected.id}
+    initialSide={side}
+    onclose={() => (lineupOpen = false)}
+    onsaved={handleLineupSaved} />
 {/if}
 
 {#if reportMatchId !== null}

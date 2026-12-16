@@ -51,7 +51,7 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 ```
 ┌───────────────────────── Frontend: Svelte 5 + Vite 7 + TypeScript (frontend/) ────────────────────┐
 │  App.svelte ── Setup | Dashboard | Matchday | Transfers | Stats                                   │
-│  Modals: SquadModal · MatchReportModal · SaveModal · SeasonEndModal · EditorModal · storage.ts    │
+│  Modals: SquadModal · LineupModal · MatchReportModal · SaveModal · SeasonEndModal · EditorModal   │
 │          │                                                                                        │
 │          ▼   api.xyz()  (frontend/src/lib/api/index.ts – EINZIGE Schnittstelle zum Kern)          │
 │  transport.ts: "__TAURI_INTERNALS__" in window ?                                                  │
@@ -126,6 +126,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │       ├── competitions.rs   Auswahl, Kalender, K.o.-Runden, CL-Externe, Extern↔Liga-Transfer, API
 │   │       ├── core.rs           Ligen, Spielpläne 2026/27, 11 Positionen, Datenintegrität, Ticker, Transfers, Determinismus
 │   │       ├── editor.rs         Datenbank-Editor: 180-Klubs-Suche, Vollständigkeitsprüfung, Persistenz, Mindestkader-Schutz, Reset
+│   │       ├── lineups.rs        Optionale Startaufstellungen & Formationen (4-3-3, 4-4-2, 4-2-3-1), Validierung, Sim-Nutzung, v1-Kompat
 │   │       ├── save.rs           SaveFile-Roundtrip (Tabellen/Events/Transfers/Pokale), JSON-Größe, v1-Kompat, Negativ-Tests
 │   │       ├── season_rollover.rs Saisonwechsel, Auf-/Abstieg, Transfers, Alterung/Nachwuchs, Berger-Spielplan, Mehr-Saisons & Save-Kompat
 │   │       ├── simulation.rs     Monte-Carlo-Kalibrierung (Favorit vs. Underdog), Dünnkader-Fallback, Spieler-Saisonstats
@@ -154,7 +155,8 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
         │   └── Stats.svelte      Statistik-Center: KPIs, Top-Scorer/Vorlagen/Zweikämpfe/Karten, Team-Statistiken & Saison-Chronik
         └── lib/
             ├── SquadModal.svelte       Kader-Popup (11 Positionen gruppiert in TW/ABW/MF/ST; Ausfall-Badges, Alter, Stärke, Marktwert)
-            ├── MatchReportModal.svelte Spielbericht-Popup (Ereignis-Zeitleiste, Torchancen, Zweikämpfe, Karten, Verletzungen)
+            ├── LineupModal.svelte      Aufstellungs- & Taktik-Popup (4-3-3, 4-4-2, 4-2-3-1, Live-Ratings, 11 Slots mit Tausch-Dropdown)
+            ├── MatchReportModal.svelte Spielbericht-Popup (Ereignis-Zeitleiste, Torchancen, Zweikämpfe, Karten, Verletzungen, Startaufstellungen)
             ├── EditorModal.svelte      Datenbank-Editor-Popup (Mannschaftssuche, Spieler hinzufügen/entfernen, Validierung, Reset)
             ├── SaveModal.svelte        Spielstand-Popup (Auto-Save-Status, benannte Slots, JSON-Export/-Import)
             ├── SeasonEndModal.svelte   Saisonabschluss-Popup (Meister, Pokalsieger, Auf-/Abstieg, Übergang in nächste Saison)
@@ -256,7 +258,7 @@ npm run dev:web                         # Entwicklungsserver http://localhost:14
 
 ```powershell
 cargo fmt --all -- --check              # Formatierung (Fix: cargo fmt --all); Ausgabe leer = ok
-cargo test --workspace                  # alle 65 Workspace-Tests (62 in sim-core über 9 Suiten + 3 in src-tauri)
+cargo test --workspace                  # alle 66 Workspace-Tests (63 in sim-core über 10 Suiten + 3 in src-tauri)
 npm --prefix frontend run check         # svelte-check -> "0 errors" (2 bekannte state_referenced_locally-Warnungen)
 cargo check -p sim-wasm --target wasm32-unknown-unknown   # Kern muss WASM-kompatibel bleiben
 npm run build:web                       # optional: Vite-Produktionsbuild
@@ -411,7 +413,8 @@ Alle Typen in `crates/sim-core/src/model.rs` (serde-serialisierbar). Aliase: `Cl
 | `Event` | `minute` (0–130), `club_id` (zugeordneter Verein; bei Eigentor der Verein des Spielers), `kind` (flatten) |
 | `EventKind` (`type` snake_case) | `goal{scorer, assist?, penalty, own_goal}`, `yellow_card{player}`, `red_card{player}`, `substitution{player_out, player_in}`, `injury{player, injury_kind?, matches_out?}`, `penalty_missed{player}` |
 | `MatchStats` | Kompakte Spielstatistiken für simulierte Partien: `home_chances`, `away_chances`, `home_duels_won`, `away_duels_won`, `home_yellow_cards`, `away_yellow_cards`, `home_red_cards`, `away_red_cards` |
-| `Match` | `id`, `league_id` (auch Wettbewerbs-ID), `matchday` (Liga: Spieltag; Pokal: Rundennummer), `home`, `away`, `status` (`scheduled`/`played`), `home_goals`, `away_goals`, `events`, `manual` (Ticker vs. Simulation), `date?`, `step` (Kalenderschritt, 1-basiert), `winner?` (K.o.-Sieger), `stats?` (`Option<MatchStats>`, `#[serde(default)]`) |
+| `Formation` / `MatchLineup` | Taktische Grundformation (`4-3-3` / `4-4-2` / `4-2-3-1` mit 11 `FormationSlot`s) und gespeicherte Startaufstellung (`formation`, `starter_ids: Vec<PlayerId>`, exakt 11 eindeutige verfügbare Spieler). Positions-Passung: 100 % Hauptposition, −6 % verwandte Position/Linie, −15 % fremde Linie, −35 % Feldspieler im Tor / TW im Feld. Subtile Formations-Charakteristik (`4-3-3`: +1,5 % ST / −1,0 % ABW; `4-2-3-1`: +1,5 % MF; `4-4-2`: ausgewogen). |
+| `Match` | `id`, `league_id` (auch Wettbewerbs-ID), `matchday` (Liga: Spieltag; Pokal: Rundennummer), `home`, `away`, `status` (`scheduled`/`played`), `home_goals`, `away_goals`, `events`, `manual` (Ticker vs. Simulation), `date?`, `step` (Kalenderschritt, 1-basiert), `winner?` (K.o.-Sieger), `stats?` (`Option<MatchStats>`, `#[serde(default)]`), `home_lineup?` / `away_lineup?` (`Option<MatchLineup>`, `#[serde(default)]`, v1-Save-kompatibel) |
 | `League` | `id`, `name`, `country`, `tier`, `season`, `clubs`, `fixtures`, `matchday_count` |
 | `Round` | `number`, `name`, `date?`, `phase` (`league_phase`/`knockout`), `step`, `survivors`, `generated` (schon ausgelost?), `byes` |
 | `Competition` | `id`, `name`, `country`, `season`, `rounds`, `fixtures`, `participants`, `seeds` (Setzreihenfolge), `qualify` (Ligaphase-Qualifizierte, 0 = keine) |
@@ -435,7 +438,7 @@ Wichtige Zusammenhänge:
 
 `overview` · `catalog` · `new_game {seed?, leagues?, competitions?}` · `competition {id}` · `last_results {id}` ·
 `table {league_id}` · `scorers {league_id, limit}` · `stats_center {competition_id?}` · `matchday {league_id?, matchday?}` · `squad {club_id}` ·
-`match_report {match_id}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `season_summary` · `advance_season` · `season_history` · `market_search {…MarketFilter}` ·
+`match_report {match_id}` · `match_lineup_options {match_id}` · `set_match_lineup {match_id, side, formation, starter_ids}` · `clear_match_lineup {match_id, side}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `season_summary` · `advance_season` · `season_history` · `market_search {…MarketFilter}` ·
 `transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}` ·
 `export_save_json {name?, saved_at?}` · `import_save_json {json}` · `save_meta` ·
 `editor_list_clubs {query?, league?}` · `editor_get_club {club_name}` · `editor_add_player {club_name, first_name?, last_name?, name?, position, birth_date, strength, market_value, attributes}` ·

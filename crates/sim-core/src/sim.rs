@@ -17,6 +17,209 @@ pub struct LineupRatings {
     pub att: f64,
 }
 
+impl LineupRatings {
+    /// Gewichtete Gesamtbewertung der 4 Mannschaftsteile (1 TW, 4 ABW, ~3–5 MF, ~1–3 ST).
+    pub fn overall(&self) -> f64 {
+        0.12 * self.gk + 0.30 * self.def + 0.30 * self.mid + 0.28 * self.att
+    }
+}
+
+/// Berechnet den Positions-Passungsfaktor eines Spielers auf einem Formations-Slot:
+/// - Hauptposition: 100 % (`1.00`, `Natural`)
+/// - Feldspieler im Tor oder Torwart im Feld: −35 % (`0.65`, `OutOfPosition`)
+/// - Verwandte Position / gleiche Linie (z. B. `LM` auf `LF`): −6 % (`0.94`, `Related`)
+/// - Fremde Feldspieler-Linie (z. B. `IV` auf `ST`): −15 % (`0.85`, `OutOfPosition`)
+pub fn slot_fit_factor(player_pos: Position, slot: FormationSlot) -> (f64, PositionFit) {
+    if slot.preferred.contains(&player_pos) {
+        (1.0, PositionFit::Natural)
+    } else if slot.group == PositionGroup::Torwart || player_pos == Position::TW {
+        (0.65, PositionFit::OutOfPosition)
+    } else if slot.secondary.contains(&player_pos) || player_pos.line() == slot.group {
+        (0.94, PositionFit::Related)
+    } else {
+        (0.85, PositionFit::OutOfPosition)
+    }
+}
+
+/// Subtile taktische Charakteristik der Formation `(def_mult, mid_mult, att_mult)`.
+pub fn formation_modifiers(formation: Formation) -> (f64, f64, f64) {
+    match formation {
+        Formation::F433 => (0.990, 1.000, 1.015),
+        Formation::F442 => (1.000, 1.000, 1.000),
+        Formation::F4231 => (1.000, 1.015, 1.000),
+    }
+}
+
+fn slot_effective_rating(p: &Player, slot: FormationSlot) -> f64 {
+    let (fit, _) = slot_fit_factor(p.position, slot);
+    effective_rating_for_group(p, slot.group) * fit
+}
+
+/// Wählt deterministisch die stärkste verfügbare Startelf (11 fitte & nicht gesperrte Spieler)
+/// optimal passend zu den 11 taktischen Slots der gewählten Formation.
+pub fn suggest_lineup(club: &Club, formation: Formation) -> MatchLineup {
+    let slots = formation.slots();
+    let available: Vec<&Player> = club.players.iter().filter(|p| p.is_available()).collect();
+    if available.is_empty() {
+        return MatchLineup {
+            formation,
+            starter_ids: Vec::new(),
+        };
+    }
+
+    let n_slots = slots.len().min(available.len());
+    // Slots nach Spezifität ordnen: zuerst TW, dann Slots mit wenigen passenden Spielern.
+    let mut slot_order: Vec<usize> = (0..n_slots).collect();
+    slot_order.sort_by_key(|&idx| {
+        let s = slots[idx];
+        let pref_count = available
+            .iter()
+            .filter(|p| s.preferred.contains(&p.position))
+            .count();
+        let is_gk = if s.group == PositionGroup::Torwart {
+            0usize
+        } else {
+            1usize
+        };
+        (is_gk, pref_count, s.preferred.len(), idx)
+    });
+
+    let mut assigned: Vec<Option<usize>> = vec![None; n_slots];
+    let mut used: Vec<bool> = vec![false; available.len()];
+
+    for &si in &slot_order {
+        let slot = slots[si];
+        let best = (0..available.len())
+            .filter(|&pi| !used[pi])
+            .max_by(|&a, &b| {
+                let pa = available[a];
+                let pb = available[b];
+                let sa = slot_effective_rating(pa, slot);
+                let sb = slot_effective_rating(pb, slot);
+                sa.partial_cmp(&sb)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+                    .then_with(|| pa.overall.cmp(&pb.overall))
+                    .then_with(|| pb.id.cmp(&pa.id))
+            });
+        if let Some(pi) = best {
+            assigned[si] = Some(pi);
+            used[pi] = true;
+        }
+    }
+
+    // Lokale 2-Opt-Verbesserung (Tausch zwischen Slots + ggf. Einwechslung eines stärkeren Bankspielers).
+    for _ in 0..8 {
+        let mut improved = false;
+        for i in 0..n_slots {
+            for j in (i + 1)..n_slots {
+                let (Some(pi), Some(pj)) = (assigned[i], assigned[j]) else {
+                    continue;
+                };
+                let cur = slot_effective_rating(available[pi], slots[i])
+                    + slot_effective_rating(available[pj], slots[j]);
+                let swapped = slot_effective_rating(available[pj], slots[i])
+                    + slot_effective_rating(available[pi], slots[j]);
+                if swapped > cur + 1e-6 {
+                    assigned[i] = Some(pj);
+                    assigned[j] = Some(pi);
+                    improved = true;
+                }
+            }
+        }
+        for i in 0..n_slots {
+            let Some(cur_pi) = assigned[i] else {
+                continue;
+            };
+            let cur_score = slot_effective_rating(available[cur_pi], slots[i]);
+            let best_bench = (0..available.len())
+                .filter(|&pi| !used[pi])
+                .max_by(|&a, &b| {
+                    let sa = slot_effective_rating(available[a], slots[i]);
+                    let sb = slot_effective_rating(available[b], slots[i]);
+                    sa.partial_cmp(&sb)
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                        .then_with(|| available[a].overall.cmp(&available[b].overall))
+                        .then_with(|| available[b].id.cmp(&available[a].id))
+                });
+            if let Some(b_pi) = best_bench {
+                if slot_effective_rating(available[b_pi], slots[i]) > cur_score + 1e-6 {
+                    used[cur_pi] = false;
+                    used[b_pi] = true;
+                    assigned[i] = Some(b_pi);
+                    improved = true;
+                }
+            }
+        }
+        if !improved {
+            break;
+        }
+    }
+
+    let starter_ids = assigned
+        .into_iter()
+        .flatten()
+        .map(|pi| available[pi].id)
+        .collect();
+
+    MatchLineup {
+        formation,
+        starter_ids,
+    }
+}
+
+/// Berechnet die Mannschaftsteil-Ratings für eine gegebene `MatchLineup` (inkl. Positions-Passung
+/// und taktischer Formations-Charakteristik).
+pub fn evaluate_lineup(club: &Club, lineup: &MatchLineup) -> Lineup {
+    let slots = lineup.formation.slots();
+    let mut gk_vals: Vec<f64> = Vec::new();
+    let mut def_vals: Vec<f64> = Vec::new();
+    let mut mid_vals: Vec<f64> = Vec::new();
+    let mut att_vals: Vec<f64> = Vec::new();
+    let mut starters: Vec<PlayerId> = Vec::with_capacity(lineup.starter_ids.len());
+
+    for (idx, &pid) in lineup.starter_ids.iter().enumerate() {
+        let Some(p) = club.players.iter().find(|x| x.id == pid) else {
+            continue;
+        };
+        starters.push(pid);
+        let slot = slots[idx.min(slots.len() - 1)];
+        let eff = slot_effective_rating(p, slot);
+        match slot.group {
+            PositionGroup::Torwart => gk_vals.push(eff),
+            PositionGroup::Verteidigung => def_vals.push(eff),
+            PositionGroup::Mittelfeld => mid_vals.push(eff),
+            PositionGroup::Sturm => att_vals.push(eff),
+        }
+    }
+
+    let shortfall_factor = if starters.len() < 11 {
+        (starters.len() as f64 / 11.0).clamp(0.55, 1.0)
+    } else {
+        1.0
+    };
+    let (def_mod, mid_mod, att_mod) = formation_modifiers(lineup.formation);
+
+    let line_avg = |vals: &[f64], mult: f64| -> f64 {
+        let base = if vals.is_empty() { 35.0 } else { mean(vals) };
+        (base * mult * shortfall_factor).clamp(30.0, 99.0)
+    };
+
+    Lineup {
+        starters,
+        ratings: LineupRatings {
+            gk: line_avg(&gk_vals, 1.0),
+            def: line_avg(&def_vals, def_mod),
+            mid: line_avg(&mid_vals, mid_mod),
+            att: line_avg(&att_vals, att_mod),
+        },
+    }
+}
+
+/// Kurzhelfer für API & Tests: nur die `LineupRatings` einer Aufstellung berechnen.
+pub fn evaluate_lineup_ratings(club: &Club, lineup: &MatchLineup) -> LineupRatings {
+    evaluate_lineup(club, lineup).ratings
+}
+
 #[derive(Clone, Debug)]
 pub struct Lineup {
     pub starters: Vec<PlayerId>,
@@ -1045,8 +1248,40 @@ pub fn simulate_match_with_options(
     options: SimOptions,
     rng: &mut Rng,
 ) -> MatchOutcome {
-    let h_lineup = select_lineup(home, rng);
-    let a_lineup = select_lineup(away, rng);
+    simulate_match_with_lineups(home, away, options, None, None, rng)
+}
+
+fn lineup_is_valid_for_club(club: &Club, ml: &MatchLineup) -> bool {
+    if ml.starter_ids.len() != 11 {
+        return false;
+    }
+    let mut seen: HashSet<PlayerId> = HashSet::with_capacity(11);
+    ml.starter_ids.iter().all(|&pid| {
+        seen.insert(pid)
+            && club
+                .players
+                .iter()
+                .find(|p| p.id == pid)
+                .map_or(false, |p| p.is_available())
+    })
+}
+
+pub fn simulate_match_with_lineups(
+    home: &Club,
+    away: &Club,
+    options: SimOptions,
+    home_lineup: Option<&MatchLineup>,
+    away_lineup: Option<&MatchLineup>,
+    rng: &mut Rng,
+) -> MatchOutcome {
+    let h_lineup = match home_lineup {
+        Some(ml) if lineup_is_valid_for_club(home, ml) => evaluate_lineup(home, ml),
+        _ => select_lineup(home, rng),
+    };
+    let a_lineup = match away_lineup {
+        Some(ml) if lineup_is_valid_for_club(away, ml) => evaluate_lineup(away, ml),
+        _ => select_lineup(away, rng),
+    };
 
     let h_starters: Vec<&Player> = h_lineup
         .starters

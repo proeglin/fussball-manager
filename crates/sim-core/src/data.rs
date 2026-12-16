@@ -627,6 +627,8 @@ pub(crate) fn new_match(
         step: 0,
         winner: None,
         stats: None,
+        home_lineup: None,
+        away_lineup: None,
     }
 }
 

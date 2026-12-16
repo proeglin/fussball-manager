@@ -3,12 +3,110 @@
 use crate::editor::{self, CustomDatabase, NewPlayerInput};
 use crate::model::*;
 use crate::save;
+use crate::sim;
 use crate::state::GameState;
 use crate::stats;
 use crate::table;
 use crate::transfer::{self, MarketFilter};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use std::collections::BTreeMap;
+
+#[derive(Serialize)]
+struct LineupRatingsView {
+    gk: f64,
+    def: f64,
+    mid: f64,
+    att: f64,
+    overall: f64,
+}
+
+fn round1(v: f64) -> f64 {
+    (v * 10.0).round() / 10.0
+}
+
+fn ratings_view(r: sim::LineupRatings) -> LineupRatingsView {
+    LineupRatingsView {
+        gk: round1(r.gk),
+        def: round1(r.def),
+        mid: round1(r.mid),
+        att: round1(r.att),
+        overall: round1(r.overall()),
+    }
+}
+
+fn group_code(g: PositionGroup) -> &'static str {
+    match g {
+        PositionGroup::Torwart => "TW",
+        PositionGroup::Verteidigung => "ABW",
+        PositionGroup::Mittelfeld => "MF",
+        PositionGroup::Sturm => "ST_GRP",
+    }
+}
+
+#[derive(Serialize)]
+struct FormationSlotView {
+    index: usize,
+    label: &'static str,
+    group: &'static str,
+    preferred: Vec<Position>,
+    secondary: Vec<Position>,
+}
+
+fn formation_slots_view(f: Formation) -> Vec<FormationSlotView> {
+    f.slots()
+        .iter()
+        .enumerate()
+        .map(|(index, s)| FormationSlotView {
+            index,
+            label: s.label,
+            group: group_code(s.group),
+            preferred: s.preferred.to_vec(),
+            secondary: s.secondary.to_vec(),
+        })
+        .collect()
+}
+
+#[derive(Serialize)]
+struct SideLineupOptionsView<'a> {
+    club_id: ClubId,
+    club_name: String,
+    is_custom: bool,
+    formation: Formation,
+    starter_ids: Vec<PlayerId>,
+    slots: Vec<FormationSlotView>,
+    ratings: LineupRatingsView,
+    suggestions: BTreeMap<String, Vec<PlayerId>>,
+    formation_slots: BTreeMap<String, Vec<FormationSlotView>>,
+    players: &'a [Player],
+}
+
+#[derive(Serialize)]
+struct MatchLineupOptionsView<'a> {
+    match_id: MatchId,
+    status: MatchStatus,
+    home: SideLineupOptionsView<'a>,
+    away: SideLineupOptionsView<'a>,
+}
+
+#[derive(Serialize)]
+struct MatchReportStarter {
+    slot_label: &'static str,
+    group: &'static str,
+    player_id: PlayerId,
+    name: String,
+    position: Position,
+    overall: u8,
+    api_id: Option<String>,
+    fit: PositionFit,
+}
+
+#[derive(Serialize)]
+struct MatchReportLineupView {
+    formation: Formation,
+    ratings: LineupRatingsView,
+    starters: Vec<MatchReportStarter>,
+}
 
 #[derive(Serialize)]
 struct MatchView<'a> {
@@ -31,6 +129,10 @@ struct MatchView<'a> {
     date: Option<&'a str>,
     events: &'a [Event],
     stats: Option<&'a MatchStats>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    home_lineup: Option<&'a MatchLineup>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    away_lineup: Option<&'a MatchLineup>,
 }
 
 #[derive(Serialize)]
@@ -72,6 +174,10 @@ struct MatchReportView<'a> {
     manual: bool,
     date: Option<&'a str>,
     stats: Option<&'a MatchStats>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    home_lineup: Option<MatchReportLineupView>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    away_lineup: Option<MatchReportLineupView>,
     events: Vec<MatchReportEvent>,
 }
 
@@ -99,7 +205,113 @@ fn match_view<'a>(s: &GameState, m: &'a Match) -> MatchView<'a> {
         date: m.date.as_deref(),
         events: &m.events,
         stats: m.stats.as_ref(),
+        home_lineup: m.home_lineup.as_ref(),
+        away_lineup: m.away_lineup.as_ref(),
     }
+}
+
+fn build_report_lineup(s: &GameState, club_id: ClubId, ml: &MatchLineup) -> MatchReportLineupView {
+    let club = s.club_any(club_id);
+    let slots = ml.formation.slots();
+    let ratings = club
+        .map(|c| ratings_view(sim::evaluate_lineup_ratings(c, ml)))
+        .unwrap_or(LineupRatingsView {
+            gk: 0.0,
+            def: 0.0,
+            mid: 0.0,
+            att: 0.0,
+            overall: 0.0,
+        });
+    let starters = ml
+        .starter_ids
+        .iter()
+        .enumerate()
+        .map(|(idx, &pid)| {
+            let slot = slots[idx.min(slots.len() - 1)];
+            let p_opt = club
+                .and_then(|c| c.players.iter().find(|p| p.id == pid))
+                .or_else(|| s.find_player(pid).map(|(_, p)| p));
+            match p_opt {
+                Some(p) => {
+                    let (_, fit) = sim::slot_fit_factor(p.position, slot);
+                    MatchReportStarter {
+                        slot_label: slot.label,
+                        group: group_code(slot.group),
+                        player_id: pid,
+                        name: p.name.clone(),
+                        position: p.position,
+                        overall: p.overall,
+                        api_id: p.api_id.clone(),
+                        fit,
+                    }
+                }
+                None => MatchReportStarter {
+                    slot_label: slot.label,
+                    group: group_code(slot.group),
+                    player_id: pid,
+                    name: format!("#{pid}"),
+                    position: Position::ST,
+                    overall: 0,
+                    api_id: None,
+                    fit: PositionFit::OutOfPosition,
+                },
+            }
+        })
+        .collect();
+    MatchReportLineupView {
+        formation: ml.formation,
+        ratings,
+        starters,
+    }
+}
+
+fn build_side_lineup_options<'a>(
+    club: &'a Club,
+    saved: Option<&MatchLineup>,
+) -> SideLineupOptionsView<'a> {
+    let mut suggestions = BTreeMap::new();
+    let mut formation_slots = BTreeMap::new();
+    for f in Formation::ALL {
+        suggestions.insert(
+            f.code().to_string(),
+            sim::suggest_lineup(club, f).starter_ids,
+        );
+        formation_slots.insert(f.code().to_string(), formation_slots_view(f));
+    }
+
+    let (is_custom, active) = match saved {
+        Some(ml) => (true, ml.clone()),
+        None => (false, sim::suggest_lineup(club, Formation::F433)),
+    };
+    let ratings = ratings_view(sim::evaluate_lineup_ratings(club, &active));
+    let slots = formation_slots_view(active.formation);
+
+    SideLineupOptionsView {
+        club_id: club.id,
+        club_name: club.name.clone(),
+        is_custom,
+        formation: active.formation,
+        starter_ids: active.starter_ids,
+        slots,
+        ratings,
+        suggestions,
+        formation_slots,
+        players: &club.players,
+    }
+}
+
+fn match_lineup_options_view<'a>(
+    s: &'a GameState,
+    m: &Match,
+) -> Result<MatchLineupOptionsView<'a>, String> {
+    let home_club = s.club_any(m.home).ok_or("Heimverein nicht gefunden")?;
+    let away_club = s.club_any(m.away).ok_or("Gastverein nicht gefunden")?;
+    Ok(MatchLineupOptionsView {
+        match_id: m.id,
+        status: m.status,
+        home: build_side_lineup_options(home_club, m.home_lineup.as_ref()),
+        away: build_side_lineup_options(away_club, m.away_lineup.as_ref()),
+    })
 }
 
 fn match_report_view<'a>(s: &GameState, m: &'a Match) -> MatchReportView<'a> {
@@ -174,6 +386,14 @@ fn match_report_view<'a>(s: &GameState, m: &'a Match) -> MatchReportView<'a> {
         manual: m.manual,
         date: m.date.as_deref(),
         stats: m.stats.as_ref(),
+        home_lineup: m
+            .home_lineup
+            .as_ref()
+            .map(|ml| build_report_lineup(s, m.home, ml)),
+        away_lineup: m
+            .away_lineup
+            .as_ref()
+            .map(|ml| build_report_lineup(s, m.away, ml)),
         events,
     }
 }
@@ -203,6 +423,28 @@ struct ClubArgs {
 #[derive(Deserialize)]
 struct MatchReportArgs {
     match_id: MatchId,
+}
+#[derive(Deserialize)]
+struct SetLineupArgs {
+    match_id: MatchId,
+    side: String,
+    formation: Formation,
+    starter_ids: Vec<PlayerId>,
+}
+#[derive(Deserialize)]
+struct ClearLineupArgs {
+    match_id: MatchId,
+    side: String,
+}
+
+fn parse_side_is_home(side: &str) -> Result<bool, String> {
+    match side.trim().to_ascii_lowercase().as_str() {
+        "home" | "heim" => Ok(true),
+        "away" | "gast" => Ok(false),
+        other => Err(format!(
+            "Ungültige Seite '{other}' (erwartet 'home' oder 'away')"
+        )),
+    }
 }
 #[derive(Deserialize)]
 struct StatsCenterArgs {
@@ -450,6 +692,36 @@ pub fn dispatch_with_db(
                 .find(|m| m.id == match_id)
                 .ok_or("Spiel nicht gefunden")?;
             to_json(&match_report_view(state, m))
+        }
+        "match_lineup_options" => {
+            let MatchReportArgs { match_id } = args(a)?;
+            let m = all_fixtures(state, None)
+                .find(|m| m.id == match_id)
+                .ok_or("Spiel nicht gefunden")?;
+            to_json(&match_lineup_options_view(state, m)?)
+        }
+        "set_match_lineup" => {
+            let SetLineupArgs {
+                match_id,
+                side,
+                formation,
+                starter_ids,
+            } = args(a)?;
+            let is_home = parse_side_is_home(&side)?;
+            state.set_match_lineup(match_id, is_home, formation, starter_ids)?;
+            let m = all_fixtures(state, None)
+                .find(|m| m.id == match_id)
+                .ok_or("Spiel nicht gefunden")?;
+            to_json(&match_lineup_options_view(state, m)?)
+        }
+        "clear_match_lineup" => {
+            let ClearLineupArgs { match_id, side } = args(a)?;
+            let is_home = parse_side_is_home(&side)?;
+            state.clear_match_lineup(match_id, is_home)?;
+            let m = all_fixtures(state, None)
+                .find(|m| m.id == match_id)
+                .ok_or("Spiel nicht gefunden")?;
+            to_json(&match_lineup_options_view(state, m)?)
         }
         "submit_match" => {
             let SubmitArgs {

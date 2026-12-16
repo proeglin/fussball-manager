@@ -1,7 +1,9 @@
 <script lang="ts">
   import Logo from "./Logo.svelte";
+  import PlayerAvatar from "./PlayerAvatar.svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
-  import { api, type MatchReportEvent, type MatchReportView } from "./api";
+  import { api, type MatchReportEvent, type MatchReportLineup, type MatchReportView } from "./api";
+  import { positionBadgeClass } from "./positions";
 
   let { matchId, onclose }: { matchId: number; onclose: () => void } = $props();
 
@@ -65,6 +67,37 @@
       <path d="M7 7l6 6M13 7l-6 6" stroke-linecap="square" />
     </svg>
   {/if}
+{/snippet}
+
+{#snippet lineupCard(clubName: string, lineup: MatchReportLineup)}
+  <div class="nv-subpanel overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#141414] px-3 py-2">
+      <div class="flex min-w-0 items-center gap-2">
+        <Logo name={clubName} size={18} />
+        <span class="truncate text-xs font-bold text-nv-on-dark">{clubName}</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="nv-badge bg-nv-primary text-nv-on-primary">{lineup.formation}</span>
+        <span class="nv-badge nv-num border border-white/15 bg-black text-nv-ash" title="Gesamtrating Startelf">
+          Ø {lineup.ratings.overall.toFixed(1)}
+        </span>
+      </div>
+    </div>
+    <ul class="divide-y divide-white/8">
+      {#each lineup.starters as st (st.player_id)}
+        <li class="flex items-center gap-2 px-3 py-1.5 text-xs">
+          <span class="nv-num w-11 shrink-0 font-bold text-nv-ash">{st.slot_label}</span>
+          <PlayerAvatar apiId={st.api_id} name={st.name} size={20} />
+          <span class="min-w-0 flex-1 truncate font-semibold text-nv-on-dark">{st.name}</span>
+          {#if st.fit === "out_of_position"}
+            <span class="text-[10px] font-bold text-[#ff8a8a]" title="Fremdposition">Fremdpos.</span>
+          {/if}
+          <span class="nv-badge shrink-0 text-[10px] {positionBadgeClass(st.position)}">{st.position}</span>
+          <span class="nv-num w-6 shrink-0 text-right font-bold text-nv-primary">{st.overall}</span>
+        </li>
+      {/each}
+    </ul>
+  </div>
 {/snippet}
 
 {#snippet statBar(label: string, homeText: string, awayText: string, homePct: number, awayPct: number, homeBarClass: string, awayBarClass: string, muted: boolean)}
@@ -225,6 +258,22 @@
                   Für dieses Spiel liegen keine erweiterten Spielstatistiken vor.
                 {/if}
               </div>
+            {/if}
+
+            {#if report.home_lineup || report.away_lineup}
+              <section>
+                <div class="mb-2.5 flex items-center gap-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-nv-ash">Startaufstellungen</h3>
+                </div>
+                <div class="grid gap-3 md:grid-cols-2">
+                  {#if report.home_lineup}
+                    {@render lineupCard(report.home_name, report.home_lineup)}
+                  {/if}
+                  {#if report.away_lineup}
+                    {@render lineupCard(report.away_name, report.away_lineup)}
+                  {/if}
+                </div>
+              </section>
             {/if}
 
             <section>

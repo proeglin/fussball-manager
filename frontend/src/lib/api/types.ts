@@ -1,6 +1,66 @@
 export type Position = "TW" | "IV" | "LV" | "RV" | "DM" | "OM" | "LM" | "RM" | "ST" | "LF" | "RF";
 export type PositionGroupFilter = "TW" | "ABW" | "MF" | "ST_GRP";
 export type PositionFilter = Position | PositionGroupFilter;
+export type Formation = "4-3-3" | "4-4-2" | "4-2-3-1";
+export type PositionFit = "natural" | "related" | "out_of_position";
+
+export interface MatchLineup {
+  formation: Formation;
+  starter_ids: number[];
+}
+
+export interface LineupRatings {
+  gk: number;
+  def: number;
+  mid: number;
+  att: number;
+  overall: number;
+}
+
+export interface FormationSlotView {
+  index: number;
+  label: string;
+  group: PositionGroupFilter;
+  preferred: Position[];
+  secondary: Position[];
+}
+
+export interface SideLineupOptions {
+  club_id: number;
+  club_name: string;
+  is_custom: boolean;
+  formation: Formation;
+  starter_ids: number[];
+  slots: FormationSlotView[];
+  ratings: LineupRatings;
+  suggestions: Record<Formation, number[]>;
+  formation_slots: Record<Formation, FormationSlotView[]>;
+  players: Player[];
+}
+
+export interface MatchLineupOptions {
+  match_id: number;
+  status: "scheduled" | "played";
+  home: SideLineupOptions;
+  away: SideLineupOptions;
+}
+
+export interface MatchReportStarter {
+  slot_label: string;
+  group: PositionGroupFilter;
+  player_id: number;
+  name: string;
+  position: Position;
+  overall: number;
+  api_id?: string | null;
+  fit: PositionFit;
+}
+
+export interface MatchReportLineup {
+  formation: Formation;
+  ratings: LineupRatings;
+  starters: MatchReportStarter[];
+}
 
 export interface ClubRef { id: number; name: string; short: string; budget: number }
 export interface LeagueInfo {
@@ -137,6 +197,8 @@ export interface MatchView {
   status: "scheduled" | "played"; home_goals: number; away_goals: number; winner_id?: number | null;
   manual: boolean; date?: string | null; events: MatchEvent[];
   stats?: MatchStats | null;
+  home_lineup?: MatchLineup | null;
+  away_lineup?: MatchLineup | null;
 }
 
 export type MatchReportEvent = MatchEvent & {
@@ -167,6 +229,8 @@ export interface MatchReportView {
   manual: boolean;
   date?: string | null;
   stats?: MatchStats | null;
+  home_lineup?: MatchReportLineup | null;
+  away_lineup?: MatchReportLineup | null;
   events: MatchReportEvent[];
 }
 export interface TableRow {

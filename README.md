@@ -4,7 +4,7 @@ Interaktive Fußball-Saison-Simulation (kein klassischer Manager) für **Windows
 
 * **Startsaison 2026/27 & EA-SPORTS-FC-27-Spielerwerte:** 14 Ligen (Bundesliga, 2. Bundesliga, Premier League, Championship, LaLiga, LaLiga 2, Serie A, Serie B, Ligue 1, Eredivisie, Danish Superliga, Eliteserien, Primeira Liga, Süper Lig) + 6 Pokalwettbewerbe (UEFA Champions League, UEFA Europa League, DFB-Pokal, FA Cup, Copa del Rey, Coppa Italia) – insgesamt **288 Klubs** (262 Liga-Klubs + **26 CL-/EL-Externe**, 0 Duplikate) und **8.418 Spieler** mit realen TheSportsDB-Kadern, Spielplänen, Logos und **EA-SPORTS-FC-27-Detailattributen** (6.739 / 8.418 = **80,05 %** direkt gematcht, 1.679 deterministischer Fallback). *(Hinweis Norwegen: Es wurde bewusst die norwegische Herren-Top-Liga **Eliteserien** statt der Frauen-Liga „Toppserien“ integriert, damit alle Ligen zu `Men's Football` und UEFA CL/EL kompatibel bleiben.)*
 * **11 deutsche Taktik-Positionen & Detailattribute:** `TW`, `IV`, `LV`, `RV`, `DM`, `OM`, `LM`, `RM`, `ST`, `LF`, `RF` (gruppiert in Torwart, Verteidigung, Mittelfeld, Sturm) mit positions-spezifischen Detailwerten (TW: 5 Torwartwerte; Verteidigung: 6 Hauptwerte + 3 Defensive; Mittelfeld: 6 Hauptwerte + 5 Technik; Sturm: 6 Hauptwerte + 5 Angriff), anklickbar im Kader-Modal, Transfermarkt und Datenbank-Editor.
-* **Live-Ticker & stärkebasierte Simulation:** Pro Spieltag/Pokalschritt einzelne Spiele auswählen und per Live-Ticker eintragen (Tore mit Minute/Schütze/Vorlage, Elfmeter, Eigentore, Gelbe/Rote Karten, Wechsel, Verletzungen) – alle übrigen Spiele werden stärkebasiert anhand verfügbarer Startelf-Ratings, Heimvorteil, Tagesform, Chancenverwertung, Zweikämpfen und Disziplin simuliert, inkl. detailliertem **Spielbericht**.
+* **Live-Ticker, taktische Aufstellungen & stärkebasierte Simulation:** Pro Spieltag/Pokalschritt einzelne Spiele auswählen und optional vor dem Anpfiff **Startaufstellung & Formation** (`4-3-3`, `4-4-2`, `4-2-3-1`) mit Live-Teamratings (`TW`/`ABW`/`MF`/`ST`/Gesamt), Positions-Passung (100 % Hauptposition, −6 % Nebenposition, −15 % fremde Linie, −35 % Feldspieler im Tor) und Tausch-Dropdown je Slot anpassen – oder direkt im **Live-Ticker** eintragen (Startelf steht oben in den Dropdowns). Alle übrigen Spiele werden stärkebasiert anhand verfügbarer Startelf-Ratings, Heimvorteil, Tagesform, Chancenverwertung, Zweikämpfen und Disziplin simuliert, inkl. detailliertem **Spielbericht** (mit gespeicherten Startaufstellungen).
 * **Sperren & Verletzungen:** Glatte Rote (2–3 Spiele), Gelb-Rot (1 Spiel), 5./10./15. Liga-Gelbe (1 Spiel) und Verletzungen aus Simulation oder Live-Ticker sperren Spieler automatisch aus der Startelf und bauen sich je Vereinsspiel wieder ab.
 * **Transfermarkt & Vertragslaufzeiten:** Alle **8.418 Spieler** über **288 Vereine** besitzen realistische Vertragslaufzeiten (`contract_until`, ~15,3 % auslaufende Verträge `bis 2027`) und nach FC-27-Gesamtstärke, Alter und Liga-/Klubniveau kalibrierte Marktwerte (`100 Tsd.–180 Mio. €`). Ligaübergreifende Transfers inkl. aller 26 CL-/EL-Externen mit Positions-/Positionsgruppen-Filter, Filter **„Nur auslaufende Verträge“**, restlaufzeitabhängiger **Ablöse** (`Ablösefrei` = `0 €`, `Auslaufend` ≈ `55 %`, normal `100 %`, ≥ 4 Jahre ≈ `115 %`), automatischem Neuvertrag nach Kauf (`+3–5 Jahre`), Budgets und Transferhistorie.
 * **Statistik-Center & Saison-Chronik:** Wettbewerbsfilter, KPIs, Top-Scorer, Tore, Vorlagen, Zweikämpfe (mit dynamischer Mindestschwelle), Fairplay/Karten, Team-Statistiken sowie archivierte Meister, Pokalsieger und Auf-/Absteiger – inkl. **Player-Cartoon-Grafiken** (`strCartoon` aus TheSportsDB, **3.155 / 8.418 Spieler = 37,48 %**, schlanke CDN-URL-Map mit automatischem Offline-Initialen-Fallback) in der Mannschaftsübersicht (`26×26 px`) und den Spieler-Ranglisten (`40×40 px`).
@@ -34,7 +34,7 @@ crates/sim-wasm     wasm-bindgen-Hülle: call(cmd, args_json) -> json (Browser/P
 src-tauri           Tauri 2: sim_call + atomare Save-/Custom-DB-Persistenz (<app_data_dir>/{saves,custom-db})
 frontend            Svelte 5 + Vite 7 + TypeScript + Tailwind 4 / Skeleton 5
   src/screens/      Setup, Dashboard, Matchday, Transfers, Stats
-  src/lib/          Modals (Squad, MatchReport, Save, SeasonEnd, Editor), storage.ts (Tauri/IndexedDB), api/
+  src/lib/          Modals (Squad, Lineup, MatchReport, Save, SeasonEnd, Editor), storage.ts (Tauri/IndexedDB), api/
 ```
 
 Das Frontend spricht ausschließlich `api.*` (`frontend/src/lib/api`). Welcher Transport dahinter liegt (`__TAURI_INTERNALS__` vorhanden → Tauri, sonst WASM), ist in `transport.ts` gekapselt; Persistenz läuft analog über `frontend/src/lib/storage.ts` (Tauri-Commands auf Desktop, IndexedDB im Browser/PWA). Die vollständige Befehlsliste (`overview`, `catalog`, `new_game`, `matchday`, `submit_match`, `finish_matchday`, `match_report`, `stats_center`, `season_summary`, `advance_season`, `market_search`, `transfer`, `export_save_json`/`import_save_json`, `editor_*`, …) steht in [DEVELOPMENT.md](DEVELOPMENT.md).
@@ -44,7 +44,7 @@ Das Frontend spricht ausschließlich `api.*` (`frontend/src/lib/api`). Welcher T
 Voraussetzungen: Rust (stable), Node ≥ 20; für Tauri unter Windows WebView2 + MSVC Build Tools.
 
 ```powershell
-cargo test --workspace                 # alle 65 Workspace-Tests (62 in sim-core, 3 in src-tauri)
+cargo test --workspace                 # alle 66 Workspace-Tests (63 in sim-core, 3 in src-tauri)
 npm run setup                          # Frontend-Abhängigkeiten (npm --prefix frontend install)
 npm --prefix frontend run check        # Svelte-/TypeScript-Prüfung (0 Fehler)
 
@@ -110,7 +110,7 @@ Mit `-Build` wird der WASM- und Web-Build vorher frisch erzeugt. Falls `cloudfla
 ## Offene Punkte
 
 * **Saisonwechsel:** Relegations-Playoffs fehlen noch (Vertragslaufzeiten & ablösefreie Wechsel sind integriert).
-* **Taktik:** Manuelle Aufstellungs- und Formationswahl fehlt noch (derzeit automatische Startelf nach Verfügbarkeit & Stärke).
+* **Taktik:** Individuelle Spielanweisungen / Pressing-Regler und In-Game-Wechselvorschläge fehlen noch (optionale Startaufstellung & Formationen `4-3-3`, `4-4-2`, `4-2-3-1` sind integriert).
 * **Pokale:** Einzelspiele statt Hin-/Rückspiel, keine Qualifikationsrunden/Amateurklubs, zufällige Auslosung statt realer Paarungen; Pokal-Torschützen sind im Statistik-Center filterbar, aber noch nicht als eigener Dashboard-Tab.
 * **Transfers & Tabelle:** Keine Transferfenster, keine KI-Transfers; Tabellen-Tiebreaker sind Punkte, Tordifferenz, Tore (kein direkter Vergleich).
 * **Daten & Qualität:** Vereins-/Spielerstärken und Marktwerte sind deterministisch geschätzt; keine Frontend-Unit-Tests.
