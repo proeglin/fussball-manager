@@ -3,6 +3,7 @@
 use serde::Serialize;
 use sim_core::editor::CustomDatabase;
 use sim_core::save::{from_save_json, parse_save_header, to_save_json, SaveMeta};
+use sim_core::tournaments::TournamentState;
 use sim_core::GameState;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -83,6 +84,35 @@ pub fn read_custom_db(path: &Path) -> Result<CustomDatabase, String> {
 pub fn write_custom_db(path: &Path, db: &CustomDatabase) -> Result<(), String> {
     let json = db.to_json()?;
     atomic_write(path, &json)
+}
+
+/// Speichert den laufenden historischen Turnierstand strikt getrennt vom Liga-Auto-Save
+/// unter `<app_data_dir>/saves/tournament-autosave.json` atomar ab.
+pub fn write_tournament_autosave(dir: &Path, state: &TournamentState) -> Result<(), String> {
+    let json = state.to_json()?;
+    let path = dir.join("tournament-autosave.json");
+    atomic_write(&path, &json)
+}
+
+/// Liest den gespeicherten historischen Turnierstand (oder `None`, falls keiner existiert).
+pub fn read_tournament_autosave(dir: &Path) -> Result<Option<TournamentState>, String> {
+    let path = dir.join("tournament-autosave.json");
+    if !path.exists() {
+        return Ok(None);
+    }
+    let json = fs::read_to_string(&path)
+        .map_err(|e| format!("Turnier-Auto-Save konnte nicht gelesen werden: {e}"))?;
+    TournamentState::from_json(&json).map(Some)
+}
+
+/// Löscht den gespeicherten historischen Turnierstand, falls vorhanden.
+pub fn delete_tournament_autosave(dir: &Path) -> Result<(), String> {
+    let path = dir.join("tournament-autosave.json");
+    if path.exists() {
+        fs::remove_file(&path)
+            .map_err(|e| format!("Turnier-Auto-Save konnte nicht gelöscht werden: {e}"))?;
+    }
+    Ok(())
 }
 
 /// Schreibt eine Datei atomar über eine temporäre `.tmp`-Datei + `rename`.
@@ -471,6 +501,28 @@ mod tests {
 
         let loaded = read_custom_db(&path).unwrap();
         assert_eq!(loaded, db);
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn tournament_autosave_is_isolated_from_league_autosave() {
+        let dir =
+            std::env::temp_dir().join(format!("fussball_saison_tourn_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+
+        let mut t = sim_core::tournaments::TournamentState::start("wc_2014", 2014).unwrap();
+        t.simulate_round(None).unwrap();
+
+        write_tournament_autosave(&dir, &t).unwrap();
+        assert!(dir.join("tournament-autosave.json").exists());
+        assert!(!dir.join("autosave.json").exists());
+
+        let loaded = read_tournament_autosave(&dir).unwrap().unwrap();
+        assert_eq!(loaded, t);
+
+        delete_tournament_autosave(&dir).unwrap();
+        assert!(read_tournament_autosave(&dir).unwrap().is_none());
 
         let _ = fs::remove_dir_all(&dir);
     }

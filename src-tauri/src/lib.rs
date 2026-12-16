@@ -1,6 +1,7 @@
 mod storage;
 
 use sim_core::editor::CustomDatabase;
+use sim_core::tournaments::TournamentState;
 use sim_core::{api, GameState};
 use std::sync::Mutex;
 use storage::{LoadedSave, SaveSlotInfo};
@@ -8,6 +9,18 @@ use tauri::{AppHandle, Manager, State};
 
 struct Game(Mutex<GameState>);
 struct CustomDb(Mutex<CustomDatabase>);
+struct Tournament(Mutex<Option<TournamentState>>);
+
+fn is_tournament_mutation(cmd: &str) -> bool {
+    matches!(
+        cmd,
+        "tournament_start"
+            | "tournament_set_result"
+            | "tournament_simulate_match"
+            | "tournament_simulate_round"
+            | "tournament_import_json"
+    )
+}
 
 fn is_custom_db_mutation(cmd: &str) -> bool {
     matches!(
@@ -26,26 +39,70 @@ fn sim_call(
     app: AppHandle,
     game: State<Game>,
     custom_db: State<CustomDb>,
+    tournament: State<Tournament>,
     cmd: String,
     args: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
+    let payload = if args.is_null() {
+        serde_json::json!({})
+    } else {
+        args
+    };
+    if api::is_tournament_cmd(&cmd) {
+        let mut t = tournament.0.lock().map_err(|e| e.to_string())?;
+        let result = api::dispatch_tournament(&mut t, &cmd, payload)?;
+        if is_tournament_mutation(&cmd) {
+            if let Some(st) = t.as_ref() {
+                let dir = storage::saves_dir(&app)?;
+                storage::write_tournament_autosave(&dir, st)?;
+            }
+        }
+        return Ok(result);
+    }
     let mut state = game.0.lock().map_err(|e| e.to_string())?;
     let mut db = custom_db.0.lock().map_err(|e| e.to_string())?;
-    let result = api::dispatch_with_db(
-        &mut state,
-        &mut db,
-        &cmd,
-        if args.is_null() {
-            serde_json::json!({})
-        } else {
-            args
-        },
-    )?;
+    let result = api::dispatch_with_db(&mut state, &mut db, &cmd, payload)?;
     if is_custom_db_mutation(&cmd) {
         let path = storage::custom_db_path(&app)?;
         storage::write_custom_db(&path, &db)?;
     }
     Ok(result)
+}
+
+#[tauri::command]
+fn save_tournament_autosave(app: AppHandle, tournament: State<Tournament>) -> Result<bool, String> {
+    let t = tournament.0.lock().map_err(|e| e.to_string())?;
+    if let Some(st) = t.as_ref() {
+        let dir = storage::saves_dir(&app)?;
+        storage::write_tournament_autosave(&dir, st)?;
+        Ok(true)
+    } else {
+        Ok(false)
+    }
+}
+
+#[tauri::command]
+fn load_tournament_autosave(
+    app: AppHandle,
+    tournament: State<Tournament>,
+) -> Result<Option<serde_json::Value>, String> {
+    let dir = storage::saves_dir(&app)?;
+    let Some(st) = storage::read_tournament_autosave(&dir)? else {
+        return Ok(None);
+    };
+    let view = serde_json::to_value(st.view()).map_err(|e| e.to_string())?;
+    let mut t = tournament.0.lock().map_err(|e| e.to_string())?;
+    *t = Some(st);
+    Ok(Some(view))
+}
+
+#[tauri::command]
+fn clear_tournament_autosave(app: AppHandle, tournament: State<Tournament>) -> Result<(), String> {
+    let dir = storage::saves_dir(&app)?;
+    storage::delete_tournament_autosave(&dir)?;
+    let mut t = tournament.0.lock().map_err(|e| e.to_string())?;
+    *t = None;
+    Ok(())
 }
 
 #[tauri::command]
@@ -128,8 +185,12 @@ pub fn run() {
                 .unwrap_or_default();
             let initial_state = GameState::new_with_overrides(1, None, &db)
                 .unwrap_or_else(|_| GameState::new_embedded(1));
+            let initial_tournament = storage::saves_dir(app.handle())
+                .and_then(|d| storage::read_tournament_autosave(&d))
+                .unwrap_or(None);
             app.manage(Game(Mutex::new(initial_state)));
             app.manage(CustomDb(Mutex::new(db)));
+            app.manage(Tournament(Mutex::new(initial_tournament)));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -140,7 +201,10 @@ pub fn run() {
             list_save_slots,
             save_slot,
             load_slot,
-            delete_slot
+            delete_slot,
+            save_tournament_autosave,
+            load_tournament_autosave,
+            clear_tournament_autosave
         ])
         .run(tauri::generate_context!())
         .expect("Tauri-App konnte nicht gestartet werden");

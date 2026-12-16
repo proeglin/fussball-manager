@@ -9,9 +9,11 @@
   import Matchday from "./screens/Matchday.svelte";
   import Transfers from "./screens/Transfers.svelte";
   import Stats from "./screens/Stats.svelte";
+  import HistoricalTournaments from "./screens/HistoricalTournaments.svelte";
 
   type Screen = "dashboard" | "matchday" | "transfers" | "stats";
   let screen = $state<Screen>("dashboard");
+  let tournamentsMode = $state(false);
   let overview = $state<Overview | null>(null);
   let error = $state("");
   let autosaveNotice = $state("");
@@ -114,7 +116,7 @@
         <h1 class="text-lg font-bold tracking-tight text-nv-on-dark md:text-xl">Saison-Simulation</h1>
       </div>
 
-      {#if overview && !setup}
+      {#if overview && !setup && !tournamentsMode}
         <div class="order-3 flex w-full flex-wrap items-center gap-2 text-sm md:order-none md:w-auto">
           <span class="nv-subpanel nv-num inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-nv-on-dark">
             <span class="inline-block size-2 bg-nv-primary" aria-hidden="true"></span>
@@ -134,36 +136,47 @@
       {/if}
 
       {#if !initializing}
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            class="nv-btn-outline px-3.5 text-sm"
-            onclick={() => (editorModalOpen = true)}>
-            <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z" stroke-linejoin="miter" />
+            class="{tournamentsMode ? 'nv-btn-primary' : 'nv-btn-outline'} px-3.5 text-sm"
+            onclick={() => (tournamentsMode = !tournamentsMode)}>
+            <svg viewBox="0 0 20 20" class="size-4 shrink-0 {tournamentsMode ? 'text-nv-on-primary' : 'text-nv-primary'}" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 3h8v4a4 4 0 0 1-8 0V3zM6 5H3v2a3 3 0 0 0 3 3M14 5h3v2a3 3 0 0 1-3 3M10 11v4M7 17h6" stroke-linejoin="miter" />
             </svg>
-            <span>Editor</span>
+            <span>{tournamentsMode ? "Zurück zur Saison-Simulation" : "Historische Turniere"}</span>
           </button>
-          <button
-            type="button"
-            class="nv-btn-neutral px-3.5 text-sm"
-            onclick={() => (saveModalOpen = true)}>
-            <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M4 3h9l3 3v11H4V3z" stroke-linejoin="miter" />
-              <path d="M7 3v5h6V3M7 17v-5h6v5" stroke-linejoin="miter" />
-            </svg>
-            <span>Spielstand</span>
-          </button>
-          {#if overview && !setup}
-            <button type="button" class="nv-btn-neutral px-3.5 text-sm" onclick={() => (setup = true)}>
-              Neue Saison
+          {#if !tournamentsMode}
+            <button
+              type="button"
+              class="nv-btn-outline px-3.5 text-sm"
+              onclick={() => (editorModalOpen = true)}>
+              <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z" stroke-linejoin="miter" />
+              </svg>
+              <span>Editor</span>
             </button>
+            <button
+              type="button"
+              class="nv-btn-neutral px-3.5 text-sm"
+              onclick={() => (saveModalOpen = true)}>
+              <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 3h9l3 3v11H4V3z" stroke-linejoin="miter" />
+                <path d="M7 3v5h6V3M7 17v-5h6v5" stroke-linejoin="miter" />
+              </svg>
+              <span>Spielstand</span>
+            </button>
+            {#if overview && !setup}
+              <button type="button" class="nv-btn-neutral px-3.5 text-sm" onclick={() => (setup = true)}>
+                Neue Saison
+              </button>
+            {/if}
           {/if}
         </div>
       {/if}
     </div>
 
-    {#if !setup && !initializing}
+    {#if !setup && !initializing && !tournamentsMode}
       <nav
         class="mx-auto flex w-full max-w-7xl gap-1 border-t border-white/10 px-4 md:px-6"
         aria-label="Hauptnavigation">
@@ -205,10 +218,13 @@
       <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-4 font-bold text-nv-on-dark">{error}</p>
     {:else if initializing}
       <p class="text-nv-ash">Lade Spielstand …</p>
+    {:else if tournamentsMode}
+      <HistoricalTournaments onback={() => (tournamentsMode = false)} />
     {:else if setup}
       <Setup
         current={overview}
         canCancel={hasActiveSeason}
+        onopentournaments={() => (tournamentsMode = true)}
         onstart={(o) => {
           overview = o;
           hasActiveSeason = true;

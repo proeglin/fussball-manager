@@ -12,6 +12,7 @@ pub mod sim;
 pub mod state;
 pub mod stats;
 pub mod table;
+pub mod tournaments;
 pub mod transfer;
 
 pub use model::*;

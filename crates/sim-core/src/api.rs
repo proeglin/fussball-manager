@@ -7,6 +7,7 @@ use crate::sim;
 use crate::state::GameState;
 use crate::stats;
 use crate::table;
+use crate::tournaments::{self, TournamentState};
 use crate::transfer::{self, MarketFilter};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -868,4 +869,122 @@ pub fn dispatch_json_with_db(
     };
     let a = if a.is_null() { json!({}) } else { a };
     dispatch_with_db(state, db, cmd, a).map(|v| v.to_string())
+}
+
+#[derive(Deserialize)]
+struct TournamentStartArgs {
+    id: String,
+    seed: Option<u64>,
+}
+
+#[derive(Deserialize)]
+struct TournamentSetResultArgs {
+    match_id: u32,
+    home_goals: u8,
+    away_goals: u8,
+    penalty_winner: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct TournamentMatchArgs {
+    match_id: u32,
+}
+
+#[derive(Deserialize)]
+struct TournamentRoundArgs {
+    round: Option<u8>,
+}
+
+/// Prüft, ob ein API-Befehl zur eigenständigen Turnier-Engine gehört (berührt `GameState` niemals).
+pub fn is_tournament_cmd(cmd: &str) -> bool {
+    matches!(
+        cmd,
+        "tournament_list"
+            | "tournament_start"
+            | "tournament_state"
+            | "tournament_set_result"
+            | "tournament_simulate_match"
+            | "tournament_simulate_round"
+            | "tournament_export_json"
+            | "tournament_import_json"
+    )
+}
+
+/// Eigenständiger Dispatcher für Historische Turniere – strikt isoliert von `GameState`.
+pub fn dispatch_tournament(
+    tournament: &mut Option<TournamentState>,
+    cmd: &str,
+    a: Value,
+) -> Result<Value, String> {
+    match cmd {
+        "tournament_list" => to_json(&tournaments::catalog()),
+        "tournament_start" => {
+            let TournamentStartArgs { id, seed } = args(a)?;
+            let st = TournamentState::start(&id, seed.unwrap_or(1))?;
+            let view = st.view();
+            *tournament = Some(st);
+            to_json(&view)
+        }
+        "tournament_state" => match tournament {
+            Some(st) => to_json(&Some(st.view())),
+            None => Ok(Value::Null),
+        },
+        "tournament_set_result" => {
+            let TournamentSetResultArgs {
+                match_id,
+                home_goals,
+                away_goals,
+                penalty_winner,
+            } = args(a)?;
+            let st = tournament
+                .as_mut()
+                .ok_or_else(|| "Kein aktives historisches Turnier gestartet.".to_string())?;
+            st.set_match_result(match_id, home_goals, away_goals, penalty_winner.as_deref())?;
+            to_json(&st.view())
+        }
+        "tournament_simulate_match" => {
+            let TournamentMatchArgs { match_id } = args(a)?;
+            let st = tournament
+                .as_mut()
+                .ok_or_else(|| "Kein aktives historisches Turnier gestartet.".to_string())?;
+            st.simulate_match(match_id)?;
+            to_json(&st.view())
+        }
+        "tournament_simulate_round" => {
+            let TournamentRoundArgs { round } = args(a)?;
+            let st = tournament
+                .as_mut()
+                .ok_or_else(|| "Kein aktives historisches Turnier gestartet.".to_string())?;
+            st.simulate_round(round)?;
+            to_json(&st.view())
+        }
+        "tournament_export_json" => {
+            let st = tournament.as_ref().ok_or_else(|| {
+                "Kein aktives historisches Turnier zum Speichern vorhanden.".to_string()
+            })?;
+            Ok(json!(st.to_json()?))
+        }
+        "tournament_import_json" => {
+            let ImportArgs { json } = args(a)?;
+            let st = TournamentState::from_json(&json)?;
+            let view = st.view();
+            *tournament = Some(st);
+            to_json(&view)
+        }
+        other => Err(format!("Unbekannter Turnier-Befehl '{other}'")),
+    }
+}
+
+pub fn dispatch_tournament_json(
+    tournament: &mut Option<TournamentState>,
+    cmd: &str,
+    args_json: &str,
+) -> Result<String, String> {
+    let a: Value = if args_json.trim().is_empty() {
+        Value::Null
+    } else {
+        serde_json::from_str(args_json).map_err(|e| e.to_string())?
+    };
+    let a = if a.is_null() { json!({}) } else { a };
+    dispatch_tournament(tournament, cmd, a).map(|v| v.to_string())
 }

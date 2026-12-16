@@ -1,15 +1,17 @@
 // Einheitliche Spielstand-Persistenz: Tauri-Dateisystem (Desktop) oder IndexedDB (Browser/PWA).
 // IndexedDB wird im Browser/iPad-PWA direkt genutzt, da volle 13-Wettbewerbe-Spielstände > 1,3 MB groß sind.
-import { api, type LoadedSave, type SaveMeta, type SaveSlotInfo } from "./api";
+import { api, type LoadedSave, type SaveMeta, type SaveSlotInfo, type TournamentView } from "./api";
 import { isTauri, tauriInvoke } from "./api/transport";
 
 const DB_NAME = "fussball-saison-saves";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const STORE_AUTOSAVE = "autosave";
 const STORE_SLOTS = "slots";
 const STORE_CUSTOM_DB = "custom_db";
+const STORE_TOURNAMENT = "tournament_autosave";
 const AUTOSAVE_KEY = "current";
 const CUSTOM_DB_KEY = "current";
+const TOURNAMENT_KEY = "tournament_autosave";
 
 interface StoredRecord {
   id: string;
@@ -44,6 +46,9 @@ function openDb(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(STORE_CUSTOM_DB)) {
         db.createObjectStore(STORE_CUSTOM_DB, { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains(STORE_TOURNAMENT)) {
+        db.createObjectStore(STORE_TOURNAMENT, { keyPath: "id" });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -265,6 +270,56 @@ export const customDbStorage = {
       tx.onerror = () => reject(tx.error ?? new Error("Custom-Datenbank konnte nicht in IndexedDB gespeichert werden."));
       tx.onabort = () => reject(tx.error ?? new Error("IndexedDB-Transaktion abgebrochen."));
     });
+  },
+};
+
+/**
+ * Strikt getrennte Auto-Save-Persistenz für Historische Turniere:
+ * - Tauri: `<app_data_dir>/saves/tournament-autosave.json`
+ * - Browser/PWA: eigener IndexedDB-Key `tournament_autosave`
+ * Berührt den Liga-Auto-Save niemals!
+ */
+export const tournamentStorage = {
+  async loadIntoCore(): Promise<TournamentView | null> {
+    if (isTauri) {
+      return tauriInvoke<TournamentView | null>("load_tournament_autosave");
+    }
+    const db = await openDb();
+    const tx = db.transaction(STORE_TOURNAMENT, "readonly");
+    const rec = await idbReq<StoredCustomDbRecord | undefined>(
+      tx.objectStore(STORE_TOURNAMENT).get(TOURNAMENT_KEY),
+    );
+    if (!rec?.json) return null;
+    return api.tournamentImportJson(rec.json);
+  },
+
+  async persistFromCore(): Promise<void> {
+    if (isTauri) {
+      await tauriInvoke<boolean>("save_tournament_autosave");
+      return;
+    }
+    const json = await api.tournamentExportJson();
+    const rec: StoredCustomDbRecord = {
+      id: TOURNAMENT_KEY,
+      updated_at: new Date().toISOString(),
+      json,
+    };
+    const db = await openDb();
+    const tx = db.transaction(STORE_TOURNAMENT, "readwrite");
+    tx.objectStore(STORE_TOURNAMENT).put(rec);
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error ?? new Error("Turnierstand konnte nicht in IndexedDB gespeichert werden."));
+      tx.onabort = () => reject(tx.error ?? new Error("IndexedDB-Transaktion abgebrochen."));
+    });
+  },
+
+  async clear(): Promise<void> {
+    if (isTauri) {
+      await tauriInvoke<void>("clear_tournament_autosave");
+      return;
+    }
+    await idbDelete(STORE_TOURNAMENT, TOURNAMENT_KEY);
   },
 };
 

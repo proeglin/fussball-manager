@@ -7,11 +7,13 @@
     canCancel = false,
     onstart,
     oncancel,
+    onopentournaments,
   }: {
     current: Overview | null;
     canCancel?: boolean;
     onstart: (o: Overview) => void;
     oncancel?: () => void;
+    onopentournaments?: () => void;
   } = $props();
 
   let catalog = $state<CatalogEntry[]>([]);
@@ -104,14 +106,21 @@
 {/snippet}
 
 <section class="space-y-6 pb-20">
-  <div class="nv-panel relative p-5 md:p-6">
+  <div class="nv-panel relative flex flex-wrap items-center justify-between gap-4 p-5 md:p-6">
     <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
-    <h2 class="text-2xl font-bold tracking-tight text-nv-on-dark md:text-3xl">
-      Neue Saison 2026/27 starten – Wettbewerbe wählen
-    </h2>
-    <p class="mt-1.5 max-w-2xl text-sm text-nv-on-dark-mute">
-      Nur gewählte Wettbewerbe werden simuliert und angezeigt. Karte antippen zum Ein- oder Ausschalten.
-    </p>
+    <div>
+      <h2 class="text-2xl font-bold tracking-tight text-nv-on-dark md:text-3xl">
+        Neue Saison 2026/27 starten – Wettbewerbe wählen
+      </h2>
+      <p class="mt-1.5 max-w-2xl text-sm text-nv-on-dark-mute">
+        Nur gewählte Wettbewerbe werden simuliert und angezeigt. Karte antippen zum Ein- oder Ausschalten.
+      </p>
+    </div>
+    {#if onopentournaments}
+      <button type="button" class="nv-btn-outline px-4 text-sm" onclick={onopentournaments}>
+        Historische Turniere (WM &amp; EM)
+      </button>
+    {/if}
   </div>
 
   {#if error}

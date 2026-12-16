@@ -1,0 +1,5969 @@
+{
+  "source": "OpenFootball (https://github.com/openfootball/world-cup & https://github.com/openfootball/euro)",
+  "tournaments": [
+    {
+      "id": "wc_1998",
+      "kind": "world_cup",
+      "year": 1998,
+      "name": "WM 1998",
+      "host": "Frankreich",
+      "format": "wc32",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "BRA",
+              "name": "Brasilien",
+              "strength": 89
+            },
+            {
+              "code": "NOR",
+              "name": "Norwegen",
+              "strength": 79
+            },
+            {
+              "code": "MAR",
+              "name": "Marokko",
+              "strength": 78
+            },
+            {
+              "code": "SCO",
+              "name": "Schottland",
+              "strength": 74
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "BRA",
+              "away": "SCO"
+            },
+            {
+              "matchday": 1,
+              "home": "MAR",
+              "away": "NOR"
+            },
+            {
+              "matchday": 2,
+              "home": "SCO",
+              "away": "NOR"
+            },
+            {
+              "matchday": 2,
+              "home": "BRA",
+              "away": "MAR"
+            },
+            {
+              "matchday": 3,
+              "home": "SCO",
+              "away": "MAR"
+            },
+            {
+              "matchday": 3,
+              "home": "BRA",
+              "away": "NOR"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 85
+            },
+            {
+              "code": "CHI",
+              "name": "Chile",
+              "strength": 78
+            },
+            {
+              "code": "AUT",
+              "name": "Österreich",
+              "strength": 77
+            },
+            {
+              "code": "CMR",
+              "name": "Kamerun",
+              "strength": 74
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "CMR",
+              "away": "AUT"
+            },
+            {
+              "matchday": 1,
+              "home": "ITA",
+              "away": "CHI"
+            },
+            {
+              "matchday": 2,
+              "home": "CHI",
+              "away": "AUT"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "CMR"
+            },
+            {
+              "matchday": 3,
+              "home": "ITA",
+              "away": "AUT"
+            },
+            {
+              "matchday": 3,
+              "home": "CHI",
+              "away": "CMR"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 88
+            },
+            {
+              "code": "DEN",
+              "name": "Dänemark",
+              "strength": 80
+            },
+            {
+              "code": "RSA",
+              "name": "Südafrika",
+              "strength": 72
+            },
+            {
+              "code": "KSA",
+              "name": "Saudi-Arabien",
+              "strength": 70
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "KSA",
+              "away": "DEN"
+            },
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "RSA"
+            },
+            {
+              "matchday": 2,
+              "home": "FRA",
+              "away": "KSA"
+            },
+            {
+              "matchday": 2,
+              "home": "RSA",
+              "away": "DEN"
+            },
+            {
+              "matchday": 3,
+              "home": "FRA",
+              "away": "DEN"
+            },
+            {
+              "matchday": 3,
+              "home": "RSA",
+              "away": "KSA"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "NGA",
+              "name": "Nigeria",
+              "strength": 79
+            },
+            {
+              "code": "PAR",
+              "name": "Paraguay",
+              "strength": 76
+            },
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 82
+            },
+            {
+              "code": "BUL",
+              "name": "Bulgarien",
+              "strength": 73
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "PAR",
+              "away": "BUL"
+            },
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "NGA"
+            },
+            {
+              "matchday": 2,
+              "home": "NGA",
+              "away": "BUL"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "PAR"
+            },
+            {
+              "matchday": 3,
+              "home": "ESP",
+              "away": "BUL"
+            },
+            {
+              "matchday": 3,
+              "home": "NGA",
+              "away": "PAR"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 86
+            },
+            {
+              "code": "MEX",
+              "name": "Mexiko",
+              "strength": 78
+            },
+            {
+              "code": "BEL",
+              "name": "Belgien",
+              "strength": 81
+            },
+            {
+              "code": "KOR",
+              "name": "Südkorea",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "NED",
+              "away": "BEL"
+            },
+            {
+              "matchday": 1,
+              "home": "KOR",
+              "away": "MEX"
+            },
+            {
+              "matchday": 2,
+              "home": "NED",
+              "away": "KOR"
+            },
+            {
+              "matchday": 2,
+              "home": "BEL",
+              "away": "MEX"
+            },
+            {
+              "matchday": 3,
+              "home": "BEL",
+              "away": "KOR"
+            },
+            {
+              "matchday": 3,
+              "home": "NED",
+              "away": "MEX"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 84
+            },
+            {
+              "code": "YUG",
+              "name": "Jugoslawien",
+              "strength": 80
+            },
+            {
+              "code": "IRN",
+              "name": "Iran",
+              "strength": 73
+            },
+            {
+              "code": "USA",
+              "name": "USA",
+              "strength": 77
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "YUG",
+              "away": "IRN"
+            },
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "USA"
+            },
+            {
+              "matchday": 2,
+              "home": "GER",
+              "away": "YUG"
+            },
+            {
+              "matchday": 2,
+              "home": "USA",
+              "away": "IRN"
+            },
+            {
+              "matchday": 3,
+              "home": "GER",
+              "away": "IRN"
+            },
+            {
+              "matchday": 3,
+              "home": "USA",
+              "away": "YUG"
+            }
+          ]
+        },
+        {
+          "name": "G",
+          "teams": [
+            {
+              "code": "ROU",
+              "name": "Rumänien",
+              "strength": 79
+            },
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 83
+            },
+            {
+              "code": "COL",
+              "name": "Kolumbien",
+              "strength": 80
+            },
+            {
+              "code": "TUN",
+              "name": "Tunesien",
+              "strength": 73
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ROU",
+              "away": "COL"
+            },
+            {
+              "matchday": 1,
+              "home": "ENG",
+              "away": "TUN"
+            },
+            {
+              "matchday": 2,
+              "home": "COL",
+              "away": "TUN"
+            },
+            {
+              "matchday": 2,
+              "home": "ROU",
+              "away": "ENG"
+            },
+            {
+              "matchday": 3,
+              "home": "ROU",
+              "away": "TUN"
+            },
+            {
+              "matchday": 3,
+              "home": "COL",
+              "away": "ENG"
+            }
+          ]
+        },
+        {
+          "name": "H",
+          "teams": [
+            {
+              "code": "ARG",
+              "name": "Argentinien",
+              "strength": 86
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 83
+            },
+            {
+              "code": "JAM",
+              "name": "Jamaika",
+              "strength": 69
+            },
+            {
+              "code": "JPN",
+              "name": "Japan",
+              "strength": 78
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "JAM",
+              "away": "CRO"
+            },
+            {
+              "matchday": 1,
+              "home": "ARG",
+              "away": "JPN"
+            },
+            {
+              "matchday": 2,
+              "home": "JPN",
+              "away": "CRO"
+            },
+            {
+              "matchday": 2,
+              "home": "ARG",
+              "away": "JAM"
+            },
+            {
+              "matchday": 3,
+              "home": "JPN",
+              "away": "JAM"
+            },
+            {
+              "matchday": 3,
+              "home": "ARG",
+              "away": "CRO"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "euro_2000",
+      "kind": "euro",
+      "year": 2000,
+      "name": "EM 2000",
+      "host": "Belgien & Niederlande",
+      "format": "euro16",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 85
+            },
+            {
+              "code": "ROU",
+              "name": "Rumänien",
+              "strength": 79
+            },
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 81
+            },
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 79
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "ROU"
+            },
+            {
+              "matchday": 1,
+              "home": "POR",
+              "away": "ENG"
+            },
+            {
+              "matchday": 2,
+              "home": "ROU",
+              "away": "POR"
+            },
+            {
+              "matchday": 2,
+              "home": "ENG",
+              "away": "GER"
+            },
+            {
+              "matchday": 3,
+              "home": "ENG",
+              "away": "ROU"
+            },
+            {
+              "matchday": 3,
+              "home": "POR",
+              "away": "GER"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 87
+            },
+            {
+              "code": "TUR",
+              "name": "Türkei",
+              "strength": 77
+            },
+            {
+              "code": "BEL",
+              "name": "Belgien",
+              "strength": 77
+            },
+            {
+              "code": "SWE",
+              "name": "Schweden",
+              "strength": 78
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "BEL",
+              "away": "SWE"
+            },
+            {
+              "matchday": 1,
+              "home": "TUR",
+              "away": "ITA"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "BEL"
+            },
+            {
+              "matchday": 2,
+              "home": "SWE",
+              "away": "TUR"
+            },
+            {
+              "matchday": 3,
+              "home": "TUR",
+              "away": "BEL"
+            },
+            {
+              "matchday": 3,
+              "home": "ITA",
+              "away": "SWE"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 83
+            },
+            {
+              "code": "YUG",
+              "name": "Jugoslawien",
+              "strength": 80
+            },
+            {
+              "code": "NOR",
+              "name": "Norwegen",
+              "strength": 77
+            },
+            {
+              "code": "SVN",
+              "name": "Slowenien",
+              "strength": 74
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "NOR"
+            },
+            {
+              "matchday": 1,
+              "home": "YUG",
+              "away": "SVN"
+            },
+            {
+              "matchday": 2,
+              "home": "SVN",
+              "away": "ESP"
+            },
+            {
+              "matchday": 2,
+              "home": "NOR",
+              "away": "YUG"
+            },
+            {
+              "matchday": 3,
+              "home": "YUG",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "SVN",
+              "away": "NOR"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 87
+            },
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 90
+            },
+            {
+              "code": "CZE",
+              "name": "Tschechien",
+              "strength": 81
+            },
+            {
+              "code": "DEN",
+              "name": "Dänemark",
+              "strength": 79
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "DEN"
+            },
+            {
+              "matchday": 1,
+              "home": "NED",
+              "away": "CZE"
+            },
+            {
+              "matchday": 2,
+              "home": "CZE",
+              "away": "FRA"
+            },
+            {
+              "matchday": 2,
+              "home": "DEN",
+              "away": "NED"
+            },
+            {
+              "matchday": 3,
+              "home": "FRA",
+              "away": "NED"
+            },
+            {
+              "matchday": 3,
+              "home": "DEN",
+              "away": "CZE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wc_2002",
+      "kind": "world_cup",
+      "year": 2002,
+      "name": "WM 2002",
+      "host": "Südkorea & Japan",
+      "format": "wc32",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "DEN",
+              "name": "Dänemark",
+              "strength": 79
+            },
+            {
+              "code": "SEN",
+              "name": "Senegal",
+              "strength": 79
+            },
+            {
+              "code": "URU",
+              "name": "Uruguay",
+              "strength": 81
+            },
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 84
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "SEN"
+            },
+            {
+              "matchday": 1,
+              "home": "URU",
+              "away": "DEN"
+            },
+            {
+              "matchday": 2,
+              "home": "FRA",
+              "away": "URU"
+            },
+            {
+              "matchday": 2,
+              "home": "DEN",
+              "away": "SEN"
+            },
+            {
+              "matchday": 3,
+              "home": "DEN",
+              "away": "FRA"
+            },
+            {
+              "matchday": 3,
+              "home": "SEN",
+              "away": "URU"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 84
+            },
+            {
+              "code": "PAR",
+              "name": "Paraguay",
+              "strength": 76
+            },
+            {
+              "code": "RSA",
+              "name": "Südafrika",
+              "strength": 72
+            },
+            {
+              "code": "SVN",
+              "name": "Slowenien",
+              "strength": 74
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "PAR",
+              "away": "RSA"
+            },
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "SVN"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "PAR"
+            },
+            {
+              "matchday": 2,
+              "home": "RSA",
+              "away": "SVN"
+            },
+            {
+              "matchday": 3,
+              "home": "RSA",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "SVN",
+              "away": "PAR"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "BRA",
+              "name": "Brasilien",
+              "strength": 90
+            },
+            {
+              "code": "TUR",
+              "name": "Türkei",
+              "strength": 81
+            },
+            {
+              "code": "CRC",
+              "name": "Costa Rica",
+              "strength": 73
+            },
+            {
+              "code": "CHN",
+              "name": "China",
+              "strength": 65
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "BRA",
+              "away": "TUR"
+            },
+            {
+              "matchday": 1,
+              "home": "CHN",
+              "away": "CRC"
+            },
+            {
+              "matchday": 2,
+              "home": "BRA",
+              "away": "CHN"
+            },
+            {
+              "matchday": 2,
+              "home": "CRC",
+              "away": "TUR"
+            },
+            {
+              "matchday": 3,
+              "home": "CRC",
+              "away": "BRA"
+            },
+            {
+              "matchday": 3,
+              "home": "TUR",
+              "away": "CHN"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "KOR",
+              "name": "Südkorea",
+              "strength": 79
+            },
+            {
+              "code": "USA",
+              "name": "USA",
+              "strength": 77
+            },
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 81
+            },
+            {
+              "code": "POL",
+              "name": "Polen",
+              "strength": 77
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "KOR",
+              "away": "POL"
+            },
+            {
+              "matchday": 1,
+              "home": "USA",
+              "away": "POR"
+            },
+            {
+              "matchday": 2,
+              "home": "KOR",
+              "away": "USA"
+            },
+            {
+              "matchday": 2,
+              "home": "POR",
+              "away": "POL"
+            },
+            {
+              "matchday": 3,
+              "home": "POR",
+              "away": "KOR"
+            },
+            {
+              "matchday": 3,
+              "home": "POL",
+              "away": "USA"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 85
+            },
+            {
+              "code": "IRL",
+              "name": "Irland",
+              "strength": 74
+            },
+            {
+              "code": "CMR",
+              "name": "Kamerun",
+              "strength": 74
+            },
+            {
+              "code": "KSA",
+              "name": "Saudi-Arabien",
+              "strength": 70
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "IRL",
+              "away": "CMR"
+            },
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "KSA"
+            },
+            {
+              "matchday": 2,
+              "home": "GER",
+              "away": "IRL"
+            },
+            {
+              "matchday": 2,
+              "home": "CMR",
+              "away": "KSA"
+            },
+            {
+              "matchday": 3,
+              "home": "CMR",
+              "away": "GER"
+            },
+            {
+              "matchday": 3,
+              "home": "KSA",
+              "away": "IRL"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "SWE",
+              "name": "Schweden",
+              "strength": 79
+            },
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 84
+            },
+            {
+              "code": "ARG",
+              "name": "Argentinien",
+              "strength": 85
+            },
+            {
+              "code": "NGA",
+              "name": "Nigeria",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ENG",
+              "away": "SWE"
+            },
+            {
+              "matchday": 1,
+              "home": "ARG",
+              "away": "NGA"
+            },
+            {
+              "matchday": 2,
+              "home": "SWE",
+              "away": "NGA"
+            },
+            {
+              "matchday": 2,
+              "home": "ARG",
+              "away": "ENG"
+            },
+            {
+              "matchday": 3,
+              "home": "SWE",
+              "away": "ARG"
+            },
+            {
+              "matchday": 3,
+              "home": "NGA",
+              "away": "ENG"
+            }
+          ]
+        },
+        {
+          "name": "G",
+          "teams": [
+            {
+              "code": "MEX",
+              "name": "Mexiko",
+              "strength": 78
+            },
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 84
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 82
+            },
+            {
+              "code": "ECU",
+              "name": "Ecuador",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "CRO",
+              "away": "MEX"
+            },
+            {
+              "matchday": 1,
+              "home": "ITA",
+              "away": "ECU"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "CRO"
+            },
+            {
+              "matchday": 2,
+              "home": "MEX",
+              "away": "ECU"
+            },
+            {
+              "matchday": 3,
+              "home": "MEX",
+              "away": "ITA"
+            },
+            {
+              "matchday": 3,
+              "home": "ECU",
+              "away": "CRO"
+            }
+          ]
+        },
+        {
+          "name": "H",
+          "teams": [
+            {
+              "code": "JPN",
+              "name": "Japan",
+              "strength": 78
+            },
+            {
+              "code": "BEL",
+              "name": "Belgien",
+              "strength": 81
+            },
+            {
+              "code": "RUS",
+              "name": "Russland",
+              "strength": 76
+            },
+            {
+              "code": "TUN",
+              "name": "Tunesien",
+              "strength": 73
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "JPN",
+              "away": "BEL"
+            },
+            {
+              "matchday": 1,
+              "home": "RUS",
+              "away": "TUN"
+            },
+            {
+              "matchday": 2,
+              "home": "JPN",
+              "away": "RUS"
+            },
+            {
+              "matchday": 2,
+              "home": "TUN",
+              "away": "BEL"
+            },
+            {
+              "matchday": 3,
+              "home": "TUN",
+              "away": "JPN"
+            },
+            {
+              "matchday": 3,
+              "home": "BEL",
+              "away": "RUS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "euro_2004",
+      "kind": "euro",
+      "year": 2004,
+      "name": "EM 2004",
+      "host": "Portugal",
+      "format": "euro16",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 86
+            },
+            {
+              "code": "GRE",
+              "name": "Griechenland",
+              "strength": 79
+            },
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 82
+            },
+            {
+              "code": "RUS",
+              "name": "Russland",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "POR",
+              "away": "GRE"
+            },
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "RUS"
+            },
+            {
+              "matchday": 2,
+              "home": "GRE",
+              "away": "ESP"
+            },
+            {
+              "matchday": 2,
+              "home": "RUS",
+              "away": "POR"
+            },
+            {
+              "matchday": 3,
+              "home": "ESP",
+              "away": "POR"
+            },
+            {
+              "matchday": 3,
+              "home": "RUS",
+              "away": "GRE"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 85
+            },
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 84
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 78
+            },
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 79
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "SUI",
+              "away": "CRO"
+            },
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "ENG"
+            },
+            {
+              "matchday": 2,
+              "home": "ENG",
+              "away": "SUI"
+            },
+            {
+              "matchday": 2,
+              "home": "CRO",
+              "away": "FRA"
+            },
+            {
+              "matchday": 3,
+              "home": "CRO",
+              "away": "ENG"
+            },
+            {
+              "matchday": 3,
+              "home": "SUI",
+              "away": "FRA"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "SWE",
+              "name": "Schweden",
+              "strength": 80
+            },
+            {
+              "code": "DEN",
+              "name": "Dänemark",
+              "strength": 79
+            },
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 83
+            },
+            {
+              "code": "BUL",
+              "name": "Bulgarien",
+              "strength": 73
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "DEN",
+              "away": "ITA"
+            },
+            {
+              "matchday": 1,
+              "home": "SWE",
+              "away": "BUL"
+            },
+            {
+              "matchday": 2,
+              "home": "BUL",
+              "away": "DEN"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "SWE"
+            },
+            {
+              "matchday": 3,
+              "home": "ITA",
+              "away": "BUL"
+            },
+            {
+              "matchday": 3,
+              "home": "DEN",
+              "away": "SWE"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "CZE",
+              "name": "Tschechien",
+              "strength": 86
+            },
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 85
+            },
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 79
+            },
+            {
+              "code": "LVA",
+              "name": "Lettland",
+              "strength": 67
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "NED"
+            },
+            {
+              "matchday": 1,
+              "home": "CZE",
+              "away": "LVA"
+            },
+            {
+              "matchday": 2,
+              "home": "GER",
+              "away": "LVA"
+            },
+            {
+              "matchday": 2,
+              "home": "NED",
+              "away": "CZE"
+            },
+            {
+              "matchday": 3,
+              "home": "NED",
+              "away": "LVA"
+            },
+            {
+              "matchday": 3,
+              "home": "GER",
+              "away": "CZE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wc_2006",
+      "kind": "world_cup",
+      "year": 2006,
+      "name": "WM 2006",
+      "host": "Deutschland",
+      "format": "wc32",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 86
+            },
+            {
+              "code": "ECU",
+              "name": "Ecuador",
+              "strength": 76
+            },
+            {
+              "code": "POL",
+              "name": "Polen",
+              "strength": 77
+            },
+            {
+              "code": "CRC",
+              "name": "Costa Rica",
+              "strength": 73
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "CRC"
+            },
+            {
+              "matchday": 1,
+              "home": "POL",
+              "away": "ECU"
+            },
+            {
+              "matchday": 2,
+              "home": "GER",
+              "away": "POL"
+            },
+            {
+              "matchday": 2,
+              "home": "ECU",
+              "away": "CRC"
+            },
+            {
+              "matchday": 3,
+              "home": "ECU",
+              "away": "GER"
+            },
+            {
+              "matchday": 3,
+              "home": "CRC",
+              "away": "POL"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 84
+            },
+            {
+              "code": "SWE",
+              "name": "Schweden",
+              "strength": 78
+            },
+            {
+              "code": "PAR",
+              "name": "Paraguay",
+              "strength": 76
+            },
+            {
+              "code": "TRI",
+              "name": "Trinidad & Tobago",
+              "strength": 66
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ENG",
+              "away": "PAR"
+            },
+            {
+              "matchday": 1,
+              "home": "TRI",
+              "away": "SWE"
+            },
+            {
+              "matchday": 2,
+              "home": "ENG",
+              "away": "TRI"
+            },
+            {
+              "matchday": 2,
+              "home": "SWE",
+              "away": "PAR"
+            },
+            {
+              "matchday": 3,
+              "home": "SWE",
+              "away": "ENG"
+            },
+            {
+              "matchday": 3,
+              "home": "PAR",
+              "away": "TRI"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "ARG",
+              "name": "Argentinien",
+              "strength": 87
+            },
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 84
+            },
+            {
+              "code": "CIV",
+              "name": "Elfenbeinküste",
+              "strength": 76
+            },
+            {
+              "code": "SCG",
+              "name": "Serbien & Montenegro",
+              "strength": 75
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ARG",
+              "away": "CIV"
+            },
+            {
+              "matchday": 1,
+              "home": "SCG",
+              "away": "NED"
+            },
+            {
+              "matchday": 2,
+              "home": "ARG",
+              "away": "SCG"
+            },
+            {
+              "matchday": 2,
+              "home": "NED",
+              "away": "CIV"
+            },
+            {
+              "matchday": 3,
+              "home": "NED",
+              "away": "ARG"
+            },
+            {
+              "matchday": 3,
+              "home": "CIV",
+              "away": "SCG"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 85
+            },
+            {
+              "code": "MEX",
+              "name": "Mexiko",
+              "strength": 78
+            },
+            {
+              "code": "ANG",
+              "name": "Angola",
+              "strength": 67
+            },
+            {
+              "code": "IRN",
+              "name": "Iran",
+              "strength": 73
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "MEX",
+              "away": "IRN"
+            },
+            {
+              "matchday": 1,
+              "home": "ANG",
+              "away": "POR"
+            },
+            {
+              "matchday": 2,
+              "home": "MEX",
+              "away": "ANG"
+            },
+            {
+              "matchday": 2,
+              "home": "POR",
+              "away": "IRN"
+            },
+            {
+              "matchday": 3,
+              "home": "POR",
+              "away": "MEX"
+            },
+            {
+              "matchday": 3,
+              "home": "IRN",
+              "away": "ANG"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 88
+            },
+            {
+              "code": "GHA",
+              "name": "Ghana",
+              "strength": 77
+            },
+            {
+              "code": "CZE",
+              "name": "Tschechien",
+              "strength": 78
+            },
+            {
+              "code": "USA",
+              "name": "USA",
+              "strength": 77
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ITA",
+              "away": "GHA"
+            },
+            {
+              "matchday": 1,
+              "home": "USA",
+              "away": "CZE"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "USA"
+            },
+            {
+              "matchday": 2,
+              "home": "CZE",
+              "away": "GHA"
+            },
+            {
+              "matchday": 3,
+              "home": "CZE",
+              "away": "ITA"
+            },
+            {
+              "matchday": 3,
+              "home": "GHA",
+              "away": "USA"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "BRA",
+              "name": "Brasilien",
+              "strength": 87
+            },
+            {
+              "code": "AUS",
+              "name": "Australien",
+              "strength": 77
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 82
+            },
+            {
+              "code": "JPN",
+              "name": "Japan",
+              "strength": 78
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "BRA",
+              "away": "CRO"
+            },
+            {
+              "matchday": 1,
+              "home": "AUS",
+              "away": "JPN"
+            },
+            {
+              "matchday": 2,
+              "home": "BRA",
+              "away": "AUS"
+            },
+            {
+              "matchday": 2,
+              "home": "JPN",
+              "away": "CRO"
+            },
+            {
+              "matchday": 3,
+              "home": "JPN",
+              "away": "BRA"
+            },
+            {
+              "matchday": 3,
+              "home": "CRO",
+              "away": "AUS"
+            }
+          ]
+        },
+        {
+          "name": "G",
+          "teams": [
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 78
+            },
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 87
+            },
+            {
+              "code": "KOR",
+              "name": "Südkorea",
+              "strength": 76
+            },
+            {
+              "code": "TOG",
+              "name": "Togo",
+              "strength": 66
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "SUI"
+            },
+            {
+              "matchday": 1,
+              "home": "KOR",
+              "away": "TOG"
+            },
+            {
+              "matchday": 2,
+              "home": "FRA",
+              "away": "KOR"
+            },
+            {
+              "matchday": 2,
+              "home": "TOG",
+              "away": "SUI"
+            },
+            {
+              "matchday": 3,
+              "home": "TOG",
+              "away": "FRA"
+            },
+            {
+              "matchday": 3,
+              "home": "SUI",
+              "away": "KOR"
+            }
+          ]
+        },
+        {
+          "name": "H",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 84
+            },
+            {
+              "code": "UKR",
+              "name": "Ukraine",
+              "strength": 79
+            },
+            {
+              "code": "TUN",
+              "name": "Tunesien",
+              "strength": 73
+            },
+            {
+              "code": "KSA",
+              "name": "Saudi-Arabien",
+              "strength": 70
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "UKR"
+            },
+            {
+              "matchday": 1,
+              "home": "TUN",
+              "away": "KSA"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "TUN"
+            },
+            {
+              "matchday": 2,
+              "home": "KSA",
+              "away": "UKR"
+            },
+            {
+              "matchday": 3,
+              "home": "KSA",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "UKR",
+              "away": "TUN"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "euro_2008",
+      "kind": "euro",
+      "year": 2008,
+      "name": "EM 2008",
+      "host": "Österreich & Schweiz",
+      "format": "euro16",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 77
+            },
+            {
+              "code": "CZE",
+              "name": "Tschechien",
+              "strength": 79
+            },
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 84
+            },
+            {
+              "code": "TUR",
+              "name": "Türkei",
+              "strength": 81
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "SUI",
+              "away": "CZE"
+            },
+            {
+              "matchday": 1,
+              "home": "POR",
+              "away": "TUR"
+            },
+            {
+              "matchday": 2,
+              "home": "CZE",
+              "away": "POR"
+            },
+            {
+              "matchday": 2,
+              "home": "SUI",
+              "away": "TUR"
+            },
+            {
+              "matchday": 3,
+              "home": "SUI",
+              "away": "POR"
+            },
+            {
+              "matchday": 3,
+              "home": "TUR",
+              "away": "CZE"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "AUT",
+              "name": "Österreich",
+              "strength": 74
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 83
+            },
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 86
+            },
+            {
+              "code": "POL",
+              "name": "Polen",
+              "strength": 77
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "AUT",
+              "away": "CRO"
+            },
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "POL"
+            },
+            {
+              "matchday": 2,
+              "home": "CRO",
+              "away": "GER"
+            },
+            {
+              "matchday": 2,
+              "home": "AUT",
+              "away": "POL"
+            },
+            {
+              "matchday": 3,
+              "home": "POL",
+              "away": "CRO"
+            },
+            {
+              "matchday": 3,
+              "home": "AUT",
+              "away": "GER"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 86
+            },
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 84
+            },
+            {
+              "code": "ROU",
+              "name": "Rumänien",
+              "strength": 76
+            },
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 82
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ROU",
+              "away": "FRA"
+            },
+            {
+              "matchday": 1,
+              "home": "NED",
+              "away": "ITA"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "ROU"
+            },
+            {
+              "matchday": 2,
+              "home": "NED",
+              "away": "FRA"
+            },
+            {
+              "matchday": 3,
+              "home": "NED",
+              "away": "ROU"
+            },
+            {
+              "matchday": 3,
+              "home": "FRA",
+              "away": "ITA"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "GRE",
+              "name": "Griechenland",
+              "strength": 75
+            },
+            {
+              "code": "SWE",
+              "name": "Schweden",
+              "strength": 78
+            },
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 90
+            },
+            {
+              "code": "RUS",
+              "name": "Russland",
+              "strength": 82
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "RUS"
+            },
+            {
+              "matchday": 1,
+              "home": "GRE",
+              "away": "SWE"
+            },
+            {
+              "matchday": 2,
+              "home": "SWE",
+              "away": "ESP"
+            },
+            {
+              "matchday": 2,
+              "home": "GRE",
+              "away": "RUS"
+            },
+            {
+              "matchday": 3,
+              "home": "GRE",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "RUS",
+              "away": "SWE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wc_2010",
+      "kind": "world_cup",
+      "year": 2010,
+      "name": "WM 2010",
+      "host": "Südafrika",
+      "format": "wc32",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "RSA",
+              "name": "Südafrika",
+              "strength": 72
+            },
+            {
+              "code": "MEX",
+              "name": "Mexiko",
+              "strength": 78
+            },
+            {
+              "code": "URU",
+              "name": "Uruguay",
+              "strength": 84
+            },
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 79
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "RSA",
+              "away": "MEX"
+            },
+            {
+              "matchday": 1,
+              "home": "URU",
+              "away": "FRA"
+            },
+            {
+              "matchday": 2,
+              "home": "RSA",
+              "away": "URU"
+            },
+            {
+              "matchday": 2,
+              "home": "FRA",
+              "away": "MEX"
+            },
+            {
+              "matchday": 3,
+              "home": "MEX",
+              "away": "URU"
+            },
+            {
+              "matchday": 3,
+              "home": "FRA",
+              "away": "RSA"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "ARG",
+              "name": "Argentinien",
+              "strength": 86
+            },
+            {
+              "code": "NGA",
+              "name": "Nigeria",
+              "strength": 76
+            },
+            {
+              "code": "KOR",
+              "name": "Südkorea",
+              "strength": 76
+            },
+            {
+              "code": "GRE",
+              "name": "Griechenland",
+              "strength": 75
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "KOR",
+              "away": "GRE"
+            },
+            {
+              "matchday": 1,
+              "home": "ARG",
+              "away": "NGA"
+            },
+            {
+              "matchday": 2,
+              "home": "ARG",
+              "away": "KOR"
+            },
+            {
+              "matchday": 2,
+              "home": "GRE",
+              "away": "NGA"
+            },
+            {
+              "matchday": 3,
+              "home": "NGA",
+              "away": "KOR"
+            },
+            {
+              "matchday": 3,
+              "home": "GRE",
+              "away": "ARG"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 82
+            },
+            {
+              "code": "USA",
+              "name": "USA",
+              "strength": 77
+            },
+            {
+              "code": "ALG",
+              "name": "Algerien",
+              "strength": 75
+            },
+            {
+              "code": "SVN",
+              "name": "Slowenien",
+              "strength": 74
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ENG",
+              "away": "USA"
+            },
+            {
+              "matchday": 1,
+              "home": "ALG",
+              "away": "SVN"
+            },
+            {
+              "matchday": 2,
+              "home": "SVN",
+              "away": "USA"
+            },
+            {
+              "matchday": 2,
+              "home": "ENG",
+              "away": "ALG"
+            },
+            {
+              "matchday": 3,
+              "home": "USA",
+              "away": "ALG"
+            },
+            {
+              "matchday": 3,
+              "home": "SVN",
+              "away": "ENG"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 87
+            },
+            {
+              "code": "AUS",
+              "name": "Australien",
+              "strength": 74
+            },
+            {
+              "code": "SRB",
+              "name": "Serbien",
+              "strength": 77
+            },
+            {
+              "code": "GHA",
+              "name": "Ghana",
+              "strength": 79
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "SRB",
+              "away": "GHA"
+            },
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "AUS"
+            },
+            {
+              "matchday": 2,
+              "home": "GER",
+              "away": "SRB"
+            },
+            {
+              "matchday": 2,
+              "home": "GHA",
+              "away": "AUS"
+            },
+            {
+              "matchday": 3,
+              "home": "AUS",
+              "away": "SRB"
+            },
+            {
+              "matchday": 3,
+              "home": "GHA",
+              "away": "GER"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 88
+            },
+            {
+              "code": "DEN",
+              "name": "Dänemark",
+              "strength": 79
+            },
+            {
+              "code": "JPN",
+              "name": "Japan",
+              "strength": 78
+            },
+            {
+              "code": "CMR",
+              "name": "Kamerun",
+              "strength": 74
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "NED",
+              "away": "DEN"
+            },
+            {
+              "matchday": 1,
+              "home": "JPN",
+              "away": "CMR"
+            },
+            {
+              "matchday": 2,
+              "home": "NED",
+              "away": "JPN"
+            },
+            {
+              "matchday": 2,
+              "home": "CMR",
+              "away": "DEN"
+            },
+            {
+              "matchday": 3,
+              "home": "DEN",
+              "away": "JPN"
+            },
+            {
+              "matchday": 3,
+              "home": "CMR",
+              "away": "NED"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 81
+            },
+            {
+              "code": "PAR",
+              "name": "Paraguay",
+              "strength": 79
+            },
+            {
+              "code": "NZL",
+              "name": "Neuseeland",
+              "strength": 67
+            },
+            {
+              "code": "SVK",
+              "name": "Slowakei",
+              "strength": 75
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ITA",
+              "away": "PAR"
+            },
+            {
+              "matchday": 1,
+              "home": "NZL",
+              "away": "SVK"
+            },
+            {
+              "matchday": 2,
+              "home": "SVK",
+              "away": "PAR"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "NZL"
+            },
+            {
+              "matchday": 3,
+              "home": "SVK",
+              "away": "ITA"
+            },
+            {
+              "matchday": 3,
+              "home": "PAR",
+              "away": "NZL"
+            }
+          ]
+        },
+        {
+          "name": "G",
+          "teams": [
+            {
+              "code": "BRA",
+              "name": "Brasilien",
+              "strength": 86
+            },
+            {
+              "code": "PRK",
+              "name": "Nordkorea",
+              "strength": 64
+            },
+            {
+              "code": "CIV",
+              "name": "Elfenbeinküste",
+              "strength": 76
+            },
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 82
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "CIV",
+              "away": "POR"
+            },
+            {
+              "matchday": 1,
+              "home": "BRA",
+              "away": "PRK"
+            },
+            {
+              "matchday": 2,
+              "home": "BRA",
+              "away": "CIV"
+            },
+            {
+              "matchday": 2,
+              "home": "POR",
+              "away": "PRK"
+            },
+            {
+              "matchday": 3,
+              "home": "POR",
+              "away": "BRA"
+            },
+            {
+              "matchday": 3,
+              "home": "PRK",
+              "away": "CIV"
+            }
+          ]
+        },
+        {
+          "name": "H",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 90
+            },
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 79
+            },
+            {
+              "code": "HON",
+              "name": "Honduras",
+              "strength": 68
+            },
+            {
+              "code": "CHI",
+              "name": "Chile",
+              "strength": 79
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "HON",
+              "away": "CHI"
+            },
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "SUI"
+            },
+            {
+              "matchday": 2,
+              "home": "CHI",
+              "away": "SUI"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "HON"
+            },
+            {
+              "matchday": 3,
+              "home": "CHI",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "SUI",
+              "away": "HON"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "euro_2012",
+      "kind": "euro",
+      "year": 2012,
+      "name": "EM 2012",
+      "host": "Polen & Ukraine",
+      "format": "euro16",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "POL",
+              "name": "Polen",
+              "strength": 77
+            },
+            {
+              "code": "GRE",
+              "name": "Griechenland",
+              "strength": 77
+            },
+            {
+              "code": "RUS",
+              "name": "Russland",
+              "strength": 79
+            },
+            {
+              "code": "CZE",
+              "name": "Tschechien",
+              "strength": 78
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "POL",
+              "away": "GRE"
+            },
+            {
+              "matchday": 1,
+              "home": "RUS",
+              "away": "CZE"
+            },
+            {
+              "matchday": 2,
+              "home": "GRE",
+              "away": "CZE"
+            },
+            {
+              "matchday": 2,
+              "home": "POL",
+              "away": "RUS"
+            },
+            {
+              "matchday": 3,
+              "home": "CZE",
+              "away": "POL"
+            },
+            {
+              "matchday": 3,
+              "home": "GRE",
+              "away": "RUS"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 83
+            },
+            {
+              "code": "DEN",
+              "name": "Dänemark",
+              "strength": 79
+            },
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 88
+            },
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 85
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "NED",
+              "away": "DEN"
+            },
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "POR"
+            },
+            {
+              "matchday": 2,
+              "home": "DEN",
+              "away": "POR"
+            },
+            {
+              "matchday": 2,
+              "home": "NED",
+              "away": "GER"
+            },
+            {
+              "matchday": 3,
+              "home": "POR",
+              "away": "NED"
+            },
+            {
+              "matchday": 3,
+              "home": "DEN",
+              "away": "GER"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 90
+            },
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 86
+            },
+            {
+              "code": "IRL",
+              "name": "Irland",
+              "strength": 74
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 81
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "ITA"
+            },
+            {
+              "matchday": 1,
+              "home": "IRL",
+              "away": "CRO"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "CRO"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "IRL"
+            },
+            {
+              "matchday": 3,
+              "home": "CRO",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "ITA",
+              "away": "IRL"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "UKR",
+              "name": "Ukraine",
+              "strength": 77
+            },
+            {
+              "code": "SWE",
+              "name": "Schweden",
+              "strength": 78
+            },
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 83
+            },
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 82
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "ENG"
+            },
+            {
+              "matchday": 1,
+              "home": "UKR",
+              "away": "SWE"
+            },
+            {
+              "matchday": 2,
+              "home": "UKR",
+              "away": "FRA"
+            },
+            {
+              "matchday": 2,
+              "home": "SWE",
+              "away": "ENG"
+            },
+            {
+              "matchday": 3,
+              "home": "ENG",
+              "away": "UKR"
+            },
+            {
+              "matchday": 3,
+              "home": "SWE",
+              "away": "FRA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wc_2014",
+      "kind": "world_cup",
+      "year": 2014,
+      "name": "WM 2014",
+      "host": "Brasilien",
+      "format": "wc32",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "BRA",
+              "name": "Brasilien",
+              "strength": 86
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 82
+            },
+            {
+              "code": "MEX",
+              "name": "Mexiko",
+              "strength": 79
+            },
+            {
+              "code": "CMR",
+              "name": "Kamerun",
+              "strength": 74
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "BRA",
+              "away": "CRO"
+            },
+            {
+              "matchday": 1,
+              "home": "MEX",
+              "away": "CMR"
+            },
+            {
+              "matchday": 2,
+              "home": "BRA",
+              "away": "MEX"
+            },
+            {
+              "matchday": 2,
+              "home": "CMR",
+              "away": "CRO"
+            },
+            {
+              "matchday": 3,
+              "home": "CMR",
+              "away": "BRA"
+            },
+            {
+              "matchday": 3,
+              "home": "CRO",
+              "away": "MEX"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 83
+            },
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 87
+            },
+            {
+              "code": "CHI",
+              "name": "Chile",
+              "strength": 82
+            },
+            {
+              "code": "AUS",
+              "name": "Australien",
+              "strength": 74
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "NED"
+            },
+            {
+              "matchday": 1,
+              "home": "CHI",
+              "away": "AUS"
+            },
+            {
+              "matchday": 2,
+              "home": "AUS",
+              "away": "NED"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "CHI"
+            },
+            {
+              "matchday": 3,
+              "home": "AUS",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "NED",
+              "away": "CHI"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "COL",
+              "name": "Kolumbien",
+              "strength": 85
+            },
+            {
+              "code": "GRE",
+              "name": "Griechenland",
+              "strength": 75
+            },
+            {
+              "code": "CIV",
+              "name": "Elfenbeinküste",
+              "strength": 76
+            },
+            {
+              "code": "JPN",
+              "name": "Japan",
+              "strength": 78
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "COL",
+              "away": "GRE"
+            },
+            {
+              "matchday": 1,
+              "home": "CIV",
+              "away": "JPN"
+            },
+            {
+              "matchday": 2,
+              "home": "COL",
+              "away": "CIV"
+            },
+            {
+              "matchday": 2,
+              "home": "JPN",
+              "away": "GRE"
+            },
+            {
+              "matchday": 3,
+              "home": "JPN",
+              "away": "COL"
+            },
+            {
+              "matchday": 3,
+              "home": "GRE",
+              "away": "CIV"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "URU",
+              "name": "Uruguay",
+              "strength": 82
+            },
+            {
+              "code": "CRC",
+              "name": "Costa Rica",
+              "strength": 79
+            },
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 84
+            },
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 81
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "URU",
+              "away": "CRC"
+            },
+            {
+              "matchday": 1,
+              "home": "ENG",
+              "away": "ITA"
+            },
+            {
+              "matchday": 2,
+              "home": "URU",
+              "away": "ENG"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "CRC"
+            },
+            {
+              "matchday": 3,
+              "home": "ITA",
+              "away": "URU"
+            },
+            {
+              "matchday": 3,
+              "home": "CRC",
+              "away": "ENG"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 79
+            },
+            {
+              "code": "ECU",
+              "name": "Ecuador",
+              "strength": 76
+            },
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 85
+            },
+            {
+              "code": "HON",
+              "name": "Honduras",
+              "strength": 68
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "SUI",
+              "away": "ECU"
+            },
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "HON"
+            },
+            {
+              "matchday": 2,
+              "home": "SUI",
+              "away": "FRA"
+            },
+            {
+              "matchday": 2,
+              "home": "HON",
+              "away": "ECU"
+            },
+            {
+              "matchday": 3,
+              "home": "HON",
+              "away": "SUI"
+            },
+            {
+              "matchday": 3,
+              "home": "ECU",
+              "away": "FRA"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "ARG",
+              "name": "Argentinien",
+              "strength": 88
+            },
+            {
+              "code": "BIH",
+              "name": "Bosnien & Herzegowina",
+              "strength": 74
+            },
+            {
+              "code": "IRN",
+              "name": "Iran",
+              "strength": 73
+            },
+            {
+              "code": "NGA",
+              "name": "Nigeria",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ARG",
+              "away": "BIH"
+            },
+            {
+              "matchday": 1,
+              "home": "IRN",
+              "away": "NGA"
+            },
+            {
+              "matchday": 2,
+              "home": "ARG",
+              "away": "IRN"
+            },
+            {
+              "matchday": 2,
+              "home": "NGA",
+              "away": "BIH"
+            },
+            {
+              "matchday": 3,
+              "home": "NGA",
+              "away": "ARG"
+            },
+            {
+              "matchday": 3,
+              "home": "BIH",
+              "away": "IRN"
+            }
+          ]
+        },
+        {
+          "name": "G",
+          "teams": [
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 90
+            },
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 84
+            },
+            {
+              "code": "GHA",
+              "name": "Ghana",
+              "strength": 75
+            },
+            {
+              "code": "USA",
+              "name": "USA",
+              "strength": 77
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "POR"
+            },
+            {
+              "matchday": 1,
+              "home": "GHA",
+              "away": "USA"
+            },
+            {
+              "matchday": 2,
+              "home": "GER",
+              "away": "GHA"
+            },
+            {
+              "matchday": 2,
+              "home": "USA",
+              "away": "POR"
+            },
+            {
+              "matchday": 3,
+              "home": "USA",
+              "away": "GER"
+            },
+            {
+              "matchday": 3,
+              "home": "POR",
+              "away": "GHA"
+            }
+          ]
+        },
+        {
+          "name": "H",
+          "teams": [
+            {
+              "code": "BEL",
+              "name": "Belgien",
+              "strength": 84
+            },
+            {
+              "code": "ALG",
+              "name": "Algerien",
+              "strength": 75
+            },
+            {
+              "code": "RUS",
+              "name": "Russland",
+              "strength": 76
+            },
+            {
+              "code": "KOR",
+              "name": "Südkorea",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "BEL",
+              "away": "ALG"
+            },
+            {
+              "matchday": 1,
+              "home": "RUS",
+              "away": "KOR"
+            },
+            {
+              "matchday": 2,
+              "home": "BEL",
+              "away": "RUS"
+            },
+            {
+              "matchday": 2,
+              "home": "KOR",
+              "away": "ALG"
+            },
+            {
+              "matchday": 3,
+              "home": "KOR",
+              "away": "BEL"
+            },
+            {
+              "matchday": 3,
+              "home": "ALG",
+              "away": "RUS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "euro_2016",
+      "kind": "euro",
+      "year": 2016,
+      "name": "EM 2016",
+      "host": "Frankreich",
+      "format": "euro24",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 88
+            },
+            {
+              "code": "ROU",
+              "name": "Rumänien",
+              "strength": 76
+            },
+            {
+              "code": "ALB",
+              "name": "Albanien",
+              "strength": 72
+            },
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 79
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "ROU"
+            },
+            {
+              "matchday": 1,
+              "home": "ALB",
+              "away": "SUI"
+            },
+            {
+              "matchday": 2,
+              "home": "ROU",
+              "away": "SUI"
+            },
+            {
+              "matchday": 2,
+              "home": "FRA",
+              "away": "ALB"
+            },
+            {
+              "matchday": 3,
+              "home": "ROU",
+              "away": "ALB"
+            },
+            {
+              "matchday": 3,
+              "home": "SUI",
+              "away": "FRA"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 82
+            },
+            {
+              "code": "RUS",
+              "name": "Russland",
+              "strength": 76
+            },
+            {
+              "code": "WAL",
+              "name": "Wales",
+              "strength": 81
+            },
+            {
+              "code": "SVK",
+              "name": "Slowakei",
+              "strength": 75
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "WAL",
+              "away": "SVK"
+            },
+            {
+              "matchday": 1,
+              "home": "ENG",
+              "away": "RUS"
+            },
+            {
+              "matchday": 2,
+              "home": "RUS",
+              "away": "SVK"
+            },
+            {
+              "matchday": 2,
+              "home": "ENG",
+              "away": "WAL"
+            },
+            {
+              "matchday": 3,
+              "home": "RUS",
+              "away": "WAL"
+            },
+            {
+              "matchday": 3,
+              "home": "SVK",
+              "away": "ENG"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 88
+            },
+            {
+              "code": "UKR",
+              "name": "Ukraine",
+              "strength": 77
+            },
+            {
+              "code": "POL",
+              "name": "Polen",
+              "strength": 80
+            },
+            {
+              "code": "NIR",
+              "name": "Nordirland",
+              "strength": 71
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "POL",
+              "away": "NIR"
+            },
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "UKR"
+            },
+            {
+              "matchday": 2,
+              "home": "UKR",
+              "away": "NIR"
+            },
+            {
+              "matchday": 2,
+              "home": "GER",
+              "away": "POL"
+            },
+            {
+              "matchday": 3,
+              "home": "NIR",
+              "away": "GER"
+            },
+            {
+              "matchday": 3,
+              "home": "UKR",
+              "away": "POL"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 85
+            },
+            {
+              "code": "CZE",
+              "name": "Tschechien",
+              "strength": 78
+            },
+            {
+              "code": "TUR",
+              "name": "Türkei",
+              "strength": 78
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 83
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "TUR",
+              "away": "CRO"
+            },
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "CZE"
+            },
+            {
+              "matchday": 2,
+              "home": "CZE",
+              "away": "CRO"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "TUR"
+            },
+            {
+              "matchday": 3,
+              "home": "CRO",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "CZE",
+              "away": "TUR"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "BEL",
+              "name": "Belgien",
+              "strength": 85
+            },
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 84
+            },
+            {
+              "code": "IRL",
+              "name": "Irland",
+              "strength": 74
+            },
+            {
+              "code": "SWE",
+              "name": "Schweden",
+              "strength": 78
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "IRL",
+              "away": "SWE"
+            },
+            {
+              "matchday": 1,
+              "home": "BEL",
+              "away": "ITA"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "SWE"
+            },
+            {
+              "matchday": 2,
+              "home": "BEL",
+              "away": "IRL"
+            },
+            {
+              "matchday": 3,
+              "home": "ITA",
+              "away": "IRL"
+            },
+            {
+              "matchday": 3,
+              "home": "SWE",
+              "away": "BEL"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 86
+            },
+            {
+              "code": "ISL",
+              "name": "Island",
+              "strength": 77
+            },
+            {
+              "code": "AUT",
+              "name": "Österreich",
+              "strength": 77
+            },
+            {
+              "code": "HUN",
+              "name": "Ungarn",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "AUT",
+              "away": "HUN"
+            },
+            {
+              "matchday": 1,
+              "home": "POR",
+              "away": "ISL"
+            },
+            {
+              "matchday": 2,
+              "home": "ISL",
+              "away": "HUN"
+            },
+            {
+              "matchday": 2,
+              "home": "POR",
+              "away": "AUT"
+            },
+            {
+              "matchday": 3,
+              "home": "ISL",
+              "away": "AUT"
+            },
+            {
+              "matchday": 3,
+              "home": "HUN",
+              "away": "POR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wc_2018",
+      "kind": "world_cup",
+      "year": 2018,
+      "name": "WM 2018",
+      "host": "Russland",
+      "format": "wc32",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "RUS",
+              "name": "Russland",
+              "strength": 79
+            },
+            {
+              "code": "KSA",
+              "name": "Saudi-Arabien",
+              "strength": 70
+            },
+            {
+              "code": "EGY",
+              "name": "Ägypten",
+              "strength": 75
+            },
+            {
+              "code": "URU",
+              "name": "Uruguay",
+              "strength": 84
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "RUS",
+              "away": "KSA"
+            },
+            {
+              "matchday": 1,
+              "home": "EGY",
+              "away": "URU"
+            },
+            {
+              "matchday": 2,
+              "home": "RUS",
+              "away": "EGY"
+            },
+            {
+              "matchday": 2,
+              "home": "URU",
+              "away": "KSA"
+            },
+            {
+              "matchday": 3,
+              "home": "URU",
+              "away": "RUS"
+            },
+            {
+              "matchday": 3,
+              "home": "KSA",
+              "away": "EGY"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 83
+            },
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 84
+            },
+            {
+              "code": "MAR",
+              "name": "Marokko",
+              "strength": 78
+            },
+            {
+              "code": "IRN",
+              "name": "Iran",
+              "strength": 73
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "MAR",
+              "away": "IRN"
+            },
+            {
+              "matchday": 1,
+              "home": "POR",
+              "away": "ESP"
+            },
+            {
+              "matchday": 2,
+              "home": "POR",
+              "away": "MAR"
+            },
+            {
+              "matchday": 2,
+              "home": "IRN",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "IRN",
+              "away": "POR"
+            },
+            {
+              "matchday": 3,
+              "home": "ESP",
+              "away": "MAR"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 90
+            },
+            {
+              "code": "AUS",
+              "name": "Australien",
+              "strength": 74
+            },
+            {
+              "code": "PER",
+              "name": "Peru",
+              "strength": 75
+            },
+            {
+              "code": "DEN",
+              "name": "Dänemark",
+              "strength": 79
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "AUS"
+            },
+            {
+              "matchday": 1,
+              "home": "PER",
+              "away": "DEN"
+            },
+            {
+              "matchday": 2,
+              "home": "DEN",
+              "away": "AUS"
+            },
+            {
+              "matchday": 2,
+              "home": "FRA",
+              "away": "PER"
+            },
+            {
+              "matchday": 3,
+              "home": "DEN",
+              "away": "FRA"
+            },
+            {
+              "matchday": 3,
+              "home": "AUS",
+              "away": "PER"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "ARG",
+              "name": "Argentinien",
+              "strength": 83
+            },
+            {
+              "code": "ISL",
+              "name": "Island",
+              "strength": 74
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 86
+            },
+            {
+              "code": "NGA",
+              "name": "Nigeria",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ARG",
+              "away": "ISL"
+            },
+            {
+              "matchday": 1,
+              "home": "CRO",
+              "away": "NGA"
+            },
+            {
+              "matchday": 2,
+              "home": "ARG",
+              "away": "CRO"
+            },
+            {
+              "matchday": 2,
+              "home": "NGA",
+              "away": "ISL"
+            },
+            {
+              "matchday": 3,
+              "home": "NGA",
+              "away": "ARG"
+            },
+            {
+              "matchday": 3,
+              "home": "ISL",
+              "away": "CRO"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "BRA",
+              "name": "Brasilien",
+              "strength": 87
+            },
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 79
+            },
+            {
+              "code": "CRC",
+              "name": "Costa Rica",
+              "strength": 73
+            },
+            {
+              "code": "SRB",
+              "name": "Serbien",
+              "strength": 77
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "CRC",
+              "away": "SRB"
+            },
+            {
+              "matchday": 1,
+              "home": "BRA",
+              "away": "SUI"
+            },
+            {
+              "matchday": 2,
+              "home": "BRA",
+              "away": "CRC"
+            },
+            {
+              "matchday": 2,
+              "home": "SRB",
+              "away": "SUI"
+            },
+            {
+              "matchday": 3,
+              "home": "SRB",
+              "away": "BRA"
+            },
+            {
+              "matchday": 3,
+              "home": "SUI",
+              "away": "CRC"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 82
+            },
+            {
+              "code": "MEX",
+              "name": "Mexiko",
+              "strength": 78
+            },
+            {
+              "code": "SWE",
+              "name": "Schweden",
+              "strength": 79
+            },
+            {
+              "code": "KOR",
+              "name": "Südkorea",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "MEX"
+            },
+            {
+              "matchday": 1,
+              "home": "SWE",
+              "away": "KOR"
+            },
+            {
+              "matchday": 2,
+              "home": "KOR",
+              "away": "MEX"
+            },
+            {
+              "matchday": 2,
+              "home": "GER",
+              "away": "SWE"
+            },
+            {
+              "matchday": 3,
+              "home": "KOR",
+              "away": "GER"
+            },
+            {
+              "matchday": 3,
+              "home": "MEX",
+              "away": "SWE"
+            }
+          ]
+        },
+        {
+          "name": "G",
+          "teams": [
+            {
+              "code": "BEL",
+              "name": "Belgien",
+              "strength": 88
+            },
+            {
+              "code": "PAN",
+              "name": "Panama",
+              "strength": 68
+            },
+            {
+              "code": "TUN",
+              "name": "Tunesien",
+              "strength": 73
+            },
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 85
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "BEL",
+              "away": "PAN"
+            },
+            {
+              "matchday": 1,
+              "home": "TUN",
+              "away": "ENG"
+            },
+            {
+              "matchday": 2,
+              "home": "BEL",
+              "away": "TUN"
+            },
+            {
+              "matchday": 2,
+              "home": "ENG",
+              "away": "PAN"
+            },
+            {
+              "matchday": 3,
+              "home": "ENG",
+              "away": "BEL"
+            },
+            {
+              "matchday": 3,
+              "home": "PAN",
+              "away": "TUN"
+            }
+          ]
+        },
+        {
+          "name": "H",
+          "teams": [
+            {
+              "code": "POL",
+              "name": "Polen",
+              "strength": 77
+            },
+            {
+              "code": "SEN",
+              "name": "Senegal",
+              "strength": 78
+            },
+            {
+              "code": "COL",
+              "name": "Kolumbien",
+              "strength": 81
+            },
+            {
+              "code": "JPN",
+              "name": "Japan",
+              "strength": 78
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "COL",
+              "away": "JPN"
+            },
+            {
+              "matchday": 1,
+              "home": "POL",
+              "away": "SEN"
+            },
+            {
+              "matchday": 2,
+              "home": "JPN",
+              "away": "SEN"
+            },
+            {
+              "matchday": 2,
+              "home": "POL",
+              "away": "COL"
+            },
+            {
+              "matchday": 3,
+              "home": "JPN",
+              "away": "POL"
+            },
+            {
+              "matchday": 3,
+              "home": "SEN",
+              "away": "COL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "euro_2020",
+      "kind": "euro",
+      "year": 2020,
+      "name": "EM 2020",
+      "host": "Europa (11 Städte)",
+      "format": "euro24",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "TUR",
+              "name": "Türkei",
+              "strength": 78
+            },
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 88
+            },
+            {
+              "code": "WAL",
+              "name": "Wales",
+              "strength": 76
+            },
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 81
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "TUR",
+              "away": "ITA"
+            },
+            {
+              "matchday": 1,
+              "home": "WAL",
+              "away": "SUI"
+            },
+            {
+              "matchday": 2,
+              "home": "TUR",
+              "away": "WAL"
+            },
+            {
+              "matchday": 2,
+              "home": "ITA",
+              "away": "SUI"
+            },
+            {
+              "matchday": 3,
+              "home": "SUI",
+              "away": "TUR"
+            },
+            {
+              "matchday": 3,
+              "home": "ITA",
+              "away": "WAL"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "DEN",
+              "name": "Dänemark",
+              "strength": 83
+            },
+            {
+              "code": "FIN",
+              "name": "Finnland",
+              "strength": 71
+            },
+            {
+              "code": "BEL",
+              "name": "Belgien",
+              "strength": 86
+            },
+            {
+              "code": "RUS",
+              "name": "Russland",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "DEN",
+              "away": "FIN"
+            },
+            {
+              "matchday": 1,
+              "home": "BEL",
+              "away": "RUS"
+            },
+            {
+              "matchday": 2,
+              "home": "FIN",
+              "away": "RUS"
+            },
+            {
+              "matchday": 2,
+              "home": "DEN",
+              "away": "BEL"
+            },
+            {
+              "matchday": 3,
+              "home": "RUS",
+              "away": "DEN"
+            },
+            {
+              "matchday": 3,
+              "home": "FIN",
+              "away": "BEL"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 83
+            },
+            {
+              "code": "UKR",
+              "name": "Ukraine",
+              "strength": 78
+            },
+            {
+              "code": "AUT",
+              "name": "Österreich",
+              "strength": 77
+            },
+            {
+              "code": "MKD",
+              "name": "Nordmazedonien",
+              "strength": 69
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "AUT",
+              "away": "MKD"
+            },
+            {
+              "matchday": 1,
+              "home": "NED",
+              "away": "UKR"
+            },
+            {
+              "matchday": 2,
+              "home": "UKR",
+              "away": "MKD"
+            },
+            {
+              "matchday": 2,
+              "home": "NED",
+              "away": "AUT"
+            },
+            {
+              "matchday": 3,
+              "home": "MKD",
+              "away": "NED"
+            },
+            {
+              "matchday": 3,
+              "home": "UKR",
+              "away": "AUT"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 87
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 81
+            },
+            {
+              "code": "SCO",
+              "name": "Schottland",
+              "strength": 74
+            },
+            {
+              "code": "CZE",
+              "name": "Tschechien",
+              "strength": 79
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ENG",
+              "away": "CRO"
+            },
+            {
+              "matchday": 1,
+              "home": "SCO",
+              "away": "CZE"
+            },
+            {
+              "matchday": 2,
+              "home": "CRO",
+              "away": "CZE"
+            },
+            {
+              "matchday": 2,
+              "home": "ENG",
+              "away": "SCO"
+            },
+            {
+              "matchday": 3,
+              "home": "CRO",
+              "away": "SCO"
+            },
+            {
+              "matchday": 3,
+              "home": "CZE",
+              "away": "ENG"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 86
+            },
+            {
+              "code": "SWE",
+              "name": "Schweden",
+              "strength": 78
+            },
+            {
+              "code": "POL",
+              "name": "Polen",
+              "strength": 77
+            },
+            {
+              "code": "SVK",
+              "name": "Slowakei",
+              "strength": 75
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "POL",
+              "away": "SVK"
+            },
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "SWE"
+            },
+            {
+              "matchday": 2,
+              "home": "SWE",
+              "away": "SVK"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "POL"
+            },
+            {
+              "matchday": 3,
+              "home": "SVK",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "SWE",
+              "away": "POL"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "HUN",
+              "name": "Ungarn",
+              "strength": 76
+            },
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 84
+            },
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 87
+            },
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 83
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "HUN",
+              "away": "POR"
+            },
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "GER"
+            },
+            {
+              "matchday": 2,
+              "home": "HUN",
+              "away": "FRA"
+            },
+            {
+              "matchday": 2,
+              "home": "POR",
+              "away": "GER"
+            },
+            {
+              "matchday": 3,
+              "home": "POR",
+              "away": "FRA"
+            },
+            {
+              "matchday": 3,
+              "home": "GER",
+              "away": "HUN"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wc_2022",
+      "kind": "world_cup",
+      "year": 2022,
+      "name": "WM 2022",
+      "host": "Katar",
+      "format": "wc32",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "QAT",
+              "name": "Katar",
+              "strength": 69
+            },
+            {
+              "code": "ECU",
+              "name": "Ecuador",
+              "strength": 76
+            },
+            {
+              "code": "SEN",
+              "name": "Senegal",
+              "strength": 79
+            },
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 85
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "QAT",
+              "away": "ECU"
+            },
+            {
+              "matchday": 1,
+              "home": "SEN",
+              "away": "NED"
+            },
+            {
+              "matchday": 2,
+              "home": "QAT",
+              "away": "SEN"
+            },
+            {
+              "matchday": 2,
+              "home": "NED",
+              "away": "ECU"
+            },
+            {
+              "matchday": 3,
+              "home": "ECU",
+              "away": "SEN"
+            },
+            {
+              "matchday": 3,
+              "home": "NED",
+              "away": "QAT"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 86
+            },
+            {
+              "code": "IRN",
+              "name": "Iran",
+              "strength": 73
+            },
+            {
+              "code": "USA",
+              "name": "USA",
+              "strength": 77
+            },
+            {
+              "code": "WAL",
+              "name": "Wales",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ENG",
+              "away": "IRN"
+            },
+            {
+              "matchday": 1,
+              "home": "USA",
+              "away": "WAL"
+            },
+            {
+              "matchday": 2,
+              "home": "WAL",
+              "away": "IRN"
+            },
+            {
+              "matchday": 2,
+              "home": "ENG",
+              "away": "USA"
+            },
+            {
+              "matchday": 3,
+              "home": "WAL",
+              "away": "ENG"
+            },
+            {
+              "matchday": 3,
+              "home": "IRN",
+              "away": "USA"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "ARG",
+              "name": "Argentinien",
+              "strength": 89
+            },
+            {
+              "code": "KSA",
+              "name": "Saudi-Arabien",
+              "strength": 70
+            },
+            {
+              "code": "MEX",
+              "name": "Mexiko",
+              "strength": 78
+            },
+            {
+              "code": "POL",
+              "name": "Polen",
+              "strength": 77
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ARG",
+              "away": "KSA"
+            },
+            {
+              "matchday": 1,
+              "home": "MEX",
+              "away": "POL"
+            },
+            {
+              "matchday": 2,
+              "home": "POL",
+              "away": "KSA"
+            },
+            {
+              "matchday": 2,
+              "home": "ARG",
+              "away": "MEX"
+            },
+            {
+              "matchday": 3,
+              "home": "POL",
+              "away": "ARG"
+            },
+            {
+              "matchday": 3,
+              "home": "KSA",
+              "away": "MEX"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 89
+            },
+            {
+              "code": "AUS",
+              "name": "Australien",
+              "strength": 74
+            },
+            {
+              "code": "DEN",
+              "name": "Dänemark",
+              "strength": 79
+            },
+            {
+              "code": "TUN",
+              "name": "Tunesien",
+              "strength": 73
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "DEN",
+              "away": "TUN"
+            },
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "AUS"
+            },
+            {
+              "matchday": 2,
+              "home": "TUN",
+              "away": "AUS"
+            },
+            {
+              "matchday": 2,
+              "home": "FRA",
+              "away": "DEN"
+            },
+            {
+              "matchday": 3,
+              "home": "AUS",
+              "away": "DEN"
+            },
+            {
+              "matchday": 3,
+              "home": "TUN",
+              "away": "FRA"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 84
+            },
+            {
+              "code": "CRC",
+              "name": "Costa Rica",
+              "strength": 73
+            },
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 83
+            },
+            {
+              "code": "JPN",
+              "name": "Japan",
+              "strength": 80
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "JPN"
+            },
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "CRC"
+            },
+            {
+              "matchday": 2,
+              "home": "JPN",
+              "away": "CRC"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "GER"
+            },
+            {
+              "matchday": 3,
+              "home": "JPN",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "CRC",
+              "away": "GER"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "BEL",
+              "name": "Belgien",
+              "strength": 82
+            },
+            {
+              "code": "CAN",
+              "name": "Kanada",
+              "strength": 75
+            },
+            {
+              "code": "MAR",
+              "name": "Marokko",
+              "strength": 83
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 85
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "MAR",
+              "away": "CRO"
+            },
+            {
+              "matchday": 1,
+              "home": "BEL",
+              "away": "CAN"
+            },
+            {
+              "matchday": 2,
+              "home": "BEL",
+              "away": "MAR"
+            },
+            {
+              "matchday": 2,
+              "home": "CRO",
+              "away": "CAN"
+            },
+            {
+              "matchday": 3,
+              "home": "CRO",
+              "away": "BEL"
+            },
+            {
+              "matchday": 3,
+              "home": "CAN",
+              "away": "MAR"
+            }
+          ]
+        },
+        {
+          "name": "G",
+          "teams": [
+            {
+              "code": "BRA",
+              "name": "Brasilien",
+              "strength": 87
+            },
+            {
+              "code": "SRB",
+              "name": "Serbien",
+              "strength": 77
+            },
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 80
+            },
+            {
+              "code": "CMR",
+              "name": "Kamerun",
+              "strength": 74
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "SUI",
+              "away": "CMR"
+            },
+            {
+              "matchday": 1,
+              "home": "BRA",
+              "away": "SRB"
+            },
+            {
+              "matchday": 2,
+              "home": "CMR",
+              "away": "SRB"
+            },
+            {
+              "matchday": 2,
+              "home": "BRA",
+              "away": "SUI"
+            },
+            {
+              "matchday": 3,
+              "home": "SRB",
+              "away": "SUI"
+            },
+            {
+              "matchday": 3,
+              "home": "CMR",
+              "away": "BRA"
+            }
+          ]
+        },
+        {
+          "name": "H",
+          "teams": [
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 85
+            },
+            {
+              "code": "GHA",
+              "name": "Ghana",
+              "strength": 75
+            },
+            {
+              "code": "URU",
+              "name": "Uruguay",
+              "strength": 81
+            },
+            {
+              "code": "KOR",
+              "name": "Südkorea",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "URU",
+              "away": "KOR"
+            },
+            {
+              "matchday": 1,
+              "home": "POR",
+              "away": "GHA"
+            },
+            {
+              "matchday": 2,
+              "home": "KOR",
+              "away": "GHA"
+            },
+            {
+              "matchday": 2,
+              "home": "POR",
+              "away": "URU"
+            },
+            {
+              "matchday": 3,
+              "home": "GHA",
+              "away": "URU"
+            },
+            {
+              "matchday": 3,
+              "home": "KOR",
+              "away": "POR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "euro_2024",
+      "kind": "euro",
+      "year": 2024,
+      "name": "EM 2024",
+      "host": "Deutschland",
+      "format": "euro24",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 87
+            },
+            {
+              "code": "SCO",
+              "name": "Schottland",
+              "strength": 74
+            },
+            {
+              "code": "HUN",
+              "name": "Ungarn",
+              "strength": 76
+            },
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 83
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "SCO"
+            },
+            {
+              "matchday": 1,
+              "home": "HUN",
+              "away": "SUI"
+            },
+            {
+              "matchday": 2,
+              "home": "GER",
+              "away": "HUN"
+            },
+            {
+              "matchday": 2,
+              "home": "SCO",
+              "away": "SUI"
+            },
+            {
+              "matchday": 3,
+              "home": "SUI",
+              "away": "GER"
+            },
+            {
+              "matchday": 3,
+              "home": "SCO",
+              "away": "HUN"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 90
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 82
+            },
+            {
+              "code": "ITA",
+              "name": "Italien",
+              "strength": 82
+            },
+            {
+              "code": "ALB",
+              "name": "Albanien",
+              "strength": 72
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "CRO"
+            },
+            {
+              "matchday": 1,
+              "home": "ITA",
+              "away": "ALB"
+            },
+            {
+              "matchday": 2,
+              "home": "CRO",
+              "away": "ALB"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "ITA"
+            },
+            {
+              "matchday": 3,
+              "home": "ALB",
+              "away": "ESP"
+            },
+            {
+              "matchday": 3,
+              "home": "CRO",
+              "away": "ITA"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "SVN",
+              "name": "Slowenien",
+              "strength": 74
+            },
+            {
+              "code": "DEN",
+              "name": "Dänemark",
+              "strength": 80
+            },
+            {
+              "code": "SRB",
+              "name": "Serbien",
+              "strength": 77
+            },
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 86
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "SVN",
+              "away": "DEN"
+            },
+            {
+              "matchday": 1,
+              "home": "SRB",
+              "away": "ENG"
+            },
+            {
+              "matchday": 2,
+              "home": "SVN",
+              "away": "SRB"
+            },
+            {
+              "matchday": 2,
+              "home": "DEN",
+              "away": "ENG"
+            },
+            {
+              "matchday": 3,
+              "home": "ENG",
+              "away": "SVN"
+            },
+            {
+              "matchday": 3,
+              "home": "DEN",
+              "away": "SRB"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "POL",
+              "name": "Polen",
+              "strength": 77
+            },
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 85
+            },
+            {
+              "code": "AUT",
+              "name": "Österreich",
+              "strength": 81
+            },
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 87
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "POL",
+              "away": "NED"
+            },
+            {
+              "matchday": 1,
+              "home": "AUT",
+              "away": "FRA"
+            },
+            {
+              "matchday": 2,
+              "home": "POL",
+              "away": "AUT"
+            },
+            {
+              "matchday": 2,
+              "home": "NED",
+              "away": "FRA"
+            },
+            {
+              "matchday": 3,
+              "home": "NED",
+              "away": "AUT"
+            },
+            {
+              "matchday": 3,
+              "home": "FRA",
+              "away": "POL"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "BEL",
+              "name": "Belgien",
+              "strength": 81
+            },
+            {
+              "code": "SVK",
+              "name": "Slowakei",
+              "strength": 75
+            },
+            {
+              "code": "ROU",
+              "name": "Rumänien",
+              "strength": 76
+            },
+            {
+              "code": "UKR",
+              "name": "Ukraine",
+              "strength": 77
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ROU",
+              "away": "UKR"
+            },
+            {
+              "matchday": 1,
+              "home": "BEL",
+              "away": "SVK"
+            },
+            {
+              "matchday": 2,
+              "home": "SVK",
+              "away": "UKR"
+            },
+            {
+              "matchday": 2,
+              "home": "BEL",
+              "away": "ROU"
+            },
+            {
+              "matchday": 3,
+              "home": "SVK",
+              "away": "ROU"
+            },
+            {
+              "matchday": 3,
+              "home": "UKR",
+              "away": "BEL"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "TUR",
+              "name": "Türkei",
+              "strength": 81
+            },
+            {
+              "code": "GEO",
+              "name": "Georgien",
+              "strength": 75
+            },
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 85
+            },
+            {
+              "code": "CZE",
+              "name": "Tschechien",
+              "strength": 78
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "TUR",
+              "away": "GEO"
+            },
+            {
+              "matchday": 1,
+              "home": "POR",
+              "away": "CZE"
+            },
+            {
+              "matchday": 2,
+              "home": "GEO",
+              "away": "CZE"
+            },
+            {
+              "matchday": 2,
+              "home": "TUR",
+              "away": "POR"
+            },
+            {
+              "matchday": 3,
+              "home": "GEO",
+              "away": "POR"
+            },
+            {
+              "matchday": 3,
+              "home": "CZE",
+              "away": "TUR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wc_2026",
+      "kind": "world_cup",
+      "year": 2026,
+      "name": "WM 2026",
+      "host": "USA, Kanada & Mexiko",
+      "format": "wc48",
+      "groups": [
+        {
+          "name": "A",
+          "teams": [
+            {
+              "code": "MEX",
+              "name": "Mexiko",
+              "strength": 78
+            },
+            {
+              "code": "RSA",
+              "name": "Südafrika",
+              "strength": 72
+            },
+            {
+              "code": "KOR",
+              "name": "Südkorea",
+              "strength": 76
+            },
+            {
+              "code": "CZE",
+              "name": "Tschechien",
+              "strength": 78
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "MEX",
+              "away": "RSA"
+            },
+            {
+              "matchday": 1,
+              "home": "KOR",
+              "away": "CZE"
+            },
+            {
+              "matchday": 2,
+              "home": "CZE",
+              "away": "RSA"
+            },
+            {
+              "matchday": 2,
+              "home": "MEX",
+              "away": "KOR"
+            },
+            {
+              "matchday": 3,
+              "home": "CZE",
+              "away": "MEX"
+            },
+            {
+              "matchday": 3,
+              "home": "RSA",
+              "away": "KOR"
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "teams": [
+            {
+              "code": "CAN",
+              "name": "Kanada",
+              "strength": 77
+            },
+            {
+              "code": "BIH",
+              "name": "Bosnien & Herzegowina",
+              "strength": 74
+            },
+            {
+              "code": "QAT",
+              "name": "Katar",
+              "strength": 69
+            },
+            {
+              "code": "SUI",
+              "name": "Schweiz",
+              "strength": 79
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "CAN",
+              "away": "BIH"
+            },
+            {
+              "matchday": 1,
+              "home": "QAT",
+              "away": "SUI"
+            },
+            {
+              "matchday": 2,
+              "home": "SUI",
+              "away": "BIH"
+            },
+            {
+              "matchday": 2,
+              "home": "CAN",
+              "away": "QAT"
+            },
+            {
+              "matchday": 3,
+              "home": "SUI",
+              "away": "CAN"
+            },
+            {
+              "matchday": 3,
+              "home": "BIH",
+              "away": "QAT"
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "teams": [
+            {
+              "code": "BRA",
+              "name": "Brasilien",
+              "strength": 86
+            },
+            {
+              "code": "MAR",
+              "name": "Marokko",
+              "strength": 82
+            },
+            {
+              "code": "HAI",
+              "name": "Haiti",
+              "strength": 65
+            },
+            {
+              "code": "SCO",
+              "name": "Schottland",
+              "strength": 74
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "BRA",
+              "away": "MAR"
+            },
+            {
+              "matchday": 1,
+              "home": "HAI",
+              "away": "SCO"
+            },
+            {
+              "matchday": 2,
+              "home": "SCO",
+              "away": "MAR"
+            },
+            {
+              "matchday": 2,
+              "home": "BRA",
+              "away": "HAI"
+            },
+            {
+              "matchday": 3,
+              "home": "SCO",
+              "away": "BRA"
+            },
+            {
+              "matchday": 3,
+              "home": "MAR",
+              "away": "HAI"
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "teams": [
+            {
+              "code": "USA",
+              "name": "USA",
+              "strength": 79
+            },
+            {
+              "code": "PAR",
+              "name": "Paraguay",
+              "strength": 76
+            },
+            {
+              "code": "AUS",
+              "name": "Australien",
+              "strength": 74
+            },
+            {
+              "code": "TUR",
+              "name": "Türkei",
+              "strength": 78
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "USA",
+              "away": "PAR"
+            },
+            {
+              "matchday": 1,
+              "home": "AUS",
+              "away": "TUR"
+            },
+            {
+              "matchday": 2,
+              "home": "USA",
+              "away": "AUS"
+            },
+            {
+              "matchday": 2,
+              "home": "TUR",
+              "away": "PAR"
+            },
+            {
+              "matchday": 3,
+              "home": "TUR",
+              "away": "USA"
+            },
+            {
+              "matchday": 3,
+              "home": "PAR",
+              "away": "AUS"
+            }
+          ]
+        },
+        {
+          "name": "E",
+          "teams": [
+            {
+              "code": "GER",
+              "name": "Deutschland",
+              "strength": 86
+            },
+            {
+              "code": "CUW",
+              "name": "Curaçao",
+              "strength": 66
+            },
+            {
+              "code": "CIV",
+              "name": "Elfenbeinküste",
+              "strength": 76
+            },
+            {
+              "code": "ECU",
+              "name": "Ecuador",
+              "strength": 76
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "GER",
+              "away": "CUW"
+            },
+            {
+              "matchday": 1,
+              "home": "CIV",
+              "away": "ECU"
+            },
+            {
+              "matchday": 2,
+              "home": "GER",
+              "away": "CIV"
+            },
+            {
+              "matchday": 2,
+              "home": "ECU",
+              "away": "CUW"
+            },
+            {
+              "matchday": 3,
+              "home": "CUW",
+              "away": "CIV"
+            },
+            {
+              "matchday": 3,
+              "home": "ECU",
+              "away": "GER"
+            }
+          ]
+        },
+        {
+          "name": "F",
+          "teams": [
+            {
+              "code": "NED",
+              "name": "Niederlande",
+              "strength": 85
+            },
+            {
+              "code": "JPN",
+              "name": "Japan",
+              "strength": 81
+            },
+            {
+              "code": "SWE",
+              "name": "Schweden",
+              "strength": 78
+            },
+            {
+              "code": "TUN",
+              "name": "Tunesien",
+              "strength": 73
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "NED",
+              "away": "JPN"
+            },
+            {
+              "matchday": 1,
+              "home": "SWE",
+              "away": "TUN"
+            },
+            {
+              "matchday": 2,
+              "home": "NED",
+              "away": "SWE"
+            },
+            {
+              "matchday": 2,
+              "home": "TUN",
+              "away": "JPN"
+            },
+            {
+              "matchday": 3,
+              "home": "JPN",
+              "away": "SWE"
+            },
+            {
+              "matchday": 3,
+              "home": "TUN",
+              "away": "NED"
+            }
+          ]
+        },
+        {
+          "name": "G",
+          "teams": [
+            {
+              "code": "BEL",
+              "name": "Belgien",
+              "strength": 81
+            },
+            {
+              "code": "EGY",
+              "name": "Ägypten",
+              "strength": 75
+            },
+            {
+              "code": "IRN",
+              "name": "Iran",
+              "strength": 73
+            },
+            {
+              "code": "NZL",
+              "name": "Neuseeland",
+              "strength": 67
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "BEL",
+              "away": "EGY"
+            },
+            {
+              "matchday": 1,
+              "home": "IRN",
+              "away": "NZL"
+            },
+            {
+              "matchday": 2,
+              "home": "BEL",
+              "away": "IRN"
+            },
+            {
+              "matchday": 2,
+              "home": "NZL",
+              "away": "EGY"
+            },
+            {
+              "matchday": 3,
+              "home": "EGY",
+              "away": "IRN"
+            },
+            {
+              "matchday": 3,
+              "home": "NZL",
+              "away": "BEL"
+            }
+          ]
+        },
+        {
+          "name": "H",
+          "teams": [
+            {
+              "code": "ESP",
+              "name": "Spanien",
+              "strength": 89
+            },
+            {
+              "code": "CPV",
+              "name": "Kap Verde",
+              "strength": 69
+            },
+            {
+              "code": "KSA",
+              "name": "Saudi-Arabien",
+              "strength": 70
+            },
+            {
+              "code": "URU",
+              "name": "Uruguay",
+              "strength": 83
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ESP",
+              "away": "CPV"
+            },
+            {
+              "matchday": 1,
+              "home": "KSA",
+              "away": "URU"
+            },
+            {
+              "matchday": 2,
+              "home": "ESP",
+              "away": "KSA"
+            },
+            {
+              "matchday": 2,
+              "home": "URU",
+              "away": "CPV"
+            },
+            {
+              "matchday": 3,
+              "home": "CPV",
+              "away": "KSA"
+            },
+            {
+              "matchday": 3,
+              "home": "URU",
+              "away": "ESP"
+            }
+          ]
+        },
+        {
+          "name": "I",
+          "teams": [
+            {
+              "code": "FRA",
+              "name": "Frankreich",
+              "strength": 88
+            },
+            {
+              "code": "SEN",
+              "name": "Senegal",
+              "strength": 78
+            },
+            {
+              "code": "IRQ",
+              "name": "Irak",
+              "strength": 70
+            },
+            {
+              "code": "NOR",
+              "name": "Norwegen",
+              "strength": 81
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "FRA",
+              "away": "SEN"
+            },
+            {
+              "matchday": 1,
+              "home": "IRQ",
+              "away": "NOR"
+            },
+            {
+              "matchday": 2,
+              "home": "FRA",
+              "away": "IRQ"
+            },
+            {
+              "matchday": 2,
+              "home": "NOR",
+              "away": "SEN"
+            },
+            {
+              "matchday": 3,
+              "home": "NOR",
+              "away": "FRA"
+            },
+            {
+              "matchday": 3,
+              "home": "SEN",
+              "away": "IRQ"
+            }
+          ]
+        },
+        {
+          "name": "J",
+          "teams": [
+            {
+              "code": "ARG",
+              "name": "Argentinien",
+              "strength": 88
+            },
+            {
+              "code": "ALG",
+              "name": "Algerien",
+              "strength": 75
+            },
+            {
+              "code": "AUT",
+              "name": "Österreich",
+              "strength": 77
+            },
+            {
+              "code": "JOR",
+              "name": "Jordanien",
+              "strength": 70
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ARG",
+              "away": "ALG"
+            },
+            {
+              "matchday": 1,
+              "home": "AUT",
+              "away": "JOR"
+            },
+            {
+              "matchday": 2,
+              "home": "ARG",
+              "away": "AUT"
+            },
+            {
+              "matchday": 2,
+              "home": "JOR",
+              "away": "ALG"
+            },
+            {
+              "matchday": 3,
+              "home": "ALG",
+              "away": "AUT"
+            },
+            {
+              "matchday": 3,
+              "home": "JOR",
+              "away": "ARG"
+            }
+          ]
+        },
+        {
+          "name": "K",
+          "teams": [
+            {
+              "code": "POR",
+              "name": "Portugal",
+              "strength": 86
+            },
+            {
+              "code": "COD",
+              "name": "DR Kongo",
+              "strength": 72
+            },
+            {
+              "code": "UZB",
+              "name": "Usbekistan",
+              "strength": 71
+            },
+            {
+              "code": "COL",
+              "name": "Kolumbien",
+              "strength": 83
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "POR",
+              "away": "COD"
+            },
+            {
+              "matchday": 1,
+              "home": "UZB",
+              "away": "COL"
+            },
+            {
+              "matchday": 2,
+              "home": "POR",
+              "away": "UZB"
+            },
+            {
+              "matchday": 2,
+              "home": "COL",
+              "away": "COD"
+            },
+            {
+              "matchday": 3,
+              "home": "COL",
+              "away": "POR"
+            },
+            {
+              "matchday": 3,
+              "home": "COD",
+              "away": "UZB"
+            }
+          ]
+        },
+        {
+          "name": "L",
+          "teams": [
+            {
+              "code": "ENG",
+              "name": "England",
+              "strength": 87
+            },
+            {
+              "code": "CRO",
+              "name": "Kroatien",
+              "strength": 82
+            },
+            {
+              "code": "GHA",
+              "name": "Ghana",
+              "strength": 75
+            },
+            {
+              "code": "PAN",
+              "name": "Panama",
+              "strength": 68
+            }
+          ],
+          "fixtures": [
+            {
+              "matchday": 1,
+              "home": "ENG",
+              "away": "CRO"
+            },
+            {
+              "matchday": 1,
+              "home": "GHA",
+              "away": "PAN"
+            },
+            {
+              "matchday": 2,
+              "home": "ENG",
+              "away": "GHA"
+            },
+            {
+              "matchday": 2,
+              "home": "PAN",
+              "away": "CRO"
+            },
+            {
+              "matchday": 3,
+              "home": "PAN",
+              "away": "ENG"
+            },
+            {
+              "matchday": 3,
+              "home": "CRO",
+              "away": "GHA"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

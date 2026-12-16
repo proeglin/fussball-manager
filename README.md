@@ -10,6 +10,7 @@ Interaktive Fußball-Saison-Simulation (kein klassischer Manager) für **Windows
 * **Statistik-Center & Saison-Chronik:** Wettbewerbsfilter, KPIs, Top-Scorer, Tore, Vorlagen, Zweikämpfe (mit dynamischer Mindestschwelle), Fairplay/Karten, Team-Statistiken sowie archivierte Meister, Pokalsieger und Auf-/Absteiger – inkl. **Player-Cartoon-Grafiken** (`strCartoon` aus TheSportsDB, **3.155 / 8.418 Spieler = 37,48 %**, schlanke CDN-URL-Map mit automatischem Offline-Initialen-Fallback) in der Mannschaftsübersicht (`26×26 px`) und den Spieler-Ranglisten (`40×40 px`).
 * **Saisonwechsel, Relegation & Aufstiegs-Playoffs:** Nach allen regulären Spieltagen starten für aktive 1./2.-Liga-Paare automatisch 2 Postseason-Runden – voll spielbar im Live-Ticker (inkl. Startaufstellung) oder per Simulation: **Bundesliga-Relegation** (16. Bundesliga vs. 3. 2. Bundesliga als Hin- & Rückspiel ohne Auswärtstorregel, bei Gesamt-Remis Elfmeterschießen im Rückspiel) sowie **Aufstiegs-Playoffs** der Plätze 3–6 in **Championship**, **LaLiga 2** und **Serie B** (Halbfinale `3. vs. 6.` / `4. vs. 5.` → Finale um den 3. Aufstiegsplatz). Einzel-Ligen ohne 2. Liga wechseln sauber ohne Postseason. Beim Saisonwechsel folgen Prämien, Spieler-Alterung (+1 Jahr), Stärke-Entwicklung, Karriereenden & Nachwuchs (4–5-Jahres-Verträge), automatische Vertragsverlängerungen (+2–4 Jahre) und vereinzelte ablösefreie Vertragsenden (bei garantiertem Mindestkader ≥ 18 Spieler / 2 TW), Berger-Spielpläne für alle 14 Ligen und dynamische CL- & Europa-League-Qualifikation.
 * **Persistenz & Datenbank-Editor:** Automatisches Speichern (Auto-Save), benannte Spielstand-Slots und portabler `.json`-Export/-Import (Tauri-Dateisystem bzw. Browser-IndexedDB) sowie ein dauerhafter **Datenbank-Editor** (Vorname optional bei Künstlername, Nachname/Künstlername, positionsabhängige Detailwerte 1–99 inkl. „Werte aus Stärke vorschlagen“, Validierung, Reset) für alle 288 Klubs.
+* **Historische Turniere (WM & EM ab 1998, eigenständiger Modus):** Komplett vom Liga-Spielstand isolierter Spielmodus für **15 historische Welt- und Europameisterschaften** mit Originalteams, Originalgruppen und Original-Gruppenspielplänen auf Basis von **OpenFootball** (`github.com/openfootball/world-cup` & `github.com/openfootball/euro`): **8 Weltmeisterschaften** (`1998`, `2002`, `2006`, `2010`, `2014`, `2018`, `2022` im 32-Team-Format sowie `2026` im 48-Team-Format mit Sechzehntelfinale) und **7 Europameisterschaften** (`2000`, `2004`, `2008`, `2012` im 16-Team-Format sowie `2016`, `2020`, `2024` im 24-Team-Format inkl. Wertung der 4 besten Gruppendritten). Jedes Spiel kann manuell eingetragen (inkl. Elfmeterschießen bei K.o.-Remis) oder einzeln bzw. rundenweise simuliert werden; eigener Auto-Save (`tournament-autosave.json` bzw. IndexedDB `tournament_autosave`).
 * **Design-System:** NVIDIA Dark-First UI (`#000000`/`#1a1a1a`, Akzent `#76b900`, touch-first ≥ 44 px), dokumentiert in [DESIGN.md](DESIGN.md).
 
 > Ausführliche Entwickler-Dokumentation (Setup, Repo-Struktur, Workflows, Datenmodell, API-Referenz, Persistenz, Hinweise für KI-Agenten, Roadmap): **[DEVELOPMENT.md](DEVELOPMENT.md)** · UI-Designsystem: **[DESIGN.md](DESIGN.md)**.
@@ -29,11 +30,12 @@ crates/sim-core     reine Rust-Lib (serde + serde_json, kein Tauri/FS/Threads) �
   src/editor.rs     Datenbank-Editor & Custom-DB-Overlay (Validierung, Live-Sync)
   src/save.rs       versioniertes SaveFile-Format (schema_version: 1, v1-Rückwärtskompatibilität)
   src/state.rs      GameState, Live-Ticker, Spieltag-Abschluss, Sperren-/Verletzungsabbau
-  src/api.rs        dispatch / dispatch_with_db (einzige Schnittstelle nach außen)
+  src/tournaments.rs Eigenständige Turnier-Engine (Historische WM & EM ab 1998, OpenFootball, isoliert von GameState)
+  src/api.rs        dispatch / dispatch_with_db / dispatch_tournament (einzige Schnittstelle nach außen)
 crates/sim-wasm     wasm-bindgen-Hülle: call(cmd, args_json) -> json (Browser/PWA)
-src-tauri           Tauri 2: sim_call + atomare Save-/Custom-DB-Persistenz (<app_data_dir>/{saves,custom-db})
+src-tauri           Tauri 2: sim_call + atomare Save-/Custom-DB-/Turnier-Persistenz (<app_data_dir>/{saves,custom-db})
 frontend            Svelte 5 + Vite 7 + TypeScript + Tailwind 4 / Skeleton 5
-  src/screens/      Setup, Dashboard, Matchday, Transfers, Stats
+  src/screens/      Setup, Dashboard, Matchday, Transfers, Stats, HistoricalTournaments
   src/lib/          Modals (Squad, Lineup, MatchReport, Save, SeasonEnd, Editor), storage.ts (Tauri/IndexedDB), api/
 ```
 
@@ -44,7 +46,7 @@ Das Frontend spricht ausschließlich `api.*` (`frontend/src/lib/api`). Welcher T
 Voraussetzungen: Rust (stable), Node ≥ 20; für Tauri unter Windows WebView2 + MSVC Build Tools.
 
 ```powershell
-cargo test --workspace                 # alle 71 Workspace-Tests (68 in sim-core, 3 in src-tauri)
+cargo test --workspace                 # alle 79 Workspace-Tests (75 in sim-core, 4 in src-tauri)
 npm run setup                          # Frontend-Abhängigkeiten (npm --prefix frontend install)
 npm --prefix frontend run check        # Svelte-/TypeScript-Prüfung (0 Fehler)
 

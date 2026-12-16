@@ -52,4 +52,23 @@ export const api = {
   editorResetAll: () => call<{ ok: boolean }>("editor_reset_all"),
   exportCustomDb: () => call<string>("export_custom_db"),
   importCustomDb: (json: string) => call<{ ok: boolean; modified_clubs: number }>("import_custom_db", { json }),
+  tournamentList: () => call<T.TournamentCatalogEntry[]>("tournament_list"),
+  tournamentStart: (id: string, seed?: number) => call<T.TournamentView>("tournament_start", { id, seed }),
+  tournamentState: () => call<T.TournamentView | null>("tournament_state"),
+  tournamentSetResult: (
+    match_id: number,
+    home_goals: number,
+    away_goals: number,
+    penalty_winner?: string | null,
+  ) =>
+    call<T.TournamentView>("tournament_set_result", {
+      match_id,
+      home_goals,
+      away_goals,
+      penalty_winner: penalty_winner ?? undefined,
+    }),
+  tournamentSimulateMatch: (match_id: number) => call<T.TournamentView>("tournament_simulate_match", { match_id }),
+  tournamentSimulateRound: (round?: number) => call<T.TournamentView>("tournament_simulate_round", { round }),
+  tournamentExportJson: () => call<string>("tournament_export_json"),
+  tournamentImportJson: (json: string) => call<T.TournamentView>("tournament_import_json", { json }),
 };

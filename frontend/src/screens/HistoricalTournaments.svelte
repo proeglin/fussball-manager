@@ -1,0 +1,821 @@
+<script lang="ts">
+  import {
+    api,
+    type DecisionType,
+    type TournamentCatalogEntry,
+    type TournamentKind,
+    type TournamentMatch,
+    type TournamentView,
+  } from "../lib/api";
+  import { tournamentStorage } from "../lib/storage";
+
+  let {
+    onback,
+  }: {
+    onback: () => void;
+  } = $props();
+
+  type FilterKind = "all" | TournamentKind;
+  type ActiveTab = "groups" | "schedule" | "knockout";
+
+  let catalog = $state<TournamentCatalogEntry[]>([]);
+  let active = $state<TournamentView | null>(null);
+  let viewMode = $state<"select" | "active">("select");
+  let filter = $state<FilterKind>("all");
+  let tab = $state<ActiveTab>("groups");
+  let selectedRound = $state<number>(1);
+  let loading = $state(true);
+  let busy = $state(false);
+  let error = $state("");
+
+  // Manuelle Ergebniseingabe je Spiel-ID: { home, away, penWinner }
+  let drafts = $state<Record<number, { home: string; away: string; penWinner: string }>>({});
+
+  async function init() {
+    loading = true;
+    error = "";
+    try {
+      const list = await api.tournamentList();
+      catalog = list;
+      let existing = await api.tournamentState();
+      if (!existing) {
+        existing = await tournamentStorage.loadIntoCore().catch(() => null);
+      }
+      active = existing;
+      if (existing) {
+        selectedRound = existing.current_round;
+      }
+    } catch (e) {
+      error = String(e);
+    } finally {
+      loading = false;
+    }
+  }
+
+  init();
+
+  const filteredCatalog = $derived(
+    filter === "all" ? catalog : catalog.filter((t) => t.kind === filter),
+  );
+
+  const selectedRoundMatches = $derived.by(() => {
+    if (!active) return [];
+    return active.matches.filter((m) => m.round_order === selectedRound);
+  });
+
+  const knockoutRounds = $derived.by(() => {
+    if (!active) return [];
+    return active.rounds.filter((r) => r.stage !== "group");
+  });
+
+  const finalMatch = $derived.by(() => {
+    if (!active) return null;
+    return active.matches.find((m) => m.stage === "final") ?? null;
+  });
+
+  function ensureDraft(m: TournamentMatch) {
+    if (!drafts[m.id]) {
+      drafts[m.id] = {
+        home: m.home_goals != null ? String(m.home_goals) : "",
+        away: m.away_goals != null ? String(m.away_goals) : "",
+        penWinner: m.winner_code ?? m.home_code,
+      };
+    }
+    return drafts[m.id];
+  }
+
+  function syncDrafts(view: TournamentView) {
+    const next: Record<number, { home: string; away: string; penWinner: string }> = {};
+    for (const m of view.matches) {
+      next[m.id] = {
+        home: m.home_goals != null ? String(m.home_goals) : "",
+        away: m.away_goals != null ? String(m.away_goals) : "",
+        penWinner: m.winner_code ?? m.home_code,
+      };
+    }
+    drafts = next;
+  }
+
+  async function persistAfterChange(view: TournamentView) {
+    active = view;
+    syncDrafts(view);
+    // Wenn sich die aktuelle Runde weitergeschaltet hat, folgen wir ihr automatisch
+    if (!view.finished && selectedRound < view.current_round) {
+      selectedRound = view.current_round;
+      if (view.group_stage_complete && tab === "groups") {
+        tab = "knockout";
+      }
+    }
+    try {
+      await tournamentStorage.persistFromCore();
+    } catch {
+      // Auto-Save im Browser kann z. B. im privaten Modus ohne IndexedDB fehlschlagen
+    }
+  }
+
+  async function startTournament(id: string) {
+    busy = true;
+    error = "";
+    try {
+      const seed = Math.floor(Math.random() * 1e9) + 1;
+      const view = await api.tournamentStart(id, seed);
+      selectedRound = 1;
+      tab = "groups";
+      viewMode = "active";
+      await persistAfterChange(view);
+    } catch (e) {
+      error = String(e);
+    } finally {
+      busy = false;
+    }
+  }
+
+  function openActiveTournament() {
+    if (!active) return;
+    syncDrafts(active);
+    selectedRound = active.current_round;
+    tab = active.group_stage_complete ? "knockout" : "groups";
+    viewMode = "active";
+  }
+
+  async function simulateSingleMatch(matchId: number) {
+    busy = true;
+    error = "";
+    try {
+      const view = await api.tournamentSimulateMatch(matchId);
+      await persistAfterChange(view);
+    } catch (e) {
+      error = String(e);
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function simulateSelectedRound(round?: number) {
+    busy = true;
+    error = "";
+    try {
+      const view = await api.tournamentSimulateRound(round);
+      await persistAfterChange(view);
+    } catch (e) {
+      error = String(e);
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function saveManualResult(m: TournamentMatch) {
+    const d = ensureDraft(m);
+    const hg = Number.parseInt(d.home, 10);
+    const ag = Number.parseInt(d.away, 10);
+    if (Number.isNaN(hg) || Number.isNaN(ag) || hg < 0 || ag < 0 || hg > 20 || ag > 20) {
+      error = "Bitte gültige Torzahlen zwischen 0 und 20 eingeben.";
+      return;
+    }
+    const needsPenalty = m.knockout && hg === ag;
+    busy = true;
+    error = "";
+    try {
+      const view = await api.tournamentSetResult(
+        m.id,
+        hg,
+        ag,
+        needsPenalty ? d.penWinner || m.home_code : null,
+      );
+      await persistAfterChange(view);
+    } catch (e) {
+      error = String(e);
+    } finally {
+      busy = false;
+    }
+  }
+
+  function decisionBadge(d?: DecisionType | null, m?: TournamentMatch): string {
+    if (!d || d === "regular") return "";
+    if (d === "extra_time") return "n. V.";
+    if (d === "penalties") {
+      if (m?.penalty_home != null && m?.penalty_away != null) {
+        return `n. E. (${m.penalty_home}:${m.penalty_away})`;
+      }
+      return "n. E.";
+    }
+    return "";
+  }
+
+  function canEditMatch(m: TournamentMatch): boolean {
+    if (!active) return false;
+    if (!m.knockout) return !active.group_stage_complete;
+    return m.round_order >= active.current_round;
+  }
+
+  function matchesForRound(roundOrder: number): TournamentMatch[] {
+    if (!active) return [];
+    return active.matches.filter((m) => m.round_order === roundOrder);
+  }
+</script>
+
+<section class="space-y-6 pb-16">
+  <!-- Modus-Kopfzeile -->
+  <div class="nv-panel relative flex flex-wrap items-center justify-between gap-4 p-5 md:p-6">
+    <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
+    <div class="space-y-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
+          Eigenständiger Modus
+        </span>
+        <span class="nv-badge border border-white/15 bg-[#121212] text-nv-ash">
+          OpenFootball Originaldaten (ab 1998)
+        </span>
+      </div>
+      <h2 class="text-2xl font-bold tracking-tight text-nv-on-dark md:text-3xl">
+        {#if viewMode === "active" && active}
+          {active.name} · {active.host}
+        {:else}
+          Historische Turniere – WM &amp; EM
+        {/if}
+      </h2>
+      <p class="max-w-2xl text-sm text-nv-on-dark-mute">
+        {#if viewMode === "active" && active}
+          {active.format_label} · Aktuelle Phase:
+          <strong class="text-nv-on-dark">{active.current_round_label}</strong>
+        {:else}
+          Originalteams und Originalgruppen aller Welt- und Europameisterschaften ab 1998. Vollständig
+          getrennt von deiner Saison-Simulation.
+        {/if}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      {#if viewMode === "active"}
+        <button
+          type="button"
+          class="nv-btn-neutral px-4 text-sm"
+          onclick={() => (viewMode = "select")}>
+          Turnier wählen
+        </button>
+      {:else if active}
+        <button
+          type="button"
+          class="nv-btn-primary px-4 text-sm"
+          onclick={openActiveTournament}>
+          Laufendes Turnier fortsetzen ({active.name})
+        </button>
+      {/if}
+      <button type="button" class="nv-btn-outline px-4 text-sm" onclick={onback}>
+        ← Zurück zur Saison-Simulation
+      </button>
+    </div>
+  </div>
+
+  {#if error}
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-nv-error bg-nv-error/15 px-4 py-3 text-sm font-bold text-nv-on-dark">
+      <span>{error}</span>
+      <button type="button" class="nv-btn-neutral min-h-9 px-3 py-1 text-xs" onclick={() => (error = "")}>
+        Schließen
+      </button>
+    </div>
+  {/if}
+
+  {#if loading}
+    <p class="text-nv-ash">Lade historische Turniere …</p>
+  {:else if viewMode === "select"}
+    <!-- Filter-Chips -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Turnier-Filter">
+        {#each [
+          ["all", `Alle (${catalog.length})`],
+          ["world_cup", `Weltmeisterschaften (${catalog.filter((c) => c.kind === "world_cup").length})`],
+          ["euro", `Europameisterschaften (${catalog.filter((c) => c.kind === "euro").length})`],
+        ] as [key, label]}
+          {@const selected = filter === key}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {selected
+              ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+              : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+            onclick={() => (filter = key as FilterKind)}>
+            {label}
+          </button>
+        {/each}
+      </div>
+      <span class="text-xs text-nv-ash">
+        Klicke auf ein Turnier, um mit Originalgruppen neu zu starten.
+      </span>
+    </div>
+
+    <!-- Turnier-Karten -->
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {#each filteredCatalog as item (item.id)}
+        {@const isRunning = active?.id === item.id}
+        <article
+          class="nv-panel relative flex flex-col justify-between gap-4 p-4 transition-colors {isRunning
+            ? 'border-nv-primary'
+            : 'hover:border-nv-hairline-strong'}">
+          {#if isRunning}
+            <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
+          {/if}
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="nv-badge border uppercase tracking-wider {item.kind === 'world_cup'
+                  ? 'border-nv-primary/50 bg-nv-primary/15 text-nv-primary'
+                  : 'border-white/20 bg-[#121212] text-nv-on-dark'}">
+                {item.kind === "world_cup" ? "WM" : "EM"}
+              </span>
+              <div class="flex items-center gap-2">
+                {#if isRunning}
+                  <span class="nv-badge border border-nv-primary bg-nv-primary text-nv-on-primary">
+                    {active?.finished ? "Abgeschlossen" : "Läuft gerade"}
+                  </span>
+                {/if}
+                <span class="nv-num text-lg font-bold text-nv-on-dark">{item.year}</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-bold text-nv-on-dark">{item.name}</h3>
+              <p class="text-sm text-nv-on-dark-mute">Gastgeber: {item.host}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1 text-xs text-nv-ash nv-num">
+              <span class="rounded-[2px] border border-white/10 bg-[#121212] px-2 py-1">
+                {item.team_count} Teams
+              </span>
+              <span class="rounded-[2px] border border-white/10 bg-[#121212] px-2 py-1">
+                {item.group_count} Gruppen
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            {#if isRunning}
+              <button
+                type="button"
+                class="nv-btn-primary flex-1 px-3 text-sm"
+                onclick={openActiveTournament}>
+                Fortsetzen
+              </button>
+              <button
+                type="button"
+                class="nv-btn-neutral px-3 text-sm"
+                disabled={busy}
+                onclick={() => startTournament(item.id)}>
+                Neu starten
+              </button>
+            {:else}
+              <button
+                type="button"
+                class="nv-btn-primary w-full px-3 text-sm"
+                disabled={busy}
+                onclick={() => startTournament(item.id)}>
+                Turnier starten
+              </button>
+            {/if}
+          </div>
+        </article>
+      {/each}
+    </div>
+
+    <p class="text-xs text-nv-ash">
+      Datenquelle: OpenFootball (<code class="text-nv-on-dark-mute">openfootball/world-cup</code> &amp;
+      <code class="text-nv-on-dark-mute">openfootball/euro</code>). Auto-Save erfolgt getrennt von der
+      Saison-Simulation.
+    </p>
+  {:else if active}
+    <!-- Sieger-Banner bei abgeschlossenem Turnier -->
+    {#if active.finished && active.champion}
+      <div class="relative rounded-[2px] border-2 border-nv-primary bg-[#121a08] p-5 md:p-6">
+        <span class="absolute top-0 left-0 size-4 bg-nv-primary" aria-hidden="true"></span>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="nv-badge border border-nv-primary bg-nv-primary text-nv-on-primary">
+              Turniersieger · {active.name}
+            </span>
+            <h3 class="text-3xl font-bold tracking-tight text-nv-on-dark">
+              {active.champion.name}
+              <span class="ml-2 text-lg font-bold text-nv-primary">({active.champion.code})</span>
+            </h3>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-nv-on-dark-mute nv-num">
+              {#if finalMatch}
+                <span>
+                  Finale: <strong class="text-nv-on-dark">{finalMatch.home_name} {finalMatch.home_goals}:{finalMatch.away_goals} {finalMatch.away_name}</strong>
+                  {#if decisionBadge(finalMatch.decision, finalMatch)}
+                    <span class="ml-1 text-nv-primary">{decisionBadge(finalMatch.decision, finalMatch)}</span>
+                  {/if}
+                </span>
+              {/if}
+              {#if active.runner_up}
+                <span>Finalist: <strong class="text-nv-on-dark">{active.runner_up.name}</strong></span>
+              {/if}
+              {#if active.third_place}
+                <span>Platz 3: <strong class="text-nv-on-dark">{active.third_place.name}</strong></span>
+              {/if}
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              class="nv-btn-primary px-5 text-sm"
+              onclick={() => (viewMode = "select")}>
+              Neues Turnier wählen
+            </button>
+            <button
+              type="button"
+              class="nv-btn-neutral px-4 text-sm"
+              disabled={busy}
+              onclick={() => startTournament(active!.id)}>
+              {active.name} neu starten
+            </button>
+          </div>
+        </div>
+      </div>
+    {/if}
+
+    <!-- Aktionsleiste & Ansichtsumschalter -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3">
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Turnieransicht">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "groups"}
+          class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'groups'
+            ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+            : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+          onclick={() => (tab = "groups")}>
+          Gruppen &amp; Tabellen ({active.groups.length})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "schedule"}
+          class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'schedule'
+            ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+            : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+          onclick={() => (tab = "schedule")}>
+          Spielplan &amp; Ergebnisse
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "knockout"}
+          class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'knockout'
+            ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+            : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+          onclick={() => (tab = "knockout")}>
+          K.o.-Runde {active.group_stage_complete ? `(${knockoutRounds.length})` : "(nach Gruppen)"}
+        </button>
+      </div>
+
+      {#if !active.finished}
+        <button
+          type="button"
+          class="nv-btn-primary px-4 text-sm"
+          disabled={busy}
+          onclick={() => simulateSelectedRound(active!.current_round)}>
+          {active.current_round_label} simulieren
+        </button>
+      {/if}
+    </div>
+
+    {#if tab === "groups"}
+      <!-- Gruppen-Grid -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {#each active.groups as g (g.group)}
+          <div class="nv-panel overflow-hidden">
+            <div class="flex items-center justify-between border-b border-white/12 bg-[#121212] px-3 py-2">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-nv-on-dark">
+                Gruppe {g.group}
+              </h3>
+              <span class="text-[11px] font-bold text-nv-primary">
+                Top 2 {active.best_thirds.length > 0 ? "+ beste 3." : "weiter"}
+              </span>
+            </div>
+            <table class="w-full text-left text-xs nv-num">
+              <thead>
+                <tr class="border-b border-white/10 text-[11px] uppercase text-nv-ash">
+                  <th class="px-2 py-1.5">#</th>
+                  <th class="px-1.5 py-1.5">Team</th>
+                  <th class="px-1.5 py-1.5 text-right">Sp</th>
+                  <th class="px-1.5 py-1.5 text-right">Tore</th>
+                  <th class="px-1.5 py-1.5 text-right">Diff</th>
+                  <th class="px-2 py-1.5 text-right">Pkt</th>
+                </tr>
+              </thead>
+              <tbody>
+                {#each g.rows as row (row.code)}
+                  <tr
+                    class="border-b border-white/8 last:border-b-0 {row.qualified
+                      ? 'bg-nv-primary/10'
+                      : ''}">
+                    <td
+                      class="px-2 py-1.5 font-bold {row.qualified
+                        ? 'border-l-2 border-nv-primary text-nv-primary'
+                        : 'text-nv-ash'}">
+                      {row.rank}
+                    </td>
+                    <td class="px-1.5 py-1.5">
+                      <div class="flex items-center gap-1.5">
+                        <span class="font-bold text-nv-on-dark">{row.name}</span>
+                        <span class="text-[10px] text-nv-ash">{row.code}</span>
+                      </div>
+                    </td>
+                    <td class="px-1.5 py-1.5 text-right text-nv-on-dark-mute">{row.played}</td>
+                    <td class="px-1.5 py-1.5 text-right text-nv-on-dark-mute">
+                      {row.goals_for}:{row.goals_against}
+                    </td>
+                    <td class="px-1.5 py-1.5 text-right text-nv-on-dark-mute">
+                      {row.goal_diff > 0 ? `+${row.goal_diff}` : row.goal_diff}
+                    </td>
+                    <td class="px-2 py-1.5 text-right font-bold text-nv-on-dark">{row.points}</td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        {/each}
+      </div>
+
+      {#if active.best_thirds.length > 0}
+        <div class="nv-panel overflow-hidden">
+          <div class="flex items-center justify-between border-b border-white/12 bg-[#121212] px-4 py-2.5">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-nv-on-dark">
+              Wertung der Gruppendritten
+            </h3>
+            <span class="text-xs font-bold text-nv-primary">
+              Top {active.format === "euro24" ? 4 : 8} qualifizieren sich
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs nv-num">
+              <thead>
+                <tr class="border-b border-white/10 text-[11px] uppercase text-nv-ash">
+                  <th class="px-3 py-2">#</th>
+                  <th class="px-2 py-2">Gr.</th>
+                  <th class="px-2 py-2">Team</th>
+                  <th class="px-2 py-2 text-right">Sp</th>
+                  <th class="px-2 py-2 text-right">S</th>
+                  <th class="px-2 py-2 text-right">U</th>
+                  <th class="px-2 py-2 text-right">N</th>
+                  <th class="px-2 py-2 text-right">Tore</th>
+                  <th class="px-2 py-2 text-right">Diff</th>
+                  <th class="px-3 py-2 text-right">Pkt</th>
+                </tr>
+              </thead>
+              <tbody>
+                {#each active.best_thirds as row (row.code)}
+                  <tr class="border-b border-white/8 last:border-b-0 {row.qualified ? 'bg-nv-primary/10' : ''}">
+                    <td class="px-3 py-1.5 font-bold {row.qualified ? 'border-l-2 border-nv-primary text-nv-primary' : 'text-nv-ash'}">
+                      {row.rank}
+                    </td>
+                    <td class="px-2 py-1.5 font-bold text-nv-ash">{row.group}</td>
+                    <td class="px-2 py-1.5 font-bold text-nv-on-dark">{row.name} <span class="text-[10px] font-normal text-nv-ash">{row.code}</span></td>
+                    <td class="px-2 py-1.5 text-right">{row.played}</td>
+                    <td class="px-2 py-1.5 text-right">{row.won}</td>
+                    <td class="px-2 py-1.5 text-right">{row.drawn}</td>
+                    <td class="px-2 py-1.5 text-right">{row.lost}</td>
+                    <td class="px-2 py-1.5 text-right">{row.goals_for}:{row.goals_against}</td>
+                    <td class="px-2 py-1.5 text-right">{row.goal_diff > 0 ? `+${row.goal_diff}` : row.goal_diff}</td>
+                    <td class="px-3 py-1.5 text-right font-bold text-nv-on-dark">{row.points}</td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {/if}
+    {:else if tab === "schedule"}
+      <!-- Runden-Auswahl -->
+      <div class="flex flex-wrap items-center gap-2">
+        {#each active.rounds as r (r.round_order)}
+          {@const isSelected = selectedRound === r.round_order}
+          <button
+            type="button"
+            class="touch rounded-[2px] border px-3 text-xs font-bold transition-colors nv-num {isSelected
+              ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+              : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+            onclick={() => (selectedRound = r.round_order)}>
+            {r.label}
+            <span class="ml-1.5 opacity-80">({r.played_matches}/{r.total_matches})</span>
+          </button>
+        {/each}
+      </div>
+
+      <!-- Spiele der gewählten Runde -->
+      <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        {#each selectedRoundMatches as m (m.id)}
+          {@const draft = drafts[m.id] ?? { home: m.home_goals != null ? String(m.home_goals) : "", away: m.away_goals != null ? String(m.away_goals) : "", penWinner: m.winner_code ?? m.home_code }}
+          {@const editable = canEditMatch(m)}
+          {@const draftDraw = m.knockout && draft.home !== "" && draft.away !== "" && Number.parseInt(draft.home, 10) === Number.parseInt(draft.away, 10)}
+          <div class="nv-panel flex flex-col gap-3 p-4">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="nv-badge border border-white/15 bg-[#121212] text-nv-ash">
+                {#if m.group}
+                  Gruppe {m.group}
+                {:else}
+                  {m.bracket_slot ?? m.round_label}
+                {/if}
+              </span>
+              {#if m.played}
+                <span class="nv-badge border border-nv-primary/40 bg-nv-primary/15 text-nv-primary">
+                  Beendet {decisionBadge(m.decision, m)}
+                </span>
+              {:else}
+                <span class="text-nv-ash">Offen</span>
+              {/if}
+            </div>
+
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+              <div class="text-right">
+                <div class="text-sm font-bold {m.winner_code === m.home_code ? 'text-nv-primary' : 'text-nv-on-dark'}">
+                  {m.home_name}
+                </div>
+                <div class="text-[11px] text-nv-ash">{m.home_code}</div>
+              </div>
+
+              <div class="nv-num min-w-20 rounded-[2px] border border-white/15 bg-[#101010] px-3 py-1.5 text-center text-lg font-bold text-nv-on-dark">
+                {#if m.played}
+                  {m.home_goals} : {m.away_goals}
+                {:else}
+                  – : –
+                {/if}
+              </div>
+
+              <div class="text-left">
+                <div class="text-sm font-bold {m.winner_code === m.away_code ? 'text-nv-primary' : 'text-nv-on-dark'}">
+                  {m.away_name}
+                </div>
+                <div class="text-[11px] text-nv-ash">{m.away_code}</div>
+              </div>
+            </div>
+
+            {#if m.stats}
+              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-[11px] text-nv-ash nv-num">
+                <span>Chancen: {m.stats.home_chances}:{m.stats.away_chances}</span>
+                <span>Zweikämpfe: {m.stats.home_duels_pct}% : {m.stats.away_duels_pct}%</span>
+                <span>Gelb: {m.stats.home_yellow}:{m.stats.away_yellow}{#if m.stats.home_red + m.stats.away_red > 0} · Rot: {m.stats.home_red}:{m.stats.away_red}{/if}</span>
+              </div>
+            {/if}
+
+            {#if editable}
+              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <input
+                    type="number"
+                    min="0"
+                    max="20"
+                    aria-label="Tore {m.home_name}"
+                    placeholder="0"
+                    class="touch nv-num w-14 rounded-[2px] border border-white/20 bg-[#0d0d0d] px-2 text-center text-sm font-bold text-nv-on-dark"
+                    value={draft.home}
+                    oninput={(e) => {
+                      const cur = ensureDraft(m);
+                      cur.home = (e.currentTarget as HTMLInputElement).value;
+                    }}
+                  />
+                  <span class="font-bold text-nv-ash">:</span>
+                  <input
+                    type="number"
+                    min="0"
+                    max="20"
+                    aria-label="Tore {m.away_name}"
+                    placeholder="0"
+                    class="touch nv-num w-14 rounded-[2px] border border-white/20 bg-[#0d0d0d] px-2 text-center text-sm font-bold text-nv-on-dark"
+                    value={draft.away}
+                    oninput={(e) => {
+                      const cur = ensureDraft(m);
+                      cur.away = (e.currentTarget as HTMLInputElement).value;
+                    }}
+                  />
+                  {#if draftDraw}
+                    <select
+                      aria-label="Sieger Elfmeterschießen"
+                      class="touch rounded-[2px] border border-nv-primary bg-[#0d0d0d] px-2 text-xs font-bold text-nv-on-dark"
+                      value={draft.penWinner}
+                      onchange={(e) => {
+                        const cur = ensureDraft(m);
+                        cur.penWinner = (e.currentTarget as HTMLSelectElement).value;
+                      }}>
+                      <option value={m.home_code}>n. E. {m.home_code}</option>
+                      <option value={m.away_code}>n. E. {m.away_code}</option>
+                    </select>
+                  {/if}
+                  <button
+                    type="button"
+                    class="nv-btn-neutral px-3 text-xs"
+                    disabled={busy}
+                    onclick={() => saveManualResult(m)}>
+                    Eintragen
+                  </button>
+                </div>
+
+                {#if !m.played}
+                  <button
+                    type="button"
+                    class="nv-btn-outline px-3 text-xs"
+                    disabled={busy}
+                    onclick={() => simulateSingleMatch(m.id)}>
+                    Spiel simulieren
+                  </button>
+                {/if}
+              </div>
+            {/if}
+          </div>
+        {/each}
+      </div>
+    {:else}
+      <!-- K.o.-Runden-Ansicht -->
+      {#if !active.group_stage_complete}
+        <div class="nv-panel space-y-3 p-6 text-center">
+          <h3 class="text-lg font-bold text-nv-on-dark">K.o.-Runde noch nicht gestartet</h3>
+          <p class="mx-auto max-w-xl text-sm text-nv-on-dark-mute">
+            Sobald alle 3 Gruppenspieltage abgeschlossen sind, wird die K.o.-Runde automatisch nach den
+            originalen Qualifikationsregeln ({active.format_label}) erstellt.
+          </p>
+          <div class="pt-2">
+            <button
+              type="button"
+              class="nv-btn-primary px-5 text-sm"
+              disabled={busy}
+              onclick={() => simulateSelectedRound(active!.current_round)}>
+              {active.current_round_label} simulieren
+            </button>
+          </div>
+        </div>
+      {:else}
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-4">
+          {#each knockoutRounds as r (r.round_order)}
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-nv-primary/50 pb-2">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-nv-on-dark">{r.label}</h3>
+                <span class="nv-badge nv-num border border-white/15 bg-[#121212] text-nv-ash">
+                  {r.played_matches}/{r.total_matches}
+                </span>
+              </div>
+
+              {#each matchesForRound(r.round_order) as m (m.id)}
+                {@const isFinal = m.stage === "final"}
+                <div
+                  class="nv-panel space-y-2 p-3 {isFinal
+                    ? 'border-nv-primary bg-[#121a08]'
+                    : ''}">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-bold uppercase tracking-wider text-nv-ash">
+                      {m.bracket_slot ?? r.label}
+                    </span>
+                    {#if m.played && decisionBadge(m.decision, m)}
+                      <span class="font-bold text-nv-primary">{decisionBadge(m.decision, m)}</span>
+                    {/if}
+                  </div>
+
+                  <div class="space-y-1 text-sm nv-num">
+                    <div
+                      class="flex items-center justify-between rounded-[2px] px-2 py-1 {m.winner_code === m.home_code
+                        ? 'bg-nv-primary/15 font-bold text-nv-on-dark'
+                        : 'bg-[#101010] text-nv-on-dark-mute'}">
+                      <span class="truncate">{m.home_name}</span>
+                      <span class="ml-2 font-bold text-nv-on-dark">
+                        {m.played ? m.home_goals : "–"}
+                      </span>
+                    </div>
+                    <div
+                      class="flex items-center justify-between rounded-[2px] px-2 py-1 {m.winner_code === m.away_code
+                        ? 'bg-nv-primary/15 font-bold text-nv-on-dark'
+                        : 'bg-[#101010] text-nv-on-dark-mute'}">
+                      <span class="truncate">{m.away_name}</span>
+                      <span class="ml-2 font-bold text-nv-on-dark">
+                        {m.played ? m.away_goals : "–"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {#if !m.played}
+                    <div class="flex gap-1.5 pt-1">
+                      <button
+                        type="button"
+                        class="nv-btn-primary flex-1 px-2 text-xs"
+                        disabled={busy}
+                        onclick={() => simulateSingleMatch(m.id)}>
+                        Simulieren
+                      </button>
+                      <button
+                        type="button"
+                        class="nv-btn-neutral px-2.5 text-xs"
+                        onclick={() => {
+                          selectedRound = m.round_order;
+                          tab = "schedule";
+                        }}>
+                        Eintragen
+                      </button>
+                    </div>
+                  {/if}
+                </div>
+              {/each}
+            </div>
+          {/each}
+        </div>
+      {/if}
+    {/if}
+  {/if}
+</section>

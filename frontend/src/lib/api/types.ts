@@ -512,3 +512,122 @@ export interface NewPlayerInput {
   contract_until?: number | null;
   attributes?: PlayerAttributes | Record<string, unknown> | null;
 }
+
+// ─── Historische Turniere (eigenständiger Spielmodus, OpenFootball) ────────────
+
+export type TournamentKind = "world_cup" | "euro";
+export type TournamentFormat = "euro16" | "euro24" | "wc32" | "wc48";
+export type StageKind =
+  | "group"
+  | "round_of32"
+  | "round_of16"
+  | "quarter_final"
+  | "semi_final"
+  | "third_place"
+  | "final";
+export type DecisionType = "regular" | "extra_time" | "penalties";
+
+export interface TournamentCatalogEntry {
+  id: string;
+  kind: TournamentKind;
+  year: number;
+  name: string;
+  host: string;
+  format: TournamentFormat;
+  format_label: string;
+  team_count: number;
+  group_count: number;
+  source: string;
+}
+
+export interface TournamentMatchStats {
+  home_chances: number;
+  away_chances: number;
+  home_duels_pct: number;
+  away_duels_pct: number;
+  home_yellow: number;
+  away_yellow: number;
+  home_red: number;
+  away_red: number;
+}
+
+export interface TournamentMatch {
+  id: number;
+  stage: StageKind;
+  round_order: number;
+  round_label: string;
+  group?: string | null;
+  bracket_slot?: string | null;
+  knockout: boolean;
+  home_code: string;
+  home_name: string;
+  away_code: string;
+  away_name: string;
+  played: boolean;
+  home_goals?: number | null;
+  away_goals?: number | null;
+  decision?: DecisionType | null;
+  penalty_home?: number | null;
+  penalty_away?: number | null;
+  winner_code?: string | null;
+  stats?: TournamentMatchStats | null;
+}
+
+export interface GroupTableRow {
+  rank: number;
+  code: string;
+  name: string;
+  strength: number;
+  group: string;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goals_for: number;
+  goals_against: number;
+  goal_diff: number;
+  points: number;
+  qualified: boolean;
+  qualification_note?: string | null;
+}
+
+export interface GroupTableView {
+  group: string;
+  rows: GroupTableRow[];
+}
+
+export interface RoundSummary {
+  round_order: number;
+  label: string;
+  stage: StageKind;
+  total_matches: number;
+  played_matches: number;
+  complete: boolean;
+}
+
+export interface TournamentTeamRef {
+  code: string;
+  name: string;
+}
+
+export interface TournamentView {
+  id: string;
+  kind: TournamentKind;
+  year: number;
+  name: string;
+  host: string;
+  format: TournamentFormat;
+  format_label: string;
+  source: string;
+  current_round: number;
+  current_round_label: string;
+  group_stage_complete: boolean;
+  finished: boolean;
+  champion?: TournamentTeamRef | null;
+  runner_up?: TournamentTeamRef | null;
+  third_place?: TournamentTeamRef | null;
+  groups: GroupTableView[];
+  best_thirds: GroupTableRow[];
+  rounds: RoundSummary[];
+  matches: TournamentMatch[];
+}
