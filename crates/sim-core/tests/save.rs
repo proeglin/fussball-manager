@@ -181,7 +181,7 @@ fn save_roundtrip_preserves_full_state_tables_events_transfers_and_cups() {
 }
 
 #[test]
-fn full_13_competitions_save_json_size_check() {
+fn full_20_competitions_save_json_size_check() {
     let mut state = GameState::new_embedded(1);
     state.finish_matchday().unwrap();
     let json_md1 = to_save_json(
@@ -197,7 +197,7 @@ fn full_13_competitions_save_json_size_check() {
         json_md1.len() as f64 / (1024.0 * 1024.0)
     );
     let parsed = from_save_json(&json_md1).unwrap();
-    assert_eq!(parsed.meta.competitions_count, 13);
+    assert_eq!(parsed.meta.competitions_count, 20);
     assert_eq!(parsed.state.current_matchday, 2);
 
     // Halbe Saison (37 Schritte) und volle Saison (74 Schritte) messen
@@ -222,9 +222,9 @@ fn full_13_competitions_save_json_size_check() {
         json_full.len() as f64 / 1024.0,
         json_full.len() as f64 / (1024.0 * 1024.0)
     );
-    // Bleibt schlank unter 6 MB (iPad/PWA-Budget inkl. FC-27-Detailattributen für 4.958 Spieler)
+    // Bleibt schlank unter 12 MB (iPad/PWA-Budget inkl. FC-27-Detailattributen für 8.418 Spieler & 20 Wettbewerbe)
     assert!(
-        json_full.len() < 6 * 1024 * 1024,
+        json_full.len() < 12 * 1024 * 1024,
         "Vollsaison-Save zu groß: {} bytes",
         json_full.len()
     );

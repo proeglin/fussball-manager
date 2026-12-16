@@ -1,7 +1,7 @@
 //! Pokal-/Europapokal-Wettbewerbe (Runden statt Spieltage) und der gemeinsame Saison-Kalender.
 use crate::data::{
-    default_budget, derive_short, generate_squad, real_squad, ClubDef, Ids, LeagueDef,
-    SquadFileDef, SquadTemplate,
+    default_budget, derive_short, ensure_playable_squad, generate_squad, real_squad, ClubDef, Ids,
+    LeagueDef, SquadFileDef, SquadTemplate,
 };
 use crate::model::*;
 use crate::rng::Rng;
@@ -167,20 +167,7 @@ pub(crate) fn build_competitions<C: AsRef<str>>(
             let mut players =
                 real_squad(&cdef, squads.iter().find(|s| s.league_id == "extern"), ids)
                     .unwrap_or_else(|| generate_squad(&cdef, SquadTemplate::default(), ids, rng));
-            // Echte Kader haben teils Lücken auf der Torwartposition: auf 2 Torhüter auffüllen.
-            let gks = players
-                .iter()
-                .filter(|p| p.position == Position::TW)
-                .count();
-            if gks < 2 {
-                let tpl = SquadTemplate {
-                    gk: (2 - gks) as u8,
-                    df: 0,
-                    mf: 0,
-                    fw: 0,
-                };
-                players.extend(generate_squad(&cdef, tpl, ids, rng));
-            }
+            ensure_playable_squad(&cdef, &mut players, ids, rng);
             if let Some(db) = overrides {
                 crate::editor::apply_club_overrides(&e.name, &mut players, ids, db);
             }

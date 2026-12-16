@@ -302,6 +302,56 @@ pub(crate) fn generate_squad(
     players
 }
 
+/// Stellt sicher, dass ein realer Kader mindestens 2 Torhüter, jede Feldspieler-Linie
+/// (Verteidigung/Mittelfeld/Sturm) sowie mindestens 18 Spieler umfasst.
+/// Bestehende vollständige Kader bleiben unverändert (kein RNG-Verbrauch).
+pub(crate) fn ensure_playable_squad(
+    def: &ClubDef,
+    players: &mut Vec<Player>,
+    ids: &mut Ids,
+    rng: &mut Rng,
+) {
+    let gks = players
+        .iter()
+        .filter(|pl| pl.position == Position::TW)
+        .count();
+    if gks < 2 {
+        let tpl = SquadTemplate {
+            gk: (2 - gks) as u8,
+            df: 0,
+            mf: 0,
+            fw: 0,
+        };
+        players.extend(generate_squad(def, tpl, ids, rng));
+    }
+    let has_def = players
+        .iter()
+        .any(|p| p.position.line() == PositionGroup::Verteidigung);
+    let has_mid = players
+        .iter()
+        .any(|p| p.position.line() == PositionGroup::Mittelfeld);
+    let has_fwd = players
+        .iter()
+        .any(|p| p.position.line() == PositionGroup::Sturm);
+    if !has_def || !has_mid || !has_fwd {
+        let tpl = SquadTemplate {
+            gk: 0,
+            df: if has_def { 0 } else { 2 },
+            mf: if has_mid { 0 } else { 2 },
+            fw: if has_fwd { 0 } else { 2 },
+        };
+        players.extend(generate_squad(def, tpl, ids, rng));
+    }
+    if players.len() < 18 {
+        let missing = (18 - players.len()) as u8;
+        let df = missing / 3;
+        let mf = missing / 3;
+        let fw = missing - df - mf;
+        let tpl = SquadTemplate { gk: 0, df, mf, fw };
+        players.extend(generate_squad(def, tpl, ids, rng));
+    }
+}
+
 fn build_league(
     def: &LeagueDef,
     schedule: Option<&ScheduleDef>,
@@ -348,17 +398,7 @@ fn build_league(
                 .collect(),
             None => match real_squad(c, squads, ids) {
                 Some(mut p) => {
-                    // Echte Kader haben teils Lücken auf der Torwartposition: auf 2 Torhüter auffüllen.
-                    let gks = p.iter().filter(|pl| pl.position == Position::TW).count();
-                    if gks < 2 {
-                        let tpl = SquadTemplate {
-                            gk: (2 - gks) as u8,
-                            df: 0,
-                            mf: 0,
-                            fw: 0,
-                        };
-                        p.extend(generate_squad(c, tpl, ids, rng));
-                    }
+                    ensure_playable_squad(c, &mut p, ids, rng);
                     if let Some(db) = overrides {
                         crate::editor::apply_club_overrides(&c.name, &mut p, ids, db);
                     }

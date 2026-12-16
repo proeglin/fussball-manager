@@ -613,10 +613,11 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
         }
     }
     for cs in &summary.cups {
-        let is_cl = state
-            .competition(&cs.competition_id)
-            .map_or(false, |c| c.qualify > 0);
-        let cup_bonus = if is_cl { 20_000_000 } else { 8_000_000 };
+        let cup_bonus = match cs.competition_id.as_str() {
+            "champions-league" => 20_000_000,
+            "europa-league" => 12_000_000,
+            _ => 8_000_000,
+        };
         *bonus_by_club.entry(cs.winner.club_id).or_insert(0) += cup_bonus;
     }
 
@@ -761,35 +762,80 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
         .map(|c| (c.id, c.strength))
         .collect();
 
-    // 7. Pokale & UEFA Champions League für die neue Saison neu aufsetzen.
-    for comp in &mut state.competitions {
+    // 7. Pokale, UEFA Champions League & UEFA Europa League für die neue Saison neu aufsetzen.
+    // CL-Qualifikanten merken, damit die Europa League dynamisch die Plätze dahinter erhält.
+    let cl_spots_for_league = |league_id: &str| -> usize {
+        match league_id {
+            "bundesliga" | "premier-league" | "laliga" | "serie-a" => 4,
+            "ligue-1" => 3,
+            "eredivisie" | "primeira-liga" | "super-lig" => 2,
+            "superliga" | "eliteserien" => 1,
+            _ => 2,
+        }
+    };
+    let el_spots_for_league = |league_id: &str| -> usize {
+        match league_id {
+            "bundesliga" | "premier-league" | "laliga" | "serie-a" => 2,
+            "ligue-1" | "eredivisie" | "primeira-liga" | "super-lig" => 2,
+            "superliga" | "eliteserien" => 2,
+            _ => 2,
+        }
+    };
+
+    let mut cl_qualified_ids: HashSet<ClubId> = HashSet::new();
+
+    // Reihenfolge sicherstellen: CL (oder andere Ligaphase-Wettbewerbe) vor Europa League.
+    let mut comp_indices: Vec<usize> = (0..state.competitions.len()).collect();
+    comp_indices.sort_by_key(|&i| {
+        if state.competitions[i].id == "europa-league" {
+            1u8
+        } else {
+            0u8
+        }
+    });
+
+    for comp_idx in comp_indices {
+        let comp = &mut state.competitions[comp_idx];
         comp.season = new_season_label.clone();
         comp.fixtures.clear();
 
         if comp.qualify > 0 {
-            // UEFA Champions League (mit Ligaphase): sportliche Qualifikation aus der Vorsaison.
+            let is_el = comp.id == "europa-league";
             let target_count = comp.participants.len().max(comp.qualify as usize + 2);
             let mut qualified: Vec<ClubId> = Vec::new();
             let mut seen: HashSet<ClubId> = HashSet::new();
 
-            let mut push_club = |cid: ClubId| {
+            let mut push_club = |cid: ClubId, allow_cl_overlap: bool| {
                 if qualified.len() < target_count
                     && club_strengths.contains_key(&cid)
+                    && (allow_cl_overlap || !cl_qualified_ids.contains(&cid))
                     && seen.insert(cid)
                 {
                     qualified.push(cid);
                 }
             };
 
-            // Titelverteidiger zuerst.
+            // Titelverteidiger zuerst (bei EL nur, falls nicht bereits für CL qualifiziert).
             if let Some(&title_holder) = prev_cup_champions.get(&comp.id) {
-                push_club(title_holder);
+                push_club(title_holder, !is_el);
             }
 
-            // Top 4 jeder aktiven Top-Liga (Tier 1) der Vorsaison.
-            for (_, ranked) in &finished_tier1_tables {
-                for &cid in ranked.iter().take(4) {
-                    push_club(cid);
+            if is_el {
+                // UEFA Europa League: Plätze direkt hinter den CL-Rängen jeder aktiven Top-Liga.
+                for (lid, ranked) in &finished_tier1_tables {
+                    let cl_n = cl_spots_for_league(lid);
+                    let el_n = el_spots_for_league(lid);
+                    for &cid in ranked.iter().skip(cl_n).take(el_n) {
+                        push_club(cid, false);
+                    }
+                }
+            } else {
+                // UEFA Champions League: Top-Plätze jeder aktiven Top-Liga (Tier 1) der Vorsaison.
+                for (lid, ranked) in &finished_tier1_tables {
+                    let spots = cl_spots_for_league(lid);
+                    for &cid in ranked.iter().take(spots) {
+                        push_club(cid, true);
+                    }
                 }
             }
 
@@ -802,7 +848,7 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
                 .collect();
             euro_externals.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
             for (cid, _) in euro_externals {
-                push_club(cid);
+                push_club(cid, !is_el);
             }
 
             // Weitere Externe (z. B. Top-Klubs aus nicht gewählten Top-Ligen), nach Stärke.
@@ -814,19 +860,35 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
                 .collect();
             other_externals.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
             for (cid, _) in other_externals {
-                push_club(cid);
+                push_club(cid, !is_el);
             }
 
-            // Falls noch Plätze offen sind: nächste Plätze (5., 6., ...) der aktiven Top-Ligen.
+            // Falls noch Plätze offen sind: nächste nicht-CL-Plätze der aktiven Top-Ligen.
             for (_, ranked) in &finished_tier1_tables {
                 for &cid in ranked {
-                    push_club(cid);
+                    push_club(cid, !is_el);
+                }
+            }
+
+            // Letzter Fallback (z. B. bei nur 1 sehr kleiner Liga + CL + EL): notfalls Überlappung zulassen.
+            if is_el {
+                for (_, ranked) in &finished_tier1_tables {
+                    for &cid in ranked {
+                        push_club(cid, true);
+                    }
+                }
+                for ext in &state.external_clubs {
+                    push_club(ext.id, true);
                 }
             }
 
             // Gerade Teilnehmerzahl sicherstellen, falls möglich (für saubere Paarungen).
             if qualified.len() % 2 == 1 && qualified.len() > 2 {
                 qualified.pop();
+            }
+
+            if !is_el {
+                cl_qualified_ids.extend(qualified.iter().copied());
             }
 
             let lp_round_count = comp

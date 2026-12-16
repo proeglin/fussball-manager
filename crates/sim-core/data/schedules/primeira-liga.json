@@ -1,0 +1,1707 @@
+{
+ "league_id": "primeira-liga",
+ "season": "2026/27",
+ "source": "TheSportsDB v2 schedule/league/4344/2026-2027",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Estoril Praia",
+     "away": "Famalicao",
+     "date": "2026-08-07"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Casa Pia",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Arouca",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Sporting CP",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Benfica",
+     "away": "Académico de Viseu",
+     "date": "2026-08-09"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Alverca",
+     "date": "2026-08-09"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Braga",
+     "date": "2026-08-09"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Rio Ave",
+     "date": "2026-08-09"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Nacional de Madeira",
+     "date": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Sporting CP",
+     "away": "Vitória de Guimarães",
+     "date": "2026-08-14"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "FC Porto",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Santa Clara",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Alverca",
+     "away": "Estrela Amadora",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Estoril Praia",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Arouca",
+     "away": "Moreirense",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Marítimo",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Benfica",
+     "date": "2026-08-17"
+    },
+    {
+     "home": "Braga",
+     "away": "Gil Vicente",
+     "date": "2026-10-19"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Marítimo",
+     "away": "Académico de Viseu",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Alverca",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Rio Ave",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Arouca",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Nacional de Madeira",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Famalicao",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Casa Pia",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Benfica",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Braga",
+     "date": "2026-09-10"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Rio Ave",
+     "away": "Sporting CP",
+     "date": "2026-08-28"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "FC Porto",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Arouca",
+     "away": "Marítimo",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Alverca",
+     "away": "Santa Clara",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Estrela Amadora",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Gil Vicente",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Moreirense",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Benfica",
+     "away": "Estoril Praia",
+     "date": "2026-08-31"
+    },
+    {
+     "home": "Braga",
+     "away": "Vitória de Guimarães",
+     "date": "2026-08-31"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "FC Porto",
+     "away": "Moreirense",
+     "date": "2026-09-04"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Benfica",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Nacional de Madeira",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Alverca",
+     "away": "Braga",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Famalicao",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Casa Pia",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Rio Ave",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Académico de Viseu",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Arouca",
+     "date": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Nacional de Madeira",
+     "away": "Alverca",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Vitória de Guimarães",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "FC Porto",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Benfica",
+     "away": "Gil Vicente",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Arouca",
+     "away": "Santa Clara",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Sporting CP",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Marítimo",
+     "date": "2026-09-14"
+    },
+    {
+     "home": "Braga",
+     "away": "Estoril Praia",
+     "date": "2026-09-14"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Estrela Amadora",
+     "date": "2026-09-14"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Nacional de Madeira",
+     "away": "Famalicao",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Arouca",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Marítimo",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Alverca",
+     "away": "Rio Ave",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Benfica",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Moreirense",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Braga",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Casa Pia",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Académico de Viseu",
+     "date": "2026-09-20"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Moreirense",
+     "away": "Gil Vicente",
+     "date": "2026-10-09"
+    },
+    {
+     "home": "Braga",
+     "away": "Sporting CP",
+     "date": "2026-10-09"
+    },
+    {
+     "home": "Marítimo",
+     "away": "FC Porto",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Estoril Praia",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Santa Clara",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Benfica",
+     "away": "Vitória de Guimarães",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Nacional de Madeira",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Arouca",
+     "away": "Estrela Amadora",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Alverca",
+     "date": "2026-10-12"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Marítimo",
+     "date": "2026-10-23"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "FC Porto",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Alverca",
+     "away": "Arouca",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Casa Pia",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Braga",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Famalicao",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Académico de Viseu",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Moreirense",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Benfica",
+     "date": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "Casa Pia",
+     "away": "Sporting CP",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Estoril Praia",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Estrela Amadora",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Santa Clara",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Braga",
+     "away": "Famalicao",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Rio Ave",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Arouca",
+     "away": "Nacional de Madeira",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Benfica",
+     "away": "Alverca",
+     "date": "2026-11-02"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Vitória de Guimarães",
+     "date": "2026-11-02"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Famalicao",
+     "away": "Arouca",
+     "date": "2026-11-06"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Moreirense",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Alverca",
+     "away": "Casa Pia",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "FC Porto",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Académico de Viseu",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Braga",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Gil Vicente",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Benfica",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Marítimo",
+     "date": "2027-01-04"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Marítimo",
+     "away": "Nacional de Madeira",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Santa Clara",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Estrela Amadora",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Alverca",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Arouca",
+     "away": "Rio Ave",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Sporting CP",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Estoril Praia",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Benfica",
+     "away": "Famalicao",
+     "date": "2026-11-30"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Braga",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Sporting CP",
+     "away": "Marítimo",
+     "date": "2026-12-04"
+    },
+    {
+     "home": "Braga",
+     "away": "Arouca",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Benfica",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "FC Porto",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Casa Pia",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Vitória de Guimarães",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Académico de Viseu",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Gil Vicente",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Alverca",
+     "away": "Moreirense",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Académico de Viseu",
+     "away": "Arouca",
+     "date": "2026-12-11"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Rio Ave",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Santa Clara",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Sporting CP",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Estrela Amadora",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Famalicao",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Alverca",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Nacional de Madeira",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Benfica",
+     "away": "Braga",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Arouca",
+     "away": "Casa Pia",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Alverca",
+     "away": "Gil Vicente",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Braga",
+     "away": "Académico de Viseu",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Moreirense",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Benfica",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Vitória de Guimarães",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Estoril Praia",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Famalicao",
+     "away": "FC Porto",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Marítimo",
+     "date": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "Benfica",
+     "away": "Sporting CP",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Nacional de Madeira",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Braga",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Académico de Viseu",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Rio Ave",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Estrela Amadora",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Alverca",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Arouca",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Famalicao",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Braga",
+     "away": "FC Porto",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Gil Vicente",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Moreirense",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Santa Clara",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Casa Pia",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Arouca",
+     "away": "Benfica",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Vitória de Guimarães",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Alverca",
+     "away": "Marítimo",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Estoril Praia",
+     "date": "2027-01-10"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Braga",
+     "away": "Moreirense",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Santa Clara",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Gil Vicente",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Estrela Amadora",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Benfica",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Arouca",
+     "away": "Vitória de Guimarães",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Estoril Praia",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Marítimo",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Alverca",
+     "away": "FC Porto",
+     "date": "2027-01-17"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Benfica",
+     "away": "Casa Pia",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Rio Ave",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Famalicao",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Arouca",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Sporting CP",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Académico de Viseu",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Nacional de Madeira",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Braga",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Alverca",
+     "date": "2027-01-24"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "Benfica",
+     "away": "Moreirense",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Braga",
+     "away": "Estrela Amadora",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Vitória de Guimarães",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Estoril Praia",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Marítimo",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Arouca",
+     "away": "FC Porto",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Santa Clara",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Gil Vicente",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Alverca",
+     "away": "Sporting CP",
+     "date": "2027-01-31"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "FC Porto",
+     "away": "Académico de Viseu",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Arouca",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Casa Pia",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Braga",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Alverca",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Rio Ave",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Benfica",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Famalicao",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Nacional de Madeira",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "Benfica",
+     "away": "Marítimo",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Moreirense",
+     "away": "FC Porto",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Braga",
+     "away": "Alverca",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Sporting CP",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Santa Clara",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Gil Vicente",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Arouca",
+     "away": "Estoril Praia",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Estrela Amadora",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Vitória de Guimarães",
+     "date": "2027-02-14"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "FC Porto",
+     "away": "Casa Pia",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Moreirense",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Académico de Viseu",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Arouca",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Famalicao",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Braga",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Benfica",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Alverca",
+     "away": "Nacional de Madeira",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Rio Ave",
+     "date": "2027-02-21"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "Benfica",
+     "away": "FC Porto",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Gil Vicente",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Vitória de Guimarães",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Braga",
+     "away": "Santa Clara",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Alverca",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Estrela Amadora",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Arouca",
+     "away": "Sporting CP",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Nacional de Madeira",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Estoril Praia",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "FC Porto",
+     "away": "Marítimo",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Benfica",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Rio Ave",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Casa Pia",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Braga",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Académico de Viseu",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Moreirense",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Alverca",
+     "away": "Famalicao",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Arouca",
+     "date": "2027-03-07"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "Benfica",
+     "away": "Santa Clara",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Gil Vicente",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Vitória de Guimarães",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Estoril Praia",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Braga",
+     "away": "Nacional de Madeira",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Sporting CP",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Arouca",
+     "away": "Alverca",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Rio Ave",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Estrela Amadora",
+     "date": "2027-03-14"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Gil Vicente",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Arouca",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Académico de Viseu",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Marítimo",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Casa Pia",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "FC Porto",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Braga",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Alverca",
+     "away": "Benfica",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Moreirense",
+     "date": "2027-03-21"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "Benfica",
+     "away": "Estrela Amadora",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Vitória de Guimarães",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Estoril Praia",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Sporting CP",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Braga",
+     "away": "Rio Ave",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Nacional de Madeira",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Arouca",
+     "away": "Famalicao",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Santa Clara",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Alverca",
+     "date": "2027-04-04"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "Braga",
+     "away": "Casa Pia",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Marítimo",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Arouca",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Moreirense",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "FC Porto",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Gil Vicente",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Benfica",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Alverca",
+     "away": "Académico de Viseu",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Vitória de Guimarães",
+     "date": "2027-04-11"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "Benfica",
+     "away": "Nacional de Madeira",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Santa Clara",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Sporting CP",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Alverca",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Estoril Praia",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Famalicao",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Arouca",
+     "away": "Braga",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Estrela Amadora",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Rio Ave",
+     "date": "2027-04-18"
+    }
+   ]
+  },
+  {
+   "matchday": 31,
+   "matches": [
+    {
+     "home": "Braga",
+     "away": "Benfica",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "Casa Pia",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Marítimo",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Estoril Praia",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Gil Vicente",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Arouca",
+     "away": "Académico de Viseu",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Moreirense",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Alverca",
+     "away": "Vitória de Guimarães",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "FC Porto",
+     "date": "2027-04-25"
+    }
+   ]
+  },
+  {
+   "matchday": 32,
+   "matches": [
+    {
+     "home": "Benfica",
+     "away": "Rio Ave",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Famalicao",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Estrela Amadora",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Nacional de Madeira",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Santa Clara",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Sporting CP",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Braga",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Alverca",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Arouca",
+     "date": "2027-05-02"
+    }
+   ]
+  },
+  {
+   "matchday": 33,
+   "matches": [
+    {
+     "home": "Braga",
+     "away": "Marítimo",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Nacional de Madeira",
+     "away": "FC Porto",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Rio Ave",
+     "away": "Vitória de Guimarães",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Sporting CP",
+     "away": "Benfica",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Académico de Viseu",
+     "away": "Moreirense",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Arouca",
+     "away": "Gil Vicente",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Famalicao",
+     "away": "Casa Pia",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Alverca",
+     "away": "Estoril Praia",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Estrela Amadora",
+     "away": "Santa Clara",
+     "date": "2027-05-09"
+    }
+   ]
+  },
+  {
+   "matchday": 34,
+   "matches": [
+    {
+     "home": "Benfica",
+     "away": "Arouca",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "FC Porto",
+     "away": "Braga",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Marítimo",
+     "away": "Alverca",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Moreirense",
+     "away": "Rio Ave",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Vitória de Guimarães",
+     "away": "Famalicao",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Santa Clara",
+     "away": "Sporting CP",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Estoril Praia",
+     "away": "Estrela Amadora",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Gil Vicente",
+     "away": "Nacional de Madeira",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Casa Pia",
+     "away": "Académico de Viseu",
+     "date": "2027-05-16"
+    }
+   ]
+  }
+ ]
+}

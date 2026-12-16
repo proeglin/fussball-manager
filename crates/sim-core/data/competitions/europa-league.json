@@ -1,0 +1,933 @@
+{
+ "id": "europa-league",
+ "name": "UEFA Europa League",
+ "country": "Europa",
+ "season": "2026/27",
+ "league_phase": {
+  "qualify": 24,
+  "matchdays": [
+   {
+    "matchday": 1,
+    "matches": [
+     {
+      "home": "Bayer 04 Leverkusen",
+      "away": "Celje",
+      "date": "2026-09-16"
+     },
+     {
+      "home": "AC Mailand",
+      "away": "Benfica",
+      "date": "2026-09-16"
+     },
+     {
+      "home": "Olympiacos",
+      "away": "Jagiellonia Białystok",
+      "date": "2026-09-16"
+     },
+     {
+      "home": "Anderlecht",
+      "away": "Lyon",
+      "date": "2026-09-16"
+     },
+     {
+      "home": "Hapoel Be'er Sheva",
+      "away": "Dinamo Zagreb",
+      "date": "2026-09-16"
+     },
+     {
+      "home": "Sturm Graz",
+      "away": "Rennes",
+      "date": "2026-09-16"
+     },
+     {
+      "home": "Sunderland",
+      "away": "AZ Alkmaar",
+      "date": "2026-09-16"
+     },
+     {
+      "home": "Omonia Nicosia",
+      "away": "Celta de Vigo",
+      "date": "2026-09-16"
+     },
+     {
+      "home": "Ararat-Armenia",
+      "away": "Sparta Prague",
+      "date": "2026-09-16"
+     },
+     {
+      "home": "Crystal Palace",
+      "away": "Lech Poznań",
+      "date": "2026-09-17"
+     },
+     {
+      "home": "Celtic",
+      "away": "Ferencváros",
+      "date": "2026-09-17"
+     },
+     {
+      "home": "Lillestrøm",
+      "away": "Torreense",
+      "date": "2026-09-17"
+     },
+     {
+      "home": "Juventus",
+      "away": "NEC Nijmegen",
+      "date": "2026-09-17"
+     },
+     {
+      "home": "Real Sociedad",
+      "away": "AFC Bournemouth",
+      "date": "2026-09-17"
+     },
+     {
+      "home": "Beşiktaş",
+      "away": "Marseille",
+      "date": "2026-09-17"
+     },
+     {
+      "home": "Viktoria Plzeň",
+      "away": "Union Saint-Gilloise",
+      "date": "2026-09-17"
+     },
+     {
+      "home": "Levski Sofia",
+      "away": "Red Bull Salzburg",
+      "date": "2026-09-17"
+     },
+     {
+      "home": "OFI",
+      "away": "TSG Hoffenheim",
+      "date": "2026-09-17"
+     }
+    ]
+   },
+   {
+    "matchday": 2,
+    "matches": [
+     {
+      "home": "AFC Bournemouth",
+      "away": "Sturm Graz",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Lyon",
+      "away": "Crystal Palace",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Marseille",
+      "away": "Olympiacos",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Rennes",
+      "away": "OFI",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "TSG Hoffenheim",
+      "away": "Beşiktaş",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "AZ Alkmaar",
+      "away": "Hapoel Be'er Sheva",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Benfica",
+      "away": "Celtic",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Jagiellonia Białystok",
+      "away": "Ararat-Armenia",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Lech Poznań",
+      "away": "Bayer 04 Leverkusen",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "NEC Nijmegen",
+      "away": "Levski Sofia",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Celta de Vigo",
+      "away": "Juventus",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Red Bull Salzburg",
+      "away": "AC Mailand",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Dinamo Zagreb",
+      "away": "Anderlecht",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Sparta Prague",
+      "away": "Lillestrøm",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Ferencváros",
+      "away": "Viktoria Plzeň",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Union Saint-Gilloise",
+      "away": "Real Sociedad",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Celje",
+      "away": "Omonia Nicosia",
+      "date": "2026-10-15"
+     },
+     {
+      "home": "Torreense",
+      "away": "Sunderland",
+      "date": "2026-10-15"
+     }
+    ]
+   },
+   {
+    "matchday": 3,
+    "matches": [
+     {
+      "home": "AFC Bournemouth",
+      "away": "AC Mailand",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "TSG Hoffenheim",
+      "away": "Lyon",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Celtic",
+      "away": "Celta de Vigo",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Lillestrøm",
+      "away": "Real Sociedad",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Jagiellonia Białystok",
+      "away": "Anderlecht",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Lech Poznań",
+      "away": "Sunderland",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Juventus",
+      "away": "Rennes",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Beşiktaş",
+      "away": "Crystal Palace",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Olympiacos",
+      "away": "Sparta Prague",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Viktoria Plzeň",
+      "away": "Levski Sofia",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Dinamo Zagreb",
+      "away": "NEC Nijmegen",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Sturm Graz",
+      "away": "Marseille",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Ferencváros",
+      "away": "Torreense",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "OFI",
+      "away": "Bayer 04 Leverkusen",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Union Saint-Gilloise",
+      "away": "Hapoel Be'er Sheva",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Omonia Nicosia",
+      "away": "Benfica",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Ararat-Armenia",
+      "away": "AZ Alkmaar",
+      "date": "2026-10-22"
+     },
+     {
+      "home": "Celje",
+      "away": "Red Bull Salzburg",
+      "date": "2026-10-22"
+     }
+    ]
+   },
+   {
+    "matchday": 4,
+    "matches": [
+     {
+      "home": "Rennes",
+      "away": "Olympiacos",
+      "date": "2026-11-04"
+     },
+     {
+      "home": "Crystal Palace",
+      "away": "TSG Hoffenheim",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Bayer 04 Leverkusen",
+      "away": "Marseille",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "AZ Alkmaar",
+      "away": "Juventus",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Benfica",
+      "away": "Lech Poznań",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Celtic",
+      "away": "Beşiktaş",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Lillestrøm",
+      "away": "Viktoria Plzeň",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "NEC Nijmegen",
+      "away": "Omonia Nicosia",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "AC Mailand",
+      "away": "Ferencváros",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Celta de Vigo",
+      "away": "Union Saint-Gilloise",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Real Sociedad",
+      "away": "Lyon",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Anderlecht",
+      "away": "Red Bull Salzburg",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Hapoel Be'er Sheva",
+      "away": "OFI",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Sparta Prague",
+      "away": "AFC Bournemouth",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Sturm Graz",
+      "away": "Celje",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Levski Sofia",
+      "away": "Jagiellonia Białystok",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Sunderland",
+      "away": "Dinamo Zagreb",
+      "date": "2026-11-05"
+     },
+     {
+      "home": "Torreense",
+      "away": "Ararat-Armenia",
+      "date": "2026-11-05"
+     }
+    ]
+   },
+   {
+    "matchday": 5,
+    "matches": [
+     {
+      "home": "Crystal Palace",
+      "away": "Real Sociedad",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Lyon",
+      "away": "Lillestrøm",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Marseille",
+      "away": "Levski Sofia",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "TSG Hoffenheim",
+      "away": "Sturm Graz",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "NEC Nijmegen",
+      "away": "Rennes",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Juventus",
+      "away": "Omonia Nicosia",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Celta de Vigo",
+      "away": "AFC Bournemouth",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Beşiktaş",
+      "away": "Hapoel Be'er Sheva",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Olympiacos",
+      "away": "AC Mailand",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Viktoria Plzeň",
+      "away": "Benfica",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Red Bull Salzburg",
+      "away": "Ararat-Armenia",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Dinamo Zagreb",
+      "away": "Bayer 04 Leverkusen",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Sparta Prague",
+      "away": "AZ Alkmaar",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Ferencváros",
+      "away": "Celje",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Sunderland",
+      "away": "Jagiellonia Białystok",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "OFI",
+      "away": "Anderlecht",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Union Saint-Gilloise",
+      "away": "Lech Poznań",
+      "date": "2026-11-26"
+     },
+     {
+      "home": "Torreense",
+      "away": "Celtic",
+      "date": "2026-11-26"
+     }
+    ]
+   },
+   {
+    "matchday": 6,
+    "matches": [
+     {
+      "home": "AFC Bournemouth",
+      "away": "Viktoria Plzeň",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Lyon",
+      "away": "Union Saint-Gilloise",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Marseille",
+      "away": "Celta de Vigo",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Rennes",
+      "away": "Dinamo Zagreb",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Bayer 04 Leverkusen",
+      "away": "Beşiktaş",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "AZ Alkmaar",
+      "away": "Sturm Graz",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Benfica",
+      "away": "OFI",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Jagiellonia Białystok",
+      "away": "Crystal Palace",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Lech Poznań",
+      "away": "Ferencváros",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "AC Mailand",
+      "away": "Sunderland",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Real Sociedad",
+      "away": "Torreense",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Anderlecht",
+      "away": "TSG Hoffenheim",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Hapoel Be'er Sheva",
+      "away": "Juventus",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Red Bull Salzburg",
+      "away": "Sparta Prague",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Levski Sofia",
+      "away": "Lillestrøm",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Omonia Nicosia",
+      "away": "Celtic",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Ararat-Armenia",
+      "away": "NEC Nijmegen",
+      "date": "2026-12-10"
+     },
+     {
+      "home": "Celje",
+      "away": "Olympiacos",
+      "date": "2026-12-10"
+     }
+    ]
+   },
+   {
+    "matchday": 7,
+    "matches": [
+     {
+      "home": "Crystal Palace",
+      "away": "Sparta Prague",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Rennes",
+      "away": "Omonia Nicosia",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Bayer 04 Leverkusen",
+      "away": "Red Bull Salzburg",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "AZ Alkmaar",
+      "away": "Dinamo Zagreb",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Celtic",
+      "away": "Marseille",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Lillestrøm",
+      "away": "AFC Bournemouth",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Jagiellonia Białystok",
+      "away": "Lyon",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Lech Poznań",
+      "away": "Torreense",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "NEC Nijmegen",
+      "away": "Benfica",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Real Sociedad",
+      "away": "Viktoria Plzeň",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Beşiktaş",
+      "away": "Union Saint-Gilloise",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Olympiacos",
+      "away": "TSG Hoffenheim",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Anderlecht",
+      "away": "Sunderland",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Hapoel Be'er Sheva",
+      "away": "Celta de Vigo",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Sturm Graz",
+      "away": "OFI",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Levski Sofia",
+      "away": "AC Mailand",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Ferencváros",
+      "away": "Juventus",
+      "date": "2027-01-21"
+     },
+     {
+      "home": "Ararat-Armenia",
+      "away": "Celje",
+      "date": "2027-01-21"
+     }
+    ]
+   },
+   {
+    "matchday": 8,
+    "matches": [
+     {
+      "home": "AFC Bournemouth",
+      "away": "Hapoel Be'er Sheva",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Lyon",
+      "away": "Bayer 04 Leverkusen",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Marseille",
+      "away": "Anderlecht",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "TSG Hoffenheim",
+      "away": "Ferencváros",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Benfica",
+      "away": "AZ Alkmaar",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "AC Mailand",
+      "away": "Ararat-Armenia",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Juventus",
+      "away": "Real Sociedad",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Celta de Vigo",
+      "away": "Lillestrøm",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Viktoria Plzeň",
+      "away": "Jagiellonia Białystok",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Red Bull Salzburg",
+      "away": "Crystal Palace",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Dinamo Zagreb",
+      "away": "Sturm Graz",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Sparta Prague",
+      "away": "Rennes",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Sunderland",
+      "away": "Levski Sofia",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "OFI",
+      "away": "Lech Poznań",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Union Saint-Gilloise",
+      "away": "Celtic",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Omonia Nicosia",
+      "away": "Beşiktaş",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Celje",
+      "away": "NEC Nijmegen",
+      "date": "2027-01-28"
+     },
+     {
+      "home": "Torreense",
+      "away": "Olympiacos",
+      "date": "2027-01-28"
+     }
+    ]
+   }
+  ]
+ },
+ "stages": [
+  {
+   "name": "K.o.-Playoffs",
+   "date": "2027-02-18",
+   "survivors": 16
+  },
+  {
+   "name": "Achtelfinale",
+   "date": "2027-03-11",
+   "survivors": 8
+  },
+  {
+   "name": "Viertelfinale",
+   "date": "2027-04-08",
+   "survivors": 4
+  },
+  {
+   "name": "Halbfinale",
+   "date": "2027-04-29",
+   "survivors": 2
+  },
+  {
+   "name": "Finale",
+   "date": "2027-05-26",
+   "survivors": 1
+  }
+ ],
+ "participants": [
+  "Bayer 04 Leverkusen",
+  "Celje",
+  "AC Mailand",
+  "Benfica",
+  "Olympiacos",
+  "Jagiellonia Białystok",
+  "Anderlecht",
+  "Lyon",
+  "Hapoel Be'er Sheva",
+  "Dinamo Zagreb",
+  "Sturm Graz",
+  "Rennes",
+  "Sunderland",
+  "AZ Alkmaar",
+  "Omonia Nicosia",
+  "Celta de Vigo",
+  "Ararat-Armenia",
+  "Sparta Prague",
+  "Crystal Palace",
+  "Lech Poznań",
+  "Celtic",
+  "Ferencváros",
+  "Lillestrøm",
+  "Torreense",
+  "Juventus",
+  "NEC Nijmegen",
+  "Real Sociedad",
+  "AFC Bournemouth",
+  "Beşiktaş",
+  "Marseille",
+  "Viktoria Plzeň",
+  "Union Saint-Gilloise",
+  "Levski Sofia",
+  "Red Bull Salzburg",
+  "OFI",
+  "TSG Hoffenheim"
+ ],
+ "external_clubs": [
+  {
+   "name": "Olympiacos",
+   "short": "OLY",
+   "strength": 78
+  },
+  {
+   "name": "Celtic",
+   "short": "CEL",
+   "strength": 75
+  },
+  {
+   "name": "Anderlecht",
+   "short": "AND",
+   "strength": 73
+  },
+  {
+   "name": "Dinamo Zagreb",
+   "short": "DZA",
+   "strength": 73
+  },
+  {
+   "name": "Sparta Prague",
+   "short": "SPA",
+   "strength": 73
+  },
+  {
+   "name": "Union Saint-Gilloise",
+   "short": "UNI",
+   "strength": 73
+  },
+  {
+   "name": "Viktoria Plzeň",
+   "short": "VPL",
+   "strength": 73
+  },
+  {
+   "name": "Lech Poznań",
+   "short": "LEC",
+   "strength": 72
+  },
+  {
+   "name": "Red Bull Salzburg",
+   "short": "RBS",
+   "strength": 71
+  },
+  {
+   "name": "Ferencváros",
+   "short": "FER",
+   "strength": 70
+  },
+  {
+   "name": "Jagiellonia Białystok",
+   "short": "JAG",
+   "strength": 69
+  },
+  {
+   "name": "Omonia Nicosia",
+   "short": "OMO",
+   "strength": 69
+  },
+  {
+   "name": "Sturm Graz",
+   "short": "STU",
+   "strength": 69
+  },
+  {
+   "name": "Hapoel Be'er Sheva",
+   "short": "HAP",
+   "strength": 68
+  },
+  {
+   "name": "Celje",
+   "short": "CEL",
+   "strength": 67
+  },
+  {
+   "name": "OFI",
+   "short": "OFI",
+   "strength": 67
+  },
+  {
+   "name": "Ararat-Armenia",
+   "short": "ARA",
+   "strength": 66
+  },
+  {
+   "name": "Levski Sofia",
+   "short": "LEV",
+   "strength": 66
+  },
+  {
+   "name": "Torreense",
+   "short": "TOR",
+   "strength": 66
+  }
+ ]
+}

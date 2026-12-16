@@ -1,0 +1,1707 @@
+{
+ "league_id": "ligue-1",
+ "season": "2026/27",
+ "source": "TheSportsDB v2 schedule/league/4334/2026-2027",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Marseille",
+     "away": "Strasbourg",
+     "date": "2026-08-21"
+    },
+    {
+     "home": "Nice",
+     "away": "Lorient",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Lyon",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Troyes",
+     "away": "Paris FC",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Auxerre",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Brest",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Angers",
+     "away": "Lille OSC",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Rennes",
+     "away": "Paris SG",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Monaco",
+     "date": "2026-08-23"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Lille OSC",
+     "away": "Paris SG",
+     "date": "2026-08-28"
+    },
+    {
+     "home": "Lyon",
+     "away": "Le Havre",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "RC Lens",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Lorient",
+     "away": "Troyes",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Brest",
+     "away": "Toulouse",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Angers",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Monaco",
+     "away": "Marseille",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Rennes",
+     "away": "Le Mans",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Nice",
+     "date": "2026-08-30"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Toulouse",
+     "away": "Lille OSC",
+     "date": "2026-09-03"
+    },
+    {
+     "home": "Lyon",
+     "away": "Auxerre",
+     "date": "2026-09-04"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Monaco",
+     "date": "2026-09-04"
+    },
+    {
+     "home": "Nice",
+     "away": "Le Mans",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Brest",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Lorient",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Angers",
+     "away": "Rennes",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Marseille",
+     "away": "Paris FC",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Troyes",
+     "away": "Strasbourg",
+     "date": "2026-09-06"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Rennes",
+     "away": "Marseille",
+     "date": "2026-09-11"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Monaco",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Lorient",
+     "away": "Toulouse",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Nice",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Angers",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Lyon",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Lille OSC",
+     "away": "Troyes",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Brest",
+     "away": "Paris SG",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Le Mans",
+     "away": "RC Lens",
+     "date": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Monaco",
+     "away": "RC Lens",
+     "date": "2026-09-18"
+    },
+    {
+     "home": "Angers",
+     "away": "Troyes",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Lyon",
+     "away": "Rennes",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Le Havre",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Strasbourg",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Lorient",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Nice",
+     "away": "Lille OSC",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Brest",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Marseille",
+     "away": "Paris SG",
+     "date": "2026-09-20"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "RC Lens",
+     "away": "Lyon",
+     "date": "2026-10-09"
+    },
+    {
+     "home": "Lille OSC",
+     "away": "Le Havre",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Le Mans",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Monaco",
+     "away": "Toulouse",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Lorient",
+     "away": "Paris FC",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Brest",
+     "away": "Angers",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Nice",
+     "away": "Strasbourg",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Rennes",
+     "away": "Auxerre",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Troyes",
+     "away": "Marseille",
+     "date": "2026-10-11"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Le Mans",
+     "away": "Toulouse",
+     "date": "2026-10-16"
+    },
+    {
+     "home": "Lille OSC",
+     "away": "Brest",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Paris SG",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Troyes",
+     "away": "RC Lens",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Angers",
+     "away": "Marseille",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Lyon",
+     "away": "Nice",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Lorient",
+     "away": "Monaco",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Auxerre",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Rennes",
+     "date": "2026-10-18"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Brest",
+     "away": "Nice",
+     "date": "2026-10-23"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Paris FC",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Angers",
+     "away": "Lorient",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Marseille",
+     "away": "Le Havre",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Monaco",
+     "away": "Lille OSC",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Rennes",
+     "away": "Strasbourg",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Troyes",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Le Mans",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Lyon",
+     "date": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Lille OSC",
+     "away": "RC Lens",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Nice",
+     "away": "Rennes",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Paris SG",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Troyes",
+     "away": "Le Mans",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Lyon",
+     "away": "Angers",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Marseille",
+     "away": "Toulouse",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Auxerre",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Monaco",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Lorient",
+     "away": "Brest",
+     "date": "2026-11-02"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "Toulouse",
+     "away": "Strasbourg",
+     "date": "2026-11-06"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Troyes",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Paris FC",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Angers",
+     "away": "Nice",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Rennes",
+     "away": "Lille OSC",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Brest",
+     "away": "Lyon",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Lorient",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Monaco",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Marseille",
+     "date": "2026-11-08"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Troyes",
+     "away": "Le Havre",
+     "date": "2026-11-20"
+    },
+    {
+     "home": "Lille OSC",
+     "away": "Lyon",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Nice",
+     "away": "Paris SG",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Monaco",
+     "away": "Auxerre",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Brest",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Toulouse",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Marseille",
+     "away": "Le Mans",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Lorient",
+     "away": "Rennes",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Angers",
+     "date": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Brest",
+     "away": "Paris FC",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Angers",
+     "away": "RC Lens",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Nice",
+     "away": "Troyes",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Lorient",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Strasbourg",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Lille OSC",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Lyon",
+     "away": "Monaco",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Rennes",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Marseille",
+     "date": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Toulouse",
+     "away": "Paris SG",
+     "date": "2026-12-04"
+    },
+    {
+     "home": "Lille OSC",
+     "away": "Auxerre",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Monaco",
+     "away": "Angers",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Lorient",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Le Mans",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Le Havre",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Marseille",
+     "away": "Nice",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Rennes",
+     "away": "Brest",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Troyes",
+     "away": "Lyon",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Auxerre",
+     "away": "Toulouse",
+     "date": "2026-12-11"
+    },
+    {
+     "home": "Angers",
+     "away": "Strasbourg",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Nice",
+     "away": "RC Lens",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Paris FC",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Brest",
+     "away": "Troyes",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Le Mans",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Rennes",
+     "away": "Monaco",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Lorient",
+     "away": "Lille OSC",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Lyon",
+     "away": "Marseille",
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Monaco",
+     "away": "Nice",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Angers",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Lorient",
+     "away": "Auxerre",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Brest",
+     "away": "Marseille",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Troyes",
+     "away": "Rennes",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Lille OSC",
+     "away": "Strasbourg",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Le Havre",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Lyon",
+     "date": "2027-01-03"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Paris SG",
+     "date": "2027-01-03"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "Marseille",
+     "away": "Lille OSC",
+     "date": "2027-01-15"
+    },
+    {
+     "home": "Angers",
+     "away": "Paris SG",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Nice",
+     "away": "Le Havre",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Rennes",
+     "away": "RC Lens",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Le Mans",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Troyes",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Lyon",
+     "away": "Lorient",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Monaco",
+     "away": "Brest",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Toulouse",
+     "date": "2027-01-17"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Troyes",
+     "away": "Monaco",
+     "date": "2027-01-22"
+    },
+    {
+     "home": "Lille OSC",
+     "away": "Paris FC",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Auxerre",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Nice",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Brest",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Angers",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Lyon",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Lorient",
+     "away": "Marseille",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Rennes",
+     "date": "2027-01-24"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Brest",
+     "away": "Strasbourg",
+     "date": "2027-01-29"
+    },
+    {
+     "home": "Angers",
+     "away": "Le Havre",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Monaco",
+     "away": "Paris SG",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Toulouse",
+     "away": "RC Lens",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Auxerre",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Nice",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Lyon",
+     "away": "Lille OSC",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Marseille",
+     "away": "Troyes",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Rennes",
+     "away": "Lorient",
+     "date": "2027-01-31"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Nice",
+     "away": "Brest",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Rennes",
+     "away": "Lyon",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Paris FC",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Lorient",
+     "away": "Le Mans",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Monaco",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Troyes",
+     "away": "Lille OSC",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Toulouse",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Angers",
+     "date": "2027-02-06"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Marseille",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "Lille OSC",
+     "away": "Nice",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Lyon",
+     "away": "RC Lens",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Marseille",
+     "away": "Angers",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Monaco",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Lorient",
+     "away": "Le Havre",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Brest",
+     "away": "Rennes",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Strasbourg",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Troyes",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Paris SG",
+     "date": "2027-02-13"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Angers",
+     "away": "Paris FC",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Lille OSC",
+     "away": "Lorient",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Nice",
+     "away": "Auxerre",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Brest",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Monaco",
+     "away": "Le Mans",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Rennes",
+     "away": "Toulouse",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Marseille",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Lyon",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Troyes",
+     "date": "2027-02-20"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "Lyon",
+     "away": "Toulouse",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Marseille",
+     "away": "Rennes",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Le Havre",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Lorient",
+     "away": "Angers",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Brest",
+     "away": "Monaco",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Lille OSC",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Troyes",
+     "away": "Nice",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Paris FC",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Paris SG",
+     "away": "RC Lens",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "Angers",
+     "away": "Auxerre",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Lille OSC",
+     "away": "Marseille",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Monaco",
+     "away": "Lyon",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Le Mans",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Troyes",
+     "away": "Lorient",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Nice",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Brest",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Strasbourg",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Rennes",
+     "date": "2027-03-06"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "Lyon",
+     "away": "Troyes",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Marseille",
+     "away": "Monaco",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Nice",
+     "away": "Toulouse",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Angers",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Brest",
+     "away": "Lille OSC",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Paris SG",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Le Havre",
+     "away": "RC Lens",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Lorient",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Rennes",
+     "date": "2027-03-13"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "Angers",
+     "away": "Le Mans",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Strasbourg",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Monaco",
+     "away": "Le Havre",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Rennes",
+     "away": "Paris FC",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Brest",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Lorient",
+     "away": "Nice",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Troyes",
+     "away": "Auxerre",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Lille OSC",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Marseille",
+     "away": "Lyon",
+     "date": "2027-03-21"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "Angers",
+     "away": "Monaco",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Lille OSC",
+     "away": "Rennes",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Nice",
+     "away": "Lyon",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Toulouse",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Brest",
+     "away": "Lorient",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Auxerre",
+     "away": "RC Lens",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Troyes",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Paris SG",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Marseille",
+     "date": "2027-04-03"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "Lille OSC",
+     "away": "Toulouse",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Lyon",
+     "away": "Strasbourg",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Marseille",
+     "away": "Brest",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Nice",
+     "away": "Paris FC",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Le Havre",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Monaco",
+     "away": "Rennes",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Lorient",
+     "away": "RC Lens",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Troyes",
+     "away": "Angers",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Auxerre",
+     "date": "2027-04-10"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "Angers",
+     "away": "Lyon",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Lille OSC",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Monaco",
+     "away": "Strasbourg",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Rennes",
+     "away": "Troyes",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Paris FC",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Brest",
+     "away": "Le Mans",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Lorient",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Marseille",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Nice",
+     "date": "2027-04-17"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "Lille OSC",
+     "away": "Monaco",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Lyon",
+     "away": "Brest",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Marseille",
+     "away": "Auxerre",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Nice",
+     "away": "Angers",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Rennes",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Lorient",
+     "away": "Paris SG",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Troyes",
+     "away": "Toulouse",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Paris FC",
+     "away": "RC Lens",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Le Havre",
+     "date": "2027-04-24"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "Paris SG",
+     "away": "Angers",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Monaco",
+     "away": "Lorient",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Rennes",
+     "away": "Nice",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Lille OSC",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Marseille",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Lyon",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Troyes",
+     "away": "Brest",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Paris FC",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Le Mans",
+     "date": "2027-05-01"
+    }
+   ]
+  },
+  {
+   "matchday": 31,
+   "matches": [
+    {
+     "home": "Angers",
+     "away": "Toulouse",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Nice",
+     "away": "Marseille",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Rennes",
+     "away": "Le Havre",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Lorient",
+     "away": "Strasbourg",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Brest",
+     "away": "Auxerre",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Lille OSC",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Monaco",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Troyes",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Lyon",
+     "away": "Paris SG",
+     "date": "2027-05-09"
+    }
+   ]
+  },
+  {
+   "matchday": 32,
+   "matches": [
+    {
+     "home": "Lille OSC",
+     "away": "Angers",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Lyon",
+     "away": "Le Mans",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Marseille",
+     "away": "RC Lens",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Nice",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Monaco",
+     "away": "Paris FC",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Troyes",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Lorient",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Brest",
+     "away": "Le Havre",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Rennes",
+     "date": "2027-05-16"
+    }
+   ]
+  },
+  {
+   "matchday": 33,
+   "matches": [
+    {
+     "home": "Angers",
+     "away": "Brest",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Nice",
+     "away": "Monaco",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Toulouse",
+     "away": "Auxerre",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Lorient",
+     "away": "Lyon",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Troyes",
+     "away": "Paris SG",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Le Havre",
+     "away": "Lille OSC",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Paris FC",
+     "away": "Marseille",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "RC Lens",
+     "away": "Rennes",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Le Mans",
+     "away": "Strasbourg",
+     "date": "2027-05-22"
+    }
+   ]
+  },
+  {
+   "matchday": 34,
+   "matches": [
+    {
+     "home": "Lille OSC",
+     "away": "Le Mans",
+     "date": "2027-05-29"
+    },
+    {
+     "home": "Lyon",
+     "away": "Paris FC",
+     "date": "2027-05-29"
+    },
+    {
+     "home": "Marseille",
+     "away": "Lorient",
+     "date": "2027-05-29"
+    },
+    {
+     "home": "Paris SG",
+     "away": "Toulouse",
+     "date": "2027-05-29"
+    },
+    {
+     "home": "Monaco",
+     "away": "Troyes",
+     "date": "2027-05-29"
+    },
+    {
+     "home": "Rennes",
+     "away": "Angers",
+     "date": "2027-05-29"
+    },
+    {
+     "home": "Strasbourg",
+     "away": "Nice",
+     "date": "2027-05-29"
+    },
+    {
+     "home": "Brest",
+     "away": "RC Lens",
+     "date": "2027-05-29"
+    },
+    {
+     "home": "Auxerre",
+     "away": "Le Havre",
+     "date": "2027-05-29"
+    }
+   ]
+  }
+ ]
+}

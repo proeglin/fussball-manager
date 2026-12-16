@@ -4,7 +4,13 @@
   let { id, size = 32, framed = false }: { id: string; size?: number; framed?: boolean } = $props();
   const url = $derived((logos.competitions as Record<string, string>)[id] ?? "");
   // Logos with white artwork need a dark backing plate instead of white.
-  const DARK_FRAME_IDS = new Set(["champions-league"]);
+  const DARK_FRAME_IDS = new Set([
+    "champions-league",
+    "europa-league",
+    "eredivisie",
+    "superliga",
+    "primeira-liga",
+  ]);
   const frameClass = $derived(
     DARK_FRAME_IDS.has(id)
       ? "bg-[#111111] border border-white/20"

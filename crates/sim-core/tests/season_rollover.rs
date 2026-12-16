@@ -338,3 +338,52 @@ fn save_roundtrip_with_season_history_and_legacy_v1_compat() {
     assert_eq!(legacy_2025.state.season_year, 2025);
     assert_eq!(legacy_2025.state.season_label(), "2025/26");
 }
+
+#[test]
+fn full_season_rollover_with_all_14_leagues_and_europa_league() {
+    let mut state = GameState::new_embedded(17);
+    assert_eq!(state.leagues.len(), 14);
+    assert_eq!(state.competitions.len(), 6);
+
+    simulate_full_season(&mut state);
+    assert!(state.season_over());
+
+    let res = state
+        .advance_to_next_season()
+        .expect("advance_to_next_season mit allen 14 Ligen + 6 Pokalen");
+    assert_eq!(res.new_season, "2027/28");
+    assert_eq!(state.leagues.len(), 14);
+    assert_eq!(state.competitions.len(), 6);
+
+    // Alle 14 Ligen (inkl. der 6 Einzel-Ligen ohne 2. Liga) haben einen vollständigen Berger-Spielplan.
+    for league in &state.leagues {
+        assert_eq!(league.season, "2027/28");
+        let n = league.clubs.len();
+        assert_eq!(league.matchday_count as usize, 2 * (n - 1));
+        assert_eq!(league.fixtures.len(), n * (n - 1));
+    }
+
+    // CL und Europa League haben jeweils 36 Teilnehmer, 144 Ligaphase-Spiele und sind disjunkt.
+    let cl = state.competition("champions-league").unwrap();
+    let el = state.competition("europa-league").unwrap();
+    assert_eq!(cl.participants.len(), 36);
+    assert_eq!(el.participants.len(), 36);
+    assert_eq!(cl.fixtures.len(), 144);
+    assert_eq!(el.fixtures.len(), 144);
+
+    let cl_set: HashSet<_> = cl.participants.iter().copied().collect();
+    let el_set: HashSet<_> = el.participants.iter().copied().collect();
+    assert!(
+        cl_set.is_disjoint(&el_set),
+        "CL und Europa League dürfen bei 14 aktiven Ligen keine Überschneidung haben"
+    );
+
+    // Auch die 2. Saison (2027/28) lässt sich komplett bis zum Ende durchsimulieren.
+    simulate_full_season(&mut state);
+    assert!(state.season_over());
+    assert!(state
+        .competition("europa-league")
+        .unwrap()
+        .champion()
+        .is_some());
+}

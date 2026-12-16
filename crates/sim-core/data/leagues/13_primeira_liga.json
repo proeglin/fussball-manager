@@ -1,0 +1,99 @@
+{
+  "id": "primeira-liga",
+  "name": "Primeira Liga",
+  "country": "Portugal",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "Benfica",
+      "short": "SLB",
+      "strength": 79
+    },
+    {
+      "name": "Braga",
+      "short": "BRA",
+      "strength": 76
+    },
+    {
+      "name": "FC Porto",
+      "short": "POR",
+      "strength": 75
+    },
+    {
+      "name": "Sporting CP",
+      "short": "SPO",
+      "strength": 75
+    },
+    {
+      "name": "Famalicao",
+      "short": "FAM",
+      "strength": 72
+    },
+    {
+      "name": "Arouca",
+      "short": "ARO",
+      "strength": 71
+    },
+    {
+      "name": "Casa Pia",
+      "short": "CAS",
+      "strength": 71
+    },
+    {
+      "name": "Estoril Praia",
+      "short": "EST",
+      "strength": 71
+    },
+    {
+      "name": "Gil Vicente",
+      "short": "GIL",
+      "strength": 71
+    },
+    {
+      "name": "Alverca",
+      "short": "ALV",
+      "strength": 70
+    },
+    {
+      "name": "Nacional de Madeira",
+      "short": "NAC",
+      "strength": 70
+    },
+    {
+      "name": "Rio Ave",
+      "short": "RIO",
+      "strength": 70
+    },
+    {
+      "name": "Vitória de Guimarães",
+      "short": "VIT",
+      "strength": 70
+    },
+    {
+      "name": "Moreirense",
+      "short": "MOR",
+      "strength": 69
+    },
+    {
+      "name": "Santa Clara",
+      "short": "SAN",
+      "strength": 69
+    },
+    {
+      "name": "Académico de Viseu",
+      "short": "ACA",
+      "strength": 67
+    },
+    {
+      "name": "Estrela Amadora",
+      "short": "EST",
+      "strength": 67
+    },
+    {
+      "name": "Marítimo",
+      "short": "MAR",
+      "strength": 67
+    }
+  ]
+}

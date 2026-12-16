@@ -28,21 +28,22 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 * **Dashboard & Statistik-Center:** Tabellen, Ergebnisse, Torschützen, Pokal-/CL-Ansichten, klickbare Vereine
   (**Kader-Modal**, gruppiert nach Torwart/Verteidigung/Mittelfeld/Sturm) sowie ein eigenes **Statistik-Center**
   (KPIs, Top-Scorer, Vorlagen, Zweikämpfe, Fairplay, Team-Statistiken und Saison-Chronik).
-* **Transfermarkt:** Spieler zwischen allen Vereinen (auch ligaübergreifend und mit den 18 CL-Externen)
+* **Transfermarkt:** Spieler zwischen allen Vereinen (auch ligaübergreifend und mit den 26 CL-/EL-Externen)
   transferieren, mit Positions-/Positionsgruppen-Filter, Marktwerten und Budgets.
 * **Saisonwechsel & Auf-/Abstieg:** Am Saisonende fasst `SeasonEndModal` Meister, Pokalsieger und Auf-/Absteiger
   zusammen und startet nahtlos die nächste Saison (Auf-/Abstieg, Prämien, Alterung/Entwicklung/Nachwuchs,
-  Berger-Spielpläne, dynamische CL-Qualifikation, Chronik).
+  Berger-Spielpläne für alle 14 Ligen, dynamische CL- & Europa-League-Qualifikation, Chronik).
 * **Persistenz & Datenbank-Editor:** Automatisches Speichern (Auto-Save), benannte Slots und portabler
   `.json`-Export/-Import (Tauri-Dateisystem atomar bzw. Browser-IndexedDB) sowie ein dauerhafter
-  **Datenbank-Editor** (`EditorModal`) für alle 180 Klubs.
-* **Wettbewerbe & Datenbasis:** 8 Ligen (Bundesliga, 2. Bundesliga, Premier League, Championship, LaLiga, LaLiga 2,
-  Serie A, Serie B) + 5 Pokalwettbewerbe (Champions League, DFB-Pokal, FA Cup, Copa del Rey, Coppa Italia) + **18
-  CL-Externe** (CL-Teilnehmer ohne Platz in den 8 Ligen, z. B. PSG, FC Porto, Feyenoord; echte Kader, geschätzte
-  Stärke). Startsaison **2026/27** mit realen Vereinen (**180 Klubs**, **4.958 Spieler**), Spielplänen, Kadern und Logos.
+  **Datenbank-Editor** (`EditorModal`) für alle 288 Klubs.
+* **Wettbewerbe & Datenbasis:** 14 Ligen (Bundesliga, 2. Bundesliga, Premier League, Championship, LaLiga, LaLiga 2,
+  Serie A, Serie B, Ligue 1, Eredivisie, Danish Superliga, Eliteserien [Herren-Top-Liga Norwegen statt Frauen-Toppserien],
+  Primeira Liga, Süper Lig) + 6 Pokalwettbewerbe (UEFA Champions League, UEFA Europa League, DFB-Pokal, FA Cup,
+  Copa del Rey, Coppa Italia) + **26 CL-/EL-Externe** (strikte Deduplizierung über `15_europa.json`, 0 Duplikate).
+  Startsaison **2026/27** mit realen Vereinen (**288 Klubs**, **8.418 Spieler**), Spielplänen, Kadern und Logos.
 * **Plattformen & UI:** Windows-Desktop-App (Tauri 2) und offlinefähige Browser-/iPad-PWA (WASM + Service Worker)
   im einheitlichen NVIDIA Dark-First Designsystem ([DESIGN.md](DESIGN.md)).
-* **Startbildschirm** mit Checkboxen für alle 13 Wettbewerbe; nur gewählte werden simuliert.
+* **Startbildschirm** mit Checkboxen für alle 20 Wettbewerbe; nur gewählte werden simuliert.
 
 ### Architektur
 
@@ -101,7 +102,7 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │   ├── data/
 │   │   │   ├── leagues/NN_name.json        Liga-Definition: Vereine, Stärke, Budget, Kader-Template
 │   │   │   ├── schedules/<liga-id>.json    echter Spielplan 2026/27 (Paarung, Spieltag, Datum)
-│   │   │   ├── squads/NN_name.json         echte Kader (TheSportsDB); 09_europa.json = 18 CL-Externe
+│   │   │   ├── squads/NN_name.json         echte Kader (TheSportsDB); 15_europa.json = 26 CL-/EL-Externe
 │   │   │   └── competitions/<id>.json      Pokal/CL: Stufen, Teilnehmer, ggf. Ligaphase + externe Klubs
 │   │   ├── src/
 │   │   │   ├── lib.rs            Modul-Exports, re-exportiert model::* und GameState
@@ -194,7 +195,7 @@ als npm-Dev-Dependency in `frontend/`.
 
 ```powershell
 git clone <repo-url> fussball-manager; cd fussball-manager       # bzw. das Worktree-Verzeichnis (jiaolong)
-cargo test --workspace                  # 1. Workspace bauen + testen (56 Tests; bettet die JSON-Daten ein)
+cargo test --workspace                  # 1. Workspace bauen + testen (61 Tests; bettet die JSON-Daten ein)
 npm run setup                           # 2. = npm --prefix frontend install
 npm --prefix frontend run check         # 3. svelte-check: 0 Fehler (2 bekannte Warnungen)
 
@@ -211,7 +212,7 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 node frontend/node_modules/@tauri-apps/cli/tauri.js build
 
 # 4d. Browser/PWA ohne Tauri (WASM-Release-Build + Vite-Bundle)
-npm --prefix frontend run wasm          # wasm-pack --release -> frontend/public/wasm/ (~2,86 MB roh / ~624,8 KB gzip)
+npm --prefix frontend run wasm          # wasm-pack --release -> frontend/public/wasm/ (~4,14 MB roh / ~817,6 KB gzip)
 npm --prefix frontend run build:web     # Produktions-Build nach frontend/dist (oder: npm --prefix frontend run build:pwa)
 npm --prefix frontend run preview -- --host 127.0.0.1 --port 4173   # lokaler PWA-Preview-Server
 npm run dev:web                         # Entwicklungsserver http://localhost:1420
@@ -220,7 +221,7 @@ npm run dev:web                         # Entwicklungsserver http://localhost:14
 ### Browser-PWA, Offline-Caching & Auf dem iPad installieren (PWA)
 
 * **Subpath-fähiger Build:** `frontend/vite.config.ts` nutzt `base: env.VITE_BASE_PATH || "./"`; `index.html`, `manifest.webmanifest`, `transport.ts` und `sw.js` lösen alle Pfade relativ (`./` bzw. `self.registration.scope`) auf. Damit funktioniert derselbe Build unter `/`, unter `/<repo>/` (GitHub Pages) und in Tauri.
-* **WASM-Größe & Optimierung:** `crates/sim-wasm` wird im Release-Profil (`opt-level = "s"`, `lto = true`, zzgl. `wasm-opt` durch `wasm-pack`) gebaut. Die fertige `sim_wasm_bg.wasm` (inkl. aller 180 Klubs, 4.958 Spieler mit EA-SPORTS-FC-27-Detailattributen, Spielplänen & Pokalen) ist **~2,86 MB roh (3.000.000 Bytes)** bzw. **~624,8 KB gzipped (639.747 Bytes)** groß.
+* **WASM-Größe & Optimierung:** `crates/sim-wasm` wird im Release-Profil (`opt-level = "s"`, `lto = true`, zzgl. `wasm-opt` durch `wasm-pack`) gebaut. Die fertige `sim_wasm_bg.wasm` (inkl. aller 288 Klubs, 8.418 Spieler mit EA-SPORTS-FC-27-Detailattributen, 14 Ligen & 6 Pokalen) ist **~4,14 MB roh (4.343.961 Bytes)** bzw. **~817,6 KB gzipped (837.196 Bytes)** groß.
 * **Service Worker & Offline-Betrieb (`frontend/public/sw.js`):** Wird ausschließlich im Browser-Produktionsbuild registriert (`./sw.js`, Scope `./`, niemals in Tauri). Precached App-Shell, `manifest.webmanifest`, alle Icons unter `./icons/` sowie `./wasm/sim_wasm.js` + `./wasm/sim_wasm_bg.wasm` relativ zur Scope-URL. Navigations-/HTML-Anfragen laufen **Network-First** (mit Cache-Fallback), gehashte Vite-Assets (`./assets/`) **Cache-First**, WASM/Manifest/Icons **Stale-While-Revalidate**. Externe Vereinslogos (`thesportsdb.com`) werden in einem eigenen Cache (`saison-logos-v1`) zwischengespeichert und offline sauber abgefangen, sodass die App komplett offline startet und Spielstände + Editor-Daten aus **IndexedDB** lädt.
 * **Auf dem iPad installieren (PWA):**
   * **Weg A (Empfohlen, dauerhaft mit HTTPS) – GitHub Pages:** Repo pushen, in GitHub unter *Settings → Pages → Source: GitHub Actions* aktivieren (`.github/workflows/deploy-pwa.yml` baut WASM + `frontend/dist` inkl. `.nojekyll` und deployt automatisch). Die URL auf dem iPad in **Safari** öffnen → **Teilen → Zum Home-Bildschirm** → ab dann komplett offline im Vollbild (`display: standalone`, `viewport-fit=cover` + `env(safe-area-inset-*)`).
@@ -253,7 +254,7 @@ npm run dev:web                         # Entwicklungsserver http://localhost:14
 
 ```powershell
 cargo fmt --all -- --check              # Formatierung (Fix: cargo fmt --all); Ausgabe leer = ok
-cargo test --workspace                  # alle 56 Workspace-Tests (53 in sim-core über 8 Suiten + 3 in src-tauri)
+cargo test --workspace                  # alle 61 Workspace-Tests (58 in sim-core über 8 Suiten + 3 in src-tauri)
 npm --prefix frontend run check         # svelte-check -> "0 errors" (2 bekannte state_referenced_locally-Warnungen)
 cargo check -p sim-wasm --target wasm32-unknown-unknown   # Kern muss WASM-kompatibel bleiben
 npm run build:web                       # optional: Vite-Produktionsbuild
@@ -333,13 +334,16 @@ Ligen, für die klassischen Liga-Tests).
 
   | Wettbewerb | ID | | Wettbewerb | ID |
   |---|---|---|---|---|
-  | Bundesliga | 4331 | | Serie A | 4332 |
-  | 2. Bundesliga | 4399 | | Serie B | 4394 |
-  | Premier League | 4328 | | UEFA Champions League | 4480 |
-  | Championship | 4329 | | DFB-Pokal | 4485 |
-  | LaLiga | 4335 | | FA Cup | 4482 |
-  | LaLiga 2 | 4400 | | Copa del Rey | 4483 |
-  | | | | Coppa Italia | 4506 |
+  | Bundesliga | 4331 | | Ligue 1 | 4334 |
+  | 2. Bundesliga | 4399 | | Eredivisie | 4337 |
+  | Premier League | 4328 | | Danish Superliga | 4340 |
+  | Championship | 4329 | | Eliteserien | 4358 |
+  | LaLiga | 4335 | | Primeira Liga | 4344 |
+  | LaLiga 2 | 4400 | | Süper Lig | 4339 |
+  | Serie A | 4332 | | UEFA Champions League | 4480 |
+  | Serie B | 4394 | | UEFA Europa League | 4481 |
+  | DFB-Pokal | 4485 | | FA Cup | 4482 |
+  | Copa del Rey | 4483 | | Coppa Italia | 4506 |
 
 * **Vorgehen Spielplan:** `schedule/league/<id>/2026-2027` ziehen; nur reguläre Runden (1..N) übernehmen
   (Playoff-/Sonderrunden wie 0/160/170/180 verwerfen); Paarung + Datum nach `data/schedules/<liga>.json`;

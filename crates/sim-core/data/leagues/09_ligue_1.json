@@ -1,0 +1,99 @@
+{
+  "id": "ligue-1",
+  "name": "Ligue 1",
+  "country": "Frankreich",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "Paris SG",
+      "short": "PAR",
+      "strength": 88
+    },
+    {
+      "name": "Lyon",
+      "short": "LYO",
+      "strength": 78
+    },
+    {
+      "name": "Monaco",
+      "short": "MON",
+      "strength": 78
+    },
+    {
+      "name": "Rennes",
+      "short": "REN",
+      "strength": 78
+    },
+    {
+      "name": "Marseille",
+      "short": "OLM",
+      "strength": 77
+    },
+    {
+      "name": "Nice",
+      "short": "NIC",
+      "strength": 76
+    },
+    {
+      "name": "Paris FC",
+      "short": "PAR",
+      "strength": 76
+    },
+    {
+      "name": "Strasbourg",
+      "short": "STR",
+      "strength": 75
+    },
+    {
+      "name": "Lille OSC",
+      "short": "LIL",
+      "strength": 74
+    },
+    {
+      "name": "Angers",
+      "short": "ANG",
+      "strength": 73
+    },
+    {
+      "name": "Brest",
+      "short": "BRS",
+      "strength": 73
+    },
+    {
+      "name": "Lorient",
+      "short": "LOR",
+      "strength": 73
+    },
+    {
+      "name": "Toulouse",
+      "short": "TOU",
+      "strength": 73
+    },
+    {
+      "name": "Auxerre",
+      "short": "AUX",
+      "strength": 72
+    },
+    {
+      "name": "Le Havre",
+      "short": "HAC",
+      "strength": 72
+    },
+    {
+      "name": "RC Lens",
+      "short": "LEN",
+      "strength": 72
+    },
+    {
+      "name": "Troyes",
+      "short": "TRO",
+      "strength": 71
+    },
+    {
+      "name": "Le Mans",
+      "short": "LEM",
+      "strength": 70
+    }
+  ]
+}

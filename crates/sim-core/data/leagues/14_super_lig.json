@@ -1,0 +1,99 @@
+{
+  "id": "super-lig",
+  "name": "Süper Lig",
+  "country": "Türkei",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "Beşiktaş",
+      "short": "BEŞ",
+      "strength": 77
+    },
+    {
+      "name": "Trabzonspor",
+      "short": "TRA",
+      "strength": 76
+    },
+    {
+      "name": "Fenerbahçe",
+      "short": "FEN",
+      "strength": 72
+    },
+    {
+      "name": "Galatasaray",
+      "short": "GAL",
+      "strength": 72
+    },
+    {
+      "name": "İstanbul Başakşehir",
+      "short": "İST",
+      "strength": 72
+    },
+    {
+      "name": "Konyaspor",
+      "short": "KON",
+      "strength": 71
+    },
+    {
+      "name": "Samsunspor",
+      "short": "SAM",
+      "strength": 71
+    },
+    {
+      "name": "Çorum",
+      "short": "ÇOR",
+      "strength": 71
+    },
+    {
+      "name": "Gaziantep",
+      "short": "GAZ",
+      "strength": 70
+    },
+    {
+      "name": "Göztepe",
+      "short": "GÖZ",
+      "strength": 70
+    },
+    {
+      "name": "Kasımpaşa",
+      "short": "KAS",
+      "strength": 70
+    },
+    {
+      "name": "Alanyaspor",
+      "short": "ALA",
+      "strength": 69
+    },
+    {
+      "name": "Amed",
+      "short": "AME",
+      "strength": 69
+    },
+    {
+      "name": "Erzurumspor",
+      "short": "ERZ",
+      "strength": 69
+    },
+    {
+      "name": "Kocaelispor",
+      "short": "KOC",
+      "strength": 69
+    },
+    {
+      "name": "Rizespor",
+      "short": "RIZ",
+      "strength": 69
+    },
+    {
+      "name": "Gençlerbirliği",
+      "short": "GEN",
+      "strength": 68
+    },
+    {
+      "name": "Eyüpspor",
+      "short": "EYÜ",
+      "strength": 67
+    }
+  ]
+}

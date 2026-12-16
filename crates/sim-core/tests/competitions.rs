@@ -11,12 +11,12 @@ fn sel(leagues: &[&str], comps: &[&str]) -> Selection {
 }
 
 #[test]
-fn default_selection_contains_all_thirteen() {
+fn default_selection_contains_all_twenty() {
     let s = GameState::new_embedded(1);
-    assert_eq!(s.selection.leagues.len(), 8);
-    assert_eq!(s.selection.competitions.len(), 5);
-    assert_eq!(s.leagues.len(), 8);
-    assert_eq!(s.competitions.len(), 5);
+    assert_eq!(s.selection.leagues.len(), 14);
+    assert_eq!(s.selection.competitions.len(), 6);
+    assert_eq!(s.leagues.len(), 14);
+    assert_eq!(s.competitions.len(), 6);
 }
 
 #[test]
@@ -73,15 +73,18 @@ fn knockout_rounds_are_ordered_and_shrink() {
         assert_eq!(ko.last().unwrap().survivors, 1, "{} endet mit Finale", c.id);
         assert!(ko.windows(2).all(|w| w[0].survivors > w[1].survivors));
     }
-    let cl = s.competition("champions-league").unwrap();
-    assert_eq!(
-        cl.rounds
-            .iter()
-            .filter(|r| r.phase == RoundPhase::LeaguePhase)
-            .count(),
-        8
-    );
-    assert_eq!(cl.fixtures.len(), 144);
+    for comp_id in ["champions-league", "europa-league"] {
+        let euro = s.competition(comp_id).unwrap();
+        assert_eq!(
+            euro.rounds
+                .iter()
+                .filter(|r| r.phase == RoundPhase::LeaguePhase)
+                .count(),
+            8
+        );
+        assert_eq!(euro.fixtures.len(), 144);
+        assert_eq!(euro.participants.len(), 36);
+    }
 }
 
 #[test]
@@ -195,7 +198,7 @@ fn cup_match_via_ticker_and_state_roundtrip() {
     let back: GameState = serde_json::from_str(&json).unwrap();
     assert_eq!(back.selection, s.selection);
     assert_eq!(back.calendar.len(), s.calendar.len());
-    assert_eq!(back.competitions.len(), 5);
+    assert_eq!(back.competitions.len(), 6);
 }
 
 #[test]
@@ -203,7 +206,7 @@ fn api_catalog_and_new_game_selection() {
     use serde_json::json;
     let mut s = GameState::new_embedded(1);
     let cat = sim_core::api::dispatch(&mut s, "catalog", json!({})).unwrap();
-    assert_eq!(cat.as_array().unwrap().len(), 13);
+    assert_eq!(cat.as_array().unwrap().len(), 20);
     let ov = sim_core::api::dispatch(
         &mut s,
         "new_game",
@@ -223,7 +226,7 @@ fn api_catalog_and_new_game_selection() {
 #[test]
 fn external_clubs_have_real_complete_squads() {
     let s = GameState::new_embedded(1);
-    assert_eq!(s.external_clubs.len(), 18);
+    assert_eq!(s.external_clubs.len(), 26);
     for c in &s.external_clubs {
         assert!(c.players.len() >= 18, "{}: {}", c.name, c.players.len());
         let gks = c
@@ -253,7 +256,7 @@ fn external_clubs_have_real_complete_squads() {
         .flat_map(|c| &c.players)
         .filter(|p| p.api_id.is_some())
         .count();
-    assert!(ext_with_id > 18 * 18);
+    assert!(ext_with_id > 26 * 18);
 }
 
 #[test]

@@ -1,0 +1,777 @@
+{
+ "league_id": "superliga",
+ "season": "2026/27",
+ "source": "Berger-Doppelrunde mit realen Spieltagsterminen (TheSportsDB v2 schedule/league/4340/2026-2027)",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "Lyngby",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "AC Horsens",
+     "away": "FC Midtjylland",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "FC Copenhagen",
+     "away": "Viborg",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "Sønderjyske",
+     "away": "FC Nordsjælland",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "Randers FC",
+     "away": "Silkeborg IF",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "Odense BK",
+     "away": "Brøndby",
+     "date": "2026-07-26"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "AC Horsens",
+     "away": "AGF Aarhus",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "Lyngby",
+     "away": "Viborg",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "Sønderjyske",
+     "away": "FC Midtjylland",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "FC Copenhagen",
+     "away": "Silkeborg IF",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "Odense BK",
+     "away": "FC Nordsjælland",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "Randers FC",
+     "away": "Brøndby",
+     "date": "2026-08-02"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "Viborg",
+     "date": "2026-08-10"
+    },
+    {
+     "home": "Sønderjyske",
+     "away": "AC Horsens",
+     "date": "2026-08-10"
+    },
+    {
+     "home": "Lyngby",
+     "away": "Silkeborg IF",
+     "date": "2026-08-10"
+    },
+    {
+     "home": "Odense BK",
+     "away": "FC Midtjylland",
+     "date": "2026-08-10"
+    },
+    {
+     "home": "FC Copenhagen",
+     "away": "Brøndby",
+     "date": "2026-08-10"
+    },
+    {
+     "home": "Randers FC",
+     "away": "FC Nordsjælland",
+     "date": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Sønderjyske",
+     "away": "AGF Aarhus",
+     "date": "2026-08-17"
+    },
+    {
+     "home": "Viborg",
+     "away": "Silkeborg IF",
+     "date": "2026-08-17"
+    },
+    {
+     "home": "Odense BK",
+     "away": "AC Horsens",
+     "date": "2026-08-17"
+    },
+    {
+     "home": "Lyngby",
+     "away": "Brøndby",
+     "date": "2026-08-17"
+    },
+    {
+     "home": "Randers FC",
+     "away": "FC Midtjylland",
+     "date": "2026-08-17"
+    },
+    {
+     "home": "FC Copenhagen",
+     "away": "FC Nordsjælland",
+     "date": "2026-08-17"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "Silkeborg IF",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Odense BK",
+     "away": "Sønderjyske",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Viborg",
+     "away": "Brøndby",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Randers FC",
+     "away": "AC Horsens",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Lyngby",
+     "away": "FC Nordsjælland",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "FC Copenhagen",
+     "away": "FC Midtjylland",
+     "date": "2026-08-24"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Odense BK",
+     "away": "AGF Aarhus",
+     "date": "2026-08-31"
+    },
+    {
+     "home": "Silkeborg IF",
+     "away": "Brøndby",
+     "date": "2026-08-31"
+    },
+    {
+     "home": "Randers FC",
+     "away": "Sønderjyske",
+     "date": "2026-08-31"
+    },
+    {
+     "home": "Viborg",
+     "away": "FC Nordsjælland",
+     "date": "2026-08-31"
+    },
+    {
+     "home": "FC Copenhagen",
+     "away": "AC Horsens",
+     "date": "2026-08-31"
+    },
+    {
+     "home": "Lyngby",
+     "away": "FC Midtjylland",
+     "date": "2026-08-31"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "Brøndby",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Randers FC",
+     "away": "Odense BK",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Silkeborg IF",
+     "away": "FC Nordsjælland",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "FC Copenhagen",
+     "away": "Sønderjyske",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Viborg",
+     "away": "FC Midtjylland",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Lyngby",
+     "away": "AC Horsens",
+     "date": "2026-09-06"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Randers FC",
+     "away": "AGF Aarhus",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Brøndby",
+     "away": "FC Nordsjælland",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "FC Copenhagen",
+     "away": "Odense BK",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Silkeborg IF",
+     "away": "FC Midtjylland",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Lyngby",
+     "away": "Sønderjyske",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Viborg",
+     "away": "AC Horsens",
+     "date": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "FC Nordsjælland",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "FC Copenhagen",
+     "away": "Randers FC",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Brøndby",
+     "away": "FC Midtjylland",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Lyngby",
+     "away": "Odense BK",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Silkeborg IF",
+     "away": "AC Horsens",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Viborg",
+     "away": "Sønderjyske",
+     "date": "2026-09-20"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "FC Copenhagen",
+     "away": "AGF Aarhus",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "FC Nordsjælland",
+     "away": "FC Midtjylland",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Lyngby",
+     "away": "Randers FC",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Brøndby",
+     "away": "AC Horsens",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Viborg",
+     "away": "Odense BK",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Silkeborg IF",
+     "away": "Sønderjyske",
+     "date": "2026-10-11"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "FC Midtjylland",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Lyngby",
+     "away": "FC Copenhagen",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "FC Nordsjælland",
+     "away": "AC Horsens",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Viborg",
+     "away": "Randers FC",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Brøndby",
+     "away": "Sønderjyske",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Silkeborg IF",
+     "away": "Odense BK",
+     "date": "2026-10-18"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Lyngby",
+     "away": "AGF Aarhus",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "FC Midtjylland",
+     "away": "AC Horsens",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Viborg",
+     "away": "FC Copenhagen",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "FC Nordsjælland",
+     "away": "Sønderjyske",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Silkeborg IF",
+     "away": "Randers FC",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Brøndby",
+     "away": "Odense BK",
+     "date": "2026-10-25"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "AC Horsens",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Viborg",
+     "away": "Lyngby",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "FC Midtjylland",
+     "away": "Sønderjyske",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Silkeborg IF",
+     "away": "FC Copenhagen",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "FC Nordsjælland",
+     "away": "Odense BK",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Brøndby",
+     "away": "Randers FC",
+     "date": "2026-11-01"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Viborg",
+     "away": "AGF Aarhus",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "AC Horsens",
+     "away": "Sønderjyske",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Silkeborg IF",
+     "away": "Lyngby",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "FC Midtjylland",
+     "away": "Odense BK",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Brøndby",
+     "away": "FC Copenhagen",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "FC Nordsjælland",
+     "away": "Randers FC",
+     "date": "2026-11-08"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "Sønderjyske",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Silkeborg IF",
+     "away": "Viborg",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "AC Horsens",
+     "away": "Odense BK",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Brøndby",
+     "away": "Lyngby",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "FC Midtjylland",
+     "away": "Randers FC",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "FC Nordsjælland",
+     "away": "FC Copenhagen",
+     "date": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "Silkeborg IF",
+     "away": "AGF Aarhus",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Sønderjyske",
+     "away": "Odense BK",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Brøndby",
+     "away": "Viborg",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "AC Horsens",
+     "away": "Randers FC",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "FC Nordsjælland",
+     "away": "Lyngby",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "FC Midtjylland",
+     "away": "FC Copenhagen",
+     "date": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "Odense BK",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Brøndby",
+     "away": "Silkeborg IF",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Sønderjyske",
+     "away": "Randers FC",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "FC Nordsjælland",
+     "away": "Viborg",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "AC Horsens",
+     "away": "FC Copenhagen",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "FC Midtjylland",
+     "away": "Lyngby",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Brøndby",
+     "away": "AGF Aarhus",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Odense BK",
+     "away": "Randers FC",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "FC Nordsjælland",
+     "away": "Silkeborg IF",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Sønderjyske",
+     "away": "FC Copenhagen",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "FC Midtjylland",
+     "away": "Viborg",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "AC Horsens",
+     "away": "Lyngby",
+     "date": "2027-02-21"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "Randers FC",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "FC Nordsjælland",
+     "away": "Brøndby",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Odense BK",
+     "away": "FC Copenhagen",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "FC Midtjylland",
+     "away": "Silkeborg IF",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Sønderjyske",
+     "away": "Lyngby",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "AC Horsens",
+     "away": "Viborg",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "FC Nordsjælland",
+     "away": "AGF Aarhus",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Randers FC",
+     "away": "FC Copenhagen",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "FC Midtjylland",
+     "away": "Brøndby",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Odense BK",
+     "away": "Lyngby",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "AC Horsens",
+     "away": "Silkeborg IF",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Sønderjyske",
+     "away": "Viborg",
+     "date": "2027-03-07"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "AGF Aarhus",
+     "away": "FC Copenhagen",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "FC Midtjylland",
+     "away": "FC Nordsjælland",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Randers FC",
+     "away": "Lyngby",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "AC Horsens",
+     "away": "Brøndby",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Odense BK",
+     "away": "Viborg",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Sønderjyske",
+     "away": "Silkeborg IF",
+     "date": "2027-03-14"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "FC Midtjylland",
+     "away": "AGF Aarhus",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "FC Copenhagen",
+     "away": "Lyngby",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "AC Horsens",
+     "away": "FC Nordsjælland",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Randers FC",
+     "away": "Viborg",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Sønderjyske",
+     "away": "Brøndby",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Odense BK",
+     "away": "Silkeborg IF",
+     "date": "2027-03-21"
+    }
+   ]
+  }
+ ]
+}

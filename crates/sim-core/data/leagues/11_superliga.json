@@ -1,0 +1,69 @@
+{
+  "id": "superliga",
+  "name": "Danish Superliga",
+  "country": "Dänemark",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "AGF Aarhus",
+      "short": "AGF",
+      "strength": 72
+    },
+    {
+      "name": "FC Midtjylland",
+      "short": "MID",
+      "strength": 72
+    },
+    {
+      "name": "FC Copenhagen",
+      "short": "FCK",
+      "strength": 70
+    },
+    {
+      "name": "FC Nordsjælland",
+      "short": "NOR",
+      "strength": 69
+    },
+    {
+      "name": "Randers FC",
+      "short": "RAN",
+      "strength": 69
+    },
+    {
+      "name": "Brøndby",
+      "short": "BRO",
+      "strength": 68
+    },
+    {
+      "name": "Odense BK",
+      "short": "OBK",
+      "strength": 66
+    },
+    {
+      "name": "Silkeborg IF",
+      "short": "SIF",
+      "strength": 66
+    },
+    {
+      "name": "Sønderjyske",
+      "short": "SØN",
+      "strength": 66
+    },
+    {
+      "name": "Viborg",
+      "short": "VIB",
+      "strength": 66
+    },
+    {
+      "name": "AC Horsens",
+      "short": "ACH",
+      "strength": 64
+    },
+    {
+      "name": "Lyngby",
+      "short": "LBK",
+      "strength": 64
+    }
+  ]
+}

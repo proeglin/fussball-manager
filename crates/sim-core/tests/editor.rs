@@ -34,10 +34,14 @@ fn valid_input() -> NewPlayerInput {
 }
 
 #[test]
-fn lists_all_180_clubs_with_search_and_league_filter() {
+fn lists_all_288_clubs_with_search_and_league_filter() {
     let db = CustomDatabase::default();
     let all = editor::list_clubs(&db, None, None).unwrap();
-    assert_eq!(all.len(), 180, "8 Ligen + 18 CL-Externe = 180 Vereine");
+    assert_eq!(
+        all.len(),
+        288,
+        "14 Ligen (262) + 26 CL/EL-Externe = 288 Vereine"
+    );
 
     let bayern = editor::list_clubs(&db, Some("bayern"), None).unwrap();
     assert_eq!(bayern.len(), 1);
@@ -46,7 +50,7 @@ fn lists_all_180_clubs_with_search_and_league_filter() {
     assert!(!bayern[0].modified);
 
     let externals = editor::list_clubs(&db, None, Some("extern")).unwrap();
-    assert_eq!(externals.len(), 18);
+    assert_eq!(externals.len(), 26);
     assert!(externals.iter().all(|c| c.league_id == "extern"));
 }
 

@@ -1,0 +1,1707 @@
+{
+ "league_id": "eredivisie",
+ "season": "2026/27",
+ "source": "TheSportsDB v2 schedule/league/4337/2026-2027",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Cambuur",
+     "away": "Excelsior",
+     "date": "2026-08-07"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Telstar",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Willem II",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Fortuna Sittard",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "ADO Den Haag",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Feyenoord",
+     "date": "2026-08-09"
+    },
+    {
+     "home": "PEC Zwolle",
+     "away": "Ajax",
+     "date": "2026-08-09"
+    },
+    {
+     "home": "Groningen",
+     "away": "Utrecht",
+     "date": "2026-08-09"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "Twente",
+     "date": "2026-08-09"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Telstar",
+     "away": "Sparta Rotterdam",
+     "date": "2026-08-14"
+    },
+    {
+     "home": "Willem II",
+     "away": "NEC Nijmegen",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Utrecht",
+     "away": "AZ Alkmaar",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Excelsior",
+     "away": "PSV Eindhoven",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Cambuur",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Groningen",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Go Ahead Eagles",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Twente",
+     "away": "PEC Zwolle",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Ajax",
+     "away": "Heerenveen",
+     "date": "2026-08-16"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Fortuna Sittard",
+     "away": "AZ Alkmaar",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Utrecht",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "PEC Zwolle",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "ADO Den Haag",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Groningen",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Feyenoord",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Excelsior",
+     "date": "2026-09-08"
+    },
+    {
+     "home": "Twente",
+     "away": "Telstar",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "Ajax",
+     "away": "Willem II",
+     "date": "2026-09-15"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Groningen",
+     "away": "Fortuna Sittard",
+     "date": "2026-08-28"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Sparta Rotterdam",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Go Ahead Eagles",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "PEC Zwolle",
+     "away": "NEC Nijmegen",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Utrecht",
+     "away": "PSV Eindhoven",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Willem II",
+     "away": "Heerenveen",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "ADO Den Haag",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Telstar",
+     "away": "Ajax",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Twente",
+     "date": "2026-08-30"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Sparta Rotterdam",
+     "away": "PEC Zwolle",
+     "date": "2026-09-04"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Feyenoord",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Ajax",
+     "away": "PSV Eindhoven",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Willem II",
+     "away": "Excelsior",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Groningen",
+     "away": "Twente",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "AZ Alkmaar",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Telstar",
+     "away": "Cambuur",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Fortuna Sittard",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Go Ahead Eagles",
+     "date": "2026-09-08"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "AZ Alkmaar",
+     "away": "Willem II",
+     "date": "2026-09-11"
+    },
+    {
+     "home": "Twente",
+     "away": "ADO Den Haag",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Groningen",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Ajax",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Cambuur",
+     "away": "NEC Nijmegen",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "Telstar",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Utrecht",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Sparta Rotterdam",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "PEC Zwolle",
+     "away": "Feyenoord",
+     "date": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Groningen",
+     "away": "PEC Zwolle",
+     "date": "2026-09-18"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Heerenveen",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Cambuur",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Ajax",
+     "away": "Excelsior",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Willem II",
+     "away": "Fortuna Sittard",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Utrecht",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Telstar",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Go Ahead Eagles",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Twente",
+     "away": "PSV Eindhoven",
+     "date": "2026-09-20"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "PSV Eindhoven",
+     "away": "Heerenveen",
+     "date": "2026-10-09"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "AZ Alkmaar",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Sparta Rotterdam",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Ajax",
+     "away": "NEC Nijmegen",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Twente",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Willem II",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "PEC Zwolle",
+     "away": "Cambuur",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Telstar",
+     "away": "ADO Den Haag",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Groningen",
+     "date": "2026-10-11"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Heerenveen",
+     "away": "Excelsior",
+     "date": "2026-10-16"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "PSV Eindhoven",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Telstar",
+     "away": "Feyenoord",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Willem II",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Fortuna Sittard",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "PEC Zwolle",
+     "away": "Go Ahead Eagles",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Twente",
+     "away": "Utrecht",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Cambuur",
+     "away": "AZ Alkmaar",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Groningen",
+     "away": "Ajax",
+     "date": "2026-10-18"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Telstar",
+     "date": "2026-10-23"
+    },
+    {
+     "home": "Utrecht",
+     "away": "PEC Zwolle",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Willem II",
+     "away": "Cambuur",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Heerenveen",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Excelsior",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Feyenoord",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Groningen",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Ajax",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Twente",
+     "date": "2026-10-25"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Feyenoord",
+     "away": "Fortuna Sittard",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Willem II",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "NEC Nijmegen",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Ajax",
+     "away": "AZ Alkmaar",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Go Ahead Eagles",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "PEC Zwolle",
+     "away": "ADO Den Haag",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Twente",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Telstar",
+     "away": "Utrecht",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Groningen",
+     "away": "Sparta Rotterdam",
+     "date": "2026-11-01"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Willem II",
+     "away": "PEC Zwolle",
+     "date": "2026-11-06"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Telstar",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Go Ahead Eagles",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Sparta Rotterdam",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Cambuur",
+     "away": "PSV Eindhoven",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "Feyenoord",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Utrecht",
+     "away": "NEC Nijmegen",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Twente",
+     "away": "Ajax",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Groningen",
+     "date": "2026-11-08"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Groningen",
+     "away": "Heerenveen",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Cambuur",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Excelsior",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "PSV Eindhoven",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Telstar",
+     "away": "PEC Zwolle",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Ajax",
+     "away": "ADO Den Haag",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Fortuna Sittard",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Twente",
+     "away": "Willem II",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "AZ Alkmaar",
+     "date": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Groningen",
+     "away": "Willem II",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Telstar",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Go Ahead Eagles",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Sparta Rotterdam",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "PEC Zwolle",
+     "away": "AZ Alkmaar",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Utrecht",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Heerenveen",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Ajax",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Twente",
+     "date": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Telstar",
+     "away": "Groningen",
+     "date": "2026-12-04"
+    },
+    {
+     "home": "Willem II",
+     "away": "Feyenoord",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "PSV Eindhoven",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "PEC Zwolle",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "NEC Nijmegen",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Ajax",
+     "away": "Utrecht",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Excelsior",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "Cambuur",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Twente",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "PEC Zwolle",
+     "away": "Excelsior",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Fortuna Sittard",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "Go Ahead Eagles",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Ajax",
+     "away": "Cambuur",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Willem II",
+     "away": "ADO Den Haag",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Telstar",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "NEC Nijmegen",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Groningen",
+     "away": "Feyenoord",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Twente",
+     "away": "Sparta Rotterdam",
+     "date": "2027-02-06"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Telstar",
+     "away": "Willem II",
+     "date": "2026-12-18"
+    },
+    {
+     "home": "Excelsior",
+     "away": "AZ Alkmaar",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Sparta Rotterdam",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Heerenveen",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "PEC Zwolle",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Twente",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Ajax",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "ADO Den Haag",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Groningen",
+     "date": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Twente",
+     "away": "Fortuna Sittard",
+     "date": "2027-01-08"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Excelsior",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "PEC Zwolle",
+     "away": "Utrecht",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "Willem II",
+     "away": "Ajax",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Heerenveen",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Cambuur",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Telstar",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "PSV Eindhoven",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Groningen",
+     "away": "Go Ahead Eagles",
+     "date": "2027-01-10"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Heerenveen",
+     "away": "Sparta Rotterdam",
+     "date": "2027-01-15"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Feyenoord",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "PEC Zwolle",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "PSV Eindhoven",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Telstar",
+     "away": "NEC Nijmegen",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Ajax",
+     "away": "Groningen",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Twente",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "AZ Alkmaar",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Willem II",
+     "date": "2027-01-17"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "Excelsior",
+     "away": "Fortuna Sittard",
+     "date": "2027-01-22"
+    },
+    {
+     "home": "Ajax",
+     "away": "Telstar",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "ADO Den Haag",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "PEC Zwolle",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Twente",
+     "away": "Heerenveen",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Utrecht",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Cambuur",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Willem II",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Groningen",
+     "date": "2027-01-24"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Utrecht",
+     "away": "Excelsior",
+     "date": "2027-01-29"
+    },
+    {
+     "home": "PEC Zwolle",
+     "away": "Fortuna Sittard",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Willem II",
+     "away": "PSV Eindhoven",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Go Ahead Eagles",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Telstar",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Feyenoord",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Groningen",
+     "away": "NEC Nijmegen",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "Ajax",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Twente",
+     "away": "Cambuur",
+     "date": "2027-01-31"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "Willem II",
+     "away": "Sparta Rotterdam",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Ajax",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Twente",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Groningen",
+     "away": "AZ Alkmaar",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "ADO Den Haag",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "NEC Nijmegen",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "PEC Zwolle",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Utrecht",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Telstar",
+     "away": "Heerenveen",
+     "date": "2027-02-13"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "PEC Zwolle",
+     "away": "Groningen",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Ajax",
+     "away": "Go Ahead Eagles",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Cambuur",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Fortuna Sittard",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Utrecht",
+     "away": "ADO Den Haag",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Telstar",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "Willem II",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Sparta Rotterdam",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Twente",
+     "away": "Excelsior",
+     "date": "2027-02-20"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "Ajax",
+     "away": "Feyenoord",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Willem II",
+     "away": "Groningen",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Heerenveen",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Twente",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Utrecht",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "AZ Alkmaar",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Cambuur",
+     "away": "PEC Zwolle",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "PSV Eindhoven",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Telstar",
+     "away": "Go Ahead Eagles",
+     "date": "2027-02-27"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "PEC Zwolle",
+     "away": "Willem II",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Utrecht",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Ajax",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Groningen",
+     "away": "Telstar",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "NEC Nijmegen",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Heerenveen",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Excelsior",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Twente",
+     "away": "AZ Alkmaar",
+     "date": "2027-03-06"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Cambuur",
+     "date": "2027-03-06"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "Ajax",
+     "away": "PEC Zwolle",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Willem II",
+     "away": "Twente",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Excelsior",
+     "away": "NEC Nijmegen",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Sparta Rotterdam",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Groningen",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "Fortuna Sittard",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Feyenoord",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Cambuur",
+     "away": "ADO Den Haag",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Telstar",
+     "away": "PSV Eindhoven",
+     "date": "2027-03-13"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "PEC Zwolle",
+     "away": "Heerenveen",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Willem II",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Excelsior",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Groningen",
+     "away": "PSV Eindhoven",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Sparta Rotterdam",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Cambuur",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Ajax",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Twente",
+     "away": "Go Ahead Eagles",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Telstar",
+     "away": "Fortuna Sittard",
+     "date": "2027-03-20"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "Ajax",
+     "away": "Twente",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Willem II",
+     "away": "Utrecht",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Excelsior",
+     "away": "PEC Zwolle",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "AZ Alkmaar",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Feyenoord",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "Groningen",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "NEC Nijmegen",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Telstar",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "ADO Den Haag",
+     "date": "2027-04-03"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "PEC Zwolle",
+     "away": "PSV Eindhoven",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Willem II",
+     "away": "AZ Alkmaar",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "Feyenoord",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Groningen",
+     "away": "Excelsior",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Ajax",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Heerenveen",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Fortuna Sittard",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Go Ahead Eagles",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Telstar",
+     "away": "Twente",
+     "date": "2027-04-10"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "PEC Zwolle",
+     "away": "Telstar",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Willem II",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Ajax",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Cambuur",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Groningen",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Sparta Rotterdam",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "ADO Den Haag",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Utrecht",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Twente",
+     "away": "NEC Nijmegen",
+     "date": "2027-04-24"
+    }
+   ]
+  },
+  {
+   "matchday": 31,
+   "matches": [
+    {
+     "home": "Ajax",
+     "away": "Fortuna Sittard",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Excelsior",
+     "away": "Cambuur",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Groningen",
+     "away": "ADO Den Haag",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Willem II",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "Utrecht",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "PSV Eindhoven",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "PEC Zwolle",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Twente",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Telstar",
+     "away": "AZ Alkmaar",
+     "date": "2027-05-01"
+    }
+   ]
+  },
+  {
+   "matchday": 32,
+   "matches": [
+    {
+     "home": "PEC Zwolle",
+     "away": "Sparta Rotterdam",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Willem II",
+     "away": "Telstar",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "Excelsior",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "NEC Nijmegen",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "Ajax",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Go Ahead Eagles",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Feyenoord",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Twente",
+     "away": "Groningen",
+     "date": "2027-05-08"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Heerenveen",
+     "date": "2027-05-08"
+    }
+   ]
+  },
+  {
+   "matchday": 33,
+   "matches": [
+    {
+     "home": "Ajax",
+     "away": "Sparta Rotterdam",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Excelsior",
+     "away": "ADO Den Haag",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "PSV Eindhoven",
+     "away": "NEC Nijmegen",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "AZ Alkmaar",
+     "away": "PEC Zwolle",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Groningen",
+     "away": "Cambuur",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Fortuna Sittard",
+     "away": "Willem II",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Utrecht",
+     "away": "Telstar",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Go Ahead Eagles",
+     "away": "Heerenveen",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Twente",
+     "away": "Feyenoord",
+     "date": "2027-05-16"
+    }
+   ]
+  },
+  {
+   "matchday": 34,
+   "matches": [
+    {
+     "home": "PEC Zwolle",
+     "away": "Twente",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Willem II",
+     "away": "Go Ahead Eagles",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "ADO Den Haag",
+     "away": "AZ Alkmaar",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Feyenoord",
+     "away": "Groningen",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Heerenveen",
+     "away": "PSV Eindhoven",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "NEC Nijmegen",
+     "away": "Utrecht",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Cambuur",
+     "away": "Ajax",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Sparta Rotterdam",
+     "away": "Fortuna Sittard",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Telstar",
+     "away": "Excelsior",
+     "date": "2027-05-23"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1357 @@
+{
+ "league_id": "eliteserien",
+ "season": "2026/27",
+ "source": "TheSportsDB v2 schedule/league/4358/2026 (datiert in Saison 2026/27)",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Hamarkameratene",
+     "away": "Viking FK",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Molde",
+     "away": "Rosenborg",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Brann",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Lillestrøm",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Start",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Sandefjord",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Fredrikstad",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Bodø/Glimt",
+     "date": "2026-08-15"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Start",
+     "away": "Aalesund",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Molde",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Vålerenga",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Brann",
+     "away": "Tromsø",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Sarpsborg 08",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Kristiansund",
+     "date": "2026-08-24"
+    },
+    {
+     "home": "Bodø/Glimt",
+     "away": "Hamarkameratene",
+     "date": "2026-08-24"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Vålerenga",
+     "away": "Viking FK",
+     "date": "2026-09-03"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Brann",
+     "date": "2026-09-03"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Bodø/Glimt",
+     "date": "2026-09-03"
+    },
+    {
+     "home": "Molde",
+     "away": "Lillestrøm",
+     "date": "2026-09-03"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Start",
+     "date": "2026-09-03"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Rosenborg",
+     "date": "2026-09-03"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Fredrikstad",
+     "date": "2026-09-03"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Sandefjord",
+     "date": "2026-09-03"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Lillestrøm",
+     "away": "Start",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Kristiansund",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Bodø/Glimt",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Sarpsborg 08",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Aalesund",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Vålerenga",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Molde",
+     "away": "Hamarkameratene",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Brann",
+     "away": "Sandefjord",
+     "date": "2026-09-12"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Bodø/Glimt",
+     "away": "Aalesund",
+     "date": "2026-09-22"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Rosenborg",
+     "date": "2026-09-22"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Brann",
+     "date": "2026-09-22"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Lillestrøm",
+     "date": "2026-09-22"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2026-09-22"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Fredrikstad",
+     "date": "2026-09-22"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Tromsø",
+     "date": "2026-09-22"
+    },
+    {
+     "home": "Start",
+     "away": "Molde",
+     "date": "2026-09-22"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Fredrikstad",
+     "away": "Viking FK",
+     "date": "2026-10-01"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Brann",
+     "date": "2026-10-01"
+    },
+    {
+     "home": "Molde",
+     "away": "Vålerenga",
+     "date": "2026-10-01"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Kristiansund",
+     "date": "2026-10-01"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Start",
+     "date": "2026-10-01"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Sarpsborg 08",
+     "date": "2026-10-01"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Sandefjord",
+     "date": "2026-10-01"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Bodø/Glimt",
+     "date": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Viking FK",
+     "away": "Rosenborg",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Brann",
+     "away": "Fredrikstad",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Sarpsborg 08",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Hamarkameratene",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Aalesund",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Start",
+     "away": "Tromsø",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Bodø/Glimt",
+     "away": "Molde",
+     "date": "2026-10-11"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Hamarkameratene",
+     "away": "Vålerenga",
+     "date": "2026-10-20"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Fredrikstad",
+     "date": "2026-10-20"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Lillestrøm",
+     "date": "2026-10-20"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Viking FK",
+     "date": "2026-10-20"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Kristiansund",
+     "date": "2026-10-20"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Molde",
+     "date": "2026-10-20"
+    },
+    {
+     "home": "Start",
+     "away": "Bodø/Glimt",
+     "date": "2026-10-20"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Brann",
+     "date": "2026-10-20"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Brann",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Hamarkameratene",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Sandefjord",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Molde",
+     "away": "Kristiansund",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Aalesund",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Start",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Bodø/Glimt",
+     "away": "Tromsø",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Sarpsborg 08",
+     "date": "2026-10-30"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "Bodø/Glimt",
+     "away": "Brann",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Viking FK",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Lillestrøm",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Rosenborg",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Fredrikstad",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Molde",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Start",
+     "away": "Vålerenga",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Aalesund",
+     "date": "2026-11-08"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Aalesund",
+     "away": "Hamarkameratene",
+     "date": "2026-11-17"
+    },
+    {
+     "home": "Brann",
+     "away": "Sarpsborg 08",
+     "date": "2026-11-17"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Start",
+     "date": "2026-11-17"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Tromsø",
+     "date": "2026-11-17"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Bodø/Glimt",
+     "date": "2026-11-17"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Kristiansund",
+     "date": "2026-11-17"
+    },
+    {
+     "home": "Molde",
+     "away": "Sandefjord",
+     "date": "2026-11-17"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Viking FK",
+     "date": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Bodø/Glimt",
+     "away": "Vålerenga",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Rosenborg",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Brann",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Molde",
+     "away": "Fredrikstad",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Aalesund",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Start",
+     "away": "Sandefjord",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Tromsø",
+     "date": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Aalesund",
+     "away": "Molde",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Lillestrøm",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Vålerenga",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Brann",
+     "away": "Start",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Bodø/Glimt",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Kristiansund",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Hamarkameratene",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Viking FK",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Vålerenga",
+     "away": "Aalesund",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Bodø/Glimt",
+     "away": "Fredrikstad",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Tromsø",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Sarpsborg 08",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Molde",
+     "away": "Brann",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Start",
+     "away": "Rosenborg",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Sandefjord",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Tromsø",
+     "away": "Lillestrøm",
+     "date": "2026-12-25"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Start",
+     "date": "2026-12-25"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Viking FK",
+     "date": "2026-12-25"
+    },
+    {
+     "home": "Brann",
+     "away": "Vålerenga",
+     "date": "2026-12-25"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Molde",
+     "date": "2026-12-25"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Bodø/Glimt",
+     "date": "2026-12-25"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Hamarkameratene",
+     "date": "2026-12-25"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Fredrikstad",
+     "date": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "Bodø/Glimt",
+     "away": "Lillestrøm",
+     "date": "2027-01-04"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Hamarkameratene",
+     "date": "2027-01-04"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Sandefjord",
+     "date": "2027-01-04"
+    },
+    {
+     "home": "Start",
+     "away": "Viking FK",
+     "date": "2027-01-04"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Tromsø",
+     "date": "2027-01-04"
+    },
+    {
+     "home": "Brann",
+     "away": "Rosenborg",
+     "date": "2027-01-04"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Kristiansund",
+     "date": "2027-01-04"
+    },
+    {
+     "home": "Molde",
+     "away": "Sarpsborg 08",
+     "date": "2027-01-04"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Tromsø",
+     "away": "Brann",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Start",
+     "away": "Fredrikstad",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Bodø/Glimt",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Sarpsborg 08",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Aalesund",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Molde",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Rosenborg",
+     "date": "2027-01-13"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Bodø/Glimt",
+     "away": "Start",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Viking FK",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Lillestrøm",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Vålerenga",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Brann",
+     "away": "Hamarkameratene",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Kristiansund",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Molde",
+     "away": "Tromsø",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Sandefjord",
+     "date": "2027-01-23"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Bodø/Glimt",
+     "away": "Rosenborg",
+     "date": "2027-02-01"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Kristiansund",
+     "date": "2027-02-01"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Fredrikstad",
+     "date": "2027-02-01"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Brann",
+     "date": "2027-02-01"
+    },
+    {
+     "home": "Start",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2027-02-01"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Sarpsborg 08",
+     "date": "2027-02-01"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Molde",
+     "date": "2027-02-01"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Aalesund",
+     "date": "2027-02-01"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "Aalesund",
+     "away": "Start",
+     "date": "2027-02-11"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Bodø/Glimt",
+     "date": "2027-02-11"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Viking FK",
+     "date": "2027-02-11"
+    },
+    {
+     "home": "Brann",
+     "away": "Lillestrøm",
+     "date": "2027-02-11"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Hamarkameratene",
+     "date": "2027-02-11"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Tromsø",
+     "date": "2027-02-11"
+    },
+    {
+     "home": "Molde",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2027-02-11"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Vålerenga",
+     "date": "2027-02-11"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Lillestrøm",
+     "away": "Vålerenga",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Tromsø",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Sarpsborg 08",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Molde",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Aalesund",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Start",
+     "away": "Brann",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Kristiansund",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Bodø/Glimt",
+     "away": "Sandefjord",
+     "date": "2027-02-20"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "Sarpsborg 08",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2027-03-01"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Rosenborg",
+     "date": "2027-03-01"
+    },
+    {
+     "home": "Molde",
+     "away": "Aalesund",
+     "date": "2027-03-01"
+    },
+    {
+     "home": "Brann",
+     "away": "Bodø/Glimt",
+     "date": "2027-03-01"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Start",
+     "date": "2027-03-01"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Hamarkameratene",
+     "date": "2027-03-01"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Fredrikstad",
+     "date": "2027-03-01"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Lillestrøm",
+     "date": "2027-03-01"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "Brann",
+     "away": "Viking FK",
+     "date": "2027-03-11"
+    },
+    {
+     "home": "Bodø/Glimt",
+     "away": "Kristiansund",
+     "date": "2027-03-11"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Sandefjord",
+     "date": "2027-03-11"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Sarpsborg 08",
+     "date": "2027-03-11"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Tromsø",
+     "date": "2027-03-11"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Molde",
+     "date": "2027-03-11"
+    },
+    {
+     "home": "Start",
+     "away": "Hamarkameratene",
+     "date": "2027-03-11"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Vålerenga",
+     "date": "2027-03-11"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "Hamarkameratene",
+     "away": "Bodø/Glimt",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Aalesund",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Fredrikstad",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Molde",
+     "away": "Start",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Lillestrøm",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Rosenborg",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Tromsø",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Brann",
+     "date": "2027-03-20"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "Bodø/Glimt",
+     "away": "Viking FK",
+     "date": "2027-03-30"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Sandefjord",
+     "date": "2027-03-30"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Rosenborg",
+     "date": "2027-03-30"
+    },
+    {
+     "home": "Brann",
+     "away": "Molde",
+     "date": "2027-03-30"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Hamarkameratene",
+     "date": "2027-03-30"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Kristiansund",
+     "date": "2027-03-30"
+    },
+    {
+     "home": "Start",
+     "away": "Lillestrøm",
+     "date": "2027-03-30"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Tromsø",
+     "date": "2027-03-30"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "Rosenborg",
+     "away": "Start",
+     "date": "2027-04-08"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Brann",
+     "date": "2027-04-08"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Sarpsborg 08",
+     "date": "2027-04-08"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Aalesund",
+     "date": "2027-04-08"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Molde",
+     "date": "2027-04-08"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Bodø/Glimt",
+     "date": "2027-04-08"
+    },
+    {
+     "home": "Viking FK",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2027-04-08"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Vålerenga",
+     "date": "2027-04-08"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "Molde",
+     "away": "Bodø/Glimt",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Fredrikstad",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Viking FK",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Start",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Rosenborg",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Brann",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Sandefjord",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Lillestrøm",
+     "date": "2027-04-18"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "Bodø/Glimt",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2027-04-27"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "Molde",
+     "date": "2027-04-27"
+    },
+    {
+     "home": "Brann",
+     "away": "Kristiansund",
+     "date": "2027-04-27"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Aalesund",
+     "date": "2027-04-27"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Tromsø",
+     "date": "2027-04-27"
+    },
+    {
+     "home": "Start",
+     "away": "Sarpsborg 08",
+     "date": "2027-04-27"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Vålerenga",
+     "date": "2027-04-27"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Hamarkameratene",
+     "date": "2027-04-27"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "Molde",
+     "away": "Viking FK",
+     "date": "2027-05-07"
+    },
+    {
+     "home": "Aalesund",
+     "away": "Bodø/Glimt",
+     "date": "2027-05-07"
+    },
+    {
+     "home": "Vålerenga",
+     "away": "Rosenborg",
+     "date": "2027-05-07"
+    },
+    {
+     "home": "Hamarkameratene",
+     "away": "Sandefjord",
+     "date": "2027-05-07"
+    },
+    {
+     "home": "KFUM-Kameratene Oslo",
+     "away": "Fredrikstad",
+     "date": "2027-05-07"
+    },
+    {
+     "home": "Kristiansund",
+     "away": "Lillestrøm",
+     "date": "2027-05-07"
+    },
+    {
+     "home": "Sarpsborg 08",
+     "away": "Brann",
+     "date": "2027-05-07"
+    },
+    {
+     "home": "Tromsø",
+     "away": "Start",
+     "date": "2027-05-07"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "Bodø/Glimt",
+     "away": "Sarpsborg 08",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Brann",
+     "away": "Aalesund",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Fredrikstad",
+     "away": "Molde",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Lillestrøm",
+     "away": "Tromsø",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Rosenborg",
+     "away": "KFUM-Kameratene Oslo",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Sandefjord",
+     "away": "Vålerenga",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Start",
+     "away": "Kristiansund",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Viking FK",
+     "away": "Hamarkameratene",
+     "date": "2027-05-16"
+    }
+   ]
+  }
+ ]
+}

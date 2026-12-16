@@ -835,51 +835,6 @@
  ],
  "external_clubs": [
   {
-   "name": "Paris SG",
-   "short": "PAR",
-   "strength": 88
-  },
-  {
-   "name": "FC Porto",
-   "short": "POR",
-   "strength": 75
-  },
-  {
-   "name": "Sporting CP",
-   "short": "SPO",
-   "strength": 75
-  },
-  {
-   "name": "Lille OSC",
-   "short": "LIL",
-   "strength": 74
-  },
-  {
-   "name": "PSV Eindhoven",
-   "short": "PSV",
-   "strength": 74
-  },
-  {
-   "name": "Feyenoord",
-   "short": "FEY",
-   "strength": 73
-  },
-  {
-   "name": "Fenerbahçe",
-   "short": "FEN",
-   "strength": 72
-  },
-  {
-   "name": "Galatasaray",
-   "short": "GAL",
-   "strength": 72
-  },
-  {
-   "name": "RC Lens",
-   "short": "LEN",
-   "strength": 72
-  },
-  {
    "name": "Club Brugge",
    "short": "CLU",
    "strength": 70
@@ -895,11 +850,6 @@
    "strength": 67
   },
   {
-   "name": "Bodø/Glimt",
-   "short": "BOD",
-   "strength": 64
-  },
-  {
    "name": "LASK",
    "short": "LAS",
    "strength": 64
@@ -913,11 +863,6 @@
    "name": "Slovan Bratislava",
    "short": "SLB",
    "strength": 63
-  },
-  {
-   "name": "Viking FK",
-   "short": "VIK",
-   "strength": 62
   },
   {
    "name": "Sabah Baku",

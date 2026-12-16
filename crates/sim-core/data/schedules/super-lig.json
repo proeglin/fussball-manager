@@ -1,0 +1,1707 @@
+{
+ "league_id": "super-lig",
+ "season": "2026/27",
+ "source": "TheSportsDB v2 schedule/league/4339/2026-2027",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Galatasaray",
+     "away": "Çorum",
+     "date": "2026-08-14"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Rizespor",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Fenerbahçe",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Trabzonspor",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Alanyaspor",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Beşiktaş",
+     "away": "Eyüpspor",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Kocaelispor",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Amed",
+     "away": "Erzurumspor",
+     "date": "2026-08-16"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Göztepe",
+     "date": "2026-08-17"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Erzurumspor",
+     "away": "Galatasaray",
+     "date": "2026-08-21"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Konyaspor",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Samsunspor",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Çorum",
+     "away": "Kasımpaşa",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Gençlerbirliği",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Beşiktaş",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "İstanbul Başakşehir",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Gaziantep",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Amed",
+     "date": "2026-08-24"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Gençlerbirliği",
+     "away": "Erzurumspor",
+     "date": "2026-08-28"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Kocaelispor",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Göztepe",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Rizespor",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Kasımpaşa",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Alanyaspor",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Fenerbahçe",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Beşiktaş",
+     "away": "Çorum",
+     "date": "2026-08-31"
+    },
+    {
+     "home": "Amed",
+     "away": "Trabzonspor",
+     "date": "2026-08-31"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Galatasaray",
+     "date": "2026-09-04"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Beşiktaş",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Konyaspor",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Gençlerbirliği",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Amed",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Çorum",
+     "away": "Eyüpspor",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Samsunspor",
+     "date": "2026-09-06"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Gaziantep",
+     "date": "2026-09-07"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Alanyaspor",
+     "date": "2026-09-07"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Beşiktaş",
+     "away": "Erzurumspor",
+     "date": "2026-09-11"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Trabzonspor",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Göztepe",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Rizespor",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Çorum",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Kocaelispor",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Kasımpaşa",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Amed",
+     "away": "İstanbul Başakşehir",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Fenerbahçe",
+     "date": "2026-09-14"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Kasımpaşa",
+     "away": "Konyaspor",
+     "date": "2026-09-18"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Gençlerbirliği",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Galatasaray",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Çorum",
+     "away": "Alanyaspor",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Gaziantep",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Eyüpspor",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Rizespor",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Samsunspor",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Amed",
+     "away": "Beşiktaş",
+     "date": "2026-09-20"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Galatasaray",
+     "away": "Kasımpaşa",
+     "date": "2026-10-09"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Erzurumspor",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Amed",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Fenerbahçe",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Trabzonspor",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Beşiktaş",
+     "away": "Kocaelispor",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "İstanbul Başakşehir",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Çorum",
+     "date": "2026-10-11"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Göztepe",
+     "date": "2026-10-12"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Çorum",
+     "away": "Rizespor",
+     "date": "2026-10-16"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Alanyaspor",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Galatasaray",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Eyüpspor",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Amed",
+     "away": "Konyaspor",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Gaziantep",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Samsunspor",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Göztepe",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Beşiktaş",
+     "date": "2026-10-19"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Alanyaspor",
+     "away": "Kocaelispor",
+     "date": "2026-10-23"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Erzurumspor",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Kasımpaşa",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Amed",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Gençlerbirliği",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Çorum",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Beşiktaş",
+     "away": "İstanbul Başakşehir",
+     "date": "2026-10-26"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Fenerbahçe",
+     "date": "2026-10-26"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Trabzonspor",
+     "date": "2026-10-26"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "Konyaspor",
+     "away": "Galatasaray",
+     "date": "2026-10-30"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Göztepe",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Çorum",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Rizespor",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Samsunspor",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Gaziantep",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Beşiktaş",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Amed",
+     "away": "Eyüpspor",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Alanyaspor",
+     "date": "2026-11-02"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Gaziantep",
+     "away": "Kasımpaşa",
+     "date": "2026-11-06"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Amed",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Göztepe",
+     "away": "İstanbul Başakşehir",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Kocaelispor",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Konyaspor",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Beşiktaş",
+     "away": "Gençlerbirliği",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Trabzonspor",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Erzurumspor",
+     "date": "2026-11-08"
+    },
+    {
+     "home": "Çorum",
+     "away": "Fenerbahçe",
+     "date": "2026-11-08"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Galatasaray",
+     "away": "Samsunspor",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Gaziantep",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Amed",
+     "away": "Rizespor",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Fenerbahçe",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Beşiktaş",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Eyüpspor",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Alanyaspor",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Göztepe",
+     "date": "2026-11-22"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Çorum",
+     "date": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Alanyaspor",
+     "away": "Konyaspor",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Kasımpaşa",
+     "date": "2026-11-27"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Amed",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Gençlerbirliği",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Erzurumspor",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "İstanbul Başakşehir",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Çorum",
+     "away": "Kocaelispor",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Beşiktaş",
+     "away": "Galatasaray",
+     "date": "2026-11-30"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Trabzonspor",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Galatasaray",
+     "away": "Rizespor",
+     "date": "2026-12-04"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Fenerbahçe",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Gaziantep",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Amed",
+     "away": "Alanyaspor",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Beşiktaş",
+     "away": "Samsunspor",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Eyüpspor",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Çorum",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Kocaelispor",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Göztepe",
+     "date": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Çorum",
+     "away": "Amed",
+     "date": "2026-12-11"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Samsunspor",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Kasımpaşa",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Galatasaray",
+     "date": "2026-12-12"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Trabzonspor",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Konyaspor",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Rizespor",
+     "away": "İstanbul Başakşehir",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Gençlerbirliği",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Beşiktaş",
+     "date": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "Kasımpaşa",
+     "away": "Fenerbahçe",
+     "date": "2026-12-18"
+    },
+    {
+     "home": "Amed",
+     "away": "Göztepe",
+     "date": "2026-12-18"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Erzurumspor",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Eyüpspor",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Alanyaspor",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Beşiktaş",
+     "away": "Rizespor",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Çorum",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Gaziantep",
+     "date": "2026-12-20"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Kocaelispor",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Fenerbahçe",
+     "away": "Amed",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Beşiktaş",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "İstanbul Başakşehir",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Gençlerbirliği",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Trabzonspor",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Galatasaray",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Samsunspor",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Çorum",
+     "away": "Konyaspor",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Kasımpaşa",
+     "date": "2027-01-17"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Fenerbahçe",
+     "away": "Gençlerbirliği",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Samsunspor",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Gaziantep",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Kasımpaşa",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Konyaspor",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Amed",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Beşiktaş",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Çorum",
+     "away": "Galatasaray",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "İstanbul Başakşehir",
+     "date": "2027-01-24"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Beşiktaş",
+     "away": "Alanyaspor",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Trabzonspor",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Fenerbahçe",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Erzurumspor",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Göztepe",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Çorum",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Eyüpspor",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Amed",
+     "away": "Kocaelispor",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Rizespor",
+     "date": "2027-01-31"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "Fenerbahçe",
+     "away": "Samsunspor",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Galatasaray",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Eyüpspor",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Amed",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "İstanbul Başakşehir",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Gaziantep",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Gençlerbirliği",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Çorum",
+     "away": "Beşiktaş",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Konyaspor",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Beşiktaş",
+     "away": "Fenerbahçe",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Erzurumspor",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "İstanbul Başakşehir",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Rizespor",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Trabzonspor",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Göztepe",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Amed",
+     "away": "Kasımpaşa",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Çorum",
+     "date": "2027-02-14"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Kocaelispor",
+     "date": "2027-02-14"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Amed",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Gaziantep",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Alanyaspor",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Konyaspor",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Gençlerbirliği",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Eyüpspor",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Beşiktaş",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Çorum",
+     "away": "Samsunspor",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Galatasaray",
+     "date": "2027-02-21"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "Beşiktaş",
+     "away": "Amed",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Kasımpaşa",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Trabzonspor",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Çorum",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "İstanbul Başakşehir",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Göztepe",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Kocaelispor",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Fenerbahçe",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Erzurumspor",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Konyaspor",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Rizespor",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Eyüpspor",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Samsunspor",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Galatasaray",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Alanyaspor",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Amed",
+     "away": "Gençlerbirliği",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Çorum",
+     "away": "Gaziantep",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Beşiktaş",
+     "date": "2027-03-07"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "Beşiktaş",
+     "away": "Trabzonspor",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Amed",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Gençlerbirliği",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Kocaelispor",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Fenerbahçe",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Çorum",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "İstanbul Başakşehir",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Erzurumspor",
+     "date": "2027-03-14"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Kasımpaşa",
+     "date": "2027-03-14"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Beşiktaş",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Galatasaray",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Konyaspor",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Rizespor",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Eyüpspor",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Gaziantep",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Amed",
+     "away": "Samsunspor",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Çorum",
+     "away": "Göztepe",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Alanyaspor",
+     "date": "2027-03-21"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "Beşiktaş",
+     "away": "Kasımpaşa",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Konyaspor",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Fenerbahçe",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Gençlerbirliği",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Kocaelispor",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Trabzonspor",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Amed",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "İstanbul Başakşehir",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Çorum",
+     "away": "Erzurumspor",
+     "date": "2027-04-04"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Göztepe",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Samsunspor",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Çorum",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Beşiktaş",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Alanyaspor",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Gaziantep",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Rizespor",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Amed",
+     "away": "Galatasaray",
+     "date": "2027-04-11"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Eyüpspor",
+     "date": "2027-04-11"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "Beşiktaş",
+     "away": "Konyaspor",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Fenerbahçe",
+     "away": "Kocaelispor",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Erzurumspor",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Kasımpaşa",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Amed",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Gençlerbirliği",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Trabzonspor",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Galatasaray",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Çorum",
+     "away": "İstanbul Başakşehir",
+     "date": "2027-04-18"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Eyüpspor",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Alanyaspor",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Beşiktaş",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Samsunspor",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Göztepe",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Rizespor",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "Fenerbahçe",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Amed",
+     "away": "Gaziantep",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Çorum",
+     "date": "2027-04-25"
+    }
+   ]
+  },
+  {
+   "matchday": 31,
+   "matches": [
+    {
+     "home": "Fenerbahçe",
+     "away": "İstanbul Başakşehir",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Kasımpaşa",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Amed",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Galatasaray",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Konyaspor",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Gençlerbirliği",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Beşiktaş",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Çorum",
+     "away": "Trabzonspor",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Erzurumspor",
+     "date": "2027-05-02"
+    }
+   ]
+  },
+  {
+   "matchday": 32,
+   "matches": [
+    {
+     "home": "Beşiktaş",
+     "away": "Gaziantep",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Rizespor",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Göztepe",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Eyüpspor",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Kocaelispor",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Fenerbahçe",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Erzurumspor",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Amed",
+     "away": "Çorum",
+     "date": "2027-05-09"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Alanyaspor",
+     "date": "2027-05-09"
+    }
+   ]
+  },
+  {
+   "matchday": 33,
+   "matches": [
+    {
+     "home": "Fenerbahçe",
+     "away": "Kasımpaşa",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Göztepe",
+     "away": "Amed",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Alanyaspor",
+     "away": "Galatasaray",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Rizespor",
+     "away": "Beşiktaş",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Erzurumspor",
+     "away": "İstanbul Başakşehir",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Gaziantep",
+     "away": "Samsunspor",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Eyüpspor",
+     "away": "Konyaspor",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Çorum",
+     "away": "Gençlerbirliği",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Kocaelispor",
+     "away": "Trabzonspor",
+     "date": "2027-05-16"
+    }
+   ]
+  },
+  {
+   "matchday": 34,
+   "matches": [
+    {
+     "home": "Beşiktaş",
+     "away": "Göztepe",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "İstanbul Başakşehir",
+     "away": "Alanyaspor",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Konyaspor",
+     "away": "Çorum",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Galatasaray",
+     "away": "Gaziantep",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Gençlerbirliği",
+     "away": "Rizespor",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Trabzonspor",
+     "away": "Erzurumspor",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Kasımpaşa",
+     "away": "Kocaelispor",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Amed",
+     "away": "Fenerbahçe",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Samsunspor",
+     "away": "Eyüpspor",
+     "date": "2027-05-23"
+    }
+   ]
+  }
+ ]
+}

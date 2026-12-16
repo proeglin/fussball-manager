@@ -1,0 +1,89 @@
+{
+  "id": "eliteserien",
+  "name": "Eliteserien",
+  "country": "Norwegen",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "Molde",
+      "short": "MOL",
+      "strength": 69
+    },
+    {
+      "name": "Brann",
+      "short": "BRA",
+      "strength": 68
+    },
+    {
+      "name": "Rosenborg",
+      "short": "ROS",
+      "strength": 68
+    },
+    {
+      "name": "Lillestrøm",
+      "short": "LIL",
+      "strength": 67
+    },
+    {
+      "name": "Sarpsborg 08",
+      "short": "SAR",
+      "strength": 67
+    },
+    {
+      "name": "Hamarkameratene",
+      "short": "HAM",
+      "strength": 66
+    },
+    {
+      "name": "KFUM-Kameratene Oslo",
+      "short": "KFU",
+      "strength": 66
+    },
+    {
+      "name": "Tromsø",
+      "short": "TRO",
+      "strength": 66
+    },
+    {
+      "name": "Vålerenga",
+      "short": "VAL",
+      "strength": 66
+    },
+    {
+      "name": "Fredrikstad",
+      "short": "FRE",
+      "strength": 65
+    },
+    {
+      "name": "Sandefjord",
+      "short": "SAN",
+      "strength": 65
+    },
+    {
+      "name": "Bodø/Glimt",
+      "short": "BOD",
+      "strength": 64
+    },
+    {
+      "name": "Kristiansund",
+      "short": "KRI",
+      "strength": 64
+    },
+    {
+      "name": "Start",
+      "short": "STA",
+      "strength": 64
+    },
+    {
+      "name": "Aalesund",
+      "short": "AAL",
+      "strength": 63
+    },
+    {
+      "name": "Viking FK",
+      "short": "VIK",
+      "strength": 62
+    }
+  ]
+}

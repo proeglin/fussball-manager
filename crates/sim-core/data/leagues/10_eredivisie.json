@@ -1,0 +1,99 @@
+{
+  "id": "eredivisie",
+  "name": "Eredivisie",
+  "country": "Niederlande",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "Ajax",
+      "short": "AJA",
+      "strength": 78
+    },
+    {
+      "name": "NEC Nijmegen",
+      "short": "NEC",
+      "strength": 74
+    },
+    {
+      "name": "PSV Eindhoven",
+      "short": "PSV",
+      "strength": 74
+    },
+    {
+      "name": "AZ Alkmaar",
+      "short": "AZA",
+      "strength": 73
+    },
+    {
+      "name": "Feyenoord",
+      "short": "FEY",
+      "strength": 73
+    },
+    {
+      "name": "Twente",
+      "short": "TWE",
+      "strength": 73
+    },
+    {
+      "name": "Utrecht",
+      "short": "UTR",
+      "strength": 71
+    },
+    {
+      "name": "Go Ahead Eagles",
+      "short": "GOA",
+      "strength": 69
+    },
+    {
+      "name": "Groningen",
+      "short": "GRO",
+      "strength": 69
+    },
+    {
+      "name": "Heerenveen",
+      "short": "HEE",
+      "strength": 69
+    },
+    {
+      "name": "Fortuna Sittard",
+      "short": "FOR",
+      "strength": 68
+    },
+    {
+      "name": "PEC Zwolle",
+      "short": "PEC",
+      "strength": 68
+    },
+    {
+      "name": "Sparta Rotterdam",
+      "short": "SPA",
+      "strength": 68
+    },
+    {
+      "name": "ADO Den Haag",
+      "short": "ADO",
+      "strength": 67
+    },
+    {
+      "name": "Excelsior",
+      "short": "EXC",
+      "strength": 67
+    },
+    {
+      "name": "Willem II",
+      "short": "WIL",
+      "strength": 67
+    },
+    {
+      "name": "Cambuur",
+      "short": "CAM",
+      "strength": 66
+    },
+    {
+      "name": "Telstar",
+      "short": "TEL",
+      "strength": 66
+    }
+  ]
+}

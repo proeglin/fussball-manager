@@ -7,7 +7,7 @@ use sim_core::table::compute_table;
 use sim_core::GameState;
 
 #[test]
-fn loads_all_eight_leagues() {
+fn loads_all_fourteen_leagues() {
     let s = GameState::new_embedded_leagues_only(1);
     let ids: Vec<_> = s.leagues.iter().map(|l| l.id.as_str()).collect();
     assert_eq!(
@@ -20,16 +20,21 @@ fn loads_all_eight_leagues() {
             "laliga",
             "laliga2",
             "serie-a",
-            "serie-b"
+            "serie-b",
+            "ligue-1",
+            "eredivisie",
+            "superliga",
+            "eliteserien",
+            "primeira-liga",
+            "super-lig",
         ]
     );
     for l in &s.leagues {
         assert_eq!(l.matchday_count as usize, 2 * (l.clubs.len() - 1));
         assert_eq!(l.fixtures.len(), l.clubs.len() * (l.clubs.len() - 1));
         for c in &l.clubs {
-            // Echte TheSportsDB-Kader: API-ID und Geburtsdatum bleiben erhalten (ggf. 1 aufgefüllter Reserve-TW).
             assert!(
-                c.players.len() >= 16,
+                c.players.len() >= 18,
                 "{} hat nur {} Spieler",
                 c.name,
                 c.players.len()
@@ -40,14 +45,10 @@ fn loads_all_eight_leagues() {
                 .filter(|p| p.position == Position::TW)
                 .count();
             assert!(gks >= 2, "{} hat nur {gks} Torhüter", c.name);
-            let real_count = c
-                .players
-                .iter()
-                .filter(|p| p.api_id.is_some() && p.birth_date.is_some())
-                .count();
+            let real_count = c.players.iter().filter(|p| p.api_id.is_some()).count();
             assert!(
-                real_count + 1 >= c.players.len(),
-                "{}: zu viele generierte Spieler ({}/{})",
+                real_count >= 11,
+                "{}: zu wenige echte TheSportsDB-Spieler ({}/{})",
                 c.name,
                 real_count,
                 c.players.len()
@@ -251,7 +252,13 @@ fn embedded_real_schedules_2026_27() {
             ("laliga", 38),
             ("laliga2", 42),
             ("serie-a", 38),
-            ("serie-b", 38)
+            ("serie-b", 38),
+            ("ligue-1", 34),
+            ("eredivisie", 34),
+            ("superliga", 22),
+            ("eliteserien", 30),
+            ("primeira-liga", 34),
+            ("super-lig", 34),
         ]
     );
     let bl = &s.leagues[0];
@@ -280,8 +287,29 @@ fn data_integrity_2026_27_clubs_squads_schedules_and_logos() {
     let club_logos = logos_json["clubs"]
         .as_object()
         .expect("logos.json.clubs Objekt");
+    let comp_logos = logos_json["competitions"]
+        .as_object()
+        .expect("logos.json.competitions Objekt");
+
+    for l in &s.leagues {
+        let url = comp_logos.get(&l.id).and_then(|v| v.as_str()).unwrap_or("");
+        assert!(
+            url.starts_with("https://"),
+            "Fehlendes Wettbewerbs-Logo für Liga '{}' in logos.json",
+            l.id
+        );
+    }
+    for c in &s.competitions {
+        let url = comp_logos.get(&c.id).and_then(|v| v.as_str()).unwrap_or("");
+        assert!(
+            url.starts_with("https://"),
+            "Fehlendes Wettbewerbs-Logo für Pokal '{}' in logos.json",
+            c.id
+        );
+    }
 
     let mut all_club_ids = HashSet::new();
+    let mut all_club_names = HashSet::new();
     for c in s
         .leagues
         .iter()
@@ -289,6 +317,11 @@ fn data_integrity_2026_27_clubs_squads_schedules_and_logos() {
         .chain(s.external_clubs.iter())
     {
         assert!(all_club_ids.insert(c.id), "doppelte Club-ID {}", c.id);
+        assert!(
+            all_club_names.insert(c.name.clone()),
+            "doppelter Vereinsname '{}'",
+            c.name
+        );
         let gks = c
             .players
             .iter()
@@ -296,7 +329,7 @@ fn data_integrity_2026_27_clubs_squads_schedules_and_logos() {
             .count();
         assert!(gks >= 2, "{} hat nur {gks} Torhüter", c.name);
         assert!(
-            c.players.len() >= 16,
+            c.players.len() >= 18,
             "{} hat nur {} Spieler",
             c.name,
             c.players.len()
@@ -311,7 +344,8 @@ fn data_integrity_2026_27_clubs_squads_schedules_and_logos() {
             c.name
         );
     }
-    assert_eq!(all_club_ids.len(), 180);
+    assert_eq!(all_club_ids.len(), 288);
+    assert_eq!(all_club_names.len(), 288);
 
     // Ligen: keine doppelten Paarungen, kein Team doppelt pro Spieltag, alle Teams existent.
     for l in &s.leagues {
@@ -377,8 +411,8 @@ fn embedded_squads_use_all_eleven_german_positions() {
         }
     }
     assert_eq!(
-        total, 4958,
-        "Erwartete 4958 Spieler in den 9 Kaderdateien, gefunden: {total}"
+        total, 8418,
+        "Erwartete 8418 Spieler in den 15 Kaderdateien, gefunden: {total}"
     );
     for pos in Position::ALL {
         let n = counts.get(&pos).copied().unwrap_or(0);
@@ -501,10 +535,10 @@ fn fc27_attributes_and_stage_names_data_integrity() {
             }
         }
     }
-    assert_eq!(total, 4958);
+    assert_eq!(total, 8418);
     assert!(
-        common_names >= 800,
-        "Erwartete mindestens 800 Künstlernamen, gefunden: {common_names}"
+        common_names >= 1200,
+        "Erwartete mindestens 1200 Künstlernamen, gefunden: {common_names}"
     );
 
     // Stichproben im geladenen GameState
