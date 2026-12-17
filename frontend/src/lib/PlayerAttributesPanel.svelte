@@ -6,9 +6,11 @@
     attrValueTextClass,
     getAttrValue,
   } from "./attributes";
+  import PlayerAvatar from "./PlayerAvatar.svelte";
   import { positionBadgeClass, positionLabel } from "./positions";
 
   let {
+    apiId = null,
     name,
     firstName = "",
     lastName = "",
@@ -16,6 +18,7 @@
     overall,
     attributes,
   }: {
+    apiId?: string | null;
     name: string;
     firstName?: string;
     lastName?: string;
@@ -50,33 +53,43 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-4 {sections.length > 1 ? 'md:grid-cols-2' : ''}">
-      {#each sections as sec (sec.title)}
-        <div class="space-y-2">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-nv-ash">{sec.title}</h4>
-          <div class="space-y-1.5">
-            {#each sec.fields as field (field.key)}
-              {@const val = getAttrValue(attributes, field.key)}
-              <div class="grid grid-cols-[minmax(0,1fr)_2.25rem] items-center gap-2.5">
-                <div class="min-w-0">
-                  <div class="mb-0.5 flex items-center justify-between gap-2 text-xs">
-                    <span class="truncate text-nv-on-dark-mute">{field.label}</span>
-                  </div>
-                  <div class="h-1.5 w-full overflow-hidden rounded-[1px] bg-white/10">
-                    <div
-                      class="h-full transition-all {attrBarClass(val)}"
-                      style="width: {Math.max(2, Math.min(100, val))}%">
+    <div class="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-[152px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">
+      <div class="mx-auto w-[152px] sm:mx-0 sm:w-full">
+        <PlayerAvatar
+          variant="card"
+          {apiId}
+          {name}
+          class="h-[184px] w-full sm:h-full sm:min-h-[188px]" />
+      </div>
+
+      <div class="grid min-w-0 grid-cols-1 gap-4 {sections.length > 1 ? 'md:grid-cols-2' : ''}">
+        {#each sections as sec (sec.title)}
+          <div class="space-y-2">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-nv-ash">{sec.title}</h4>
+            <div class="space-y-1.5">
+              {#each sec.fields as field (field.key)}
+                {@const val = getAttrValue(attributes, field.key)}
+                <div class="grid grid-cols-[minmax(0,1fr)_2.25rem] items-center gap-2.5">
+                  <div class="min-w-0">
+                    <div class="mb-0.5 flex items-center justify-between gap-2 text-xs">
+                      <span class="truncate text-nv-on-dark-mute">{field.label}</span>
+                    </div>
+                    <div class="h-1.5 w-full overflow-hidden rounded-[1px] bg-white/10">
+                      <div
+                        class="h-full transition-all {attrBarClass(val)}"
+                        style="width: {Math.max(2, Math.min(100, val))}%">
+                      </div>
                     </div>
                   </div>
+                  <span class="nv-num text-right text-sm font-bold {attrValueTextClass(val)}">
+                    {val}
+                  </span>
                 </div>
-                <span class="nv-num text-right text-sm font-bold {attrValueTextClass(val)}">
-                  {val}
-                </span>
-              </div>
-            {/each}
+              {/each}
+            </div>
           </div>
-        </div>
-      {/each}
+        {/each}
+      </div>
     </div>
   </div>
 {:else}

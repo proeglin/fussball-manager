@@ -221,6 +221,7 @@
                           <tr class="bg-black/40">
                             <td colspan="7" class="p-3 whitespace-normal">
                               <PlayerAttributesPanel
+                                apiId={p.api_id}
                                 name={p.name}
                                 firstName={p.first_name}
                                 lastName={p.last_name}
