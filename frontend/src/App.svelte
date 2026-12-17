@@ -82,6 +82,8 @@
     overview = loaded.overview;
     hasActiveSeason = true;
     setup = false;
+    tournamentsMode = false;
+    editorModalOpen = false;
     screen = "dashboard";
     autosaveNotice = "";
     rolloverNotice = "";
@@ -137,25 +139,43 @@
 
       {#if !initializing}
         <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            class="{tournamentsMode ? 'nv-btn-primary' : 'nv-btn-outline'} px-3.5 text-sm"
-            onclick={() => (tournamentsMode = !tournamentsMode)}>
-            <svg viewBox="0 0 20 20" class="size-4 shrink-0 {tournamentsMode ? 'text-nv-on-primary' : 'text-nv-primary'}" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M6 3h8v4a4 4 0 0 1-8 0V3zM6 5H3v2a3 3 0 0 0 3 3M14 5h3v2a3 3 0 0 1-3 3M10 11v4M7 17h6" stroke-linejoin="miter" />
-            </svg>
-            <span>{tournamentsMode ? "Zurück zur Saison-Simulation" : "Historische Turniere"}</span>
-          </button>
-          {#if !tournamentsMode}
+          {#if tournamentsMode}
             <button
               type="button"
-              class="nv-btn-outline px-3.5 text-sm"
-              onclick={() => (editorModalOpen = true)}>
-              <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z" stroke-linejoin="miter" />
+              class="nv-btn-primary px-3.5 text-sm"
+              onclick={() => {
+                tournamentsMode = false;
+                setup = true;
+              }}>
+              <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-on-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M6 3h8v4a4 4 0 0 1-8 0V3zM6 5H3v2a3 3 0 0 0 3 3M14 5h3v2a3 3 0 0 1-3 3M10 11v4M7 17h6" stroke-linejoin="miter" />
               </svg>
-              <span>Editor</span>
+              <span>Zurück zur Saison-Simulation</span>
             </button>
+          {:else}
+            {#if setup}
+              <button
+                type="button"
+                class="nv-btn-outline px-3.5 text-sm"
+                onclick={() => {
+                  editorModalOpen = false;
+                  tournamentsMode = true;
+                }}>
+                <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M6 3h8v4a4 4 0 0 1-8 0V3zM6 5H3v2a3 3 0 0 0 3 3M14 5h3v2a3 3 0 0 1-3 3M10 11v4M7 17h6" stroke-linejoin="miter" />
+                </svg>
+                <span>Historische Turniere</span>
+              </button>
+              <button
+                type="button"
+                class="nv-btn-outline px-3.5 text-sm"
+                onclick={() => (editorModalOpen = true)}>
+                <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z" stroke-linejoin="miter" />
+                </svg>
+                <span>Editor</span>
+              </button>
+            {/if}
             <button
               type="button"
               class="nv-btn-neutral px-3.5 text-sm"
@@ -219,22 +239,31 @@
     {:else if initializing}
       <p class="text-nv-ash">Lade Spielstand …</p>
     {:else if tournamentsMode}
-      <HistoricalTournaments onback={() => (tournamentsMode = false)} />
+      <HistoricalTournaments
+        onback={() => {
+          tournamentsMode = false;
+          setup = true;
+        }}
+      />
     {:else if setup}
       <Setup
         current={overview}
         canCancel={hasActiveSeason}
-        onopentournaments={() => (tournamentsMode = true)}
         onstart={(o) => {
           overview = o;
           hasActiveSeason = true;
           screen = "dashboard";
           setup = false;
+          tournamentsMode = false;
+          editorModalOpen = false;
           autosaveNotice = "";
           rolloverNotice = "";
           persistAutosave();
         }}
-        oncancel={() => (setup = false)}
+        oncancel={() => {
+          setup = false;
+          editorModalOpen = false;
+        }}
       />
     {:else if overview}
       {#if screen === "dashboard"}
@@ -257,7 +286,7 @@
   </main>
 </div>
 
-{#if editorModalOpen}
+{#if editorModalOpen && setup && !tournamentsMode}
   <EditorModal
     {hasActiveSeason}
     onclose={() => (editorModalOpen = false)}

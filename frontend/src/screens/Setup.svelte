@@ -7,13 +7,11 @@
     canCancel = false,
     onstart,
     oncancel,
-    onopentournaments,
   }: {
     current: Overview | null;
     canCancel?: boolean;
     onstart: (o: Overview) => void;
     oncancel?: () => void;
-    onopentournaments?: () => void;
   } = $props();
 
   let catalog = $state<CatalogEntry[]>([]);
@@ -116,11 +114,6 @@
         Nur gewählte Wettbewerbe werden simuliert und angezeigt. Karte antippen zum Ein- oder Ausschalten.
       </p>
     </div>
-    {#if onopentournaments}
-      <button type="button" class="nv-btn-outline px-4 text-sm" onclick={onopentournaments}>
-        Historische Turniere (WM &amp; EM)
-      </button>
-    {/if}
   </div>
 
   {#if error}
