@@ -187,6 +187,41 @@ struct MatchReportView<'a> {
     events: Vec<MatchReportEvent>,
 }
 
+#[derive(Serialize)]
+struct LiveSimMatchView<'a> {
+    id: MatchId,
+    league_id: &'a str,
+    competition_name: String,
+    matchday: u16,
+    step: u16,
+    round_name: Option<String>,
+    knockout: bool,
+    home_id: ClubId,
+    home_name: String,
+    away_id: ClubId,
+    away_name: String,
+    status: MatchStatus,
+    home_goals: u8,
+    away_goals: u8,
+    winner_id: Option<ClubId>,
+    manual: bool,
+    date: Option<&'a str>,
+    stats: Option<&'a MatchStats>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    prior_home_goals: Option<u8>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    prior_away_goals: Option<u8>,
+    events: Vec<MatchReportEvent>,
+}
+
+#[derive(Serialize)]
+struct StepResultsView<'a> {
+    step: u16,
+    step_label: String,
+    date: Option<&'a str>,
+    matches: Vec<LiveSimMatchView<'a>>,
+}
+
 fn match_view<'a>(s: &GameState, m: &'a Match) -> MatchView<'a> {
     let name = |id| s.club_any(id).map_or_else(String::new, |c| c.name.clone());
     let round = s
@@ -338,37 +373,13 @@ fn match_lineup_options_view<'a>(
     })
 }
 
-fn match_report_view<'a>(s: &GameState, m: &'a Match) -> MatchReportView<'a> {
+fn build_report_events(s: &GameState, events: &[Event]) -> Vec<MatchReportEvent> {
     let club_name = |id| s.club_any(id).map_or_else(String::new, |c| c.name.clone());
     let player_name = |id| {
         s.find_player(id)
             .map_or_else(|| format!("#{id}"), |(_, p)| p.name.clone())
     };
-    let round = s
-        .competition(&m.league_id)
-        .and_then(|c| c.rounds.get(m.matchday as usize - 1));
-    let postseason_tie = s.postseason_tie(&m.league_id);
-    let competition_name = s
-        .league(&m.league_id)
-        .map(|l| l.name.clone())
-        .or_else(|| s.competition(&m.league_id).map(|c| c.name.clone()))
-        .or_else(|| postseason_tie.map(|t| t.name.clone()))
-        .unwrap_or_else(|| m.league_id.clone());
-    let round_name = round
-        .map(|r| r.name.clone())
-        .or_else(|| postseason_tie.map(|t| t.round_name(m.matchday).to_string()));
-    let knockout = round
-        .map(|r| r.phase == RoundPhase::Knockout)
-        .or_else(|| {
-            postseason_tie.map(|t| match t.kind {
-                PostseasonKind::PromotionPlayoffs => true,
-                PostseasonKind::RelegationTwoLegged => m.matchday == 2,
-            })
-        })
-        .unwrap_or(false);
-
-    let events = m
-        .events
+    events
         .iter()
         .map(|e| {
             let (mut sn, mut an, mut pn, mut out_n, mut in_n) = (None, None, None, None, None);
@@ -403,7 +414,108 @@ fn match_report_view<'a>(s: &GameState, m: &'a Match) -> MatchReportView<'a> {
                 player_in_name: in_n,
             }
         })
+        .collect()
+}
+
+fn live_sim_match_view<'a>(s: &GameState, m: &'a Match) -> LiveSimMatchView<'a> {
+    let club_name = |id| s.club_any(id).map_or_else(String::new, |c| c.name.clone());
+    let round = s
+        .competition(&m.league_id)
+        .and_then(|c| c.rounds.get(m.matchday as usize - 1));
+    let postseason_tie = s.postseason_tie(&m.league_id);
+    let competition_name = s
+        .league(&m.league_id)
+        .map(|l| l.name.clone())
+        .or_else(|| s.competition(&m.league_id).map(|c| c.name.clone()))
+        .or_else(|| postseason_tie.map(|t| t.name.clone()))
+        .unwrap_or_else(|| m.league_id.clone());
+    let round_name = round
+        .map(|r| r.name.clone())
+        .or_else(|| postseason_tie.map(|t| t.round_name(m.matchday).to_string()));
+    let knockout = round
+        .map(|r| r.phase == RoundPhase::Knockout)
+        .or_else(|| {
+            postseason_tie.map(|t| match t.kind {
+                PostseasonKind::PromotionPlayoffs => true,
+                PostseasonKind::RelegationTwoLegged => m.matchday == 2,
+            })
+        })
+        .unwrap_or(false);
+    let (prior_home_goals, prior_away_goals) = postseason_tie
+        .and_then(|t| t.prior_leg_goals_for(m))
+        .map_or((None, None), |(h, a)| (Some(h), Some(a)));
+
+    LiveSimMatchView {
+        id: m.id,
+        league_id: &m.league_id,
+        competition_name,
+        matchday: m.matchday,
+        step: m.step,
+        round_name,
+        knockout,
+        home_id: m.home,
+        home_name: club_name(m.home),
+        away_id: m.away,
+        away_name: club_name(m.away),
+        status: m.status,
+        home_goals: m.home_goals,
+        away_goals: m.away_goals,
+        winner_id: m.winner,
+        manual: m.manual,
+        date: m.date.as_deref(),
+        stats: m.stats.as_ref(),
+        prior_home_goals,
+        prior_away_goals,
+        events: build_report_events(s, &m.events),
+    }
+}
+
+fn step_results_view<'a>(s: &'a GameState, step: u16) -> StepResultsView<'a> {
+    let step_info = step
+        .checked_sub(1)
+        .and_then(|idx| s.calendar.get(idx as usize));
+    let step_label = step_info
+        .map(|st| st.label.clone())
+        .unwrap_or_else(|| format!("{step}. Spieltag"));
+    let date = step_info.and_then(|st| st.date.as_deref());
+    let matches = all_fixtures(s, None)
+        .filter(|m| m.step == step)
+        .map(|m| live_sim_match_view(s, m))
         .collect();
+    StepResultsView {
+        step,
+        step_label,
+        date,
+        matches,
+    }
+}
+
+fn match_report_view<'a>(s: &GameState, m: &'a Match) -> MatchReportView<'a> {
+    let club_name = |id| s.club_any(id).map_or_else(String::new, |c| c.name.clone());
+    let round = s
+        .competition(&m.league_id)
+        .and_then(|c| c.rounds.get(m.matchday as usize - 1));
+    let postseason_tie = s.postseason_tie(&m.league_id);
+    let competition_name = s
+        .league(&m.league_id)
+        .map(|l| l.name.clone())
+        .or_else(|| s.competition(&m.league_id).map(|c| c.name.clone()))
+        .or_else(|| postseason_tie.map(|t| t.name.clone()))
+        .unwrap_or_else(|| m.league_id.clone());
+    let round_name = round
+        .map(|r| r.name.clone())
+        .or_else(|| postseason_tie.map(|t| t.round_name(m.matchday).to_string()));
+    let knockout = round
+        .map(|r| r.phase == RoundPhase::Knockout)
+        .or_else(|| {
+            postseason_tie.map(|t| match t.kind {
+                PostseasonKind::PromotionPlayoffs => true,
+                PostseasonKind::RelegationTwoLegged => m.matchday == 2,
+            })
+        })
+        .unwrap_or(false);
+
+    let events = build_report_events(s, &m.events);
 
     MatchReportView {
         id: m.id,
@@ -462,6 +574,10 @@ struct ClubArgs {
 #[derive(Deserialize)]
 struct MatchReportArgs {
     match_id: MatchId,
+}
+#[derive(Deserialize)]
+struct StepResultsArgs {
+    step: Option<u16>,
 }
 #[derive(Deserialize)]
 struct SetLineupArgs {
@@ -777,6 +893,12 @@ pub fn dispatch_with_db(
             Ok(json!({"home_goals": h, "away_goals": g}))
         }
         "finish_matchday" => to_json(&state.finish_matchday()?),
+        "step_results" => {
+            let StepResultsArgs { step } = args(a)?;
+            let resolved_step =
+                step.unwrap_or_else(|| state.current_matchday.saturating_sub(1).max(1));
+            to_json(&step_results_view(state, resolved_step))
+        }
         "season_summary" => to_json(&state.season_summary()?),
         "season_history" => to_json(&state.season_history),
         "advance_season" => {

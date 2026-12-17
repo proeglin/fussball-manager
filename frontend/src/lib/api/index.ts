@@ -28,6 +28,7 @@ export const api = {
   submitMatch: (match_id: number, events: T.MatchEvent[], winner_id?: number) =>
     call<{ home_goals: number; away_goals: number }>("submit_match", { match_id, events, winner_id }),
   finishMatchday: () => call<T.FinishSummary>("finish_matchday"),
+  stepResults: (step?: number) => call<T.StepResultsView>("step_results", { step }),
   seasonSummary: () => call<T.SeasonSummary>("season_summary"),
   seasonHistory: () => call<T.SeasonSummary[]>("season_history"),
   advanceSeason: () => call<T.AdvanceSeasonResult>("advance_season"),

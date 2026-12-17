@@ -1,6 +1,7 @@
 <script lang="ts">
   import Logo from "../lib/Logo.svelte";
   import LineupModal from "../lib/LineupModal.svelte";
+  import MatchdayLiveModal from "../lib/MatchdayLiveModal.svelte";
   import MatchReportModal from "../lib/MatchReportModal.svelte";
   import {
     api,
@@ -10,6 +11,7 @@
     type Overview,
     type Player,
     type Squad,
+    type StepResultsView,
   } from "../lib/api";
   import {
     injuryBadgeText,
@@ -24,11 +26,13 @@
     onchange,
     onautosave,
     onopenseasonend,
+    onfinishcomplete,
   }: {
     overview: Overview;
     onchange: () => void;
     onautosave?: () => void;
     onopenseasonend?: () => void;
+    onfinishcomplete?: (seasonOver: boolean) => void;
   } = $props();
 
   // "" = alle Wettbewerbe des aktuellen Kalenderschritts
@@ -45,6 +49,13 @@
   let selected = $state<MatchView | null>(null);
   let lineupOpen = $state(false);
   let reportMatchId = $state<number | null>(null);
+  let finishing = $state(false);
+  let liveModalData = $state<{
+    stepResults: StepResultsView;
+    simulatedMatchIds: Set<number>;
+    initialLeagueId: string;
+    seasonOver: boolean;
+  } | null>(null);
   let squads = $state<Record<number, Squad>>({});
   let events = $state<MatchEvent[]>([]);
   let message = $state("");
@@ -190,13 +201,38 @@
   }
 
   async function finish() {
+    if (finishing) return;
+    finishing = true;
+    error = "";
     try {
+      const allStepMatches = await api.matchday(undefined, overview.current_matchday);
+      const openIds = new Set(
+        allStepMatches.filter((m) => m.status === "scheduled").map((m) => m.id),
+      );
       const s = await api.finishMatchday();
-      message = `Schritt ${s.finished_matchday} abgeschlossen, ${s.simulated} Spiele simuliert.`;
+      const stepResults = await api.stepResults(s.finished_matchday);
       selected = null;
-      onchange();
+      onautosave?.();
+      liveModalData = {
+        stepResults,
+        simulatedMatchIds: openIds,
+        initialLeagueId: leagueId,
+        seasonOver: s.season_over,
+      };
     } catch (e) {
       error = String(e);
+    } finally {
+      finishing = false;
+    }
+  }
+
+  function handleLiveComplete() {
+    const seasonOver = liveModalData?.seasonOver ?? false;
+    liveModalData = null;
+    if (onfinishcomplete) {
+      onfinishcomplete(seasonOver);
+    } else {
+      onchange();
     }
   }
 
@@ -287,8 +323,9 @@
     <button
       type="button"
       class="nv-btn-primary w-full md:ml-auto md:w-auto"
+      disabled={finishing}
       onclick={finish}>
-      Spieltag abschließen (Rest simulieren)
+      {finishing ? "Starte Simulation …" : "Spieltag abschließen (Rest simulieren)"}
     </button>
   </div>
 {/if}
@@ -705,4 +742,13 @@
 
 {#if reportMatchId !== null}
   <MatchReportModal matchId={reportMatchId} onclose={() => (reportMatchId = null)} />
+{/if}
+
+{#if liveModalData}
+  <MatchdayLiveModal
+    stepResults={liveModalData.stepResults}
+    simulatedMatchIds={liveModalData.simulatedMatchIds}
+    initialLeagueId={liveModalData.initialLeagueId}
+    seasonOver={liveModalData.seasonOver}
+    oncomplete={handleLiveComplete} />
 {/if}

@@ -262,6 +262,35 @@ export interface TransferRecord {
 export interface FinishSummary {
   finished_matchday: number; simulated: number; current_matchday: number; season_over: boolean;
 }
+export interface LiveSimMatch {
+  id: number;
+  league_id: string;
+  competition_name: string;
+  matchday: number;
+  step: number;
+  round_name?: string | null;
+  knockout: boolean;
+  home_id: number;
+  home_name: string;
+  away_id: number;
+  away_name: string;
+  status: "scheduled" | "played";
+  home_goals: number;
+  away_goals: number;
+  winner_id?: number | null;
+  manual: boolean;
+  date?: string | null;
+  stats?: MatchStats | null;
+  prior_home_goals?: number | null;
+  prior_away_goals?: number | null;
+  events: MatchReportEvent[];
+}
+export interface StepResultsView {
+  step: number;
+  step_label: string;
+  date?: string | null;
+  matches: LiveSimMatch[];
+}
 export interface MarketFilter {
   league_id?: string; club_id?: number; position?: PositionFilter; min_overall?: number;
   max_value?: number; name?: string; expiring_only?: boolean; limit?: number;

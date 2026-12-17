@@ -101,6 +101,14 @@
     await persistAutosave();
   }
 
+  async function handleMatchdayFinishComplete(seasonOver: boolean) {
+    await refreshAndAutosave();
+    screen = "dashboard";
+    if (seasonOver) {
+      seasonEndModalOpen = true;
+    }
+  }
+
   const tabs: [Screen, string][] = [
     ["dashboard", "Liga-Dashboard"],
     ["matchday", "Spieltag"],
@@ -274,6 +282,7 @@
           onchange={refreshAndAutosave}
           onautosave={persistAutosave}
           onopenseasonend={() => (seasonEndModalOpen = true)}
+          onfinishcomplete={handleMatchdayFinishComplete}
         />
       {:else if screen === "transfers"}
         <Transfers {overview} onchange={refreshAndAutosave} />

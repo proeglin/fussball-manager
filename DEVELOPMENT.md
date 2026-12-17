@@ -18,9 +18,12 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 * **Saison interaktiv spielen:** Pro Spieltag wählt man einzelne Spiele aus und gibt das Ergebnis über einen
   **Live-Ticker** ein (Tor mit Minute/Schütze/Vorlage, gelbe/rote Karte, Wechsel, Verletzung, verschossener
   Elfmeter). Der Spielstand folgt ausschließlich aus den Tor-Ereignissen.
-* **Simulation & Spielbericht:** Alle nicht ausgewählten Spiele werden stärkebasiert anhand verfügbarer
+* **Live-Konferenz-Simulation & Spielbericht:** Alle nicht ausgewählten Spiele werden stärkebasiert anhand verfügbarer
   Startelf-Ratings (11 deutsche Taktik-Positionen `TW`–`RF`), Heimvorteil, Tagesform, Torchancen, Zweikämpfen,
-  Disziplin und Verletzungen automatisch simuliert. Jede gespielte Partie lässt sich im **Spielbericht-Modal**
+  Disziplin und Verletzungen automatisch simuliert und im zentralen **Live-Konferenz-Popup** (`MatchdayLiveModal`)
+  in Echtzeit animiert (Minutenzähler oben links, standardmäßig 30 s pro Halbzeit via `settings.ts` / `fussball_sim_settings`,
+  Halbzeitpause mit spoilerfreier 1.-HZ-Ereignisansicht, 2. Halbzeit auf Knopfdruck, Gesamtübersicht bei Abpfiff,
+  danach Wechsel ins Liga-Dashboard). Jede gespielte Partie lässt sich zudem im **Spielbericht-Modal**
   (`MatchReportModal`) mit Zeitleiste, Chancen, Zweikämpfen, Karten und Ausfällen inspizieren.
 * **Sperren & Verletzungen:** Glatte Rote (2–3 Spiele), Gelb-Rot (1 Spiel), 5./10./15. Liga-Gelbe (1 Spiel) und
   Verletzungen (Simulation & Live-Ticker) schließen Spieler automatisch aus der Startelf aus und bauen sich pro
@@ -59,7 +62,7 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 ```
 ┌───────────────────────── Frontend: Svelte 5 + Vite 7 + TypeScript (frontend/) ────────────────────┐
 │  App.svelte ── Setup | Dashboard | Matchday | Transfers | Stats | HistoricalTournaments           │
-│  Modals: SquadModal · LineupModal · MatchReportModal · SaveModal · SeasonEndModal · EditorModal   │
+│  Modals: SquadModal · LineupModal · MatchReportModal · MatchdayLiveModal · SaveModal · SeasonEndModal · EditorModal │
 │          │                                                                                        │
 │          ▼   api.xyz()  (frontend/src/lib/api/index.ts – EINZIGE Schnittstelle zum Kern)          │
 │  transport.ts: "__TAURI_INTERNALS__" in window ?                                                  │
@@ -165,6 +168,8 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
             ├── SquadModal.svelte       Kader-Popup (11 Positionen gruppiert in TW/ABW/MF/ST; Ausfall-Badges, Alter, Stärke, Marktwert)
             ├── LineupModal.svelte      Aufstellungs- & Taktik-Popup (4-3-3, 4-4-2, 4-2-3-1, Live-Ratings, 11 Slots mit Tausch-Dropdown)
             ├── MatchReportModal.svelte Spielbericht-Popup (Ereignis-Zeitleiste, Torchancen, Zweikämpfe, Karten, Verletzungen, Startaufstellungen)
+            ├── MatchdayLiveModal.svelte Live-Konferenz-Popup (Echtzeit-Minutenzähler oben links, 30 s/HZ, Halbzeitpause ohne 2.-HZ-Spoiler, Gesamtübersicht)
+            ├── settings.ts             Einstellungen in `localStorage` (`fussball_sim_settings`, u. a. `simHalfDurationSeconds = 30`, geclamped `1..=120`)
             ├── EditorModal.svelte      Datenbank-Editor-Popup (Mannschaftssuche, Spieler hinzufügen/entfernen, Validierung, Reset)
             ├── SaveModal.svelte        Spielstand-Popup (Auto-Save-Status, benannte Slots, JSON-Export/-Import)
             ├── SeasonEndModal.svelte   Saisonabschluss-Popup (Meister, Pokalsieger, Auf-/Abstieg, Übergang in nächste Saison)
@@ -446,7 +451,7 @@ Wichtige Zusammenhänge:
 
 `overview` · `catalog` · `new_game {seed?, leagues?, competitions?}` · `competition {id}` · `last_results {id}` ·
 `table {league_id}` · `scorers {league_id, limit}` · `stats_center {competition_id?}` · `matchday {league_id?, matchday?}` · `squad {club_id}` ·
-`match_report {match_id}` · `match_lineup_options {match_id}` · `set_match_lineup {match_id, side, formation, starter_ids}` · `clear_match_lineup {match_id, side}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `season_summary` · `advance_season` · `season_history` · `market_search {…MarketFilter}` ·
+`match_report {match_id}` · `step_results {step?}` · `match_lineup_options {match_id}` · `set_match_lineup {match_id, side, formation, starter_ids}` · `clear_match_lineup {match_id, side}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `season_summary` · `advance_season` · `season_history` · `market_search {…MarketFilter}` ·
 `transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}` ·
 `export_save_json {name?, saved_at?}` · `import_save_json {json}` · `save_meta` ·
 `editor_list_clubs {query?, league?}` · `editor_get_club {club_name}` · `editor_add_player {club_name, first_name?, last_name?, name?, position, birth_date, strength, market_value, attributes}` ·

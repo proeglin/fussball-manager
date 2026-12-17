@@ -407,3 +407,130 @@ fn player_season_stats_accumulate_and_manual_matches_stay_untouched() {
     assert!(report["stats"].is_object());
     assert!(report["competition_name"].as_str().is_some());
 }
+
+#[test]
+fn step_results_returns_complete_events_and_stats_for_finished_step() {
+    let mut state = GameState::new_embedded_with(
+        7,
+        Some(Selection {
+            leagues: vec!["bundesliga".into()],
+            competitions: vec![],
+        }),
+    )
+    .unwrap();
+
+    // 1 Spiel manuell per Live-Ticker erfassen
+    let manual_match = state.leagues[0]
+        .fixtures
+        .iter()
+        .find(|m| m.step == 1)
+        .unwrap()
+        .clone();
+    let home = state.club_any(manual_match.home).unwrap().clone();
+    let scorer = home
+        .players
+        .iter()
+        .find(|p| p.position.line() == PositionGroup::Sturm)
+        .unwrap()
+        .clone();
+    let assist = home
+        .players
+        .iter()
+        .find(|p| p.id != scorer.id && p.position.line() == PositionGroup::Mittelfeld)
+        .unwrap()
+        .clone();
+    state
+        .submit_match(
+            manual_match.id,
+            vec![Event {
+                minute: 24,
+                club_id: home.id,
+                kind: EventKind::Goal {
+                    scorer: scorer.id,
+                    assist: Some(assist.id),
+                    penalty: false,
+                    own_goal: false,
+                },
+            }],
+        )
+        .unwrap();
+
+    let summary = dispatch(&mut state, "finish_matchday", json!({})).unwrap();
+    assert_eq!(summary["finished_matchday"].as_u64(), Some(1));
+    assert_eq!(summary["simulated"].as_u64(), Some(8));
+
+    let res = dispatch(&mut state, "step_results", json!({ "step": 1 })).unwrap();
+    assert_eq!(res["step"].as_u64(), Some(1));
+    assert!(!res["step_label"].as_str().unwrap_or("").is_empty());
+
+    let matches = res["matches"].as_array().expect("matches array");
+    assert_eq!(matches.len(), 9, "Bundesliga Spieltag 1 hat 9 Partien");
+
+    let mut manual_count = 0usize;
+    let mut sim_count = 0usize;
+    for m in matches {
+        assert_eq!(m["competition_name"].as_str(), Some("Bundesliga"));
+        assert_eq!(m["status"].as_str(), Some("played"));
+        let home_id = m["home_id"].as_u64().unwrap();
+        let home_goals = m["home_goals"].as_u64().unwrap();
+        let away_goals = m["away_goals"].as_u64().unwrap();
+        let events = m["events"].as_array().expect("events array");
+
+        // Chronologische Sortierung + Tor-Konsistenz + aufgelöste Namen
+        let mut prev_min = 0u64;
+        let mut calc_h = 0u64;
+        let mut calc_a = 0u64;
+        for ev in events {
+            let min = ev["minute"].as_u64().unwrap();
+            assert!(min >= prev_min, "Events müssen chronologisch sortiert sein");
+            prev_min = min;
+            assert!(!ev["club_name"].as_str().unwrap_or("").is_empty());
+            match ev["type"].as_str().unwrap() {
+                "goal" => {
+                    assert!(!ev["scorer_name"].as_str().unwrap_or("").is_empty());
+                    if ev["assist"].is_number() {
+                        assert!(!ev["assist_name"].as_str().unwrap_or("").is_empty());
+                    }
+                    let club_id = ev["club_id"].as_u64().unwrap();
+                    let own_goal = ev["own_goal"].as_bool().unwrap_or(false);
+                    let for_home = (club_id == home_id) != own_goal;
+                    if for_home {
+                        calc_h += 1;
+                    } else {
+                        calc_a += 1;
+                    }
+                }
+                "yellow_card" | "red_card" | "injury" | "penalty_missed" => {
+                    assert!(!ev["player_name"].as_str().unwrap_or("").is_empty());
+                }
+                _ => {}
+            }
+        }
+        assert_eq!((calc_h, calc_a), (home_goals, away_goals));
+
+        if m["manual"].as_bool().unwrap() {
+            manual_count += 1;
+            assert_eq!(m["id"].as_u64(), Some(manual_match.id as u64));
+            assert!(m["stats"].is_null());
+            assert_eq!(events.len(), 1);
+            assert_eq!(
+                events[0]["scorer_name"].as_str(),
+                Some(scorer.name.as_str())
+            );
+            assert_eq!(
+                events[0]["assist_name"].as_str(),
+                Some(assist.name.as_str())
+            );
+        } else {
+            sim_count += 1;
+            assert!(m["stats"].is_object());
+        }
+    }
+    assert_eq!(manual_count, 1);
+    assert_eq!(sim_count, 8);
+
+    // Default ohne step-Parameter liefert denselben zuletzt abgeschlossenen Schritt
+    let default_res = dispatch(&mut state, "step_results", json!({})).unwrap();
+    assert_eq!(default_res["step"].as_u64(), Some(1));
+    assert_eq!(default_res["matches"].as_array().unwrap().len(), 9);
+}
