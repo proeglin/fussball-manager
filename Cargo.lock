@@ -790,7 +790,7 @@ dependencies = [
 
 [[package]]
 name = "fussball-saison"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -2501,7 +2501,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
 name = "sim-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -2509,7 +2509,7 @@ dependencies = [
 
 [[package]]
 name = "sim-wasm"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "sim-core",
  "wasm-bindgen",

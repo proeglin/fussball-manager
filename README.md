@@ -56,7 +56,7 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 node frontend/node_modules/@tauri-apps/cli/tauri.js build   # Release-Binary + NSIS- & MSI-Installer
 ```
 
-**Windows-Release-Installer:** `node frontend/node_modules/@tauri-apps/cli/tauri.js build` erzeugt neben der optimierten Einzel-Binary (`target/release/fussball-saison.exe`) einen deutschsprachigen **NSIS-Installer** (`target/release/bundle/nsis/Fussball Saison_0.2.0_x64-setup.exe`, `installMode: "currentUser"` – Installation **ohne Admin-Rechte**) sowie ein **MSI-Paket** (`target/release/bundle/msi/Fussball Saison_0.2.0_x64_en-US.msi`).
+**Windows-Release-Installer:** `node frontend/node_modules/@tauri-apps/cli/tauri.js build` erzeugt neben der optimierten Einzel-Binary (`target/release/fussball-saison.exe`) einen deutschsprachigen **NSIS-Installer** (`target/release/bundle/nsis/Fussball Saison_0.2.1_x64-setup.exe`, `installMode: "currentUser"` – Installation **ohne Admin-Rechte**) sowie ein **MSI-Paket** (`target/release/bundle/msi/Fussball Saison_0.2.1_x64_en-US.msi`).
 
 ```powershell
 

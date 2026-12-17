@@ -224,8 +224,8 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 
 # 4c. Release-Build mit Windows-Installern (NSIS + MSI)
 #     -> target\release\fussball-saison.exe
-#     -> target\release\bundle\nsis\Fussball Saison_0.2.0_x64-setup.exe (Deutsch, currentUser – ohne Admin-Rechte)
-#     -> target\release\bundle\msi\Fussball Saison_0.2.0_x64_en-US.msi
+#     -> target\release\bundle\nsis\Fussball Saison_0.2.1_x64-setup.exe (Deutsch, currentUser – ohne Admin-Rechte)
+#     -> target\release\bundle\msi\Fussball Saison_0.2.1_x64_en-US.msi
 node frontend/node_modules/@tauri-apps/cli/tauri.js build
 
 # 4d. Browser/PWA ohne Tauri (WASM-Release-Build + Vite-Bundle)
