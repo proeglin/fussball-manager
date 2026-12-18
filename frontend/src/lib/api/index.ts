@@ -14,6 +14,7 @@ export const api = {
     call<T.Overview>("new_game", { seed, leagues: selection?.leagues, competitions: selection?.competitions }),
   competition: (id: string) => call<T.CompetitionView>("competition", { id }),
   lastResults: (id: string) => call<T.MatchView[]>("last_results", { id }),
+  playedRounds: (id: string) => call<T.PlayedRoundView[]>("played_rounds", { id }),
   table: (league_id: string) => call<T.TableRow[]>("table", { league_id }),
   scorers: (league_id: string, limit = 10) => call<T.ScorerRow[]>("scorers", { league_id, limit }),
   statsCenter: (competition_id?: string) => call<T.StatsCenterView>("stats_center", { competition_id }),

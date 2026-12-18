@@ -600,3 +600,50 @@ fn fc27_attributes_and_stage_names_data_integrity() {
         PlayerAttributes::Forward { finishing: 87, .. }
     ));
 }
+
+#[test]
+fn played_rounds_returns_chronological_history_and_matches_last_results() {
+    let mut s = GameState::new_embedded_leagues_only(42);
+    dispatch(
+        &mut s,
+        "new_game",
+        json!({ "seed": 42, "leagues": ["bundesliga"], "competitions": [] }),
+    )
+    .unwrap();
+
+    // Vor dem ersten Spieltag ist die Historie leer.
+    let initial = dispatch(&mut s, "played_rounds", json!({ "id": "bundesliga" })).unwrap();
+    assert_eq!(initial.as_array().unwrap().len(), 0);
+
+    // 3 Spieltage simulieren.
+    for _ in 0..3 {
+        dispatch(&mut s, "finish_matchday", json!({})).unwrap();
+    }
+
+    let rounds = dispatch(&mut s, "played_rounds", json!({ "id": "bundesliga" })).unwrap();
+    let arr = rounds.as_array().unwrap();
+    assert_eq!(arr.len(), 3, "Erwartete 3 gespielte Bundesliga-Spieltage");
+
+    for (idx, round) in arr.iter().enumerate() {
+        let md = (idx + 1) as u64;
+        assert_eq!(round["matchday"].as_u64(), Some(md));
+        assert_eq!(
+            round["round_label"].as_str(),
+            Some(format!("{md}. Spieltag").as_str())
+        );
+        let matches = round["matches"].as_array().unwrap();
+        assert_eq!(matches.len(), 9, "Bundesliga hat 9 Partien pro Spieltag");
+        for m in matches {
+            assert_eq!(m["status"].as_str(), Some("played"));
+            assert_eq!(m["matchday"].as_u64(), Some(md));
+            // Spielbericht jeder historischen Partie bleibt abrufbar.
+            let mid = m["id"].as_u64().unwrap();
+            let report = dispatch(&mut s, "match_report", json!({ "match_id": mid })).unwrap();
+            assert_eq!(report["id"].as_u64(), Some(mid));
+        }
+    }
+
+    // Abwärtskompatibilität: letzte Runde stimmt mit `last_results` überein.
+    let last = dispatch(&mut s, "last_results", json!({ "id": "bundesliga" })).unwrap();
+    assert_eq!(arr.last().unwrap()["matches"], last);
+}

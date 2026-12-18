@@ -3,7 +3,14 @@
   import MatchReportModal from "../lib/MatchReportModal.svelte";
   import Logo from "../lib/Logo.svelte";
   import CompLogo from "../lib/CompLogo.svelte";
-  import { api, type CompetitionView, type MatchView, type Overview, type ScorerRow, type TableRow } from "../lib/api";
+  import {
+    api,
+    type CompetitionView,
+    type Overview,
+    type PlayedRoundView,
+    type ScorerRow,
+    type TableRow,
+  } from "../lib/api";
 
   let {
     overview,
@@ -23,10 +30,14 @@
   let comp = $state<CompetitionView | null>(null);
   let table = $state<TableRow[]>([]);
   let scorers = $state<ScorerRow[]>([]);
-  let results = $state<MatchView[]>([]);
+  let playedRounds = $state<PlayedRoundView[]>([]);
+  let selectedRoundIdx = $state(0);
   let error = $state("");
   let squadClub = $state<number | null>(null);
   let reportMatchId = $state<number | null>(null);
+
+  const activeRound = $derived(playedRounds[selectedRoundIdx] ?? null);
+  const results = $derived(activeRound?.matches ?? []);
 
   $effect(() => {
     const id = leagueId;
@@ -36,14 +47,18 @@
     if (isCup) {
       api
         .competition(id)
-        .then((c) => (comp = c))
+        .then((c) => {
+          if (leagueId === id) comp = c;
+        })
         .catch((e) => (error = String(e)));
     } else {
-      Promise.all([api.table(id), api.scorers(id, 10), api.lastResults(id)])
+      Promise.all([api.table(id), api.scorers(id, 10), api.playedRounds(id)])
         .then(([t, s, r]) => {
+          if (leagueId !== id) return;
           table = t;
           scorers = s;
-          results = r;
+          playedRounds = r;
+          selectedRoundIdx = Math.max(0, r.length - 1);
         })
         .catch((e) => (error = String(e)));
     }
@@ -193,9 +208,9 @@
     {/if}
   </div>
 
-  <div class="grid gap-5 xl:grid-cols-2">
+  <div class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
     {#if comp.league_phase_table}
-      <section class="nv-panel relative p-4 md:p-5">
+      <section class="nv-panel relative min-w-0 p-4 md:p-5">
         <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-lg font-bold text-nv-on-dark">Ligaphase</h3>
@@ -246,7 +261,7 @@
       </section>
     {/if}
 
-    <div class="space-y-4">
+    <div class="min-w-0 space-y-4">
       {#each comp.rounds.filter((r) => r.phase === "knockout" || !comp?.league_phase_table) as r}
         <section class="nv-panel p-4 md:p-5">
           <div class="mb-2.5 flex flex-wrap items-baseline justify-between gap-2 border-b border-white/12 pb-2">
@@ -254,30 +269,50 @@
             {#if r.date}<span class="nv-num text-xs text-nv-ash">{r.date}</span>{/if}
           </div>
           <ul class="divide-y divide-white/10">
-            {#each r.matches as m}
-              <li class="flex flex-wrap items-center gap-x-2.5 gap-y-1 py-1.5">
-                {@render club(m.home_id, m.home_name)}
+            {#each r.matches as m (m.id)}
+              <li class="grid grid-cols-[minmax(0,1fr)_3.75rem_minmax(0,1fr)_4.5rem] items-center gap-x-2 py-1">
+                <button
+                  type="button"
+                  class="touch flex w-full min-w-0 cursor-pointer items-center justify-end gap-1.5 text-right font-semibold text-nv-on-dark transition-colors hover:text-nv-primary"
+                  title={m.home_name}
+                  onclick={() => (squadClub = m.home_id)}>
+                  <span class="truncate text-sm">{m.home_name}</span>
+                  <Logo name={m.home_name} size={20} />
+                </button>
                 {#if m.status === "played"}
                   <button
                     type="button"
-                    class="touch nv-badge cursor-pointer border border-white/25 bg-[#111111] px-3 py-1 text-sm font-bold text-nv-on-dark transition-colors hover:border-nv-primary hover:bg-nv-primary/15 hover:text-nv-primary"
-                    title="Spielbericht öffnen"
+                    class="touch nv-badge nv-num w-full cursor-pointer border bg-[#111111] px-2 py-1 text-sm font-bold text-nv-on-dark transition-colors hover:border-nv-primary hover:bg-nv-primary/15 hover:text-nv-primary {m.manual
+                      ? 'border-nv-primary/70'
+                      : 'border-white/25'}"
+                    title={m.winner_id && m.home_goals === m.away_goals
+                      ? `Spielbericht öffnen (weiter: ${m.winner_id === m.home_id ? m.home_name : m.away_name})`
+                      : "Spielbericht öffnen"}
                     onclick={() => (reportMatchId = m.id)}>
                     {m.home_goals}:{m.away_goals}
                   </button>
                 {:else}
-                  <span class="nv-badge border border-white/20 bg-[#111111] px-2.5 py-0.5 text-sm font-bold text-nv-on-dark">
+                  <span class="nv-badge nv-num w-full border border-white/20 bg-[#111111] px-2 py-1 text-sm font-bold text-nv-on-dark">
                     –:–
                   </span>
                 {/if}
-                {@render club(m.away_id, m.away_name)}
-                {#if m.winner_id && m.home_goals === m.away_goals}
-                  <span class="text-xs text-nv-ash">
-                    (weiter: {m.winner_id === m.home_id ? m.home_name : m.away_name})
-                  </span>
-                {/if}
-                {#if m.manual}
-                  <span class="nv-badge ml-auto bg-nv-primary text-nv-on-primary">Ticker</span>
+                <button
+                  type="button"
+                  class="touch flex w-full min-w-0 cursor-pointer items-center justify-start gap-1.5 text-left font-semibold text-nv-on-dark transition-colors hover:text-nv-primary"
+                  title={m.away_name}
+                  onclick={() => (squadClub = m.away_id)}>
+                  <Logo name={m.away_name} size={20} />
+                  <span class="truncate text-sm">{m.away_name}</span>
+                </button>
+                {#if m.status === "played"}
+                  <button
+                    type="button"
+                    class="touch inline-flex w-full cursor-pointer items-center justify-center rounded-[2px] border border-white/15 bg-[#111111] px-2 text-xs font-bold text-nv-ash transition-colors hover:border-nv-primary hover:text-nv-primary"
+                    onclick={() => (reportMatchId = m.id)}>
+                    Bericht
+                  </button>
+                {:else}
+                  <span aria-hidden="true"></span>
                 {/if}
               </li>
             {:else}
@@ -294,8 +329,8 @@
     </div>
   </div>
 {:else if !isCup}
-  <div class="grid gap-5 xl:grid-cols-[1.35fr_1fr]">
-    <section class="nv-panel relative p-4 md:p-5">
+  <div class="grid gap-5 xl:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)]">
+    <section class="nv-panel relative min-w-0 p-4 md:p-5">
       <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-lg font-bold text-nv-on-dark">
@@ -309,7 +344,7 @@
       </div>
 
       <div class="scroll-x rounded-[2px] border border-white/12">
-        <table class="data-table">
+        <table class="data-table dashboard-table">
           <thead>
             <tr>
               <th class="num">#</th>
@@ -370,42 +405,76 @@
       {/if}
     </section>
 
-    <div class="space-y-5">
-      <section class="nv-panel p-4 md:p-5">
-        <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-white/12 pb-2">
-          <h3 class="text-lg font-bold text-nv-on-dark">Letzte Ergebnisse</h3>
-          {#if results[0]}
-            <span class="nv-badge nv-num border border-white/15 bg-[#111111] text-nv-ash">
-              {results[0].matchday}. Spieltag
-            </span>
+    <div class="min-w-0 space-y-5">
+      <section class="nv-panel min-w-0 p-4 md:p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/12 pb-2.5">
+          <h3 class="text-lg font-bold text-nv-on-dark">Ergebnisse</h3>
+          {#if activeRound}
+            <div class="inline-flex items-center gap-1.5" role="group" aria-label="Spieltag wechseln">
+              <button
+                type="button"
+                class="touch inline-flex size-11 cursor-pointer items-center justify-center rounded-[2px] border border-white/20 bg-[#111111] text-nv-on-dark transition-colors hover:border-nv-primary hover:text-nv-primary disabled:cursor-not-allowed disabled:opacity-35"
+                aria-label="Vorheriger Spieltag"
+                title="Vorheriger Spieltag"
+                disabled={selectedRoundIdx <= 0}
+                onclick={() => (selectedRoundIdx = Math.max(0, selectedRoundIdx - 1))}>
+                <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M10 3L5 8l5 5" stroke-linecap="square" />
+                </svg>
+              </button>
+              <span
+                class="nv-num inline-flex min-h-11 min-w-[6.75rem] items-center justify-center rounded-[2px] border border-white/15 bg-[#111111] px-3 text-xs font-bold text-nv-on-dark"
+                data-round-label>
+                {activeRound.round_label}
+              </span>
+              <button
+                type="button"
+                class="touch inline-flex size-11 cursor-pointer items-center justify-center rounded-[2px] border border-white/20 bg-[#111111] text-nv-on-dark transition-colors hover:border-nv-primary hover:text-nv-primary disabled:cursor-not-allowed disabled:opacity-35"
+                aria-label="Nächster Spieltag"
+                title="Nächster Spieltag"
+                disabled={selectedRoundIdx >= playedRounds.length - 1}
+                onclick={() => (selectedRoundIdx = Math.min(playedRounds.length - 1, selectedRoundIdx + 1))}>
+                <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 3l5 5-5 5" stroke-linecap="square" />
+                </svg>
+              </button>
+            </div>
           {/if}
         </div>
         <ul class="divide-y divide-white/10">
-          {#each results as m}
-            <li class="flex flex-wrap items-center gap-x-2.5 gap-y-1 py-1.5">
-              {@render club(m.home_id, m.home_name)}
+          {#each results as m (m.id)}
+            <li class="grid grid-cols-[minmax(0,1fr)_3.25rem_minmax(0,1fr)_4.25rem] items-center gap-x-2 py-1">
               <button
                 type="button"
-                class="touch nv-badge cursor-pointer border border-white/25 bg-[#111111] px-3 py-1 text-sm font-bold text-nv-on-dark transition-colors hover:border-nv-primary hover:bg-nv-primary/15 hover:text-nv-primary"
-                title="Spielbericht öffnen"
+                class="touch flex w-full min-w-0 cursor-pointer items-center justify-end gap-1.5 text-right font-semibold text-nv-on-dark transition-colors hover:text-nv-primary"
+                title={m.home_name}
+                onclick={() => (squadClub = m.home_id)}>
+                <span class="truncate text-sm">{m.home_name}</span>
+                <Logo name={m.home_name} size={20} />
+              </button>
+              <button
+                type="button"
+                class="touch nv-badge nv-num w-full cursor-pointer border bg-[#111111] px-2 py-1 text-sm font-bold text-nv-on-dark transition-colors hover:border-nv-primary hover:bg-nv-primary/15 hover:text-nv-primary {m.manual
+                  ? 'border-nv-primary/70'
+                  : 'border-white/25'}"
+                title={m.manual ? "Spielbericht öffnen (Live-Ticker)" : "Spielbericht öffnen"}
                 onclick={() => (reportMatchId = m.id)}>
                 {m.home_goals}:{m.away_goals}
               </button>
-              {@render club(m.away_id, m.away_name)}
-              <div class="ml-auto flex items-center gap-1.5">
-                {#if m.manual}
-                  <span class="nv-badge bg-nv-primary text-nv-on-primary">Ticker</span>
-                {/if}
-                <button
-                  type="button"
-                  class="touch inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-white/15 bg-[#111111] px-2.5 text-xs font-bold text-nv-ash transition-colors hover:border-nv-primary hover:text-nv-primary"
-                  onclick={() => (reportMatchId = m.id)}>
-                  <span>Bericht</span>
-                  <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M6 3l5 5-5 5" stroke-linecap="square" />
-                  </svg>
-                </button>
-              </div>
+              <button
+                type="button"
+                class="touch flex w-full min-w-0 cursor-pointer items-center justify-start gap-1.5 text-left font-semibold text-nv-on-dark transition-colors hover:text-nv-primary"
+                title={m.away_name}
+                onclick={() => (squadClub = m.away_id)}>
+                <Logo name={m.away_name} size={20} />
+                <span class="truncate text-sm">{m.away_name}</span>
+              </button>
+              <button
+                type="button"
+                class="touch inline-flex w-full cursor-pointer items-center justify-center rounded-[2px] border border-white/15 bg-[#111111] px-2 text-xs font-bold text-nv-ash transition-colors hover:border-nv-primary hover:text-nv-primary"
+                onclick={() => (reportMatchId = m.id)}>
+                Bericht
+              </button>
             </li>
           {:else}
             <li class="py-3 text-sm text-nv-ash">Noch keine Spiele gespielt.</li>
@@ -454,3 +523,11 @@
 {#if reportMatchId !== null}
   <MatchReportModal matchId={reportMatchId} onclose={() => (reportMatchId = null)} />
 {/if}
+
+<style>
+  .dashboard-table :global(th),
+  .dashboard-table :global(td) {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+</style>

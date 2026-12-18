@@ -583,15 +583,17 @@
             </tr>
             {#if expanded}
               <tr class="bg-black/40">
-                <td colspan="9" class="p-3 whitespace-normal">
-                  <PlayerAttributesPanel
-                    apiId={p.api_id}
-                    name={p.name}
-                    firstName={p.first_name}
-                    lastName={p.last_name}
-                    position={p.position}
-                    overall={p.overall}
-                    attributes={p.attributes} />
+                <td colspan="9" class="attr-expand-cell p-3 whitespace-normal">
+                  <div class="w-full max-w-full min-w-0">
+                    <PlayerAttributesPanel
+                      apiId={p.api_id}
+                      name={p.name}
+                      firstName={p.first_name}
+                      lastName={p.last_name}
+                      position={p.position}
+                      overall={p.overall}
+                      attributes={p.attributes} />
+                  </div>
                 </td>
               </tr>
             {/if}
@@ -647,6 +649,10 @@
     padding-left: 0.28rem;
     padding-right: 0.28rem;
     font-size: 0.75rem;
+  }
+  .transfer-table :global(td.attr-expand-cell) {
+    padding: 0.75rem;
+    white-space: normal;
   }
   @media (min-width: 1024px) {
     .transfer-table :global(th) {

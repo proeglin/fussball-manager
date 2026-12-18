@@ -312,6 +312,13 @@ export interface RoundView {
   number: number; name: string; date?: string | null; phase: "league_phase" | "knockout"; step: number;
   generated: boolean; byes: { id: number; name: string }[]; matches: MatchView[];
 }
+export interface PlayedRoundView {
+  step: number;
+  matchday: number;
+  round_label: string;
+  date?: string | null;
+  matches: MatchView[];
+}
 export interface CompetitionView {
   id: string; name: string; country: string; season: string; qualify: number; rounds: RoundView[];
   league_phase_table?: TableRow[] | null; champion_id?: number | null; champion_name?: string | null;

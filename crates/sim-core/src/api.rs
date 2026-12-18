@@ -793,6 +793,33 @@ pub fn dispatch_with_db(
                 .collect();
             to_json(&views)
         }
+        "played_rounds" => {
+            let IdArgs { id } = args(a)?;
+            let mut by_round: BTreeMap<(u16, u16), Vec<&Match>> = BTreeMap::new();
+            for m in all_fixtures(state, Some(&id)).filter(|m| m.status == MatchStatus::Played) {
+                by_round.entry((m.step, m.matchday)).or_default().push(m);
+            }
+            let rounds: Vec<Value> = by_round
+                .into_iter()
+                .map(|((step, matchday), fixtures)| {
+                    let matches: Vec<_> =
+                        fixtures.into_iter().map(|m| match_view(state, m)).collect();
+                    let round_label = matches
+                        .first()
+                        .and_then(|m| m.round_name.clone())
+                        .unwrap_or_else(|| format!("{matchday}. Spieltag"));
+                    let date = matches.first().and_then(|m| m.date);
+                    json!({
+                        "step": step,
+                        "matchday": matchday,
+                        "round_label": round_label,
+                        "date": date,
+                        "matches": matches,
+                    })
+                })
+                .collect();
+            Ok(Value::Array(rounds))
+        }
         "export_state" => Ok(json!(
             serde_json::to_string(state).map_err(|e| e.to_string())?
         )),

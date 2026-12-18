@@ -8,26 +8,17 @@
     api,
     type Overview,
     type PlayerStatRow,
-    type Position,
-    type PositionFilter,
-    type PositionGroupFilter,
     type SeasonSummary,
     type StatsCenterView,
     type TeamStatRow,
   } from "../lib/api";
   import { suspensionReasonLabel } from "../lib/availability";
-  import {
-    ALL_POSITIONS,
-    positionBadgeClass,
-    positionLabel,
-    positionMatchesFilter,
-  } from "../lib/positions";
+  import { positionBadgeClass, positionLabel } from "../lib/positions";
 
   let { overview }: { overview: Overview } = $props();
 
   type ViewMode = "players" | "teams" | "history";
   type PlayerCategory = "scorers" | "goals" | "assists" | "duels" | "cards";
-  type PosFilter = "ALL" | PositionFilter;
   type TeamSortKey =
     | "club_name"
     | "matches_played"
@@ -47,7 +38,6 @@
   let selectedComp = $state<string>("all");
   let viewMode = $state<ViewMode>("players");
   let category = $state<PlayerCategory>("scorers");
-  let posFilter = $state<PosFilter>("ALL");
   let search = $state("");
   let displayLimit = $state(50);
 
@@ -115,18 +105,6 @@
     ["cards", "Karten"],
   ];
 
-  const positionChips: ["ALL" | PositionGroupFilter, string, string][] = [
-    ["ALL", "Alle", "Alle Positionen"],
-    ["TW", "TW", "Torwart"],
-    ["ABW", "ABW", "Verteidigung (IV, LV, RV)"],
-    ["MF", "MF", "Mittelfeld (DM, OM, LM, RM)"],
-    ["ST_GRP", "ST", "Sturm (ST, LF, RF)"],
-  ];
-
-  const detailPositionValue = $derived<Position | "">(
-    ALL_POSITIONS.includes(posFilter as Position) ? (posFilter as Position) : "",
-  );
-
   const rawPlayers = $derived.by((): PlayerStatRow[] => {
     if (!data) return [];
     switch (category) {
@@ -145,13 +123,10 @@
 
   const filteredPlayers = $derived.by((): PlayerStatRow[] => {
     const q = search.trim().toLowerCase();
-    return rawPlayers.filter((p) => {
-      if (!positionMatchesFilter(p.position, posFilter)) return false;
-      if (q && !p.player_name.toLowerCase().includes(q) && !p.club_name.toLowerCase().includes(q)) {
-        return false;
-      }
-      return true;
-    });
+    if (!q) return rawPlayers;
+    return rawPlayers.filter(
+      (p) => p.player_name.toLowerCase().includes(q) || p.club_name.toLowerCase().includes(q),
+    );
   });
 
   const visiblePlayers = $derived(filteredPlayers.slice(0, displayLimit));
@@ -572,58 +547,24 @@
           </p>
         </div>
       {:else if viewMode === "players"}
-        <!-- Kategorie-Chips, Positionsfilter & Suche -->
+        <!-- Kategorie-Chips & Suche -->
         <div class="mb-4 flex flex-col gap-3">
-          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Spieler-Kategorien">
-            {#each categories as [id, label]}
-              {@const active = category === id}
-              <button
-                type="button"
-                role="tab"
-                aria-selected={active}
-                class="touch cursor-pointer rounded-[2px] border px-3.5 text-sm font-bold transition-colors {active
-                  ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
-                  : 'border-white/15 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'}"
-                onclick={() => selectCategory(id)}>
-                {label}
-              </button>
-            {/each}
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div class="inline-flex flex-wrap items-center gap-1" role="group" aria-label="Positionsfilter">
-              {#each positionChips as [pos, label, title]}
-                {@const active = posFilter === pos}
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Spieler-Kategorien">
+              {#each categories as [id, label]}
+                {@const active = category === id}
                 <button
                   type="button"
-                  {title}
-                  aria-pressed={active}
-                  class="touch cursor-pointer rounded-[2px] border px-3 text-xs font-bold uppercase tracking-wider transition-colors {active
-                    ? 'border-nv-primary bg-nv-primary/20 text-nv-primary'
-                    : 'border-white/15 bg-[#111111] text-nv-ash hover:text-nv-on-dark'}"
-                  onclick={() => {
-                    posFilter = pos;
-                    displayLimit = 50;
-                  }}>
+                  role="tab"
+                  aria-selected={active}
+                  class="touch cursor-pointer rounded-[2px] border px-3.5 text-sm font-bold transition-colors {active
+                    ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+                    : 'border-white/15 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'}"
+                  onclick={() => selectCategory(id)}>
                   {label}
                 </button>
               {/each}
             </div>
-
-            <select
-              class="nv-field w-auto min-w-[165px] py-1.5 text-sm"
-              aria-label="Detail-Position"
-              value={detailPositionValue}
-              onchange={(e) => {
-                const v = (e.currentTarget as HTMLSelectElement).value as Position | "";
-                posFilter = v ? v : "ALL";
-                displayLimit = 50;
-              }}>
-              <option value="">Detail-Position …</option>
-              {#each ALL_POSITIONS as pos}
-                <option value={pos}>{pos} – {positionLabel(pos)}</option>
-              {/each}
-            </select>
 
             <div class="relative min-w-[200px] flex-1 sm:max-w-xs sm:ml-auto">
               <input
