@@ -1,8 +1,8 @@
-# Entwickler-Dokumentation – Fussball Saison
+# Entwickler-Dokumentation – Fussball Saison (v0.2.3)
 
 Diese Datei richtet sich gleichermaßen an Menschen und KI-Agenten. Die [README](README.md) ist die kurze
 Einstiegs-/Nutzersicht; hier steht alles, was man zum Weiterentwickeln braucht. Alle Befehle wurden am
-15.12.2026 auf Windows 11 (PowerShell) mit Rust 1.100, Node 26.13, npm 12.2 ausgeführt (Ausnahmen sind markiert).
+18.12.2026 auf Windows 11 (PowerShell) mit Rust 1.100, Node 26.13, npm 12.2 ausgeführt (Ausnahmen sind markiert).
 
 Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-struktur) · [3 Setup](#3-setup-von-null) ·
 [4 Workflows](#4-entwicklungs-workflows) · [5 Datenmodell](#5-datenmodell-referenz) ·
@@ -28,13 +28,13 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 * **Sperren & Verletzungen:** Glatte Rote (2–3 Spiele), Gelb-Rot (1 Spiel), 5./10./15. Liga-Gelbe (1 Spiel) und
   Verletzungen (Simulation & Live-Ticker) schließen Spieler automatisch aus der Startelf aus und bauen sich pro
   Vereinsspiel wieder ab.
-* **Dashboard & Statistik-Center:** Tabellen, Ergebnisse, Torschützen, Pokal-/CL-Ansichten, klickbare Vereine
+* **Dashboard & Statistik-Center:** Tabellen, Ergebnisse (bündiges Scoreboard-Grid, bereinigte `Bericht`-Buttons und Spieltags-/Runden-Wechsler `< X. Spieltag >` über `last_results {id, matchday?}`), Torschützen, Pokal-/CL-Ansichten, klickbare Vereine
   (**Kader-Modal**, gruppiert nach Torwart/Verteidigung/Mittelfeld/Sturm) sowie ein eigenes **Statistik-Center**
-  (KPIs, Top-Scorer, Vorlagen, Zweikämpfe, Fairplay, Team-Statistiken und Saison-Chronik).
+  (KPIs, Top-Scorer, Vorlagen, Zweikämpfe, Fairplay, Team-Statistiken und Saison-Chronik; ohne Positions-Aufschlüsselung).
 * **Transfermarkt & Vertragslaufzeiten:** Spieler zwischen allen 288 Vereinen (auch ligaübergreifend und mit den 26 CL-/EL-Externen)
   transferieren – mit geführter **Käufer-Vereinsauswahl** beim Betreten des Reiters (im Header ausgegraut fixiert, Rücksetzung beim Verlassen),
   **Backend-Mehrspalten-Sortierung** über den gesamten gefilterten Pool (`sort_by`: `market_value`/`age`/`position`/`strength`/`contract_until`/`club`/`transfer_fee`/`name`, `sort_dir`: `asc`/`desc`),
-  Positions-/Positionsgruppen-Filter, Filter „Nur auslaufende Verträge“, kalibrierten Marktwerten (`100 Tsd.–180 Mio. €`),
+  Positions-/Positionsgruppen-Filter, Filter „Nur auslaufende Verträge“, aufklappbarer Detailansicht mit Cartoon-Portrait und beiden Attribut-Spalten samt Balken, kalibrierten Marktwerten (`100 Tsd.–180 Mio. €`),
   Vertragslaufzeiten (`contract_until`), restlaufzeitabhängiger Ablöse (`0 €` ablösefrei / ~`55 %` auslaufend / `100 %` / ~`115 %` ≥ 4 J.) und spielstandgebundener Persistenz (strikt getrennt von `CustomDatabase`).
 * **Saisonwechsel & Auf-/Abstieg:** Am Saisonende fasst `SeasonEndModal` Meister, Pokalsieger und Auf-/Absteiger
   zusammen und startet nahtlos die nächste Saison (Auf-/Abstieg, Prämien, Alterung/Entwicklung/Nachwuchs,
@@ -215,7 +215,7 @@ als npm-Dev-Dependency in `frontend/`.
 
 ```powershell
 git clone <repo-url> fussball-manager; cd fussball-manager       # bzw. das Worktree-Verzeichnis (jiaolong)
-cargo test --workspace                  # 1. Workspace bauen + testen (61 Tests; bettet die JSON-Daten ein)
+cargo test --workspace                  # 1. Workspace bauen + testen (84 Tests; bettet die JSON-Daten ein)
 npm run setup                           # 2. = npm --prefix frontend install
 npm --prefix frontend run check         # 3. svelte-check: 0 Fehler (2 bekannte Warnungen)
 
@@ -227,8 +227,8 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 
 # 4c. Release-Build mit Windows-Installern (NSIS + MSI)
 #     -> target\release\fussball-saison.exe
-#     -> target\release\bundle\nsis\Fussball Saison_0.2.1_x64-setup.exe (Deutsch, currentUser – ohne Admin-Rechte)
-#     -> target\release\bundle\msi\Fussball Saison_0.2.1_x64_en-US.msi
+#     -> target\release\bundle\nsis\Fussball Saison_0.2.3_x64-setup.exe (Deutsch, currentUser – ohne Admin-Rechte)
+#     -> target\release\bundle\msi\Fussball Saison_0.2.3_x64_en-US.msi
 node frontend/node_modules/@tauri-apps/cli/tauri.js build
 
 # 4d. Browser/PWA ohne Tauri (WASM-Release-Build + Vite-Bundle)
@@ -274,7 +274,7 @@ npm run dev:web                         # Entwicklungsserver http://localhost:14
 
 ```powershell
 cargo fmt --all -- --check              # Formatierung (Fix: cargo fmt --all); Ausgabe leer = ok
-cargo test --workspace                  # alle 71 Workspace-Tests (68 in sim-core über 11 Suiten + 3 in src-tauri)
+cargo test --workspace                  # alle 84 Workspace-Tests (80 in sim-core + 4 in src-tauri)
 npm --prefix frontend run check         # svelte-check -> "0 errors" (2 bekannte state_referenced_locally-Warnungen)
 cargo check -p sim-wasm --target wasm32-unknown-unknown   # Kern muss WASM-kompatibel bleiben
 npm run build:web                       # optional: Vite-Produktionsbuild
@@ -452,7 +452,7 @@ Wichtige Zusammenhänge:
 
 ### API-Befehle (`api::dispatch`)
 
-`overview` · `catalog` · `new_game {seed?, leagues?, competitions?}` · `competition {id}` · `last_results {id}` ·
+`overview` · `catalog` · `new_game {seed?, leagues?, competitions?}` · `competition {id}` · `last_results {id, matchday?}` ·
 `table {league_id}` · `scorers {league_id, limit}` · `stats_center {competition_id?}` · `matchday {league_id?, matchday?}` · `squad {club_id}` ·
 `match_report {match_id}` · `step_results {step?}` · `match_lineup_options {match_id}` · `set_match_lineup {match_id, side, formation, starter_ids}` · `clear_match_lineup {match_id, side}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `season_summary` · `advance_season` · `season_history` · `market_search {…MarketFilter, sort_by?, sort_dir?}` ·
 `transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}` ·
