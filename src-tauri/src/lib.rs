@@ -1,5 +1,6 @@
 mod storage;
 
+use sim_core::achievements::AchievementProfile;
 use sim_core::editor::CustomDatabase;
 use sim_core::tournaments::TournamentState;
 use sim_core::{api, GameState};
@@ -10,6 +11,7 @@ use tauri::{AppHandle, Manager, State};
 struct Game(Mutex<GameState>);
 struct CustomDb(Mutex<CustomDatabase>);
 struct Tournament(Mutex<Option<TournamentState>>);
+struct Achievements(Mutex<AchievementProfile>);
 
 fn is_tournament_mutation(cmd: &str) -> bool {
     matches!(
@@ -40,6 +42,7 @@ fn sim_call(
     game: State<Game>,
     custom_db: State<CustomDb>,
     tournament: State<Tournament>,
+    achievements: State<Achievements>,
     cmd: String,
     args: serde_json::Value,
 ) -> Result<serde_json::Value, String> {
@@ -48,14 +51,41 @@ fn sim_call(
     } else {
         args
     };
+    let now_iso = storage::normalize_timestamp(None);
+    if api::is_achievement_cmd(&cmd) {
+        let mut ach = achievements.0.lock().map_err(|e| e.to_string())?;
+        let result = api::dispatch_achievements(&mut ach, &cmd, payload, &now_iso)?;
+        if api::is_achievement_mutation(&cmd) {
+            let path = storage::achievements_path(&app)?;
+            storage::write_achievements_profile(&path, &ach)?;
+        }
+        return Ok(result);
+    }
     if api::is_tournament_cmd(&cmd) {
         let mut t = tournament.0.lock().map_err(|e| e.to_string())?;
+        let prev_played = t
+            .as_ref()
+            .map(|st| st.matches.iter().filter(|m| m.played).count())
+            .unwrap_or(0);
+        let prev_finished = t.as_ref().map(|st| st.finished).unwrap_or(false);
         let result = api::dispatch_tournament(&mut t, &cmd, payload)?;
         if is_tournament_mutation(&cmd) {
             if let Some(st) = t.as_ref() {
                 let dir = storage::saves_dir(&app)?;
                 storage::write_tournament_autosave(&dir, st)?;
             }
+        }
+        let mut ach = achievements.0.lock().map_err(|e| e.to_string())?;
+        if api::record_tournament_command_hook(
+            &mut ach,
+            prev_played,
+            prev_finished,
+            t.as_ref(),
+            &cmd,
+            &now_iso,
+        ) {
+            let path = storage::achievements_path(&app)?;
+            storage::write_achievements_profile(&path, &ach)?;
         }
         return Ok(result);
     }
@@ -65,6 +95,11 @@ fn sim_call(
     if is_custom_db_mutation(&cmd) {
         let path = storage::custom_db_path(&app)?;
         storage::write_custom_db(&path, &db)?;
+    }
+    let mut ach = achievements.0.lock().map_err(|e| e.to_string())?;
+    if api::record_game_command_hook(&mut ach, &state, &cmd, &result, &now_iso) {
+        let path = storage::achievements_path(&app)?;
+        storage::write_achievements_profile(&path, &ach)?;
     }
     Ok(result)
 }
@@ -188,9 +223,13 @@ pub fn run() {
             let initial_tournament = storage::saves_dir(app.handle())
                 .and_then(|d| storage::read_tournament_autosave(&d))
                 .unwrap_or(None);
+            let initial_achievements = storage::achievements_path(app.handle())
+                .and_then(|p| storage::read_achievements_profile(&p))
+                .unwrap_or_default();
             app.manage(Game(Mutex::new(initial_state)));
             app.manage(CustomDb(Mutex::new(db)));
             app.manage(Tournament(Mutex::new(initial_tournament)));
+            app.manage(Achievements(Mutex::new(initial_achievements)));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

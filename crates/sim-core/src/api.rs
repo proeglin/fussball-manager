@@ -1,5 +1,6 @@
 //! Dünne, transportneutrale API: `dispatch(state, "befehl", json-args) -> json`.
 //! Tauri-Commands und ein späteres WASM-Binding rufen beide nur diese Funktion auf.
+use crate::achievements::{self, AchievementEvent, AchievementProfile};
 use crate::editor::{self, CustomDatabase, NewPlayerInput};
 use crate::model::*;
 use crate::save;
@@ -1020,6 +1021,25 @@ pub fn dispatch_json_with_db(
     dispatch_with_db(state, db, cmd, a).map(|v| v.to_string())
 }
 
+pub fn dispatch_json_with_db_and_achievements(
+    state: &mut GameState,
+    db: &mut CustomDatabase,
+    profile: &mut AchievementProfile,
+    cmd: &str,
+    args_json: &str,
+    now_iso: &str,
+) -> Result<String, String> {
+    let a: Value = if args_json.trim().is_empty() {
+        Value::Null
+    } else {
+        serde_json::from_str(args_json).map_err(|e| e.to_string())?
+    };
+    let a = if a.is_null() { json!({}) } else { a };
+    let res = dispatch_with_db(state, db, cmd, a)?;
+    record_game_command_hook(profile, state, cmd, &res, now_iso);
+    Ok(res.to_string())
+}
+
 #[derive(Deserialize)]
 struct TournamentStartArgs {
     id: String,
@@ -1159,4 +1179,242 @@ pub fn dispatch_tournament_json(
     };
     let a = if a.is_null() { json!({}) } else { a };
     dispatch_tournament(tournament, cmd, a).map(|v| v.to_string())
+}
+
+#[derive(Deserialize)]
+struct AchievementRecordArgs {
+    event: AchievementEvent,
+    now_iso: Option<String>,
+}
+
+/// Prüft, ob ein API-Befehl zum spielstandübergreifenden Achievement- & Sammelkarten-System gehört.
+pub fn is_achievement_cmd(cmd: &str) -> bool {
+    matches!(
+        cmd,
+        "achievements_overview"
+            | "achievements_state"
+            | "achievements_record_event"
+            | "achievements_trigger_event"
+            | "achievements_consume_notices"
+            | "achievements_reset"
+            | "achievements_export_profile"
+            | "achievements_import_profile"
+    )
+}
+
+/// Prüft, ob ein Achievement-API-Befehl das Profil verändert und persistiert werden muss.
+pub fn is_achievement_mutation(cmd: &str) -> bool {
+    matches!(
+        cmd,
+        "achievements_record_event"
+            | "achievements_trigger_event"
+            | "achievements_reset"
+            | "achievements_import_profile"
+    )
+}
+
+/// Eigenständiger Dispatcher für Achievements & Sammelkarten (Profil-Ebene, spielstandübergreifend).
+pub fn dispatch_achievements(
+    profile: &mut AchievementProfile,
+    cmd: &str,
+    a: Value,
+    now_iso: &str,
+) -> Result<Value, String> {
+    let catalog = achievements::catalog();
+    match cmd {
+        "achievements_overview" | "achievements_state" => {
+            to_json(&achievements::overview(profile, catalog))
+        }
+        "achievements_record_event" | "achievements_trigger_event" => {
+            let (event, ts) = if a.get("event").is_some() {
+                let parsed: AchievementRecordArgs = args(a)?;
+                let resolved_ts = parsed
+                    .now_iso
+                    .filter(|s| !s.trim().is_empty())
+                    .unwrap_or_else(|| now_iso.to_string());
+                (parsed.event, resolved_ts)
+            } else {
+                let resolved_ts = a
+                    .get("now_iso")
+                    .and_then(|v| v.as_str())
+                    .filter(|s| !s.trim().is_empty())
+                    .unwrap_or(now_iso)
+                    .to_string();
+                let ev: AchievementEvent = serde_json::from_value(a)
+                    .map_err(|e| format!("Ungültiges Achievement-Event: {e}"))?;
+                (ev, resolved_ts)
+            };
+            let newly_unlocked =
+                achievements::record_event_and_evaluate(profile, event, catalog, &ts);
+            // Direkt ausgelieferte Notices aus der Queue entfernen, damit sie nicht doppelt erscheinen.
+            profile.pending_notices.clear();
+            let ov = achievements::overview(profile, catalog);
+            Ok(json!({
+                "newly_unlocked": newly_unlocked,
+                "overview": ov,
+            }))
+        }
+        "achievements_consume_notices" => to_json(&profile.drain_pending_notices()),
+        "achievements_reset" => {
+            profile.reset();
+            Ok(json!({
+                "ok": true,
+                "overview": achievements::overview(profile, catalog),
+            }))
+        }
+        "achievements_export_profile" => Ok(json!(profile.to_json()?)),
+        "achievements_import_profile" => {
+            let ImportArgs { json } = args(a)?;
+            *profile = AchievementProfile::from_json(&json)?;
+            to_json(&achievements::overview(profile, catalog))
+        }
+        other => Err(format!("Unbekannter Achievement-Befehl '{other}'")),
+    }
+}
+
+pub fn dispatch_achievements_json(
+    profile: &mut AchievementProfile,
+    cmd: &str,
+    args_json: &str,
+    now_iso: &str,
+) -> Result<String, String> {
+    let a: Value = if args_json.trim().is_empty() {
+        Value::Null
+    } else {
+        serde_json::from_str(args_json).map_err(|e| e.to_string())?
+    };
+    let a = if a.is_null() { json!({}) } else { a };
+    dispatch_achievements(profile, cmd, a, now_iso).map(|v| v.to_string())
+}
+
+/// Automatischer Backend-Hook für zentrale Liga-, Transfer-, Saison- und Editor-Aktionen.
+/// Gibt `true` zurück, falls `profile` aktualisiert wurde und persistiert werden sollte.
+pub fn record_game_command_hook(
+    profile: &mut AchievementProfile,
+    state: &GameState,
+    cmd: &str,
+    result: &Value,
+    now_iso: &str,
+) -> bool {
+    let catalog = achievements::catalog();
+    let event = match cmd {
+        "finish_matchday" => {
+            let simulated = result
+                .get("simulated")
+                .and_then(|v| v.as_u64())
+                .unwrap_or(0) as u32;
+            let finished_step = state.current_matchday.saturating_sub(1);
+            let max_goals = all_fixtures(state, None)
+                .filter(|m| m.step == finished_step && m.status == MatchStatus::Played)
+                .map(|m| m.home_goals.saturating_add(m.away_goals))
+                .max()
+                .unwrap_or(0);
+            if simulated == 0 && max_goals == 0 {
+                return false;
+            }
+            AchievementEvent::MatchesSimulated {
+                count: simulated,
+                max_goals_in_match: max_goals,
+                context_note: Some(format!("Spieltag {finished_step}")),
+            }
+        }
+        "submit_match" => {
+            let h = result
+                .get("home_goals")
+                .and_then(|v| v.as_u64())
+                .unwrap_or(0) as u8;
+            let g = result
+                .get("away_goals")
+                .and_then(|v| v.as_u64())
+                .unwrap_or(0) as u8;
+            AchievementEvent::MatchSubmitted {
+                total_goals: h.saturating_add(g),
+                context_note: Some(format!("{h}:{g}")),
+            }
+        }
+        "transfer" => {
+            let fee = result.get("fee").and_then(|v| v.as_u64()).unwrap_or(0);
+            AchievementEvent::TransferCompleted {
+                fee_eur: fee,
+                context_note: result
+                    .get("player_name")
+                    .and_then(|v| v.as_str())
+                    .map(|s| s.to_string()),
+            }
+        }
+        "advance_season" => AchievementEvent::SeasonCompleted {
+            season_label: result
+                .get("previous_season")
+                .and_then(|v| v.as_str())
+                .map(|s| s.to_string()),
+        },
+        "editor_add_player" | "editor_remove_player" | "editor_reset_club" | "editor_reset_all" => {
+            AchievementEvent::EditorAction {
+                action: cmd.to_string(),
+            }
+        }
+        _ => return false,
+    };
+    achievements::record_event_and_evaluate(profile, event, catalog, now_iso);
+    true
+}
+
+/// Automatischer Backend-Hook für Historische Turniere.
+pub fn record_tournament_command_hook(
+    profile: &mut AchievementProfile,
+    prev_played_count: usize,
+    prev_finished: bool,
+    tournament: Option<&TournamentState>,
+    cmd: &str,
+    now_iso: &str,
+) -> bool {
+    if !matches!(
+        cmd,
+        "tournament_set_result" | "tournament_simulate_match" | "tournament_simulate_round"
+    ) {
+        return false;
+    }
+    let Some(st) = tournament else {
+        return false;
+    };
+    let played_matches: Vec<_> = st.matches.iter().filter(|m| m.played).collect();
+    let newly_played = played_matches.len().saturating_sub(prev_played_count);
+    let max_goals = played_matches
+        .iter()
+        .map(|m| {
+            m.home_goals
+                .unwrap_or(0)
+                .saturating_add(m.away_goals.unwrap_or(0))
+        })
+        .max()
+        .unwrap_or(0);
+    let just_finished = !prev_finished && st.finished;
+    if newly_played == 0 && !just_finished {
+        return false;
+    }
+    let catalog = achievements::catalog();
+    // Bei Runden-Simulation können mehrere Partien gleichzeitig gespielt worden sein:
+    if newly_played > 1 {
+        achievements::record_event_and_evaluate(
+            profile,
+            AchievementEvent::MatchesSimulated {
+                count: (newly_played - 1) as u32,
+                max_goals_in_match: max_goals,
+                context_note: Some(st.name.clone()),
+            },
+            catalog,
+            now_iso,
+        );
+    }
+    achievements::record_event_and_evaluate(
+        profile,
+        AchievementEvent::TournamentMatchPlayed {
+            total_goals: max_goals,
+            tournament_finished: just_finished,
+            tournament_name: Some(st.name.clone()),
+        },
+        catalog,
+        now_iso,
+    );
+    true
 }

@@ -64,6 +64,26 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 * **Plattformen & UI:** Windows-Desktop-App (Tauri 2) und offlinefähige Browser-/iPad-PWA (WASM + Service Worker)
   im einheitlichen NVIDIA Dark-First Designsystem ([DESIGN.md](DESIGN.md)).
 * **Startbildschirm** mit Checkboxen für alle 20 Wettbewerbe; nur gewählte werden simuliert.
+* **Achievements & Sammelkarten (39 versteckte Slots, spielstandübergreifend):** Zentrales System in
+  `crates/sim-core/src/achievements.rs` + `crates/sim-core/data/achievements/catalog.json` (exakt 39 nummerierte
+  Slots `ach_01`–`ach_39` mit zugehörigen Sammelkarten `card_01`–`card_39` und Seltenheiten `common`/`rare`/`epic`/`legend`).
+  Alle Slots starten als `hidden: true` und `condition: { "type": "unconfigured" }` (lösen also im normalen Spielbetrieb
+  nicht vorzeitig aus, während Backend-Hooks in `sim-core::api` alle kumulativen Zähler wie `matches_simulated`,
+  `transfers_completed`, `seasons_completed`, `tournaments_completed`, `max_goals_in_match`, `max_transfer_fee_eur`,
+  `editor_actions` und `custom_flags` bereits spielstandübergreifend mitschreiben).
+  Persistenz auf Profil-Ebene (bleibt bei Spielstand-Wechsel/Saison-Neustart erhalten): atomar unter
+  `<app_data_dir>/profile/achievements.json` in Tauri (`FUSSBALL_SAISON_PROFILE_DIR` für Tests) bzw. im eigenen
+  IndexedDB-Store `achievements` (DB-Version 4) im Browser/iPad-PWA. UI: Header-Button `Sammelkarten 0/39`,
+  Sammelalbum + Detail-Inspektor (`AchievementsModal.svelte`) und Unlock-Benachrichtigung (`AchievementToast.svelte`).
+  **Späteres Befüllen (ohne Code-Umbau):**
+  1. In `crates/sim-core/data/achievements/catalog.json` pro Slot `title`, `description`, optional `hint`, `condition`
+     (`matches_simulated`, `goals_in_single_match`, `transfers_completed`, `single_transfer_fee_at_least`,
+     `seasons_completed`, `tournament_completed` oder `custom_flag`) sowie `card.title`, `card.subtitle`, `card.flavor_text` pflegen.
+  2. Fertige Karten-Artworks unter `frontend/public/cards/` (z. B. `frontend/public/cards/card_01.png`) ablegen und
+     im Katalog `card.artwork_path: "cards/card_01.png"` eintragen (bei `null` rendert das UI automatisch den
+     generierten NVIDIA-Sammelkarten-Platzhalterrahmen).
+  3. Danach `cargo test --workspace` sowie `npm --prefix frontend run wasm` ausführen, damit der aktualisierte
+     eingebettete Katalog auch im WASM-Build enthalten ist.
 
 ### Architektur
 
@@ -123,9 +143,11 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │   │   ├── leagues/NN_name.json        Liga-Definition: Vereine, Stärke, Budget, Kader-Template
 │   │   │   ├── schedules/<liga-id>.json    echter Spielplan 2026/27 (Paarung, Spieltag, Datum)
 │   │   │   ├── squads/NN_name.json         echte Kader (TheSportsDB); 15_europa.json = 26 CL-/EL-Externe
-│   │   │   └── competitions/<id>.json      Pokal/CL: Stufen, Teilnehmer, ggf. Ligaphase + externe Klubs
+│   │   │   ├── competitions/<id>.json      Pokal/CL: Stufen, Teilnehmer, ggf. Ligaphase + externe Klubs
+│   │   │   └── achievements/catalog.json   39 versteckte Achievement- & Sammelkarten-Slots (`ach_01`..`ach_39`)
 │   │   ├── src/
 │   │   │   ├── lib.rs            Modul-Exports, re-exportiert model::* und GameState
+│   │   │   ├── achievements.rs   Spielstandübergreifendes Achievement- & Sammelkarten-System (`AchievementProfile`, Evaluierungs-Engine)
 │   │   │   ├── model.rs          Datentypen (Player, Club, Match, Event, League, Competition, Round, Step, Selection)
 │   │   │   ├── state.rs          GameState: Konstruktoren, Ticker-Eingabe, finish_matchday, Lookup-Helfer
 │   │   │   ├── stats.rs          Statistik-Center: Lese-Aggregation (KPIs, Spieler- & Team-Statistiken)

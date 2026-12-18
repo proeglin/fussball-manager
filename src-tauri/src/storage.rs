@@ -1,6 +1,7 @@
 //! Persistente Spielstand-Speicherung auf Platte für die Tauri-Desktop-App.
 //! Speichert im Tauri-App-Data-Verzeichnis unter `saves/` (`autosave.json` und `slots/*.json`).
 use serde::Serialize;
+use sim_core::achievements::AchievementProfile;
 use sim_core::editor::CustomDatabase;
 use sim_core::save::{from_save_json, parse_save_header, to_save_json, SaveMeta};
 use sim_core::tournaments::TournamentState;
@@ -83,6 +84,45 @@ pub fn read_custom_db(path: &Path) -> Result<CustomDatabase, String> {
 /// Speichert die Custom-Datenbank atomar (`.tmp` + `rename`).
 pub fn write_custom_db(path: &Path, db: &CustomDatabase) -> Result<(), String> {
     let json = db.to_json()?;
+    atomic_write(path, &json)
+}
+
+/// Liefert den Dateipfad für das spielstandübergreifende Achievement-Profil
+/// (`<app_data_dir>/profile/achievements.json`).
+/// Optional über `FUSSBALL_SAISON_PROFILE_DIR` für isolierte Tests überschreibbar.
+pub fn achievements_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    if let Ok(override_dir) = std::env::var("FUSSBALL_SAISON_PROFILE_DIR") {
+        let trimmed = override_dir.trim();
+        if !trimmed.is_empty() {
+            let dir = PathBuf::from(trimmed);
+            fs::create_dir_all(&dir)
+                .map_err(|e| format!("Profil-Verzeichnis konnte nicht erstellt werden: {e}"))?;
+            return Ok(dir.join("achievements.json"));
+        }
+    }
+    let dir = app
+        .path()
+        .app_data_dir()
+        .map_err(|e| format!("App-Data-Verzeichnis nicht verfügbar: {e}"))?
+        .join("profile");
+    fs::create_dir_all(&dir)
+        .map_err(|e| format!("Profil-Verzeichnis konnte nicht erstellt werden: {e}"))?;
+    Ok(dir.join("achievements.json"))
+}
+
+/// Liest das spielstandübergreifende Achievement-Profil (oder liefert ein frisches Default-Profil).
+pub fn read_achievements_profile(path: &Path) -> Result<AchievementProfile, String> {
+    if !path.exists() {
+        return Ok(AchievementProfile::default());
+    }
+    let raw = fs::read_to_string(path)
+        .map_err(|e| format!("Achievement-Profil konnte nicht gelesen werden: {e}"))?;
+    AchievementProfile::from_json(&raw)
+}
+
+/// Speichert das Achievement-Profil atomar (`.tmp` + `rename`).
+pub fn write_achievements_profile(path: &Path, profile: &AchievementProfile) -> Result<(), String> {
+    let json = profile.to_json()?;
     atomic_write(path, &json)
 }
 
@@ -523,6 +563,41 @@ mod tests {
 
         delete_tournament_autosave(&dir).unwrap();
         assert!(read_tournament_autosave(&dir).unwrap().is_none());
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn achievements_profile_roundtrip_atomically() {
+        let dir = std::env::temp_dir().join(format!("fussball_saison_ach_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        let path = dir.join("profile").join("achievements.json");
+
+        let empty = read_achievements_profile(&path).unwrap();
+        assert_eq!(empty.schema_version, 1);
+        assert!(empty.unlocked.is_empty());
+
+        let mut profile = AchievementProfile::default();
+        profile.stats.matches_simulated = 12;
+        profile.stats.transfers_completed = 3;
+        profile.stats.max_goals_in_match = 7;
+        profile.stats.max_transfer_fee_eur = 45_000_000;
+        profile.stats.custom_flags.insert("secret_badge".into());
+        profile.unlocked.insert(
+            "ach_01".into(),
+            sim_core::achievements::UnlockedAchievement {
+                id: "ach_01".into(),
+                unlocked_at_iso: "2026-12-18T11:00:00Z".into(),
+                context_note: Some("Spieltag 1".into()),
+            },
+        );
+
+        write_achievements_profile(&path, &profile).unwrap();
+        assert!(path.exists());
+        assert!(!dir.join("profile").join("achievements.json.tmp").exists());
+
+        let loaded = read_achievements_profile(&path).unwrap();
+        assert_eq!(loaded, profile);
 
         let _ = fs::remove_dir_all(&dir);
     }

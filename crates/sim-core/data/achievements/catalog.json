@@ -1,0 +1,743 @@
+[
+  {
+    "id": "ach_01",
+    "number": 1,
+    "hidden": true,
+    "category": "season",
+    "rarity": "common",
+    "title": "Geheimes Achievement #01",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_01",
+      "card_number": "01/39",
+      "title": "Exklusive Sammelkarte #01",
+      "subtitle": "Saison-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #01 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_02",
+    "number": 2,
+    "hidden": true,
+    "category": "season",
+    "rarity": "common",
+    "title": "Geheimes Achievement #02",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_02",
+      "card_number": "02/39",
+      "title": "Exklusive Sammelkarte #02",
+      "subtitle": "Saison-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #02 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_03",
+    "number": 3,
+    "hidden": true,
+    "category": "season",
+    "rarity": "common",
+    "title": "Geheimes Achievement #03",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_03",
+      "card_number": "03/39",
+      "title": "Exklusive Sammelkarte #03",
+      "subtitle": "Saison-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #03 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_04",
+    "number": 4,
+    "hidden": true,
+    "category": "season",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #04",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_04",
+      "card_number": "04/39",
+      "title": "Exklusive Sammelkarte #04",
+      "subtitle": "Saison-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #04 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_05",
+    "number": 5,
+    "hidden": true,
+    "category": "season",
+    "rarity": "epic",
+    "title": "Geheimes Achievement #05",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_05",
+      "card_number": "05/39",
+      "title": "Exklusive Sammelkarte #05",
+      "subtitle": "Saison-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #05 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_06",
+    "number": 6,
+    "hidden": true,
+    "category": "season",
+    "rarity": "legend",
+    "title": "Geheimes Achievement #06",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_06",
+      "card_number": "06/39",
+      "title": "Exklusive Sammelkarte #06",
+      "subtitle": "Saison-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #06 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_07",
+    "number": 7,
+    "hidden": true,
+    "category": "matchday",
+    "rarity": "common",
+    "title": "Geheimes Achievement #07",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_07",
+      "card_number": "07/39",
+      "title": "Exklusive Sammelkarte #07",
+      "subtitle": "Spieltag-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #07 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_08",
+    "number": 8,
+    "hidden": true,
+    "category": "matchday",
+    "rarity": "common",
+    "title": "Geheimes Achievement #08",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_08",
+      "card_number": "08/39",
+      "title": "Exklusive Sammelkarte #08",
+      "subtitle": "Spieltag-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #08 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_09",
+    "number": 9,
+    "hidden": true,
+    "category": "matchday",
+    "rarity": "common",
+    "title": "Geheimes Achievement #09",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_09",
+      "card_number": "09/39",
+      "title": "Exklusive Sammelkarte #09",
+      "subtitle": "Spieltag-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #09 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_10",
+    "number": 10,
+    "hidden": true,
+    "category": "matchday",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #10",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_10",
+      "card_number": "10/39",
+      "title": "Exklusive Sammelkarte #10",
+      "subtitle": "Spieltag-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #10 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_11",
+    "number": 11,
+    "hidden": true,
+    "category": "matchday",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #11",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_11",
+      "card_number": "11/39",
+      "title": "Exklusive Sammelkarte #11",
+      "subtitle": "Spieltag-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #11 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_12",
+    "number": 12,
+    "hidden": true,
+    "category": "matchday",
+    "rarity": "epic",
+    "title": "Geheimes Achievement #12",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_12",
+      "card_number": "12/39",
+      "title": "Exklusive Sammelkarte #12",
+      "subtitle": "Spieltag-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #12 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_13",
+    "number": 13,
+    "hidden": true,
+    "category": "transfer_market",
+    "rarity": "common",
+    "title": "Geheimes Achievement #13",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_13",
+      "card_number": "13/39",
+      "title": "Exklusive Sammelkarte #13",
+      "subtitle": "Transfermarkt-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #13 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_14",
+    "number": 14,
+    "hidden": true,
+    "category": "transfer_market",
+    "rarity": "common",
+    "title": "Geheimes Achievement #14",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_14",
+      "card_number": "14/39",
+      "title": "Exklusive Sammelkarte #14",
+      "subtitle": "Transfermarkt-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #14 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_15",
+    "number": 15,
+    "hidden": true,
+    "category": "transfer_market",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #15",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_15",
+      "card_number": "15/39",
+      "title": "Exklusive Sammelkarte #15",
+      "subtitle": "Transfermarkt-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #15 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_16",
+    "number": 16,
+    "hidden": true,
+    "category": "transfer_market",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #16",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_16",
+      "card_number": "16/39",
+      "title": "Exklusive Sammelkarte #16",
+      "subtitle": "Transfermarkt-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #16 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_17",
+    "number": 17,
+    "hidden": true,
+    "category": "transfer_market",
+    "rarity": "epic",
+    "title": "Geheimes Achievement #17",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_17",
+      "card_number": "17/39",
+      "title": "Exklusive Sammelkarte #17",
+      "subtitle": "Transfermarkt-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #17 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_18",
+    "number": 18,
+    "hidden": true,
+    "category": "statistics",
+    "rarity": "common",
+    "title": "Geheimes Achievement #18",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_18",
+      "card_number": "18/39",
+      "title": "Exklusive Sammelkarte #18",
+      "subtitle": "Statistik-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #18 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_19",
+    "number": 19,
+    "hidden": true,
+    "category": "statistics",
+    "rarity": "common",
+    "title": "Geheimes Achievement #19",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_19",
+      "card_number": "19/39",
+      "title": "Exklusive Sammelkarte #19",
+      "subtitle": "Statistik-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #19 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_20",
+    "number": 20,
+    "hidden": true,
+    "category": "statistics",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #20",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_20",
+      "card_number": "20/39",
+      "title": "Exklusive Sammelkarte #20",
+      "subtitle": "Statistik-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #20 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_21",
+    "number": 21,
+    "hidden": true,
+    "category": "statistics",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #21",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_21",
+      "card_number": "21/39",
+      "title": "Exklusive Sammelkarte #21",
+      "subtitle": "Statistik-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #21 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_22",
+    "number": 22,
+    "hidden": true,
+    "category": "statistics",
+    "rarity": "epic",
+    "title": "Geheimes Achievement #22",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_22",
+      "card_number": "22/39",
+      "title": "Exklusive Sammelkarte #22",
+      "subtitle": "Statistik-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #22 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_23",
+    "number": 23,
+    "hidden": true,
+    "category": "tournaments",
+    "rarity": "common",
+    "title": "Geheimes Achievement #23",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_23",
+      "card_number": "23/39",
+      "title": "Exklusive Sammelkarte #23",
+      "subtitle": "Turnier-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #23 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_24",
+    "number": 24,
+    "hidden": true,
+    "category": "tournaments",
+    "rarity": "common",
+    "title": "Geheimes Achievement #24",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_24",
+      "card_number": "24/39",
+      "title": "Exklusive Sammelkarte #24",
+      "subtitle": "Turnier-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #24 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_25",
+    "number": 25,
+    "hidden": true,
+    "category": "tournaments",
+    "rarity": "common",
+    "title": "Geheimes Achievement #25",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_25",
+      "card_number": "25/39",
+      "title": "Exklusive Sammelkarte #25",
+      "subtitle": "Turnier-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #25 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_26",
+    "number": 26,
+    "hidden": true,
+    "category": "tournaments",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #26",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_26",
+      "card_number": "26/39",
+      "title": "Exklusive Sammelkarte #26",
+      "subtitle": "Turnier-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #26 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_27",
+    "number": 27,
+    "hidden": true,
+    "category": "tournaments",
+    "rarity": "epic",
+    "title": "Geheimes Achievement #27",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_27",
+      "card_number": "27/39",
+      "title": "Exklusive Sammelkarte #27",
+      "subtitle": "Turnier-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #27 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_28",
+    "number": 28,
+    "hidden": true,
+    "category": "tournaments",
+    "rarity": "legend",
+    "title": "Geheimes Achievement #28",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_28",
+      "card_number": "28/39",
+      "title": "Exklusive Sammelkarte #28",
+      "subtitle": "Turnier-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #28 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_29",
+    "number": 29,
+    "hidden": true,
+    "category": "editor",
+    "rarity": "common",
+    "title": "Geheimes Achievement #29",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_29",
+      "card_number": "29/39",
+      "title": "Exklusive Sammelkarte #29",
+      "subtitle": "Editor-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #29 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_30",
+    "number": 30,
+    "hidden": true,
+    "category": "editor",
+    "rarity": "common",
+    "title": "Geheimes Achievement #30",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_30",
+      "card_number": "30/39",
+      "title": "Exklusive Sammelkarte #30",
+      "subtitle": "Editor-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #30 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_31",
+    "number": 31,
+    "hidden": true,
+    "category": "editor",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #31",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_31",
+      "card_number": "31/39",
+      "title": "Exklusive Sammelkarte #31",
+      "subtitle": "Editor-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #31 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_32",
+    "number": 32,
+    "hidden": true,
+    "category": "editor",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #32",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_32",
+      "card_number": "32/39",
+      "title": "Exklusive Sammelkarte #32",
+      "subtitle": "Editor-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #32 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_33",
+    "number": 33,
+    "hidden": true,
+    "category": "editor",
+    "rarity": "epic",
+    "title": "Geheimes Achievement #33",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_33",
+      "card_number": "33/39",
+      "title": "Exklusive Sammelkarte #33",
+      "subtitle": "Editor-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #33 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_34",
+    "number": 34,
+    "hidden": true,
+    "category": "secret",
+    "rarity": "common",
+    "title": "Geheimes Achievement #34",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_34",
+      "card_number": "34/39",
+      "title": "Exklusive Sammelkarte #34",
+      "subtitle": "Geheimnis-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #34 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_35",
+    "number": 35,
+    "hidden": true,
+    "category": "secret",
+    "rarity": "rare",
+    "title": "Geheimes Achievement #35",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_35",
+      "card_number": "35/39",
+      "title": "Exklusive Sammelkarte #35",
+      "subtitle": "Geheimnis-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #35 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_36",
+    "number": 36,
+    "hidden": true,
+    "category": "secret",
+    "rarity": "epic",
+    "title": "Geheimes Achievement #36",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_36",
+      "card_number": "36/39",
+      "title": "Exklusive Sammelkarte #36",
+      "subtitle": "Geheimnis-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #36 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_37",
+    "number": 37,
+    "hidden": true,
+    "category": "secret",
+    "rarity": "epic",
+    "title": "Geheimes Achievement #37",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_37",
+      "card_number": "37/39",
+      "title": "Exklusive Sammelkarte #37",
+      "subtitle": "Geheimnis-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #37 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_38",
+    "number": 38,
+    "hidden": true,
+    "category": "secret",
+    "rarity": "legend",
+    "title": "Geheimes Achievement #38",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_38",
+      "card_number": "38/39",
+      "title": "Exklusive Sammelkarte #38",
+      "subtitle": "Geheimnis-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #38 – Motiv und Sammlertext werden später ergänzt."
+    }
+  },
+  {
+    "id": "ach_39",
+    "number": 39,
+    "hidden": true,
+    "category": "secret",
+    "rarity": "legend",
+    "title": "Geheimes Achievement #39",
+    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "hint": null,
+    "condition": { "type": "unconfigured" },
+    "card": {
+      "card_id": "card_39",
+      "card_number": "39/39",
+      "title": "Exklusive Sammelkarte #39",
+      "subtitle": "Geheimnis-Edition",
+      "artwork_path": null,
+      "flavor_text": "Exklusive digitale Sammelkarte #39 – Motiv und Sammlertext werden später ergänzt."
+    }
+  }
+]

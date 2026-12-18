@@ -75,4 +75,15 @@ export const api = {
   tournamentImportJson: (json: string) => call<T.TournamentView>("tournament_import_json", { json }),
   tournamentTeamSquad: (tournament_id: string, team_code?: string, team_name?: string) =>
     call<T.TournamentTeamSquad>("tournament_team_squad", { tournament_id, team_code, team_name }),
+  achievementsOverview: () => call<T.AchievementsOverview>("achievements_overview"),
+  achievementsRecordEvent: (event: T.AchievementEvent, now_iso?: string) =>
+    call<T.AchievementRecordResult>("achievements_record_event", {
+      event,
+      now_iso: now_iso ?? new Date().toISOString(),
+    }),
+  achievementsConsumeNotices: () => call<T.UnlockedAchievementNotice[]>("achievements_consume_notices"),
+  achievementsReset: () => call<{ ok: boolean; overview: T.AchievementsOverview }>("achievements_reset"),
+  achievementsExportProfile: () => call<string>("achievements_export_profile"),
+  achievementsImportProfile: (json: string) =>
+    call<T.AchievementsOverview>("achievements_import_profile", { json }),
 };

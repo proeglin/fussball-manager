@@ -1,17 +1,28 @@
 // Einheitliche Spielstand-Persistenz: Tauri-Dateisystem (Desktop) oder IndexedDB (Browser/PWA).
 // IndexedDB wird im Browser/iPad-PWA direkt genutzt, da volle 13-Wettbewerbe-Spielstände > 1,3 MB groß sind.
-import { api, type LoadedSave, type SaveMeta, type SaveSlotInfo, type TournamentView } from "./api";
+import {
+  api,
+  type AchievementEvent,
+  type AchievementRecordResult,
+  type AchievementsOverview,
+  type LoadedSave,
+  type SaveMeta,
+  type SaveSlotInfo,
+  type TournamentView,
+} from "./api";
 import { isTauri, tauriInvoke } from "./api/transport";
 
 const DB_NAME = "fussball-saison-saves";
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 const STORE_AUTOSAVE = "autosave";
 const STORE_SLOTS = "slots";
 const STORE_CUSTOM_DB = "custom_db";
 const STORE_TOURNAMENT = "tournament_autosave";
+const STORE_ACHIEVEMENTS = "achievements";
 const AUTOSAVE_KEY = "current";
 const CUSTOM_DB_KEY = "current";
 const TOURNAMENT_KEY = "tournament_autosave";
+const ACHIEVEMENTS_KEY = "profile";
 
 interface StoredRecord {
   id: string;
@@ -49,6 +60,9 @@ function openDb(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(STORE_TOURNAMENT)) {
         db.createObjectStore(STORE_TOURNAMENT, { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains(STORE_ACHIEVEMENTS)) {
+        db.createObjectStore(STORE_ACHIEVEMENTS, { keyPath: "id" });
       }
     };
     req.onsuccess = () => resolve(req.result);
@@ -320,6 +334,56 @@ export const tournamentStorage = {
       return;
     }
     await idbDelete(STORE_TOURNAMENT, TOURNAMENT_KEY);
+  },
+};
+
+/**
+ * Spielstandübergreifende Achievement- & Sammelkarten-Persistenz (Profil-Ebene):
+ * - Tauri: automatisch atomar unter `<app_data_dir>/profile/achievements.json`
+ * - Browser/PWA: eigener IndexedDB-Store `achievements` (bleibt bei Spielstand-Wechsel erhalten)
+ */
+export const achievementsStorage = {
+  async loadIntoCore(): Promise<AchievementsOverview> {
+    if (!isTauri) {
+      try {
+        const db = await openDb();
+        const tx = db.transaction(STORE_ACHIEVEMENTS, "readonly");
+        const rec = await idbReq<StoredCustomDbRecord | undefined>(
+          tx.objectStore(STORE_ACHIEVEMENTS).get(ACHIEVEMENTS_KEY),
+        );
+        if (rec?.json) {
+          return await api.achievementsImportProfile(rec.json);
+        }
+      } catch {
+        // Fallback: leeres Profil im Core belassen (z. B. ohne IndexedDB)
+      }
+    }
+    return api.achievementsOverview();
+  },
+
+  async persistFromCore(): Promise<void> {
+    if (isTauri) return;
+    const json = await api.achievementsExportProfile();
+    const rec: StoredCustomDbRecord = {
+      id: ACHIEVEMENTS_KEY,
+      updated_at: new Date().toISOString(),
+      json,
+    };
+    const db = await openDb();
+    const tx = db.transaction(STORE_ACHIEVEMENTS, "readwrite");
+    tx.objectStore(STORE_ACHIEVEMENTS).put(rec);
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve();
+      tx.onerror = () =>
+        reject(tx.error ?? new Error("Achievement-Profil konnte nicht in IndexedDB gespeichert werden."));
+      tx.onabort = () => reject(tx.error ?? new Error("IndexedDB-Transaktion abgebrochen."));
+    });
+  },
+
+  async recordEvent(event: AchievementEvent): Promise<AchievementRecordResult> {
+    const result = await api.achievementsRecordEvent(event);
+    await this.persistFromCore().catch(() => {});
+    return result;
   },
 };
 

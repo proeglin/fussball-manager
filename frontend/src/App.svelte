@@ -1,9 +1,20 @@
 <script lang="ts">
-  import { api, backendName, type AdvanceSeasonResult, type LoadedSave, type Overview, type SaveSlotInfo } from "./lib/api";
+  import {
+    api,
+    backendName,
+    type AchievementsOverview,
+    type AdvanceSeasonResult,
+    type LoadedSave,
+    type Overview,
+    type SaveSlotInfo,
+    type UnlockedAchievementNotice,
+  } from "./lib/api";
+  import AchievementsModal from "./lib/AchievementsModal.svelte";
+  import AchievementToast from "./lib/AchievementToast.svelte";
   import EditorModal from "./lib/EditorModal.svelte";
   import SaveModal from "./lib/SaveModal.svelte";
   import SeasonEndModal from "./lib/SeasonEndModal.svelte";
-  import { customDbStorage, saveStorage } from "./lib/storage";
+  import { achievementsStorage, customDbStorage, saveStorage } from "./lib/storage";
   import Setup from "./screens/Setup.svelte";
   import Dashboard from "./screens/Dashboard.svelte";
   import Matchday from "./screens/Matchday.svelte";
@@ -23,8 +34,51 @@
   let editorModalOpen = $state(false);
   let saveModalOpen = $state(false);
   let seasonEndModalOpen = $state(false);
+  let achievementsModalOpen = $state(false);
+  let achievementsInitialId = $state<string | null>(null);
+  let achievementsOverview = $state<AchievementsOverview | null>(null);
+  let achievementNotices = $state<UnlockedAchievementNotice[]>([]);
   let rolloverNotice = $state("");
   let autosaveInfo = $state<SaveSlotInfo | null>(null);
+
+  function pushAchievementNotices(items: UnlockedAchievementNotice[]) {
+    if (!items.length) return;
+    const existingIds = new Set(achievementNotices.map((n) => n.id));
+    const fresh = items.filter((n) => !existingIds.has(n.id));
+    if (!fresh.length) return;
+    achievementNotices = [...achievementNotices, ...fresh];
+    for (const notice of fresh) {
+      setTimeout(() => {
+        achievementNotices = achievementNotices.filter((n) => n.id !== notice.id);
+      }, 6500);
+    }
+  }
+
+  async function syncAchievements() {
+    try {
+      const [ov, notices] = await Promise.all([
+        api.achievementsOverview(),
+        api.achievementsConsumeNotices(),
+      ]);
+      achievementsOverview = ov;
+      if (notices.length > 0) {
+        pushAchievementNotices(notices);
+      }
+      await achievementsStorage.persistFromCore().catch(() => {});
+    } catch {
+      // Achievement-Sync darf den Spielfluss niemals blockieren
+    }
+  }
+
+  async function openAchievementsModal(cardId: string | null = null) {
+    achievementsInitialId = cardId;
+    if (!achievementsOverview) {
+      await syncAchievements();
+    } else {
+      syncAchievements();
+    }
+    achievementsModalOpen = true;
+  }
 
   async function persistAutosave() {
     try {
@@ -39,6 +93,7 @@
     try {
       overview = await api.overview();
       await persistAutosave();
+      await syncAchievements();
     } catch (e) {
       error = String(e);
     }
@@ -49,6 +104,11 @@
       await customDbStorage.loadIntoCore();
     } catch {
       // Custom-DB-Load ist optional (z. B. ohne IndexedDB)
+    }
+    try {
+      achievementsOverview = await achievementsStorage.loadIntoCore();
+    } catch {
+      // Achievement-Load ist optional
     }
     try {
       const loaded = await saveStorage.loadAutosave();
@@ -99,6 +159,7 @@
     const r = result.report;
     rolloverNotice = `Saison ${result.new_season} gestartet · ${r.retired_players} Karriereenden, ${r.youth_players_added} Nachwuchsspieler`;
     await persistAutosave();
+    await syncAchievements();
   }
 
   async function handleMatchdayFinishComplete(seasonOver: boolean) {
@@ -147,6 +208,19 @@
 
       {#if !initializing}
         <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            class="nv-btn-neutral px-3 text-sm"
+            data-testid="header-achievements-btn"
+            onclick={() => openAchievementsModal(null)}>
+            <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="4" y="2.5" width="12" height="15" stroke-linejoin="miter" />
+              <path d="M7.5 8h5M7.5 11.5h5M10 5.5v0" stroke-linecap="square" />
+            </svg>
+            <span class="nv-num">
+              Sammelkarten {achievementsOverview ? `${achievementsOverview.unlocked_count}/${achievementsOverview.total_count}` : "0/39"}
+            </span>
+          </button>
           {#if tournamentsMode}
             <button
               type="button"
@@ -304,12 +378,35 @@
     {hasActiveSeason}
     onclose={() => (editorModalOpen = false)}
     onmutated={() => {
+      syncAchievements();
       if (hasActiveSeason) {
         refreshAndAutosave();
       }
     }}
   />
 {/if}
+
+{#if achievementsModalOpen && achievementsOverview}
+  <AchievementsModal
+    overview={achievementsOverview}
+    initialSelectedId={achievementsInitialId}
+    onclose={() => {
+      achievementsModalOpen = false;
+      achievementsInitialId = null;
+    }}
+  />
+{/if}
+
+<AchievementToast
+  notices={achievementNotices}
+  onopen={(id) => {
+    achievementNotices = achievementNotices.filter((n) => n.id !== id);
+    openAchievementsModal(id);
+  }}
+  ondismiss={(id) => {
+    achievementNotices = achievementNotices.filter((n) => n.id !== id);
+  }}
+/>
 
 {#if saveModalOpen}
   <SaveModal

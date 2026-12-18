@@ -729,3 +729,90 @@ export interface TournamentView {
   matches: TournamentMatch[];
   top_scorers?: TournamentScorerRow[];
 }
+
+export type AchievementCategory =
+  | "season"
+  | "matchday"
+  | "transfer_market"
+  | "statistics"
+  | "tournaments"
+  | "editor"
+  | "secret";
+
+export type CardRarity = "common" | "rare" | "epic" | "legend";
+
+export interface AchievementCardView {
+  card_id: string;
+  card_number: string;
+  title: string;
+  subtitle: string;
+  artwork_path?: string | null;
+  flavor_text: string;
+}
+
+export interface AchievementStats {
+  matches_simulated: number;
+  transfers_completed: number;
+  seasons_completed: number;
+  tournaments_completed: number;
+  max_goals_in_match: number;
+  max_transfer_fee_eur: number;
+  editor_actions: number;
+  custom_flags: string[];
+}
+
+export interface AchievementOverviewEntry {
+  id: string;
+  number: number;
+  hidden: boolean;
+  unlocked: boolean;
+  category: AchievementCategory;
+  category_label: string;
+  rarity: CardRarity;
+  rarity_label: string;
+  title: string;
+  description?: string | null;
+  hint?: string | null;
+  unlocked_at_iso?: string | null;
+  context_note?: string | null;
+  card: AchievementCardView;
+}
+
+export interface AchievementsOverview {
+  schema_version: number;
+  unlocked_count: number;
+  total_count: number;
+  stats: AchievementStats;
+  entries: AchievementOverviewEntry[];
+}
+
+export interface UnlockedAchievementNotice {
+  id: string;
+  number: number;
+  title: string;
+  description: string;
+  category: AchievementCategory;
+  rarity: CardRarity;
+  unlocked_at_iso: string;
+  context_note?: string | null;
+  card: AchievementCardView;
+}
+
+export type AchievementEvent =
+  | { type: "matches_simulated"; count: number; max_goals_in_match?: number; context_note?: string | null }
+  | { type: "match_submitted"; total_goals: number; context_note?: string | null }
+  | { type: "transfer_completed"; fee_eur: number; context_note?: string | null }
+  | { type: "season_completed"; season_label?: string | null }
+  | {
+      type: "tournament_match_played";
+      total_goals: number;
+      tournament_finished?: boolean;
+      tournament_name?: string | null;
+    }
+  | { type: "editor_action"; action: string }
+  | { type: "custom_flag"; key: string; context_note?: string | null };
+
+export interface AchievementRecordResult {
+  newly_unlocked: UnlockedAchievementNotice[];
+  overview: AchievementsOverview;
+}
