@@ -686,9 +686,9 @@ fn overview(s: &GameState) -> Value {
         "leagues": s.leagues.iter().map(|l| json!({
             "id": l.id, "name": l.name, "country": l.country, "tier": l.tier, "season": l.season,
             "club_count": l.clubs.len(), "matchday_count": l.matchday_count,
-            "clubs": l.clubs.iter().map(|c| json!({"id": c.id, "name": c.name, "short": c.short, "budget": c.budget})).collect::<Vec<_>>(),
+            "clubs": l.clubs.iter().map(|c| json!({"id": c.id, "name": c.name, "short": c.short, "budget": c.budget, "squad_size": c.players.len()})).collect::<Vec<_>>(),
         })).collect::<Vec<_>>(),
-        "external_clubs": s.external_clubs.iter().map(|c| json!({"id": c.id, "name": c.name, "short": c.short, "budget": c.budget, "league_id": c.league_id})).collect::<Vec<_>>(),
+        "external_clubs": s.external_clubs.iter().map(|c| json!({"id": c.id, "name": c.name, "short": c.short, "budget": c.budget, "squad_size": c.players.len(), "league_id": c.league_id})).collect::<Vec<_>>(),
         "competitions": s.competitions.iter().map(|c| json!({
             "id": c.id, "name": c.name, "country": c.country, "season": c.season,
             "round_count": c.rounds.len(), "has_league_phase": c.qualify > 0,

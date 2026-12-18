@@ -2,6 +2,7 @@
 use crate::model::*;
 use crate::state::GameState;
 use serde::{de, Deserialize, Deserializer, Serialize};
+use std::cmp::Ordering;
 
 pub const MIN_SQUAD: usize = 16;
 pub const MAX_SQUAD: usize = 40;
@@ -91,6 +92,55 @@ pub fn new_contract_until(age: u8, season_year: u16) -> u16 {
     season_year.saturating_add(years)
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MarketSortBy {
+    #[default]
+    MarketValue,
+    Age,
+    Position,
+    Strength,
+    ContractUntil,
+    Club,
+    TransferFee,
+    Name,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SortDir {
+    Asc,
+    #[default]
+    Desc,
+}
+
+/// Taktische Reihenfolge für die Positionssortierung im Transfermarkt (`TW -> RF`).
+pub fn position_sort_rank(pos: Position) -> u8 {
+    match pos {
+        Position::TW => 0,
+        Position::IV => 1,
+        Position::LV => 2,
+        Position::RV => 3,
+        Position::DM => 4,
+        Position::OM => 5,
+        Position::LM => 6,
+        Position::RM => 7,
+        Position::ST => 8,
+        Position::LF => 9,
+        Position::RF => 10,
+    }
+}
+
+fn cmp_str_ci(a: &str, b: &str) -> Ordering {
+    let a_empty = a.trim().is_empty();
+    let b_empty = b.trim().is_empty();
+    match (a_empty, b_empty) {
+        (true, false) => Ordering::Greater,
+        (false, true) => Ordering::Less,
+        _ => a.to_lowercase().cmp(&b.to_lowercase()),
+    }
+}
+
 #[derive(Clone, Debug, Default, Deserialize)]
 pub struct MarketFilter {
     pub league_id: Option<LeagueId>,
@@ -103,6 +153,12 @@ pub struct MarketFilter {
     #[serde(default)]
     pub expiring_only: bool,
     pub limit: Option<usize>,
+    /// Sortierspalte über den gesamten gefilterten Spielerpool (Default: `market_value`).
+    #[serde(default)]
+    pub sort_by: Option<MarketSortBy>,
+    /// Sortierrichtung (`asc` oder `desc`, Default: `desc`).
+    #[serde(default)]
+    pub sort_dir: Option<SortDir>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -146,11 +202,28 @@ pub fn search_market(state: &GameState, f: &MarketFilter) -> Vec<MarketEntry> {
                 .map_or(true, |n| e.player.name.to_lowercase().contains(n))
         })
         .collect();
+    let sort_by = f.sort_by.unwrap_or_default();
+    let sort_dir = f.sort_dir.unwrap_or_default();
     out.sort_by(|a, b| {
-        b.player
-            .market_value
-            .cmp(&a.player.market_value)
-            .then(a.player.id.cmp(&b.player.id))
+        let primary = match sort_by {
+            MarketSortBy::MarketValue => a.player.market_value.cmp(&b.player.market_value),
+            MarketSortBy::TransferFee => a.transfer_fee.cmp(&b.transfer_fee),
+            MarketSortBy::Age => a.player.age.cmp(&b.player.age),
+            MarketSortBy::Strength => a.player.overall.cmp(&b.player.overall),
+            MarketSortBy::ContractUntil => a.player.contract_until.cmp(&b.player.contract_until),
+            MarketSortBy::Position => {
+                position_sort_rank(a.player.position).cmp(&position_sort_rank(b.player.position))
+            }
+            MarketSortBy::Club => cmp_str_ci(&a.club_name, &b.club_name),
+            MarketSortBy::Name => cmp_str_ci(&a.player.name, &b.player.name),
+        };
+        let ordered = match sort_dir {
+            SortDir::Asc => primary,
+            SortDir::Desc => primary.reverse(),
+        };
+        ordered
+            .then_with(|| b.player.market_value.cmp(&a.player.market_value))
+            .then_with(|| a.player.id.cmp(&b.player.id))
     });
     out.truncate(f.limit.unwrap_or(100));
     out

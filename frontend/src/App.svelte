@@ -285,7 +285,11 @@
           onfinishcomplete={handleMatchdayFinishComplete}
         />
       {:else if screen === "transfers"}
-        <Transfers {overview} onchange={refreshAndAutosave} />
+        <Transfers
+          {overview}
+          onchange={refreshAndAutosave}
+          onback={() => (screen = "dashboard")}
+        />
       {:else}
         <Stats {overview} />
       {/if}

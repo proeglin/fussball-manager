@@ -32,8 +32,10 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   (**Kader-Modal**, gruppiert nach Torwart/Verteidigung/Mittelfeld/Sturm) sowie ein eigenes **Statistik-Center**
   (KPIs, Top-Scorer, Vorlagen, Zweikämpfe, Fairplay, Team-Statistiken und Saison-Chronik).
 * **Transfermarkt & Vertragslaufzeiten:** Spieler zwischen allen 288 Vereinen (auch ligaübergreifend und mit den 26 CL-/EL-Externen)
-  transferieren, mit Positions-/Positionsgruppen-Filter, Filter „Nur auslaufende Verträge“, kalibrierten Marktwerten (`100 Tsd.–180 Mio. €`),
-  Vertragslaufzeiten (`contract_until`), restlaufzeitabhängiger Ablöse (`0 €` ablösefrei / ~`55 %` auslaufend / `100 %` / ~`115 %` ≥ 4 J.) und Budgets.
+  transferieren – mit geführter **Käufer-Vereinsauswahl** beim Betreten des Reiters (im Header ausgegraut fixiert, Rücksetzung beim Verlassen),
+  **Backend-Mehrspalten-Sortierung** über den gesamten gefilterten Pool (`sort_by`: `market_value`/`age`/`position`/`strength`/`contract_until`/`club`/`transfer_fee`/`name`, `sort_dir`: `asc`/`desc`),
+  Positions-/Positionsgruppen-Filter, Filter „Nur auslaufende Verträge“, kalibrierten Marktwerten (`100 Tsd.–180 Mio. €`),
+  Vertragslaufzeiten (`contract_until`), restlaufzeitabhängiger Ablöse (`0 €` ablösefrei / ~`55 %` auslaufend / `100 %` / ~`115 %` ≥ 4 J.) und spielstandgebundener Persistenz (strikt getrennt von `CustomDatabase`).
 * **Saisonwechsel & Auf-/Abstieg:** Am Saisonende fasst `SeasonEndModal` Meister, Pokalsieger und Auf-/Absteiger
   zusammen und startet nahtlos die nächste Saison (Auf-/Abstieg, Prämien, Alterung/Entwicklung/Nachwuchs,
   Berger-Spielpläne für alle 14 Ligen, dynamische CL- & Europa-League-Qualifikation, Chronik).
@@ -141,7 +143,8 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
 │   │       ├── save.rs           SaveFile-Roundtrip (Tabellen/Events/Transfers/Pokale), JSON-Größe, v1-Kompat, Negativ-Tests
 │   │       ├── season_rollover.rs Saisonwechsel, Auf-/Abstieg, Transfers, Alterung/Nachwuchs, Berger-Spielplan, Mehr-Saisons & Save-Kompat
 │   │       ├── simulation.rs     Monte-Carlo-Kalibrierung (Favorit vs. Underdog), Dünnkader-Fallback, Spieler-Saisonstats
-│   │       └── stats.rs          Statistik-Center: Empty State, Filter All/Liga/Pokal, Formeln & Zweikampfschwelle
+│   │       ├── stats.rs          Statistik-Center: Empty State, Filter All/Liga/Pokal, Formeln & Zweikampfschwelle
+│   │       └── transfers.rs      Transfermarkt-Sortierung (alle 8 Felder asc/desc über Gesamtpool), Guards, Save-Roundtrip & Custom-DB-Isolation
 │   └── sim-wasm/src/lib.rs       wasm-bindgen: `call(cmd, args_json) -> json`; hält GameState + CustomDatabase
 ├── src-tauri/                    Tauri-2-Shell
 │   ├── src/lib.rs                `sim_call` (inkl. Auto-Sync Custom-DB) + Save-Commands (`save_autosave`, `load_autosave`, Slots)
@@ -451,7 +454,7 @@ Wichtige Zusammenhänge:
 
 `overview` · `catalog` · `new_game {seed?, leagues?, competitions?}` · `competition {id}` · `last_results {id}` ·
 `table {league_id}` · `scorers {league_id, limit}` · `stats_center {competition_id?}` · `matchday {league_id?, matchday?}` · `squad {club_id}` ·
-`match_report {match_id}` · `step_results {step?}` · `match_lineup_options {match_id}` · `set_match_lineup {match_id, side, formation, starter_ids}` · `clear_match_lineup {match_id, side}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `season_summary` · `advance_season` · `season_history` · `market_search {…MarketFilter}` ·
+`match_report {match_id}` · `step_results {step?}` · `match_lineup_options {match_id}` · `set_match_lineup {match_id, side, formation, starter_ids}` · `clear_match_lineup {match_id, side}` · `submit_match {match_id, events, winner_id?}` · `finish_matchday` · `season_summary` · `advance_season` · `season_history` · `market_search {…MarketFilter, sort_by?, sort_dir?}` ·
 `transfer {player_id, to_club_id, fee?}` · `transfers` · `export_state` · `import_state {json}` ·
 `export_save_json {name?, saved_at?}` · `import_save_json {json}` · `save_meta` ·
 `editor_list_clubs {query?, league?}` · `editor_get_club {club_name}` · `editor_add_player {club_name, first_name?, last_name?, name?, position, birth_date, strength, market_value, attributes}` ·

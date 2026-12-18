@@ -62,7 +62,7 @@ export interface MatchReportLineup {
   starters: MatchReportStarter[];
 }
 
-export interface ClubRef { id: number; name: string; short: string; budget: number }
+export interface ClubRef { id: number; name: string; short: string; budget: number; squad_size?: number }
 export interface LeagueInfo {
   id: string; name: string; country: string; tier: number; season: string;
   club_count: number; matchday_count: number; clubs: ClubRef[];
@@ -96,7 +96,7 @@ export interface Overview {
   leagues: LeagueInfo[]; competitions: CompetitionInfo[];
   postseason?: PostseasonInfo[];
   /** Wettbewerbsteilnehmer ausserhalb der gewaehlten Ligen (league_id = Herkunftsliga bzw. "extern"). */
-  external_clubs: { id: number; name: string; short: string; budget: number; league_id: string }[];
+  external_clubs: { id: number; name: string; short: string; budget: number; squad_size?: number; league_id: string }[];
 }
 
 export interface PlayerStats {
@@ -291,9 +291,21 @@ export interface StepResultsView {
   date?: string | null;
   matches: LiveSimMatch[];
 }
+export type MarketSortBy =
+  | "market_value"
+  | "age"
+  | "position"
+  | "strength"
+  | "contract_until"
+  | "club"
+  | "transfer_fee"
+  | "name";
+export type SortDir = "asc" | "desc";
+
 export interface MarketFilter {
   league_id?: string; club_id?: number; position?: PositionFilter; min_overall?: number;
   max_value?: number; name?: string; expiring_only?: boolean; limit?: number;
+  sort_by?: MarketSortBy; sort_dir?: SortDir;
 }
 
 export interface RoundView {
