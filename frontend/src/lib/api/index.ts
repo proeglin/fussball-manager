@@ -73,4 +73,6 @@ export const api = {
   tournamentSimulateRound: (round?: number) => call<T.TournamentView>("tournament_simulate_round", { round }),
   tournamentExportJson: () => call<string>("tournament_export_json"),
   tournamentImportJson: (json: string) => call<T.TournamentView>("tournament_import_json", { json }),
+  tournamentTeamSquad: (tournament_id: string, team_code?: string, team_name?: string) =>
+    call<T.TournamentTeamSquad>("tournament_team_squad", { tournament_id, team_code, team_name }),
 };

@@ -1,8 +1,10 @@
 <script lang="ts">
   import playerCartoons from "./playerCartoons.json";
+  import tournamentPlayerImages from "./tournamentPlayerImages.json";
 
   let {
     apiId = null,
+    imageKey = null,
     name,
     size = 26,
     variant = "badge",
@@ -11,6 +13,7 @@
     class: className = "",
   }: {
     apiId?: string | null;
+    imageKey?: string | null;
     name: string;
     size?: number;
     variant?: "badge" | "card";
@@ -20,14 +23,24 @@
   } = $props();
 
   const cartoons = playerCartoons as Record<string, string>;
+  const tournamentImages = tournamentPlayerImages as Record<string, string>;
 
   /** Garantiert für die große Detailansicht stets die volle TheSportsDB-Originalauflösung. */
   function toHighResCartoonUrl(raw: string): string {
     return raw.replace(/\/(tiny|small|medium|preview)$/i, "");
   }
 
-  const rawUrl = $derived(apiId ? (cartoons[apiId] ?? "") : "");
-  const url = $derived(rawUrl ? (variant === "card" ? toHighResCartoonUrl(rawUrl) : rawUrl) : "");
+  const rawUrl = $derived(
+    (imageKey ? (tournamentImages[imageKey] ?? "") : "") || (apiId ? (cartoons[apiId] ?? "") : ""),
+  );
+  const url = $derived(
+    rawUrl
+      ? variant === "card" && rawUrl.includes("thesportsdb.com")
+        ? toHighResCartoonUrl(rawUrl)
+        : rawUrl
+      : "",
+  );
+  const isPhotoPortrait = $derived(url.includes("wikimedia.org"));
 
   let failedUrl = $state<string | null>(null);
   const showImage = $derived(Boolean(url) && failedUrl !== url);
@@ -72,7 +85,7 @@
         alt={name}
         loading="eager"
         decoding="async"
-        class="h-full w-full object-contain object-bottom"
+        class="h-full w-full {isPhotoPortrait ? 'object-cover object-top' : 'object-contain object-bottom'}"
         onload={handleLoad}
         onerror={() => (failedUrl = url)} />
     {:else}
@@ -99,7 +112,7 @@
         height={height ?? size}
         loading="lazy"
         decoding="async"
-        class="size-full object-contain object-bottom"
+        class="size-full {isPhotoPortrait ? 'object-cover object-top' : 'object-contain object-bottom'}"
         onload={handleLoad}
         onerror={() => (failedUrl = url)} />
     {:else}

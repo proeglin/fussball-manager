@@ -5,9 +5,13 @@
     type TournamentCatalogEntry,
     type TournamentKind,
     type TournamentMatch,
+    type TournamentMatchEvent,
     type TournamentView,
   } from "../lib/api";
+  import PlayerAvatar from "../lib/PlayerAvatar.svelte";
+  import { positionBadgeClass, positionLabel } from "../lib/positions";
   import { tournamentStorage } from "../lib/storage";
+  import TournamentSquadModal from "../lib/TournamentSquadModal.svelte";
 
   let {
     onback,
@@ -16,7 +20,7 @@
   } = $props();
 
   type FilterKind = "all" | TournamentKind;
-  type ActiveTab = "groups" | "schedule" | "knockout";
+  type ActiveTab = "groups" | "schedule" | "knockout" | "scorers";
 
   let catalog = $state<TournamentCatalogEntry[]>([]);
   let active = $state<TournamentView | null>(null);
@@ -27,6 +31,24 @@
   let loading = $state(true);
   let busy = $state(false);
   let error = $state("");
+  let squadModalTeam = $state<{ code: string; name: string } | null>(null);
+  let expandedMatchIds = $state<Record<number, boolean>>({});
+
+  function openSquad(code: string, name: string) {
+    squadModalTeam = { code, name };
+  }
+
+  function toggleMatchReport(matchId: number) {
+    expandedMatchIds = { ...expandedMatchIds, [matchId]: !expandedMatchIds[matchId] };
+  }
+
+  function goalEvents(m: TournamentMatch): TournamentMatchEvent[] {
+    return (m.events ?? []).filter((e) => e.kind === "goal");
+  }
+
+  function cardEvents(m: TournamentMatch): TournamentMatchEvent[] {
+    return (m.events ?? []).filter((e) => e.kind === "yellow_card" || e.kind === "red_card");
+  }
 
   // Manuelle Ergebniseingabe je Spiel-ID: { home, away, penWinner }
   let drafts = $state<Record<number, { home: string; away: string; penWinner: string }>>({});
@@ -466,6 +488,16 @@
           onclick={() => (tab = "knockout")}>
           K.o.-Runde {active.group_stage_complete ? `(${knockoutRounds.length})` : "(nach Gruppen)"}
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "scorers"}
+          class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'scorers'
+            ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+            : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+          onclick={() => (tab = "scorers")}>
+          Torschützen ({active.top_scorers?.length ?? 0})
+        </button>
       </div>
 
       {#if !active.finished}
@@ -516,10 +548,16 @@
                       {row.rank}
                     </td>
                     <td class="px-1.5 py-1.5">
-                      <div class="flex items-center gap-1.5">
-                        <span class="font-bold text-nv-on-dark">{row.name}</span>
+                      <button
+                        type="button"
+                        class="group flex w-full items-center gap-1.5 text-left transition-colors hover:text-nv-primary"
+                        title="Kader von {row.name} anzeigen"
+                        onclick={() => openSquad(row.code, row.name)}>
+                        <span class="font-bold text-nv-on-dark underline-offset-2 group-hover:text-nv-primary group-hover:underline">
+                          {row.name}
+                        </span>
                         <span class="text-[10px] text-nv-ash">{row.code}</span>
-                      </div>
+                      </button>
                     </td>
                     <td class="px-1.5 py-1.5 text-right text-nv-on-dark-mute">{row.played}</td>
                     <td class="px-1.5 py-1.5 text-right text-nv-on-dark-mute">
@@ -570,7 +608,16 @@
                       {row.rank}
                     </td>
                     <td class="px-2 py-1.5 font-bold text-nv-ash">{row.group}</td>
-                    <td class="px-2 py-1.5 font-bold text-nv-on-dark">{row.name} <span class="text-[10px] font-normal text-nv-ash">{row.code}</span></td>
+                    <td class="px-2 py-1.5">
+                      <button
+                        type="button"
+                        class="font-bold text-nv-on-dark underline-offset-2 hover:text-nv-primary hover:underline"
+                        title="Kader von {row.name} anzeigen"
+                        onclick={() => openSquad(row.code, row.name)}>
+                        {row.name}
+                        <span class="text-[10px] font-normal text-nv-ash">{row.code}</span>
+                      </button>
+                    </td>
                     <td class="px-2 py-1.5 text-right">{row.played}</td>
                     <td class="px-2 py-1.5 text-right">{row.won}</td>
                     <td class="px-2 py-1.5 text-right">{row.drawn}</td>
@@ -628,9 +675,13 @@
 
             <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
               <div class="text-right">
-                <div class="text-sm font-bold {m.winner_code === m.home_code ? 'text-nv-primary' : 'text-nv-on-dark'}">
+                <button
+                  type="button"
+                  class="text-right text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.home_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
+                  title="Kader von {m.home_name} anzeigen"
+                  onclick={() => openSquad(m.home_code, m.home_name)}>
                   {m.home_name}
-                </div>
+                </button>
                 <div class="text-[11px] text-nv-ash">{m.home_code}</div>
               </div>
 
@@ -643,12 +694,92 @@
               </div>
 
               <div class="text-left">
-                <div class="text-sm font-bold {m.winner_code === m.away_code ? 'text-nv-primary' : 'text-nv-on-dark'}">
+                <button
+                  type="button"
+                  class="text-left text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.away_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
+                  title="Kader von {m.away_name} anzeigen"
+                  onclick={() => openSquad(m.away_code, m.away_name)}>
                   {m.away_name}
-                </div>
+                </button>
                 <div class="text-[11px] text-nv-ash">{m.away_code}</div>
               </div>
             </div>
+
+            {#if m.played && (m.events?.length ?? 0) > 0}
+              {@const goals = goalEvents(m)}
+              {@const cards = cardEvents(m)}
+              {@const isExpanded = Boolean(expandedMatchIds[m.id])}
+              <div class="space-y-2 border-t border-white/10 pt-2">
+                {#if goals.length > 0}
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="space-y-1 text-right">
+                      {#each goals.filter((e) => e.team_code === m.home_code) as ev, idx (idx)}
+                        <div class="flex items-center justify-end gap-1.5">
+                          <span class="truncate font-semibold text-nv-on-dark">
+                            {ev.player_name}{#if ev.penalty} (E){/if}
+                          </span>
+                          <span class="nv-num shrink-0 text-[11px] font-bold text-nv-primary">{ev.minute}'</span>
+                        </div>
+                      {/each}
+                    </div>
+                    <div class="space-y-1 text-left">
+                      {#each goals.filter((e) => e.team_code === m.away_code) as ev, idx (idx)}
+                        <div class="flex items-center justify-start gap-1.5">
+                          <span class="nv-num shrink-0 text-[11px] font-bold text-nv-primary">{ev.minute}'</span>
+                          <span class="truncate font-semibold text-nv-on-dark">
+                            {ev.player_name}{#if ev.penalty} (E){/if}
+                          </span>
+                        </div>
+                      {/each}
+                    </div>
+                  </div>
+                {/if}
+
+                <div class="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    class="text-xs font-bold text-nv-primary underline-offset-2 hover:underline"
+                    aria-expanded={isExpanded}
+                    onclick={() => toggleMatchReport(m.id)}>
+                    {isExpanded ? "▾ Spielbericht ausblenden" : "▸ Spielbericht & Ereignisse"}
+                  </button>
+                  <span class="text-[11px] text-nv-ash nv-num">
+                    {goals.length} {goals.length === 1 ? "Tor" : "Tore"} · {cards.length} {cards.length === 1 ? "Karte" : "Karten"}
+                  </span>
+                </div>
+
+                {#if isExpanded}
+                  <div class="space-y-1.5 rounded-[2px] border border-white/10 bg-[#0d0d0d] p-2.5 text-xs">
+                    {#each m.events ?? [] as ev, idx (idx)}
+                      <div class="flex items-center justify-between gap-2 border-b border-white/5 pb-1 last:border-b-0 last:pb-0">
+                        <div class="flex min-w-0 items-center gap-2">
+                          <span class="nv-num w-8 shrink-0 font-bold text-nv-primary">{ev.minute}'</span>
+                          <PlayerAvatar imageKey={ev.image_key} name={ev.player_name} size={22} />
+                          <div class="min-w-0">
+                            <span class="font-bold text-nv-on-dark">{ev.player_name}</span>
+                            {#if ev.kind === "goal"}
+                              <span class="ml-1 text-nv-primary">
+                                Tor{#if ev.penalty} (Elfmeter){/if}
+                              </span>
+                              {#if ev.assist_name}
+                                <span class="ml-1 text-nv-ash">· Vorlage: {ev.assist_name}</span>
+                              {/if}
+                            {:else if ev.kind === "yellow_card"}
+                              <span class="ml-1 font-bold text-nv-warning-bright">Gelbe Karte</span>
+                            {:else}
+                              <span class="ml-1 font-bold text-nv-error">Rote Karte</span>
+                            {/if}
+                          </div>
+                        </div>
+                        <span class="nv-badge shrink-0 border border-white/12 bg-[#141414] text-[10px] text-nv-ash">
+                          {ev.team_code}
+                        </span>
+                      </div>
+                    {/each}
+                  </div>
+                {/if}
+              </div>
+            {/if}
 
             {#if m.stats}
               <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-[11px] text-nv-ash nv-num">
@@ -724,7 +855,7 @@
           </div>
         {/each}
       </div>
-    {:else}
+    {:else if tab === "knockout"}
       <!-- K.o.-Runden-Ansicht -->
       {#if !active.group_stage_complete}
         <div class="nv-panel space-y-3 p-6 text-center">
@@ -774,7 +905,13 @@
                       class="flex items-center justify-between rounded-[2px] px-2 py-1 {m.winner_code === m.home_code
                         ? 'bg-nv-primary/15 font-bold text-nv-on-dark'
                         : 'bg-[#101010] text-nv-on-dark-mute'}">
-                      <span class="truncate">{m.home_name}</span>
+                      <button
+                        type="button"
+                        class="truncate text-left underline-offset-2 hover:text-nv-primary hover:underline"
+                        title="Kader von {m.home_name} anzeigen"
+                        onclick={() => openSquad(m.home_code, m.home_name)}>
+                        {m.home_name}
+                      </button>
                       <span class="ml-2 font-bold text-nv-on-dark">
                         {m.played ? m.home_goals : "–"}
                       </span>
@@ -783,12 +920,32 @@
                       class="flex items-center justify-between rounded-[2px] px-2 py-1 {m.winner_code === m.away_code
                         ? 'bg-nv-primary/15 font-bold text-nv-on-dark'
                         : 'bg-[#101010] text-nv-on-dark-mute'}">
-                      <span class="truncate">{m.away_name}</span>
+                      <button
+                        type="button"
+                        class="truncate text-left underline-offset-2 hover:text-nv-primary hover:underline"
+                        title="Kader von {m.away_name} anzeigen"
+                        onclick={() => openSquad(m.away_code, m.away_name)}>
+                        {m.away_name}
+                      </button>
                       <span class="ml-2 font-bold text-nv-on-dark">
                         {m.played ? m.away_goals : "–"}
                       </span>
                     </div>
                   </div>
+
+                  {#if m.played && goalEvents(m).length > 0}
+                    <div class="space-y-0.5 border-t border-white/10 pt-1.5 text-[11px] text-nv-on-dark-mute">
+                      {#each goalEvents(m) as ev, idx (idx)}
+                        <div class="flex items-center justify-between gap-1.5">
+                          <span class="truncate">
+                            <span class="nv-num font-bold text-nv-primary">{ev.minute}'</span>
+                            {ev.player_name}{#if ev.penalty} (E){/if}
+                          </span>
+                          <span class="shrink-0 text-[10px] text-nv-ash">{ev.team_code}</span>
+                        </div>
+                      {/each}
+                    </div>
+                  {/if}
 
                   {#if !m.played}
                     <div class="flex gap-1.5 pt-1">
@@ -816,6 +973,76 @@
           {/each}
         </div>
       {/if}
+    {:else if tab === "scorers"}
+      <!-- Turnier-Torschützenliste -->
+      <div class="nv-panel overflow-hidden">
+        <div class="flex items-center justify-between border-b border-white/12 bg-[#121212] px-4 py-2.5">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-nv-on-dark">
+            Torschützenliste · {active.name}
+          </h3>
+          <span class="text-xs text-nv-ash">
+            Echte Nationalspieler aus den Turnierkadern
+          </span>
+        </div>
+        {#if (active.top_scorers?.length ?? 0) === 0}
+          <p class="p-6 text-center text-sm text-nv-ash">
+            Noch keine Tore gefallen – simuliere die erste Runde, um die Torschützenliste zu füllen.
+          </p>
+        {:else}
+          <div class="scroll-x">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="num w-10">#</th>
+                  <th>Spieler</th>
+                  <th>Pos</th>
+                  <th>Nationalteam</th>
+                  <th class="num">Tore</th>
+                  <th class="num">Vorlagen</th>
+                </tr>
+              </thead>
+              <tbody>
+                {#each active.top_scorers ?? [] as row, idx (row.team_code + "_" + row.player_key)}
+                  <tr>
+                    <td class="num font-bold {idx === 0 ? 'text-nv-primary' : 'text-nv-ash'}">{idx + 1}</td>
+                    <td>
+                      <div class="flex items-center gap-2">
+                        <PlayerAvatar imageKey={row.image_key} name={row.player_name} size={26} />
+                        <span class="font-bold text-nv-on-dark">{row.player_name}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="nv-badge {positionBadgeClass(row.position)}" title={positionLabel(row.position)}>
+                        {row.position}
+                      </span>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="font-bold text-nv-on-dark underline-offset-2 hover:text-nv-primary hover:underline"
+                        title="Kader von {row.team_name} anzeigen"
+                        onclick={() => openSquad(row.team_code, row.team_name)}>
+                        {row.team_name}
+                        <span class="ml-1 text-[11px] font-normal text-nv-ash">{row.team_code}</span>
+                      </button>
+                    </td>
+                    <td class="num font-bold text-nv-primary">{row.goals}</td>
+                    <td class="num text-nv-on-dark-mute">{row.assists}</td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        {/if}
+      </div>
     {/if}
+  {/if}
+
+  {#if active && squadModalTeam}
+    <TournamentSquadModal
+      tournamentId={active.id}
+      teamCode={squadModalTeam.code}
+      teamName={squadModalTeam.name}
+      onclose={() => (squadModalTeam = null)} />
   {/if}
 </section>

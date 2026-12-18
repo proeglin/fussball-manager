@@ -42,14 +42,20 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 * **Persistenz & Datenbank-Editor:** Automatisches Speichern (Auto-Save), benannte Slots und portabler
   `.json`-Export/-Import (Tauri-Dateisystem atomar bzw. Browser-IndexedDB) sowie ein dauerhafter
   **Datenbank-Editor** (`EditorModal`) für alle 288 Klubs.
-* **Historische Turniere (WM & EM ab 1998, OpenFootball):** Komplett vom Liga-`GameState` isolierter Spielmodus
+* **Historische Turniere (WM & EM ab 1998, OpenFootball + echte Nationalteam-Kader):** Komplett vom Liga-`GameState` isolierter Spielmodus
   (`crates/sim-core/src/tournaments.rs`, Daten in `crates/sim-core/data/tournaments/historical.json` aus
-  `openfootball/world-cup` & `openfootball/euro`) mit allen **8 Weltmeisterschaften** (`1998`–`2026`, 32-Team-WM
-  und 48-Team-WM 2026) und **7 Europameisterschaften** (`2000`–`2024`, 16-Team-EM und 24-Team-EM inkl. bester
-  Gruppendritter). Eigene API (`tournament_list`, `tournament_start`, `tournament_state`, `tournament_set_result`,
-  `tournament_simulate_match`, `tournament_simulate_round`, `tournament_export_json`, `tournament_import_json`),
-  eigener Screen (`HistoricalTournaments.svelte`) und strikt getrennte Auto-Save-Persistenz
-  (`saves/tournament-autosave.json` in Tauri bzw. IndexedDB `tournament_autosave` im Browser/PWA).
+  `openfootball/world-cup` & `openfootball/euro` sowie kompakte, deduplizierte Nationalteam-Kader in
+  `crates/sim-core/data/tournaments/squads.json` [574,8 KB] und Porträt-URL-Mapping in
+  `frontend/src/lib/tournamentPlayerImages.json`, reproduzierbar erzeugbar via `scripts/build_tournament_squads.py`).
+  Umfasst alle **15 Turniere** (**8 Weltmeisterschaften** `1998`–`2026` inkl. 48-Team-WM 2026 und **7 Europameisterschaften**
+  `2000`–`2024`) mit **408/408 echten Nationalteam-Kadern** (9.716 Spieler-Einträge, 6.097 einzigartige Spieler;
+  Bild-Abdeckung 86,6 % über Einträge bzw. 81,4 % / 4.962 einzigartige Spieler aus 874 TheSportsDB-Cartoons & 4.088
+  Wikimedia-Commons-Porträts; Quellen: Wikipedia MediaWiki API für WM 1998–2022 & EM 2000–2024, `players_fc27.csv` +
+  Wikipedia-Nationalteams für WM 2026). Eigene API (`tournament_list`, `tournament_start`, `tournament_state`,
+  `tournament_set_result`, `tournament_simulate_match`, `tournament_simulate_round`, `tournament_team_squad`,
+  `tournament_export_json`, `tournament_import_json`), eigener Screen (`HistoricalTournaments.svelte`) inkl.
+  `TournamentSquadModal.svelte`, Spielberichten mit echten Torschützen/Vorlagen/Karten & Torschützenliste sowie strikt
+  getrennter Auto-Save-Persistenz (`saves/tournament-autosave.json` in Tauri bzw. IndexedDB `tournament_autosave` im Browser/PWA).
 * **Wettbewerbe & Datenbasis:** 14 Ligen (Bundesliga, 2. Bundesliga, Premier League, Championship, LaLiga, LaLiga 2,
   Serie A, Serie B, Ligue 1, Eredivisie, Danish Superliga, Eliteserien [Herren-Top-Liga Norwegen statt Frauen-Toppserien],
   Primeira Liga, Süper Lig) + 6 Pokalwettbewerbe (UEFA Champions League, UEFA Europa League, DFB-Pokal, FA Cup,

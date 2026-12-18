@@ -599,6 +599,54 @@ export interface TournamentMatchStats {
   away_red: number;
 }
 
+export type TournamentMatchEventKind = "goal" | "yellow_card" | "red_card";
+
+export interface TournamentMatchEvent {
+  minute: number;
+  team_code: string;
+  kind: TournamentMatchEventKind;
+  player_name: string;
+  player_key: string;
+  image_key?: string | null;
+  assist_name?: string | null;
+  penalty?: boolean;
+}
+
+export interface TournamentPlayer {
+  player_key: string;
+  name: string;
+  first_name: string;
+  last_name: string;
+  position: Position;
+  shirt_number: number;
+  age: number;
+  club: string;
+  overall: number;
+  attributes: PlayerAttributes;
+  image_key?: string | null;
+}
+
+export interface TournamentTeamSquad {
+  tournament_id: string;
+  tournament_name: string;
+  year: number;
+  team_code: string;
+  team_name: string;
+  average_overall: number;
+  players: TournamentPlayer[];
+}
+
+export interface TournamentScorerRow {
+  player_key: string;
+  player_name: string;
+  team_code: string;
+  team_name: string;
+  position: Position;
+  image_key?: string | null;
+  goals: number;
+  assists: number;
+}
+
 export interface TournamentMatch {
   id: number;
   stage: StageKind;
@@ -619,6 +667,7 @@ export interface TournamentMatch {
   penalty_away?: number | null;
   winner_code?: string | null;
   stats?: TournamentMatchStats | null;
+  events?: TournamentMatchEvent[];
 }
 
 export interface GroupTableRow {
@@ -678,4 +727,5 @@ export interface TournamentView {
   best_thirds: GroupTableRow[];
   rounds: RoundSummary[];
   matches: TournamentMatch[];
+  top_scorers?: TournamentScorerRow[];
 }

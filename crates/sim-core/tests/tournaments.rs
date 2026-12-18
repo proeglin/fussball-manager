@@ -248,3 +248,190 @@ fn tournament_is_isolated_from_league_state_and_roundtrips_json() {
     let league_json_after = serde_json::to_string(&league_before).unwrap();
     assert_eq!(league_json_before, league_json_after);
 }
+
+#[test]
+fn all_408_national_team_squads_across_15_tournaments_are_complete_and_valid() {
+    let ds = tournaments::dataset();
+    assert_eq!(ds.tournaments.len(), 15);
+
+    let mut total_teams = 0usize;
+    let mut total_players = 0usize;
+
+    for t in &ds.tournaments {
+        for g in &t.groups {
+            for tm in &g.teams {
+                total_teams += 1;
+                let sq = tournaments::team_squad(&t.id, Some(&tm.code), None)
+                    .unwrap_or_else(|e| panic!("Kader fehlt für {} {}: {e}", t.id, tm.code));
+                assert!(
+                    sq.players.len() >= 20,
+                    "Kader zu klein für {} {}: {}",
+                    t.id,
+                    tm.code,
+                    sq.players.len()
+                );
+                let gk_count = sq
+                    .players
+                    .iter()
+                    .filter(|p| p.position == sim_core::model::Position::TW)
+                    .count();
+                assert!(
+                    gk_count >= 2,
+                    "Zu wenige Torhüter für {} {}: {gk_count}",
+                    t.id,
+                    tm.code
+                );
+                for p in &sq.players {
+                    assert!(
+                        !p.name.trim().is_empty(),
+                        "Leerer Spielername in {} {}",
+                        t.id,
+                        tm.code
+                    );
+                    assert!(
+                        (45..=99).contains(&p.overall),
+                        "Gesamtstärke außerhalb 45..=99 für {} in {} {}: {}",
+                        p.name,
+                        t.id,
+                        tm.code,
+                        p.overall
+                    );
+                    assert!(
+                        p.attributes.matches_position(p.position),
+                        "Attribut-Typ passt nicht zur Position {:?} für {} in {} {}",
+                        p.position,
+                        p.name,
+                        t.id,
+                        tm.code
+                    );
+                    assert!(
+                        p.attributes.all_in_range(),
+                        "Attributwerte außerhalb 1..=99 für {} in {} {}",
+                        p.name,
+                        t.id,
+                        tm.code
+                    );
+                    total_players += 1;
+                }
+                let xi = tournaments::select_starting_eleven(&sq.players);
+                assert_eq!(
+                    xi.len(),
+                    11,
+                    "Startelf muss 11 Spieler für {} {} haben",
+                    t.id,
+                    tm.code
+                );
+            }
+        }
+    }
+
+    assert_eq!(total_teams, 408, "Alle 408 Nationalteam-Kader geprüft");
+    assert!(
+        total_players >= 9000,
+        "Mindestens 9.000 Spieler-Einträge erwartet, gefunden: {total_players}"
+    );
+}
+
+#[test]
+fn simulated_matches_produce_real_squad_goalscorers_and_top_scorers() {
+    let st = simulate_full_tournament("wc_2014", 20140713);
+    let mut verified_goals = 0usize;
+
+    for m in &st.matches {
+        assert!(m.played);
+        let hg = m.home_goals.unwrap_or(0) as usize;
+        let ag = m.away_goals.unwrap_or(0) as usize;
+
+        let home_sq = tournaments::team_squad("wc_2014", Some(&m.home_code), None).unwrap();
+        let away_sq = tournaments::team_squad("wc_2014", Some(&m.away_code), None).unwrap();
+        let home_names: HashSet<&str> = home_sq.players.iter().map(|p| p.name.as_str()).collect();
+        let away_names: HashSet<&str> = away_sq.players.iter().map(|p| p.name.as_str()).collect();
+
+        let home_goal_events: Vec<_> = m
+            .events
+            .iter()
+            .filter(|e| {
+                e.kind == tournaments::TournamentMatchEventKind::Goal && e.team_code == m.home_code
+            })
+            .collect();
+        let away_goal_events: Vec<_> = m
+            .events
+            .iter()
+            .filter(|e| {
+                e.kind == tournaments::TournamentMatchEventKind::Goal && e.team_code == m.away_code
+            })
+            .collect();
+
+        assert_eq!(
+            home_goal_events.len(),
+            hg,
+            "Heim-Tore vs Events in Spiel #{}",
+            m.id
+        );
+        assert_eq!(
+            away_goal_events.len(),
+            ag,
+            "Auswärts-Tore vs Events in Spiel #{}",
+            m.id
+        );
+
+        for ev in home_goal_events {
+            assert!(
+                home_names.contains(ev.player_name.as_str()),
+                "Torschütze '{}' nicht im Kader von {}",
+                ev.player_name,
+                m.home_code
+            );
+            verified_goals += 1;
+        }
+        for ev in away_goal_events {
+            assert!(
+                away_names.contains(ev.player_name.as_str()),
+                "Torschütze '{}' nicht im Kader von {}",
+                ev.player_name,
+                m.away_code
+            );
+            verified_goals += 1;
+        }
+    }
+
+    assert!(
+        verified_goals > 80,
+        "Mindestens 80 echte Turniertore erwartet, gefunden: {verified_goals}"
+    );
+
+    let view = st.view();
+    assert!(
+        !view.top_scorers.is_empty(),
+        "Torschützenliste darf nach WM nicht leer sein"
+    );
+    assert!(view.top_scorers[0].goals >= 3);
+}
+
+#[test]
+fn api_tournament_team_squad_works_across_eras() {
+    let mut tournament: Option<TournamentState> = None;
+    for (tid, code, expected_name) in [
+        ("wc_1998", "BRA", "Brasilien"),
+        ("euro_2012", "ESP", "Spanien"),
+        ("wc_2014", "GER", "Deutschland"),
+        ("euro_2024", "GER", "Deutschland"),
+        ("wc_2026", "FRA", "Frankreich"),
+    ] {
+        let val = api::dispatch_tournament(
+            &mut tournament,
+            "tournament_team_squad",
+            json!({ "tournament_id": tid, "team_code": code }),
+        )
+        .unwrap_or_else(|e| panic!("tournament_team_squad fehlgeschlagen für {tid} {code}: {e}"));
+        assert_eq!(val["tournament_id"].as_str(), Some(tid));
+        assert_eq!(val["team_code"].as_str(), Some(code));
+        assert_eq!(val["team_name"].as_str(), Some(expected_name));
+        let players = val["players"].as_array().unwrap();
+        assert!(
+            players.len() >= 22,
+            "Erwarte >= 22 Spieler für {tid} {code}"
+        );
+        assert!(players[0]["attributes"]["kind"].is_string());
+    }
+}

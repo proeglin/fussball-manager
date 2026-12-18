@@ -11,6 +11,7 @@
 
   let {
     apiId = null,
+    imageKey = null,
     name,
     firstName = "",
     lastName = "",
@@ -19,6 +20,7 @@
     attributes,
   }: {
     apiId?: string | null;
+    imageKey?: string | null;
     name: string;
     firstName?: string;
     lastName?: string;
@@ -60,6 +62,7 @@
         <PlayerAvatar
           variant="card"
           {apiId}
+          {imageKey}
           {name}
           class="h-[184px] w-full sm:h-full sm:min-h-[188px]" />
       </div>

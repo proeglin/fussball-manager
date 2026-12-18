@@ -2,12 +2,14 @@
 //! auf Basis echter OpenFootball-Originaldaten.
 //!
 //! Strikt isoliert vom Liga-`GameState`: eigener Zustand, eigene Serialisierung, eigene Persistenz.
+use crate::model::{OutfieldMainAttributes, PlayerAttributes, Position, PositionGroup};
 use crate::rng::Rng;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::OnceLock;
 
 const HISTORICAL_JSON: &str = include_str!("../data/tournaments/historical.json");
+const SQUADS_JSON: &str = include_str!("../data/tournaments/squads.json");
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -140,6 +142,69 @@ pub struct TournamentMatchStats {
     pub away_red: u8,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum TournamentMatchEventKind {
+    Goal,
+    YellowCard,
+    RedCard,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TournamentMatchEvent {
+    pub minute: u8,
+    pub team_code: String,
+    pub kind: TournamentMatchEventKind,
+    pub player_name: String,
+    pub player_key: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image_key: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub assist_name: Option<String>,
+    #[serde(default)]
+    pub penalty: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TournamentPlayer {
+    pub player_key: String,
+    pub name: String,
+    pub first_name: String,
+    pub last_name: String,
+    pub position: Position,
+    pub shirt_number: u8,
+    pub age: u8,
+    pub club: String,
+    pub overall: u8,
+    pub attributes: PlayerAttributes,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image_key: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct TournamentTeamSquad {
+    pub tournament_id: String,
+    pub tournament_name: String,
+    pub year: u16,
+    pub team_code: String,
+    pub team_name: String,
+    pub average_overall: f64,
+    pub players: Vec<TournamentPlayer>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TournamentScorerRow {
+    pub player_key: String,
+    pub player_name: String,
+    pub team_code: String,
+    pub team_name: String,
+    pub position: Position,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image_key: Option<String>,
+    pub goals: u16,
+    pub assists: u16,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TournamentMatch {
     pub id: u32,
@@ -161,6 +226,8 @@ pub struct TournamentMatch {
     pub penalty_away: Option<u8>,
     pub winner_code: Option<String>,
     pub stats: Option<TournamentMatchStats>,
+    #[serde(default)]
+    pub events: Vec<TournamentMatchEvent>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -246,6 +313,8 @@ pub struct TournamentView {
     pub best_thirds: Vec<GroupTableRow>,
     pub rounds: Vec<RoundSummary>,
     pub matches: Vec<TournamentMatch>,
+    #[serde(default)]
+    pub top_scorers: Vec<TournamentScorerRow>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -256,13 +325,456 @@ struct TournamentSaveEnvelope {
 
 const TOURNAMENT_SAVE_VERSION: u32 = 1;
 
+#[derive(Deserialize)]
+struct CompactSquadsFile {
+    players: Vec<[String; 4]>,
+    clubs: Vec<String>,
+    attrs: Vec<Vec<u8>>,
+    squads: BTreeMap<String, BTreeMap<String, Vec<[i32; 7]>>>,
+}
+
 static DATASET: OnceLock<HistoricalDataset> = OnceLock::new();
+static COMPACT_SQUADS: OnceLock<CompactSquadsFile> = OnceLock::new();
 
 pub fn dataset() -> &'static HistoricalDataset {
     DATASET.get_or_init(|| {
         serde_json::from_str(HISTORICAL_JSON)
             .expect("Eingebettete OpenFootball-Turnierdaten (historical.json) ungültig")
     })
+}
+
+fn compact_squads() -> &'static CompactSquadsFile {
+    COMPACT_SQUADS.get_or_init(|| {
+        serde_json::from_str(SQUADS_JSON)
+            .expect("Eingebettete Nationalteam-Kader (squads.json) ungültig")
+    })
+}
+
+fn stable_player_seed(tournament_id: &str, team_code: &str, name: &str) -> u64 {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for b in tournament_id
+        .as_bytes()
+        .iter()
+        .chain(b":")
+        .chain(team_code.as_bytes())
+        .chain(b":")
+        .chain(name.as_bytes())
+    {
+        h ^= *b as u64;
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    if h == 0 {
+        1
+    } else {
+        h
+    }
+}
+
+fn decode_compact_attrs(
+    pos: Position,
+    overall: u8,
+    seed: u64,
+    raw: Option<&[u8]>,
+) -> PlayerAttributes {
+    if let Some(a) = raw {
+        match (pos.line(), a.len()) {
+            (PositionGroup::Torwart, 5) => {
+                return PlayerAttributes::Goalkeeper {
+                    diving: a[0].clamp(1, 99),
+                    handling: a[1].clamp(1, 99),
+                    kicking: a[2].clamp(1, 99),
+                    positioning: a[3].clamp(1, 99),
+                    reflexes: a[4].clamp(1, 99),
+                };
+            }
+            (PositionGroup::Verteidigung, 9) => {
+                return PlayerAttributes::Defender {
+                    main: OutfieldMainAttributes {
+                        pace: a[0].clamp(1, 99),
+                        shooting: a[1].clamp(1, 99),
+                        passing: a[2].clamp(1, 99),
+                        dribbling: a[3].clamp(1, 99),
+                        defending: a[4].clamp(1, 99),
+                        physicality: a[5].clamp(1, 99),
+                    },
+                    awareness: a[6].clamp(1, 99),
+                    standing_tackle: a[7].clamp(1, 99),
+                    sliding_tackle: a[8].clamp(1, 99),
+                };
+            }
+            (PositionGroup::Mittelfeld, 11) => {
+                return PlayerAttributes::Midfielder {
+                    main: OutfieldMainAttributes {
+                        pace: a[0].clamp(1, 99),
+                        shooting: a[1].clamp(1, 99),
+                        passing: a[2].clamp(1, 99),
+                        dribbling: a[3].clamp(1, 99),
+                        defending: a[4].clamp(1, 99),
+                        physicality: a[5].clamp(1, 99),
+                    },
+                    skill_dribbling: a[6].clamp(1, 99),
+                    curve: a[7].clamp(1, 99),
+                    fk_accuracy: a[8].clamp(1, 99),
+                    long_passing: a[9].clamp(1, 99),
+                    ball_control: a[10].clamp(1, 99),
+                };
+            }
+            (PositionGroup::Sturm, 11) => {
+                return PlayerAttributes::Forward {
+                    main: OutfieldMainAttributes {
+                        pace: a[0].clamp(1, 99),
+                        shooting: a[1].clamp(1, 99),
+                        passing: a[2].clamp(1, 99),
+                        dribbling: a[3].clamp(1, 99),
+                        defending: a[4].clamp(1, 99),
+                        physicality: a[5].clamp(1, 99),
+                    },
+                    crossing: a[6].clamp(1, 99),
+                    finishing: a[7].clamp(1, 99),
+                    heading_accuracy: a[8].clamp(1, 99),
+                    short_passing: a[9].clamp(1, 99),
+                    volleys: a[10].clamp(1, 99),
+                };
+            }
+            _ => {}
+        }
+    }
+    PlayerAttributes::from_overall(pos, overall, seed)
+}
+
+/// Lädt den vollständigen Nationalteam-Kader für ein Turnier anhand Team-Code oder Team-Name.
+pub fn team_squad(
+    tournament_id: &str,
+    team_code: Option<&str>,
+    team_name: Option<&str>,
+) -> Result<TournamentTeamSquad, String> {
+    let ds = dataset();
+    let t_def = ds
+        .tournaments
+        .iter()
+        .find(|t| t.id == tournament_id)
+        .ok_or_else(|| format!("Unbekanntes historisches Turnier: {tournament_id}"))?;
+
+    let matched_team = t_def
+        .groups
+        .iter()
+        .flat_map(|g| g.teams.iter())
+        .find(|tm| {
+            if let Some(c) = team_code {
+                if tm.code.eq_ignore_ascii_case(c.trim()) {
+                    return true;
+                }
+            }
+            if let Some(n) = team_name {
+                if tm.name.eq_ignore_ascii_case(n.trim()) {
+                    return true;
+                }
+            }
+            false
+        })
+        .ok_or_else(|| {
+            format!(
+                "Team {:?} / {:?} in Turnier '{}' nicht gefunden.",
+                team_code, team_name, tournament_id
+            )
+        })?;
+
+    let sq_data = compact_squads();
+    let entries = sq_data
+        .squads
+        .get(&t_def.id)
+        .and_then(|m| m.get(&matched_team.code))
+        .ok_or_else(|| {
+            format!(
+                "Kein Kader für {} ({}) in Turnier '{}' hinterlegt.",
+                matched_team.name, matched_team.code, tournament_id
+            )
+        })?;
+
+    let mut players = Vec::with_capacity(entries.len());
+    for row in entries {
+        let p_idx = row[0] as usize;
+        let pos_idx = (row[1] as usize).min(Position::ALL.len() - 1);
+        let shirt_number = row[2].clamp(1, 99) as u8;
+        let age = row[3].clamp(15, 48) as u8;
+        let club_idx = row[4] as usize;
+        let overall = row[5].clamp(45, 99) as u8;
+        let attrs_idx = row[6];
+
+        let p_rec = sq_data
+            .players
+            .get(p_idx)
+            .ok_or_else(|| format!("Ungültiger Spieler-Index {p_idx}"))?;
+        let club = sq_data.clubs.get(club_idx).cloned().unwrap_or_default();
+        let pos = Position::ALL[pos_idx];
+        let seed = stable_player_seed(&t_def.id, &matched_team.code, &p_rec[0]);
+        let raw_attrs = if attrs_idx >= 0 {
+            sq_data.attrs.get(attrs_idx as usize).map(|v| v.as_slice())
+        } else {
+            None
+        };
+        let attributes = decode_compact_attrs(pos, overall, seed, raw_attrs);
+        let image_key = if p_rec[3].is_empty() {
+            None
+        } else {
+            Some(p_rec[3].clone())
+        };
+
+        players.push(TournamentPlayer {
+            player_key: format!("p{p_idx}"),
+            name: p_rec[0].clone(),
+            first_name: p_rec[1].clone(),
+            last_name: p_rec[2].clone(),
+            position: pos,
+            shirt_number,
+            age,
+            club,
+            overall,
+            attributes,
+            image_key,
+        });
+    }
+
+    let avg = if players.is_empty() {
+        matched_team.strength as f64
+    } else {
+        let sum: f64 = players.iter().map(|p| p.overall as f64).sum();
+        ((sum / players.len() as f64) * 10.0).round() / 10.0
+    };
+
+    Ok(TournamentTeamSquad {
+        tournament_id: t_def.id.clone(),
+        tournament_name: t_def.name.clone(),
+        year: t_def.year,
+        team_code: matched_team.code.clone(),
+        team_name: matched_team.name.clone(),
+        average_overall: avg,
+        players,
+    })
+}
+
+/// Wählt eine realistische 11er-Startelf (1 TW + 4 ABW + 3-4 MF + 2-3 ST) aus dem Kader.
+pub fn select_starting_eleven<'a>(players: &'a [TournamentPlayer]) -> Vec<&'a TournamentPlayer> {
+    fn take<'a>(
+        xi: &mut Vec<&'a TournamentPlayer>,
+        used: &mut HashSet<&'a str>,
+        list: &[&'a TournamentPlayer],
+        n: usize,
+    ) {
+        let mut count = 0;
+        for &p in list {
+            if count >= n || xi.len() >= 11 {
+                break;
+            }
+            if used.insert(p.player_key.as_str()) {
+                xi.push(p);
+                count += 1;
+            }
+        }
+    }
+
+    let by_ovr = |group: PositionGroup| -> Vec<&'a TournamentPlayer> {
+        let mut v: Vec<&'a TournamentPlayer> = players
+            .iter()
+            .filter(|p| p.position.line() == group)
+            .collect();
+        v.sort_by(|a, b| {
+            b.overall
+                .cmp(&a.overall)
+                .then_with(|| a.shirt_number.cmp(&b.shirt_number))
+        });
+        v
+    };
+    let gks = by_ovr(PositionGroup::Torwart);
+    let defs = by_ovr(PositionGroup::Verteidigung);
+    let mids = by_ovr(PositionGroup::Mittelfeld);
+    let fwds = by_ovr(PositionGroup::Sturm);
+
+    let mut xi: Vec<&'a TournamentPlayer> = Vec::with_capacity(11);
+    let mut used: HashSet<&'a str> = HashSet::new();
+
+    take(&mut xi, &mut used, &gks, 1);
+    take(&mut xi, &mut used, &defs, 4);
+    take(&mut xi, &mut used, &mids, 4);
+    take(&mut xi, &mut used, &fwds, 2);
+
+    // Restliche Plätze (falls eine Gruppe dünn besetzt war) mit stärksten verbleibenden Feldspielern füllen
+    if xi.len() < 11 {
+        let mut rest: Vec<&'a TournamentPlayer> = players
+            .iter()
+            .filter(|p| !p.position.is_gk() && !used.contains(p.player_key.as_str()))
+            .collect();
+        rest.sort_by(|a, b| b.overall.cmp(&a.overall));
+        let need = 11 - xi.len();
+        take(&mut xi, &mut used, &rest, need);
+    }
+    xi
+}
+
+fn effective_team_strength(tournament_id: &str, team_code: &str, fallback_strength: u8) -> u8 {
+    let Ok(sq) = team_squad(tournament_id, Some(team_code), None) else {
+        return fallback_strength;
+    };
+    let xi = select_starting_eleven(&sq.players);
+    if xi.is_empty() {
+        return fallback_strength;
+    }
+    let xi_avg: f64 = xi.iter().map(|p| p.overall as f64).sum::<f64>() / xi.len() as f64;
+    ((xi_avg * 0.65 + fallback_strength as f64 * 0.35).round() as i32).clamp(45, 99) as u8
+}
+
+fn scorer_weight(p: &TournamentPlayer) -> f64 {
+    let pos_w = match p.position {
+        Position::ST => 5.4,
+        Position::LF | Position::RF => 4.2,
+        Position::OM => 3.1,
+        Position::LM | Position::RM => 2.2,
+        Position::DM => 1.1,
+        Position::IV => 0.75,
+        Position::LV | Position::RV => 0.65,
+        Position::TW => 0.02,
+    };
+    let ovr_bonus = ((p.overall as f64 - 60.0) / 18.0).clamp(0.4, 2.2);
+    pos_w * ovr_bonus
+}
+
+fn assist_weight(p: &TournamentPlayer) -> f64 {
+    let pos_w = match p.position {
+        Position::OM => 4.5,
+        Position::LM | Position::RM | Position::LF | Position::RF => 3.8,
+        Position::DM => 2.6,
+        Position::LV | Position::RV => 2.2,
+        Position::ST => 2.0,
+        Position::IV => 0.6,
+        Position::TW => 0.08,
+    };
+    let ovr_bonus = ((p.overall as f64 - 60.0) / 20.0).clamp(0.4, 2.0);
+    pos_w * ovr_bonus
+}
+
+fn pick_weighted<'a>(
+    rng: &mut Rng,
+    pool: &[&'a TournamentPlayer],
+    weight_fn: impl Fn(&TournamentPlayer) -> f64,
+    exclude_key: Option<&str>,
+) -> Option<&'a TournamentPlayer> {
+    let mut total = 0.0;
+    let mut items = Vec::with_capacity(pool.len());
+    for &p in pool {
+        if exclude_key == Some(p.player_key.as_str()) {
+            continue;
+        }
+        let w = weight_fn(p).max(0.01);
+        total += w;
+        items.push((p, total));
+    }
+    if items.is_empty() {
+        return None;
+    }
+    let roll = rng.f64() * total;
+    for (p, cum) in &items {
+        if roll <= *cum {
+            return Some(*p);
+        }
+    }
+    items.last().map(|(p, _)| *p)
+}
+
+fn generate_team_match_events(
+    rng: &mut Rng,
+    tournament_id: &str,
+    team_code: &str,
+    reg_goals: u8,
+    et_goals: u8,
+    yellow_cards: u8,
+    red_cards: u8,
+    events: &mut Vec<TournamentMatchEvent>,
+) {
+    let Ok(sq) = team_squad(tournament_id, Some(team_code), None) else {
+        return;
+    };
+    let xi = select_starting_eleven(&sq.players);
+    if xi.is_empty() {
+        return;
+    }
+    // Pool für Ereignisse: Startelf + Top-3 Einwechselspieler
+    let xi_keys: HashSet<&str> = xi.iter().map(|p| p.player_key.as_str()).collect();
+    let mut bench: Vec<&TournamentPlayer> = sq
+        .players
+        .iter()
+        .filter(|p| !p.position.is_gk() && !xi_keys.contains(p.player_key.as_str()))
+        .collect();
+    bench.sort_by(|a, b| b.overall.cmp(&a.overall));
+    let mut active_pool: Vec<&TournamentPlayer> = xi.clone();
+    active_pool.extend(bench.into_iter().take(3));
+
+    for i in 0..(reg_goals as usize + et_goals as usize) {
+        let is_et = i >= reg_goals as usize;
+        let minute = if is_et {
+            rng.range(91, 120) as u8
+        } else {
+            rng.range(2, 90) as u8
+        };
+        if let Some(scorer) = pick_weighted(rng, &active_pool, scorer_weight, None) {
+            let penalty = rng.chance(0.11);
+            let assist_name = if !penalty && rng.chance(0.72) {
+                pick_weighted(rng, &active_pool, assist_weight, Some(&scorer.player_key))
+                    .map(|a| a.name.clone())
+            } else {
+                None
+            };
+            events.push(TournamentMatchEvent {
+                minute,
+                team_code: team_code.to_string(),
+                kind: TournamentMatchEventKind::Goal,
+                player_name: scorer.name.clone(),
+                player_key: scorer.player_key.clone(),
+                image_key: scorer.image_key.clone(),
+                assist_name,
+                penalty,
+            });
+        }
+    }
+
+    let outfield_xi: Vec<&TournamentPlayer> =
+        xi.iter().copied().filter(|p| !p.position.is_gk()).collect();
+    let card_pool = if outfield_xi.is_empty() {
+        &xi
+    } else {
+        &outfield_xi
+    };
+
+    for _ in 0..yellow_cards {
+        let minute = rng.range(8, 89) as u8;
+        let idx = rng.range(0, (card_pool.len() - 1) as i32) as usize;
+        let p = card_pool[idx];
+        events.push(TournamentMatchEvent {
+            minute,
+            team_code: team_code.to_string(),
+            kind: TournamentMatchEventKind::YellowCard,
+            player_name: p.name.clone(),
+            player_key: p.player_key.clone(),
+            image_key: p.image_key.clone(),
+            assist_name: None,
+            penalty: false,
+        });
+    }
+
+    for _ in 0..red_cards {
+        let minute = rng.range(25, 89) as u8;
+        let idx = rng.range(0, (card_pool.len() - 1) as i32) as usize;
+        let p = card_pool[idx];
+        events.push(TournamentMatchEvent {
+            minute,
+            team_code: team_code.to_string(),
+            kind: TournamentMatchEventKind::RedCard,
+            player_name: p.name.clone(),
+            player_key: p.player_key.clone(),
+            image_key: p.image_key.clone(),
+            assist_name: None,
+            penalty: false,
+        });
+    }
 }
 
 pub fn catalog() -> Vec<TournamentCatalogEntry> {
@@ -345,6 +857,7 @@ impl TournamentState {
                         penalty_away: None,
                         winner_code: None,
                         stats: None,
+                        events: Vec::new(),
                     });
                     next_id += 1;
                 }
@@ -630,16 +1143,43 @@ impl TournamentState {
             (Some(DecisionType::Regular), None, None, winner)
         };
 
-        let home_str = self
+        let home_str_base = self
             .team_by_code(&self.matches[idx].home_code)
             .map(|t| t.strength)
             .unwrap_or(75);
-        let away_str = self
+        let away_str_base = self
             .team_by_code(&self.matches[idx].away_code)
             .map(|t| t.strength)
             .unwrap_or(75);
+        let home_code_ev = self.matches[idx].home_code.clone();
+        let away_code_ev = self.matches[idx].away_code.clone();
+        let home_str = effective_team_strength(&self.id, &home_code_ev, home_str_base);
+        let away_str = effective_team_strength(&self.id, &away_code_ev, away_str_base);
         let mut rng = self.next_rng(match_id as u64 ^ 0x53544154);
         let stats = synthesize_stats(&mut rng, home_str, away_str, home_goals, away_goals);
+
+        let mut events = Vec::new();
+        generate_team_match_events(
+            &mut rng,
+            &self.id,
+            &home_code_ev,
+            home_goals,
+            0,
+            stats.home_yellow,
+            stats.home_red,
+            &mut events,
+        );
+        generate_team_match_events(
+            &mut rng,
+            &self.id,
+            &away_code_ev,
+            away_goals,
+            0,
+            stats.away_yellow,
+            stats.away_red,
+            &mut events,
+        );
+        events.sort_by_key(|e| e.minute);
 
         let m = &mut self.matches[idx];
         m.played = true;
@@ -650,6 +1190,7 @@ impl TournamentState {
         m.penalty_away = pen_away;
         m.winner_code = winner_code;
         m.stats = Some(stats);
+        m.events = events;
 
         self.maybe_advance_rounds();
         Ok(())
@@ -669,14 +1210,16 @@ impl TournamentState {
         let home_code = self.matches[idx].home_code.clone();
         let away_code = self.matches[idx].away_code.clone();
         let knockout = self.matches[idx].knockout;
-        let home_str = self
+        let home_str_base = self
             .team_by_code(&home_code)
             .map(|t| t.strength)
             .unwrap_or(75);
-        let away_str = self
+        let away_str_base = self
             .team_by_code(&away_code)
             .map(|t| t.strength)
             .unwrap_or(75);
+        let home_str = effective_team_strength(&self.id, &home_code, home_str_base);
+        let away_str = effective_team_strength(&self.id, &away_code, away_str_base);
 
         let mut rng =
             self.next_rng((match_id as u64) << 16 | (home_str as u64) << 8 | away_str as u64);
@@ -689,39 +1232,67 @@ impl TournamentState {
         let lambda_h = (base + diff * 0.55 + upset_home).clamp(0.28, 3.6);
         let lambda_a = (base - diff * 0.55 + upset_away).clamp(0.28, 3.6);
 
-        let mut hg = rng.poisson(lambda_h).min(9) as u8;
-        let mut ag = rng.poisson(lambda_a).min(9) as u8;
+        let reg_hg = rng.poisson(lambda_h).min(9) as u8;
+        let reg_ag = rng.poisson(lambda_a).min(9) as u8;
+        let mut hg = reg_hg;
+        let mut ag = reg_ag;
+        let mut et_hg = 0u8;
+        let mut et_ag = 0u8;
 
         let (decision, pen_home, pen_away, winner_code) = if knockout {
             if hg > ag {
-                (Some(DecisionType::Regular), None, None, Some(home_code))
+                (
+                    Some(DecisionType::Regular),
+                    None,
+                    None,
+                    Some(home_code.clone()),
+                )
             } else if ag > hg {
-                (Some(DecisionType::Regular), None, None, Some(away_code))
+                (
+                    Some(DecisionType::Regular),
+                    None,
+                    None,
+                    Some(away_code.clone()),
+                )
             } else {
                 // Verlängerung (30 Min.)
-                let et_h = rng.poisson((lambda_h * 0.28).clamp(0.08, 1.1)).min(3) as u8;
-                let et_a = rng.poisson((lambda_a * 0.28).clamp(0.08, 1.1)).min(3) as u8;
-                hg = hg.saturating_add(et_h);
-                ag = ag.saturating_add(et_a);
+                et_hg = rng.poisson((lambda_h * 0.28).clamp(0.08, 1.1)).min(3) as u8;
+                et_ag = rng.poisson((lambda_a * 0.28).clamp(0.08, 1.1)).min(3) as u8;
+                hg = hg.saturating_add(et_hg);
+                ag = ag.saturating_add(et_ag);
                 if hg > ag {
-                    (Some(DecisionType::ExtraTime), None, None, Some(home_code))
+                    (
+                        Some(DecisionType::ExtraTime),
+                        None,
+                        None,
+                        Some(home_code.clone()),
+                    )
                 } else if ag > hg {
-                    (Some(DecisionType::ExtraTime), None, None, Some(away_code))
+                    (
+                        Some(DecisionType::ExtraTime),
+                        None,
+                        None,
+                        Some(away_code.clone()),
+                    )
                 } else {
                     // Elfmeterschießen
                     let p_home =
                         (0.5 + (home_str as f64 - away_str as f64) * 0.004).clamp(0.35, 0.65);
                     let home_wins = rng.f64() < p_home;
                     let (ph, pa) = generate_penalty_score(&mut rng, home_wins);
-                    let w = if home_wins { home_code } else { away_code };
+                    let w = if home_wins {
+                        home_code.clone()
+                    } else {
+                        away_code.clone()
+                    };
                     (Some(DecisionType::Penalties), Some(ph), Some(pa), Some(w))
                 }
             }
         } else {
             let winner = if hg > ag {
-                Some(home_code)
+                Some(home_code.clone())
             } else if ag > hg {
-                Some(away_code)
+                Some(away_code.clone())
             } else {
                 None
             };
@@ -729,6 +1300,29 @@ impl TournamentState {
         };
 
         let stats = synthesize_stats(&mut rng, home_str, away_str, hg, ag);
+        let mut events = Vec::new();
+        generate_team_match_events(
+            &mut rng,
+            &self.id,
+            &home_code,
+            reg_hg,
+            et_hg,
+            stats.home_yellow,
+            stats.home_red,
+            &mut events,
+        );
+        generate_team_match_events(
+            &mut rng,
+            &self.id,
+            &away_code,
+            reg_ag,
+            et_ag,
+            stats.away_yellow,
+            stats.away_red,
+            &mut events,
+        );
+        events.sort_by_key(|e| e.minute);
+
         let m = &mut self.matches[idx];
         m.played = true;
         m.home_goals = Some(hg);
@@ -738,6 +1332,7 @@ impl TournamentState {
         m.penalty_away = pen_away;
         m.winner_code = winner_code;
         m.stats = Some(stats);
+        m.events = events;
 
         self.maybe_advance_rounds();
         Ok(())
@@ -797,6 +1392,7 @@ impl TournamentState {
             penalty_away: None,
             winner_code: None,
             stats: None,
+            events: Vec::new(),
         });
     }
 
@@ -1100,6 +1696,8 @@ impl TournamentState {
                 .unwrap_or_else(|| format!("Runde {}", self.current_round))
         };
 
+        let top_scorers = self.compute_top_scorers(25);
+
         TournamentView {
             id: self.id.clone(),
             kind: self.kind,
@@ -1120,7 +1718,76 @@ impl TournamentState {
             best_thirds,
             rounds,
             matches: self.matches.clone(),
+            top_scorers,
         }
+    }
+
+    pub fn compute_top_scorers(&self, limit: usize) -> Vec<TournamentScorerRow> {
+        let mut goal_map: HashMap<(String, String), (String, Option<String>, u16)> = HashMap::new();
+        let mut assist_map: HashMap<(String, String), u16> = HashMap::new();
+
+        for m in self.matches.iter().filter(|m| m.played) {
+            for ev in &m.events {
+                if ev.kind == TournamentMatchEventKind::Goal {
+                    let key = (ev.team_code.clone(), ev.player_key.clone());
+                    let entry = goal_map
+                        .entry(key)
+                        .or_insert_with(|| (ev.player_name.clone(), ev.image_key.clone(), 0));
+                    entry.2 = entry.2.saturating_add(1);
+                    if let Some(ref aname) = ev.assist_name {
+                        let akey = (ev.team_code.clone(), aname.clone());
+                        *assist_map.entry(akey).or_insert(0) += 1;
+                    }
+                }
+            }
+        }
+
+        // Nachschlage-Cache für Positionen der Torschützen
+        let mut pos_cache: HashMap<(String, String), Position> = HashMap::new();
+        let mut rows: Vec<TournamentScorerRow> = goal_map
+            .into_iter()
+            .map(
+                |((team_code, player_key), (player_name, image_key, goals))| {
+                    let team_name = self.team_ref(&team_code).name;
+                    let assists = assist_map
+                        .get(&(team_code.clone(), player_name.clone()))
+                        .copied()
+                        .unwrap_or(0);
+                    let position = *pos_cache
+                        .entry((team_code.clone(), player_key.clone()))
+                        .or_insert_with(|| {
+                            team_squad(&self.id, Some(&team_code), None)
+                                .ok()
+                                .and_then(|sq| {
+                                    sq.players
+                                        .into_iter()
+                                        .find(|p| p.player_key == player_key)
+                                        .map(|p| p.position)
+                                })
+                                .unwrap_or(Position::ST)
+                        });
+                    TournamentScorerRow {
+                        player_key,
+                        player_name,
+                        team_code,
+                        team_name,
+                        position,
+                        image_key,
+                        goals,
+                        assists,
+                    }
+                },
+            )
+            .collect();
+
+        rows.sort_by(|a, b| {
+            b.goals
+                .cmp(&a.goals)
+                .then_with(|| b.assists.cmp(&a.assists))
+                .then_with(|| a.player_name.cmp(&b.player_name))
+        });
+        rows.truncate(limit);
+        rows
     }
 }
 

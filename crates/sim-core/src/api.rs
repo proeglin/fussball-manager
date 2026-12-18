@@ -1044,6 +1044,13 @@ struct TournamentRoundArgs {
     round: Option<u8>,
 }
 
+#[derive(Deserialize)]
+struct TournamentTeamSquadArgs {
+    tournament_id: Option<String>,
+    team_code: Option<String>,
+    team_name: Option<String>,
+}
+
 /// Prüft, ob ein API-Befehl zur eigenständigen Turnier-Engine gehört (berührt `GameState` niemals).
 pub fn is_tournament_cmd(cmd: &str) -> bool {
     matches!(
@@ -1056,6 +1063,7 @@ pub fn is_tournament_cmd(cmd: &str) -> bool {
             | "tournament_simulate_round"
             | "tournament_export_json"
             | "tournament_import_json"
+            | "tournament_team_squad"
     )
 }
 
@@ -1119,6 +1127,21 @@ pub fn dispatch_tournament(
             let view = st.view();
             *tournament = Some(st);
             to_json(&view)
+        }
+        "tournament_team_squad" => {
+            let TournamentTeamSquadArgs {
+                tournament_id,
+                team_code,
+                team_name,
+            } = args(a)?;
+            let tid = tournament_id
+                .or_else(|| tournament.as_ref().map(|st| st.id.clone()))
+                .ok_or_else(|| {
+                    "Bitte `tournament_id` angeben oder zuerst ein historisches Turnier starten."
+                        .to_string()
+                })?;
+            let sq = tournaments::team_squad(&tid, team_code.as_deref(), team_name.as_deref())?;
+            to_json(&sq)
         }
         other => Err(format!("Unbekannter Turnier-Befehl '{other}'")),
     }

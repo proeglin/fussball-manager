@@ -1,0 +1,188 @@
+<script lang="ts">
+  import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
+  import {
+    api,
+    type PositionGroupFilter,
+    type TournamentPlayer,
+    type TournamentTeamSquad,
+  } from "./api";
+  import PlayerAttributesPanel from "./PlayerAttributesPanel.svelte";
+  import PlayerAvatar from "./PlayerAvatar.svelte";
+  import { POSITION_GROUPS, positionBadgeClass, positionGroupOf, positionLabel } from "./positions";
+
+  let {
+    tournamentId,
+    teamCode,
+    teamName = "",
+    onclose,
+  }: {
+    tournamentId: string;
+    teamCode: string;
+    teamName?: string;
+    onclose: () => void;
+  } = $props();
+
+  let squad = $state<TournamentTeamSquad | null>(null);
+  let error = $state("");
+  let expandedPlayerKey = $state<string | null>(null);
+
+  function togglePlayer(key: string) {
+    expandedPlayerKey = expandedPlayerKey === key ? null : key;
+  }
+
+  $effect(() => {
+    const tid = tournamentId;
+    const code = teamCode;
+    squad = null;
+    error = "";
+    expandedPlayerKey = null;
+    api
+      .tournamentTeamSquad(tid, code)
+      .then((s) => (squad = s))
+      .catch((e) => (error = String(e)));
+  });
+
+  const byGroup = (groupId: PositionGroupFilter): TournamentPlayer[] =>
+    (squad?.players ?? [])
+      .filter((p) => positionGroupOf(p.position) === groupId)
+      .sort((a, b) => b.overall - a.overall || a.shirt_number - b.shirt_number);
+</script>
+
+<Dialog open onOpenChange={(d) => !d.open && onclose()}>
+  <Portal>
+    <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/80" />
+    <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-6">
+      <Dialog.Content
+        class="relative flex max-h-full w-full max-w-4xl flex-col rounded-[2px] border border-nv-hairline-strong bg-nv-surface-elevated text-nv-on-dark">
+        <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
+        <header class="border-b border-white/15 bg-[#111111] p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3">
+              <span
+                class="flex size-11 shrink-0 items-center justify-center rounded-[2px] border border-nv-primary/50 bg-nv-primary/15 text-sm font-bold tracking-wider text-nv-primary">
+                {squad?.team_code ?? teamCode}
+              </span>
+              <div class="min-w-0">
+                <Dialog.Title class="truncate text-xl font-bold text-nv-on-dark">
+                  {squad ? `${squad.team_name} – ${squad.tournament_name}` : teamName || "Nationalteam-Kader"}
+                </Dialog.Title>
+                {#if squad}
+                  <Dialog.Description class="nv-num mt-0.5 flex flex-wrap items-center gap-2 text-xs text-nv-ash">
+                    <span>{squad.players.length} Spieler</span>
+                    <span>·</span>
+                    <span>
+                      Ø-Stärke:
+                      <strong class="text-nv-primary">{squad.average_overall.toFixed(1)}</strong>
+                    </span>
+                    <span>·</span>
+                    <span>Turnierjahr {squad.year}</span>
+                  </Dialog.Description>
+                {/if}
+              </div>
+            </div>
+            <Dialog.CloseTrigger class="nv-btn-neutral size-11 shrink-0 p-0 text-lg" aria-label="Schließen">
+              <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3l10 10M13 3L3 13" stroke-linecap="square" />
+              </svg>
+            </Dialog.CloseTrigger>
+          </div>
+        </header>
+
+        <div class="scroll-y flex-1 space-y-6 p-4">
+          {#if error}
+            <p class="rounded-[2px] border border-nv-error bg-nv-error/15 p-4 font-bold text-nv-on-dark">{error}</p>
+          {/if}
+          {#if squad}
+            {#each POSITION_GROUPS as group (group.id)}
+              {@const list = byGroup(group.id)}
+              <section>
+                <h3 class="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-nv-on-dark">
+                  {group.label}
+                  <span class="nv-badge border border-white/15 bg-[#111111] text-nv-ash">{list.length}</span>
+                </h3>
+                <div class="scroll-x rounded-[2px] border border-white/12">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th class="num w-10">#</th>
+                        <th>Name</th>
+                        <th>Pos</th>
+                        <th class="num">Alter</th>
+                        <th>Verein ({squad.year})</th>
+                        <th class="num">Stärke</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {#each list as p (p.player_key + "_" + p.shirt_number)}
+                        {@const expanded = expandedPlayerKey === p.player_key}
+                        <tr
+                          class="cursor-pointer transition-colors {expanded
+                            ? 'bg-nv-primary/10'
+                            : 'hover:bg-white/[0.04]'}"
+                          onclick={() => togglePlayer(p.player_key)}>
+                          <td class="num font-bold text-nv-ash">{p.shirt_number}</td>
+                          <td>
+                            <button
+                              type="button"
+                              class="touch -my-1.5 flex w-full items-center gap-2 py-1.5 text-left"
+                              aria-expanded={expanded}
+                              onclick={(e) => {
+                                e.stopPropagation();
+                                togglePlayer(p.player_key);
+                              }}>
+                              <svg
+                                viewBox="0 0 12 12"
+                                class="size-3 shrink-0 text-nv-primary transition-transform {expanded ? 'rotate-90' : ''}"
+                                fill="currentColor"
+                                aria-hidden="true">
+                                <path d="M3 2l6 4-6 4V2z" />
+                              </svg>
+                              <PlayerAvatar imageKey={p.image_key} name={p.name} size={26} />
+                              <span class="font-bold text-nv-on-dark">{p.name}</span>
+                            </button>
+                          </td>
+                          <td>
+                            <span
+                              class="nv-badge {positionBadgeClass(p.position)}"
+                              title={positionLabel(p.position)}>
+                              {p.position}
+                            </span>
+                          </td>
+                          <td class="num">{p.age}</td>
+                          <td class="max-w-[180px] truncate text-nv-on-dark-mute" title={p.club || "–"}>
+                            {p.club || "–"}
+                          </td>
+                          <td class="num">
+                            <span class="nv-badge bg-nv-primary text-nv-on-primary">{p.overall}</span>
+                          </td>
+                        </tr>
+                        {#if expanded}
+                          <tr class="bg-black/40">
+                            <td colspan="6" class="p-3 whitespace-normal">
+                              <PlayerAttributesPanel
+                                imageKey={p.image_key}
+                                name={p.name}
+                                firstName={p.first_name}
+                                lastName={p.last_name}
+                                position={p.position}
+                                overall={p.overall}
+                                attributes={p.attributes} />
+                            </td>
+                          </tr>
+                        {/if}
+                      {:else}
+                        <tr><td colspan="6" class="text-nv-ash">Keine Spieler</td></tr>
+                      {/each}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            {/each}
+          {:else if !error}
+            <p class="text-nv-ash">Lade Kader …</p>
+          {/if}
+        </div>
+      </Dialog.Content>
+    </Dialog.Positioner>
+  </Portal>
+</Dialog>
