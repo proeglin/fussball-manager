@@ -220,14 +220,16 @@
                         {#if expanded}
                           <tr class="bg-black/40">
                             <td colspan="7" class="p-3 whitespace-normal">
-                              <PlayerAttributesPanel
-                                apiId={p.api_id}
-                                name={p.name}
-                                firstName={p.first_name}
-                                lastName={p.last_name}
-                                position={p.position}
-                                overall={p.overall}
-                                attributes={p.attributes} />
+                              <div class="sticky left-0 w-full max-w-[calc(100vw-3rem)] min-w-0 sm:static sm:max-w-full">
+                                <PlayerAttributesPanel
+                                  apiId={p.api_id}
+                                  name={p.name}
+                                  firstName={p.first_name}
+                                  lastName={p.last_name}
+                                  position={p.position}
+                                  overall={p.overall}
+                                  attributes={p.attributes} />
+                              </div>
                             </td>
                           </tr>
                         {/if}

@@ -233,7 +233,7 @@
     <button
       type="button"
       {title}
-      class="inline-flex min-h-9 cursor-pointer items-center gap-1 font-bold uppercase tracking-wider transition-colors {numeric
+      class="inline-flex min-h-9 min-w-9 cursor-pointer items-center gap-1 px-1.5 font-bold uppercase tracking-wider transition-colors {numeric
         ? 'ml-auto justify-end'
         : 'justify-start'} {teamSortKey === key ? 'text-nv-primary' : 'text-nv-ash hover:text-nv-on-dark'}"
       onclick={() => toggleTeamSort(key)}>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import type {
     AchievementCategory,
@@ -23,6 +24,68 @@
   let categoryFilter = $state<"all" | AchievementCategory>("all");
   let rarityFilter = $state<"all" | CardRarity>("all");
   let selectedId = $state<string | null>(null);
+  let detailOverlayEl = $state<HTMLDivElement | null>(null);
+  let detailCloseBtn = $state<HTMLButtonElement | null>(null);
+  let lastFocusedCardEl: HTMLElement | null = null;
+
+  function openDetail(id: string) {
+    lastFocusedCardEl = (document.activeElement as HTMLElement | null) ?? null;
+    selectedId = id;
+  }
+
+  function closeDetail() {
+    const returnTarget = lastFocusedCardEl;
+    selectedId = null;
+    lastFocusedCardEl = null;
+    tick().then(() => {
+      if (returnTarget && returnTarget.isConnected) {
+        returnTarget.scrollIntoView({ block: "nearest" });
+        returnTarget.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  function handleDetailKeydown(e: KeyboardEvent) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      closeDetail();
+      return;
+    }
+    if (e.key === "Tab" && detailOverlayEl) {
+      const focusables = Array.from(
+        detailOverlayEl.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null);
+      if (focusables.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey) {
+        if (!active || active === first || !detailOverlayEl.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (!active || active === last || !detailOverlayEl.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  }
+
+  $effect(() => {
+    if (selectedId) {
+      tick().then(() => {
+        detailCloseBtn?.focus();
+      });
+    }
+  });
 
   $effect(() => {
     if (initialSelectedId) {
@@ -132,7 +195,7 @@
   onOpenChange={(d) => {
     if (!d.open) {
       if (selectedId) {
-        selectedId = null;
+        closeDetail();
       } else {
         onclose();
       }
@@ -268,8 +331,9 @@
                   <button
                     type="button"
                     data-testid="achievement-card-{entry.id}"
-                    class="group relative flex aspect-[5/7] flex-col overflow-hidden rounded-[2px] border {rarityBorderClass(entry.rarity)} bg-[#111111] p-2.5 text-left transition-colors hover:bg-[#161616]"
-                    onclick={() => (selectedId = entry.id)}>
+                    class="group relative flex aspect-[5/7] scroll-my-6 flex-col overflow-hidden rounded-[2px] border {rarityBorderClass(entry.rarity)} bg-[#111111] p-2.5 text-left transition-colors hover:bg-[#161616]"
+                    onfocus={(e) => e.currentTarget.scrollIntoView({ block: "nearest" })}
+                    onclick={() => openDetail(entry.id)}>
                     <span
                       class="absolute top-0 left-0 size-2.5 {rarityAccentBg(entry.rarity)}"
                       aria-hidden="true"></span>
@@ -327,8 +391,9 @@
                   <button
                     type="button"
                     data-testid="achievement-card-{entry.id}"
-                    class="group relative flex aspect-[5/7] flex-col justify-between overflow-hidden rounded-[2px] border border-white/15 bg-[#111111] p-2.5 text-left transition-colors hover:border-nv-primary/70 hover:bg-[#151515]"
-                    onclick={() => (selectedId = entry.id)}>
+                    class="group relative flex aspect-[5/7] scroll-my-6 flex-col justify-between overflow-hidden rounded-[2px] border border-white/15 bg-[#111111] p-2.5 text-left transition-colors hover:border-nv-primary/70 hover:bg-[#151515]"
+                    onfocus={(e) => e.currentTarget.scrollIntoView({ block: "nearest" })}
+                    onclick={() => openDetail(entry.id)}>
                     <!-- Dezente Seltenheits-Kopfzeile -->
                     <span
                       class="absolute top-0 right-0 left-0 h-[2px] {rarityAccentBg(entry.rarity)} opacity-55 transition-opacity group-hover:opacity-100"
@@ -379,10 +444,13 @@
         {#if selectedEntry}
           {@const artUrl = selectedEntry.unlocked ? cardArtworkUrl(selectedEntry.card.artwork_path) : null}
           <div
+            bind:this={detailOverlayEl}
             class="absolute inset-0 z-20 flex items-center justify-center bg-black/85 p-4 md:p-8"
             role="dialog"
             aria-modal="true"
             aria-label="Karten-Detailansicht"
+            tabindex="-1"
+            onkeydown={handleDetailKeydown}
             data-testid="achievement-detail-overlay">
             <div
               class="relative w-full {selectedEntry.unlocked ? 'max-w-2xl' : 'max-w-md'} rounded-[2px] border {selectedEntry.unlocked
@@ -404,10 +472,11 @@
                   </h3>
                 </div>
                 <button
+                  bind:this={detailCloseBtn}
                   type="button"
                   class="nv-btn-neutral size-11 shrink-0 p-0"
                   aria-label="Detailansicht schließen"
-                  onclick={() => (selectedId = null)}>
+                  onclick={closeDetail}>
                   <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M3 3l10 10M13 3L3 13" stroke-linecap="square" />
                   </svg>
@@ -528,7 +597,7 @@
                   {/if}
 
                   <div class="flex justify-end">
-                    <button type="button" class="nv-btn-neutral px-4 text-sm" onclick={() => (selectedId = null)}>
+                    <button type="button" class="nv-btn-neutral px-4 text-sm" onclick={closeDetail}>
                       Zurück zum Album
                     </button>
                   </div>

@@ -338,8 +338,8 @@
 {/if}
 
 {#if !(overview.season_finished || overview.season_over)}
-  <div class="grid items-start gap-5 lg:grid-cols-2">
-    <section class="nv-panel relative p-4 md:p-5">
+  <div class="grid min-w-0 items-start gap-5 lg:grid-cols-2">
+    <section class="nv-panel relative min-w-0 overflow-hidden p-4 md:p-5">
       <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
       <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-white/12 pb-2.5">
         <h2 class="text-lg font-bold text-nv-on-dark">
@@ -357,13 +357,13 @@
           <li>
             <button
               type="button"
-              class="touch flex w-full cursor-pointer items-center gap-3 rounded-[2px] border p-3 text-left transition-colors {isSelected
+              class="touch flex w-full min-w-0 cursor-pointer flex-wrap items-center gap-2 rounded-[2px] border p-3 text-left transition-colors sm:flex-nowrap sm:gap-3 {isSelected
                 ? 'border-nv-primary bg-[#1d2b06] text-nv-on-dark'
                 : isOpen
                   ? 'border-white/12 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'
                   : 'border-white/15 bg-[#101010] text-nv-on-dark hover:border-nv-primary'}"
               onclick={() => select(m)}>
-              <span class="min-w-0 flex-1">
+              <span class="min-w-0 flex-1 basis-[12rem]">
                 <span class="flex items-center gap-1.5 truncate text-xs text-nv-ash">
                   {#if isPostseasonMatch(m.league_id)}
                     <span class="nv-badge border border-nv-warning-bright/60 bg-nv-warning-bright/15 px-1.5 py-0 text-[10px] text-nv-warning-bright">
@@ -372,36 +372,38 @@
                   {/if}
                   <span class="truncate">{compName(m.league_id)}{m.round_name ? ` · ${m.round_name}` : ""}</span>
                 </span>
-                <span class="mt-0.5 flex items-center gap-1.5 text-sm font-bold text-nv-on-dark">
+                <span class="mt-0.5 flex min-w-0 items-center gap-1.5 text-sm font-bold text-nv-on-dark">
                   <Logo name={m.home_name} size={18} />
-                  <span class="truncate">{m.home_name}</span>
-                  <span class="text-nv-stone">–</span>
-                  <span class="truncate">{m.away_name}</span>
+                  <span class="min-w-0 truncate">{m.home_name}</span>
+                  <span class="shrink-0 text-nv-stone">–</span>
+                  <span class="min-w-0 truncate">{m.away_name}</span>
                   <Logo name={m.away_name} size={18} />
                 </span>
               </span>
 
-              <span class="nv-badge border border-white/20 bg-black px-2.5 py-1 text-sm text-nv-on-dark">
-                {m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}
-              </span>
-
-              {#if isOpen}
-                <span class="flex items-center gap-1.5">
-                  {#if m.home_lineup || m.away_lineup}
-                    <span
-                      class="inline-block size-2 bg-nv-primary"
-                      title="Eigene Startaufstellung gesetzt"
-                      aria-label="Eigene Startaufstellung gesetzt"></span>
-                  {/if}
-                  <span class="nv-badge {isSelected ? 'bg-nv-primary text-nv-on-primary' : 'border border-nv-primary/60 bg-nv-primary/15 text-nv-primary'}">
-                    Ticker
-                  </span>
+              <span class="ml-auto flex shrink-0 items-center gap-2">
+                <span class="nv-badge border border-white/20 bg-black px-2.5 py-1 text-sm text-nv-on-dark">
+                  {m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}
                 </span>
-              {:else if m.manual}
-                <span class="nv-badge bg-nv-primary text-nv-on-primary">Ticker · Bericht</span>
-              {:else}
-                <span class="nv-badge border border-white/20 bg-[#1f1f1f] text-nv-on-dark">Bericht</span>
-              {/if}
+
+                {#if isOpen}
+                  <span class="flex items-center gap-1.5">
+                    {#if m.home_lineup || m.away_lineup}
+                      <span
+                        class="inline-block size-2 bg-nv-primary"
+                        title="Eigene Startaufstellung gesetzt"
+                        aria-label="Eigene Startaufstellung gesetzt"></span>
+                    {/if}
+                    <span class="nv-badge {isSelected ? 'bg-nv-primary text-nv-on-primary' : 'border border-nv-primary/60 bg-nv-primary/15 text-nv-primary'}">
+                      Ticker
+                    </span>
+                  </span>
+                {:else if m.manual}
+                  <span class="nv-badge bg-nv-primary text-nv-on-primary">Ticker · Bericht</span>
+                {:else}
+                  <span class="nv-badge border border-white/20 bg-[#1f1f1f] text-nv-on-dark">Bericht</span>
+                {/if}
+              </span>
             </button>
           </li>
         {:else}
@@ -656,12 +658,12 @@
         </div>
 
         {#if type === "goal"}
-          <div class="flex flex-wrap gap-4">
-            <label class="touch flex cursor-pointer items-center gap-2 text-sm font-semibold text-nv-on-dark">
-              <input class="size-5 accent-[#76b900]" type="checkbox" bind:checked={penalty} /> Elfmeter
+          <div class="flex flex-wrap gap-5">
+            <label class="touch inline-flex min-h-11 cursor-pointer items-center gap-2.5 px-1 text-sm font-semibold text-nv-on-dark">
+              <input class="size-6 shrink-0 accent-[#76b900]" type="checkbox" bind:checked={penalty} /> Elfmeter
             </label>
-            <label class="touch flex cursor-pointer items-center gap-2 text-sm font-semibold text-nv-on-dark">
-              <input class="size-5 accent-[#76b900]" type="checkbox" bind:checked={ownGoal} /> Eigentor
+            <label class="touch inline-flex min-h-11 cursor-pointer items-center gap-2.5 px-1 text-sm font-semibold text-nv-on-dark">
+              <input class="size-6 shrink-0 accent-[#76b900]" type="checkbox" bind:checked={ownGoal} /> Eigentor
             </label>
           </div>
         {:else if type === "injury"}

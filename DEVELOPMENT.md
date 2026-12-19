@@ -1,4 +1,4 @@
-# Entwickler-Dokumentation – Fussball Saison (v0.2.3)
+# Entwickler-Dokumentation – Fussball Saison (v0.2.4)
 
 Diese Datei richtet sich gleichermaßen an Menschen und KI-Agenten. Die [README](README.md) ist die kurze
 Einstiegs-/Nutzersicht; hier steht alles, was man zum Weiterentwickeln braucht. Alle Befehle wurden am
@@ -61,8 +61,18 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   Primeira Liga, Süper Lig) + 6 Pokalwettbewerbe (UEFA Champions League, UEFA Europa League, DFB-Pokal, FA Cup,
   Copa del Rey, Coppa Italia) + **26 CL-/EL-Externe** (strikte Deduplizierung über `15_europa.json`, 0 Duplikate).
   Startsaison **2026/27** mit realen Vereinen (**288 Klubs**, **8.418 Spieler**), Spielplänen, Kadern und Logos.
-* **Plattformen & UI:** Windows-Desktop-App (Tauri 2) und offlinefähige Browser-/iPad-PWA (WASM + Service Worker)
-  im einheitlichen NVIDIA Dark-First Designsystem ([DESIGN.md](DESIGN.md)).
+* **Plattformen, QA & Barrierefreiheit (v0.2.4):** Windows-Desktop-App (Tauri 2) und offlinefähige Browser-/iPad-PWA (WASM + Service Worker)
+  im einheitlichen NVIDIA Dark-First Designsystem ([DESIGN.md](DESIGN.md)). In **v0.2.4** wurden sämtliche Befunde aus
+  dem 4-Persona-QA-Lauf (`web-agent-testers`) behoben: Scroll-Reset & Fokus-Management bei View-/Tab-Wechseln,
+  Focus-Trap + Fokus-Rückkehr im Sammelkarten-Detailmodal (`AchievementsModal`), verstecktes File-Input (`hidden`/`tabindex="-1"`)
+  im `SaveModal`, `scroll-margin-bottom` + Footer-Abstand im `Setup`, kontrastreicher `#76b900`-Fokusrahmen für `<select>`/`nv-field`,
+  Transfermarkt-2-Schritt-Kaufbestätigung + festes Feedback-Banner + debounced Live-Suche + rechtsbündiger `Aktion`-Header,
+  Kontrast-/Touch-Target-Korrekturen (`Budget zu gering` > 7:1, Sortierbuttons `≥ 36×36 px`, Checkboxen `24×24 px`,
+  Turnier-Buttons `≥ 36 px`), Editor-Validierungs-Auto-Scroll, `prefers-reduced-motion` + „2. Halbzeit überspringen (Abpfiff)“
+  in `MatchdayLiveModal`, einheitliche deutsche Komma-Zahlen (`format.ts` via `Intl.NumberFormat("de-DE")`) & Singular/Plural-Grammatik,
+  lokal gebündelte Wettbewerbslogos (`frontend/public/logos/competitions/*.png` inkl. Bundesliga & 2. Bundesliga auf dunklem Rahmen)
+  sowie pragmatische Smartphone-Fixes (`< 640 px`: statischer Header mit horizontal scrollbaren Tabs, Spieltag ohne Ganzseiten-Overflow,
+  sticky Viewport-begrenzte `PlayerAttributesPanel`-Karten in Tabellen).
 * **Startbildschirm** mit Checkboxen für alle 20 Wettbewerbe; nur gewählte werden simuliert.
 * **Achievements & Sammelkarten (39 versteckte Slots, spielstandübergreifend):** Zentrales System in
   `crates/sim-core/src/achievements.rs` + `crates/sim-core/data/achievements/catalog.json` (exakt 39 nummerierte

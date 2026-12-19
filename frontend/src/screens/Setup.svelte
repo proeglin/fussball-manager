@@ -76,7 +76,7 @@
           type="button"
           role="checkbox"
           aria-checked={active}
-          class="touch relative flex min-h-24 items-center gap-3.5 rounded-[2px] border p-4 text-left transition-colors {active
+          class="touch relative flex min-h-24 scroll-mb-28 items-center gap-3.5 rounded-[2px] border p-4 text-left transition-colors {active
             ? 'border-nv-primary bg-nv-surface-elevated text-nv-on-dark'
             : 'border-white/12 bg-[#101010] text-nv-ash opacity-65 hover:border-nv-hairline-strong hover:opacity-90'}"
           onclick={() => (chosen[e.id] = !chosen[e.id])}>
@@ -121,7 +121,9 @@
   {/if}
 
   {@render group("Ligen", "league", leagues)}
-  {@render group("Pokale", "cup", cups)}
+  <div class="pb-14">
+    {@render group("Pokale", "cup", cups)}
+  </div>
 
   <div
     class="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-3 border-t border-white/15 bg-black/95 px-4 py-3.5 shadow-[0_0_5px_0_rgba(0,0,0,0.3)] md:-mx-6 md:px-6">
@@ -130,7 +132,7 @@
       class="nv-btn-primary nv-num flex-1 md:flex-none md:px-10"
       onclick={start}
       disabled={busy || count === 0}>
-      {busy ? "Starte Saison …" : `Saison starten (${count} Wettbewerbe)`}
+      {busy ? "Starte Saison …" : `Saison starten (${count} ${count === 1 ? "Wettbewerb" : "Wettbewerbe"})`}
     </button>
     {#if canCancel && current}
       <button type="button" class="nv-btn-neutral" onclick={() => (oncancel ? oncancel() : onstart(current!))}>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onDestroy, tick } from "svelte";
   import Logo from "../lib/Logo.svelte";
   import PlayerAttributesPanel from "../lib/PlayerAttributesPanel.svelte";
   import {
@@ -113,8 +114,37 @@
   let history = $state<TransferRecord[]>([]);
   let expandedPlayerId = $state<number | null>(null);
   let buyingId = $state<number | null>(null);
+  let confirmBuyPlayer = $state<MarketEntry | null>(null);
+  let confirmBuyBtn = $state<HTMLButtonElement | null>(null);
+  let buyerPanelEl = $state<HTMLElement | null>(null);
   let message = $state("");
+  let toastMessage = $state("");
+  let toastBudget = $state("");
   let error = $state("");
+  let searchTimer: ReturnType<typeof setTimeout> | null = null;
+  let toastTimer: ReturnType<typeof setTimeout> | null = null;
+
+  onDestroy(() => {
+    if (searchTimer) clearTimeout(searchTimer);
+    if (toastTimer) clearTimeout(toastTimer);
+  });
+
+  function scheduleSearch() {
+    if (searchTimer) clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      search();
+    }, 220);
+  }
+
+  function showTransferToast(text: string, remainingBudget: string) {
+    toastMessage = text;
+    toastBudget = remainingBudget;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastMessage = "";
+      toastBudget = "";
+    }, 7000);
+  }
 
   const sortLabels: Record<MarketSortBy, string> = {
     position: "Position",
@@ -175,9 +205,17 @@
 
   function selectBuyerClub(id: number) {
     selectedBuyerClubId = id;
+    confirmBuyPlayer = null;
     message = "";
+    toastMessage = "";
     error = "";
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
     search();
+    tick().then(() => {
+      buyerPanelEl?.focus({ preventScroll: true });
+    });
   }
 
   function toggleExpiring() {
@@ -185,7 +223,7 @@
     search();
   }
 
-  async function buy(p: MarketEntry) {
+  function requestBuy(p: MarketEntry) {
     if (!selectedBuyerClub) {
       error = "Bitte zuerst einen Käufer-Verein auswählen.";
       return;
@@ -198,12 +236,26 @@
       error = `Budget zu gering (benötigt ${eur(p.transfer_fee)}, verfügbar ${eur(selectedBuyerClub.budget)}).`;
       return;
     }
+    error = "";
+    confirmBuyPlayer = p;
+    tick().then(() => {
+      confirmBuyBtn?.focus();
+    });
+  }
+
+  async function confirmBuy() {
+    const p = confirmBuyPlayer;
+    if (!p || !selectedBuyerClub) return;
+    const expectedRemaining = Math.max(0, selectedBuyerClub.budget - p.transfer_fee);
     buyingId = p.id;
+    confirmBuyPlayer = null;
     try {
       const r = await api.transfer(p.id, selectedBuyerClub.id);
       const feeLabel = r.fee === 0 ? "ablösefrei (0 €)" : `für ${eur(r.fee)}`;
       history = [r, ...history];
-      message = `Transfer abgeschlossen: ${r.player_name} wechselt von ${clubName(r.from_club)} zu ${clubName(r.to_club)} (${feeLabel}).`;
+      const msg = `Transfer abgeschlossen: ${r.player_name} wechselt von ${clubName(r.from_club)} zu ${clubName(r.to_club)} (${feeLabel}).`;
+      message = msg;
+      showTransferToast(msg, eur(expectedRemaining));
       error = "";
       await Promise.all([search(), Promise.resolve(onchange())]);
     } catch (e) {
@@ -222,7 +274,7 @@
     <button
       type="button"
       data-sort-col={col}
-      class="inline-flex min-h-9 cursor-pointer items-center gap-1 whitespace-nowrap font-bold uppercase tracking-wider transition-colors {numeric
+      class="inline-flex min-h-9 min-w-9 cursor-pointer items-center gap-1 whitespace-nowrap px-1.5 font-bold uppercase tracking-wider transition-colors {numeric
         ? 'ml-auto justify-end'
         : 'justify-start'} {active ? 'text-nv-primary' : 'text-nv-ash hover:text-nv-on-dark'}"
       onclick={() => toggleSort(col)}>
@@ -296,7 +348,7 @@
             <button
               type="button"
               data-buyer-club-id={c.id}
-              class="touch group flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 rounded-[2px] border border-white/14 bg-[#121212] px-3.5 py-2.5 text-left transition-colors hover:border-nv-primary hover:bg-[#181f10] focus-visible:border-nv-primary focus-visible:outline-none"
+              class="touch group flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 rounded-[2px] border border-white/14 bg-[#121212] px-3.5 py-2.5 text-left transition-colors hover:border-nv-primary hover:bg-[#181f10] focus-visible:border-nv-primary"
               onclick={() => selectBuyerClub(c.id)}>
               <div class="flex min-w-0 items-center gap-3">
                 <Logo name={c.name} size={28} />
@@ -330,7 +382,9 @@
 {:else}
   <!-- Aktiver Käufer-Verein (ausgegraut / fixiert für diese Transfermarkt-Sitzung) -->
   <section
-    class="nv-panel relative mb-4 border-white/15 bg-[#121212] p-3.5 md:p-4"
+    bind:this={buyerPanelEl}
+    tabindex="-1"
+    class="nv-panel relative mb-4 border-white/15 bg-[#121212] p-3.5 focus:outline-none md:p-4"
     aria-label="Gewählter Käufer-Verein">
     <span class="absolute top-0 left-0 size-2.5 bg-nv-ash/70" aria-hidden="true"></span>
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -409,11 +463,18 @@
           {/each}
         </optgroup>
       </select>
-      <input
-        class="nv-field w-full"
-        placeholder="Spielername suchen …"
-        bind:value={name}
-        onkeydown={(e) => e.key === "Enter" && search()} />
+      <div class="w-full">
+        <label class="sr-only" for="transfer-search">Spielername suchen</label>
+        <input
+          id="transfer-search"
+          type="search"
+          class="nv-field w-full"
+          placeholder="Spielername suchen …"
+          aria-label="Spielername suchen"
+          bind:value={name}
+          oninput={scheduleSearch}
+          onkeydown={(e) => e.key === "Enter" && search()} />
+      </div>
       <button type="button" class="nv-btn-primary" onclick={search}>Suchen</button>
     </div>
     <div class="flex flex-wrap items-center gap-2 pt-0.5">
@@ -478,7 +539,7 @@
             {@render sortHeader("contract_until", "Vertrag")}
             {@render sortHeader("transfer_fee", "Ablöse", true)}
             {@render sortHeader("club", "Verein")}
-            <th class="text-right">Aktion</th>
+            <th class="num">Aktion</th>
           </tr>
         </thead>
         <tbody>
@@ -566,7 +627,7 @@
                     type="button"
                     disabled
                     title="Budget zu gering (benötigt {eur(p.transfer_fee)}, verfügbar {eur(selectedBuyerClub.budget)})"
-                    class="inline-flex min-h-11 max-w-[82px] cursor-not-allowed items-center justify-center rounded-[2px] border border-white/12 bg-white/5 px-2 text-center text-[10px] font-bold leading-tight whitespace-normal text-nv-ash opacity-75 lg:max-w-none lg:px-2.5 lg:text-xs lg:whitespace-nowrap">
+                    class="inline-flex min-h-11 max-w-[92px] cursor-not-allowed items-center justify-center rounded-[2px] border border-white/25 bg-[#232323] px-2 text-center text-[11px] font-bold leading-tight whitespace-normal text-[#c8c8c8] lg:max-w-none lg:px-2.5 lg:text-xs lg:whitespace-nowrap">
                     Budget zu gering
                   </button>
                 {:else}
@@ -575,7 +636,7 @@
                     data-buy-player={p.id}
                     disabled={buyingId === p.id}
                     class="touch inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[2px] border border-nv-primary bg-nv-primary px-2.5 text-xs font-bold text-nv-on-primary transition-colors hover:bg-nv-primary-dark disabled:opacity-60 lg:px-4 lg:text-sm"
-                    onclick={() => buy(p)}>
+                    onclick={() => requestBuy(p)}>
                     {buyingId === p.id ? "…" : "Kaufen"}
                   </button>
                 {/if}
@@ -584,7 +645,7 @@
             {#if expanded}
               <tr class="bg-black/40">
                 <td colspan="9" class="attr-expand-cell p-3 whitespace-normal">
-                  <div class="w-full max-w-full min-w-0">
+                  <div class="sticky left-0 w-full max-w-[calc(100vw-3rem)] min-w-0 sm:static sm:max-w-full">
                     <PlayerAttributesPanel
                       apiId={p.api_id}
                       name={p.name}
@@ -636,6 +697,100 @@
       <p class="py-2 text-sm text-nv-ash">Noch keine Transfers in dieser Saison.</p>
     {/if}
   </section>
+
+  <!-- 2-Schritt-Kaufbestätigung -->
+  {#if confirmBuyPlayer}
+    {@const target = confirmBuyPlayer}
+    {@const afterBudget = Math.max(0, selectedBuyerClub.budget - target.transfer_fee)}
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-buy-title"
+      data-testid="transfer-confirm-modal"
+      tabindex="-1"
+      onkeydown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          confirmBuyPlayer = null;
+        }
+      }}>
+      <div class="relative w-full max-w-md rounded-[2px] border border-nv-primary bg-nv-surface-elevated p-5 text-nv-on-dark">
+        <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-nv-primary">Transfer bestätigen</p>
+        <h3 id="confirm-buy-title" class="mt-1 text-lg font-bold text-nv-on-dark">
+          {target.name} verpflichten?
+        </h3>
+        <p class="mt-1 text-sm text-nv-ash">
+          {target.position} · Stärke {target.overall} · von <strong class="text-nv-on-dark">{target.club_name}</strong> zu <strong class="text-nv-on-dark">{selectedBuyerClub.name}</strong>
+        </p>
+
+        <div class="nv-subpanel nv-num mt-4 space-y-1.5 p-3.5 text-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-nv-ash">Ablöse</span>
+            <strong class="text-nv-primary">
+              {target.transfer_fee === 0 ? "Ablösefrei (0 €)" : eur(target.transfer_fee)}
+            </strong>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-nv-ash">Aktuelles Budget</span>
+            <span>{eur(selectedBuyerClub.budget)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 border-t border-white/10 pt-1.5">
+            <span class="text-nv-ash">Restbudget danach</span>
+            <strong class="text-nv-on-dark">{eur(afterBudget)}</strong>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap justify-end gap-2">
+          <button
+            type="button"
+            class="nv-btn-neutral px-4 text-sm"
+            onclick={() => (confirmBuyPlayer = null)}>
+            Abbrechen
+          </button>
+          <button
+            bind:this={confirmBuyBtn}
+            type="button"
+            data-testid="confirm-buy-btn"
+            class="nv-btn-primary px-5 text-sm"
+            onclick={confirmBuy}>
+            Kauf bestätigen
+          </button>
+        </div>
+      </div>
+    </div>
+  {/if}
+
+  <!-- Immer sichtbares Transfer-Feedback-Banner (auch bei gescrollter Tabelle) -->
+  {#if toastMessage}
+    <div
+      class="fixed right-4 bottom-4 left-4 z-40 mx-auto max-w-md rounded-[2px] border border-nv-primary bg-[#111a06] p-4 text-sm text-nv-on-dark shadow-[0_6px_24px_rgba(0,0,0,0.65)] sm:left-auto"
+      role="status"
+      aria-live="polite"
+      data-testid="transfer-toast">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0 space-y-1">
+          <p class="font-bold text-nv-on-dark">{toastMessage}</p>
+          {#if toastBudget}
+            <p class="nv-num text-xs font-bold text-nv-primary">
+              Neues Restbudget: {toastBudget}
+            </p>
+          {/if}
+        </div>
+        <button
+          type="button"
+          class="nv-btn-neutral min-h-9 shrink-0 px-2.5 py-1 text-xs"
+          aria-label="Hinweis schließen"
+          onclick={() => {
+            toastMessage = "";
+            toastBudget = "";
+          }}>
+          OK
+        </button>
+      </div>
+    </div>
+  {/if}
 {/if}
 
 <style>

@@ -2,9 +2,13 @@
   import logos from "./logos.json";
 
   let { id, size = 32, framed = false }: { id: string; size?: number; framed?: boolean } = $props();
-  const url = $derived((logos.competitions as Record<string, string>)[id] ?? "");
-  // Logos with white artwork need a dark backing plate instead of white.
+  const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+  const hasCompLogo = $derived(Boolean((logos.competitions as Record<string, string>)[id]));
+  const url = $derived(hasCompLogo ? `${base}/logos/competitions/${id}.png` : "");
+  // Logos with white artwork or white wordmarks need a dark backing plate instead of white.
   const DARK_FRAME_IDS = new Set([
+    "bundesliga",
+    "bundesliga2",
     "champions-league",
     "europa-league",
     "eredivisie",
@@ -28,7 +32,6 @@
         alt=""
         width={size}
         height={size}
-        loading="lazy"
         class="object-contain"
         style="width:{size}px;height:{size}px" />
     </span>
@@ -38,7 +41,6 @@
       alt=""
       width={size}
       height={size}
-      loading="lazy"
       class="inline-block shrink-0 object-contain align-middle drop-shadow-[0_0_1.5px_rgba(255,255,255,0.5)]"
       style="width:{size}px;height:{size}px" />
   {/if}

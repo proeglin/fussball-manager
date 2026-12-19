@@ -44,11 +44,16 @@
       : "",
   );
 
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   // Falls alle Partien bereits manuell getickert wurden, direkt Gesamtübersicht zeigen.
   let phase = $state<Phase>(initialHasSim ? "first_half" : "fulltime");
   let currentMinute = $state(initialHasSim ? 0 : 90);
   let halfElapsedMs = $state(initialHasSim ? 0 : halfDurationMs);
-  let paused = $state(false);
+  let paused = $state(initialHasSim && prefersReducedMotion);
   let expandedMatchId = $state<number | null>(null);
   let reportMatchId = $state<number | null>(null);
 
@@ -184,6 +189,17 @@
     }
   }
 
+  function skipToFulltime() {
+    goalFlashUntil = {};
+    redFlashUntil = {};
+    paused = false;
+    halfElapsedMs = halfDurationMs;
+    currentMinute = 90;
+    prevRevealedMinute = 90;
+    phase = "fulltime";
+    expandedMatchId = null;
+  }
+
   function startSecondHalf() {
     if (phase !== "halftime") return;
     expandedMatchId = null;
@@ -192,7 +208,7 @@
     halfElapsedMs = 0;
     currentMinute = 46;
     prevRevealedMinute = 45;
-    paused = false;
+    paused = prefersReducedMotion;
     phase = "second_half";
     triggerEventFlashes(45, 46);
     prevRevealedMinute = 46;
@@ -472,7 +488,7 @@
                 <svg viewBox="0 0 16 16" class="size-3.5 text-nv-primary" fill="currentColor" aria-hidden="true">
                   <polygon points="3,2 14,8 3,14" />
                 </svg>
-                <span>Weiter</span>
+                <span>{currentMinute === 0 || currentMinute === 46 ? "Starten" : "Weiter"}</span>
               {:else}
                 <svg viewBox="0 0 16 16" class="size-3.5" fill="currentColor" aria-hidden="true">
                   <rect x="3" y="2" width="3.5" height="12" />
@@ -492,6 +508,15 @@
                 <polygon points="8,3 14,8 8,13" />
               </svg>
             </button>
+            {#if prefersReducedMotion}
+              <button
+                type="button"
+                class="nv-btn-primary px-3.5 text-sm"
+                onclick={skipToFulltime}
+                data-testid="live-instant-btn">
+                Sofort auswerten
+              </button>
+            {/if}
           {:else if phase === "halftime"}
             <span class="hidden text-xs font-bold text-nv-ash sm:inline">
               Partie anklicken für 1.-HZ-Ereignisse
@@ -551,7 +576,7 @@
         </span>
         {#if manualMatches.length > 0}
           <span class="nv-num text-nv-ash">
-            + {manualMatches.length} bereits manuell getickerte {manualMatches.length === 1 ? "Partie" : "Partien"} folgen in der Gesamtübersicht
+            + {manualMatches.length} bereits manuell getickerte {manualMatches.length === 1 ? "Partie folgt" : "Partien folgen"} in der Gesamtübersicht
           </span>
         {/if}
       </div>
@@ -762,8 +787,15 @@
         {/if}
       </div>
 
-      <div class="flex w-full items-center justify-end gap-2 sm:w-auto">
+      <div class="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
         {#if phase === "halftime"}
+          <button
+            type="button"
+            class="nv-btn-neutral w-full sm:w-auto"
+            onclick={skipToFulltime}
+            data-testid="skip-second-half-btn">
+            2. Halbzeit überspringen (Abpfiff)
+          </button>
           <button
             type="button"
             class="nv-btn-primary w-full sm:w-auto"
@@ -778,6 +810,21 @@
             onclick={oncomplete}
             data-testid="to-dashboard-btn">
             {seasonOver ? "Zum Saisonabschluss" : "Zum Liga-Dashboard"}
+          </button>
+        {:else if paused}
+          <button
+            type="button"
+            class="nv-btn-outline w-full sm:w-auto"
+            onclick={skipToFulltime}
+            data-testid="footer-instant-btn">
+            Sofort auswerten
+          </button>
+          <button
+            type="button"
+            class="nv-btn-primary w-full sm:w-auto"
+            onclick={togglePause}
+            data-testid="footer-start-btn">
+            {currentMinute === 0 || currentMinute === 46 ? "Starten" : "Weiter"}
           </button>
         {:else}
           <span class="nv-badge border border-white/15 bg-black px-3 py-2 text-xs text-nv-ash">

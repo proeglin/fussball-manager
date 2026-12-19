@@ -236,9 +236,9 @@
                     <span class="inline-block size-2 bg-nv-primary" aria-hidden="true"></span>
                     <span>{over ? "Saison beendet" : `Spieltag ${md} / ${total}`}</span>
                     <span class="text-nv-stone">·</span>
-                    <span>{played} gespielte Partien</span>
+                    <span>{played} {played === 1 ? "gespielte Partie" : "gespielte Partien"}</span>
                     <span class="text-nv-stone">·</span>
-                    <span>{comps} Wettbewerbe</span>
+                    <span>{comps} {comps === 1 ? "Wettbewerb" : "Wettbewerbe"}</span>
                   </div>
                   <p class="nv-num text-xs text-nv-ash">
                     Letzter Auto-Save: {autosaveInfo ? formatTimestamp(autosaveInfo.saved_at) : "Wird automatisch erstellt"}
@@ -313,8 +313,8 @@
                             ? "Saison beendet"
                             : `Spieltag ${slot.meta.matchday} / ${slot.meta.total_steps}`}
                         </span>
-                        <span class="whitespace-nowrap">{slot.meta.competitions_count} Wettbewerbe</span>
-                        <span class="whitespace-nowrap">{slot.meta.matches_played} Partien</span>
+                        <span class="whitespace-nowrap">{slot.meta.competitions_count} {slot.meta.competitions_count === 1 ? "Wettbewerb" : "Wettbewerbe"}</span>
+                        <span class="whitespace-nowrap">{slot.meta.matches_played} {slot.meta.matches_played === 1 ? "Partie" : "Partien"}</span>
                         <span class="whitespace-nowrap">{formatBytes(slot.size_bytes)}</span>
                       </div>
                     </div>
@@ -391,7 +391,9 @@
                 bind:this={fileInput}
                 type="file"
                 accept=".json,application/json"
-                class="sr-only"
+                class="hidden"
+                tabindex="-1"
+                aria-hidden="true"
                 onchange={handleFileSelected} />
             </div>
           </section>

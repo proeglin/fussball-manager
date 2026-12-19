@@ -524,6 +524,7 @@
                 Top 2 {active.best_thirds.length > 0 ? "+ beste 3." : "weiter"}
               </span>
             </div>
+            <div class="overflow-x-auto">
             <table class="w-full text-left text-xs nv-num">
               <thead>
                 <tr class="border-b border-white/10 text-[11px] uppercase text-nv-ash">
@@ -547,10 +548,10 @@
                         : 'text-nv-ash'}">
                       {row.rank}
                     </td>
-                    <td class="px-1.5 py-1.5">
+                    <td class="px-1.5 py-0.5">
                       <button
                         type="button"
-                        class="group flex w-full items-center gap-1.5 text-left transition-colors hover:text-nv-primary"
+                        class="group flex min-h-9 w-full items-center gap-1.5 py-1.5 text-left transition-colors hover:text-nv-primary"
                         title="Kader von {row.name} anzeigen"
                         onclick={() => openSquad(row.code, row.name)}>
                         <span class="font-bold text-nv-on-dark underline-offset-2 group-hover:text-nv-primary group-hover:underline">
@@ -571,6 +572,7 @@
                 {/each}
               </tbody>
             </table>
+            </div>
           </div>
         {/each}
       </div>
@@ -608,10 +610,10 @@
                       {row.rank}
                     </td>
                     <td class="px-2 py-1.5 font-bold text-nv-ash">{row.group}</td>
-                    <td class="px-2 py-1.5">
+                    <td class="px-2 py-0.5">
                       <button
                         type="button"
-                        class="font-bold text-nv-on-dark underline-offset-2 hover:text-nv-primary hover:underline"
+                        class="inline-flex min-h-9 items-center gap-1.5 py-1.5 font-bold text-nv-on-dark underline-offset-2 hover:text-nv-primary hover:underline"
                         title="Kader von {row.name} anzeigen"
                         onclick={() => openSquad(row.code, row.name)}>
                         {row.name}
@@ -677,7 +679,7 @@
               <div class="text-right">
                 <button
                   type="button"
-                  class="text-right text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.home_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
+                  class="inline-flex min-h-9 items-center py-1 text-right text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.home_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
                   title="Kader von {m.home_name} anzeigen"
                   onclick={() => openSquad(m.home_code, m.home_name)}>
                   {m.home_name}
@@ -696,7 +698,7 @@
               <div class="text-left">
                 <button
                   type="button"
-                  class="text-left text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.away_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
+                  class="inline-flex min-h-9 items-center py-1 text-left text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.away_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
                   title="Kader von {m.away_name} anzeigen"
                   onclick={() => openSquad(m.away_code, m.away_name)}>
                   {m.away_name}
@@ -738,7 +740,7 @@
                 <div class="flex items-center justify-between gap-2">
                   <button
                     type="button"
-                    class="text-xs font-bold text-nv-primary underline-offset-2 hover:underline"
+                    class="inline-flex min-h-9 items-center py-1.5 text-xs font-bold text-nv-primary underline-offset-2 hover:underline"
                     aria-expanded={isExpanded}
                     onclick={() => toggleMatchReport(m.id)}>
                     {isExpanded ? "▾ Spielbericht ausblenden" : "▸ Spielbericht & Ereignisse"}
@@ -907,7 +909,7 @@
                         : 'bg-[#101010] text-nv-on-dark-mute'}">
                       <button
                         type="button"
-                        class="truncate text-left underline-offset-2 hover:text-nv-primary hover:underline"
+                        class="inline-flex min-h-9 items-center truncate py-1 text-left underline-offset-2 hover:text-nv-primary hover:underline"
                         title="Kader von {m.home_name} anzeigen"
                         onclick={() => openSquad(m.home_code, m.home_name)}>
                         {m.home_name}
@@ -922,7 +924,7 @@
                         : 'bg-[#101010] text-nv-on-dark-mute'}">
                       <button
                         type="button"
-                        class="truncate text-left underline-offset-2 hover:text-nv-primary hover:underline"
+                        class="inline-flex min-h-9 items-center truncate py-1 text-left underline-offset-2 hover:text-nv-primary hover:underline"
                         title="Kader von {m.away_name} anzeigen"
                         onclick={() => openSquad(m.away_code, m.away_name)}>
                         {m.away_name}
@@ -1019,7 +1021,7 @@
                     <td>
                       <button
                         type="button"
-                        class="font-bold text-nv-on-dark underline-offset-2 hover:text-nv-primary hover:underline"
+                        class="inline-flex min-h-9 items-center py-1 font-bold text-nv-on-dark underline-offset-2 hover:text-nv-primary hover:underline"
                         title="Kader von {row.team_name} anzeigen"
                         onclick={() => openSquad(row.team_code, row.team_name)}>
                         {row.team_name}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import {
     api,
@@ -56,6 +57,7 @@
   let attrErrors = $state<Record<string, string>>({});
   let fieldErrors = $state<Partial<Record<"first_name" | "last_name" | "position" | "birth_date" | "strength" | "market_value" | "contract_until" | "attributes", string>>>({});
   let formErrorSummary = $state("");
+  let formErrorBannerEl = $state<HTMLDivElement | null>(null);
 
   // Aufklappbare Detailwerte in der Editor-Kaderliste
   let expandedPlayerKey = $state<string | null>(null);
@@ -402,7 +404,13 @@
     bannerError = "";
 
     const valid = validateForm();
-    if (!valid) return;
+    if (!valid) {
+      tick().then(() => {
+        formErrorBannerEl?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        formErrorBannerEl?.focus({ preventScroll: true });
+      });
+      return;
+    }
 
     busy = true;
     try {
@@ -734,8 +742,10 @@
                   <form class="space-y-4 p-4" novalidate onsubmit={handleAddPlayer}>
                     {#if formErrorSummary}
                       <div
+                        bind:this={formErrorBannerEl}
+                        tabindex="-1"
                         role="alert"
-                        class="rounded-[2px] border border-nv-error bg-nv-error/15 px-3.5 py-2.5 text-sm font-bold text-nv-on-dark">
+                        class="rounded-[2px] border border-nv-error bg-nv-error/15 px-3.5 py-2.5 text-sm font-bold text-nv-on-dark focus:outline-none">
                         {formErrorSummary}
                       </div>
                     {/if}
@@ -1072,14 +1082,16 @@
                             {#if expanded}
                               <tr class="bg-black/40">
                                 <td colspan="8" class="p-3 whitespace-normal">
-                                  <PlayerAttributesPanel
-                                    apiId={p.api_id}
-                                    name={p.name}
-                                    firstName={p.first_name}
-                                    lastName={p.last_name}
-                                    position={p.position}
-                                    overall={p.strength}
-                                    attributes={p.attributes} />
+                                  <div class="sticky left-0 w-full max-w-[calc(100vw-3rem)] min-w-0 sm:static sm:max-w-full">
+                                    <PlayerAttributesPanel
+                                      apiId={p.api_id}
+                                      name={p.name}
+                                      firstName={p.first_name}
+                                      lastName={p.last_name}
+                                      position={p.position}
+                                      overall={p.strength}
+                                      attributes={p.attributes} />
+                                  </div>
                                 </td>
                               </tr>
                             {/if}

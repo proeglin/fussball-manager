@@ -1,4 +1,4 @@
-# Fussball Saison (v0.2.3)
+# Fussball Saison (v0.2.4)
 
 Interaktive Fußball-Saison-Simulation (kein klassischer Manager) für **Windows-Desktop (Tauri 2)** und **Browser / offlinefähige iPad-PWA (WebAssembly)**.
 
@@ -12,6 +12,7 @@ Interaktive Fußball-Saison-Simulation (kein klassischer Manager) für **Windows
 * **Persistenz & Datenbank-Editor:** Automatisches Speichern (Auto-Save), benannte Spielstand-Slots und portabler `.json`-Export/-Import (Tauri-Dateisystem bzw. Browser-IndexedDB) sowie ein dauerhafter **Datenbank-Editor** (Vorname optional bei Künstlername, Nachname/Künstlername, positionsabhängige Detailwerte 1–99 inkl. „Werte aus Stärke vorschlagen“, Validierung, Reset) für alle 288 Klubs.
 * **Historische Turniere (WM & EM ab 1998, eigenständiger Modus):** Komplett vom Liga-Spielstand isolierter Spielmodus für **15 historische Welt- und Europameisterschaften** mit Originalteams, Originalgruppen, Original-Gruppenspielplänen (**OpenFootball**: `openfootball/world-cup` & `openfootball/euro`) und **vollständigen Nationalteam-Kadern für alle 408 Teams (9.716 Spieler-Einträge / 6.097 einzigartige Spieler)** inkl. 11 deutschen Positionen, EA-FC-27-Detailwerten und Porträtbildern (**86,6 % Eintrag-Abdeckung / 4.962 einzigartige Porträts** aus TheSportsDB-Cartoons & Wikimedia Commons; Quellen: Wikipedia MediaWiki API für WM 1998–2022 & EM 2000–2024 sowie `players_fc27.csv` + Wikipedia-Nationalteams für WM 2026): **8 Weltmeisterschaften** (`1998`, `2002`, `2006`, `2010`, `2014`, `2018`, `2022` im 32-Team-Format sowie `2026` im 48-Team-Format mit Sechzehntelfinale) und **7 Europameisterschaften** (`2000`, `2004`, `2008`, `2012` im 16-Team-Format sowie `2016`, `2020`, `2024` im 24-Team-Format inkl. Wertung der 4 besten Gruppendritten). Alle Nationalteams sind klickbar (Kader-Modal mit aufklappbaren Spielerwerten & Porträt), simulierte Spiele erzeugen echte Torschützen, Vorlagen, Karten und eine Turnier-Torschützenliste; eigener Auto-Save (`tournament-autosave.json` bzw. IndexedDB `tournament_autosave`).
 * **Achievements & Sammelkarten (39 versteckte Slots, spielstandübergreifend):** Zentrales Sammelalbum (`Sammelkarten 0/39` im Header) mit 39 vorbereiteten versteckten Achievements (`crates/sim-core/data/achievements/catalog.json`) und je einer exklusiven digitalen Sammelkarte (`Common`/`Rare`/`Epic`/`Legend`, Detail-Inspektor & Unlock-Toast). Der Fortschritt wird spielstandübergreifend auf Profil-Ebene persistiert (`<app_data_dir>/profile/achievements.json` in Tauri bzw. IndexedDB-Store `achievements` im Browser/PWA). Die finalen 39 Auslösebedingungen und Karten-Artworks (`frontend/public/cards/`) werden später rein datengetrieben ergänzt.
+* **Barrierefreiheit, Tastaturbedienung, UX & Mobile-Feinschliff (v0.2.4):** Automatischer Scroll-Reset & Fokus-Management bei allen Ansichts- und Tab-Wechseln, vollständige Focus-Trap mit Fokus-Rückkehr im Sammelkarten-Detailmodal, kontrastreicher `#76b900`-Fokusrahmen für `<select>` und alle Formularfelder, 2-Schritt-Kaufbestätigung + stets sichtbares Transfer-Feedback-Banner (inkl. Restbudget) im Transfermarkt, Live-Suche mit zugänglichem Label, lokal gebündelte Wettbewerbslogos (`frontend/public/logos/competitions/` – inkl. Bundesliga & 2. Bundesliga offline & gestochen scharf), einheitliche deutsche Zahlenformate (`94,1 Mio. €`) & Singular/Plural-Grammatik, `prefers-reduced-motion`-Respektierung + Button „2. Halbzeit überspringen (Abpfiff)“ in der Live-Konferenz, Auto-Scroll bei Editor-Validierungsfehlern, vergrößerte Touch- & Klickziele (`≥ 36–44 px`, Kontrast `> 7:1`) sowie pragmatische Smartphone-Fixes (`< 640 px`: statischer Header ohne Tab-Überlappung, Spieltag ohne Horizontal-Overflow, einspaltig lesbare Spieler-Detailkarten bei vollem Fokus auf Tablet/iPad `768 px+` & Desktop).
 * **Design-System:** NVIDIA Dark-First UI (`#000000`/`#1a1a1a`, Akzent `#76b900`, touch-first ≥ 44 px), dokumentiert in [DESIGN.md](DESIGN.md).
 
 > Ausführliche Entwickler-Dokumentation (Setup, Repo-Struktur, Workflows, Datenmodell, API-Referenz, Persistenz, Hinweise für KI-Agenten, Roadmap): **[DEVELOPMENT.md](DEVELOPMENT.md)** · UI-Designsystem: **[DESIGN.md](DESIGN.md)**.
@@ -48,7 +49,7 @@ Das Frontend spricht ausschließlich `api.*` (`frontend/src/lib/api`). Welcher T
 Voraussetzungen: Rust (stable), Node ≥ 20; für Tauri unter Windows WebView2 + MSVC Build Tools.
 
 ```powershell
-cargo test --workspace                 # alle 84 Workspace-Tests (80 in sim-core, 4 in src-tauri)
+cargo test --workspace                 # alle 93+ Workspace-Tests (sim-core & src-tauri)
 npm run setup                          # Frontend-Abhängigkeiten (npm --prefix frontend install)
 npm --prefix frontend run check        # Svelte-/TypeScript-Prüfung (0 Fehler)
 
@@ -58,7 +59,7 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 node frontend/node_modules/@tauri-apps/cli/tauri.js build   # Release-Binary + NSIS- & MSI-Installer
 ```
 
-**Windows-Release-Installer:** `node frontend/node_modules/@tauri-apps/cli/tauri.js build` erzeugt neben der optimierten Einzel-Binary (`target/release/fussball-saison.exe`) einen deutschsprachigen **NSIS-Installer** (`target/release/bundle/nsis/Fussball Saison_0.2.3_x64-setup.exe`, `installMode: "currentUser"` – Installation **ohne Admin-Rechte**) sowie ein **MSI-Paket** (`target/release/bundle/msi/Fussball Saison_0.2.3_x64_en-US.msi`).
+**Windows-Release-Installer:** `node frontend/node_modules/@tauri-apps/cli/tauri.js build` erzeugt neben der optimierten Einzel-Binary (`target/release/fussball-saison.exe`) einen deutschsprachigen **NSIS-Installer** (`target/release/bundle/nsis/Fussball Saison_0.2.4_x64-setup.exe`, `installMode: "currentUser"` – Installation **ohne Admin-Rechte**) sowie ein **MSI-Paket** (`target/release/bundle/msi/Fussball Saison_0.2.4_x64_en-US.msi`).
 
 ```powershell
 

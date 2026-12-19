@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import {
     api,
     backendName,
@@ -40,6 +41,27 @@
   let achievementNotices = $state<UnlockedAchievementNotice[]>([]);
   let rolloverNotice = $state("");
   let autosaveInfo = $state<SaveSlotInfo | null>(null);
+  let mainEl = $state<HTMLElement | null>(null);
+  let lastViewKey = "";
+
+  $effect(() => {
+    const viewKey = `${initializing}|${setup}|${tournamentsMode}|${screen}`;
+    if (initializing) {
+      lastViewKey = viewKey;
+      return;
+    }
+    if (lastViewKey && lastViewKey !== viewKey) {
+      lastViewKey = viewKey;
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      }
+      tick().then(() => {
+        mainEl?.focus({ preventScroll: true });
+      });
+    } else {
+      lastViewKey = viewKey;
+    }
+  });
 
   function pushAchievementNotices(items: UnlockedAchievementNotice[]) {
     if (!items.length) return;
@@ -180,7 +202,7 @@
 
 <div class="flex min-h-dvh flex-col bg-nv-surface-dark text-nv-on-dark">
   <header
-    class="sticky top-0 z-30 border-b border-white/15 bg-nv-surface-dark pt-[env(safe-area-inset-top)] shadow-[0_0_5px_0_rgba(0,0,0,0.3)]">
+    class="static top-0 z-30 border-b border-white/15 bg-nv-surface-dark pt-[env(safe-area-inset-top)] shadow-[0_0_5px_0_rgba(0,0,0,0.3)] sm:sticky">
     <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 md:px-6">
       <div class="mr-auto flex items-center gap-2.5">
         <span class="inline-block size-3 shrink-0 bg-nv-primary" aria-hidden="true"></span>
@@ -280,12 +302,12 @@
 
     {#if !setup && !initializing && !tournamentsMode}
       <nav
-        class="mx-auto flex w-full max-w-7xl gap-1 border-t border-white/10 px-4 md:px-6"
+        class="scroll-x mx-auto flex w-full max-w-7xl gap-2 border-t border-white/10 px-4 md:gap-1 md:px-6"
         aria-label="Hauptnavigation">
         {#each tabs as [id, label]}
           {@const active = screen === id}
           <button
-            class="touch relative flex flex-1 items-center justify-center whitespace-nowrap border-b-2 px-2.5 text-sm font-bold transition-colors sm:px-4 md:flex-none md:px-6 {active
+            class="touch relative flex shrink-0 items-center justify-center whitespace-nowrap border-b-2 px-3 text-sm font-bold transition-colors sm:flex-1 sm:px-4 md:flex-none md:px-6 {active
               ? 'border-nv-primary bg-[#141414] text-nv-on-dark'
               : 'border-transparent text-nv-ash hover:bg-[#111111] hover:text-nv-on-dark'}"
             aria-current={active ? "page" : undefined}
@@ -297,7 +319,10 @@
     {/if}
   </header>
 
-  <main class="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6">
+  <main
+    bind:this={mainEl}
+    tabindex="-1"
+    class="mx-auto w-full max-w-7xl flex-1 p-4 focus:outline-none md:p-6">
     {#if autosaveNotice}
       <p class="mb-4 rounded-[2px] border border-nv-warning-bright bg-nv-warning/15 px-4 py-3 text-sm font-bold text-nv-on-dark">
         {autosaveNotice}
