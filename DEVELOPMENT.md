@@ -1,4 +1,4 @@
-# Entwickler-Dokumentation – Fussball Saison (v0.2.4)
+# Entwickler-Dokumentation – Fussball Saison (v0.2.5)
 
 Diese Datei richtet sich gleichermaßen an Menschen und KI-Agenten. Die [README](README.md) ist die kurze
 Einstiegs-/Nutzersicht; hier steht alles, was man zum Weiterentwickeln braucht. Alle Befehle wurden am
@@ -73,6 +73,7 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   lokal gebündelte Wettbewerbslogos (`frontend/public/logos/competitions/*.png` inkl. Bundesliga & 2. Bundesliga auf dunklem Rahmen)
   sowie pragmatische Smartphone-Fixes (`< 640 px`: statischer Header mit horizontal scrollbaren Tabs, Spieltag ohne Ganzseiten-Overflow,
   sticky Viewport-begrenzte `PlayerAttributesPanel`-Karten in Tabellen).
+* **PWA-Cache-Versionierung & Dashboard-Resilienz (v0.2.5):** Behebt `Unbekannter Befehl 'played_rounds'` nach PWA-Deployments über eine automatisch im Vite-Build gestempelte Cache-ID (`frontend/scripts/sw-build.mjs` → `saison-pwa-0.2.5-<wasmSha8>-<stamp>` in `dist/sw.js`), striktes Network-First für Navigation & `/wasm/*`, WASM-Cache-Busting (`?v=<BUILD_ID>`) + einmalige `sessionStorage`-geschützte Selbstheilung in `transport.ts` sowie `Promise.allSettled` in `Dashboard.svelte`.
 * **Startbildschirm** mit Checkboxen für alle 20 Wettbewerbe; nur gewählte werden simuliert.
 * **Achievements & Sammelkarten (39 versteckte Slots, spielstandübergreifend):** Zentrales System in
   `crates/sim-core/src/achievements.rs` + `crates/sim-core/data/achievements/catalog.json` (exakt 39 nummerierte
