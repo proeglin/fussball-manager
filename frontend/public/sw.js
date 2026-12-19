@@ -1,11 +1,19 @@
 // Service Worker fuer die Fussball-Saison-PWA (nur im Browser-Modus registriert).
 // Subpath-faehig: alle App-Shell-URLs werden relativ zu self.registration.scope aufgeloest.
-// - Navigation/HTML: Network-First mit Cache-Fallback auf die App-Shell.
-// - Gehashte Assets (./assets/): Cache-First.
-// - WASM-Kern, Manifest & Icons: Stale-While-Revalidate (sofort offline startbar).
+// - BUILD_ID wird beim Vite-Build automatisch gestempelt -> jedes Deployment erzeugt einen neuen Cache-Namen
+//   und loescht alle alten App-Caches beim activate-Event.
+// - Navigation/HTML & WASM-Kern: Network-First mit Offline-Cache-Fallback (niemals altes WASM zu neuem JS).
+// - Gehashte Vite-Assets (./assets/): Cache-First.
+// - Manifest & Icons: Stale-While-Revalidate.
 // - Externe Club-Logos (z. B. thesportsdb.com): Cache-gestuetzt mit sauberem Offline-Fallback.
-const SHELL_CACHE = "saison-pwa-v3";
+const BUILD_ID = "__BUILD_ID__";
+const HAS_BUILD_ID = BUILD_ID !== "__BUILD_" + "ID__";
+const SHELL_CACHE = `saison-pwa-${HAS_BUILD_ID ? BUILD_ID : "dev"}`;
 const LOGO_CACHE = "saison-logos-v1";
+
+function withBuildVersion(relPath) {
+  return HAS_BUILD_ID ? `${relPath}?v=${encodeURIComponent(BUILD_ID)}` : relPath;
+}
 
 const PRECACHE_REL_PATHS = [
   "./",
@@ -15,8 +23,8 @@ const PRECACHE_REL_PATHS = [
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png",
   "./icons/apple-touch-icon.png",
-  "./wasm/sim_wasm.js",
-  "./wasm/sim_wasm_bg.wasm",
+  withBuildVersion("./wasm/sim_wasm.js"),
+  withBuildVersion("./wasm/sim_wasm_bg.wasm"),
 ];
 
 const EMPTY_SVG =
@@ -35,7 +43,16 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(precacheUrls))
+      .then((cache) =>
+        Promise.all(
+          precacheUrls.map(async (url) => {
+            const response = await fetch(new Request(url, { cache: "reload" }));
+            if (response && response.ok) {
+              await cache.put(url, response);
+            }
+          }),
+        ),
+      )
       .then(() => self.skipWaiting()),
   );
 });
@@ -89,20 +106,27 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // WASM-Kern (sim_wasm.js, sim_wasm_bg.wasm, snippets): immer Network-First mit Offline-Fallback,
+  // damit ein neues JS-Bundle niemals gegen ein veraltetes WASM aus dem Cache laeuft.
+  if (url.pathname.startsWith(`${basePath}wasm/`)) {
+    event.respondWith(networkFirstAsset(request, SHELL_CACHE));
+    return;
+  }
+
   // Gehashte Vite-Assets: Cache-First.
   if (url.pathname.startsWith(`${basePath}assets/`)) {
     event.respondWith(cacheFirst(request, SHELL_CACHE));
     return;
   }
 
-  // WASM-Kern, Icons, Manifest und uebrige Same-Origin-Dateien: Stale-While-Revalidate.
+  // Icons, Manifest und uebrige Same-Origin-Dateien: Stale-While-Revalidate.
   event.respondWith(staleWhileRevalidate(request, SHELL_CACHE));
 });
 
 async function networkFirstNavigation(request, indexUrl, rootUrl) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: "no-cache" });
     if (response && response.ok) {
       cache.put(request, response.clone()).catch(() => {});
       cache.put(indexUrl, response.clone()).catch(() => {});
@@ -113,6 +137,23 @@ async function networkFirstNavigation(request, indexUrl, rootUrl) {
       (await cache.match(request)) ||
       (await cache.match(indexUrl)) ||
       (await cache.match(rootUrl)) ||
+      new Response("Offline", { status: 503, statusText: "Offline" })
+    );
+  }
+}
+
+async function networkFirstAsset(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  try {
+    const response = await fetch(request, { cache: "no-cache" });
+    if (response && response.ok) {
+      cache.put(request, response.clone()).catch(() => {});
+    }
+    return response;
+  } catch {
+    return (
+      (await cache.match(request)) ||
+      (await cache.match(request, { ignoreSearch: true })) ||
       new Response("Offline", { status: 503, statusText: "Offline" })
     );
   }

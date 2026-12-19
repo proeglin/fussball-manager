@@ -44,23 +44,46 @@
     overview.current_matchday;
     overview.season_year;
     if (!id) return;
+    error = "";
     if (isCup) {
       api
         .competition(id)
         .then((c) => {
           if (leagueId === id) comp = c;
         })
-        .catch((e) => (error = String(e)));
+        .catch((e) => {
+          if (leagueId === id) error = String(e);
+        });
     } else {
-      Promise.all([api.table(id), api.scorers(id, 10), api.playedRounds(id)])
-        .then(([t, s, r]) => {
+      Promise.allSettled([api.table(id), api.scorers(id, 10), api.playedRounds(id)]).then(
+        ([tableRes, scorersRes, roundsRes]) => {
           if (leagueId !== id) return;
-          table = t;
-          scorers = s;
-          playedRounds = r;
-          selectedRoundIdx = Math.max(0, r.length - 1);
-        })
-        .catch((e) => (error = String(e)));
+          const errors: string[] = [];
+
+          if (tableRes.status === "fulfilled") {
+            table = tableRes.value;
+          } else {
+            errors.push(String(tableRes.reason));
+          }
+
+          if (scorersRes.status === "fulfilled") {
+            scorers = scorersRes.value;
+          } else {
+            errors.push(String(scorersRes.reason));
+          }
+
+          if (roundsRes.status === "fulfilled") {
+            playedRounds = roundsRes.value;
+            selectedRoundIdx = Math.max(0, roundsRes.value.length - 1);
+          } else {
+            playedRounds = [];
+            selectedRoundIdx = 0;
+            errors.push(String(roundsRes.reason));
+          }
+
+          error = errors.join(" · ");
+        },
+      );
     }
   });
 

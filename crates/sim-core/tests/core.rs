@@ -646,4 +646,19 @@ fn played_rounds_returns_chronological_history_and_matches_last_results() {
     // Abwärtskompatibilität: letzte Runde stimmt mit `last_results` überein.
     let last = dispatch(&mut s, "last_results", json!({ "id": "bundesliga" })).unwrap();
     assert_eq!(arr.last().unwrap()["matches"], last);
+
+    // Auch der exakte WASM-Einstiegspunkt (`dispatch_json_with_db_and_achievements`) kennt `played_rounds`.
+    let mut db = sim_core::editor::CustomDatabase::default();
+    let mut profile = sim_core::achievements::AchievementProfile::default();
+    let wasm_json = sim_core::api::dispatch_json_with_db_and_achievements(
+        &mut s,
+        &mut db,
+        &mut profile,
+        "played_rounds",
+        r#"{"id":"bundesliga"}"#,
+        "2026-09-15T12:00:00Z",
+    )
+    .unwrap();
+    let parsed: serde_json::Value = serde_json::from_str(&wasm_json).unwrap();
+    assert_eq!(parsed.as_array().unwrap().len(), 3);
 }
