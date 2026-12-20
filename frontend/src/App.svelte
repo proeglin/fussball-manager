@@ -12,6 +12,8 @@
   } from "./lib/api";
   import AchievementsModal from "./lib/AchievementsModal.svelte";
   import AchievementToast from "./lib/AchievementToast.svelte";
+  import DlcModal from "./lib/DlcModal.svelte";
+  import { initDlc, playerFacesInstalled } from "./lib/dlc";
   import EditorModal from "./lib/EditorModal.svelte";
   import SaveModal from "./lib/SaveModal.svelte";
   import SeasonEndModal from "./lib/SeasonEndModal.svelte";
@@ -33,6 +35,7 @@
   let setup = $state(true);
   let hasActiveSeason = $state(false);
   let editorModalOpen = $state(false);
+  let dlcModalOpen = $state(false);
   let saveModalOpen = $state(false);
   let seasonEndModalOpen = $state(false);
   let achievementsModalOpen = $state(false);
@@ -122,6 +125,9 @@
   }
 
   async function init() {
+    initDlc().catch(() => {
+      // DLC-Status-Check darf den App-Start niemals blockieren
+    });
     try {
       await customDbStorage.loadIntoCore();
     } catch {
@@ -279,6 +285,21 @@
                 </svg>
                 <span>Editor</span>
               </button>
+              <button
+                type="button"
+                class="nv-btn-outline px-3.5 text-sm"
+                data-testid="header-dlc-btn"
+                onclick={() => (dlcModalOpen = true)}>
+                <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="14" height="12" stroke-linejoin="miter" />
+                  <circle cx="7.5" cy="8.5" r="1.3" />
+                  <path d="M3.5 14l4-4 3 3 2.5-2.5 3.5 3.5" stroke-linejoin="miter" />
+                </svg>
+                <span>Grafik-DLC</span>
+                {#if $playerFacesInstalled}
+                  <span class="inline-block size-2 rounded-full bg-nv-primary" aria-label="Aktiv"></span>
+                {/if}
+              </button>
             {/if}
             <button
               type="button"
@@ -409,6 +430,10 @@
       }
     }}
   />
+{/if}
+
+{#if dlcModalOpen}
+  <DlcModal onclose={() => (dlcModalOpen = false)} />
 {/if}
 
 {#if achievementsModalOpen && achievementsOverview}

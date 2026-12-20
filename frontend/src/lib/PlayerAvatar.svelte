@@ -1,10 +1,18 @@
 <script lang="ts">
+  import {
+    dlcRevision,
+    getPlayerFaceUrl,
+    getPlayerFaceUrlSync,
+    playerFacesInstalled,
+    resolvePlayerFmUid,
+  } from "./dlc";
   import playerCartoons from "./playerCartoons.json";
   import tournamentPlayerImages from "./tournamentPlayerImages.json";
 
   let {
     apiId = null,
     imageKey = null,
+    born = null,
     name,
     size = 26,
     variant = "badge",
@@ -14,6 +22,7 @@
   }: {
     apiId?: string | null;
     imageKey?: string | null;
+    born?: string | null;
     name: string;
     size?: number;
     variant?: "badge" | "card";
@@ -30,20 +39,51 @@
     return raw.replace(/\/(tiny|small|medium|preview)$/i, "");
   }
 
-  const rawUrl = $derived(
+  // 1. Optionales FM27-HD-Spielerbilder-DLC (hat Vorrang, sobald installiert)
+  const fmUid = $derived(imageKey ? null : resolvePlayerFmUid(apiId, name, born));
+  const syncDlcUrl = $derived(getPlayerFaceUrlSync(fmUid, $playerFacesInstalled, $dlcRevision));
+  let asyncDlcUrl = $state<string | null>(null);
+
+  $effect(() => {
+    const installed = $playerFacesInstalled;
+    const uid = fmUid;
+    const _rev = $dlcRevision;
+    if (!installed || !uid || syncDlcUrl) {
+      asyncDlcUrl = null;
+      return;
+    }
+    let cancelled = false;
+    getPlayerFaceUrl(uid).then((u) => {
+      if (!cancelled) asyncDlcUrl = u;
+    });
+    return () => {
+      cancelled = true;
+    };
+  });
+
+  const dlcUrl = $derived(syncDlcUrl || asyncDlcUrl || "");
+
+  // 2. Bisheriger Standard-Fallback (TheSportsDB-Cartoon / historisches Turnier-Porträt)
+  const rawFallbackUrl = $derived(
     (imageKey ? (tournamentImages[imageKey] ?? "") : "") || (apiId ? (cartoons[apiId] ?? "") : ""),
   );
-  const url = $derived(
-    rawUrl
-      ? variant === "card" && rawUrl.includes("thesportsdb.com")
-        ? toHighResCartoonUrl(rawUrl)
-        : rawUrl
+  const fallbackUrl = $derived(
+    rawFallbackUrl
+      ? variant === "card" && rawFallbackUrl.includes("thesportsdb.com")
+        ? toHighResCartoonUrl(rawFallbackUrl)
+        : rawFallbackUrl
       : "",
   );
-  const isPhotoPortrait = $derived(url.includes("wikimedia.org"));
 
-  let failedUrl = $state<string | null>(null);
-  const showImage = $derived(Boolean(url) && failedUrl !== url);
+  let failedDlcUrl = $state<string | null>(null);
+  let failedFallbackUrl = $state<string | null>(null);
+
+  const usingDlc = $derived(Boolean(dlcUrl) && failedDlcUrl !== dlcUrl);
+  const url = $derived(usingDlc ? dlcUrl : fallbackUrl);
+  const isPhotoPortrait = $derived(!usingDlc && url.includes("wikimedia.org"));
+  const showImage = $derived(
+    usingDlc ? true : Boolean(fallbackUrl) && failedFallbackUrl !== fallbackUrl,
+  );
 
   function computeInitials(raw: string): string {
     const cleaned = raw.trim().replace(/\s+/g, " ");
@@ -64,11 +104,19 @@
     [width ? `width:${width}px` : "", height ? `height:${height}px` : ""].filter(Boolean).join(";"),
   );
 
+  function markCurrentFailed() {
+    if (usingDlc) {
+      failedDlcUrl = dlcUrl;
+    } else {
+      failedFallbackUrl = fallbackUrl;
+    }
+  }
+
   function handleLoad(e: Event) {
     const img = e.currentTarget as HTMLImageElement;
-    // Service-Worker-Offline-Fallback liefert ein 1x1-SVG -> sauber auf Initialen-Badge umschalten.
+    // Service-Worker-Offline-Fallback liefert ein 1x1-SVG -> sauber auf Fallback / Initialen umschalten.
     if (img.naturalWidth <= 1 || img.naturalHeight <= 1) {
-      failedUrl = url;
+      markCurrentFailed();
     }
   }
 </script>
@@ -78,7 +126,8 @@
     class="relative flex shrink-0 items-end justify-center overflow-hidden rounded-[2px] border border-white/10 bg-[#111111] px-2 pt-2.5 pb-0 select-none {className}"
     style={cardStyle || undefined}
     title={name}
-    data-avatar-variant="card">
+    data-avatar-variant="card"
+    data-avatar-source={usingDlc ? "fm27-dlc" : showImage ? "fallback" : "initials"}>
     {#if showImage}
       <img
         src={url}
@@ -87,7 +136,7 @@
         decoding="async"
         class="h-full w-full {isPhotoPortrait ? 'object-cover object-top' : 'object-contain object-bottom'}"
         onload={handleLoad}
-        onerror={() => (failedUrl = url)} />
+        onerror={markCurrentFailed} />
     {:else}
       <div class="flex h-full w-full flex-col items-center justify-center gap-2 pb-2.5 text-center">
         <span
@@ -103,7 +152,8 @@
     class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[2px] border border-white/10 bg-[#111111] align-middle select-none {className}"
     style="width:{width ?? size}px;height:{height ?? size}px"
     title={name}
-    aria-hidden="true">
+    aria-hidden="true"
+    data-avatar-source={usingDlc ? "fm27-dlc" : showImage ? "fallback" : "initials"}>
     {#if showImage}
       <img
         src={url}
@@ -114,7 +164,7 @@
         decoding="async"
         class="size-full {isPhotoPortrait ? 'object-cover object-top' : 'object-contain object-bottom'}"
         onload={handleLoad}
-        onerror={() => (failedUrl = url)} />
+        onerror={markCurrentFailed} />
     {:else}
       <span
         class="font-bold leading-none tracking-tight text-nv-ash"

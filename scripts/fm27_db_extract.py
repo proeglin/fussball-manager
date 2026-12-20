@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 from compression import zstd
 from dataclasses import dataclass
+import datetime
 import json
 from pathlib import Path
 import struct
@@ -90,6 +91,20 @@ class Club:
 class BasicPeopleSummary:
     total_records: int
     decompressed_bytes: int
+
+
+@dataclass(frozen=True)
+class Person:
+    uid: int
+    db_id: int
+    person_type: int  # 1=non-player, 2=player, 3=official, 4=journalist, 5=hall-of-fame
+    first_name: str
+    last_name: str
+    common_name: str
+    full_name: str
+    dob: Optional[str]  # ISO YYYY-MM-DD
+    nation_index: Optional[int]
+    nation_code: Optional[str]
 
 
 def _read_u32(buf: bytes | memoryview, pos: int) -> Tuple[int, int]:
@@ -161,13 +176,39 @@ class FM27Database:
     def __init__(self, db_dir: Path = DEFAULT_DB_DIR) -> None:
         self.db_dir = Path(db_dir)
         self.lang_db_path = self.db_dir / "lang_db.dat"
+        self.client_db_path = self.db_dir / "client_db.dat"
         self._archive: Optional[FmfArchive] = None
+        self._client_archive: Optional[FmfArchive] = None
 
     @property
     def archive(self) -> FmfArchive:
         if self._archive is None:
             self._archive = FmfArchive(self.lang_db_path)
         return self._archive
+
+    @property
+    def client_archive(self) -> FmfArchive:
+        if self._client_archive is None:
+            self._client_archive = FmfArchive(self.client_db_path)
+        return self._client_archive
+
+    def load_name_tables(self) -> Tuple[List[str], List[str], List[str]]:
+        """Load FM27 first-, last-, and common-name string tables from ``client_db.dat``."""
+        tables: List[List[str]] = []
+        for idx in range(3):
+            raw = self.client_archive.read_table(f"name_table_extra_{idx}.dat")
+            count, pos = _read_u32(raw, 8)
+            arr: List[str] = []
+            for _ in range(count):
+                _, pos = _read_u32(raw, pos)
+                text, pos = _read_str(raw, pos)
+                arr.append(text)
+            if pos != len(raw):
+                raise ValueError(
+                    f"Name table name_table_extra_{idx}.dat trailing bytes: {pos} != {len(raw)}"
+                )
+            tables.append(arr)
+        return tables[0], tables[1], tables[2]
 
     def load_nations(self, lang: int = LANG_ENGLISH) -> List[Nation]:
         raw = self.archive.read_table(f"{lang}_9.dat")
@@ -275,6 +316,270 @@ class FM27Database:
         dec = decompress_zstd_dat(people_path)
         total_records = struct.unpack_from("<I", dec, 0)[0]
         return BasicPeopleSummary(total_records=total_records, decompressed_bytes=len(dec))
+
+    def load_people(
+        self,
+        nations: Optional[List[Nation]] = None,
+        player_types: Optional[set[int]] = None,
+    ) -> List[Person]:
+        """Extract people (UID, names, DOB, nation) from ``people_db.dat`` + ``client_db.dat``.
+
+        ``people_db.dat`` holds all ~701,095 person records sequentially; each record begins with
+        ``(db_id: u32, person_type: u8)`` and terminates with ``(db_id: u32, uid: u32, uid: u32)``.
+        Names reference ``name_table_extra_{0,1,2}.dat`` in ``client_db.dat`` (first/last/common),
+        followed by an optional UTF-8 full name and ``(day_of_year: u16, year: u16)``.
+        """
+        if nations is None:
+            nations = self.load_nations(LANG_ENGLISH)
+        first_names, last_names, common_names = self.load_name_tables()
+        n0, n1, n2 = len(first_names), len(last_names), len(common_names)
+        nation_codes = [n.code for n in nations]
+        n_nations = len(nation_codes)
+
+        dec = decompress_zstd_dat(self.db_dir / "people_db.dat")
+        n_records = struct.unpack_from("<I", dec, 2)[0]
+        total_len = len(dec)
+
+        def _parse_name_slot(
+            rec: bytes, off: int, max_idx: int, table: List[str]
+        ) -> Optional[Tuple[str, int]]:
+            if off + 5 > len(rec):
+                return None
+            idx = struct.unpack_from("<I", rec, off)[0]
+            flag = rec[off + 4]
+            if idx != 0xFFFFFFFF and idx >= max_idx:
+                return None
+            base_name = "" if idx == 0xFFFFFFFF else table[idx]
+            if flag == 0:
+                return base_name, off + 5
+            if flag == 1:
+                if off + 9 > len(rec):
+                    return None
+                slen = struct.unpack_from("<I", rec, off + 5)[0]
+                if slen > 120 or off + 9 + slen + 15 > len(rec):
+                    return None
+                override = rec[off + 9 : off + 9 + slen].decode("utf-8", errors="replace")
+                # Inline override payload: slen(4) + utf8(slen) + repeated_idx(4) + hash(4) + u16 + ...
+                # Advance past repeated_idx + 11..13 trailing bytes by scanning for next valid slot.
+                end_str = off + 9 + slen
+                if struct.unpack_from("<I", rec, end_str)[0] != idx:
+                    return None
+                return override or base_name, end_str + 15
+            return None
+
+        people: List[Person] = []
+        pos = 6
+        parsed = 0
+        while pos + 16 <= total_len and parsed < n_records:
+            db_id = struct.unpack_from("<I", dec, pos)[0]
+            ptype = dec[pos + 4]
+            pat = struct.pack("<I", db_id)
+            search_start = pos + 5
+            found = -1
+            while True:
+                idx = dec.find(pat, search_start)
+                if idx == -1 or idx + 12 > total_len:
+                    break
+                u1, u2 = struct.unpack_from("<II", dec, idx + 4)
+                if u1 == u2 and u1 != 0 and u1 != 0xFFFFFFFF:
+                    if parsed + 1 == n_records:
+                        found = idx
+                        break
+                    elif idx + 17 <= total_len:
+                        next_db_id = struct.unpack_from("<I", dec, idx + 12)[0]
+                        next_ptype = dec[idx + 16]
+                        if next_db_id < n_records and 1 <= next_ptype <= 6:
+                            found = idx
+                            break
+                search_start = idx + 1
+            if found == -1:
+                break
+
+            uid = struct.unpack_from("<I", dec, found + 4)[0]
+            rec_end = found
+            next_pos = found + 12
+
+            if player_types is None or ptype in player_types:
+                if ptype == 5:
+                    # Hall-of-fame / retired compact record: full name only, no DOB
+                    if pos + 13 <= rec_end:
+                        slen = struct.unpack_from("<I", dec, pos + 9)[0]
+                        if slen <= 120 and pos + 13 + slen <= rec_end:
+                            full_n = dec[pos + 13 : pos + 13 + slen].decode(
+                                "utf-8", errors="replace"
+                            )
+                            people.append(
+                                Person(
+                                    uid=uid,
+                                    db_id=db_id,
+                                    person_type=ptype,
+                                    first_name="",
+                                    last_name="",
+                                    common_name="",
+                                    full_name=full_n,
+                                    dob=None,
+                                    nation_index=None,
+                                    nation_code=None,
+                                )
+                            )
+                else:
+                    rec = dec[pos:rec_end]
+                    rlen = len(rec)
+                    fn = ln = cn = full_n = ""
+                    dob: Optional[str] = None
+                    nat_idx: Optional[int] = None
+                    matched = False
+
+                    sp = 31
+                    while True:
+                        p = rec.find(b"\x03\x01", sp)
+                        if p == -1 or p + 6 > rlen:
+                            break
+                        cand_nat = struct.unpack_from("<I", rec, p + 2)[0]
+                        if cand_nat < n_nations:
+                            doy, year = struct.unpack_from("<HH", rec, p - 12)
+                            if 1 <= doy <= 366 and 1915 <= year <= 2018:
+                                # Fast path: all 3 name slots have flag == 0 and empty full_name
+                                o0 = p - 31
+                                if (
+                                    o0 >= 5
+                                    and rec[o0 + 4] == 0
+                                    and rec[o0 + 9] == 0
+                                    and rec[o0 + 14] == 0
+                                ):
+                                    fn_i, _, ln_i, _, cn_i, _, slen = struct.unpack_from(
+                                        "<IBIBIBI", rec, o0
+                                    )
+                                    if (
+                                        slen == 0
+                                        and (fn_i < n0 or fn_i == 0xFFFFFFFF)
+                                        and (ln_i < n1 or ln_i == 0xFFFFFFFF)
+                                        and (cn_i < n2 or cn_i == 0xFFFFFFFF)
+                                        and not (
+                                            fn_i == 0xFFFFFFFF
+                                            and ln_i == 0xFFFFFFFF
+                                            and cn_i == 0xFFFFFFFF
+                                        )
+                                    ):
+                                        fn = "" if fn_i == 0xFFFFFFFF else first_names[fn_i]
+                                        ln = "" if ln_i == 0xFFFFFFFF else last_names[ln_i]
+                                        cn = "" if cn_i == 0xFFFFFFFF else common_names[cn_i]
+                                        dob = (
+                                            datetime.date(year, 1, 1)
+                                            + datetime.timedelta(days=doy - 1)
+                                        ).isoformat()
+                                        nat_idx = cand_nat
+                                        matched = True
+                                        break
+                                # Non-empty full_name with flag == 0 on all 3 name slots
+                                max_slen = min(120, p - 36)
+                                for slen_try in range(1, max_slen + 1):
+                                    o = p - 31 - slen_try
+                                    if (
+                                        struct.unpack_from("<I", rec, o + 15)[0] == slen_try
+                                        and rec[o + 4] == 0
+                                        and rec[o + 9] == 0
+                                        and rec[o + 14] == 0
+                                    ):
+                                        fn_i, _, ln_i, _, cn_i = struct.unpack_from("<IBIBI", rec, o)
+                                        if (
+                                            (fn_i < n0 or fn_i == 0xFFFFFFFF)
+                                            and (ln_i < n1 or ln_i == 0xFFFFFFFF)
+                                            and (cn_i < n2 or cn_i == 0xFFFFFFFF)
+                                            and not (
+                                                fn_i == 0xFFFFFFFF
+                                                and ln_i == 0xFFFFFFFF
+                                                and cn_i == 0xFFFFFFFF
+                                            )
+                                        ):
+                                            fn = "" if fn_i == 0xFFFFFFFF else first_names[fn_i]
+                                            ln = "" if ln_i == 0xFFFFFFFF else last_names[ln_i]
+                                            cn = "" if cn_i == 0xFFFFFFFF else common_names[cn_i]
+                                            full_n = rec[o + 19 : o + 19 + slen_try].decode(
+                                                "utf-8", errors="replace"
+                                            )
+                                            dob = (
+                                                datetime.date(year, 1, 1)
+                                                + datetime.timedelta(days=doy - 1)
+                                            ).isoformat()
+                                            nat_idx = cand_nat
+                                            matched = True
+                                            break
+                                if matched:
+                                    break
+                                # Fallback for inline localized name overrides (flag == 1):
+                                # scan forward from the last 1900-01-01 sentinel before dob.
+                                s_idx = rec.rfind(b"\x01\x00\x6c\x07", 0, p - 12)
+                                if s_idx != -1:
+                                    for delta in (13, 12, 11, 14):
+                                        cur = s_idx + delta
+                                        r_fn = _parse_name_slot(rec, cur, n0, first_names)
+                                        if r_fn is None:
+                                            continue
+                                        fn_s, cur2 = r_fn
+                                        # Allow +/-2 byte variance after inline override
+                                        for pad1 in (0, 1, 2, -1):
+                                            r_ln = _parse_name_slot(rec, cur2 + pad1, n1, last_names)
+                                            if r_ln is None:
+                                                continue
+                                            ln_s, cur3 = r_ln
+                                            for pad2 in (0, 1, 2, -1):
+                                                r_cn = _parse_name_slot(
+                                                    rec, cur3 + pad2, n2, common_names
+                                                )
+                                                if r_cn is None:
+                                                    continue
+                                                cn_s, cur4 = r_cn
+                                                if cur4 + 4 <= p - 12:
+                                                    f_len = struct.unpack_from("<I", rec, cur4)[0]
+                                                    if cur4 + 4 + f_len == p - 12:
+                                                        fn, ln, cn = fn_s, ln_s, cn_s
+                                                        full_n = (
+                                                            rec[cur4 + 4 : cur4 + 4 + f_len].decode(
+                                                                "utf-8", errors="replace"
+                                                            )
+                                                            if f_len > 0
+                                                            else ""
+                                                        )
+                                                        dob = (
+                                                            datetime.date(year, 1, 1)
+                                                            + datetime.timedelta(days=doy - 1)
+                                                        ).isoformat()
+                                                        nat_idx = cand_nat
+                                                        matched = True
+                                                        break
+                                            if matched:
+                                                break
+                                        if matched:
+                                            break
+                                if matched:
+                                    break
+                        sp = p + 1
+
+                    if matched:
+                        people.append(
+                            Person(
+                                uid=uid,
+                                db_id=db_id,
+                                person_type=ptype,
+                                first_name=fn,
+                                last_name=ln,
+                                common_name=cn,
+                                full_name=full_n,
+                                dob=dob,
+                                nation_index=nat_idx,
+                                nation_code=(
+                                    nation_codes[nat_idx]
+                                    if nat_idx is not None and nat_idx < n_nations
+                                    else None
+                                ),
+                            )
+                        )
+
+            pos = next_pos
+            parsed += 1
+
+        return people
 
 
 def index_graphics_pack(directory: Path, suffix: str) -> Dict[int, Path]:

@@ -5,6 +5,7 @@ frontend/public/wasm/
 src-tauri/gen/
 src-tauri/target/
 players_fc27.csv
+dlc-builds/
 
 # UI skill binaries
 .agents/skills/*/scripts/bin/

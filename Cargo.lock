@@ -792,6 +792,7 @@ dependencies = [
 name = "fussball-saison"
 version = "0.2.5"
 dependencies = [
+ "flate2",
  "serde",
  "serde_json",
  "sim-core",

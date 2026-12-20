@@ -1,5 +1,7 @@
+mod dlc;
 mod storage;
 
+use dlc::DlcPackStatus;
 use sim_core::achievements::AchievementProfile;
 use sim_core::editor::CustomDatabase;
 use sim_core::tournaments::TournamentState;
@@ -211,9 +213,70 @@ fn delete_slot(app: AppHandle, id: String) -> Result<(), String> {
     storage::delete_slot_in_dir(&dir, &id)
 }
 
+#[tauri::command]
+fn dlc_status(app: AppHandle) -> Result<Vec<DlcPackStatus>, String> {
+    let root = dlc::dlc_root_dir(&app)?;
+    Ok(dlc::list_dlc_status(&root))
+}
+
+#[tauri::command]
+async fn dlc_import_zip(app: AppHandle, zip_path: String) -> Result<DlcPackStatus, String> {
+    let root = dlc::dlc_root_dir(&app)?;
+    let path = std::path::PathBuf::from(zip_path);
+    tauri::async_runtime::spawn_blocking(move || dlc::import_dlc_zip_into_root(&root, &path))
+        .await
+        .map_err(|e| format!("DLC-Import-Task fehlgeschlagen: {e}"))?
+}
+
+#[tauri::command]
+async fn dlc_import_local_dir(
+    app: AppHandle,
+    pack_id: String,
+    source_dir: String,
+    expected_ids: Vec<String>,
+) -> Result<DlcPackStatus, String> {
+    let root = dlc::dlc_root_dir(&app)?;
+    let src = std::path::PathBuf::from(source_dir);
+    tauri::async_runtime::spawn_blocking(move || {
+        dlc::import_dlc_local_dir_into_root(&root, &pack_id, &src, &expected_ids)
+    })
+    .await
+    .map_err(|e| format!("DLC-Ordner-Import-Task fehlgeschlagen: {e}"))?
+}
+
+#[tauri::command]
+fn dlc_remove(app: AppHandle, pack_id: String) -> Result<Vec<DlcPackStatus>, String> {
+    let root = dlc::dlc_root_dir(&app)?;
+    dlc::remove_dlc_pack(&root, &pack_id)
+}
+
+#[tauri::command]
+async fn dlc_pick_zip_file() -> Result<Option<String>, String> {
+    tauri::async_runtime::spawn_blocking(dlc::pick_zip_file_native)
+        .await
+        .map_err(|e| format!("Dateidialog-Task fehlgeschlagen: {e}"))?
+}
+
+#[tauri::command]
+async fn dlc_pick_folder() -> Result<Option<String>, String> {
+    tauri::async_runtime::spawn_blocking(dlc::pick_folder_native)
+        .await
+        .map_err(|e| format!("Ordnerdialog-Task fehlgeschlagen: {e}"))?
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .register_uri_scheme_protocol("dlc", |ctx, request| {
+            match dlc::dlc_root_dir(ctx.app_handle()) {
+                Ok(root) => dlc::handle_dlc_protocol_request(&root, request.uri().path()),
+                Err(msg) => tauri::http::Response::builder()
+                    .status(500)
+                    .header("Content-Type", "text/plain; charset=utf-8")
+                    .body(msg.into_bytes())
+                    .unwrap(),
+            }
+        })
         .setup(|app| {
             let db = storage::custom_db_path(app.handle())
                 .and_then(|p| storage::read_custom_db(&p))
@@ -243,7 +306,13 @@ pub fn run() {
             delete_slot,
             save_tournament_autosave,
             load_tournament_autosave,
-            clear_tournament_autosave
+            clear_tournament_autosave,
+            dlc_status,
+            dlc_import_zip,
+            dlc_import_local_dir,
+            dlc_remove,
+            dlc_pick_zip_file,
+            dlc_pick_folder
         ])
         .run(tauri::generate_context!())
         .expect("Tauri-App konnte nicht gestartet werden");
