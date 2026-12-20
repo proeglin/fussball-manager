@@ -1,4 +1,4 @@
-# Fussball Saison (v0.2.5)
+# Fussball Saison (v0.3.0)
 
 Interaktive Fußball-Saison-Simulation (kein klassischer Manager) für **Windows-Desktop (Tauri 2)** und **Browser / offlinefähige iPad-PWA (WebAssembly)**.
 
@@ -18,7 +18,7 @@ Interaktive Fußball-Saison-Simulation (kein klassischer Manager) für **Windows
 * **Optionales DLC-Grafikpaket-System – FM27 HD-Spielerbilder (M3) & FM27 HD-Trikots (M4):** Über den Header-Button **`Grafik-DLC`** im Hauptmenü lassen sich beide optionalen Pakete unabhängig voneinander verlustfrei (`ZIP_STORED`, 1:1 Original-PNGs) importieren – ohne das Git-Repository aufzublähen (`dlc-builds/` liegt in `.gitignore`, nur kompakte JSON-Mappings `playerFmIds.json` und `clubKits.json` liegen im Repo):
   * **`FM27 HD-Spielerbilder` (`player-faces`):** **7.999 / 8.418 Spieler (95,02 %)**, 7.932 einzigartige Original-PNGs (**232,82 MiB** PNG / **233,71 MiB** ZIP; Bau via `python scripts/build_fm27_player_dlc.py`). Ohne DLC greift nahtlos der bisherige Fallback (TheSportsDB-Cartoons & Initialen).
   * **`FM27 HD-Trikots` (`club-kits`):** **108 / 288 Klubs (37,50 %; 108 Heim- & 108 Auswärtstrikots)**, 216 Original-PNGs (**116,18 MiB** PNG / **116,20 MiB** ZIP; Bau via `python scripts/build_fm27_kits_dlc.py`), dezent im **Kader-Modal** (Heim & Auswärts im Vereins-Header) sowie im **Spielbericht-Header** (Heim- vs. Auswärtstrikot). Ohne installiertes Paket werden Trikot-Slots vollständig sauber ausgeblendet (0 Fehler, 0 kaputte Bilder).
-  * **Transport & Hosting:** Auf **Tauri-Desktop** entpackt `dlc_import_zip` (oder `dlc_import_local_dir` direkt aus `K:\Football_Data\Player` bzw. `K:\Football_Data\Kits`) nach `<app_data_dir>/dlc/<pack_id>/` und liefert über `dlc://` (`http://dlc.localhost/...` unter Windows WebView2) mit striktem Path-Traversal-Schutz aus; im **Browser / auf dem iPad (PWA)** importiert die App dieselben `.zip`-Dateien in die eigene IndexedDB `fussball_saison_dlc`. **Hosting-Empfehlung:** Beide `.zip`-Pakete (`fussball-saison-player-faces-dlc.zip` und `fussball-saison-club-kits-dlc.zip`) als optionale Assets an ein **GitHub Release** anhängen, sodass das Repo schlank bleibt.
+  * **Transport, Persistenz & Download (GitHub Release `v0.3.0`):** Auf **Tauri-Desktop** entpackt `dlc_import_zip` (oder `dlc_import_local_dir` direkt aus `K:\Football_Data\Player` bzw. `K:\Football_Data\Kits`) nach `<app_data_dir>/dlc/<pack_id>/` und liefert über `dlc://` (`http://dlc.localhost/...` unter Windows WebView2) mit striktem Path-Traversal-Schutz aus; im **Browser / auf dem iPad (PWA)** importiert die App dieselben `.zip`-Dateien in die eigene IndexedDB `fussball_saison_dlc`. Da DLCs strikt getrennt vom Programmordner gespeichert werden (`<app_data_dir>/dlc/` bzw. IndexedDB `fussball_saison_dlc`), **bleiben sie bei App- und PWA-Updates vollständig erhalten** und müssen nicht neu importiert werden. Beide optionalen DLC-ZIPs (`fussball-saison-player-faces-dlc.zip` und `fussball-saison-club-kits-dlc.zip`) stehen direkt als Assets auf dem **GitHub Release `v0.3.0`** zum Download bereit.
 
 ### Grafik- & DLC-Größenübersicht (alle 6 Kategorien)
 
@@ -78,7 +78,7 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 node frontend/node_modules/@tauri-apps/cli/tauri.js build   # Release-Binary + NSIS- & MSI-Installer
 ```
 
-**Windows-Release-Installer:** `node frontend/node_modules/@tauri-apps/cli/tauri.js build` erzeugt neben der optimierten Einzel-Binary (`target/release/fussball-saison.exe`) einen deutschsprachigen **NSIS-Installer** (`target/release/bundle/nsis/Fussball Saison_0.2.5_x64-setup.exe`, `installMode: "currentUser"` – Installation **ohne Admin-Rechte**) sowie ein **MSI-Paket** (`target/release/bundle/msi/Fussball Saison_0.2.5_x64_en-US.msi`).
+**Windows-Release-Installer:** `node frontend/node_modules/@tauri-apps/cli/tauri.js build` erzeugt neben der optimierten Einzel-Binary (`target/release/fussball-saison.exe`) einen deutschsprachigen **NSIS-Installer** (`target/release/bundle/nsis/Fussball Saison_0.3.0_x64-setup.exe`, `installMode: "currentUser"` – Installation **ohne Admin-Rechte**) sowie ein **MSI-Paket** (`target/release/bundle/msi/Fussball Saison_0.3.0_x64_en-US.msi`).
 
 ```powershell
 

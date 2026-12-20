@@ -1,4 +1,4 @@
-# Entwickler-Dokumentation – Fussball Saison (v0.2.5)
+# Entwickler-Dokumentation – Fussball Saison (v0.3.0)
 
 Diese Datei richtet sich gleichermaßen an Menschen und KI-Agenten. Die [README](README.md) ist die kurze
 Einstiegs-/Nutzersicht; hier steht alles, was man zum Weiterentwickeln braucht. Alle Befehle wurden am
@@ -80,7 +80,7 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   * **`club-kits` (M4):** `scripts/build_fm27_kits_dlc.py` matcht alle 288 verifizierten Klubs aus `scripts/fm27_id_map.json` gegen `K:\Football_Data\Kits\` (`<FM_CLUB_ID>_home.png` & `<FM_CLUB_ID>_away.png`; **108 / 288 Klubs = 37,50 %**, 108 Heim + 108 Auswärts = 216 Original-PNGs, optional 87 Dritt-Trikots in Quelle vorhanden) und erzeugt `frontend/src/lib/clubKits.json` (~24 KiB) sowie das gitignorierte `ZIP_STORED`-Archiv `dlc-builds/fussball-saison-club-kits-dlc.zip` (**116,18 MiB** PNG / **116,20 MiB** ZIP).
   * **Tauri-Backend (`src-tauri/src/dlc.rs`):** Speichert beide Pakete atomar unter `<app_data_dir>/dlc/<pack_id>/` (`FUSSBALL_SAISON_DLC_DIR` für isolierte Tests), registriert `dlc://` (`http://dlc.localhost/<pack_id>/<rel_path>` unter Windows WebView2) mit striktem Path-Traversal-Schutz (`[a-z0-9_-]` + `.png`) und bietet `dlc_status`, `dlc_import_zip` (Pure-Rust ZIP-Reader für `ZIP_STORED` & `DEFLATE`), `dlc_import_local_dir` (für `player-faces` aus `Player/` und `club-kits` aus `Kits/`), `dlc_remove`, `dlc_pick_zip_file` und `dlc_pick_folder`.
   * **Browser / iPad-PWA (`frontend/src/lib/dlcStorage.ts` & `frontend/src/lib/dlc.ts`):** Dedizierte IndexedDB `fussball_saison_dlc` (`packs` + `assets`), eigener Zero-Dependency-ZIP-Parser (`ZIP_STORED` + `DecompressionStream('deflate-raw')`), Batch-Import mit Fortschrittsbalken und In-Memory-ObjectURL-Cache.
-  * **UI & Hosting (`DlcModal.svelte`, `App.svelte`, `PlayerAvatar.svelte`, `ClubKit.svelte`):** Header-Button **`Grafik-DLC`** im Hauptmenü mit vollwertigen Karten für `player-faces` & `club-kits`. `PlayerAvatar.svelte` fällt ohne DLC nahtlos auf Cartoons/Initialen zurück; `ClubKit.svelte` zeigt Heim-/Auswärtstrikots im `SquadModal`-Header sowie im `MatchReportModal`-Scoreboard und blendet ohne installiertes Paket oder fehlendes Trikot rückstandsfrei aus (0 Fehler, 0 404s). **Größenbilanz:** Basis-App-Logos im Repo (`clubs` 25,94 MiB + `competitions` 1,43 MiB + `nations` 7,68 MiB + `trophies` 1,83 MiB = **36,88 MiB** / 412 PNGs) vs. optionale DLCs (**349,00 MiB** PNG / **349,91 MiB** ZIP über 8.148 PNGs), empfohlen als optionale **GitHub-Release-Assets**.
+  * **UI, Update-Persistenz & Release-Assets (`DlcModal.svelte`, `App.svelte`, `PlayerAvatar.svelte`, `ClubKit.svelte`):** Header-Button **`Grafik-DLC`** im Hauptmenü mit vollwertigen Karten für `player-faces` & `club-kits`. `PlayerAvatar.svelte` fällt ohne DLC nahtlos auf Cartoons/Initialen zurück; `ClubKit.svelte` zeigt Heim-/Auswärtstrikots im `SquadModal`-Header sowie im `MatchReportModal`-Scoreboard und blendet ohne installiertes Paket oder fehlendes Trikot rückstandsfrei aus (0 Fehler, 0 404s). Da DLCs getrennt vom Programmordner unter `<app_data_dir>/dlc/` (Tauri) bzw. in der dedizierten IndexedDB `fussball_saison_dlc` (Browser/iPad-PWA) abgelegt werden, bleiben installierte Pakete bei App-Updates erhalten. **Größenbilanz:** Basis-App-Logos im Repo (`clubs` 25,94 MiB + `competitions` 1,43 MiB + `nations` 7,68 MiB + `trophies` 1,83 MiB = **36,88 MiB** / 412 PNGs) vs. optionale DLCs (**349,00 MiB** PNG / **349,91 MiB** ZIP über 8.148 PNGs), direkt als optionale Assets im **GitHub Release `v0.3.0`** veröffentlicht.
 * **Startbildschirm** mit Checkboxen für alle 20 Wettbewerbe; nur gewählte werden simuliert.
 * **Achievements & Sammelkarten (39 versteckte Slots, spielstandübergreifend):** Zentrales System in
   `crates/sim-core/src/achievements.rs` + `crates/sim-core/data/achievements/catalog.json` (exakt 39 nummerierte
@@ -274,8 +274,8 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 
 # 4c. Release-Build mit Windows-Installern (NSIS + MSI)
 #     -> target\release\fussball-saison.exe
-#     -> target\release\bundle\nsis\Fussball Saison_0.2.3_x64-setup.exe (Deutsch, currentUser – ohne Admin-Rechte)
-#     -> target\release\bundle\msi\Fussball Saison_0.2.3_x64_en-US.msi
+#     -> target\release\bundle\nsis\Fussball Saison_0.3.0_x64-setup.exe (Deutsch, currentUser – ohne Admin-Rechte)
+#     -> target\release\bundle\msi\Fussball Saison_0.3.0_x64_en-US.msi
 node frontend/node_modules/@tauri-apps/cli/tauri.js build
 
 # 4d. Browser/PWA ohne Tauri (WASM-Release-Build + Vite-Bundle)
