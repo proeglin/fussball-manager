@@ -48,6 +48,12 @@ LEAGUE_COUNTRIES: Dict[str, str] = {
     "Norwegen": "NOR",
     "Portugal": "POR",
     "Türkei": "TUR",
+    "Belgien": "BEL",
+    "Tschechien": "CZE",
+    "Griechenland": "GRE",
+    "Österreich": "AUT",
+    "Schottland": "SCO",
+    "Polen": "POL",
 }
 
 # Verified FM27 competition IDs for international historical tournaments.

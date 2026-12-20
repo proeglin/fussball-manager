@@ -835,29 +835,9 @@
  ],
  "external_clubs": [
   {
-   "name": "Club Brugge",
-   "short": "CLU",
-   "strength": 70
-  },
-  {
    "name": "Shakhtar Donetsk",
    "short": "SHK",
    "strength": 69
-  },
-  {
-   "name": "AEK Athen",
-   "short": "AEK",
-   "strength": 67
-  },
-  {
-   "name": "LASK",
-   "short": "LAS",
-   "strength": 64
-  },
-  {
-   "name": "Slavia Prague",
-   "short": "SLA",
-   "strength": 64
   },
   {
    "name": "Slovan Bratislava",

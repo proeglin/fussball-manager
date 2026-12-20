@@ -1,0 +1,1047 @@
+{
+ "league_id": "super-league-1",
+ "season": "2026/27",
+ "source": "Berger-Doppelrunde (Super League 1 2026/27)",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "Kalamata",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "AEK Athen",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "PAOK",
+     "away": "AE Kifisia",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Volos",
+     "away": "Panathinaikos",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "Panetolikos",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "Asteras Tripolis",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Atromitos",
+     "away": "OFI",
+     "date": "2026-08-22"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "Olympiacos",
+     "date": "2026-09-02"
+    },
+    {
+     "home": "Kalamata",
+     "away": "AE Kifisia",
+     "date": "2026-09-02"
+    },
+    {
+     "home": "Volos",
+     "away": "AEK Athen",
+     "date": "2026-09-02"
+    },
+    {
+     "home": "PAOK",
+     "away": "Panetolikos",
+     "date": "2026-09-02"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "Panathinaikos",
+     "date": "2026-09-02"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "OFI",
+     "date": "2026-09-02"
+    },
+    {
+     "home": "Atromitos",
+     "away": "Asteras Tripolis",
+     "date": "2026-09-02"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "AE Kifisia",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Volos",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Kalamata",
+     "away": "Panetolikos",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "AEK Athen",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "PAOK",
+     "away": "OFI",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Atromitos",
+     "away": "Panathinaikos",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "Asteras Tripolis",
+     "date": "2026-09-12"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Volos",
+     "away": "Olympiacos",
+     "date": "2026-09-23"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "Panetolikos",
+     "date": "2026-09-23"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-09-23"
+    },
+    {
+     "home": "Kalamata",
+     "away": "OFI",
+     "date": "2026-09-23"
+    },
+    {
+     "home": "Atromitos",
+     "away": "AEK Athen",
+     "date": "2026-09-23"
+    },
+    {
+     "home": "PAOK",
+     "away": "Asteras Tripolis",
+     "date": "2026-09-23"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "Panathinaikos",
+     "date": "2026-09-23"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "Panetolikos",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "Volos",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "OFI",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Atromitos",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Kalamata",
+     "away": "Asteras Tripolis",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "AEK Athen",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "PAOK",
+     "away": "Panathinaikos",
+     "date": "2026-10-04"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Levadiakos",
+     "away": "Olympiacos",
+     "date": "2026-10-14"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "OFI",
+     "date": "2026-10-14"
+    },
+    {
+     "home": "Atromitos",
+     "away": "Volos",
+     "date": "2026-10-14"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "Asteras Tripolis",
+     "date": "2026-10-14"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-10-14"
+    },
+    {
+     "home": "Kalamata",
+     "away": "Panathinaikos",
+     "date": "2026-10-14"
+    },
+    {
+     "home": "PAOK",
+     "away": "AEK Athen",
+     "date": "2026-10-14"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "OFI",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Atromitos",
+     "away": "Levadiakos",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "Asteras Tripolis",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "Volos",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "Panathinaikos",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "PAOK",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Kalamata",
+     "away": "AEK Athen",
+     "date": "2026-10-25"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Atromitos",
+     "away": "Olympiacos",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "OFI",
+     "away": "Asteras Tripolis",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "Levadiakos",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "Panathinaikos",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "PAOK",
+     "away": "Volos",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "AEK Athen",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Kalamata",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "Asteras Tripolis",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "Atromitos",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "OFI",
+     "away": "Panathinaikos",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "PAOK",
+     "away": "Levadiakos",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "AEK Athen",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Kalamata",
+     "away": "Volos",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-11-15"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "Aris Thessaloniki",
+     "away": "Olympiacos",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "Panathinaikos",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "PAOK",
+     "away": "Atromitos",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "OFI",
+     "away": "AEK Athen",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Kalamata",
+     "away": "Levadiakos",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "Volos",
+     "date": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "Panathinaikos",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "PAOK",
+     "away": "Aris Thessaloniki",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "AEK Athen",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Kalamata",
+     "away": "Atromitos",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "OFI",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "Levadiakos",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "Volos",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "PAOK",
+     "away": "Olympiacos",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "AEK Athen",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Kalamata",
+     "away": "Aris Thessaloniki",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "Atromitos",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "OFI",
+     "away": "Volos",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "Levadiakos",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "AEK Athen",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Kalamata",
+     "away": "PAOK",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "Iraklis Thessaloniki",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "Aris Thessaloniki",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "Volos",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "Atromitos",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "OFI",
+     "away": "Levadiakos",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Kalamata",
+     "away": "Olympiacos",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "Iraklis Thessaloniki",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "PAOK",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "Volos",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "Aris Thessaloniki",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "Levadiakos",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "OFI",
+     "away": "Atromitos",
+     "date": "2027-01-09"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "Iraklis Thessaloniki",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "AE Kifisia",
+     "away": "Kalamata",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "Volos",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "PAOK",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "Levadiakos",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "OFI",
+     "away": "Aris Thessaloniki",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "Atromitos",
+     "date": "2027-01-17"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "AE Kifisia",
+     "away": "Olympiacos",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "Volos",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "Kalamata",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "Levadiakos",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "OFI",
+     "away": "PAOK",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "Atromitos",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "Aris Thessaloniki",
+     "date": "2027-01-30"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "Volos",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Panetolikos",
+     "away": "AE Kifisia",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "Levadiakos",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "OFI",
+     "away": "Kalamata",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "Atromitos",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "PAOK",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "Aris Thessaloniki",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Panetolikos",
+     "away": "Olympiacos",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Volos",
+     "away": "Levadiakos",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "OFI",
+     "away": "AE Kifisia",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "Atromitos",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "Kalamata",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "Aris Thessaloniki",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "PAOK",
+     "date": "2027-02-20"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "Levadiakos",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "OFI",
+     "away": "Panetolikos",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Volos",
+     "away": "Atromitos",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "AE Kifisia",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "Aris Thessaloniki",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "Kalamata",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "PAOK",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "OFI",
+     "away": "Olympiacos",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "Atromitos",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "Panetolikos",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Volos",
+     "away": "Aris Thessaloniki",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "AE Kifisia",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "PAOK",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "Kalamata",
+     "date": "2027-03-13"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "Atromitos",
+     "date": "2027-03-24"
+    },
+    {
+     "home": "Asteras Tripolis",
+     "away": "OFI",
+     "date": "2027-03-24"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "Aris Thessaloniki",
+     "date": "2027-03-24"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "Panetolikos",
+     "date": "2027-03-24"
+    },
+    {
+     "home": "Volos",
+     "away": "PAOK",
+     "date": "2027-03-24"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "AE Kifisia",
+     "date": "2027-03-24"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "Kalamata",
+     "date": "2027-03-24"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "Asteras Tripolis",
+     "away": "Olympiacos",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Atromitos",
+     "away": "Aris Thessaloniki",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "OFI",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "PAOK",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "Panetolikos",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Volos",
+     "away": "Kalamata",
+     "date": "2027-04-03"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "AE Kifisia",
+     "date": "2027-04-03"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "Aris Thessaloniki",
+     "date": "2027-04-14"
+    },
+    {
+     "home": "Panathinaikos",
+     "away": "Asteras Tripolis",
+     "date": "2027-04-14"
+    },
+    {
+     "home": "Atromitos",
+     "away": "PAOK",
+     "date": "2027-04-14"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "OFI",
+     "date": "2027-04-14"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "Kalamata",
+     "date": "2027-04-14"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "Panetolikos",
+     "date": "2027-04-14"
+    },
+    {
+     "home": "Volos",
+     "away": "AE Kifisia",
+     "date": "2027-04-14"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "Panathinaikos",
+     "away": "Olympiacos",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "PAOK",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "Asteras Tripolis",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Atromitos",
+     "away": "Kalamata",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "OFI",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "AE Kifisia",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Volos",
+     "away": "Panetolikos",
+     "date": "2027-04-25"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "Olympiacos",
+     "away": "PAOK",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "AEK Athen",
+     "away": "Panathinaikos",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "Kalamata",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "Asteras Tripolis",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "Atromitos",
+     "away": "AE Kifisia",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "Volos",
+     "away": "OFI",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "Panetolikos",
+     "date": "2027-05-05"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "AEK Athen",
+     "away": "Olympiacos",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "PAOK",
+     "away": "Kalamata",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Iraklis Thessaloniki",
+     "away": "Panathinaikos",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Aris Thessaloniki",
+     "away": "AE Kifisia",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Volos",
+     "away": "Asteras Tripolis",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Atromitos",
+     "away": "Panetolikos",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Levadiakos",
+     "away": "OFI",
+     "date": "2027-05-16"
+    }
+   ]
+  }
+ ]
+}

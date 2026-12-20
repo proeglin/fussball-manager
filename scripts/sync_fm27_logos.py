@@ -48,6 +48,12 @@ COMPETITION_FM27_IDS: Dict[str, int] = {
     "eliteserien": 1300397,    # Norwegian Premier Division
     "primeira-liga": 60,       # Portuguese Premier League
     "super-lig": 130286,       # Turkish Super League
+    "pro-league": 1,           # Jupiler Pro League
+    "chance-liga": 131287,     # Czech First Division (Chance Liga)
+    "super-league-1": 129650,  # Greek Super League 1
+    "austrian-bundesliga": 136543,  # Austrian Premier Division (Admiral Bundesliga)
+    "scottish-premiership": 45,     # William Hill Premiership
+    "ekstraklasa": 129558,     # PKO Bank Polski Ekstraklasa
     "dfb-pokal": 1301410,      # DFB-Pokal
     "fa-cup": 1301426,         # English FA Cup
     "copa-del-rey": 1301422,   # Spanish Cup
@@ -71,6 +77,12 @@ LEAGUE_NATIONS: Dict[str, Optional[set[str]]] = {
     "eliteserien": {"NOR"},
     "primeira-liga": {"POR"},
     "super-lig": {"TUR"},
+    "pro-league": {"BEL"},
+    "chance-liga": {"CZE"},
+    "super-league-1": {"GRE"},
+    "austrian-bundesliga": {"AUT"},
+    "scottish-premiership": {"SCO"},
+    "ekstraklasa": {"POL"},
     "extern": None,
 }
 
@@ -156,6 +168,34 @@ EXPLICIT_CLUB_IDS: Dict[str, int] = {
     "Dinamo Zagreb": 432,                  # GNK Dinamo Zagreb
     "Red Bull Salzburg": 158,              # Fussballclub RB Salzburg
     "Sabah Baku": 59130752,                # Sabah Futbol Klubu (AZE)
+    # Belgium (Pro League)
+    "Royal Antwerp FC": 262,               # R Antwerp FC
+    "Sp. Charleroi": 263,                  # Royal Charleroi Sporting Club
+    "Standard Liège": 250,                 # R Standard de Liège
+    "Waasland-Beveren": 539089,            # SK Beveren
+    # Czechia (Chance Liga)
+    "1. FC Slovácko": 131289,              # Slovácko
+    "FC Baník Ostrava": 1300301,           # Baník Ostrava
+    "FC Hradec Králové": 472,              # Hradec Kralové
+    "FC Zbrojovka Brno": 465,              # Zbrojovka Brno
+    "FC Zlín": 467,                        # Zlín
+    "FK Mladá Boleslav": 136156,           # Mladá Boleslav
+    "FK Pardubice": 5647950,               # Pardubice
+    "SK Artis Brno": 5652987,              # Artis Brno
+    "SK Sigma Olomouc": 473,               # Sigma Olomouc
+    # Greece (Super League 1)
+    "AE Kifisia": 36077318,                # AE Kifisias
+    "Aris Thessaloniki": 969,              # AS Aris Thessalonikis
+    "Iraklis Thessaloniki": 976,           # GS Iraklis Thessalonikis
+    # Austria (Admiral Bundesliga)
+    "FK Austria Wien": 152,                # Fussballklub Austria Vienna
+    "SK Rapid Wien": 155,                  # Sportklub Rapid
+    "SV Oberbank Ried": 159,               # Sportvereinigung Ried
+    # Scotland (Scottish Premiership)
+    "Dundee FC": 1555,                     # Dundee
+    # Poland (Ekstraklasa)
+    "KS Wieczysta Kraków": 2000028546,     # Wieczysta Kraków
+    "Zagłębie Lubin": 1469,                # KGHM Zagłębie Lubin
 }
 
 ALIASES: Dict[str, List[str]] = {

@@ -1,0 +1,777 @@
+{
+ "league_id": "austrian-bundesliga",
+ "season": "2026/27",
+ "source": "Berger-Doppelrunde (Admiral Bundesliga 2026/27)",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "WSG Tirol",
+     "date": "2026-08-01"
+    },
+    {
+     "home": "TSV Hartberg",
+     "away": "LASK",
+     "date": "2026-08-01"
+    },
+    {
+     "home": "SK Rapid Wien",
+     "away": "SV Oberbank Ried",
+     "date": "2026-08-01"
+    },
+    {
+     "home": "SCR Altach",
+     "away": "FK Austria Wien",
+     "date": "2026-08-01"
+    },
+    {
+     "home": "Sturm Graz",
+     "away": "SC Austria Lustenau",
+     "date": "2026-08-01"
+    },
+    {
+     "home": "Wolfsberger AC",
+     "away": "Grazer AK",
+     "date": "2026-08-01"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "TSV Hartberg",
+     "away": "Red Bull Salzburg",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "WSG Tirol",
+     "away": "SV Oberbank Ried",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "SCR Altach",
+     "away": "LASK",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "SK Rapid Wien",
+     "away": "SC Austria Lustenau",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Wolfsberger AC",
+     "away": "FK Austria Wien",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Sturm Graz",
+     "away": "Grazer AK",
+     "date": "2026-08-15"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "SV Oberbank Ried",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "SCR Altach",
+     "away": "TSV Hartberg",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "WSG Tirol",
+     "away": "SC Austria Lustenau",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Wolfsberger AC",
+     "away": "LASK",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "SK Rapid Wien",
+     "away": "Grazer AK",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Sturm Graz",
+     "away": "FK Austria Wien",
+     "date": "2026-08-29"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "SCR Altach",
+     "away": "Red Bull Salzburg",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "SV Oberbank Ried",
+     "away": "SC Austria Lustenau",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Wolfsberger AC",
+     "away": "TSV Hartberg",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "WSG Tirol",
+     "away": "Grazer AK",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Sturm Graz",
+     "away": "LASK",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "SK Rapid Wien",
+     "away": "FK Austria Wien",
+     "date": "2026-09-12"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "SC Austria Lustenau",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "Wolfsberger AC",
+     "away": "SCR Altach",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "SV Oberbank Ried",
+     "away": "Grazer AK",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "Sturm Graz",
+     "away": "TSV Hartberg",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "WSG Tirol",
+     "away": "FK Austria Wien",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "SK Rapid Wien",
+     "away": "LASK",
+     "date": "2026-09-26"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Wolfsberger AC",
+     "away": "Red Bull Salzburg",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "SC Austria Lustenau",
+     "away": "Grazer AK",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Sturm Graz",
+     "away": "SCR Altach",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "SV Oberbank Ried",
+     "away": "FK Austria Wien",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "SK Rapid Wien",
+     "away": "TSV Hartberg",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "WSG Tirol",
+     "away": "LASK",
+     "date": "2026-10-10"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "Grazer AK",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Sturm Graz",
+     "away": "Wolfsberger AC",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "SC Austria Lustenau",
+     "away": "FK Austria Wien",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "SK Rapid Wien",
+     "away": "SCR Altach",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "SV Oberbank Ried",
+     "away": "LASK",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "WSG Tirol",
+     "away": "TSV Hartberg",
+     "date": "2026-10-24"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Sturm Graz",
+     "away": "Red Bull Salzburg",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Grazer AK",
+     "away": "FK Austria Wien",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "SK Rapid Wien",
+     "away": "Wolfsberger AC",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "SC Austria Lustenau",
+     "away": "LASK",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "WSG Tirol",
+     "away": "SCR Altach",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "SV Oberbank Ried",
+     "away": "TSV Hartberg",
+     "date": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "FK Austria Wien",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "SK Rapid Wien",
+     "away": "Sturm Graz",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Grazer AK",
+     "away": "LASK",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "WSG Tirol",
+     "away": "Wolfsberger AC",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "SC Austria Lustenau",
+     "away": "TSV Hartberg",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "SV Oberbank Ried",
+     "away": "SCR Altach",
+     "date": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "SK Rapid Wien",
+     "away": "Red Bull Salzburg",
+     "date": "2026-12-02"
+    },
+    {
+     "home": "FK Austria Wien",
+     "away": "LASK",
+     "date": "2026-12-02"
+    },
+    {
+     "home": "WSG Tirol",
+     "away": "Sturm Graz",
+     "date": "2026-12-02"
+    },
+    {
+     "home": "Grazer AK",
+     "away": "TSV Hartberg",
+     "date": "2026-12-02"
+    },
+    {
+     "home": "SV Oberbank Ried",
+     "away": "Wolfsberger AC",
+     "date": "2026-12-02"
+    },
+    {
+     "home": "SC Austria Lustenau",
+     "away": "SCR Altach",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "LASK",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "WSG Tirol",
+     "away": "SK Rapid Wien",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "FK Austria Wien",
+     "away": "TSV Hartberg",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "SV Oberbank Ried",
+     "away": "Sturm Graz",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Grazer AK",
+     "away": "SCR Altach",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "SC Austria Lustenau",
+     "away": "Wolfsberger AC",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "WSG Tirol",
+     "away": "Red Bull Salzburg",
+     "date": "2026-12-30"
+    },
+    {
+     "home": "LASK",
+     "away": "TSV Hartberg",
+     "date": "2026-12-30"
+    },
+    {
+     "home": "SV Oberbank Ried",
+     "away": "SK Rapid Wien",
+     "date": "2026-12-30"
+    },
+    {
+     "home": "FK Austria Wien",
+     "away": "SCR Altach",
+     "date": "2026-12-30"
+    },
+    {
+     "home": "SC Austria Lustenau",
+     "away": "Sturm Graz",
+     "date": "2026-12-30"
+    },
+    {
+     "home": "Grazer AK",
+     "away": "Wolfsberger AC",
+     "date": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "TSV Hartberg",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "SV Oberbank Ried",
+     "away": "WSG Tirol",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "LASK",
+     "away": "SCR Altach",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "SC Austria Lustenau",
+     "away": "SK Rapid Wien",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "FK Austria Wien",
+     "away": "Wolfsberger AC",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Grazer AK",
+     "away": "Sturm Graz",
+     "date": "2027-01-13"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "SV Oberbank Ried",
+     "away": "Red Bull Salzburg",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "TSV Hartberg",
+     "away": "SCR Altach",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "SC Austria Lustenau",
+     "away": "WSG Tirol",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "LASK",
+     "away": "Wolfsberger AC",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Grazer AK",
+     "away": "SK Rapid Wien",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "FK Austria Wien",
+     "away": "Sturm Graz",
+     "date": "2027-01-24"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "SCR Altach",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "SC Austria Lustenau",
+     "away": "SV Oberbank Ried",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "TSV Hartberg",
+     "away": "Wolfsberger AC",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Grazer AK",
+     "away": "WSG Tirol",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "LASK",
+     "away": "Sturm Graz",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "FK Austria Wien",
+     "away": "SK Rapid Wien",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "SC Austria Lustenau",
+     "away": "Red Bull Salzburg",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "SCR Altach",
+     "away": "Wolfsberger AC",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Grazer AK",
+     "away": "SV Oberbank Ried",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "TSV Hartberg",
+     "away": "Sturm Graz",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "FK Austria Wien",
+     "away": "WSG Tirol",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "LASK",
+     "away": "SK Rapid Wien",
+     "date": "2027-02-21"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "Wolfsberger AC",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Grazer AK",
+     "away": "SC Austria Lustenau",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "SCR Altach",
+     "away": "Sturm Graz",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "FK Austria Wien",
+     "away": "SV Oberbank Ried",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "TSV Hartberg",
+     "away": "SK Rapid Wien",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "LASK",
+     "away": "WSG Tirol",
+     "date": "2027-03-07"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Grazer AK",
+     "away": "Red Bull Salzburg",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Wolfsberger AC",
+     "away": "Sturm Graz",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "FK Austria Wien",
+     "away": "SC Austria Lustenau",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "SCR Altach",
+     "away": "SK Rapid Wien",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "LASK",
+     "away": "SV Oberbank Ried",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "TSV Hartberg",
+     "away": "WSG Tirol",
+     "date": "2027-03-21"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "Sturm Graz",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "FK Austria Wien",
+     "away": "Grazer AK",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Wolfsberger AC",
+     "away": "SK Rapid Wien",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "LASK",
+     "away": "SC Austria Lustenau",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "SCR Altach",
+     "away": "WSG Tirol",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "TSV Hartberg",
+     "away": "SV Oberbank Ried",
+     "date": "2027-04-04"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "FK Austria Wien",
+     "away": "Red Bull Salzburg",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Sturm Graz",
+     "away": "SK Rapid Wien",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "LASK",
+     "away": "Grazer AK",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Wolfsberger AC",
+     "away": "WSG Tirol",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "TSV Hartberg",
+     "away": "SC Austria Lustenau",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "SCR Altach",
+     "away": "SV Oberbank Ried",
+     "date": "2027-04-18"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Red Bull Salzburg",
+     "away": "SK Rapid Wien",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "LASK",
+     "away": "FK Austria Wien",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Sturm Graz",
+     "away": "WSG Tirol",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "TSV Hartberg",
+     "away": "Grazer AK",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Wolfsberger AC",
+     "away": "SV Oberbank Ried",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "SCR Altach",
+     "away": "SC Austria Lustenau",
+     "date": "2027-05-02"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "LASK",
+     "away": "Red Bull Salzburg",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "SK Rapid Wien",
+     "away": "WSG Tirol",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "TSV Hartberg",
+     "away": "FK Austria Wien",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Sturm Graz",
+     "away": "SV Oberbank Ried",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "SCR Altach",
+     "away": "Grazer AK",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Wolfsberger AC",
+     "away": "SC Austria Lustenau",
+     "date": "2027-05-16"
+    }
+   ]
+  }
+ ]
+}

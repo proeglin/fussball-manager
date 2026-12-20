@@ -94,7 +94,7 @@
   function clSpotCount(id: string): number {
     if (id === "bundesliga" || id === "premier-league" || id === "laliga" || id === "serie-a") return 4;
     if (id === "ligue-1") return 3;
-    if (id === "eredivisie" || id === "primeira-liga" || id === "super-lig") return 2;
+    if (id === "eredivisie" || id === "primeira-liga" || id === "super-lig" || id === "pro-league") return 2;
     return 1;
   }
 

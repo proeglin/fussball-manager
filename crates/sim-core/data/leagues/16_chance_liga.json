@@ -1,0 +1,89 @@
+{
+  "id": "chance-liga",
+  "name": "Chance Liga",
+  "country": "Tschechien",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "Slavia Prague",
+      "short": "SLA",
+      "strength": 75
+    },
+    {
+      "name": "Sparta Prague",
+      "short": "SPA",
+      "strength": 72
+    },
+    {
+      "name": "Viktoria Plzeň",
+      "short": "VPL",
+      "strength": 72
+    },
+    {
+      "name": "FC Baník Ostrava",
+      "short": "BAN",
+      "strength": 69
+    },
+    {
+      "name": "FC Slovan Liberec",
+      "short": "LIB",
+      "strength": 68
+    },
+    {
+      "name": "SK Sigma Olomouc",
+      "short": "OLO",
+      "strength": 68
+    },
+    {
+      "name": "FC Hradec Králové",
+      "short": "HKR",
+      "strength": 67
+    },
+    {
+      "name": "FK Jablonec",
+      "short": "JAB",
+      "strength": 67
+    },
+    {
+      "name": "1. FC Slovácko",
+      "short": "SLO",
+      "strength": 66
+    },
+    {
+      "name": "Bohemians 1905",
+      "short": "BOH",
+      "strength": 66
+    },
+    {
+      "name": "FK Mladá Boleslav",
+      "short": "MBO",
+      "strength": 66
+    },
+    {
+      "name": "FK Pardubice",
+      "short": "PCE",
+      "strength": 65
+    },
+    {
+      "name": "FK Teplice",
+      "short": "TEP",
+      "strength": 65
+    },
+    {
+      "name": "FC Zbrojovka Brno",
+      "short": "ZBR",
+      "strength": 64
+    },
+    {
+      "name": "FC Zlín",
+      "short": "ZLN",
+      "strength": 64
+    },
+    {
+      "name": "SK Artis Brno",
+      "short": "ART",
+      "strength": 63
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "ekstraklasa",
+  "name": "Ekstraklasa",
+  "country": "Polen",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "Lech Poznań",
+      "short": "LEC",
+      "strength": 72
+    },
+    {
+      "name": "Górnik Zabrze",
+      "short": "GOR",
+      "strength": 70
+    },
+    {
+      "name": "Raków Częstochowa",
+      "short": "RAK",
+      "strength": 70
+    },
+    {
+      "name": "Widzew Łódź",
+      "short": "WID",
+      "strength": 70
+    },
+    {
+      "name": "GKS Katowice",
+      "short": "GKS",
+      "strength": 69
+    },
+    {
+      "name": "Jagiellonia Białystok",
+      "short": "JAG",
+      "strength": 69
+    },
+    {
+      "name": "Legia Warszawa",
+      "short": "LEG",
+      "strength": 69
+    },
+    {
+      "name": "Pogoń Szczecin",
+      "short": "POG",
+      "strength": 69
+    },
+    {
+      "name": "Cracovia",
+      "short": "CRA",
+      "strength": 68
+    },
+    {
+      "name": "Korona Kielce",
+      "short": "KOR",
+      "strength": 68
+    },
+    {
+      "name": "Radomiak Radom",
+      "short": "RAD",
+      "strength": 68
+    },
+    {
+      "name": "KS Wieczysta Kraków",
+      "short": "WIE",
+      "strength": 67
+    },
+    {
+      "name": "Motor Lublin",
+      "short": "MOT",
+      "strength": 67
+    },
+    {
+      "name": "Wisła Płock",
+      "short": "WPL",
+      "strength": 67
+    },
+    {
+      "name": "Zagłębie Lubin",
+      "short": "ZAG",
+      "strength": 67
+    },
+    {
+      "name": "Piast Gliwice",
+      "short": "PIA",
+      "strength": 66
+    },
+    {
+      "name": "Wisła Kraków",
+      "short": "WKR",
+      "strength": 66
+    },
+    {
+      "name": "Śląsk Wrocław",
+      "short": "SLA",
+      "strength": 64
+    }
+  ]
+}

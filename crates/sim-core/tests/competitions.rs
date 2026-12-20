@@ -11,11 +11,11 @@ fn sel(leagues: &[&str], comps: &[&str]) -> Selection {
 }
 
 #[test]
-fn default_selection_contains_all_twenty() {
+fn default_selection_contains_all_twenty_six() {
     let s = GameState::new_embedded(1);
-    assert_eq!(s.selection.leagues.len(), 14);
+    assert_eq!(s.selection.leagues.len(), 20);
     assert_eq!(s.selection.competitions.len(), 6);
-    assert_eq!(s.leagues.len(), 14);
+    assert_eq!(s.leagues.len(), 20);
     assert_eq!(s.competitions.len(), 6);
 }
 
@@ -206,7 +206,7 @@ fn api_catalog_and_new_game_selection() {
     use serde_json::json;
     let mut s = GameState::new_embedded(1);
     let cat = sim_core::api::dispatch(&mut s, "catalog", json!({})).unwrap();
-    assert_eq!(cat.as_array().unwrap().len(), 20);
+    assert_eq!(cat.as_array().unwrap().len(), 26);
     let ov = sim_core::api::dispatch(
         &mut s,
         "new_game",
@@ -226,7 +226,7 @@ fn api_catalog_and_new_game_selection() {
 #[test]
 fn external_clubs_have_real_complete_squads() {
     let s = GameState::new_embedded(1);
-    assert_eq!(s.external_clubs.len(), 26);
+    assert_eq!(s.external_clubs.len(), 11);
     for c in &s.external_clubs {
         assert!(c.players.len() >= 18, "{}: {}", c.name, c.players.len());
         let gks = c
@@ -256,7 +256,117 @@ fn external_clubs_have_real_complete_squads() {
         .flat_map(|c| &c.players)
         .filter(|p| p.api_id.is_some())
         .count();
-    assert!(ext_with_id > 26 * 18);
+    assert!(ext_with_id > 11 * 18);
+}
+
+#[test]
+fn twenty_leagues_integrity_deduplication_and_season_rollover() {
+    let mut s = GameState::new_embedded(42);
+    assert_eq!(s.leagues.len(), 20);
+    assert_eq!(s.competitions.len(), 6);
+
+    let new_leagues = [
+        ("pro-league", 18usize, 34u16),
+        ("chance-liga", 16, 30),
+        ("super-league-1", 14, 26),
+        ("austrian-bundesliga", 12, 22),
+        ("scottish-premiership", 12, 22),
+        ("ekstraklasa", 18, 34),
+    ];
+    for (lid, expected_clubs, expected_mds) in new_leagues {
+        let lg = s
+            .league(lid)
+            .unwrap_or_else(|| panic!("Neue Liga '{lid}' fehlt"));
+        assert_eq!(lg.clubs.len(), expected_clubs, "{lid} Vereinsanzahl");
+        assert_eq!(lg.matchday_count, expected_mds, "{lid} Spieltage");
+        assert_eq!(
+            lg.fixtures.len(),
+            expected_clubs * (expected_clubs - 1),
+            "{lid} Spiele gesamt"
+        );
+    }
+
+    // 0 doppelte Klub-IDs, 0 doppelte Klubnamen, 0 doppelte Spieler-IDs
+    let mut club_ids = HashSet::new();
+    let mut club_names = HashSet::new();
+    let mut player_ids = HashSet::new();
+    for c in s
+        .leagues
+        .iter()
+        .flat_map(|l| l.clubs.iter())
+        .chain(s.external_clubs.iter())
+    {
+        assert!(club_ids.insert(c.id), "Doppelte Club-ID: {}", c.id);
+        assert!(
+            club_names.insert(c.name.clone()),
+            "Doppelter Club-Name: {}",
+            c.name
+        );
+        assert!(c.players.len() >= 18, "Zu kleiner Kader: {}", c.name);
+        assert!(
+            c.players
+                .iter()
+                .filter(|p| p.position == Position::TW)
+                .count()
+                >= 2,
+            "Zu wenige TW: {}",
+            c.name
+        );
+        for p in &c.players {
+            assert!(player_ids.insert(p.id), "Doppelte Player-ID: {}", p.id);
+            assert!((1..=99).contains(&p.overall), "Ungültiges OVR: {}", p.name);
+            assert!(
+                p.attributes.matches_position(p.position) && p.attributes.all_in_range(),
+                "Ungültige Attribute: {} ({})",
+                p.name,
+                c.name
+            );
+            assert!(
+                p.contract_until >= 2027,
+                "Ungültiger Vertrag: {} ({})",
+                p.name,
+                p.contract_until
+            );
+            assert!(p.market_value > 0, "Marktwert 0: {}", p.name);
+        }
+    }
+
+    // Fallback: Wenn eine neue Liga (z. B. Belgien) nicht aktiviert ist, bleibt Club Brugge in der CL als Externer spielbar
+    let no_bel =
+        GameState::new_embedded_with(42, Some(sel(&["bundesliga"], &["champions-league"])))
+            .unwrap();
+    assert!(no_bel.league("pro-league").is_none());
+    assert!(no_bel
+        .external_clubs
+        .iter()
+        .any(|c| c.name == "Club Brugge"));
+
+    // Komplette Saison simulieren, SaveFile-Roundtrip & Saisonübergang in 2027/28 testen
+    while !s.season_over() {
+        s.finish_matchday().unwrap();
+    }
+    let save_json = serde_json::to_string(&s).unwrap();
+    let mut restored: GameState = serde_json::from_str(&save_json).unwrap();
+    let adv = sim_core::season::advance_to_next_season(&mut restored).unwrap();
+    assert_eq!(adv.new_season_year, 2027);
+    assert_eq!(restored.leagues.len(), 20);
+    assert_eq!(restored.competitions.len(), 6);
+    assert_eq!(
+        restored
+            .competition("champions-league")
+            .unwrap()
+            .participants
+            .len(),
+        36
+    );
+    assert_eq!(
+        restored
+            .competition("europa-league")
+            .unwrap()
+            .participants
+            .len(),
+        36
+    );
 }
 
 #[test]

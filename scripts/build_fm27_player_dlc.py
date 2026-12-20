@@ -201,7 +201,7 @@ def match_players(
     sim_players: list[dict],
     people: list[Person],
     faces: dict[int, Path],
-) -> tuple[dict[str, tuple[Person, str]], dict[str, int]]:
+) -> tuple[dict[int, tuple[Person, str]], dict[str, int]]:
     """Run 3-stage strict matching, keeping only FM27 people with existing face PNGs."""
     # Pre-filter to FM27 people who actually have a PNG in K:\Football_Data\Player
     people_with_face = [p for p in people if p.uid in faces and p.dob is not None]
@@ -240,7 +240,7 @@ def match_players(
             token_cache[p.uid] = t
         return t
 
-    matched: dict[str, tuple[Person, str]] = {}
+    matched: dict[int, tuple[Person, str]] = {}
     stage_counts: dict[str, int] = {
         "stage1_exact_name_dob": 0,
         "stage1_tokens_dob": 0,
@@ -248,8 +248,7 @@ def match_players(
         "stage3_fullname_year": 0,
     }
 
-    for sp in sim_players:
-        api_id = sp["api_id"]
+    for idx, sp in enumerate(sim_players):
         born = sp["born"]
         born_date = parse_iso_date(born)
         n_display = norm_name(sp["name"])
@@ -274,7 +273,7 @@ def match_players(
                 # Deduplicate by UID
                 uniq = {c.uid: c for c in cands}
                 hit = pick_best(list(uniq.values()))
-                matched[api_id] = (hit, "stage1_exact_name_dob")
+                matched[idx] = (hit, "stage1_exact_name_dob")
                 stage_counts["stage1_exact_name_dob"] += 1
                 continue
 
@@ -302,14 +301,14 @@ def match_players(
                     ):
                         token_hits.append(p)
             if len(token_hits) == 1:
-                matched[api_id] = (token_hits[0], "stage1_tokens_dob")
+                matched[idx] = (token_hits[0], "stage1_tokens_dob")
                 stage_counts["stage1_tokens_dob"] += 1
                 continue
             elif len(token_hits) > 1:
                 # Only accept if all hits are the same person or strictly 1 player-type match
                 p2 = [c for c in token_hits if c.person_type == 2]
                 if len(p2) == 1:
-                    matched[api_id] = (p2[0], "stage1_tokens_dob")
+                    matched[idx] = (p2[0], "stage1_tokens_dob")
                     stage_counts["stage1_tokens_dob"] += 1
                     continue
 
@@ -333,12 +332,12 @@ def match_players(
             if cands2:
                 uniq2 = {c.uid: c for c in cands2}
                 if len(uniq2) == 1:
-                    matched[api_id] = (next(iter(uniq2.values())), "stage2_name_dob_pm1")
+                    matched[idx] = (next(iter(uniq2.values())), "stage2_name_dob_pm1")
                     stage_counts["stage2_name_dob_pm1"] += 1
                     continue
                 p2 = [c for c in uniq2.values() if c.person_type == 2]
                 if len(p2) == 1:
-                    matched[api_id] = (p2[0], "stage2_name_dob_pm1")
+                    matched[idx] = (p2[0], "stage2_name_dob_pm1")
                     stage_counts["stage2_name_dob_pm1"] += 1
                     continue
 
@@ -350,13 +349,13 @@ def match_players(
                 cands3 = by_year_fullname.get((year, n_display), [])
             uniq3 = {c.uid: c for c in cands3}
             if len(uniq3) == 1:
-                matched[api_id] = (next(iter(uniq3.values())), "stage3_fullname_year")
+                matched[idx] = (next(iter(uniq3.values())), "stage3_fullname_year")
                 stage_counts["stage3_fullname_year"] += 1
                 continue
             elif len(uniq3) > 1:
                 p2 = [c for c in uniq3.values() if c.person_type == 2]
                 if len(p2) == 1:
-                    matched[api_id] = (p2[0], "stage3_fullname_year")
+                    matched[idx] = (p2[0], "stage3_fullname_year")
                     stage_counts["stage3_fullname_year"] += 1
                     continue
 
@@ -371,7 +370,7 @@ def match_players(
                 ]
                 uniq3b = {c.uid: c for c in cands3b}
                 if len(uniq3b) == 1:
-                    matched[api_id] = (next(iter(uniq3b.values())), "stage3_fullname_year")
+                    matched[idx] = (next(iter(uniq3b.values())), "stage3_fullname_year")
                     stage_counts["stage3_fullname_year"] += 1
                     continue
 
@@ -445,16 +444,18 @@ def main() -> int:
     # Write compact playerFmIds.json
     by_api_id: dict[str, str] = {}
     by_name_dob: dict[str, str] = {}
-    for sp in sim_players:
-        aid = sp["api_id"]
-        if aid not in matched:
+    for idx, sp in enumerate(sim_players):
+        if idx not in matched:
             continue
-        person, _stage = matched[aid]
+        person, _stage = matched[idx]
         uid_str = str(person.uid)
-        by_api_id[aid] = uid_str
-        nk = f"{norm_name(sp['name'])}|{sp['born']}"
-        if nk not in by_name_dob:
-            by_name_dob[nk] = uid_str
+        aid = sp["api_id"]
+        if aid:
+            by_api_id[aid] = uid_str
+        if sp["born"]:
+            nk = f"{norm_name(sp['name'])}|{sp['born']}"
+            if nk not in by_name_dob:
+                by_name_dob[nk] = uid_str
 
     payload = {
         "byApiId": by_api_id,
@@ -467,7 +468,7 @@ def main() -> int:
     )
     print(
         f"\nWrote {args.out_map} ({args.out_map.stat().st_size / 1024:.1f} KiB, "
-        f"{len(by_api_id):,} api_id entries)"
+        f"{len(by_api_id):,} api_id entries, {len(by_name_dob):,} name|dob entries)"
     )
 
     # Verify required spotlight players
@@ -484,12 +485,12 @@ def main() -> int:
     print("\nSpotlight player verification:")
     for target in spotlight:
         t_norm = norm_name(target)
-        hits = [sp for sp in sim_players if norm_name(sp["name"]) == t_norm]
+        hits = [(i, sp) for i, sp in enumerate(sim_players) if norm_name(sp["name"]) == t_norm]
         if not hits:
             print(f"  [MISS-SIM] {target} not in sim-core squads")
             continue
-        for sp in hits:
-            m = matched.get(sp["api_id"])
+        for i, sp in hits:
+            m = matched.get(i)
             if m:
                 p, stg = m
                 sz = faces[p.uid].stat().st_size / 1024

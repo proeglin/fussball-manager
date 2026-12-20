@@ -197,7 +197,7 @@ fn full_20_competitions_save_json_size_check() {
         json_md1.len() as f64 / (1024.0 * 1024.0)
     );
     let parsed = from_save_json(&json_md1).unwrap();
-    assert_eq!(parsed.meta.competitions_count, 20);
+    assert_eq!(parsed.meta.competitions_count, 26);
     assert_eq!(parsed.state.current_matchday, 2);
 
     // Halbe Saison (37 Schritte) und volle Saison (74 Schritte) messen

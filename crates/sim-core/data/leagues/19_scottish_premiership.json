@@ -1,0 +1,69 @@
+{
+  "id": "scottish-premiership",
+  "name": "Scottish Premiership",
+  "country": "Schottland",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "Celtic",
+      "short": "CEL",
+      "strength": 75
+    },
+    {
+      "name": "Rangers",
+      "short": "RAN",
+      "strength": 73
+    },
+    {
+      "name": "Hearts",
+      "short": "HEA",
+      "strength": 70
+    },
+    {
+      "name": "Hibernian",
+      "short": "HIB",
+      "strength": 69
+    },
+    {
+      "name": "Aberdeen",
+      "short": "ABE",
+      "strength": 68
+    },
+    {
+      "name": "Dundee United",
+      "short": "DUN",
+      "strength": 66
+    },
+    {
+      "name": "Motherwell",
+      "short": "MOT",
+      "strength": 66
+    },
+    {
+      "name": "Dundee FC",
+      "short": "DFC",
+      "strength": 64
+    },
+    {
+      "name": "Falkirk",
+      "short": "FAL",
+      "strength": 64
+    },
+    {
+      "name": "Kilmarnock",
+      "short": "KIL",
+      "strength": 64
+    },
+    {
+      "name": "St. Mirren",
+      "short": "STM",
+      "strength": 64
+    },
+    {
+      "name": "St. Johnstone",
+      "short": "STJ",
+      "strength": 62
+    }
+  ]
+}

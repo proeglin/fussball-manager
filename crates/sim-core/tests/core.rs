@@ -7,7 +7,7 @@ use sim_core::table::compute_table;
 use sim_core::GameState;
 
 #[test]
-fn loads_all_fourteen_leagues() {
+fn loads_all_twenty_leagues() {
     let s = GameState::new_embedded_leagues_only(1);
     let ids: Vec<_> = s.leagues.iter().map(|l| l.id.as_str()).collect();
     assert_eq!(
@@ -27,6 +27,12 @@ fn loads_all_fourteen_leagues() {
             "eliteserien",
             "primeira-liga",
             "super-lig",
+            "pro-league",
+            "chance-liga",
+            "super-league-1",
+            "austrian-bundesliga",
+            "scottish-premiership",
+            "ekstraklasa",
         ]
     );
     for l in &s.leagues {
@@ -45,10 +51,14 @@ fn loads_all_fourteen_leagues() {
                 .filter(|p| p.position == Position::TW)
                 .count();
             assert!(gks >= 2, "{} hat nur {gks} Torhüter", c.name);
-            let real_count = c.players.iter().filter(|p| p.api_id.is_some()).count();
+            let real_count = c
+                .players
+                .iter()
+                .filter(|p| p.api_id.is_some() || p.birth_date.is_some())
+                .count();
             assert!(
                 real_count >= 11,
-                "{}: zu wenige echte TheSportsDB-Spieler ({}/{})",
+                "{}: zu wenige reale Kader-Spieler ({}/{})",
                 c.name,
                 real_count,
                 c.players.len()
@@ -268,6 +278,12 @@ fn embedded_real_schedules_2026_27() {
             ("eliteserien", 30),
             ("primeira-liga", 34),
             ("super-lig", 34),
+            ("pro-league", 34),
+            ("chance-liga", 30),
+            ("super-league-1", 26),
+            ("austrian-bundesliga", 22),
+            ("scottish-premiership", 22),
+            ("ekstraklasa", 34),
         ]
     );
     let bl = &s.leagues[0];
@@ -288,32 +304,44 @@ fn data_integrity_2026_27_clubs_squads_schedules_and_logos() {
     assert_eq!(s.season_year, 2026);
     assert_eq!(s.season_label(), "2026/27");
 
-    let logos_path =
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../frontend/src/lib/logos.json");
-    let logos_raw = std::fs::read_to_string(&logos_path).expect("logos.json lesbar");
-    let logos_json: serde_json::Value =
-        serde_json::from_str(&logos_raw).expect("logos.json gültiges JSON");
-    let club_logos = logos_json["clubs"]
-        .as_object()
-        .expect("logos.json.clubs Objekt");
-    let comp_logos = logos_json["competitions"]
-        .as_object()
-        .expect("logos.json.competitions Objekt");
+    let frontend_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../frontend");
+    let club_logos_raw = std::fs::read_to_string(frontend_dir.join("src/lib/clubLogos.json"))
+        .expect("clubLogos.json lesbar");
+    let club_logos: serde_json::Map<String, serde_json::Value> =
+        serde_json::from_str(&club_logos_raw).expect("clubLogos.json gültiges JSON");
+    let trophy_logos_raw = std::fs::read_to_string(frontend_dir.join("src/lib/trophyLogos.json"))
+        .expect("trophyLogos.json lesbar");
+    let trophy_logos: serde_json::Map<String, serde_json::Value> =
+        serde_json::from_str(&trophy_logos_raw).expect("trophyLogos.json gültiges JSON");
 
     for l in &s.leagues {
-        let url = comp_logos.get(&l.id).and_then(|v| v.as_str()).unwrap_or("");
+        let comp_png = frontend_dir.join(format!("public/logos/competitions/{}.png", l.id));
         assert!(
-            url.starts_with("https://"),
-            "Fehlendes Wettbewerbs-Logo für Liga '{}' in logos.json",
+            comp_png.is_file(),
+            "Fehlendes Wettbewerbs-Logo für Liga '{}' unter {}",
+            l.id,
+            comp_png.display()
+        );
+        let trophy_file = trophy_logos
+            .get(&l.id)
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        assert!(
+            !trophy_file.is_empty()
+                && frontend_dir
+                    .join(format!("public/logos/trophies/{trophy_file}"))
+                    .is_file(),
+            "Fehlende Trophäe für Liga '{}' in trophyLogos.json",
             l.id
         );
     }
     for c in &s.competitions {
-        let url = comp_logos.get(&c.id).and_then(|v| v.as_str()).unwrap_or("");
+        let comp_png = frontend_dir.join(format!("public/logos/competitions/{}.png", c.id));
         assert!(
-            url.starts_with("https://"),
-            "Fehlendes Wettbewerbs-Logo für Pokal '{}' in logos.json",
-            c.id
+            comp_png.is_file(),
+            "Fehlendes Wettbewerbs-Logo für Pokal '{}' unter {}",
+            c.id,
+            comp_png.display()
         );
     }
 
@@ -343,18 +371,21 @@ fn data_integrity_2026_27_clubs_squads_schedules_and_logos() {
             c.name,
             c.players.len()
         );
-        let url = club_logos
+        let logo_file = club_logos
             .get(&c.name)
             .and_then(|v| v.as_str())
             .unwrap_or("");
         assert!(
-            url.starts_with("https://"),
-            "Fehlendes oder ungültiges Logo für '{}' in logos.json",
+            logo_file.ends_with(".png")
+                && frontend_dir
+                    .join(format!("public/logos/clubs/{logo_file}"))
+                    .is_file(),
+            "Fehlendes HD-Logo für '{}' in clubLogos.json",
             c.name
         );
     }
-    assert_eq!(all_club_ids.len(), 288);
-    assert_eq!(all_club_names.len(), 288);
+    assert_eq!(all_club_ids.len(), 363);
+    assert_eq!(all_club_names.len(), 363);
 
     // Ligen: keine doppelten Paarungen, kein Team doppelt pro Spieltag, alle Teams existent.
     for l in &s.leagues {
@@ -420,8 +451,8 @@ fn embedded_squads_use_all_eleven_german_positions() {
         }
     }
     assert_eq!(
-        total, 8418,
-        "Erwartete 8418 Spieler in den 15 Kaderdateien, gefunden: {total}"
+        total, 10_480,
+        "Erwartete 10.480 Spieler in den 21 Kaderdateien, gefunden: {total}"
     );
     for pos in Position::ALL {
         let n = counts.get(&pos).copied().unwrap_or(0);
@@ -544,7 +575,7 @@ fn fc27_attributes_and_stage_names_data_integrity() {
             }
         }
     }
-    assert_eq!(total, 8418);
+    assert_eq!(total, 10_480);
     assert!(
         common_names >= 1200,
         "Erwartete mindestens 1200 Künstlernamen, gefunden: {common_names}"

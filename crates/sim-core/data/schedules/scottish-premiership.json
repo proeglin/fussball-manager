@@ -1,0 +1,777 @@
+{
+ "league_id": "scottish-premiership",
+ "season": "2026/27",
+ "source": "Berger-Doppelrunde (Scottish Premiership 2026/27)",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "St. Johnstone",
+     "date": "2026-08-01"
+    },
+    {
+     "home": "St. Mirren",
+     "away": "Rangers",
+     "date": "2026-08-01"
+    },
+    {
+     "home": "Hearts",
+     "away": "Kilmarnock",
+     "date": "2026-08-01"
+    },
+    {
+     "home": "Falkirk",
+     "away": "Hibernian",
+     "date": "2026-08-01"
+    },
+    {
+     "home": "Aberdeen",
+     "away": "Dundee FC",
+     "date": "2026-08-01"
+    },
+    {
+     "home": "Motherwell",
+     "away": "Dundee United",
+     "date": "2026-08-01"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "St. Mirren",
+     "away": "Celtic",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "St. Johnstone",
+     "away": "Kilmarnock",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Falkirk",
+     "away": "Rangers",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Hearts",
+     "away": "Dundee FC",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Motherwell",
+     "away": "Hibernian",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Aberdeen",
+     "away": "Dundee United",
+     "date": "2026-08-15"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "Kilmarnock",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Falkirk",
+     "away": "St. Mirren",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "St. Johnstone",
+     "away": "Dundee FC",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Motherwell",
+     "away": "Rangers",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Hearts",
+     "away": "Dundee United",
+     "date": "2026-08-29"
+    },
+    {
+     "home": "Aberdeen",
+     "away": "Hibernian",
+     "date": "2026-08-29"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Falkirk",
+     "away": "Celtic",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Kilmarnock",
+     "away": "Dundee FC",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Motherwell",
+     "away": "St. Mirren",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "St. Johnstone",
+     "away": "Dundee United",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Aberdeen",
+     "away": "Rangers",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Hearts",
+     "away": "Hibernian",
+     "date": "2026-09-12"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "Dundee FC",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "Motherwell",
+     "away": "Falkirk",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "Kilmarnock",
+     "away": "Dundee United",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "Aberdeen",
+     "away": "St. Mirren",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "St. Johnstone",
+     "away": "Hibernian",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "Hearts",
+     "away": "Rangers",
+     "date": "2026-09-26"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Motherwell",
+     "away": "Celtic",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Dundee FC",
+     "away": "Dundee United",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Aberdeen",
+     "away": "Falkirk",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Kilmarnock",
+     "away": "Hibernian",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Hearts",
+     "away": "St. Mirren",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "St. Johnstone",
+     "away": "Rangers",
+     "date": "2026-10-10"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "Dundee United",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Aberdeen",
+     "away": "Motherwell",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Dundee FC",
+     "away": "Hibernian",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Hearts",
+     "away": "Falkirk",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "Kilmarnock",
+     "away": "Rangers",
+     "date": "2026-10-24"
+    },
+    {
+     "home": "St. Johnstone",
+     "away": "St. Mirren",
+     "date": "2026-10-24"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Aberdeen",
+     "away": "Celtic",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Dundee United",
+     "away": "Hibernian",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Hearts",
+     "away": "Motherwell",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Dundee FC",
+     "away": "Rangers",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "St. Johnstone",
+     "away": "Falkirk",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Kilmarnock",
+     "away": "St. Mirren",
+     "date": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "Hibernian",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Hearts",
+     "away": "Aberdeen",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Dundee United",
+     "away": "Rangers",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "St. Johnstone",
+     "away": "Motherwell",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Dundee FC",
+     "away": "St. Mirren",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Kilmarnock",
+     "away": "Falkirk",
+     "date": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "Hearts",
+     "away": "Celtic",
+     "date": "2026-12-02"
+    },
+    {
+     "home": "Hibernian",
+     "away": "Rangers",
+     "date": "2026-12-02"
+    },
+    {
+     "home": "St. Johnstone",
+     "away": "Aberdeen",
+     "date": "2026-12-02"
+    },
+    {
+     "home": "Dundee United",
+     "away": "St. Mirren",
+     "date": "2026-12-02"
+    },
+    {
+     "home": "Kilmarnock",
+     "away": "Motherwell",
+     "date": "2026-12-02"
+    },
+    {
+     "home": "Dundee FC",
+     "away": "Falkirk",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "Rangers",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "St. Johnstone",
+     "away": "Hearts",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Hibernian",
+     "away": "St. Mirren",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Kilmarnock",
+     "away": "Aberdeen",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Dundee United",
+     "away": "Falkirk",
+     "date": "2026-12-16"
+    },
+    {
+     "home": "Dundee FC",
+     "away": "Motherwell",
+     "date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "St. Johnstone",
+     "away": "Celtic",
+     "date": "2026-12-30"
+    },
+    {
+     "home": "Rangers",
+     "away": "St. Mirren",
+     "date": "2026-12-30"
+    },
+    {
+     "home": "Kilmarnock",
+     "away": "Hearts",
+     "date": "2026-12-30"
+    },
+    {
+     "home": "Hibernian",
+     "away": "Falkirk",
+     "date": "2026-12-30"
+    },
+    {
+     "home": "Dundee FC",
+     "away": "Aberdeen",
+     "date": "2026-12-30"
+    },
+    {
+     "home": "Dundee United",
+     "away": "Motherwell",
+     "date": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "St. Mirren",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Kilmarnock",
+     "away": "St. Johnstone",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Rangers",
+     "away": "Falkirk",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Dundee FC",
+     "away": "Hearts",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Hibernian",
+     "away": "Motherwell",
+     "date": "2027-01-13"
+    },
+    {
+     "home": "Dundee United",
+     "away": "Aberdeen",
+     "date": "2027-01-13"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Kilmarnock",
+     "away": "Celtic",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "St. Mirren",
+     "away": "Falkirk",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Dundee FC",
+     "away": "St. Johnstone",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Rangers",
+     "away": "Motherwell",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Dundee United",
+     "away": "Hearts",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Hibernian",
+     "away": "Aberdeen",
+     "date": "2027-01-24"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "Falkirk",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Dundee FC",
+     "away": "Kilmarnock",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "St. Mirren",
+     "away": "Motherwell",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Dundee United",
+     "away": "St. Johnstone",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Rangers",
+     "away": "Aberdeen",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Hibernian",
+     "away": "Hearts",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "Dundee FC",
+     "away": "Celtic",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Falkirk",
+     "away": "Motherwell",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Dundee United",
+     "away": "Kilmarnock",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "St. Mirren",
+     "away": "Aberdeen",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Hibernian",
+     "away": "St. Johnstone",
+     "date": "2027-02-21"
+    },
+    {
+     "home": "Rangers",
+     "away": "Hearts",
+     "date": "2027-02-21"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "Motherwell",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Dundee United",
+     "away": "Dundee FC",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Falkirk",
+     "away": "Aberdeen",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Hibernian",
+     "away": "Kilmarnock",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "St. Mirren",
+     "away": "Hearts",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Rangers",
+     "away": "St. Johnstone",
+     "date": "2027-03-07"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Dundee United",
+     "away": "Celtic",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Motherwell",
+     "away": "Aberdeen",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Hibernian",
+     "away": "Dundee FC",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Falkirk",
+     "away": "Hearts",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Rangers",
+     "away": "Kilmarnock",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "St. Mirren",
+     "away": "St. Johnstone",
+     "date": "2027-03-21"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "Aberdeen",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Hibernian",
+     "away": "Dundee United",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Motherwell",
+     "away": "Hearts",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Rangers",
+     "away": "Dundee FC",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Falkirk",
+     "away": "St. Johnstone",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "St. Mirren",
+     "away": "Kilmarnock",
+     "date": "2027-04-04"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "Hibernian",
+     "away": "Celtic",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Aberdeen",
+     "away": "Hearts",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Rangers",
+     "away": "Dundee United",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Motherwell",
+     "away": "St. Johnstone",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "St. Mirren",
+     "away": "Dundee FC",
+     "date": "2027-04-18"
+    },
+    {
+     "home": "Falkirk",
+     "away": "Kilmarnock",
+     "date": "2027-04-18"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Celtic",
+     "away": "Hearts",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Rangers",
+     "away": "Hibernian",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Aberdeen",
+     "away": "St. Johnstone",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "St. Mirren",
+     "away": "Dundee United",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Motherwell",
+     "away": "Kilmarnock",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Falkirk",
+     "away": "Dundee FC",
+     "date": "2027-05-02"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "Rangers",
+     "away": "Celtic",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Hearts",
+     "away": "St. Johnstone",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "St. Mirren",
+     "away": "Hibernian",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Aberdeen",
+     "away": "Kilmarnock",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Falkirk",
+     "away": "Dundee United",
+     "date": "2027-05-16"
+    },
+    {
+     "home": "Motherwell",
+     "away": "Dundee FC",
+     "date": "2027-05-16"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1707 @@
+{
+ "league_id": "ekstraklasa",
+ "season": "2026/27",
+ "source": "Berger-Doppelrunde (Ekstraklasa 2026/27)",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Śląsk Wrocław",
+     "date": "2026-07-18"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Górnik Zabrze",
+     "date": "2026-07-18"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Piast Gliwice",
+     "date": "2026-07-18"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Widzew Łódź",
+     "date": "2026-07-18"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Wisła Płock",
+     "date": "2026-07-18"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-07-18"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "KS Wieczysta Kraków",
+     "date": "2026-07-18"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Pogoń Szczecin",
+     "date": "2026-07-18"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Korona Kielce",
+     "date": "2026-07-18"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Wisła Kraków",
+     "away": "Lech Poznań",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Piast Gliwice",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Górnik Zabrze",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Wisła Płock",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Widzew Łódź",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "KS Wieczysta Kraków",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Korona Kielce",
+     "date": "2026-07-26"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Pogoń Szczecin",
+     "date": "2026-07-26"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Piast Gliwice",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Wisła Kraków",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Wisła Płock",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Górnik Zabrze",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "KS Wieczysta Kraków",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Widzew Łódź",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Korona Kielce",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-08-08"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Pogoń Szczecin",
+     "date": "2026-08-08"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Lech Poznań",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Wisła Płock",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Wisła Kraków",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "KS Wieczysta Kraków",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Górnik Zabrze",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Korona Kielce",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Widzew Łódź",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Pogoń Szczecin",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-08-15"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Wisła Płock",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Zagłębie Lubin",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "KS Wieczysta Kraków",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Wisła Kraków",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Korona Kielce",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Górnik Zabrze",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Pogoń Szczecin",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Widzew Łódź",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-08-23"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "Motor Lublin",
+     "away": "Lech Poznań",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "KS Wieczysta Kraków",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Zagłębie Lubin",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Korona Kielce",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Wisła Kraków",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Pogoń Szczecin",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Górnik Zabrze",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Widzew Łódź",
+     "date": "2026-09-05"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "KS Wieczysta Kraków",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Motor Lublin",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Korona Kielce",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Zagłębie Lubin",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Pogoń Szczecin",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Wisła Kraków",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Górnik Zabrze",
+     "date": "2026-09-12"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Widzew Łódź",
+     "date": "2026-09-12"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Radomiak Radom",
+     "away": "Lech Poznań",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Korona Kielce",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Motor Lublin",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Pogoń Szczecin",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Zagłębie Lubin",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Wisła Kraków",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Widzew Łódź",
+     "date": "2026-09-20"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Górnik Zabrze",
+     "date": "2026-09-20"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Korona Kielce",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Radomiak Radom",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Pogoń Szczecin",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Motor Lublin",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Zagłębie Lubin",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Widzew Łódź",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Wisła Kraków",
+     "date": "2026-10-03"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Górnik Zabrze",
+     "date": "2026-10-03"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "Cracovia",
+     "away": "Lech Poznań",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Pogoń Szczecin",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Radomiak Radom",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Motor Lublin",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Widzew Łódź",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Zagłębie Lubin",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Górnik Zabrze",
+     "date": "2026-10-10"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Wisła Kraków",
+     "date": "2026-10-10"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Pogoń Szczecin",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Cracovia",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Radomiak Radom",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Widzew Łódź",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Motor Lublin",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Górnik Zabrze",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Zagłębie Lubin",
+     "date": "2026-10-18"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Wisła Kraków",
+     "date": "2026-10-18"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "Legia Warszawa",
+     "away": "Lech Poznań",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Cracovia",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Widzew Łódź",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Radomiak Radom",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Górnik Zabrze",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Motor Lublin",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Wisła Kraków",
+     "date": "2026-10-31"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Zagłębie Lubin",
+     "date": "2026-10-31"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Jagiellonia Białystok",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Legia Warszawa",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Widzew Łódź",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Cracovia",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Górnik Zabrze",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Radomiak Radom",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Wisła Kraków",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Motor Lublin",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Zagłębie Lubin",
+     "date": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "GKS Katowice",
+     "away": "Lech Poznań",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Widzew Łódź",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Legia Warszawa",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Górnik Zabrze",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Cracovia",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Wisła Kraków",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Radomiak Radom",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Zagłębie Lubin",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Motor Lublin",
+     "date": "2026-11-15"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Widzew Łódź",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "GKS Katowice",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Górnik Zabrze",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Legia Warszawa",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Wisła Kraków",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Cracovia",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Zagłębie Lubin",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Radomiak Radom",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Motor Lublin",
+     "date": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "Raków Częstochowa",
+     "away": "Lech Poznań",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Górnik Zabrze",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "GKS Katowice",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Wisła Kraków",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Legia Warszawa",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Zagłębie Lubin",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Cracovia",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Motor Lublin",
+     "date": "2026-12-05"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Radomiak Radom",
+     "date": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Górnik Zabrze",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Raków Częstochowa",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Wisła Kraków",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "GKS Katowice",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Zagłębie Lubin",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Legia Warszawa",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Motor Lublin",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Cracovia",
+     "date": "2026-12-13"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Radomiak Radom",
+     "date": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Śląsk Wrocław",
+     "away": "Lech Poznań",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Wisła Kraków",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Raków Częstochowa",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Zagłębie Lubin",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "GKS Katowice",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Motor Lublin",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Legia Warszawa",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Radomiak Radom",
+     "date": "2026-12-26"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Cracovia",
+     "date": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Wisła Kraków",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Piast Gliwice",
+     "away": "Śląsk Wrocław",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Zagłębie Lubin",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Raków Częstochowa",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Motor Lublin",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "GKS Katowice",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Radomiak Radom",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Legia Warszawa",
+     "date": "2027-01-02"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Cracovia",
+     "date": "2027-01-02"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "Piast Gliwice",
+     "away": "Lech Poznań",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Zagłębie Lubin",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Śląsk Wrocław",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Motor Lublin",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Raków Częstochowa",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Radomiak Radom",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "GKS Katowice",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Cracovia",
+     "date": "2027-01-10"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Legia Warszawa",
+     "date": "2027-01-10"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Zagłębie Lubin",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Wisła Płock",
+     "away": "Piast Gliwice",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Motor Lublin",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Śląsk Wrocław",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Radomiak Radom",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Raków Częstochowa",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Cracovia",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "GKS Katowice",
+     "date": "2027-01-23"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Legia Warszawa",
+     "date": "2027-01-23"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "Wisła Płock",
+     "away": "Lech Poznań",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Motor Lublin",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Piast Gliwice",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Radomiak Radom",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Śląsk Wrocław",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Cracovia",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Raków Częstochowa",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Legia Warszawa",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "GKS Katowice",
+     "date": "2027-01-30"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Motor Lublin",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Wisła Płock",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Radomiak Radom",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Piast Gliwice",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Cracovia",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Śląsk Wrocław",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Legia Warszawa",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Raków Częstochowa",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "GKS Katowice",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "KS Wieczysta Kraków",
+     "away": "Lech Poznań",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Radomiak Radom",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "Wisła Płock",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Cracovia",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Piast Gliwice",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Legia Warszawa",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Śląsk Wrocław",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "GKS Katowice",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Raków Częstochowa",
+     "date": "2027-02-20"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Radomiak Radom",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Korona Kielce",
+     "away": "KS Wieczysta Kraków",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Cracovia",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Wisła Płock",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Legia Warszawa",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Piast Gliwice",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "GKS Katowice",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Śląsk Wrocław",
+     "date": "2027-02-27"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Raków Częstochowa",
+     "date": "2027-02-27"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "Korona Kielce",
+     "away": "Lech Poznań",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Cracovia",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "KS Wieczysta Kraków",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Legia Warszawa",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Wisła Płock",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "GKS Katowice",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Piast Gliwice",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Raków Częstochowa",
+     "date": "2027-03-07"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Śląsk Wrocław",
+     "date": "2027-03-07"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Cracovia",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Korona Kielce",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Legia Warszawa",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "KS Wieczysta Kraków",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "GKS Katowice",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Wisła Płock",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Raków Częstochowa",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Piast Gliwice",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Śląsk Wrocław",
+     "date": "2027-03-20"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "Pogoń Szczecin",
+     "away": "Lech Poznań",
+     "date": "2027-03-27"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Legia Warszawa",
+     "date": "2027-03-27"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Korona Kielce",
+     "date": "2027-03-27"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "GKS Katowice",
+     "date": "2027-03-27"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "KS Wieczysta Kraków",
+     "date": "2027-03-27"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Raków Częstochowa",
+     "date": "2027-03-27"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Wisła Płock",
+     "date": "2027-03-27"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Śląsk Wrocław",
+     "date": "2027-03-27"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Piast Gliwice",
+     "date": "2027-03-27"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Legia Warszawa",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Pogoń Szczecin",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Cracovia",
+     "away": "GKS Katowice",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Korona Kielce",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Raków Częstochowa",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "KS Wieczysta Kraków",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Śląsk Wrocław",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Wisła Płock",
+     "date": "2027-04-04"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Piast Gliwice",
+     "date": "2027-04-04"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "Jagiellonia Białystok",
+     "away": "Lech Poznań",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "GKS Katowice",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Pogoń Szczecin",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Raków Częstochowa",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Korona Kielce",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Śląsk Wrocław",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "KS Wieczysta Kraków",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Piast Gliwice",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Wisła Płock",
+     "date": "2027-04-17"
+    }
+   ]
+  },
+  {
+   "matchday": 31,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "GKS Katowice",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Widzew Łódź",
+     "away": "Jagiellonia Białystok",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Raków Częstochowa",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Pogoń Szczecin",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Śląsk Wrocław",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Korona Kielce",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Piast Gliwice",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "KS Wieczysta Kraków",
+     "date": "2027-04-24"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Wisła Płock",
+     "date": "2027-04-24"
+    }
+   ]
+  },
+  {
+   "matchday": 32,
+   "matches": [
+    {
+     "home": "Widzew Łódź",
+     "away": "Lech Poznań",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Raków Częstochowa",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Jagiellonia Białystok",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Śląsk Wrocław",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Pogoń Szczecin",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Piast Gliwice",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Korona Kielce",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Wisła Płock",
+     "date": "2027-05-02"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "KS Wieczysta Kraków",
+     "date": "2027-05-02"
+    }
+   ]
+  },
+  {
+   "matchday": 33,
+   "matches": [
+    {
+     "home": "Lech Poznań",
+     "away": "Raków Częstochowa",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "Górnik Zabrze",
+     "away": "Widzew Łódź",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Śląsk Wrocław",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Jagiellonia Białystok",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Piast Gliwice",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Pogoń Szczecin",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "Cracovia",
+     "away": "Wisła Płock",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Korona Kielce",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "KS Wieczysta Kraków",
+     "date": "2027-05-15"
+    }
+   ]
+  },
+  {
+   "matchday": 34,
+   "matches": [
+    {
+     "home": "Górnik Zabrze",
+     "away": "Lech Poznań",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Raków Częstochowa",
+     "away": "Śląsk Wrocław",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Wisła Kraków",
+     "away": "Widzew Łódź",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "GKS Katowice",
+     "away": "Piast Gliwice",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Zagłębie Lubin",
+     "away": "Jagiellonia Białystok",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Legia Warszawa",
+     "away": "Wisła Płock",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Motor Lublin",
+     "away": "Pogoń Szczecin",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Cracovia",
+     "away": "KS Wieczysta Kraków",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Radomiak Radom",
+     "away": "Korona Kielce",
+     "date": "2027-05-22"
+    }
+   ]
+  }
+ ]
+}

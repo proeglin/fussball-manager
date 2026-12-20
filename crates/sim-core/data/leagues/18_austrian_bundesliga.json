@@ -1,0 +1,69 @@
+{
+  "id": "austrian-bundesliga",
+  "name": "Admiral Bundesliga",
+  "country": "Österreich",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "Red Bull Salzburg",
+      "short": "RBS",
+      "strength": 71
+    },
+    {
+      "name": "LASK",
+      "short": "LAS",
+      "strength": 70
+    },
+    {
+      "name": "SK Rapid Wien",
+      "short": "RAP",
+      "strength": 69
+    },
+    {
+      "name": "FK Austria Wien",
+      "short": "FAK",
+      "strength": 68
+    },
+    {
+      "name": "Sturm Graz",
+      "short": "STU",
+      "strength": 68
+    },
+    {
+      "name": "Grazer AK",
+      "short": "GAK",
+      "strength": 66
+    },
+    {
+      "name": "Wolfsberger AC",
+      "short": "WAC",
+      "strength": 66
+    },
+    {
+      "name": "SC Austria Lustenau",
+      "short": "ALU",
+      "strength": 65
+    },
+    {
+      "name": "SCR Altach",
+      "short": "ALT",
+      "strength": 65
+    },
+    {
+      "name": "SV Oberbank Ried",
+      "short": "RIE",
+      "strength": 65
+    },
+    {
+      "name": "TSV Hartberg",
+      "short": "HTB",
+      "strength": 65
+    },
+    {
+      "name": "WSG Tirol",
+      "short": "WSG",
+      "strength": 64
+    }
+  ]
+}

@@ -116,7 +116,12 @@ export function resolvePlayerFmUid(
 
 /** Liefert alle bekannten FM27-Spieler-UIDs (für den Desktop-Ordner-Import). */
 export function getAllExpectedPlayerFmUids(): string[] {
-  return Array.from(new Set(Object.values(playerFmIds.byApiId)));
+  return Array.from(
+    new Set([
+      ...Object.values(playerFmIds.byApiId),
+      ...Object.values(playerFmIds.byNameDob),
+    ]),
+  );
 }
 
 export function getExpectedPlayerFaceCount(): number {

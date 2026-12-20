@@ -85,6 +85,42 @@
       "file": "super-lig.png",
       "bytes": 29119
     },
+    "pro-league": {
+      "fm27_id": 1,
+      "fm27_name": "Jupiler Pro League",
+      "file": "pro-league.png",
+      "bytes": 17356
+    },
+    "chance-liga": {
+      "fm27_id": 131287,
+      "fm27_name": "Czech First Division",
+      "file": "chance-liga.png",
+      "bytes": 128495
+    },
+    "super-league-1": {
+      "fm27_id": 129650,
+      "fm27_name": "Greek Super League 1",
+      "file": "super-league-1.png",
+      "bytes": 121606
+    },
+    "austrian-bundesliga": {
+      "fm27_id": 136543,
+      "fm27_name": "Austrian Premier Division",
+      "file": "austrian-bundesliga.png",
+      "bytes": 65375
+    },
+    "scottish-premiership": {
+      "fm27_id": 45,
+      "fm27_name": "William Hill Premiership",
+      "file": "scottish-premiership.png",
+      "bytes": 39266
+    },
+    "ekstraklasa": {
+      "fm27_id": 129558,
+      "fm27_name": "PKO Bank Polski Ekstraklasa",
+      "file": "ekstraklasa.png",
+      "bytes": 16961
+    },
     "dfb-pokal": {
       "fm27_id": 1301410,
       "fm27_name": "DFB-Pokal",
@@ -2219,14 +2255,6 @@
       "file": "130343.png",
       "bytes": 78000
     },
-    "Club Brugge": {
-      "league_id": "extern",
-      "fm27_id": 186,
-      "fm27_name": "Club Brugge KV",
-      "nation": "BEL",
-      "file": "186.png",
-      "bytes": 94371
-    },
     "Shakhtar Donetsk": {
       "league_id": "extern",
       "fm27_id": 1895,
@@ -2234,30 +2262,6 @@
       "nation": "UKR",
       "file": "1895.png",
       "bytes": 54986
-    },
-    "AEK Athen": {
-      "league_id": "extern",
-      "fm27_id": 967,
-      "fm27_name": "AEK Athens",
-      "nation": "GRE",
-      "file": "967.png",
-      "bytes": 45040
-    },
-    "LASK": {
-      "league_id": "extern",
-      "fm27_id": 154,
-      "fm27_name": "Linzer Athletik-Sport-Klub",
-      "nation": "AUT",
-      "file": "154.png",
-      "bytes": 95259
-    },
-    "Slavia Prague": {
-      "league_id": "extern",
-      "fm27_id": 474,
-      "fm27_name": "SK Slavia Praha",
-      "nation": "CZE",
-      "file": "474.png",
-      "bytes": 44347
     },
     "Slovan Bratislava": {
       "league_id": "extern",
@@ -2275,14 +2279,6 @@
       "file": "59130752.png",
       "bytes": 75425
     },
-    "Anderlecht": {
-      "league_id": "extern",
-      "fm27_id": 256,
-      "fm27_name": "RSC Anderlecht",
-      "nation": "BEL",
-      "file": "256.png",
-      "bytes": 79522
-    },
     "Ararat-Armenia": {
       "league_id": "extern",
       "fm27_id": 59136074,
@@ -2298,14 +2294,6 @@
       "nation": "SVN",
       "file": "1637.png",
       "bytes": 150996
-    },
-    "Celtic": {
-      "league_id": "extern",
-      "fm27_id": 1569,
-      "fm27_name": "Celtic",
-      "nation": "SCO",
-      "file": "1569.png",
-      "bytes": 140655
     },
     "Dinamo Zagreb": {
       "league_id": "extern",
@@ -2331,22 +2319,6 @@
       "file": "1085.png",
       "bytes": 103431
     },
-    "Jagiellonia Białystok": {
-      "league_id": "extern",
-      "fm27_id": 710052,
-      "fm27_name": "Jagiellonia Białystok",
-      "nation": "POL",
-      "file": "710052.png",
-      "bytes": 74528
-    },
-    "Lech Poznań": {
-      "league_id": "extern",
-      "fm27_id": 1455,
-      "fm27_name": "Lech Poznań",
-      "nation": "POL",
-      "file": "1455.png",
-      "bytes": 115447
-    },
     "Levski Sofia": {
       "league_id": "extern",
       "fm27_id": 349,
@@ -2354,22 +2326,6 @@
       "nation": "BUL",
       "file": "349.png",
       "bytes": 155475
-    },
-    "OFI": {
-      "league_id": "extern",
-      "fm27_id": 980,
-      "fm27_name": "OFI Crete",
-      "nation": "GRE",
-      "file": "980.png",
-      "bytes": 71531
-    },
-    "Olympiacos": {
-      "league_id": "extern",
-      "fm27_id": 981,
-      "fm27_name": "Olympiacos SF Piraeus",
-      "nation": "GRE",
-      "file": "981.png",
-      "bytes": 106703
     },
     "Omonia Nicosia": {
       "league_id": "extern",
@@ -2379,30 +2335,6 @@
       "file": "460.png",
       "bytes": 58376
     },
-    "Red Bull Salzburg": {
-      "league_id": "extern",
-      "fm27_id": 158,
-      "fm27_name": "Fussballclub RB Salzburg",
-      "nation": "AUT",
-      "file": "158.png",
-      "bytes": 107463
-    },
-    "Sparta Prague": {
-      "league_id": "extern",
-      "fm27_id": 476,
-      "fm27_name": "Sparta Prague",
-      "nation": "CZE",
-      "file": "476.png",
-      "bytes": 48235
-    },
-    "Sturm Graz": {
-      "league_id": "extern",
-      "fm27_id": 156,
-      "fm27_name": "Sportklub Sturm Graz",
-      "nation": "AUT",
-      "file": "156.png",
-      "bytes": 127806
-    },
     "Torreense": {
       "league_id": "extern",
       "fm27_id": 2422,
@@ -2411,21 +2343,725 @@
       "file": "2422.png",
       "bytes": 92028
     },
+    "Anderlecht": {
+      "league_id": "pro-league",
+      "fm27_id": 256,
+      "fm27_name": "RSC Anderlecht",
+      "nation": "BEL",
+      "file": "256.png",
+      "bytes": 79522
+    },
+    "Cercle Brugge": {
+      "league_id": "pro-league",
+      "fm27_id": 184,
+      "fm27_name": "KSV Cercle Brugge",
+      "nation": "BEL",
+      "file": "184.png",
+      "bytes": 60701
+    },
+    "Club Brugge": {
+      "league_id": "pro-league",
+      "fm27_id": 186,
+      "fm27_name": "Club Brugge KV",
+      "nation": "BEL",
+      "file": "186.png",
+      "bytes": 94371
+    },
+    "KAA Gent": {
+      "league_id": "pro-league",
+      "fm27_id": 168,
+      "fm27_name": "KAA Gent",
+      "nation": "BEL",
+      "file": "168.png",
+      "bytes": 156959
+    },
+    "KRC Genk": {
+      "league_id": "pro-league",
+      "fm27_id": 258,
+      "fm27_name": "K Racing Club Genk",
+      "nation": "BEL",
+      "file": "258.png",
+      "bytes": 129963
+    },
+    "KV Kortrijk": {
+      "league_id": "pro-league",
+      "fm27_id": 231,
+      "fm27_name": "KV Kortrijk",
+      "nation": "BEL",
+      "file": "231.png",
+      "bytes": 124204
+    },
+    "KV Mechelen": {
+      "league_id": "pro-league",
+      "fm27_id": 232,
+      "fm27_name": "Yellow Red KV Mechelen",
+      "nation": "BEL",
+      "file": "232.png",
+      "bytes": 62916
+    },
+    "KVC Westerlo": {
+      "league_id": "pro-league",
+      "fm27_id": 289,
+      "fm27_name": "KVC Westerlo",
+      "nation": "BEL",
+      "file": "289.png",
+      "bytes": 117046
+    },
+    "Lommel SK": {
+      "league_id": "pro-league",
+      "fm27_id": 8157175,
+      "fm27_name": "Lommel SK",
+      "nation": "BEL",
+      "file": "8157175.png",
+      "bytes": 155312
+    },
+    "OH Leuven": {
+      "league_id": "pro-league",
+      "fm27_id": 280,
+      "fm27_name": "Oud-Heverlee Leuven",
+      "nation": "BEL",
+      "file": "280.png",
+      "bytes": 48337
+    },
+    "RAAL La Louvière": {
+      "league_id": "pro-league",
+      "fm27_id": 169,
+      "fm27_name": "RAAL La Louvière",
+      "nation": "BEL",
+      "file": "169.png",
+      "bytes": 133768
+    },
+    "Royal Antwerp FC": {
+      "league_id": "pro-league",
+      "fm27_id": 262,
+      "fm27_name": "R Antwerp FC",
+      "nation": "BEL",
+      "file": "262.png",
+      "bytes": 69326
+    },
+    "STVV": {
+      "league_id": "pro-league",
+      "fm27_id": 278,
+      "fm27_name": "K Sint-Truidense VV",
+      "nation": "BEL",
+      "file": "278.png",
+      "bytes": 112889
+    },
+    "Sp. Charleroi": {
+      "league_id": "pro-league",
+      "fm27_id": 263,
+      "fm27_name": "Royal Charleroi Sporting Club",
+      "nation": "BEL",
+      "file": "263.png",
+      "bytes": 46344
+    },
+    "Standard Liège": {
+      "league_id": "pro-league",
+      "fm27_id": 250,
+      "fm27_name": "R Standard de Liège",
+      "nation": "BEL",
+      "file": "250.png",
+      "bytes": 52828
+    },
     "Union Saint-Gilloise": {
-      "league_id": "extern",
+      "league_id": "pro-league",
       "fm27_id": 288,
       "fm27_name": "Royale Union Saint-Gilloise",
       "nation": "BEL",
       "file": "288.png",
       "bytes": 66716
     },
+    "Waasland-Beveren": {
+      "league_id": "pro-league",
+      "fm27_id": 539089,
+      "fm27_name": "SK Beveren",
+      "nation": "BEL",
+      "file": "539089.png",
+      "bytes": 138530
+    },
+    "Zulte Waregem": {
+      "league_id": "pro-league",
+      "fm27_id": 299,
+      "fm27_name": "SV Zulte Waregem",
+      "nation": "BEL",
+      "file": "299.png",
+      "bytes": 53590
+    },
+    "1. FC Slovácko": {
+      "league_id": "chance-liga",
+      "fm27_id": 131289,
+      "fm27_name": "Slovácko",
+      "nation": "CZE",
+      "file": "131289.png",
+      "bytes": 112599
+    },
+    "Bohemians 1905": {
+      "league_id": "chance-liga",
+      "fm27_id": 463,
+      "fm27_name": "Bohemians 1905",
+      "nation": "CZE",
+      "file": "463.png",
+      "bytes": 154232
+    },
+    "FC Baník Ostrava": {
+      "league_id": "chance-liga",
+      "fm27_id": 1300301,
+      "fm27_name": "Baník Ostrava",
+      "nation": "CZE",
+      "file": "1300301.png",
+      "bytes": 114343
+    },
+    "FC Hradec Králové": {
+      "league_id": "chance-liga",
+      "fm27_id": 472,
+      "fm27_name": "Hradec Kralové",
+      "nation": "CZE",
+      "file": "472.png",
+      "bytes": 133334
+    },
+    "FC Slovan Liberec": {
+      "league_id": "chance-liga",
+      "fm27_id": 475,
+      "fm27_name": "Slovan Liberec",
+      "nation": "CZE",
+      "file": "475.png",
+      "bytes": 96208
+    },
+    "FC Zbrojovka Brno": {
+      "league_id": "chance-liga",
+      "fm27_id": 465,
+      "fm27_name": "Zbrojovka Brno",
+      "nation": "CZE",
+      "file": "465.png",
+      "bytes": 114404
+    },
+    "FC Zlín": {
+      "league_id": "chance-liga",
+      "fm27_id": 467,
+      "fm27_name": "Zlín",
+      "nation": "CZE",
+      "file": "467.png",
+      "bytes": 153912
+    },
+    "FK Jablonec": {
+      "league_id": "chance-liga",
+      "fm27_id": 468,
+      "fm27_name": "Jablonec",
+      "nation": "CZE",
+      "file": "468.png",
+      "bytes": 53916
+    },
+    "FK Mladá Boleslav": {
+      "league_id": "chance-liga",
+      "fm27_id": 136156,
+      "fm27_name": "Mladá Boleslav",
+      "nation": "CZE",
+      "file": "136156.png",
+      "bytes": 87886
+    },
+    "FK Pardubice": {
+      "league_id": "chance-liga",
+      "fm27_id": 5647950,
+      "fm27_name": "Pardubice",
+      "nation": "CZE",
+      "file": "5647950.png",
+      "bytes": 141267
+    },
+    "FK Teplice": {
+      "league_id": "chance-liga",
+      "fm27_id": 1300309,
+      "fm27_name": "Teplice",
+      "nation": "CZE",
+      "file": "1300309.png",
+      "bytes": 82963
+    },
+    "SK Artis Brno": {
+      "league_id": "chance-liga",
+      "fm27_id": 5652987,
+      "fm27_name": "Artis Brno",
+      "nation": "CZE",
+      "file": "5652987.png",
+      "bytes": 130100
+    },
+    "SK Sigma Olomouc": {
+      "league_id": "chance-liga",
+      "fm27_id": 473,
+      "fm27_name": "Sigma Olomouc",
+      "nation": "CZE",
+      "file": "473.png",
+      "bytes": 145587
+    },
+    "Slavia Prague": {
+      "league_id": "chance-liga",
+      "fm27_id": 474,
+      "fm27_name": "SK Slavia Praha",
+      "nation": "CZE",
+      "file": "474.png",
+      "bytes": 44347
+    },
+    "Sparta Prague": {
+      "league_id": "chance-liga",
+      "fm27_id": 476,
+      "fm27_name": "Sparta Prague",
+      "nation": "CZE",
+      "file": "476.png",
+      "bytes": 48235
+    },
     "Viktoria Plzeň": {
-      "league_id": "extern",
+      "league_id": "chance-liga",
       "fm27_id": 477,
       "fm27_name": "Viktoria Plzeň",
       "nation": "CZE",
       "file": "477.png",
       "bytes": 110143
+    },
+    "AE Kifisia": {
+      "league_id": "super-league-1",
+      "fm27_id": 36077318,
+      "fm27_name": "AE Kifisias",
+      "nation": "GRE",
+      "file": "36077318.png",
+      "bytes": 105894
+    },
+    "AEK Athen": {
+      "league_id": "super-league-1",
+      "fm27_id": 967,
+      "fm27_name": "AEK Athens",
+      "nation": "GRE",
+      "file": "967.png",
+      "bytes": 45040
+    },
+    "Aris Thessaloniki": {
+      "league_id": "super-league-1",
+      "fm27_id": 969,
+      "fm27_name": "AS Aris Thessalonikis",
+      "nation": "GRE",
+      "file": "969.png",
+      "bytes": 120439
+    },
+    "Asteras Tripolis": {
+      "league_id": "super-league-1",
+      "fm27_id": 694366,
+      "fm27_name": "AGS Asteras Tripolis",
+      "nation": "GRE",
+      "file": "694366.png",
+      "bytes": 125815
+    },
+    "Atromitos": {
+      "league_id": "super-league-1",
+      "fm27_id": 129692,
+      "fm27_name": "APS Atromitos Athens",
+      "nation": "GRE",
+      "file": "129692.png",
+      "bytes": 145424
+    },
+    "Iraklis Thessaloniki": {
+      "league_id": "super-league-1",
+      "fm27_id": 976,
+      "fm27_name": "GS Iraklis Thessalonikis",
+      "nation": "GRE",
+      "file": "976.png",
+      "bytes": 162836
+    },
+    "Kalamata": {
+      "league_id": "super-league-1",
+      "fm27_id": 1300567,
+      "fm27_name": "PS Kalamata",
+      "nation": "GRE",
+      "file": "1300567.png",
+      "bytes": 108622
+    },
+    "Levadiakos": {
+      "league_id": "super-league-1",
+      "fm27_id": 979,
+      "fm27_name": "APO Levadeiakos",
+      "nation": "GRE",
+      "file": "979.png",
+      "bytes": 83037
+    },
+    "OFI": {
+      "league_id": "super-league-1",
+      "fm27_id": 980,
+      "fm27_name": "OFI Crete",
+      "nation": "GRE",
+      "file": "980.png",
+      "bytes": 71531
+    },
+    "Olympiacos": {
+      "league_id": "super-league-1",
+      "fm27_id": 981,
+      "fm27_name": "Olympiacos SF Piraeus",
+      "nation": "GRE",
+      "file": "981.png",
+      "bytes": 106703
+    },
+    "PAOK": {
+      "league_id": "super-league-1",
+      "fm27_id": 982,
+      "fm27_name": "AS PAOK Thessalonikis",
+      "nation": "GRE",
+      "file": "982.png",
+      "bytes": 69999
+    },
+    "Panathinaikos": {
+      "league_id": "super-league-1",
+      "fm27_id": 983,
+      "fm27_name": "Panathinaikos AO",
+      "nation": "GRE",
+      "file": "983.png",
+      "bytes": 110916
+    },
+    "Panetolikos": {
+      "league_id": "super-league-1",
+      "fm27_id": 129665,
+      "fm27_name": "GFS Panetolikos",
+      "nation": "GRE",
+      "file": "129665.png",
+      "bytes": 121155
+    },
+    "Volos": {
+      "league_id": "super-league-1",
+      "fm27_id": 36136195,
+      "fm27_name": "NPS Volos",
+      "nation": "GRE",
+      "file": "36136195.png",
+      "bytes": 149145
+    },
+    "FK Austria Wien": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 152,
+      "fm27_name": "Fussballklub Austria Vienna",
+      "nation": "AUT",
+      "file": "152.png",
+      "bytes": 84708
+    },
+    "Grazer AK": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 153,
+      "fm27_name": "Grazer Athletiksport-Klub",
+      "nation": "AUT",
+      "file": "153.png",
+      "bytes": 160628
+    },
+    "LASK": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 154,
+      "fm27_name": "Linzer Athletik-Sport-Klub",
+      "nation": "AUT",
+      "file": "154.png",
+      "bytes": 95259
+    },
+    "Red Bull Salzburg": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 158,
+      "fm27_name": "Fussballclub RB Salzburg",
+      "nation": "AUT",
+      "file": "158.png",
+      "bytes": 107463
+    },
+    "SC Austria Lustenau": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 106363,
+      "fm27_name": "Sportclub Austria Lustenau",
+      "nation": "AUT",
+      "file": "106363.png",
+      "bytes": 91787
+    },
+    "SCR Altach": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 137973,
+      "fm27_name": "Sportclub Rheindorf Altach",
+      "nation": "AUT",
+      "file": "137973.png",
+      "bytes": 56371
+    },
+    "SK Rapid Wien": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 155,
+      "fm27_name": "Sportklub Rapid",
+      "nation": "AUT",
+      "file": "155.png",
+      "bytes": 61347
+    },
+    "SV Oberbank Ried": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 159,
+      "fm27_name": "Sportvereinigung Ried",
+      "nation": "AUT",
+      "file": "159.png",
+      "bytes": 102417
+    },
+    "Sturm Graz": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 156,
+      "fm27_name": "Sportklub Sturm Graz",
+      "nation": "AUT",
+      "file": "156.png",
+      "bytes": 127806
+    },
+    "TSV Hartberg": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 137959,
+      "fm27_name": "Turn- und Sportverein Hartberg",
+      "nation": "AUT",
+      "file": "137959.png",
+      "bytes": 92981
+    },
+    "WSG Tirol": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 16324690,
+      "fm27_name": "Wattener Sportgemeinschaft Tirol",
+      "nation": "AUT",
+      "file": "16324690.png",
+      "bytes": 77229
+    },
+    "Wolfsberger AC": {
+      "league_id": "austrian-bundesliga",
+      "fm27_id": 16034828,
+      "fm27_name": "Wolfsberger Athletiksport Club",
+      "nation": "AUT",
+      "file": "16034828.png",
+      "bytes": 53109
+    },
+    "Aberdeen": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1536,
+      "fm27_name": "Aberdeen",
+      "nation": "SCO",
+      "file": "1536.png",
+      "bytes": 163001
+    },
+    "Celtic": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1569,
+      "fm27_name": "Celtic",
+      "nation": "SCO",
+      "file": "1569.png",
+      "bytes": 140655
+    },
+    "Dundee FC": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1555,
+      "fm27_name": "Dundee",
+      "nation": "SCO",
+      "file": "1555.png",
+      "bytes": 126862
+    },
+    "Dundee United": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1556,
+      "fm27_name": "Dundee United",
+      "nation": "SCO",
+      "file": "1556.png",
+      "bytes": 101747
+    },
+    "Falkirk": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1563,
+      "fm27_name": "Falkirk",
+      "nation": "SCO",
+      "file": "1563.png",
+      "bytes": 48218
+    },
+    "Hearts": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1573,
+      "fm27_name": "Heart Of Midlothian",
+      "nation": "SCO",
+      "file": "1573.png",
+      "bytes": 137191
+    },
+    "Hibernian": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1575,
+      "fm27_name": "Hibernian",
+      "nation": "SCO",
+      "file": "1575.png",
+      "bytes": 91447
+    },
+    "Kilmarnock": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1580,
+      "fm27_name": "Kilmarnock",
+      "nation": "SCO",
+      "file": "1580.png",
+      "bytes": 109569
+    },
+    "Motherwell": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1584,
+      "fm27_name": "Motherwell",
+      "nation": "SCO",
+      "file": "1584.png",
+      "bytes": 121626
+    },
+    "Rangers": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1570,
+      "fm27_name": "Rangers",
+      "nation": "SCO",
+      "file": "1570.png",
+      "bytes": 107295
+    },
+    "St. Johnstone": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1596,
+      "fm27_name": "St Johnstone",
+      "nation": "SCO",
+      "file": "1596.png",
+      "bytes": 106552
+    },
+    "St. Mirren": {
+      "league_id": "scottish-premiership",
+      "fm27_id": 1597,
+      "fm27_name": "St Mirren",
+      "nation": "SCO",
+      "file": "1597.png",
+      "bytes": 126874
+    },
+    "Cracovia": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 129583,
+      "fm27_name": "Cracovia",
+      "nation": "POL",
+      "file": "129583.png",
+      "bytes": 90964
+    },
+    "GKS Katowice": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 1451,
+      "fm27_name": "GKS Katowice",
+      "nation": "POL",
+      "file": "1451.png",
+      "bytes": 130569
+    },
+    "Górnik Zabrze": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 1452,
+      "fm27_name": "Górnik Zabrze",
+      "nation": "POL",
+      "file": "1452.png",
+      "bytes": 43636
+    },
+    "Jagiellonia Białystok": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 710052,
+      "fm27_name": "Jagiellonia Białystok",
+      "nation": "POL",
+      "file": "710052.png",
+      "bytes": 74528
+    },
+    "KS Wieczysta Kraków": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 2000028546,
+      "fm27_name": "Wieczysta Kraków",
+      "nation": "POL",
+      "file": "2000028546.png",
+      "bytes": 146946
+    },
+    "Korona Kielce": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 129577,
+      "fm27_name": "Korona Kielce",
+      "nation": "POL",
+      "file": "129577.png",
+      "bytes": 97737
+    },
+    "Lech Poznań": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 1455,
+      "fm27_name": "Lech Poznań",
+      "nation": "POL",
+      "file": "1455.png",
+      "bytes": 115447
+    },
+    "Legia Warszawa": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 1456,
+      "fm27_name": "Legia Warszawa",
+      "nation": "POL",
+      "file": "1456.png",
+      "bytes": 100932
+    },
+    "Motor Lublin": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 714221,
+      "fm27_name": "Motor Lublin",
+      "nation": "POL",
+      "file": "714221.png",
+      "bytes": 93929
+    },
+    "Piast Gliwice": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 714209,
+      "fm27_name": "Piast Gliwice",
+      "nation": "POL",
+      "file": "714209.png",
+      "bytes": 105911
+    },
+    "Pogoń Szczecin": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 1459,
+      "fm27_name": "Pogoń Szczecin",
+      "nation": "POL",
+      "file": "1459.png",
+      "bytes": 63480
+    },
+    "Radomiak Radom": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 717327,
+      "fm27_name": "Radomiak Radom",
+      "nation": "POL",
+      "file": "717327.png",
+      "bytes": 107891
+    },
+    "Raków Częstochowa": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 722115,
+      "fm27_name": "Raków Częstochowa",
+      "nation": "POL",
+      "file": "722115.png",
+      "bytes": 124480
+    },
+    "Widzew Łódź": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 1468,
+      "fm27_name": "Widzew Łódź",
+      "nation": "POL",
+      "file": "1468.png",
+      "bytes": 130967
+    },
+    "Wisła Kraków": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 1300881,
+      "fm27_name": "Wisła Kraków",
+      "nation": "POL",
+      "file": "1300881.png",
+      "bytes": 113015
+    },
+    "Wisła Płock": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 1458,
+      "fm27_name": "Wisła Płock",
+      "nation": "POL",
+      "file": "1458.png",
+      "bytes": 98242
+    },
+    "Zagłębie Lubin": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 1469,
+      "fm27_name": "KGHM Zagłębie Lubin",
+      "nation": "POL",
+      "file": "1469.png",
+      "bytes": 151698
+    },
+    "Śląsk Wrocław": {
+      "league_id": "ekstraklasa",
+      "fm27_id": 1300885,
+      "fm27_name": "Śląsk Wrocław",
+      "nation": "POL",
+      "file": "1300885.png",
+      "bytes": 119911
     }
   },
   "nations": {
@@ -3252,6 +3888,42 @@
       "fm27_name": "Turkish Super League",
       "file": "super-lig.png",
       "bytes": 83182
+    },
+    "pro-league": {
+      "fm27_id": 1,
+      "fm27_name": "Jupiler Pro League",
+      "file": "pro-league.png",
+      "bytes": 90132
+    },
+    "chance-liga": {
+      "fm27_id": 131287,
+      "fm27_name": "Czech First Division",
+      "file": "chance-liga.png",
+      "bytes": 87883
+    },
+    "super-league-1": {
+      "fm27_id": 129650,
+      "fm27_name": "Greek Super League 1",
+      "file": "super-league-1.png",
+      "bytes": 96436
+    },
+    "austrian-bundesliga": {
+      "fm27_id": 136543,
+      "fm27_name": "Austrian Premier Division",
+      "file": "austrian-bundesliga.png",
+      "bytes": 178720
+    },
+    "scottish-premiership": {
+      "fm27_id": 45,
+      "fm27_name": "William Hill Premiership",
+      "file": "scottish-premiership.png",
+      "bytes": 116692
+    },
+    "ekstraklasa": {
+      "fm27_id": 129558,
+      "fm27_name": "PKO Bank Polski Ekstraklasa",
+      "file": "ekstraklasa.png",
+      "bytes": 43445
     },
     "dfb-pokal": {
       "fm27_id": 1301410,

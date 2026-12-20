@@ -1,0 +1,99 @@
+{
+  "id": "pro-league",
+  "name": "Jupiler Pro League",
+  "country": "Belgien",
+  "tier": 1,
+  "season": "2026/27",
+  "clubs": [
+    {
+      "name": "Club Brugge",
+      "short": "CLU",
+      "strength": 75
+    },
+    {
+      "name": "KRC Genk",
+      "short": "GNK",
+      "strength": 74
+    },
+    {
+      "name": "Union Saint-Gilloise",
+      "short": "UNI",
+      "strength": 74
+    },
+    {
+      "name": "Anderlecht",
+      "short": "AND",
+      "strength": 73
+    },
+    {
+      "name": "KAA Gent",
+      "short": "GNT",
+      "strength": 72
+    },
+    {
+      "name": "KV Mechelen",
+      "short": "MEC",
+      "strength": 71
+    },
+    {
+      "name": "STVV",
+      "short": "STV",
+      "strength": 70
+    },
+    {
+      "name": "Standard Liège",
+      "short": "STA",
+      "strength": 70
+    },
+    {
+      "name": "OH Leuven",
+      "short": "OHL",
+      "strength": 69
+    },
+    {
+      "name": "Sp. Charleroi",
+      "short": "CHA",
+      "strength": 69
+    },
+    {
+      "name": "Cercle Brugge",
+      "short": "CER",
+      "strength": 68
+    },
+    {
+      "name": "KV Kortrijk",
+      "short": "KOR",
+      "strength": 68
+    },
+    {
+      "name": "KVC Westerlo",
+      "short": "WES",
+      "strength": 68
+    },
+    {
+      "name": "RAAL La Louvière",
+      "short": "LAL",
+      "strength": 68
+    },
+    {
+      "name": "Royal Antwerp FC",
+      "short": "ANT",
+      "strength": 68
+    },
+    {
+      "name": "Waasland-Beveren",
+      "short": "BEV",
+      "strength": 68
+    },
+    {
+      "name": "Zulte Waregem",
+      "short": "ZUL",
+      "strength": 68
+    },
+    {
+      "name": "Lommel SK",
+      "short": "LOM",
+      "strength": 67
+    }
+  ]
+}

@@ -351,9 +351,9 @@ fn save_roundtrip_with_season_history_and_legacy_v1_compat() {
 }
 
 #[test]
-fn full_season_rollover_with_all_14_leagues_and_europa_league() {
+fn full_season_rollover_with_all_20_leagues_and_europa_league() {
     let mut state = GameState::new_embedded(17);
-    assert_eq!(state.leagues.len(), 14);
+    assert_eq!(state.leagues.len(), 20);
     assert_eq!(state.competitions.len(), 6);
 
     simulate_full_season(&mut state);
@@ -361,12 +361,12 @@ fn full_season_rollover_with_all_14_leagues_and_europa_league() {
 
     let res = state
         .advance_to_next_season()
-        .expect("advance_to_next_season mit allen 14 Ligen + 6 Pokalen");
+        .expect("advance_to_next_season mit allen 20 Ligen + 6 Pokalen");
     assert_eq!(res.new_season, "2027/28");
-    assert_eq!(state.leagues.len(), 14);
+    assert_eq!(state.leagues.len(), 20);
     assert_eq!(state.competitions.len(), 6);
 
-    // Alle 14 Ligen (inkl. der 6 Einzel-Ligen ohne 2. Liga) haben einen vollständigen Berger-Spielplan.
+    // Alle 20 Ligen (inkl. der 12 Einzel-Ligen ohne 2. Liga) haben einen vollständigen Berger-Spielplan.
     for league in &state.leagues {
         assert_eq!(league.season, "2027/28");
         let n = league.clubs.len();
@@ -386,7 +386,7 @@ fn full_season_rollover_with_all_14_leagues_and_europa_league() {
     let el_set: HashSet<_> = el.participants.iter().copied().collect();
     assert!(
         cl_set.is_disjoint(&el_set),
-        "CL und Europa League dürfen bei 14 aktiven Ligen keine Überschneidung haben"
+        "CL und Europa League dürfen bei 20 aktiven Ligen keine Überschneidung haben"
     );
 
     // Auch die 2. Saison (2027/28) lässt sich komplett bis zum Ende durchsimulieren.

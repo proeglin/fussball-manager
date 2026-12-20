@@ -1,0 +1,1707 @@
+{
+ "league_id": "pro-league",
+ "season": "2026/27",
+ "source": "Berger-Doppelrunde (Jupiler Pro League 2026/27)",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "Lommel SK",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "KRC Genk",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "Waasland-Beveren",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "Anderlecht",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "RAAL La Louvière",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "KV Mechelen",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "STVV",
+     "away": "KV Kortrijk",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "Standard Liège",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "Sp. Charleroi",
+     "date": "2026-07-25"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "Zulte Waregem",
+     "away": "Club Brugge",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "Waasland-Beveren",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "KRC Genk",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "RAAL La Louvière",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "Anderlecht",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "KV Kortrijk",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "KV Mechelen",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "STVV",
+     "away": "Sp. Charleroi",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "Standard Liège",
+     "date": "2026-08-02"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "Waasland-Beveren",
+     "date": "2026-08-12"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "Zulte Waregem",
+     "date": "2026-08-12"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "RAAL La Louvière",
+     "date": "2026-08-12"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "KRC Genk",
+     "date": "2026-08-12"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "KV Kortrijk",
+     "date": "2026-08-12"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "Anderlecht",
+     "date": "2026-08-12"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "Sp. Charleroi",
+     "date": "2026-08-12"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "KV Mechelen",
+     "date": "2026-08-12"
+    },
+    {
+     "home": "STVV",
+     "away": "Standard Liège",
+     "date": "2026-08-12"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "Royal Antwerp FC",
+     "away": "Club Brugge",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "RAAL La Louvière",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "Zulte Waregem",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "KV Kortrijk",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "KRC Genk",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "Sp. Charleroi",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "Anderlecht",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "Standard Liège",
+     "date": "2026-08-22"
+    },
+    {
+     "home": "STVV",
+     "away": "KV Mechelen",
+     "date": "2026-08-22"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "RAAL La Louvière",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "Royal Antwerp FC",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "KV Kortrijk",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "Zulte Waregem",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "Sp. Charleroi",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "KRC Genk",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "Standard Liège",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "STVV",
+     "away": "Anderlecht",
+     "date": "2026-08-30"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "KV Mechelen",
+     "date": "2026-08-30"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "KVC Westerlo",
+     "away": "Club Brugge",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "KV Kortrijk",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "Royal Antwerp FC",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "Sp. Charleroi",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "Zulte Waregem",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "Standard Liège",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "STVV",
+     "away": "KRC Genk",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "KV Mechelen",
+     "date": "2026-09-09"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "Anderlecht",
+     "date": "2026-09-09"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "KV Kortrijk",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "KVC Westerlo",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "Sp. Charleroi",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "Royal Antwerp FC",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "Standard Liège",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "STVV",
+     "away": "Zulte Waregem",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "KV Mechelen",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "KRC Genk",
+     "date": "2026-09-19"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "Anderlecht",
+     "date": "2026-09-19"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "Cercle Brugge",
+     "away": "Club Brugge",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "Sp. Charleroi",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "KVC Westerlo",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "Standard Liège",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "STVV",
+     "away": "Royal Antwerp FC",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "KV Mechelen",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "Zulte Waregem",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "Anderlecht",
+     "date": "2026-09-27"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "KRC Genk",
+     "date": "2026-09-27"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "Sp. Charleroi",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "Cercle Brugge",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "Standard Liège",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "STVV",
+     "away": "KVC Westerlo",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "KV Mechelen",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "Royal Antwerp FC",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "Anderlecht",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "Zulte Waregem",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "KRC Genk",
+     "date": "2026-10-04"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "OH Leuven",
+     "away": "Club Brugge",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "Standard Liège",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "STVV",
+     "away": "Cercle Brugge",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "KV Mechelen",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "KVC Westerlo",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "Anderlecht",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "Royal Antwerp FC",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "KRC Genk",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "Zulte Waregem",
+     "date": "2026-10-17"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "Standard Liège",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "STVV",
+     "away": "OH Leuven",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "KV Mechelen",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "Cercle Brugge",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "Anderlecht",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "KVC Westerlo",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "KRC Genk",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "Royal Antwerp FC",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "Zulte Waregem",
+     "date": "2026-10-25"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "STVV",
+     "away": "Club Brugge",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "KV Mechelen",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "OH Leuven",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "Anderlecht",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "Cercle Brugge",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "KRC Genk",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "KVC Westerlo",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "Zulte Waregem",
+     "date": "2026-11-01"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "Royal Antwerp FC",
+     "date": "2026-11-01"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "KV Mechelen",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "STVV",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "Anderlecht",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "OH Leuven",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "KRC Genk",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "Cercle Brugge",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "Zulte Waregem",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "KVC Westerlo",
+     "date": "2026-11-14"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "Royal Antwerp FC",
+     "date": "2026-11-14"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "KAA Gent",
+     "away": "Club Brugge",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "Anderlecht",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "STVV",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "KRC Genk",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "OH Leuven",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "Zulte Waregem",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "Cercle Brugge",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "Royal Antwerp FC",
+     "date": "2026-11-21"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "KVC Westerlo",
+     "date": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "Anderlecht",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "KAA Gent",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "KRC Genk",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "STVV",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "Zulte Waregem",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "OH Leuven",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "Royal Antwerp FC",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "Cercle Brugge",
+     "date": "2026-11-29"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "KVC Westerlo",
+     "date": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "Club Brugge",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "KRC Genk",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "KAA Gent",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "Zulte Waregem",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "STVV",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "Royal Antwerp FC",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "OH Leuven",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "KVC Westerlo",
+     "date": "2026-12-09"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "Cercle Brugge",
+     "date": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "KRC Genk",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Lommel SK",
+     "away": "Union Saint-Gilloise",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "Zulte Waregem",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "KAA Gent",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "Royal Antwerp FC",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "STVV",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "KVC Westerlo",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "OH Leuven",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "Cercle Brugge",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "Lommel SK",
+     "away": "Club Brugge",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "Zulte Waregem",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "Union Saint-Gilloise",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "Royal Antwerp FC",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "KAA Gent",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "KVC Westerlo",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "STVV",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "Cercle Brugge",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "OH Leuven",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "Zulte Waregem",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "Waasland-Beveren",
+     "away": "Lommel SK",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "Royal Antwerp FC",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "KVC Westerlo",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "KAA Gent",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "Cercle Brugge",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "STVV",
+     "date": "2027-01-06"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "OH Leuven",
+     "date": "2027-01-06"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "Waasland-Beveren",
+     "away": "Club Brugge",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "Royal Antwerp FC",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "Lommel SK",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "KVC Westerlo",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "Cercle Brugge",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "KAA Gent",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "OH Leuven",
+     "date": "2027-01-16"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "STVV",
+     "date": "2027-01-16"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "Royal Antwerp FC",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "RAAL La Louvière",
+     "away": "Waasland-Beveren",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "KVC Westerlo",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "Lommel SK",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "Cercle Brugge",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "OH Leuven",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "KAA Gent",
+     "date": "2027-01-24"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "STVV",
+     "date": "2027-01-24"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "RAAL La Louvière",
+     "away": "Club Brugge",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "KVC Westerlo",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "Waasland-Beveren",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "Cercle Brugge",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "Lommel SK",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "OH Leuven",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "STVV",
+     "date": "2027-01-31"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "KAA Gent",
+     "date": "2027-01-31"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "KVC Westerlo",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "KV Kortrijk",
+     "away": "RAAL La Louvière",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "Cercle Brugge",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "Waasland-Beveren",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "OH Leuven",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "Lommel SK",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "STVV",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-02-13"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "KAA Gent",
+     "date": "2027-02-13"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "KV Kortrijk",
+     "away": "Club Brugge",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "Cercle Brugge",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "RAAL La Louvière",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "OH Leuven",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "Waasland-Beveren",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "STVV",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "Lommel SK",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "KAA Gent",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-02-20"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "Cercle Brugge",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Sp. Charleroi",
+     "away": "KV Kortrijk",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "OH Leuven",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "RAAL La Louvière",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "STVV",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "Waasland-Beveren",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "KAA Gent",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "Lommel SK",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "Sp. Charleroi",
+     "away": "Club Brugge",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "OH Leuven",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "KV Kortrijk",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "STVV",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "RAAL La Louvière",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "KAA Gent",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "Waasland-Beveren",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-03-13"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "Lommel SK",
+     "date": "2027-03-13"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "OH Leuven",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Standard Liège",
+     "away": "Sp. Charleroi",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "STVV",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "KV Kortrijk",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "KAA Gent",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "RAAL La Louvière",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "Waasland-Beveren",
+     "date": "2027-03-20"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "Lommel SK",
+     "date": "2027-03-20"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "Standard Liège",
+     "away": "Club Brugge",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "STVV",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "Sp. Charleroi",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "KAA Gent",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "KV Kortrijk",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "RAAL La Louvière",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "Lommel SK",
+     "date": "2027-03-28"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "Waasland-Beveren",
+     "date": "2027-03-28"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "STVV",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "KV Mechelen",
+     "away": "Standard Liège",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "KAA Gent",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "Sp. Charleroi",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "KV Kortrijk",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "Lommel SK",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "RAAL La Louvière",
+     "date": "2027-04-07"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "Waasland-Beveren",
+     "date": "2027-04-07"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "KV Mechelen",
+     "away": "Club Brugge",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "STVV",
+     "away": "KAA Gent",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "Standard Liège",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "Sp. Charleroi",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "Lommel SK",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "KV Kortrijk",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "Waasland-Beveren",
+     "date": "2027-04-17"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "RAAL La Louvière",
+     "date": "2027-04-17"
+    }
+   ]
+  },
+  {
+   "matchday": 31,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "KAA Gent",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Anderlecht",
+     "away": "KV Mechelen",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "STVV",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "Standard Liège",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "Lommel SK",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "Sp. Charleroi",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "Waasland-Beveren",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "KV Kortrijk",
+     "date": "2027-04-25"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "RAAL La Louvière",
+     "date": "2027-04-25"
+    }
+   ]
+  },
+  {
+   "matchday": 32,
+   "matches": [
+    {
+     "home": "Anderlecht",
+     "away": "Club Brugge",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "KV Mechelen",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "STVV",
+     "away": "Lommel SK",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "Standard Liège",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "Waasland-Beveren",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "Sp. Charleroi",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "RAAL La Louvière",
+     "date": "2027-05-05"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "KV Kortrijk",
+     "date": "2027-05-05"
+    }
+   ]
+  },
+  {
+   "matchday": 33,
+   "matches": [
+    {
+     "home": "Club Brugge",
+     "away": "Union Saint-Gilloise",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "KRC Genk",
+     "away": "Anderlecht",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "Lommel SK",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "KV Mechelen",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "STVV",
+     "away": "Waasland-Beveren",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "Standard Liège",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "RAAL La Louvière",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "Sp. Charleroi",
+     "date": "2027-05-15"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "KV Kortrijk",
+     "date": "2027-05-15"
+    }
+   ]
+  },
+  {
+   "matchday": 34,
+   "matches": [
+    {
+     "home": "KRC Genk",
+     "away": "Club Brugge",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Union Saint-Gilloise",
+     "away": "Lommel SK",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Zulte Waregem",
+     "away": "Anderlecht",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "KAA Gent",
+     "away": "Waasland-Beveren",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Royal Antwerp FC",
+     "away": "KV Mechelen",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "STVV",
+     "away": "RAAL La Louvière",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "KVC Westerlo",
+     "away": "Standard Liège",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "OH Leuven",
+     "away": "KV Kortrijk",
+     "date": "2027-05-23"
+    },
+    {
+     "home": "Cercle Brugge",
+     "away": "Sp. Charleroi",
+     "date": "2027-05-23"
+    }
+   ]
+  }
+ ]
+}

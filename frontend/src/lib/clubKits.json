@@ -24,6 +24,11 @@
     "home": false,
     "away": false
   },
+  "1. FC Slovácko": {
+    "fm_id": 131289,
+    "home": false,
+    "away": false
+  },
   "1. FC Union Berlin": {
     "fm_id": 121182,
     "home": false,
@@ -69,6 +74,11 @@
     "home": false,
     "away": false
   },
+  "AE Kifisia": {
+    "fm_id": 36077318,
+    "home": true,
+    "away": true
+  },
   "AEK Athen": {
     "fm_id": 967,
     "home": true,
@@ -98,6 +108,11 @@
     "fm_id": 1289,
     "home": true,
     "away": true
+  },
+  "Aberdeen": {
+    "fm_id": 1536,
+    "home": false,
+    "away": false
   },
   "Académico de Viseu": {
     "fm_id": 2388,
@@ -144,6 +159,11 @@
     "home": false,
     "away": false
   },
+  "Aris Thessaloniki": {
+    "fm_id": 969,
+    "home": true,
+    "away": true
+  },
   "Arminia Bielefeld": {
     "fm_id": 904,
     "home": false,
@@ -164,6 +184,11 @@
     "home": false,
     "away": false
   },
+  "Asteras Tripolis": {
+    "fm_id": 694366,
+    "home": true,
+    "away": true
+  },
   "Aston Villa": {
     "fm_id": 603,
     "home": false,
@@ -181,6 +206,11 @@
   },
   "Atlético de Madrid": {
     "fm_id": 1687,
+    "home": true,
+    "away": true
+  },
+  "Atromitos": {
+    "fm_id": 129692,
     "home": true,
     "away": true
   },
@@ -223,6 +253,11 @@
     "fm_id": 1293,
     "home": true,
     "away": true
+  },
+  "Bohemians 1905": {
+    "fm_id": 463,
+    "home": false,
+    "away": false
   },
   "Bolton Wanderers": {
     "fm_id": 614,
@@ -359,6 +394,11 @@
     "home": false,
     "away": false
   },
+  "Cercle Brugge": {
+    "fm_id": 184,
+    "home": false,
+    "away": false
+  },
   "Cesena FC": {
     "fm_id": 1120,
     "home": false,
@@ -386,6 +426,11 @@
   },
   "Coventry City": {
     "fm_id": 639,
+    "home": false,
+    "away": false
+  },
+  "Cracovia": {
+    "fm_id": 129583,
     "home": false,
     "away": false
   },
@@ -421,6 +466,16 @@
   },
   "Dinamo Zagreb": {
     "fm_id": 432,
+    "home": false,
+    "away": false
+  },
+  "Dundee FC": {
+    "fm_id": 1555,
+    "home": false,
+    "away": false
+  },
+  "Dundee United": {
+    "fm_id": 1556,
     "home": false,
     "away": false
   },
@@ -484,6 +539,11 @@
     "home": false,
     "away": false
   },
+  "FC Baník Ostrava": {
+    "fm_id": 1300301,
+    "home": false,
+    "away": false
+  },
   "FC Barcelona": {
     "fm_id": 1708,
     "home": true,
@@ -514,6 +574,11 @@
     "home": false,
     "away": false
   },
+  "FC Hradec Králové": {
+    "fm_id": 472,
+    "home": false,
+    "away": false
+  },
   "FC Midtjylland": {
     "fm_id": 526,
     "home": false,
@@ -534,6 +599,11 @@
     "home": false,
     "away": false
   },
+  "FC Slovan Liberec": {
+    "fm_id": 475,
+    "home": false,
+    "away": false
+  },
   "FC St. Pauli": {
     "fm_id": 946,
     "home": false,
@@ -541,6 +611,46 @@
   },
   "FC Turin": {
     "fm_id": 1174,
+    "home": false,
+    "away": false
+  },
+  "FC Zbrojovka Brno": {
+    "fm_id": 465,
+    "home": false,
+    "away": false
+  },
+  "FC Zlín": {
+    "fm_id": 467,
+    "home": false,
+    "away": false
+  },
+  "FK Austria Wien": {
+    "fm_id": 152,
+    "home": true,
+    "away": true
+  },
+  "FK Jablonec": {
+    "fm_id": 468,
+    "home": false,
+    "away": false
+  },
+  "FK Mladá Boleslav": {
+    "fm_id": 136156,
+    "home": false,
+    "away": false
+  },
+  "FK Pardubice": {
+    "fm_id": 5647950,
+    "home": false,
+    "away": false
+  },
+  "FK Teplice": {
+    "fm_id": 1300309,
+    "home": false,
+    "away": false
+  },
+  "Falkirk": {
+    "fm_id": 1563,
     "home": false,
     "away": false
   },
@@ -581,6 +691,11 @@
   },
   "Fulham": {
     "fm_id": 654,
+    "home": false,
+    "away": false
+  },
+  "GKS Katowice": {
+    "fm_id": 1451,
     "home": false,
     "away": false
   },
@@ -629,8 +744,18 @@
     "home": true,
     "away": true
   },
+  "Grazer AK": {
+    "fm_id": 153,
+    "home": false,
+    "away": false
+  },
   "Groningen": {
     "fm_id": 1007,
+    "home": false,
+    "away": false
+  },
+  "Górnik Zabrze": {
+    "fm_id": 1452,
     "home": false,
     "away": false
   },
@@ -659,6 +784,11 @@
     "home": false,
     "away": false
   },
+  "Hearts": {
+    "fm_id": 1573,
+    "home": false,
+    "away": false
+  },
   "Heerenveen": {
     "fm_id": 1036,
     "home": false,
@@ -671,6 +801,11 @@
   },
   "Hertha BSC": {
     "fm_id": 2247,
+    "home": false,
+    "away": false
+  },
+  "Hibernian": {
+    "fm_id": 1575,
     "home": false,
     "away": false
   },
@@ -694,6 +829,11 @@
     "home": false,
     "away": false
   },
+  "Iraklis Thessaloniki": {
+    "fm_id": 976,
+    "home": true,
+    "away": true
+  },
   "Jagiellonia Białystok": {
     "fm_id": 710052,
     "home": false,
@@ -709,8 +849,43 @@
     "home": false,
     "away": false
   },
+  "KAA Gent": {
+    "fm_id": 168,
+    "home": false,
+    "away": false
+  },
   "KFUM-Kameratene Oslo": {
     "fm_id": 800118,
+    "home": true,
+    "away": true
+  },
+  "KRC Genk": {
+    "fm_id": 258,
+    "home": false,
+    "away": false
+  },
+  "KS Wieczysta Kraków": {
+    "fm_id": 2000028546,
+    "home": false,
+    "away": false
+  },
+  "KV Kortrijk": {
+    "fm_id": 231,
+    "home": false,
+    "away": false
+  },
+  "KV Mechelen": {
+    "fm_id": 232,
+    "home": false,
+    "away": false
+  },
+  "KVC Westerlo": {
+    "fm_id": 289,
+    "home": false,
+    "away": false
+  },
+  "Kalamata": {
+    "fm_id": 1300567,
     "home": true,
     "away": true
   },
@@ -724,6 +899,11 @@
     "home": true,
     "away": true
   },
+  "Kilmarnock": {
+    "fm_id": 1580,
+    "home": false,
+    "away": false
+  },
   "Kocaelispor": {
     "fm_id": 1876,
     "home": true,
@@ -733,6 +913,11 @@
     "fm_id": 130344,
     "home": true,
     "away": true
+  },
+  "Korona Kielce": {
+    "fm_id": 129577,
+    "home": false,
+    "away": false
   },
   "Kristiansund": {
     "fm_id": 763464,
@@ -774,6 +959,16 @@
     "home": false,
     "away": false
   },
+  "Legia Warszawa": {
+    "fm_id": 1456,
+    "home": false,
+    "away": false
+  },
+  "Levadiakos": {
+    "fm_id": 979,
+    "home": true,
+    "away": true
+  },
   "Levante UD": {
     "fm_id": 1717,
     "home": true,
@@ -801,6 +996,11 @@
   },
   "Liverpool": {
     "fm_id": 676,
+    "home": false,
+    "away": false
+  },
+  "Lommel SK": {
+    "fm_id": 8157175,
     "home": false,
     "away": false
   },
@@ -874,6 +1074,16 @@
     "home": true,
     "away": true
   },
+  "Motherwell": {
+    "fm_id": 1584,
+    "home": false,
+    "away": false
+  },
+  "Motor Lublin": {
+    "fm_id": 714221,
+    "home": false,
+    "away": false
+  },
   "Málaga CF": {
     "fm_id": 2096,
     "home": true,
@@ -914,6 +1124,11 @@
     "home": true,
     "away": true
   },
+  "OH Leuven": {
+    "fm_id": 280,
+    "home": false,
+    "away": false
+  },
   "Odense BK": {
     "fm_id": 545,
     "home": false,
@@ -928,6 +1143,11 @@
     "fm_id": 460,
     "home": false,
     "away": false
+  },
+  "PAOK": {
+    "fm_id": 982,
+    "home": true,
+    "away": true
   },
   "PEC Zwolle": {
     "fm_id": 1012,
@@ -949,6 +1169,16 @@
     "home": false,
     "away": false
   },
+  "Panathinaikos": {
+    "fm_id": 983,
+    "home": true,
+    "away": true
+  },
+  "Panetolikos": {
+    "fm_id": 129665,
+    "home": true,
+    "away": true
+  },
   "Paris FC": {
     "fm_id": 867,
     "home": false,
@@ -964,6 +1194,16 @@
     "home": false,
     "away": false
   },
+  "Piast Gliwice": {
+    "fm_id": 714209,
+    "home": false,
+    "away": false
+  },
+  "Pogoń Szczecin": {
+    "fm_id": 1459,
+    "home": false,
+    "away": false
+  },
   "Portsmouth": {
     "fm_id": 699,
     "home": false,
@@ -976,6 +1216,11 @@
   },
   "Queens Park Rangers": {
     "fm_id": 701,
+    "home": false,
+    "away": false
+  },
+  "RAAL La Louvière": {
+    "fm_id": 169,
     "home": false,
     "away": false
   },
@@ -1004,8 +1249,23 @@
     "home": true,
     "away": true
   },
+  "Radomiak Radom": {
+    "fm_id": 717327,
+    "home": false,
+    "away": false
+  },
+  "Raków Częstochowa": {
+    "fm_id": 722115,
+    "home": false,
+    "away": false
+  },
   "Randers FC": {
     "fm_id": 930621,
+    "home": false,
+    "away": false
+  },
+  "Rangers": {
+    "fm_id": 1570,
     "home": false,
     "away": false
   },
@@ -1074,6 +1334,16 @@
     "home": true,
     "away": true
   },
+  "Royal Antwerp FC": {
+    "fm_id": 262,
+    "home": false,
+    "away": false
+  },
+  "SC Austria Lustenau": {
+    "fm_id": 106363,
+    "home": true,
+    "away": true
+  },
   "SC Freiburg": {
     "fm_id": 944,
     "home": false,
@@ -1084,10 +1354,30 @@
     "home": false,
     "away": false
   },
+  "SCR Altach": {
+    "fm_id": 137973,
+    "home": true,
+    "away": true
+  },
   "SD Eibar": {
     "fm_id": 1753,
     "home": true,
     "away": true
+  },
+  "SK Artis Brno": {
+    "fm_id": 5652987,
+    "home": false,
+    "away": false
+  },
+  "SK Rapid Wien": {
+    "fm_id": 155,
+    "home": true,
+    "away": true
+  },
+  "SK Sigma Olomouc": {
+    "fm_id": 473,
+    "home": false,
+    "away": false
   },
   "SS Arezzo": {
     "fm_id": 2185,
@@ -1099,6 +1389,11 @@
     "home": true,
     "away": true
   },
+  "STVV": {
+    "fm_id": 278,
+    "home": false,
+    "away": false
+  },
   "SV Darmstadt 98": {
     "fm_id": 108997,
     "home": false,
@@ -1108,6 +1403,11 @@
     "fm_id": 121200,
     "home": false,
     "away": false
+  },
+  "SV Oberbank Ried": {
+    "fm_id": 159,
+    "home": true,
+    "away": true
   },
   "SV Werder Bremen": {
     "fm_id": 948,
@@ -1179,6 +1479,11 @@
     "home": false,
     "away": false
   },
+  "Sp. Charleroi": {
+    "fm_id": 263,
+    "home": false,
+    "away": false
+  },
   "SpVgg Greuther Fürth": {
     "fm_id": 2253,
     "home": false,
@@ -1196,6 +1501,21 @@
   },
   "Sporting CP": {
     "fm_id": 1489,
+    "home": false,
+    "away": false
+  },
+  "St. Johnstone": {
+    "fm_id": 1596,
+    "home": false,
+    "away": false
+  },
+  "St. Mirren": {
+    "fm_id": 1597,
+    "home": false,
+    "away": false
+  },
+  "Standard Liège": {
+    "fm_id": 250,
     "home": false,
     "away": false
   },
@@ -1243,6 +1563,11 @@
     "fm_id": 879226,
     "home": false,
     "away": false
+  },
+  "TSV Hartberg": {
+    "fm_id": 137959,
+    "home": true,
+    "away": true
   },
   "Telstar": {
     "fm_id": 1043,
@@ -1394,10 +1719,25 @@
     "home": true,
     "away": true
   },
+  "Volos": {
+    "fm_id": 36136195,
+    "home": true,
+    "away": true
+  },
   "Vålerenga": {
     "fm_id": 1426,
     "home": true,
     "away": true
+  },
+  "WSG Tirol": {
+    "fm_id": 16324690,
+    "home": true,
+    "away": true
+  },
+  "Waasland-Beveren": {
+    "fm_id": 539089,
+    "home": false,
+    "away": false
   },
   "Watford": {
     "fm_id": 732,
@@ -1414,10 +1754,30 @@
     "home": false,
     "away": false
   },
+  "Widzew Łódź": {
+    "fm_id": 1468,
+    "home": false,
+    "away": false
+  },
   "Willem II": {
     "fm_id": 1047,
     "home": false,
     "away": false
+  },
+  "Wisła Kraków": {
+    "fm_id": 1300881,
+    "home": false,
+    "away": false
+  },
+  "Wisła Płock": {
+    "fm_id": 1458,
+    "home": false,
+    "away": false
+  },
+  "Wolfsberger AC": {
+    "fm_id": 16034828,
+    "home": true,
+    "away": true
   },
   "Wolverhampton Wanderers": {
     "fm_id": 740,
@@ -1426,6 +1786,16 @@
   },
   "Wrexham": {
     "fm_id": 741,
+    "home": false,
+    "away": false
+  },
+  "Zagłębie Lubin": {
+    "fm_id": 1469,
+    "home": false,
+    "away": false
+  },
+  "Zulte Waregem": {
+    "fm_id": 299,
     "home": false,
     "away": false
   },
@@ -1438,5 +1808,10 @@
     "fm_id": 130343,
     "home": true,
     "away": true
+  },
+  "Śląsk Wrocław": {
+    "fm_id": 1300885,
+    "home": false,
+    "away": false
   }
 }

@@ -1,10 +1,13 @@
 <script lang="ts">
   import logos from "./logos.json";
+  import trophyLogos from "./trophyLogos.json";
 
   let { id, size = 32, framed = false }: { id: string; size?: number; framed?: boolean } = $props();
   const base = (import.meta.env.BASE_URL || "./").replace(/\/$/, "");
   const remoteUrl = $derived((logos.competitions as Record<string, string>)[id] ?? "");
-  const hasCompLogo = $derived(Boolean(remoteUrl));
+  const hasCompLogo = $derived(
+    Boolean(remoteUrl) || Boolean((trophyLogos as Record<string, string>)[id]),
+  );
   const localUrl = $derived(hasCompLogo ? `${base}/logos/competitions/${id}.png` : "");
 
   // 0 = local HD FM27 PNG, 1 = remote fallback URL, 2 = monogram badge
@@ -30,6 +33,7 @@
   }
 
   // Logos with white artwork or white wordmarks need a dark backing plate instead of white.
+  // Scottish Premiership has dark navy artwork ("William HILL" + lion) and stays on white/95.
   const DARK_FRAME_IDS = new Set([
     "bundesliga",
     "bundesliga2",
@@ -40,6 +44,11 @@
     "eredivisie",
     "superliga",
     "primeira-liga",
+    "pro-league",
+    "chance-liga",
+    "super-league-1",
+    "austrian-bundesliga",
+    "ekstraklasa",
   ]);
   const frameClass = $derived(
     DARK_FRAME_IDS.has(id)

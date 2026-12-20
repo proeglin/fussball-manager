@@ -835,49 +835,9 @@
  ],
  "external_clubs": [
   {
-   "name": "Olympiacos",
-   "short": "OLY",
-   "strength": 78
-  },
-  {
-   "name": "Celtic",
-   "short": "CEL",
-   "strength": 75
-  },
-  {
-   "name": "Anderlecht",
-   "short": "AND",
-   "strength": 73
-  },
-  {
    "name": "Dinamo Zagreb",
    "short": "DZA",
    "strength": 73
-  },
-  {
-   "name": "Sparta Prague",
-   "short": "SPA",
-   "strength": 73
-  },
-  {
-   "name": "Union Saint-Gilloise",
-   "short": "UNI",
-   "strength": 73
-  },
-  {
-   "name": "Viktoria Plzeň",
-   "short": "VPL",
-   "strength": 73
-  },
-  {
-   "name": "Lech Poznań",
-   "short": "LEC",
-   "strength": 72
-  },
-  {
-   "name": "Red Bull Salzburg",
-   "short": "RBS",
-   "strength": 71
   },
   {
    "name": "Ferencváros",
@@ -885,18 +845,8 @@
    "strength": 70
   },
   {
-   "name": "Jagiellonia Białystok",
-   "short": "JAG",
-   "strength": 69
-  },
-  {
    "name": "Omonia Nicosia",
    "short": "OMO",
-   "strength": 69
-  },
-  {
-   "name": "Sturm Graz",
-   "short": "STU",
    "strength": 69
   },
   {
@@ -907,11 +857,6 @@
   {
    "name": "Celje",
    "short": "CEL",
-   "strength": 67
-  },
-  {
-   "name": "OFI",
-   "short": "OFI",
    "strength": 67
   },
   {

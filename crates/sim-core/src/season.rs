@@ -1026,16 +1026,28 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
         match league_id {
             "bundesliga" | "premier-league" | "laliga" | "serie-a" => 4,
             "ligue-1" => 3,
-            "eredivisie" | "primeira-liga" | "super-lig" => 2,
-            "superliga" | "eliteserien" => 1,
-            _ => 2,
+            "eredivisie" | "primeira-liga" | "super-lig" | "pro-league" => 2,
+            "superliga"
+            | "eliteserien"
+            | "chance-liga"
+            | "super-league-1"
+            | "austrian-bundesliga"
+            | "scottish-premiership"
+            | "ekstraklasa" => 1,
+            _ => 1,
         }
     };
     let el_spots_for_league = |league_id: &str| -> usize {
         match league_id {
             "bundesliga" | "premier-league" | "laliga" | "serie-a" => 2,
-            "ligue-1" | "eredivisie" | "primeira-liga" | "super-lig" => 2,
-            "superliga" | "eliteserien" => 2,
+            "ligue-1" | "eredivisie" | "primeira-liga" | "super-lig" | "pro-league" => 2,
+            "superliga"
+            | "eliteserien"
+            | "chance-liga"
+            | "super-league-1"
+            | "austrian-bundesliga"
+            | "scottish-premiership"
+            | "ekstraklasa" => 2,
             _ => 2,
         }
     };

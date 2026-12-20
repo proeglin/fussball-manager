@@ -6,7 +6,7 @@ use sim_core::transfer::{new_contract_until, search_market, transfer, transfer_f
 use sim_core::GameState;
 
 #[test]
-fn all_8418_players_have_valid_contracts_and_calibrated_market_values() {
+fn all_10480_players_have_valid_contracts_and_calibrated_market_values() {
     let state = GameState::new_embedded(1);
     let mut total_players = 0usize;
     let mut expiring_2027 = 0usize;
@@ -46,10 +46,10 @@ fn all_8418_players_have_valid_contracts_and_calibrated_market_values() {
         }
     }
 
-    assert_eq!(club_count, 288, "288 Vereine erwartet");
+    assert_eq!(club_count, 363, "363 Vereine erwartet");
     assert!(
-        total_players >= 8_418,
-        "Mindestens 8.418 Spieler erwartet, gefunden: {total_players}"
+        total_players >= 10_480,
+        "Mindestens 10.480 Spieler erwartet, gefunden: {total_players}"
     );
     let expiring_pct = (expiring_2027 as f64 / total_players as f64) * 100.0;
     assert!(

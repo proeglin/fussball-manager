@@ -1,0 +1,1357 @@
+{
+ "league_id": "chance-liga",
+ "season": "2026/27",
+ "source": "Berger-Doppelrunde (Chance Liga 2026/27)",
+ "matchdays": [
+  {
+   "matchday": 1,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "SK Artis Brno",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "Sparta Prague",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "FC Zbrojovka Brno",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "FC Baník Ostrava",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "FK Pardubice",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "Bohemians 1905",
+     "date": "2026-07-25"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "FK Jablonec",
+     "date": "2026-07-25"
+    }
+   ]
+  },
+  {
+   "matchday": 2,
+   "matches": [
+    {
+     "home": "FC Zlín",
+     "away": "Slavia Prague",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "FC Zbrojovka Brno",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "Sparta Prague",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "FK Pardubice",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "FC Baník Ostrava",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "Bohemians 1905",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-08-02"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "FK Jablonec",
+     "date": "2026-08-02"
+    }
+   ]
+  },
+  {
+   "matchday": 3,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "FC Zbrojovka Brno",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "FC Zlín",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "FK Pardubice",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "Sparta Prague",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "Bohemians 1905",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "FC Baník Ostrava",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "FK Jablonec",
+     "date": "2026-08-15"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-08-15"
+    }
+   ]
+  },
+  {
+   "matchday": 4,
+   "matches": [
+    {
+     "home": "FK Teplice",
+     "away": "Slavia Prague",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "FK Pardubice",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "FC Zlín",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "Bohemians 1905",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "Sparta Prague",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "FK Jablonec",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "FC Baník Ostrava",
+     "date": "2026-08-23"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-08-23"
+    }
+   ]
+  },
+  {
+   "matchday": 5,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "FK Pardubice",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "FK Teplice",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "Bohemians 1905",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "FC Zlín",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "FK Jablonec",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "Sparta Prague",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-09-05"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "FC Baník Ostrava",
+     "date": "2026-09-05"
+    }
+   ]
+  },
+  {
+   "matchday": 6,
+   "matches": [
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "Slavia Prague",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "Bohemians 1905",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "FK Teplice",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "FK Jablonec",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "FC Zlín",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "Sparta Prague",
+     "date": "2026-09-13"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "FC Baník Ostrava",
+     "date": "2026-09-13"
+    }
+   ]
+  },
+  {
+   "matchday": 7,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "Bohemians 1905",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "FK Mladá Boleslav",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "FK Jablonec",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "FK Teplice",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "FC Zlín",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "FC Baník Ostrava",
+     "date": "2026-09-26"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "Sparta Prague",
+     "date": "2026-09-26"
+    }
+   ]
+  },
+  {
+   "matchday": 8,
+   "matches": [
+    {
+     "home": "1. FC Slovácko",
+     "away": "Slavia Prague",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "FK Jablonec",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "FK Mladá Boleslav",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "FK Teplice",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "FC Baník Ostrava",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "FC Zlín",
+     "date": "2026-10-04"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "Sparta Prague",
+     "date": "2026-10-04"
+    }
+   ]
+  },
+  {
+   "matchday": 9,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "FK Jablonec",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "1. FC Slovácko",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "FK Mladá Boleslav",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "FC Baník Ostrava",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "FK Teplice",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "Sparta Prague",
+     "date": "2026-10-17"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "FC Zlín",
+     "date": "2026-10-17"
+    }
+   ]
+  },
+  {
+   "matchday": 10,
+   "matches": [
+    {
+     "home": "FC Hradec Králové",
+     "away": "Slavia Prague",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "1. FC Slovácko",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "FC Baník Ostrava",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "FK Mladá Boleslav",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "Sparta Prague",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "FK Teplice",
+     "date": "2026-10-25"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "FC Zlín",
+     "date": "2026-10-25"
+    }
+   ]
+  },
+  {
+   "matchday": 11,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "SK Sigma Olomouc",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "FC Hradec Králové",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "FC Baník Ostrava",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "1. FC Slovácko",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "Sparta Prague",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "FK Mladá Boleslav",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "FC Zlín",
+     "date": "2026-11-07"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "FK Teplice",
+     "date": "2026-11-07"
+    }
+   ]
+  },
+  {
+   "matchday": 12,
+   "matches": [
+    {
+     "home": "FC Slovan Liberec",
+     "away": "Slavia Prague",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "FC Baník Ostrava",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "FC Hradec Králové",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "Sparta Prague",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "1. FC Slovácko",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "FC Zlín",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "FK Mladá Boleslav",
+     "date": "2026-11-15"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "FK Teplice",
+     "date": "2026-11-15"
+    }
+   ]
+  },
+  {
+   "matchday": 13,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "FC Baník Ostrava",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "FC Slovan Liberec",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "Sparta Prague",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "FC Hradec Králové",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "FC Zlín",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "1. FC Slovácko",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "FK Teplice",
+     "date": "2026-11-28"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "FK Mladá Boleslav",
+     "date": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "matchday": 14,
+   "matches": [
+    {
+     "home": "Viktoria Plzeň",
+     "away": "Slavia Prague",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "Sparta Prague",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "FC Slovan Liberec",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "FC Zlín",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "FC Hradec Králové",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "FK Teplice",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "1. FC Slovácko",
+     "date": "2026-12-06"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "FK Mladá Boleslav",
+     "date": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "matchday": 15,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "Sparta Prague",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "SK Artis Brno",
+     "away": "Viktoria Plzeň",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "FC Zlín",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "FC Slovan Liberec",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "FK Teplice",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "FC Hradec Králové",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "FK Mladá Boleslav",
+     "date": "2026-12-19"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "1. FC Slovácko",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "matchday": 16,
+   "matches": [
+    {
+     "home": "SK Artis Brno",
+     "away": "Slavia Prague",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "FC Zlín",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "Viktoria Plzeň",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "FK Teplice",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "FC Slovan Liberec",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "FK Mladá Boleslav",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "FC Hradec Králové",
+     "date": "2026-12-27"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "1. FC Slovácko",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "matchday": 17,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "FC Zlín",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "SK Artis Brno",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "FK Teplice",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "Viktoria Plzeň",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "FK Mladá Boleslav",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "FC Slovan Liberec",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "1. FC Slovácko",
+     "date": "2027-01-09"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "FC Hradec Králové",
+     "date": "2027-01-09"
+    }
+   ]
+  },
+  {
+   "matchday": 18,
+   "matches": [
+    {
+     "home": "FC Zbrojovka Brno",
+     "away": "Slavia Prague",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "FK Teplice",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "SK Artis Brno",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "FK Mladá Boleslav",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "Viktoria Plzeň",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "1. FC Slovácko",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "FC Slovan Liberec",
+     "date": "2027-01-17"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "FC Hradec Králové",
+     "date": "2027-01-17"
+    }
+   ]
+  },
+  {
+   "matchday": 19,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "FK Teplice",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "FK Pardubice",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "FK Mladá Boleslav",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "SK Artis Brno",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "1. FC Slovácko",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "Viktoria Plzeň",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "FC Hradec Králové",
+     "date": "2027-01-30"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "FC Slovan Liberec",
+     "date": "2027-01-30"
+    }
+   ]
+  },
+  {
+   "matchday": 20,
+   "matches": [
+    {
+     "home": "FK Pardubice",
+     "away": "Slavia Prague",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "FK Mladá Boleslav",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "1. FC Slovácko",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "SK Artis Brno",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "FC Hradec Králové",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "Viktoria Plzeň",
+     "date": "2027-02-07"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "FC Slovan Liberec",
+     "date": "2027-02-07"
+    }
+   ]
+  },
+  {
+   "matchday": 21,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "FK Mladá Boleslav",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Bohemians 1905",
+     "away": "FK Pardubice",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "1. FC Slovácko",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "FC Hradec Králové",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "SK Artis Brno",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "FC Slovan Liberec",
+     "date": "2027-02-20"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "Viktoria Plzeň",
+     "date": "2027-02-20"
+    }
+   ]
+  },
+  {
+   "matchday": 22,
+   "matches": [
+    {
+     "home": "Bohemians 1905",
+     "away": "Slavia Prague",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "1. FC Slovácko",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "FK Pardubice",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "FC Hradec Králové",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "FC Slovan Liberec",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "SK Artis Brno",
+     "date": "2027-02-28"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "Viktoria Plzeň",
+     "date": "2027-02-28"
+    }
+   ]
+  },
+  {
+   "matchday": 23,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "1. FC Slovácko",
+     "date": "2027-03-10"
+    },
+    {
+     "home": "FK Jablonec",
+     "away": "Bohemians 1905",
+     "date": "2027-03-10"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "FC Hradec Králové",
+     "date": "2027-03-10"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "FK Pardubice",
+     "date": "2027-03-10"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "FC Slovan Liberec",
+     "date": "2027-03-10"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-03-10"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "Viktoria Plzeň",
+     "date": "2027-03-10"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "SK Artis Brno",
+     "date": "2027-03-10"
+    }
+   ]
+  },
+  {
+   "matchday": 24,
+   "matches": [
+    {
+     "home": "FK Jablonec",
+     "away": "Slavia Prague",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "FC Hradec Králové",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "Bohemians 1905",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "FC Slovan Liberec",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "FK Pardubice",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "Viktoria Plzeň",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-03-21"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "SK Artis Brno",
+     "date": "2027-03-21"
+    }
+   ]
+  },
+  {
+   "matchday": 25,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "FC Hradec Králové",
+     "date": "2027-03-31"
+    },
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "FK Jablonec",
+     "date": "2027-03-31"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "FC Slovan Liberec",
+     "date": "2027-03-31"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "Bohemians 1905",
+     "date": "2027-03-31"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "Viktoria Plzeň",
+     "date": "2027-03-31"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "FK Pardubice",
+     "date": "2027-03-31"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "SK Artis Brno",
+     "date": "2027-03-31"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-03-31"
+    }
+   ]
+  },
+  {
+   "matchday": 26,
+   "matches": [
+    {
+     "home": "SK Sigma Olomouc",
+     "away": "Slavia Prague",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "FC Slovan Liberec",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "FK Jablonec",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "Viktoria Plzeň",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "Bohemians 1905",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "SK Artis Brno",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "FK Pardubice",
+     "date": "2027-04-10"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-04-10"
+    }
+   ]
+  },
+  {
+   "matchday": 27,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "FC Slovan Liberec",
+     "date": "2027-04-21"
+    },
+    {
+     "home": "FC Baník Ostrava",
+     "away": "SK Sigma Olomouc",
+     "date": "2027-04-21"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "Viktoria Plzeň",
+     "date": "2027-04-21"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "FK Jablonec",
+     "date": "2027-04-21"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "SK Artis Brno",
+     "date": "2027-04-21"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "Bohemians 1905",
+     "date": "2027-04-21"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-04-21"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "FK Pardubice",
+     "date": "2027-04-21"
+    }
+   ]
+  },
+  {
+   "matchday": 28,
+   "matches": [
+    {
+     "home": "FC Baník Ostrava",
+     "away": "Slavia Prague",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "Viktoria Plzeň",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "SK Sigma Olomouc",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "SK Artis Brno",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "FK Jablonec",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "Bohemians 1905",
+     "date": "2027-05-01"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "FK Pardubice",
+     "date": "2027-05-01"
+    }
+   ]
+  },
+  {
+   "matchday": 29,
+   "matches": [
+    {
+     "home": "Slavia Prague",
+     "away": "Viktoria Plzeň",
+     "date": "2027-05-12"
+    },
+    {
+     "home": "Sparta Prague",
+     "away": "FC Baník Ostrava",
+     "date": "2027-05-12"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "SK Artis Brno",
+     "date": "2027-05-12"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "SK Sigma Olomouc",
+     "date": "2027-05-12"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-05-12"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "FK Jablonec",
+     "date": "2027-05-12"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "FK Pardubice",
+     "date": "2027-05-12"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "Bohemians 1905",
+     "date": "2027-05-12"
+    }
+   ]
+  },
+  {
+   "matchday": 30,
+   "matches": [
+    {
+     "home": "Sparta Prague",
+     "away": "Slavia Prague",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "Viktoria Plzeň",
+     "away": "SK Artis Brno",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "FC Zlín",
+     "away": "FC Baník Ostrava",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "FC Slovan Liberec",
+     "away": "FC Zbrojovka Brno",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "FK Teplice",
+     "away": "SK Sigma Olomouc",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "FC Hradec Králové",
+     "away": "FK Pardubice",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "FK Mladá Boleslav",
+     "away": "FK Jablonec",
+     "date": "2027-05-22"
+    },
+    {
+     "home": "1. FC Slovácko",
+     "away": "Bohemians 1905",
+     "date": "2027-05-22"
+    }
+   ]
+  }
+ ]
+}
