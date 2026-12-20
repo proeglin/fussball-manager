@@ -2427,5 +2427,879 @@
       "file": "477.png",
       "bytes": 110143
     }
+  },
+  "nations": {
+    "ALB": {
+      "name": "Albanien",
+      "fm27_id": 752,
+      "fm27_code": "ALB",
+      "fm27_name_en": "Albania",
+      "fm27_name_de": "Albanien",
+      "file": "alb.png",
+      "bytes": 70303
+    },
+    "ALG": {
+      "name": "Algerien",
+      "fm27_id": 5,
+      "fm27_code": "ALG",
+      "fm27_name_en": "Algeria",
+      "fm27_name_de": "Algerien",
+      "file": "alg.png",
+      "bytes": 100012
+    },
+    "ANG": {
+      "name": "Angola",
+      "fm27_id": 6,
+      "fm27_code": "ANG",
+      "fm27_name_en": "Angola",
+      "fm27_name_de": "Angola",
+      "file": "ang.png",
+      "bytes": 97947
+    },
+    "ARG": {
+      "name": "Argentinien",
+      "fm27_id": 1649,
+      "fm27_code": "ARG",
+      "fm27_name_en": "Argentina",
+      "fm27_name_de": "Argentinien",
+      "file": "arg.png",
+      "bytes": 92685
+    },
+    "AUS": {
+      "name": "Australien",
+      "fm27_id": 1435,
+      "fm27_code": "AUS",
+      "fm27_name_en": "Australia",
+      "fm27_name_de": "Australien",
+      "file": "aus.png",
+      "bytes": 172370
+    },
+    "AUT": {
+      "name": "Österreich",
+      "fm27_id": 755,
+      "fm27_code": "AUT",
+      "fm27_name_en": "Austria",
+      "fm27_name_de": "Österreich",
+      "file": "aut.png",
+      "bytes": 30223
+    },
+    "BEL": {
+      "name": "Belgien",
+      "fm27_id": 757,
+      "fm27_code": "BEL",
+      "fm27_name_en": "Belgium",
+      "fm27_name_de": "Belgien",
+      "file": "bel.png",
+      "bytes": 47896
+    },
+    "BIH": {
+      "name": "Bosnien & Herzegowina",
+      "fm27_id": 759,
+      "fm27_code": "BIH",
+      "fm27_name_en": "Bosnia and Herzegovina",
+      "fm27_name_de": "Bosnien und Herzegowina",
+      "file": "bih.png",
+      "bytes": 101120
+    },
+    "BRA": {
+      "name": "Brasilien",
+      "fm27_id": 1651,
+      "fm27_code": "BRA",
+      "fm27_name_en": "Brazil",
+      "fm27_name_de": "Brasilien",
+      "file": "bra.png",
+      "bytes": 47010
+    },
+    "BUL": {
+      "name": "Bulgarien",
+      "fm27_id": 760,
+      "fm27_code": "BUL",
+      "fm27_name_en": "Bulgaria",
+      "fm27_name_de": "Bulgarien",
+      "file": "bul.png",
+      "bytes": 134603
+    },
+    "CAN": {
+      "name": "Kanada",
+      "fm27_id": 364,
+      "fm27_code": "CAN",
+      "fm27_name_en": "Canada",
+      "fm27_name_de": "Kanada",
+      "file": "can.png",
+      "bytes": 127757
+    },
+    "CHI": {
+      "name": "Chile",
+      "fm27_id": 1652,
+      "fm27_code": "CHI",
+      "fm27_name_en": "Chile",
+      "fm27_name_de": "Chile",
+      "file": "chi.png",
+      "bytes": 104290
+    },
+    "CHN": {
+      "name": "China",
+      "fm27_id": 110,
+      "fm27_code": "CHN",
+      "fm27_name_en": "China PR",
+      "fm27_name_de": "China",
+      "file": "chn.png",
+      "bytes": 85884
+    },
+    "CIV": {
+      "name": "Elfenbeinküste",
+      "fm27_id": 24,
+      "fm27_code": "CIV",
+      "fm27_name_en": "Ivory Coast",
+      "fm27_name_de": "Elfenbeinküste",
+      "file": "civ.png",
+      "bytes": 137983
+    },
+    "CMR": {
+      "name": "Kamerun",
+      "fm27_id": 11,
+      "fm27_code": "CMR",
+      "fm27_name_en": "Cameroon",
+      "fm27_name_de": "Kamerun",
+      "file": "cmr.png",
+      "bytes": 61993
+    },
+    "COD": {
+      "name": "DR Kongo",
+      "fm27_id": 53,
+      "fm27_code": "COD",
+      "fm27_name_en": "Democratic Republic of Congo",
+      "fm27_name_de": "Demokratische Rep. Kongo",
+      "file": "cod.png",
+      "bytes": 94673
+    },
+    "COL": {
+      "name": "Kolumbien",
+      "fm27_id": 1653,
+      "fm27_code": "COL",
+      "fm27_name_en": "Colombia",
+      "fm27_name_de": "Kolumbien",
+      "file": "col.png",
+      "bytes": 143764
+    },
+    "CPV": {
+      "name": "Kap Verde",
+      "fm27_id": 12,
+      "fm27_code": "CPV",
+      "fm27_name_en": "Cape Verde",
+      "fm27_name_de": "Kap Verde",
+      "file": "cpv.png",
+      "bytes": 112159
+    },
+    "CRC": {
+      "name": "Costa Rica",
+      "fm27_id": 366,
+      "fm27_code": "CRC",
+      "fm27_name_en": "Costa Rica",
+      "fm27_name_de": "Costa Rica",
+      "file": "crc.png",
+      "bytes": 129244
+    },
+    "CRO": {
+      "name": "Kroatien",
+      "fm27_id": 761,
+      "fm27_code": "CRO",
+      "fm27_name_en": "Croatia",
+      "fm27_name_de": "Kroatien",
+      "file": "cro.png",
+      "bytes": 93038
+    },
+    "CUW": {
+      "name": "Curaçao",
+      "fm27_id": 380,
+      "fm27_code": "CUW",
+      "fm27_name_en": "Curaçao",
+      "fm27_name_de": "Curaçao",
+      "file": "cuw.png",
+      "bytes": 103049
+    },
+    "CZE": {
+      "name": "Tschechien",
+      "fm27_id": 763,
+      "fm27_code": "CZE",
+      "fm27_name_en": "Czechia",
+      "fm27_name_de": "Tschechien",
+      "file": "cze.png",
+      "bytes": 118890
+    },
+    "DEN": {
+      "name": "Dänemark",
+      "fm27_id": 764,
+      "fm27_code": "DEN",
+      "fm27_name_en": "Denmark",
+      "fm27_name_de": "Dänemark",
+      "file": "den.png",
+      "bytes": 160102
+    },
+    "ECU": {
+      "name": "Ecuador",
+      "fm27_id": 1654,
+      "fm27_code": "ECU",
+      "fm27_name_en": "Ecuador",
+      "fm27_name_de": "Ecuador",
+      "file": "ecu.png",
+      "bytes": 76382
+    },
+    "EGY": {
+      "name": "Ägypten",
+      "fm27_id": 16,
+      "fm27_code": "EGY",
+      "fm27_name_en": "Egypt",
+      "fm27_name_de": "Ägypten",
+      "file": "egy.png",
+      "bytes": 95282
+    },
+    "ENG": {
+      "name": "England",
+      "fm27_id": 765,
+      "fm27_code": "ENG",
+      "fm27_name_en": "England",
+      "fm27_name_de": "England",
+      "file": "eng.png",
+      "bytes": 93457
+    },
+    "ESP": {
+      "name": "Spanien",
+      "fm27_id": 796,
+      "fm27_code": "ESP",
+      "fm27_name_en": "Spain",
+      "fm27_name_de": "Spanien",
+      "file": "esp.png",
+      "bytes": 95389
+    },
+    "FIN": {
+      "name": "Finnland",
+      "fm27_id": 768,
+      "fm27_code": "FIN",
+      "fm27_name_en": "Finland",
+      "fm27_name_de": "Finnland",
+      "file": "fin.png",
+      "bytes": 114894
+    },
+    "FRA": {
+      "name": "Frankreich",
+      "fm27_id": 769,
+      "fm27_code": "FRA",
+      "fm27_name_en": "France",
+      "fm27_name_de": "Frankreich",
+      "file": "fra.png",
+      "bytes": 38247
+    },
+    "GEO": {
+      "name": "Georgien",
+      "fm27_id": 770,
+      "fm27_code": "GEO",
+      "fm27_name_en": "Georgia",
+      "fm27_name_de": "Georgien",
+      "file": "geo.png",
+      "bytes": 95819
+    },
+    "GER": {
+      "name": "Deutschland",
+      "fm27_id": 771,
+      "fm27_code": "GER",
+      "fm27_name_en": "Germany",
+      "fm27_name_de": "Deutschland",
+      "file": "ger.png",
+      "bytes": 159968
+    },
+    "GHA": {
+      "name": "Ghana",
+      "fm27_id": 21,
+      "fm27_code": "GHA",
+      "fm27_name_en": "Ghana",
+      "fm27_name_de": "Ghana",
+      "file": "gha.png",
+      "bytes": 49960
+    },
+    "GRE": {
+      "name": "Griechenland",
+      "fm27_id": 772,
+      "fm27_code": "GRE",
+      "fm27_name_en": "Greece",
+      "fm27_name_de": "Griechenland",
+      "file": "gre.png",
+      "bytes": 79774
+    },
+    "HAI": {
+      "name": "Haiti",
+      "fm27_id": 375,
+      "fm27_code": "HAI",
+      "fm27_name_en": "Haiti",
+      "fm27_name_de": "Haiti",
+      "file": "hai.png",
+      "bytes": 92082
+    },
+    "HON": {
+      "name": "Honduras",
+      "fm27_id": 376,
+      "fm27_code": "HON",
+      "fm27_name_en": "Honduras",
+      "fm27_name_de": "Honduras",
+      "file": "hon.png",
+      "bytes": 312422
+    },
+    "HUN": {
+      "name": "Ungarn",
+      "fm27_id": 773,
+      "fm27_code": "HUN",
+      "fm27_name_en": "Hungary",
+      "fm27_name_de": "Ungarn",
+      "file": "hun.png",
+      "bytes": 98108
+    },
+    "IRL": {
+      "name": "Irland",
+      "fm27_id": 789,
+      "fm27_code": "IRL",
+      "fm27_name_en": "Republic of Ireland",
+      "fm27_name_de": "Irland",
+      "file": "irl.png",
+      "bytes": 88467
+    },
+    "IRN": {
+      "name": "Iran",
+      "fm27_id": 114,
+      "fm27_code": "IRN",
+      "fm27_name_en": "Iran",
+      "fm27_name_de": "Iran",
+      "file": "irn.png",
+      "bytes": 104947
+    },
+    "IRQ": {
+      "name": "Irak",
+      "fm27_id": 115,
+      "fm27_code": "IRQ",
+      "fm27_name_en": "Iraq",
+      "fm27_name_de": "Irak",
+      "file": "irq.png",
+      "bytes": 69578
+    },
+    "ISL": {
+      "name": "Island",
+      "fm27_id": 774,
+      "fm27_code": "ISL",
+      "fm27_name_en": "Iceland",
+      "fm27_name_de": "Island",
+      "file": "isl.png",
+      "bytes": 104192
+    },
+    "ITA": {
+      "name": "Italien",
+      "fm27_id": 776,
+      "fm27_code": "ITA",
+      "fm27_name_en": "Italy",
+      "fm27_name_de": "Italien",
+      "file": "ita.png",
+      "bytes": 58962
+    },
+    "JAM": {
+      "name": "Jamaika",
+      "fm27_id": 377,
+      "fm27_code": "JAM",
+      "fm27_name_en": "Jamaica",
+      "fm27_name_de": "Jamaika",
+      "file": "jam.png",
+      "bytes": 69800
+    },
+    "JOR": {
+      "name": "Jordanien",
+      "fm27_id": 117,
+      "fm27_code": "JOR",
+      "fm27_name_en": "Jordan",
+      "fm27_name_de": "Jordanien",
+      "file": "jor.png",
+      "bytes": 135209
+    },
+    "JPN": {
+      "name": "Japan",
+      "fm27_id": 116,
+      "fm27_code": "JPN",
+      "fm27_name_en": "Japan",
+      "fm27_name_de": "Japan",
+      "file": "jpn.png",
+      "bytes": 61692
+    },
+    "KOR": {
+      "name": "Südkorea",
+      "fm27_id": 135,
+      "fm27_code": "KOR",
+      "fm27_name_en": "South Korea",
+      "fm27_name_de": "Südkorea",
+      "file": "kor.png",
+      "bytes": 51860
+    },
+    "KSA": {
+      "name": "Saudi-Arabien",
+      "fm27_id": 133,
+      "fm27_code": "KSA",
+      "fm27_name_en": "Saudi Arabia",
+      "fm27_name_de": "Saudi-Arabien",
+      "file": "ksa.png",
+      "bytes": 109056
+    },
+    "LVA": {
+      "name": "Lettland",
+      "fm27_id": 777,
+      "fm27_code": "LVA",
+      "fm27_name_en": "Latvia",
+      "fm27_name_de": "Lettland",
+      "file": "lva.png",
+      "bytes": 69583
+    },
+    "MAR": {
+      "name": "Marokko",
+      "fm27_id": 34,
+      "fm27_code": "MAR",
+      "fm27_name_en": "Morocco",
+      "fm27_name_de": "Marokko",
+      "file": "mar.png",
+      "bytes": 69311
+    },
+    "MEX": {
+      "name": "Mexiko",
+      "fm27_id": 379,
+      "fm27_code": "MEX",
+      "fm27_name_en": "Mexico",
+      "fm27_name_de": "Mexiko",
+      "file": "mex.png",
+      "bytes": 118659
+    },
+    "MKD": {
+      "name": "Nordmazedonien",
+      "fm27_id": 781,
+      "fm27_code": "MKD",
+      "fm27_name_en": "North Macedonia",
+      "fm27_name_de": "Nordmazedonien",
+      "file": "mkd.png",
+      "bytes": 71806
+    },
+    "NED": {
+      "name": "Niederlande",
+      "fm27_id": 784,
+      "fm27_code": "NED",
+      "fm27_name_en": "Netherlands",
+      "fm27_name_de": "Niederlande",
+      "file": "ned.png",
+      "bytes": 82298
+    },
+    "NGA": {
+      "name": "Nigeria",
+      "fm27_id": 38,
+      "fm27_code": "NGA",
+      "fm27_name_en": "Nigeria",
+      "fm27_name_de": "Nigeria",
+      "file": "nga.png",
+      "bytes": 66725
+    },
+    "NIR": {
+      "name": "Nordirland",
+      "fm27_id": 785,
+      "fm27_code": "NIR",
+      "fm27_name_en": "Northern Ireland",
+      "fm27_name_de": "Nordirland",
+      "file": "nir.png",
+      "bytes": 113044
+    },
+    "NOR": {
+      "name": "Norwegen",
+      "fm27_id": 786,
+      "fm27_code": "NOR",
+      "fm27_name_en": "Norway",
+      "fm27_name_de": "Norwegen",
+      "file": "nor.png",
+      "bytes": 105737
+    },
+    "NZL": {
+      "name": "Neuseeland",
+      "fm27_id": 1438,
+      "fm27_code": "NZL",
+      "fm27_name_en": "New Zealand",
+      "fm27_name_de": "Neuseeland",
+      "file": "nzl.png",
+      "bytes": 69321
+    },
+    "PAN": {
+      "name": "Panama",
+      "fm27_id": 382,
+      "fm27_code": "PAN",
+      "fm27_name_en": "Panama",
+      "fm27_name_de": "Panama",
+      "file": "pan.png",
+      "bytes": 129360
+    },
+    "PAR": {
+      "name": "Paraguay",
+      "fm27_id": 1655,
+      "fm27_code": "PAR",
+      "fm27_name_en": "Paraguay",
+      "fm27_name_de": "Paraguay",
+      "file": "par.png",
+      "bytes": 94243
+    },
+    "PER": {
+      "name": "Peru",
+      "fm27_id": 1656,
+      "fm27_code": "PER",
+      "fm27_name_en": "Peru",
+      "fm27_name_de": "Peru",
+      "file": "per.png",
+      "bytes": 81750
+    },
+    "POL": {
+      "name": "Polen",
+      "fm27_id": 787,
+      "fm27_code": "POL",
+      "fm27_name_en": "Poland",
+      "fm27_name_de": "Polen",
+      "file": "pol.png",
+      "bytes": 116540
+    },
+    "POR": {
+      "name": "Portugal",
+      "fm27_id": 788,
+      "fm27_code": "POR",
+      "fm27_name_en": "Portugal",
+      "fm27_name_de": "Portugal",
+      "file": "por.png",
+      "bytes": 68559
+    },
+    "PRK": {
+      "name": "Nordkorea",
+      "fm27_id": 129,
+      "fm27_code": "PRK",
+      "fm27_name_en": "North Korea",
+      "fm27_name_de": "Nordkorea",
+      "file": "prk.png",
+      "bytes": 85036
+    },
+    "QAT": {
+      "name": "Katar",
+      "fm27_id": 132,
+      "fm27_code": "QAT",
+      "fm27_name_en": "Qatar",
+      "fm27_name_de": "Katar",
+      "file": "qat.png",
+      "bytes": 143158
+    },
+    "ROU": {
+      "name": "Rumänien",
+      "fm27_id": 790,
+      "fm27_code": "ROU",
+      "fm27_name_en": "Romania",
+      "fm27_name_de": "Rumänien",
+      "file": "rou.png",
+      "bytes": 77594
+    },
+    "RSA": {
+      "name": "Südafrika",
+      "fm27_id": 45,
+      "fm27_code": "RSA",
+      "fm27_name_en": "South Africa",
+      "fm27_name_de": "Südafrika",
+      "file": "rsa.png",
+      "bytes": 85167
+    },
+    "RUS": {
+      "name": "Russland",
+      "fm27_id": 791,
+      "fm27_code": "RUS",
+      "fm27_name_en": "Russia",
+      "fm27_name_de": "Russland",
+      "file": "rus.png",
+      "bytes": 112827
+    },
+    "SCO": {
+      "name": "Schottland",
+      "fm27_id": 793,
+      "fm27_code": "SCO",
+      "fm27_name_en": "Scotland",
+      "fm27_name_de": "Schottland",
+      "file": "sco.png",
+      "bytes": 103142
+    },
+    "SEN": {
+      "name": "Senegal",
+      "fm27_id": 41,
+      "fm27_code": "SEN",
+      "fm27_name_en": "Senegal",
+      "fm27_name_de": "Senegal",
+      "file": "sen.png",
+      "bytes": 107954
+    },
+    "SRB": {
+      "name": "Serbien",
+      "fm27_id": 802,
+      "fm27_code": "SRB",
+      "fm27_name_en": "Serbia",
+      "fm27_name_de": "Serbien",
+      "file": "srb.png",
+      "bytes": 121658
+    },
+    "SUI": {
+      "name": "Schweiz",
+      "fm27_id": 798,
+      "fm27_code": "SUI",
+      "fm27_name_en": "Switzerland",
+      "fm27_name_de": "Schweiz",
+      "file": "sui.png",
+      "bytes": 121675
+    },
+    "SVK": {
+      "name": "Slowakei",
+      "fm27_id": 794,
+      "fm27_code": "SVK",
+      "fm27_name_en": "Slovakia",
+      "fm27_name_de": "Slowakei",
+      "file": "svk.png",
+      "bytes": 73974
+    },
+    "SVN": {
+      "name": "Slowenien",
+      "fm27_id": 795,
+      "fm27_code": "SVN",
+      "fm27_name_en": "Slovenia",
+      "fm27_name_de": "Slowenien",
+      "file": "svn.png",
+      "bytes": 82249
+    },
+    "SWE": {
+      "name": "Schweden",
+      "fm27_id": 797,
+      "fm27_code": "SWE",
+      "fm27_name_en": "Sweden",
+      "fm27_name_de": "Schweden",
+      "file": "swe.png",
+      "bytes": 79991
+    },
+    "TOG": {
+      "name": "Togo",
+      "fm27_id": 50,
+      "fm27_code": "TOG",
+      "fm27_name_en": "Togo",
+      "fm27_name_de": "Togo",
+      "file": "tog.png",
+      "bytes": 85968
+    },
+    "TRI": {
+      "name": "Trinidad & Tobago",
+      "fm27_id": 389,
+      "fm27_code": "TRI",
+      "fm27_name_en": "Trinidad and Tobago",
+      "fm27_name_de": "Trinidad & Tobago",
+      "file": "tri.png",
+      "bytes": 118913
+    },
+    "TUN": {
+      "name": "Tunesien",
+      "fm27_id": 51,
+      "fm27_code": "TUN",
+      "fm27_name_en": "Tunisia",
+      "fm27_name_de": "Tunesien",
+      "file": "tun.png",
+      "bytes": 111065
+    },
+    "TUR": {
+      "name": "Türkei",
+      "fm27_id": 799,
+      "fm27_code": "TUR",
+      "fm27_name_en": "Türkiye",
+      "fm27_name_de": "Türkei",
+      "file": "tur.png",
+      "bytes": 102611
+    },
+    "UKR": {
+      "name": "Ukraine",
+      "fm27_id": 800,
+      "fm27_code": "UKR",
+      "fm27_name_en": "Ukraine",
+      "fm27_name_de": "Ukraine",
+      "file": "ukr.png",
+      "bytes": 80439
+    },
+    "URU": {
+      "name": "Uruguay",
+      "fm27_id": 1657,
+      "fm27_code": "URU",
+      "fm27_name_en": "Uruguay",
+      "fm27_name_de": "Uruguay",
+      "file": "uru.png",
+      "bytes": 65842
+    },
+    "USA": {
+      "name": "USA",
+      "fm27_id": 390,
+      "fm27_code": "USA",
+      "fm27_name_en": "United States",
+      "fm27_name_de": "USA",
+      "file": "usa.png",
+      "bytes": 119189
+    },
+    "UZB": {
+      "name": "Usbekistan",
+      "fm27_id": 144,
+      "fm27_code": "UZB",
+      "fm27_name_en": "Uzbekistan",
+      "fm27_name_de": "Usbekistan",
+      "file": "uzb.png",
+      "bytes": 111766
+    },
+    "WAL": {
+      "name": "Wales",
+      "fm27_id": 801,
+      "fm27_code": "WAL",
+      "fm27_name_en": "Wales",
+      "fm27_name_de": "Wales",
+      "file": "wal.png",
+      "bytes": 125177
+    },
+    "YUG": {
+      "name": "Jugoslawien",
+      "fm27_id": 62003815,
+      "fm27_code": "YUG",
+      "fm27_name_en": "Yugoslavia",
+      "fm27_name_de": "Jugoslawien",
+      "file": "yug.png",
+      "bytes": 55659
+    }
+  },
+  "trophies": {
+    "bundesliga": {
+      "fm27_id": 22,
+      "fm27_name": "Bundesliga",
+      "file": "bundesliga.png",
+      "bytes": 157699
+    },
+    "bundesliga2": {
+      "fm27_id": 23,
+      "fm27_name": "Bundesliga 2",
+      "file": "bundesliga2.png",
+      "bytes": 122411
+    },
+    "premier-league": {
+      "fm27_id": 11,
+      "fm27_name": "Premier League",
+      "file": "premier-league.png",
+      "bytes": 137805
+    },
+    "championship": {
+      "fm27_id": 12,
+      "fm27_name": "Sky Bet Championship",
+      "file": "championship.png",
+      "bytes": 69973
+    },
+    "laliga": {
+      "fm27_id": 67,
+      "fm27_name": "Spanish First Division",
+      "file": "laliga.png",
+      "bytes": 80885
+    },
+    "laliga2": {
+      "fm27_id": 68,
+      "fm27_name": "Spanish Second Division",
+      "file": "laliga2.png",
+      "bytes": 88518
+    },
+    "serie-a": {
+      "fm27_id": 32,
+      "fm27_name": "Italian Serie A",
+      "file": "serie-a.png",
+      "bytes": 57965
+    },
+    "serie-b": {
+      "fm27_id": 33,
+      "fm27_name": "Serie BKT",
+      "file": "serie-b.png",
+      "bytes": 45878
+    },
+    "ligue-1": {
+      "fm27_id": 16,
+      "fm27_name": "Ligue 1 McDonald's",
+      "file": "ligue-1.png",
+      "bytes": 84733
+    },
+    "eredivisie": {
+      "fm27_id": 29,
+      "fm27_name": "VriendenLoterij Eredivisie",
+      "file": "eredivisie.png",
+      "bytes": 148695
+    },
+    "superliga": {
+      "fm27_id": 6,
+      "fm27_name": "3F Superliga",
+      "file": "superliga.png",
+      "bytes": 91485
+    },
+    "eliteserien": {
+      "fm27_id": 1300397,
+      "fm27_name": "Norwegian Premier Division",
+      "file": "eliteserien.png",
+      "bytes": 71852
+    },
+    "primeira-liga": {
+      "fm27_id": 60,
+      "fm27_name": "Portuguese Premier League",
+      "file": "primeira-liga.png",
+      "bytes": 67786
+    },
+    "super-lig": {
+      "fm27_id": 130286,
+      "fm27_name": "Turkish Super League",
+      "file": "super-lig.png",
+      "bytes": 83182
+    },
+    "dfb-pokal": {
+      "fm27_id": 1301410,
+      "fm27_name": "DFB-Pokal",
+      "file": "dfb-pokal.png",
+      "bytes": 78266
+    },
+    "fa-cup": {
+      "fm27_id": 1301426,
+      "fm27_name": "English FA Cup",
+      "file": "fa-cup.png",
+      "bytes": 120528
+    },
+    "copa-del-rey": {
+      "fm27_id": 1301422,
+      "fm27_name": "Spanish Cup",
+      "file": "copa-del-rey.png",
+      "bytes": 54355
+    },
+    "coppa-italia": {
+      "fm27_id": 1301412,
+      "fm27_name": "Italian Cup",
+      "file": "coppa-italia.png",
+      "bytes": 61094
+    },
+    "champions-league": {
+      "fm27_id": 1301394,
+      "fm27_name": "UEFA Champions League",
+      "file": "champions-league.png",
+      "bytes": 88300
+    },
+    "europa-league": {
+      "fm27_id": 1301396,
+      "fm27_name": "UEFA Europa League",
+      "file": "europa-league.png",
+      "bytes": 75828
+    },
+    "world_cup": {
+      "fm27_id": 1301385,
+      "fm27_name": "FIFA World Cup",
+      "file": "world_cup.png",
+      "bytes": 70048
+    },
+    "euro": {
+      "fm27_id": 1301388,
+      "fm27_name": "European Football Championship",
+      "file": "euro.png",
+      "bytes": 63486
+    }
   }
 }

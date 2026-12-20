@@ -119,8 +119,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Lokale HD-Vereins- und Wettbewerbslogos: Stale-While-Revalidate im persistenten LOGO_CACHE
-  // (ohne das Precache-Array mit 288+ Einzeldateien zu sprengen).
+  // Lokale HD-Grafiken (./logos/clubs/, ./logos/competitions/, ./logos/nations/, ./logos/trophies/):
+  // Stale-While-Revalidate im persistenten LOGO_CACHE (ohne das Precache-Array aufzublaehen).
   if (url.pathname.startsWith(`${basePath}logos/`)) {
     event.respondWith(staleWhileRevalidate(request, LOGO_CACHE));
     return;

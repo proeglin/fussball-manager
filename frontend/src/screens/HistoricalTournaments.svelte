@@ -8,10 +8,12 @@
     type TournamentMatchEvent,
     type TournamentView,
   } from "../lib/api";
+  import NationLogo from "../lib/NationLogo.svelte";
   import PlayerAvatar from "../lib/PlayerAvatar.svelte";
   import { positionBadgeClass, positionLabel } from "../lib/positions";
   import { tournamentStorage } from "../lib/storage";
   import TournamentSquadModal from "../lib/TournamentSquadModal.svelte";
+  import TrophyLogo from "../lib/TrophyLogo.svelte";
 
   let {
     onback,
@@ -240,31 +242,40 @@
   <!-- Modus-Kopfzeile -->
   <div class="nv-panel relative flex flex-wrap items-center justify-between gap-4 p-5 md:p-6">
     <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
-    <div class="space-y-1">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
-          Eigenständiger Modus
-        </span>
-        <span class="nv-badge border border-white/15 bg-[#121212] text-nv-ash">
-          OpenFootball Originaldaten (ab 1998)
-        </span>
+    <div class="flex min-w-0 items-center gap-4">
+      {#if viewMode === "active" && active}
+        <TrophyLogo
+          id={active.kind}
+          size={48}
+          framed
+          title={active.kind === "world_cup" ? "FIFA WM-Pokal" : "UEFA EM-Pokal"} />
+      {/if}
+      <div class="min-w-0 space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
+            Eigenständiger Modus
+          </span>
+          <span class="nv-badge border border-white/15 bg-[#121212] text-nv-ash">
+            OpenFootball Originaldaten (ab 1998)
+          </span>
+        </div>
+        <h2 class="text-2xl font-bold tracking-tight text-nv-on-dark md:text-3xl">
+          {#if viewMode === "active" && active}
+            {active.name} · {active.host}
+          {:else}
+            Historische Turniere – WM &amp; EM
+          {/if}
+        </h2>
+        <p class="max-w-2xl text-sm text-nv-on-dark-mute">
+          {#if viewMode === "active" && active}
+            {active.format_label} · Aktuelle Phase:
+            <strong class="text-nv-on-dark">{active.current_round_label}</strong>
+          {:else}
+            Originalteams und Originalgruppen aller Welt- und Europameisterschaften ab 1998. Vollständig
+            getrennt von deiner Saison-Simulation.
+          {/if}
+        </p>
       </div>
-      <h2 class="text-2xl font-bold tracking-tight text-nv-on-dark md:text-3xl">
-        {#if viewMode === "active" && active}
-          {active.name} · {active.host}
-        {:else}
-          Historische Turniere – WM &amp; EM
-        {/if}
-      </h2>
-      <p class="max-w-2xl text-sm text-nv-on-dark-mute">
-        {#if viewMode === "active" && active}
-          {active.format_label} · Aktuelle Phase:
-          <strong class="text-nv-on-dark">{active.current_round_label}</strong>
-        {:else}
-          Originalteams und Originalgruppen aller Welt- und Europameisterschaften ab 1998. Vollständig
-          getrennt von deiner Saison-Simulation.
-        {/if}
-      </p>
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
@@ -340,12 +351,15 @@
           {/if}
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span
-                class="nv-badge border uppercase tracking-wider {item.kind === 'world_cup'
-                  ? 'border-nv-primary/50 bg-nv-primary/15 text-nv-primary'
-                  : 'border-white/20 bg-[#121212] text-nv-on-dark'}">
-                {item.kind === "world_cup" ? "WM" : "EM"}
-              </span>
+              <div class="flex items-center gap-2">
+                <TrophyLogo id={item.kind} size={24} title={item.kind === "world_cup" ? "WM-Pokal" : "EM-Pokal"} />
+                <span
+                  class="nv-badge border uppercase tracking-wider {item.kind === 'world_cup'
+                    ? 'border-nv-primary/50 bg-nv-primary/15 text-nv-primary'
+                    : 'border-white/20 bg-[#121212] text-nv-on-dark'}">
+                  {item.kind === "world_cup" ? "WM" : "EM"}
+                </span>
+              </div>
               <div class="flex items-center gap-2">
                 {#if isRunning}
                   <span class="nv-badge border border-nv-primary bg-nv-primary text-nv-on-primary">
@@ -411,29 +425,37 @@
       <div class="relative rounded-[2px] border-2 border-nv-primary bg-[#121a08] p-5 md:p-6">
         <span class="absolute top-0 left-0 size-4 bg-nv-primary" aria-hidden="true"></span>
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <span class="nv-badge border border-nv-primary bg-nv-primary text-nv-on-primary">
-              Turniersieger · {active.name}
-            </span>
-            <h3 class="text-3xl font-bold tracking-tight text-nv-on-dark">
-              {active.champion.name}
-              <span class="ml-2 text-lg font-bold text-nv-primary">({active.champion.code})</span>
-            </h3>
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-nv-on-dark-mute nv-num">
-              {#if finalMatch}
-                <span>
-                  Finale: <strong class="text-nv-on-dark">{finalMatch.home_name} {finalMatch.home_goals}:{finalMatch.away_goals} {finalMatch.away_name}</strong>
-                  {#if decisionBadge(finalMatch.decision, finalMatch)}
-                    <span class="ml-1 text-nv-primary">{decisionBadge(finalMatch.decision, finalMatch)}</span>
-                  {/if}
-                </span>
-              {/if}
-              {#if active.runner_up}
-                <span>Finalist: <strong class="text-nv-on-dark">{active.runner_up.name}</strong></span>
-              {/if}
-              {#if active.third_place}
-                <span>Platz 3: <strong class="text-nv-on-dark">{active.third_place.name}</strong></span>
-              {/if}
+          <div class="flex min-w-0 items-center gap-4">
+            <TrophyLogo
+              id={active.kind}
+              size={52}
+              framed
+              title={active.kind === "world_cup" ? "FIFA WM-Pokal" : "UEFA EM-Pokal"} />
+            <div class="min-w-0 space-y-1.5">
+              <span class="nv-badge border border-nv-primary bg-nv-primary text-nv-on-primary">
+                Turniersieger · {active.name}
+              </span>
+              <h3 class="flex flex-wrap items-center gap-2.5 text-3xl font-bold tracking-tight text-nv-on-dark">
+                <NationLogo code={active.champion.code} name={active.champion.name} size={34} />
+                <span>{active.champion.name}</span>
+                <span class="text-lg font-bold text-nv-primary">({active.champion.code})</span>
+              </h3>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-nv-on-dark-mute nv-num">
+                {#if finalMatch}
+                  <span>
+                    Finale: <strong class="text-nv-on-dark">{finalMatch.home_name} {finalMatch.home_goals}:{finalMatch.away_goals} {finalMatch.away_name}</strong>
+                    {#if decisionBadge(finalMatch.decision, finalMatch)}
+                      <span class="ml-1 text-nv-primary">{decisionBadge(finalMatch.decision, finalMatch)}</span>
+                    {/if}
+                  </span>
+                {/if}
+                {#if active.runner_up}
+                  <span>Finalist: <strong class="text-nv-on-dark">{active.runner_up.name}</strong></span>
+                {/if}
+                {#if active.third_place}
+                  <span>Platz 3: <strong class="text-nv-on-dark">{active.third_place.name}</strong></span>
+                {/if}
+              </div>
             </div>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -528,12 +550,12 @@
             <table class="w-full text-left text-xs nv-num">
               <thead>
                 <tr class="border-b border-white/10 text-[11px] uppercase text-nv-ash">
-                  <th class="px-2 py-1.5">#</th>
-                  <th class="px-1.5 py-1.5">Team</th>
-                  <th class="px-1.5 py-1.5 text-right">Sp</th>
-                  <th class="px-1.5 py-1.5 text-right">Tore</th>
-                  <th class="px-1.5 py-1.5 text-right">Diff</th>
-                  <th class="px-2 py-1.5 text-right">Pkt</th>
+                  <th class="w-6 px-2 py-1.5">#</th>
+                  <th class="px-1 py-1.5">Team</th>
+                  <th class="w-7 px-1 py-1.5 text-right">Sp</th>
+                  <th class="w-10 px-1 py-1.5 text-right">Tore</th>
+                  <th class="w-8 px-1 py-1.5 text-right">Diff</th>
+                  <th class="w-8 px-2 py-1.5 text-right">Pkt</th>
                 </tr>
               </thead>
               <tbody>
@@ -548,23 +570,23 @@
                         : 'text-nv-ash'}">
                       {row.rank}
                     </td>
-                    <td class="px-1.5 py-0.5">
+                    <td class="max-w-0 px-1 py-0.5">
                       <button
                         type="button"
-                        class="group flex min-h-9 w-full items-center gap-1.5 py-1.5 text-left transition-colors hover:text-nv-primary"
-                        title="Kader von {row.name} anzeigen"
+                        class="group flex min-h-9 w-full min-w-0 items-center gap-1.5 py-1.5 text-left transition-colors hover:text-nv-primary"
+                        title="Kader von {row.name} ({row.code}) anzeigen"
                         onclick={() => openSquad(row.code, row.name)}>
-                        <span class="font-bold text-nv-on-dark underline-offset-2 group-hover:text-nv-primary group-hover:underline">
+                        <NationLogo code={row.code} name={row.name} size={18} />
+                        <span class="truncate font-bold text-nv-on-dark underline-offset-2 group-hover:text-nv-primary group-hover:underline">
                           {row.name}
                         </span>
-                        <span class="text-[10px] text-nv-ash">{row.code}</span>
                       </button>
                     </td>
-                    <td class="px-1.5 py-1.5 text-right text-nv-on-dark-mute">{row.played}</td>
-                    <td class="px-1.5 py-1.5 text-right text-nv-on-dark-mute">
+                    <td class="px-1 py-1.5 text-right text-nv-on-dark-mute">{row.played}</td>
+                    <td class="px-1 py-1.5 text-right text-nv-on-dark-mute">
                       {row.goals_for}:{row.goals_against}
                     </td>
-                    <td class="px-1.5 py-1.5 text-right text-nv-on-dark-mute">
+                    <td class="px-1 py-1.5 text-right text-nv-on-dark-mute">
                       {row.goal_diff > 0 ? `+${row.goal_diff}` : row.goal_diff}
                     </td>
                     <td class="px-2 py-1.5 text-right font-bold text-nv-on-dark">{row.points}</td>
@@ -616,7 +638,8 @@
                         class="inline-flex min-h-9 items-center gap-1.5 py-1.5 font-bold text-nv-on-dark underline-offset-2 hover:text-nv-primary hover:underline"
                         title="Kader von {row.name} anzeigen"
                         onclick={() => openSquad(row.code, row.name)}>
-                        {row.name}
+                        <NationLogo code={row.code} name={row.name} size={20} />
+                        <span>{row.name}</span>
                         <span class="text-[10px] font-normal text-nv-ash">{row.code}</span>
                       </button>
                     </td>
@@ -679,10 +702,11 @@
               <div class="text-right">
                 <button
                   type="button"
-                  class="inline-flex min-h-9 items-center py-1 text-right text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.home_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
+                  class="inline-flex min-h-9 items-center justify-end gap-2 py-1 text-right text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.home_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
                   title="Kader von {m.home_name} anzeigen"
                   onclick={() => openSquad(m.home_code, m.home_name)}>
-                  {m.home_name}
+                  <span>{m.home_name}</span>
+                  <NationLogo code={m.home_code} name={m.home_name} size={22} />
                 </button>
                 <div class="text-[11px] text-nv-ash">{m.home_code}</div>
               </div>
@@ -698,10 +722,11 @@
               <div class="text-left">
                 <button
                   type="button"
-                  class="inline-flex min-h-9 items-center py-1 text-left text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.away_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
+                  class="inline-flex min-h-9 items-center justify-start gap-2 py-1 text-left text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.away_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
                   title="Kader von {m.away_name} anzeigen"
                   onclick={() => openSquad(m.away_code, m.away_name)}>
-                  {m.away_name}
+                  <NationLogo code={m.away_code} name={m.away_name} size={22} />
+                  <span>{m.away_name}</span>
                 </button>
                 <div class="text-[11px] text-nv-ash">{m.away_code}</div>
               </div>
@@ -909,10 +934,11 @@
                         : 'bg-[#101010] text-nv-on-dark-mute'}">
                       <button
                         type="button"
-                        class="inline-flex min-h-9 items-center truncate py-1 text-left underline-offset-2 hover:text-nv-primary hover:underline"
+                        class="inline-flex min-h-9 min-w-0 items-center gap-1.5 py-1 text-left underline-offset-2 hover:text-nv-primary hover:underline"
                         title="Kader von {m.home_name} anzeigen"
                         onclick={() => openSquad(m.home_code, m.home_name)}>
-                        {m.home_name}
+                        <NationLogo code={m.home_code} name={m.home_name} size={18} />
+                        <span class="truncate">{m.home_name}</span>
                       </button>
                       <span class="ml-2 font-bold text-nv-on-dark">
                         {m.played ? m.home_goals : "–"}
@@ -924,10 +950,11 @@
                         : 'bg-[#101010] text-nv-on-dark-mute'}">
                       <button
                         type="button"
-                        class="inline-flex min-h-9 items-center truncate py-1 text-left underline-offset-2 hover:text-nv-primary hover:underline"
+                        class="inline-flex min-h-9 min-w-0 items-center gap-1.5 py-1 text-left underline-offset-2 hover:text-nv-primary hover:underline"
                         title="Kader von {m.away_name} anzeigen"
                         onclick={() => openSquad(m.away_code, m.away_name)}>
-                        {m.away_name}
+                        <NationLogo code={m.away_code} name={m.away_name} size={18} />
+                        <span class="truncate">{m.away_name}</span>
                       </button>
                       <span class="ml-2 font-bold text-nv-on-dark">
                         {m.played ? m.away_goals : "–"}
@@ -1021,11 +1048,12 @@
                     <td>
                       <button
                         type="button"
-                        class="inline-flex min-h-9 items-center py-1 font-bold text-nv-on-dark underline-offset-2 hover:text-nv-primary hover:underline"
+                        class="inline-flex min-h-9 items-center gap-2 py-1 font-bold text-nv-on-dark underline-offset-2 hover:text-nv-primary hover:underline"
                         title="Kader von {row.team_name} anzeigen"
                         onclick={() => openSquad(row.team_code, row.team_name)}>
-                        {row.team_name}
-                        <span class="ml-1 text-[11px] font-normal text-nv-ash">{row.team_code}</span>
+                        <NationLogo code={row.team_code} name={row.team_name} size={20} />
+                        <span>{row.team_name}</span>
+                        <span class="text-[11px] font-normal text-nv-ash">{row.team_code}</span>
                       </button>
                     </td>
                     <td class="num font-bold text-nv-primary">{row.goals}</td>

@@ -2,6 +2,7 @@
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import CompLogo from "./CompLogo.svelte";
   import Logo from "./Logo.svelte";
+  import TrophyLogo from "./TrophyLogo.svelte";
   import { api, type AdvanceSeasonResult, type Overview, type SeasonSummary } from "./api";
 
   let {
@@ -118,9 +119,12 @@
                             <p class="truncate text-sm font-bold text-nv-on-dark">{lg.champion.club_name}</p>
                           </div>
                         </div>
-                        <span class="nv-badge nv-num bg-nv-primary text-nv-on-primary">
-                          {lg.champion_points} Pkt
-                        </span>
+                        <div class="flex shrink-0 items-center gap-2">
+                          <TrophyLogo id={lg.league_id} size={30} title={`${lg.league_name} Trophäe`} />
+                          <span class="nv-badge nv-num bg-nv-primary text-nv-on-primary">
+                            {lg.champion_points} Pkt
+                          </span>
+                        </div>
                       </div>
 
                       {#if lg.top_scorer}
@@ -163,14 +167,17 @@
                           {cup.final_score}
                         </span>
                       </div>
-                      <div class="flex items-center gap-2.5">
-                        <Logo name={cup.winner.club_name} size={26} />
-                        <div class="min-w-0">
-                          <p class="truncate text-sm font-bold text-nv-on-dark">{cup.winner.club_name}</p>
-                          {#if cup.runner_up}
-                            <p class="truncate text-xs text-nv-ash">Finale vs. {cup.runner_up.club_name}</p>
-                          {/if}
+                      <div class="flex items-center justify-between gap-2.5">
+                        <div class="flex min-w-0 items-center gap-2.5">
+                          <Logo name={cup.winner.club_name} size={26} />
+                          <div class="min-w-0">
+                            <p class="truncate text-sm font-bold text-nv-on-dark">{cup.winner.club_name}</p>
+                            {#if cup.runner_up}
+                              <p class="truncate text-xs text-nv-ash">Finale vs. {cup.runner_up.club_name}</p>
+                            {/if}
+                          </div>
                         </div>
+                        <TrophyLogo id={cup.competition_id} size={30} title={`${cup.competition_name} Pokal`} />
                       </div>
                     </div>
                   {/each}

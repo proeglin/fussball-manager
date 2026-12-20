@@ -6,6 +6,7 @@
     type TournamentPlayer,
     type TournamentTeamSquad,
   } from "./api";
+  import NationLogo from "./NationLogo.svelte";
   import PlayerAttributesPanel from "./PlayerAttributesPanel.svelte";
   import PlayerAvatar from "./PlayerAvatar.svelte";
   import { POSITION_GROUPS, positionBadgeClass, positionGroupOf, positionLabel } from "./positions";
@@ -58,10 +59,11 @@
         <header class="border-b border-white/15 bg-[#111111] p-4">
           <div class="flex items-center justify-between gap-3">
             <div class="flex min-w-0 items-center gap-3">
-              <span
-                class="flex size-11 shrink-0 items-center justify-center rounded-[2px] border border-nv-primary/50 bg-nv-primary/15 text-sm font-bold tracking-wider text-nv-primary">
-                {squad?.team_code ?? teamCode}
-              </span>
+              <NationLogo
+                code={squad?.team_code ?? teamCode}
+                name={squad?.team_name ?? teamName}
+                size={38}
+                framed />
               <div class="min-w-0">
                 <Dialog.Title class="truncate text-xl font-bold text-nv-on-dark">
                   {squad ? `${squad.team_name} – ${squad.tournament_name}` : teamName || "Nationalteam-Kader"}

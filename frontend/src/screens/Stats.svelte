@@ -3,6 +3,7 @@
   import MatchReportModal from "../lib/MatchReportModal.svelte";
   import Logo from "../lib/Logo.svelte";
   import CompLogo from "../lib/CompLogo.svelte";
+  import TrophyLogo from "../lib/TrophyLogo.svelte";
   import PlayerAvatar from "../lib/PlayerAvatar.svelte";
   import {
     api,
@@ -482,9 +483,12 @@
                           {lg.champion_points} Pkt
                         </span>
                       </div>
-                      <div class="flex items-center gap-2">
-                        <Logo name={lg.champion.club_name} size={22} />
-                        <span class="truncate text-sm font-bold text-nv-on-dark">{lg.champion.club_name}</span>
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex min-w-0 items-center gap-2">
+                          <Logo name={lg.champion.club_name} size={22} />
+                          <span class="truncate text-sm font-bold text-nv-on-dark">{lg.champion.club_name}</span>
+                        </div>
+                        <TrophyLogo id={lg.league_id} size={26} title={`${lg.league_name} Trophäe`} />
                       </div>
                       {#if lg.top_scorer}
                         <p class="nv-num mt-1.5 text-xs text-nv-ash">
@@ -508,7 +512,10 @@
                           <p class="truncate text-xs font-bold text-nv-on-dark">{cup.winner.club_name}</p>
                         </div>
                       </div>
-                      <span class="nv-badge nv-num bg-nv-primary text-nv-on-primary">{cup.final_score}</span>
+                      <div class="flex shrink-0 items-center gap-2">
+                        <TrophyLogo id={cup.competition_id} size={24} title={`${cup.competition_name} Pokal`} />
+                        <span class="nv-badge nv-num bg-nv-primary text-nv-on-primary">{cup.final_score}</span>
+                      </div>
                     </div>
                   {/each}
                 </div>

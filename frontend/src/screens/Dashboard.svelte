@@ -3,6 +3,7 @@
   import MatchReportModal from "../lib/MatchReportModal.svelte";
   import Logo from "../lib/Logo.svelte";
   import CompLogo from "../lib/CompLogo.svelte";
+  import TrophyLogo from "../lib/TrophyLogo.svelte";
   import {
     api,
     type CompetitionView,
@@ -220,6 +221,7 @@
 
 {#if isCup && comp}
   <div class="mb-4 flex flex-wrap items-center gap-3">
+    <TrophyLogo id={comp.id} size={34} framed title={`${comp.name} Pokal`} />
     <h2 class="text-2xl font-bold tracking-tight text-nv-on-dark">{comp.name}</h2>
     {#if comp.champion_name}
       <span class="nv-badge gap-1.5 bg-nv-primary px-3 py-1 text-sm text-nv-on-primary">
@@ -356,9 +358,14 @@
     <section class="nv-panel relative min-w-0 p-4 md:p-5">
       <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-lg font-bold text-nv-on-dark">
-          {currentLeague?.name ?? "Tabelle"}
-        </h2>
+        <div class="flex min-w-0 items-center gap-2.5">
+          {#if currentLeague}
+            <TrophyLogo id={currentLeague.id} size={28} title={`${currentLeague.name} Trophäe`} />
+          {/if}
+          <h2 class="truncate text-lg font-bold text-nv-on-dark">
+            {currentLeague?.name ?? "Tabelle"}
+          </h2>
+        </div>
         {#if currentLeague}
           <span class="nv-num text-xs font-bold uppercase tracking-wider text-nv-ash">
             Saison {currentLeague.season}
