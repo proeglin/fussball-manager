@@ -57,6 +57,12 @@ self.addEventListener("install", (event) => {
   );
 });
 
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
@@ -79,8 +85,15 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
-  // Externe Assets (insbesondere thesportsdb.com Club-Logos) isoliert cachen und offline sauber abfangen.
+  // Externe API-Abfragen (z. B. GitHub Releases API) niemals cachen oder abfangen.
   if (url.origin !== self.location.origin) {
+    if (
+      url.hostname === "api.github.com" ||
+      url.hostname === "github.com" ||
+      url.hostname.endsWith(".githubusercontent.com")
+    ) {
+      return;
+    }
     event.respondWith(handleCrossOrigin(request));
     return;
   }
@@ -90,6 +103,16 @@ self.addEventListener("fetch", (event) => {
 
   // Service-Worker-Skript selbst immer direkt ueber das Netzwerk aktualisieren.
   if (url.pathname === `${basePath}sw.js`) {
+    return;
+  }
+
+  // version.json immer frisch ueber das Netzwerk abrufen (niemals aus altem Cache bedienen).
+  if (url.pathname === `${basePath}version.json`) {
+    event.respondWith(
+      fetch(new Request(request, { cache: "no-store" })).catch(
+        () => new Response("Offline", { status: 503, statusText: "Offline" }),
+      ),
+    );
     return;
   }
 

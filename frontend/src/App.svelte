@@ -17,6 +17,7 @@
   import EditorModal from "./lib/EditorModal.svelte";
   import SaveModal from "./lib/SaveModal.svelte";
   import SeasonEndModal from "./lib/SeasonEndModal.svelte";
+  import SettingsModal from "./lib/SettingsModal.svelte";
   import { achievementsStorage, customDbStorage, saveStorage } from "./lib/storage";
   import Setup from "./screens/Setup.svelte";
   import Dashboard from "./screens/Dashboard.svelte";
@@ -36,6 +37,7 @@
   let hasActiveSeason = $state(false);
   let editorModalOpen = $state(false);
   let dlcModalOpen = $state(false);
+  let settingsModalOpen = $state(false);
   let saveModalOpen = $state(false);
   let seasonEndModalOpen = $state(false);
   let achievementsModalOpen = $state(false);
@@ -317,6 +319,18 @@
               </button>
             {/if}
           {/if}
+          <button
+            type="button"
+            class="nv-btn-neutral px-3 text-sm"
+            data-testid="header-settings-btn"
+            aria-label="Einstellungen"
+            onclick={() => (settingsModalOpen = true)}>
+            <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="10" cy="10" r="2.8" />
+              <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="square" />
+            </svg>
+            <span>Einstellungen</span>
+          </button>
         </div>
       {/if}
     </div>
@@ -434,6 +448,10 @@
 
 {#if dlcModalOpen}
   <DlcModal onclose={() => (dlcModalOpen = false)} />
+{/if}
+
+{#if settingsModalOpen}
+  <SettingsModal onclose={() => (settingsModalOpen = false)} />
 {/if}
 
 {#if achievementsModalOpen && achievementsOverview}

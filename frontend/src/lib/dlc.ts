@@ -45,6 +45,7 @@ export const dlcPacks = writable<DlcPackStatus[]>([
     name: "FM27 HD-Spielerbilder",
     installed: false,
     version: null,
+    release_tag: null,
     file_count: 0,
     total_bytes: 0,
     installed_at: null,
@@ -54,6 +55,7 @@ export const dlcPacks = writable<DlcPackStatus[]>([
     name: "FM27 HD-Trikots",
     installed: false,
     version: null,
+    release_tag: null,
     file_count: 0,
     total_bytes: 0,
     installed_at: null,
@@ -257,20 +259,68 @@ export async function pickDlcFolderPath(): Promise<string | null> {
   return tauriInvoke<string | null>("dlc_pick_folder");
 }
 
-export async function importDlcZipPath(zipPath: string): Promise<DlcPackStatus> {
+export interface DlcDownloadProgress {
+  pack_id: string;
+  phase: "downloading" | "extracting";
+  downloaded_bytes: number;
+  total_bytes: number | null;
+  percent: number | null;
+}
+
+export async function importDlcZipPath(
+  zipPath: string,
+  releaseTag?: string | null,
+): Promise<DlcPackStatus> {
   if (!isTauri) {
     throw new Error("Pfad-Import ist nur in der Desktop-App verfügbar.");
   }
-  const status = await tauriInvoke<DlcPackStatus>("dlc_import_zip", { zipPath });
+  const status = await tauriInvoke<DlcPackStatus>("dlc_import_zip", {
+    zipPath,
+    releaseTag: releaseTag ?? null,
+  });
   await refreshDlcStatus();
   return status;
+}
+
+export async function downloadDlcLatest(
+  packId: string,
+  downloadUrl: string,
+  releaseTag: string | null,
+  onProgress?: (p: DlcDownloadProgress) => void,
+): Promise<DlcPackStatus> {
+  if (!isTauri) {
+    throw new Error("Direkter DLC-Download ist nur in der Desktop-App verfügbar.");
+  }
+  let unlisten: (() => void) | null = null;
+  try {
+    if (onProgress) {
+      const { listen } = await import("@tauri-apps/api/event");
+      unlisten = await listen<DlcDownloadProgress>("dlc-download-progress", (event) => {
+        if (event.payload && event.payload.pack_id === packId) {
+          onProgress(event.payload);
+        }
+      });
+    }
+    const status = await tauriInvoke<DlcPackStatus>("dlc_download_latest", {
+      packId,
+      downloadUrl,
+      releaseTag: releaseTag ?? null,
+    });
+    await refreshDlcStatus();
+    return status;
+  } finally {
+    if (unlisten) {
+      unlisten();
+    }
+  }
 }
 
 export async function importDlcZipFile(
   file: File,
   onProgress?: (p: DlcImportProgress) => void,
+  releaseTag?: string | null,
 ): Promise<DlcPackStatus> {
-  const status = await importBrowserDlcZip(file, onProgress);
+  const status = await importBrowserDlcZip(file, onProgress, releaseTag);
   await refreshDlcStatus();
   return status;
 }

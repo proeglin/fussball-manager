@@ -11,9 +11,10 @@ use flate2::read::DeflateDecoder;
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::fs::{self, File};
-use std::io::{Read, Seek, SeekFrom};
+use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
-use tauri::Manager;
+use std::time::{Duration, Instant};
+use tauri::{Emitter, Manager};
 
 use crate::storage;
 
@@ -30,6 +31,8 @@ pub struct DlcManifest {
     pub pack_id: String,
     pub name: String,
     pub version: String,
+    #[serde(default)]
+    pub release_tag: Option<String>,
     pub file_count: usize,
     pub total_bytes: u64,
     #[serde(default)]
@@ -42,9 +45,20 @@ pub struct DlcPackStatus {
     pub name: String,
     pub installed: bool,
     pub version: Option<String>,
+    #[serde(default)]
+    pub release_tag: Option<String>,
     pub file_count: usize,
     pub total_bytes: u64,
     pub installed_at: Option<String>,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct DlcDownloadProgressEvent {
+    pub pack_id: String,
+    pub phase: String,
+    pub downloaded_bytes: u64,
+    pub total_bytes: Option<u64>,
+    pub percent: Option<u8>,
 }
 
 /// Liefert das Basisverzeichnis für DLC-Pakete (`<app_data_dir>/dlc`).
@@ -155,6 +169,7 @@ pub fn read_pack_status(dlc_root: &Path, pack_id: &str) -> DlcPackStatus {
                     },
                     installed: true,
                     version: Some(manifest.version),
+                    release_tag: manifest.release_tag,
                     file_count: manifest.file_count,
                     total_bytes: manifest.total_bytes,
                     installed_at: manifest.installed_at,
@@ -167,6 +182,7 @@ pub fn read_pack_status(dlc_root: &Path, pack_id: &str) -> DlcPackStatus {
         name: default_pack_name(pack_id),
         installed: false,
         version: None,
+        release_tag: None,
         file_count: 0,
         total_bytes: 0,
         installed_at: None,
@@ -356,7 +372,18 @@ fn swap_staging_into_pack(
 }
 
 /// Importiert ein DLC-ZIP-Archiv (`manifest.json` + `.png`-Assets) atomar nach `<dlc_root>/<pack_id>/`.
+#[allow(dead_code)]
 pub fn import_dlc_zip_into_root(dlc_root: &Path, zip_path: &Path) -> Result<DlcPackStatus, String> {
+    import_dlc_zip_into_root_with_meta(dlc_root, zip_path, None, None)
+}
+
+/// Importiert ein DLC-ZIP-Archiv mit optionaler Pack-ID-Prüfung und Release-Tag-Speicherung.
+pub fn import_dlc_zip_into_root_with_meta(
+    dlc_root: &Path,
+    zip_path: &Path,
+    expected_pack_id: Option<&str>,
+    release_tag: Option<String>,
+) -> Result<DlcPackStatus, String> {
     if !zip_path.is_file() {
         return Err(format!(
             "DLC-ZIP-Datei nicht gefunden: {}",
@@ -375,6 +402,21 @@ pub fn import_dlc_zip_into_root(dlc_root: &Path, zip_path: &Path) -> Result<DlcP
     let mut manifest: DlcManifest = serde_json::from_slice(&manifest_bytes)
         .map_err(|e| format!("manifest.json im DLC-ZIP ist ungültig: {e}"))?;
     validate_pack_id(&manifest.pack_id)?;
+    if let Some(expected) = expected_pack_id {
+        validate_pack_id(expected)?;
+        if manifest.pack_id != expected {
+            return Err(format!(
+                "DLC-ZIP gehört zu '{}', erwartet wurde '{}'",
+                manifest.pack_id, expected
+            ));
+        }
+    }
+    if let Some(tag) = release_tag
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+    {
+        manifest.release_tag = Some(tag);
+    }
 
     fs::create_dir_all(dlc_root)
         .map_err(|e| format!("DLC-Basisverzeichnis nicht erstellbar: {e}"))?;
@@ -535,6 +577,7 @@ pub fn import_dlc_local_dir_into_root(
             pack_id: pack_id.to_string(),
             name: default_pack_name(pack_id),
             version: "1.0.0-local".to_string(),
+            release_tag: None,
             file_count,
             total_bytes,
             installed_at: Some(storage::normalize_timestamp(None)),
@@ -659,6 +702,162 @@ if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
 #[cfg(not(target_os = "windows"))]
 pub fn pick_folder_native() -> Result<Option<String>, String> {
     Err("Nativer Ordnerdialog wird auf dieser Plattform nicht unterstützt".to_string())
+}
+
+/// Validiert eine HTTPS-Download-URL für GitHub-Releases.
+pub fn validate_github_download_url(url: &str) -> Result<(), String> {
+    let trimmed = url.trim();
+    let allowed = trimmed.starts_with("https://github.com/proeglin/fussball-manager/")
+        || trimmed.starts_with("https://objects.githubusercontent.com/")
+        || trimmed.starts_with("https://release-assets.githubusercontent.com/");
+    if !allowed {
+        return Err(format!(
+            "Nicht erlaubte Download-URL (nur GitHub-Releases dieses Repos): '{trimmed}'"
+        ));
+    }
+    Ok(())
+}
+
+/// Validiert eine externe HTTPS-URL zum Öffnen im System-Browser.
+pub fn validate_external_https_url(url: &str) -> Result<(), String> {
+    let trimmed = url.trim();
+    if !trimmed.starts_with("https://") || trimmed.chars().any(|c| c.is_whitespace()) {
+        return Err("Nur gültige https://-URLs können im Browser geöffnet werden".to_string());
+    }
+    Ok(())
+}
+
+/// Öffnet eine HTTPS-URL im System-Browser (ohne Shell-Injection-Risiko).
+#[cfg(target_os = "windows")]
+pub fn open_external_url_native(url: &str) -> Result<(), String> {
+    validate_external_https_url(url)?;
+    use std::os::windows::process::CommandExt;
+    const CREATE_NO_WINDOW: u32 = 0x08000000;
+    std::process::Command::new("rundll32")
+        .args(["url.dll,FileProtocolHandler", url.trim()])
+        .creation_flags(CREATE_NO_WINDOW)
+        .spawn()
+        .map_err(|e| format!("Browser konnte nicht geöffnet werden: {e}"))?;
+    Ok(())
+}
+
+#[cfg(not(target_os = "windows"))]
+pub fn open_external_url_native(url: &str) -> Result<(), String> {
+    validate_external_https_url(url)?;
+    #[cfg(target_os = "macos")]
+    let cmd = "open";
+    #[cfg(not(target_os = "macos"))]
+    let cmd = "xdg-open";
+    std::process::Command::new(cmd)
+        .arg(url.trim())
+        .spawn()
+        .map_err(|e| format!("Browser konnte nicht geöffnet werden: {e}"))?;
+    Ok(())
+}
+
+/// Lädt ein DLC-ZIP direkt von GitHub herunter (mit Fortschritts-Events), installiert es
+/// verlustfrei über die bestehende Import-Logik und löscht die temporäre Datei wieder.
+pub fn download_and_install_dlc(
+    app: &tauri::AppHandle,
+    dlc_root: &Path,
+    pack_id: &str,
+    download_url: &str,
+    release_tag: Option<String>,
+) -> Result<DlcPackStatus, String> {
+    validate_pack_id(pack_id)?;
+    validate_github_download_url(download_url)?;
+
+    fs::create_dir_all(dlc_root)
+        .map_err(|e| format!("DLC-Basisverzeichnis nicht erstellbar: {e}"))?;
+
+    let temp_zip = dlc_root.join(format!(".download-{pack_id}-{}.zip", std::process::id()));
+    if temp_zip.exists() {
+        let _ = fs::remove_file(&temp_zip);
+    }
+
+    let emit_progress = |phase: &str, downloaded: u64, total: Option<u64>| {
+        let percent = total
+            .filter(|t| *t > 0)
+            .map(|t| ((downloaded.saturating_mul(100)) / t).min(100) as u8);
+        let _ = app.emit(
+            "dlc-download-progress",
+            DlcDownloadProgressEvent {
+                pack_id: pack_id.to_string(),
+                phase: phase.to_string(),
+                downloaded_bytes: downloaded,
+                total_bytes: total,
+                percent,
+            },
+        );
+    };
+
+    emit_progress("downloading", 0, None);
+
+    let agent = ureq::AgentBuilder::new()
+        .redirects(10)
+        .timeout_connect(Duration::from_secs(30))
+        .timeout_read(Duration::from_secs(120))
+        .build();
+
+    let download_res: Result<u64, String> = (|| {
+        let response = agent
+            .get(download_url.trim())
+            .set(
+                "User-Agent",
+                concat!("fussball-saison/", env!("CARGO_PKG_VERSION")),
+            )
+            .call()
+            .map_err(|e| format!("DLC-Download fehlgeschlagen: {e}"))?;
+
+        let total_bytes = response
+            .header("Content-Length")
+            .and_then(|v| v.parse::<u64>().ok())
+            .filter(|v| *v > 0);
+
+        emit_progress("downloading", 0, total_bytes);
+
+        let mut reader = response.into_reader();
+        let mut out_file = File::create(&temp_zip)
+            .map_err(|e| format!("Temporäre DLC-Datei konnte nicht angelegt werden: {e}"))?;
+        let mut buf = [0u8; 65536];
+        let mut downloaded: u64 = 0;
+        let mut last_emit = Instant::now();
+
+        loop {
+            let n = reader
+                .read(&mut buf)
+                .map_err(|e| format!("Fehler beim Lesen des DLC-Downloads: {e}"))?;
+            if n == 0 {
+                break;
+            }
+            out_file
+                .write_all(&buf[..n])
+                .map_err(|e| format!("Fehler beim Schreiben der temporären DLC-Datei: {e}"))?;
+            downloaded += n as u64;
+            if last_emit.elapsed() >= Duration::from_millis(150) {
+                emit_progress("downloading", downloaded, total_bytes);
+                last_emit = Instant::now();
+            }
+        }
+        out_file
+            .flush()
+            .map_err(|e| format!("Temporäre DLC-Datei konnte nicht geflusht werden: {e}"))?;
+        emit_progress("downloading", downloaded, total_bytes.or(Some(downloaded)));
+        Ok(downloaded)
+    })();
+
+    if let Err(err) = download_res {
+        let _ = fs::remove_file(&temp_zip);
+        return Err(err);
+    }
+
+    let final_size = download_res.unwrap_or(0);
+    emit_progress("extracting", final_size, Some(final_size));
+
+    let install_res =
+        import_dlc_zip_into_root_with_meta(dlc_root, &temp_zip, Some(pack_id), release_tag);
+    let _ = fs::remove_file(&temp_zip);
+    install_res
 }
 
 #[cfg(test)]
@@ -979,5 +1178,79 @@ mod tests {
         assert!(!dlc_root.join("club-kits/kits/999999_home.png").exists());
 
         let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn release_tag_persists_and_legacy_v030_manifest_remains_compatible() {
+        let tmp = make_temp_dir("release-tag");
+        let dlc_root = tmp.join("dlc");
+        let zip_path = tmp.join("tagged.zip");
+
+        let fake_png: &[u8] = b"\x89PNG\r\n\x1a\nTAGTEST";
+        let legacy_manifest = serde_json::json!({
+            "pack_id": "club-kits",
+            "name": "FM27 HD-Trikots",
+            "version": "1.0.0",
+            "file_count": 1,
+            "total_bytes": fake_png.len()
+        })
+        .to_string();
+
+        // v0.3.0-Manifest ohne release_tag bleibt voll lesbar
+        let parsed: DlcManifest = serde_json::from_str(&legacy_manifest).unwrap();
+        assert_eq!(parsed.release_tag, None);
+
+        let zip_bytes = build_test_zip(&[
+            ("manifest.json", legacy_manifest.as_bytes(), 0),
+            ("kits/1736_home.png", fake_png, 0),
+        ]);
+        fs::write(&zip_path, zip_bytes).unwrap();
+
+        let status = import_dlc_zip_into_root_with_meta(
+            &dlc_root,
+            &zip_path,
+            Some(PACK_CLUB_KITS),
+            Some("v0.4.0".to_string()),
+        )
+        .unwrap();
+        assert!(status.installed);
+        assert_eq!(status.release_tag.as_deref(), Some("v0.4.0"));
+
+        // Erneutes Auslesen aus manifest.json behält den release_tag
+        let reread = read_pack_status(&dlc_root, PACK_CLUB_KITS);
+        assert_eq!(reread.release_tag.as_deref(), Some("v0.4.0"));
+
+        // Falsche Pack-ID wird sauber abgewiesen
+        let mismatch = import_dlc_zip_into_root_with_meta(
+            &dlc_root,
+            &zip_path,
+            Some(PACK_PLAYER_FACES),
+            Some("v0.4.0".to_string()),
+        );
+        assert!(mismatch.is_err());
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn github_download_url_validation_allows_only_expected_hosts() {
+        assert!(validate_github_download_url(
+            "https://github.com/proeglin/fussball-manager/releases/latest/download/fussball-saison-club-kits-dlc.zip"
+        )
+        .is_ok());
+        assert!(validate_github_download_url(
+            "https://objects.githubusercontent.com/github-production-release-asset/123"
+        )
+        .is_ok());
+        assert!(
+            validate_github_download_url("http://github.com/proeglin/fussball-manager/x.zip")
+                .is_err()
+        );
+        assert!(validate_github_download_url("https://evil.example.com/dlc.zip").is_err());
+        assert!(validate_external_https_url(
+            "https://github.com/proeglin/fussball-manager/releases"
+        )
+        .is_ok());
+        assert!(validate_external_https_url("javascript:alert(1)").is_err());
     }
 }

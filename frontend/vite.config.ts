@@ -1,9 +1,9 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import tailwindcss from "@tailwindcss/vite";
-import { computeBuildId, stampServiceWorker } from "./scripts/sw-build.mjs";
+import { computeBuildId, readAppVersion, stampServiceWorker } from "./scripts/sw-build.mjs";
 
-function swVersionPlugin(buildId: string): Plugin {
+function swVersionPlugin(version: string, buildId: string): Plugin {
   let outDir = "dist";
   return {
     name: "stamp-service-worker",
@@ -11,7 +11,7 @@ function swVersionPlugin(buildId: string): Plugin {
       outDir = config.build.outDir;
     },
     closeBundle() {
-      stampServiceWorker(outDir, buildId);
+      stampServiceWorker(outDir, buildId, version);
     },
   };
 }
@@ -21,14 +21,16 @@ function swVersionPlugin(buildId: string): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, ".", "VITE_");
   const base = env.VITE_BASE_PATH || "./";
+  const version = readAppVersion();
   const buildId = computeBuildId();
 
   return {
     base,
     define: {
+      __APP_VERSION__: JSON.stringify(version),
       __APP_BUILD_ID__: JSON.stringify(buildId),
     },
-    plugins: [tailwindcss(), svelte(), swVersionPlugin(buildId)],
+    plugins: [tailwindcss(), svelte(), swVersionPlugin(version, buildId)],
     clearScreen: false,
     server: { port: 1420, strictPort: true },
   };

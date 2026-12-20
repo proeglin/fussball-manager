@@ -1,6 +1,6 @@
 [package]
 name = "fussball-saison"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 description = "Tauri-2-Shell für die Fußball-Saison-Simulation"
 
@@ -17,3 +17,4 @@ sim-core = { path = "../crates/sim-core" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 flate2 = "1"
+ureq = "2"

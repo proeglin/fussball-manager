@@ -220,12 +220,39 @@ fn dlc_status(app: AppHandle) -> Result<Vec<DlcPackStatus>, String> {
 }
 
 #[tauri::command]
-async fn dlc_import_zip(app: AppHandle, zip_path: String) -> Result<DlcPackStatus, String> {
+async fn dlc_import_zip(
+    app: AppHandle,
+    zip_path: String,
+    release_tag: Option<String>,
+) -> Result<DlcPackStatus, String> {
     let root = dlc::dlc_root_dir(&app)?;
     let path = std::path::PathBuf::from(zip_path);
-    tauri::async_runtime::spawn_blocking(move || dlc::import_dlc_zip_into_root(&root, &path))
-        .await
-        .map_err(|e| format!("DLC-Import-Task fehlgeschlagen: {e}"))?
+    tauri::async_runtime::spawn_blocking(move || {
+        dlc::import_dlc_zip_into_root_with_meta(&root, &path, None, release_tag)
+    })
+    .await
+    .map_err(|e| format!("DLC-Import-Task fehlgeschlagen: {e}"))?
+}
+
+#[tauri::command]
+async fn dlc_download_latest(
+    app: AppHandle,
+    pack_id: String,
+    download_url: String,
+    release_tag: Option<String>,
+) -> Result<DlcPackStatus, String> {
+    let root = dlc::dlc_root_dir(&app)?;
+    let app_for_task = app.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        dlc::download_and_install_dlc(&app_for_task, &root, &pack_id, &download_url, release_tag)
+    })
+    .await
+    .map_err(|e| format!("DLC-Download-Task fehlgeschlagen: {e}"))?
+}
+
+#[tauri::command]
+fn open_external_url(url: String) -> Result<(), String> {
+    dlc::open_external_url_native(&url)
 }
 
 #[tauri::command]
@@ -309,10 +336,12 @@ pub fn run() {
             clear_tournament_autosave,
             dlc_status,
             dlc_import_zip,
+            dlc_download_latest,
             dlc_import_local_dir,
             dlc_remove,
             dlc_pick_zip_file,
-            dlc_pick_folder
+            dlc_pick_folder,
+            open_external_url
         ])
         .run(tauri::generate_context!())
         .expect("Tauri-App konnte nicht gestartet werden");

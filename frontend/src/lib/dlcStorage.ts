@@ -6,13 +6,14 @@ export interface DlcPackStatus {
   name: string;
   installed: boolean;
   version: string | null;
+  release_tag?: string | null;
   file_count: number;
   total_bytes: number;
   installed_at: string | null;
 }
 
 export interface DlcImportProgress {
-  phase: "reading" | "extracting" | "saving";
+  phase: "reading" | "extracting" | "saving" | "downloading";
   current: number;
   total: number;
 }
@@ -21,6 +22,7 @@ interface StoredPackRecord {
   pack_id: string;
   name: string;
   version: string;
+  release_tag?: string | null;
   file_count: number;
   total_bytes: number;
   installed_at: string;
@@ -241,6 +243,7 @@ export async function getBrowserDlcStatuses(): Promise<DlcPackStatus[]> {
           name,
           installed: false,
           version: null,
+          release_tag: null,
           file_count: 0,
           total_bytes: 0,
           installed_at: null,
@@ -251,6 +254,7 @@ export async function getBrowserDlcStatuses(): Promise<DlcPackStatus[]> {
         name: rec.name || name,
         installed: true,
         version: rec.version,
+        release_tag: rec.release_tag ?? null,
         file_count: rec.file_count,
         total_bytes: rec.total_bytes,
         installed_at: rec.installed_at,
@@ -262,6 +266,7 @@ export async function getBrowserDlcStatuses(): Promise<DlcPackStatus[]> {
       name,
       installed: false,
       version: null,
+      release_tag: null,
       file_count: 0,
       total_bytes: 0,
       installed_at: null,
@@ -297,6 +302,7 @@ export async function removeBrowserDlcPack(packId: string): Promise<DlcPackStatu
 export async function importBrowserDlcZip(
   file: File,
   onProgress?: (p: DlcImportProgress) => void,
+  releaseTag?: string | null,
 ): Promise<DlcPackStatus> {
   onProgress?.({ phase: "reading", current: 0, total: 1 });
   const buf = await file.arrayBuffer();
@@ -312,6 +318,7 @@ export async function importBrowserDlcZip(
     pack_id?: string;
     name?: string;
     version?: string;
+    release_tag?: string | null;
   };
   const packId = manifest.pack_id ?? "";
   if (!isValidIdent(packId)) {
@@ -360,10 +367,12 @@ export async function importBrowserDlcZip(
   }
 
   const installedAt = new Date().toISOString();
+  const resolvedTag = (releaseTag?.trim() || manifest.release_tag?.trim() || null) as string | null;
   const packRecord: StoredPackRecord = {
     pack_id: packId,
     name: manifest.name || KNOWN_PACKS.find((p) => p.pack_id === packId)?.name || packId,
     version: manifest.version || "1.0.0",
+    release_tag: resolvedTag,
     file_count: written,
     total_bytes: totalBytes,
     installed_at: installedAt,
@@ -377,6 +386,7 @@ export async function importBrowserDlcZip(
     name: packRecord.name,
     installed: true,
     version: packRecord.version,
+    release_tag: packRecord.release_tag ?? null,
     file_count: packRecord.file_count,
     total_bytes: packRecord.total_bytes,
     installed_at: packRecord.installed_at,
