@@ -56,6 +56,7 @@ fn make_club(id: ClubId, name: &str, overall: u8) -> Club {
         strength: overall,
         budget: 50_000_000,
         players,
+        season_finance: ClubSeasonFinance::default(),
     }
 }
 

@@ -183,6 +183,7 @@ pub(crate) fn build_competitions<C: AsRef<str>>(
                 strength: e.strength,
                 budget: default_budget(e.strength),
                 players,
+                season_finance: ClubSeasonFinance::default(),
             });
             by_name.insert(e.name.clone(), (ids.club, e.strength));
         }

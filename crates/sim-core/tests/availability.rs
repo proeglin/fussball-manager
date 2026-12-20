@@ -323,6 +323,7 @@ fn absence_of_star_player_lowers_team_rating_and_thin_squad_fallback_is_safe() {
         strength: 80,
         budget: 10_000_000,
         players: Vec::new(),
+        season_finance: ClubSeasonFinance::default(),
     };
     let mut pid = 1u32;
     // 1 Weltklasse-TW (95) + 1 schwacher Ersatz-TW (60)

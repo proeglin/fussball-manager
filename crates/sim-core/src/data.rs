@@ -537,6 +537,7 @@ fn build_league(
                 .map(|m| (m * 1e6) as u64)
                 .unwrap_or_else(|| default_budget(c.strength)),
             players,
+            season_finance: ClubSeasonFinance::default(),
         });
     }
 
@@ -629,6 +630,7 @@ pub(crate) fn new_match(
         stats: None,
         home_lineup: None,
         away_lineup: None,
+        finance_settled: false,
     }
 }
 

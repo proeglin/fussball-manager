@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { eur } from "./format";
+  import { eur, eurSigned } from "./format";
   import ClubKit from "./ClubKit.svelte";
   import Logo from "./Logo.svelte";
   import PlayerAvatar from "./PlayerAvatar.svelte";
@@ -36,6 +36,8 @@
 
   const absences = $derived(absenceCounts(squad?.players ?? []));
   const seasonYear = $derived(squad?.season_year ?? 2026);
+  const finance = $derived(squad?.club.season_finance ?? null);
+  const operatingBalance = $derived(finance?.operating_balance ?? 0);
 
   const byGroup = (groupId: PositionGroupFilter): Player[] =>
     (squad?.players ?? [])
@@ -86,6 +88,66 @@
           </div>
 
           {#if squad}
+            {#if finance}
+              <div
+                class="mt-3 rounded-[2px] border border-white/12 bg-black/45 px-3 py-2.5 text-xs"
+                data-testid="squad-season-finance"
+                title="Operativer Saison-Saldo: Spieltags-Einnahmen (Heimspiele, Siege/Remis, Pokal &amp; Europa) abzüglich laufender Gehalts- &amp; Betriebskosten.">
+                <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold uppercase tracking-wider text-nv-ash">
+                      Saison-Saldo (operativ)
+                    </span>
+                    <span
+                      class="nv-badge nv-num border text-xs font-bold {operatingBalance > 0
+                        ? 'border-nv-primary/50 bg-nv-primary/15 text-nv-accent-green-pale'
+                        : operatingBalance < 0
+                          ? 'border-nv-error/60 bg-nv-error/15 text-red-400'
+                          : 'border-white/20 bg-white/5 text-nv-ash'}"
+                      data-testid="squad-operating-balance">
+                      {eurSigned(operatingBalance)}
+                    </span>
+                  </div>
+
+                  <div class="nv-num flex flex-wrap items-center gap-x-4 gap-y-1 text-nv-on-dark-mute">
+                    <span>
+                      Einnahmen:
+                      <strong class="text-nv-on-dark" data-testid="squad-match-income">
+                        {eur(finance.match_income)}
+                      </strong>
+                    </span>
+                    <span>
+                      Kosten:
+                      <strong class="text-nv-on-dark" data-testid="squad-operating-expenses">
+                        {eur(finance.operating_expenses)}
+                      </strong>
+                    </span>
+                    {#if finance.transfer_net !== 0}
+                      <span>
+                        Transfers:
+                        <strong
+                          class={finance.transfer_net > 0 ? "text-nv-accent-green-pale" : "text-red-400"}
+                          data-testid="squad-transfer-net">
+                          {eurSigned(finance.transfer_net)}
+                        </strong>
+                      </span>
+                    {/if}
+                    {#if finance.season_bonus > 0}
+                      <span>
+                        TV-/Titelprämie:
+                        <strong class="text-nv-primary" data-testid="squad-season-bonus">
+                          +{eur(finance.season_bonus)}
+                        </strong>
+                      </span>
+                    {/if}
+                  </div>
+                </div>
+                <p class="mt-1.5 text-[11px] text-nv-ash">
+                  Einnahmen aus Heimspielen, Siegen/Remis, Pokal &amp; Europa abzüglich laufender Gehalts- &amp; Spielbetriebskosten.
+                </p>
+              </div>
+            {/if}
+
             <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-white/10 pt-2.5 text-xs">
               {#if absences.total > 0}
                 <span class="nv-badge border border-white/20 bg-black text-nv-on-dark">

@@ -251,8 +251,24 @@ export interface TableRow {
   goals_for: number; goals_against: number; goal_diff: number; points: number;
 }
 export interface ScorerRow { player_id: number; name: string; club_id: number; club_name: string; goals: number; assists: number }
+export interface ClubSeasonFinance {
+  match_income: number;
+  operating_expenses: number;
+  season_bonus: number;
+  transfer_net: number;
+  operating_balance: number;
+  total_balance: number;
+}
+
 export interface Squad {
-  club: { id: number; name: string; short: string; budget: number; league_id: string };
+  club: {
+    id: number;
+    name: string;
+    short: string;
+    budget: number;
+    league_id: string;
+    season_finance?: ClubSeasonFinance;
+  };
   season_year?: number;
   players: Player[];
 }
@@ -454,6 +470,8 @@ export interface LeagueSeasonSummary {
   top_scorer?: TopScorerSummary | null;
   promoted: ClubSummary[];
   relegated: ClubSummary[];
+  champion_season_bonus?: number;
+  total_tv_payout?: number;
 }
 
 export interface CupSeasonSummary {

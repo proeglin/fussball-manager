@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
+  import { eur } from "./format";
   import CompLogo from "./CompLogo.svelte";
   import Logo from "./Logo.svelte";
   import TrophyLogo from "./TrophyLogo.svelte";
@@ -139,6 +140,15 @@
                           </span>
                         </div>
                       {/if}
+
+                      {#if lg.champion_season_bonus && lg.champion_season_bonus > 0}
+                        <div class="flex items-center justify-between gap-2 border-t border-white/10 pt-2 text-xs">
+                          <span class="text-nv-ash">TV- &amp; Meisterprämie</span>
+                          <span class="nv-num shrink-0 font-bold text-nv-accent-green-pale">
+                            +{eur(lg.champion_season_bonus)}
+                          </span>
+                        </div>
+                      {/if}
                     </div>
                   {/each}
                 </div>
@@ -246,7 +256,7 @@
               <ul class="mt-1.5 list-disc space-y-0.5 pl-4">
                 <li>Alle Spieler altern um +1 Jahr mit realistischer Stärke- &amp; Marktwert-Entwicklung.</li>
                 <li>Karriereenden älterer Spieler werden durch 17–19-jährige Nachwuchsspieler ersetzt.</li>
-                <li>Transfers, Kader &amp; Budgets bleiben erhalten (inkl. Meister-, Pokal- &amp; Aufstiegsprämien).</li>
+                <li>Transfers, Kader &amp; Budgets bleiben erhalten (inkl. gestaffelter TV-, Tabellenplatz-, Meister-, Pokal- &amp; Aufstiegsprämien).</li>
                 <li>Alle Ligen erhalten einen neuen Hin- &amp; Rückrunden-Spielplan; Pokale &amp; CL starten neu.</li>
               </ul>
             </section>

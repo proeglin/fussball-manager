@@ -212,6 +212,10 @@ fn is_zero_u16(v: &u16) -> bool {
     *v == 0
 }
 
+fn is_false(v: &bool) -> bool {
+    !*v
+}
+
 /// Grund einer Spielsperre.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -713,6 +717,43 @@ impl Player {
     }
 }
 
+/// Saison-Finanzstatistik eines Vereins (abseits und inkl. Transfers).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ClubSeasonFinance {
+    /// Heimspiel- + Sieg-/Remis-/Pokal-/Europa-Prämien der laufenden Saison.
+    #[serde(default)]
+    pub match_income: u64,
+    /// Laufende Gehalts- & Betriebskosten der laufenden Saison.
+    #[serde(default)]
+    pub operating_expenses: u64,
+    /// Zuletzt erhaltene Saisonabschluss-TV-/Titelprämie.
+    #[serde(default)]
+    pub season_bonus: u64,
+    /// Netto-Transferbilanz der laufenden Saison (Verkäufe minus Käufe).
+    #[serde(default)]
+    pub transfer_net: i64,
+}
+
+impl ClubSeasonFinance {
+    pub fn is_empty(&self) -> bool {
+        self.match_income == 0
+            && self.operating_expenses == 0
+            && self.season_bonus == 0
+            && self.transfer_net == 0
+    }
+
+    /// Operativer Saison-Saldo (Spieltags-Einnahmen minus laufende Betriebskosten).
+    pub fn operating_balance(&self) -> i64 {
+        (self.match_income as i128 - self.operating_expenses as i128)
+            .clamp(i64::MIN as i128, i64::MAX as i128) as i64
+    }
+
+    /// Gesamtsaldo der laufenden Saison (operativer Saldo plus Netto-Transferbilanz).
+    pub fn total_balance(&self) -> i64 {
+        self.operating_balance().saturating_add(self.transfer_net)
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Club {
     pub id: ClubId,
@@ -724,6 +765,9 @@ pub struct Club {
     /// Transferbudget in Euro.
     pub budget: u64,
     pub players: Vec<Player>,
+    /// Kompakte Saison-Finanzstatistik (abwärtskompatibel zu v0.4.0-Saves via `#[serde(default)]`).
+    #[serde(default, skip_serializing_if = "ClubSeasonFinance::is_empty")]
+    pub season_finance: ClubSeasonFinance,
 }
 
 /// `club_id` ist der Verein, dem das Ereignis zugeordnet wird.
@@ -1096,6 +1140,9 @@ pub struct Match {
     /// Optionale benutzerdefinierte Startaufstellung Gast (v1-Save-kompatibel).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub away_lineup: Option<MatchLineup>,
+    /// Schutz gegen Doppelverbuchung der Spieltags-Finanzen (v0.4.0-Save-kompatibel).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub finance_settled: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

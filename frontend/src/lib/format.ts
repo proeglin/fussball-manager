@@ -6,6 +6,20 @@ const nfInt = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 0,
 });
 
-export const eur = (v: number) =>
-  v >= 1e6 ? `${nfMio.format(v / 1e6)} Mio. €` : `${nfInt.format(Math.round(v / 1e3))} Tsd. €`;
+export const eur = (v: number) => {
+  const abs = Math.abs(v);
+  const sign = v < 0 ? "−" : "";
+  return abs >= 1e6
+    ? `${sign}${nfMio.format(abs / 1e6)} Mio. €`
+    : `${sign}${nfInt.format(Math.round(abs / 1e3))} Tsd. €`;
+};
+
+export const eurSigned = (v: number) => {
+  if (v === 0) return "±0,0 Mio. €";
+  const abs = Math.abs(v);
+  const sign = v > 0 ? "+" : "−";
+  return abs >= 1e6
+    ? `${sign}${nfMio.format(abs / 1e6)} Mio. €`
+    : `${sign}${nfInt.format(Math.round(abs / 1e3))} Tsd. €`;
+};
 

@@ -1,6 +1,7 @@
 //! Saisonabschluss, Auf- & Abstieg, Spieler-Entwicklung/Nachwuchs und Saisonwechsel.
 use crate::competition::{self, civil_from_days, days_from_civil};
-use crate::data::{self, default_budget, market_value_for_club, new_match};
+use crate::data::{self, market_value_for_club, new_match};
+use crate::finances;
 use crate::model::*;
 use crate::rng::Rng;
 use crate::schedule;
@@ -62,6 +63,12 @@ pub struct LeagueSeasonSummary {
     pub promoted: Vec<ClubSummary>,
     #[serde(default)]
     pub relegated: Vec<ClubSummary>,
+    /// TV- & Meisterprämie des Ligameisters zum Saisonabschluss.
+    #[serde(default)]
+    pub champion_season_bonus: u64,
+    /// Gesamte TV- & Tabellenplatz-Ausschüttung dieser Liga zum Saisonabschluss.
+    #[serde(default)]
+    pub total_tv_payout: u64,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -486,6 +493,24 @@ pub fn build_season_summary(state: &GameState) -> Result<SeasonSummary, String> 
         });
     }
 
+    let cups: Vec<CupSeasonSummary> = state
+        .competitions
+        .iter()
+        .filter_map(|c| build_cup_summary(state, c))
+        .collect();
+
+    let promoted_ids: HashSet<ClubId> = promotion_relegation
+        .iter()
+        .flat_map(|pr| pr.promoted.iter().map(|c| c.club_id))
+        .collect();
+    let (_, league_previews) = finances::compute_season_payouts(
+        &state.leagues,
+        &tables,
+        &state.external_clubs,
+        &promoted_ids,
+        &cups,
+    );
+
     let mut league_summaries = Vec::with_capacity(state.leagues.len());
     for (idx, league) in state.leagues.iter().enumerate() {
         let tbl = &tables[idx];
@@ -503,6 +528,7 @@ pub fn build_season_summary(state: &GameState) -> Result<SeasonSummary, String> 
                 goals: s.goals,
                 assists: s.assists,
             });
+        let preview = league_previews.get(&league.id).copied().unwrap_or_default();
         league_summaries.push(LeagueSeasonSummary {
             league_id: league.id.clone(),
             league_name: league.name.clone(),
@@ -516,14 +542,10 @@ pub fn build_season_summary(state: &GameState) -> Result<SeasonSummary, String> 
             top_scorer,
             promoted: promoted_by_league.remove(&idx).unwrap_or_default(),
             relegated: relegated_by_league.remove(&idx).unwrap_or_default(),
+            champion_season_bonus: preview.champion_bonus,
+            total_tv_payout: preview.total_tv_payout,
         });
     }
-
-    let cups: Vec<CupSeasonSummary> = state
-        .competitions
-        .iter()
-        .filter_map(|c| build_cup_summary(state, c))
-        .collect();
 
     Ok(SeasonSummary {
         season_year: state.season_year,
@@ -834,16 +856,16 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
     let new_season_year = state.season_year + 1;
     let new_season_label = format_season_label(new_season_year);
 
-    // 1. Tabellen der abgeschlossenen Saison für CL-Qualifikation sichern (vor Liga-Tausch).
+    // 1. Tabellen der abgeschlossenen Saison für TV-Prämien & CL-Qualifikation sichern (vor Liga-Tausch).
+    let finished_tables: Vec<Vec<TableRow>> =
+        state.leagues.iter().map(table::compute_table).collect();
     let finished_tier1_tables: Vec<(String, Vec<ClubId>)> = state
         .leagues
         .iter()
-        .filter(|l| l.tier == 1)
-        .map(|l| {
-            let ranked = table::compute_table(l)
-                .into_iter()
-                .map(|r| r.club_id)
-                .collect();
+        .enumerate()
+        .filter(|(_, l)| l.tier == 1)
+        .map(|(idx, l)| {
+            let ranked = finished_tables[idx].iter().map(|r| r.club_id).collect();
             (l.id.clone(), ranked)
         })
         .collect();
@@ -855,26 +877,20 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
         .filter_map(|c| c.champion().map(|cid| (c.id.clone(), cid)))
         .collect();
 
-    // 2. Saisonabschluss-Prämien & Budget-Auffrischung.
-    let mut bonus_by_club: HashMap<ClubId, u64> = HashMap::new();
-    for ls in &summary.leagues {
-        let champ_bonus = if ls.tier == 1 { 15_000_000 } else { 5_000_000 };
-        *bonus_by_club.entry(ls.champion.club_id).or_insert(0) += champ_bonus;
-        for p in &ls.promoted {
-            *bonus_by_club.entry(p.club_id).or_insert(0) += 10_000_000;
-        }
-        for r in &ls.relegated {
-            *bonus_by_club.entry(r.club_id).or_insert(0) += 3_000_000;
-        }
-    }
-    for cs in &summary.cups {
-        let cup_bonus = match cs.competition_id.as_str() {
-            "champions-league" => 20_000_000,
-            "europa-league" => 12_000_000,
-            _ => 8_000_000,
-        };
-        *bonus_by_club.entry(cs.winner.club_id).or_insert(0) += cup_bonus;
-    }
+    // 2. Platzierungs- und erfolgsabhängige Saisonabschluss-Prämien (TV, Meister, Aufstieg, Pokal/Europa)
+    //    sowie frischer Saisonstart der `season_finance`-Statistik.
+    let promoted_ids: HashSet<ClubId> = summary
+        .promotion_relegation
+        .iter()
+        .flat_map(|pr| pr.promoted.iter().map(|c| c.club_id))
+        .collect();
+    let (payout_by_club, _) = finances::compute_season_payouts(
+        &state.leagues,
+        &finished_tables,
+        &state.external_clubs,
+        &promoted_ids,
+        &summary.cups,
+    );
 
     for club in state
         .leagues
@@ -882,12 +898,14 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
         .flat_map(|l| l.clubs.iter_mut())
         .chain(state.external_clubs.iter_mut())
     {
-        let base_refresh = ((default_budget(club.strength) / 4 / 100_000) * 100_000).max(1_000_000);
-        let extra = bonus_by_club.get(&club.id).copied().unwrap_or(0);
-        club.budget = club
-            .budget
-            .saturating_add(base_refresh)
-            .saturating_add(extra);
+        let season_bonus = payout_by_club.get(&club.id).copied().unwrap_or(0);
+        club.budget = club.budget.saturating_add(season_bonus);
+        club.season_finance = ClubSeasonFinance {
+            match_income: 0,
+            operating_expenses: 0,
+            season_bonus,
+            transfer_net: 0,
+        };
     }
 
     // 3. Auf- & Abstieg ausführen (Vereine zwischen Ober- und Unterliga tauschen).

@@ -1,6 +1,7 @@
 //! Spielzustand: Ligen, aktueller Spieltag, Ticker-Eingabe, automatische Simulation.
 use crate::competition;
 use crate::data;
+use crate::finances;
 use crate::model::*;
 use crate::rng::Rng;
 use crate::season::{self, AdvanceSeasonResult, SeasonSummary};
@@ -589,6 +590,49 @@ impl GameState {
         }
     }
 
+    fn match_finance_kind(&self, loc: Loc) -> finances::MatchFinanceKind {
+        match loc {
+            Loc::League(li, _) => {
+                let l = &self.leagues[li];
+                finances::MatchFinanceKind::from_league(&l.id, l.tier)
+            }
+            Loc::Comp(ci, _) => {
+                let c = &self.competitions[ci];
+                finances::MatchFinanceKind::from_competition(&c.id)
+            }
+            Loc::Postseason(..) => finances::MatchFinanceKind::Postseason,
+        }
+    }
+
+    /// Verbucht Spieltags-Einnahmen & laufende Kosten genau einmal pro gewertetem Spiel.
+    fn settle_match_finances(&mut self, loc: Loc) {
+        let (hid, aid, home_res, away_res) = {
+            let m = self.fixture(loc);
+            if m.status != MatchStatus::Played || m.finance_settled {
+                return;
+            }
+            let (hr, ar) = finances::match_result_kinds(m);
+            (m.home, m.away, hr, ar)
+        };
+        let kind = self.match_finance_kind(loc);
+        let neutral_venue = self.is_neutral_final(loc);
+        let home_fin = self
+            .club_any(hid)
+            .map(|c| finances::compute_club_match_finance(c, kind, true, neutral_venue, home_res));
+        let away_fin = self
+            .club_any(aid)
+            .map(|c| finances::compute_club_match_finance(c, kind, false, neutral_venue, away_res));
+
+        self.fixture_mut(loc).finance_settled = true;
+
+        if let (Some(hf), Some(club)) = (home_fin, self.find_club_mut(hid)) {
+            finances::apply_club_match_finance(club, hf);
+        }
+        if let (Some(af), Some(club)) = (away_fin, self.find_club_mut(aid)) {
+            finances::apply_club_match_finance(club, af);
+        }
+    }
+
     fn apply_player_deltas(&mut self, deltas: &[(ClubId, PlayerId, PlayerStats)]) {
         for (cid, pid, delta) in deltas {
             if let Some(club) = self.find_club_mut(*cid) {
@@ -1010,6 +1054,7 @@ impl GameState {
         m.winner = w;
         m.stats = None;
         self.apply_player_deltas(&delta_list);
+        self.settle_match_finances(loc);
         Ok((hg, ag))
     }
 
@@ -1097,6 +1142,7 @@ impl GameState {
             m.winner = w;
             m.stats = Some(outcome.stats);
             self.apply_player_deltas(&outcome.player_deltas);
+            self.settle_match_finances(loc);
         }
 
         // Sperren & Verletzungen für alle Spiele des abgeschlossenen Spieltags (simuliert + Live-Ticker)

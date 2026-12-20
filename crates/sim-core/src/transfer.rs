@@ -283,12 +283,18 @@ pub fn transfer(
             .iter()
             .position(|p| p.id == player_id)
             .unwrap();
-        seller.budget += fee;
+        seller.budget = seller.budget.saturating_add(fee);
+        seller.season_finance.transfer_net = seller
+            .season_finance
+            .transfer_net
+            .saturating_add(fee as i64);
         seller.players.remove(pos)
     };
     player.contract_until = new_contract_until(player.age, season_year);
     let buyer = state.find_club_mut(to_club).unwrap();
-    buyer.budget -= fee;
+    buyer.budget = buyer.budget.saturating_sub(fee);
+    buyer.season_finance.transfer_net =
+        buyer.season_finance.transfer_net.saturating_sub(fee as i64);
     buyer.players.push(player);
 
     let record = TransferRecord {
