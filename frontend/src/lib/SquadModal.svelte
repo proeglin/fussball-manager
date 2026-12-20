@@ -1,8 +1,10 @@
 <script lang="ts">
   import { eur } from "./format";
+  import ClubKit from "./ClubKit.svelte";
   import Logo from "./Logo.svelte";
   import PlayerAvatar from "./PlayerAvatar.svelte";
   import PlayerAttributesPanel from "./PlayerAttributesPanel.svelte";
+  import { clubKitsInstalled, hasClubKit } from "./dlc";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { api, type Player, type PositionGroupFilter, type Squad } from "./api";
   import { POSITION_GROUPS, positionBadgeClass, positionGroupOf, positionLabel } from "./positions";
@@ -52,10 +54,10 @@
         <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
         <header class="border-b border-white/15 bg-[#111111] p-4">
           <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
+            <div class="flex min-w-0 items-center gap-3">
               {#if squad}<Logo name={squad.club.name} size={44} />{/if}
-              <div>
-                <Dialog.Title class="text-xl font-bold text-nv-on-dark">{squad?.club.name ?? "Kader"}</Dialog.Title>
+              <div class="min-w-0">
+                <Dialog.Title class="truncate text-xl font-bold text-nv-on-dark">{squad?.club.name ?? "Kader"}</Dialog.Title>
                 {#if squad}
                   <Dialog.Description class="nv-num mt-0.5 flex flex-wrap items-center gap-2 text-xs text-nv-ash">
                     <span>{squad.players.length} Spieler</span>
@@ -65,11 +67,22 @@
                 {/if}
               </div>
             </div>
-            <Dialog.CloseTrigger class="nv-btn-neutral size-11 shrink-0 p-0 text-lg" aria-label="Schließen">
-              <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 3l10 10M13 3L3 13" stroke-linecap="square" />
-              </svg>
-            </Dialog.CloseTrigger>
+            <div class="flex shrink-0 items-center gap-2.5">
+              {#if squad && $clubKitsInstalled && hasClubKit(squad.club.name)}
+                <div
+                  class="hidden items-center gap-1.5 sm:flex"
+                  data-testid="squad-header-kits"
+                  aria-label="Vereinstrikots">
+                  <ClubKit clubName={squad.club.name} variant="home" size={40} label="Heim" />
+                  <ClubKit clubName={squad.club.name} variant="away" size={40} label="Auswärts" />
+                </div>
+              {/if}
+              <Dialog.CloseTrigger class="nv-btn-neutral size-11 shrink-0 p-0 text-lg" aria-label="Schließen">
+                <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3l10 10M13 3L3 13" stroke-linecap="square" />
+                </svg>
+              </Dialog.CloseTrigger>
+            </div>
           </div>
 
           {#if squad}

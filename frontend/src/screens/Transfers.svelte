@@ -274,7 +274,7 @@
     <button
       type="button"
       data-sort-col={col}
-      class="inline-flex min-h-9 min-w-9 cursor-pointer items-center gap-1 whitespace-nowrap px-1.5 font-bold uppercase tracking-wider transition-colors {numeric
+      class="inline-flex min-h-9 min-w-7 cursor-pointer items-center gap-0.5 whitespace-nowrap px-0.5 font-bold uppercase tracking-wider transition-colors lg:min-w-9 lg:gap-1 lg:px-1.5 {numeric
         ? 'ml-auto justify-end'
         : 'justify-start'} {active ? 'text-nv-primary' : 'text-nv-ash hover:text-nv-on-dark'}"
       onclick={() => toggleSort(col)}>
@@ -559,7 +559,7 @@
                   {p.position}
                 </span>
               </td>
-              <td class="max-w-[115px] lg:max-w-[230px]">
+              <td class="max-w-[104px] lg:max-w-[230px]">
                 <div class="flex flex-wrap items-center gap-1 whitespace-normal">
                   <button
                     type="button"
@@ -610,8 +610,8 @@
               <td class="num font-bold {isFree || isExpiring ? 'text-nv-primary' : 'text-nv-on-dark'}">
                 {p.transfer_fee === 0 ? "0 €" : eur(p.transfer_fee)}
               </td>
-              <td class="max-w-[105px] lg:max-w-[200px]">
-                <span class="inline-flex max-w-full items-center gap-1.5" title={p.club_name}>
+              <td class="max-w-[92px] lg:max-w-[200px]">
+                <span class="inline-flex max-w-full items-center gap-1 lg:gap-1.5" title={p.club_name}>
                   <Logo name={p.club_name} size={18} />
                   <span class="truncate">{p.club_name}</span>
                 </span>
@@ -619,7 +619,7 @@
               <td class="text-right">
                 {#if isOwnClub}
                   <span
-                    class="inline-flex min-h-11 max-w-[82px] items-center justify-center rounded-[2px] border border-white/15 bg-white/5 px-2 text-center text-[10px] font-bold leading-tight uppercase tracking-wider whitespace-normal text-nv-ash lg:max-w-none lg:px-2.5 lg:text-[11px] lg:whitespace-nowrap">
+                    class="inline-flex min-h-11 max-w-[76px] items-center justify-center rounded-[2px] border border-white/15 bg-white/5 px-1.5 text-center text-[10px] font-bold leading-tight uppercase tracking-wider whitespace-normal text-nv-ash lg:max-w-none lg:px-2.5 lg:text-[11px] lg:whitespace-nowrap">
                     Eigener Verein
                   </span>
                 {:else if !canAfford}
@@ -627,7 +627,7 @@
                     type="button"
                     disabled
                     title="Budget zu gering (benötigt {eur(p.transfer_fee)}, verfügbar {eur(selectedBuyerClub.budget)})"
-                    class="inline-flex min-h-11 max-w-[92px] cursor-not-allowed items-center justify-center rounded-[2px] border border-white/25 bg-[#232323] px-2 text-center text-[11px] font-bold leading-tight whitespace-normal text-[#c8c8c8] lg:max-w-none lg:px-2.5 lg:text-xs lg:whitespace-nowrap">
+                    class="inline-flex min-h-11 max-w-[78px] cursor-not-allowed items-center justify-center rounded-[2px] border border-white/25 bg-[#232323] px-1.5 text-center text-[10px] font-bold leading-tight whitespace-normal text-[#c8c8c8] lg:max-w-none lg:px-2.5 lg:text-xs lg:whitespace-nowrap">
                     Budget zu gering
                   </button>
                 {:else}
@@ -635,7 +635,7 @@
                     type="button"
                     data-buy-player={p.id}
                     disabled={buyingId === p.id}
-                    class="touch inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[2px] border border-nv-primary bg-nv-primary px-2.5 text-xs font-bold text-nv-on-primary transition-colors hover:bg-nv-primary-dark disabled:opacity-60 lg:px-4 lg:text-sm"
+                    class="touch inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[2px] border border-nv-primary bg-nv-primary px-2 text-xs font-bold text-nv-on-primary transition-colors hover:bg-nv-primary-dark disabled:opacity-60 lg:px-4 lg:text-sm"
                     onclick={() => requestBuy(p)}>
                     {buyingId === p.id ? "…" : "Kaufen"}
                   </button>
@@ -796,14 +796,14 @@
 <style>
   /* Kompakte Zellen auf schmalen Viewports (z. B. iPad Portrait 768px), damit alle 9 Spalten inkl. Verein & Kaufen ohne Abschneiden sichtbar sind. */
   .transfer-table :global(th) {
-    padding-left: 0.28rem;
-    padding-right: 0.28rem;
-    font-size: 0.65rem;
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+    font-size: 0.625rem;
   }
   .transfer-table :global(td) {
-    padding-left: 0.28rem;
-    padding-right: 0.28rem;
-    font-size: 0.75rem;
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+    font-size: 0.72rem;
   }
   .transfer-table :global(td.attr-expand-cell) {
     padding: 0.75rem;

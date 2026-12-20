@@ -13,7 +13,7 @@
   import AchievementsModal from "./lib/AchievementsModal.svelte";
   import AchievementToast from "./lib/AchievementToast.svelte";
   import DlcModal from "./lib/DlcModal.svelte";
-  import { initDlc, playerFacesInstalled } from "./lib/dlc";
+  import { clubKitsInstalled, initDlc, playerFacesInstalled } from "./lib/dlc";
   import EditorModal from "./lib/EditorModal.svelte";
   import SaveModal from "./lib/SaveModal.svelte";
   import SeasonEndModal from "./lib/SeasonEndModal.svelte";
@@ -296,7 +296,7 @@
                   <path d="M3.5 14l4-4 3 3 2.5-2.5 3.5 3.5" stroke-linejoin="miter" />
                 </svg>
                 <span>Grafik-DLC</span>
-                {#if $playerFacesInstalled}
+                {#if $playerFacesInstalled || $clubKitsInstalled}
                   <span class="inline-block size-2 rounded-full bg-nv-primary" aria-label="Aktiv"></span>
                 {/if}
               </button>

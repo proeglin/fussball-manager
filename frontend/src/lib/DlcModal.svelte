@@ -4,6 +4,7 @@
   import {
     dlcPacks,
     formatBytesMiB,
+    getExpectedClubKitCounts,
     getExpectedPlayerFaceCount,
     importDlcLocalFolder,
     importDlcZipFile,
@@ -33,6 +34,7 @@
   let fileInput = $state<HTMLInputElement | null>(null);
 
   const expectedFacesCount = getExpectedPlayerFaceCount();
+  const expectedKits = getExpectedClubKitCounts();
   const playerFacesPack = $derived(
     $dlcPacks.find((p) => p.pack_id === PACK_PLAYER_FACES) ?? {
       pack_id: PACK_PLAYER_FACES,
@@ -117,7 +119,7 @@
     }
   }
 
-  async function handleImportFolderClick() {
+  async function handleImportFolderClick(packId: string) {
     if (!isTauri || busy) return;
     error = "";
     message = "";
@@ -126,10 +128,14 @@
       const picked = await pickDlcFolderPath();
       if (!picked) return;
       busy = true;
-      busyLabel = "Kopiere passende Original-PNGs aus lokalem Ordner …";
+      busyLabel =
+        packId === PACK_CLUB_KITS
+          ? "Kopiere passende Original-Trikot-PNGs aus lokalem Ordner …"
+          : "Kopiere passende Original-PNGs aus lokalem Ordner …";
       progress = null;
-      const status = await importDlcLocalFolder(PACK_PLAYER_FACES, picked);
-      message = `${status.name} aus lokalem Ordner importiert: ${status.file_count.toLocaleString("de-DE")} Bilder (${formatBytesMiB(status.total_bytes)}).`;
+      const status = await importDlcLocalFolder(packId, picked);
+      const unit = packId === PACK_CLUB_KITS ? "Trikots" : "Bilder";
+      message = `${status.name} aus lokalem Ordner importiert: ${status.file_count.toLocaleString("de-DE")} ${unit} (${formatBytesMiB(status.total_bytes)}).`;
     } catch (err) {
       error = String(err);
     } finally {
@@ -148,7 +154,10 @@
     try {
       await removeDlcPack(packId);
       confirmRemoveId = null;
-      message = "Grafik-DLC entfernt. Standard-Cartoons und Initialen sind wieder aktiv.";
+      message =
+        packId === PACK_CLUB_KITS
+          ? "FM27 HD-Trikots entfernt. Trikot-Slots wurden sauber ausgeblendet."
+          : "FM27 HD-Spielerbilder entfernt. Standard-Cartoons und Initialen sind wieder aktiv.";
     } catch (err) {
       error = String(err);
     } finally {
@@ -290,7 +299,7 @@
                   class="nv-btn-outline px-4 text-sm"
                   data-testid="dlc-import-folder-btn"
                   disabled={busy}
-                  onclick={handleImportFolderClick}>
+                  onclick={() => handleImportFolderClick(PACK_PLAYER_FACES)}>
                   Lokalen Ordner importieren
                 </button>
               {/if}
@@ -334,22 +343,99 @@
             />
           </section>
 
-          <!-- Paket 2: Platzhalter für M4 Trikots -->
-          <section class="nv-subpanel space-y-2 border-dashed border-white/15 p-4 opacity-80">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <h3 class="text-sm font-bold text-nv-on-dark">{clubKitsPack.name}</h3>
-                <span class="nv-badge border border-white/15 bg-[#141414] font-mono text-[10px] text-nv-ash">
-                  club-kits
-                </span>
+          <!-- Paket 2: FM27 HD-Trikots -->
+          <section
+            class="nv-subpanel space-y-4 p-4"
+            data-testid="dlc-pack-club-kits">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-base font-bold text-nv-on-dark">{clubKitsPack.name}</h3>
+                  <span class="nv-badge border border-white/15 bg-[#141414] font-mono text-[10px] text-nv-ash">
+                    club-kits
+                  </span>
+                </div>
+                <p class="text-xs text-nv-ash">
+                  Originalgetreue HD-Heim- & Auswärtstrikots ({expectedKits.kits.toLocaleString("de-DE")} Trikots
+                  für {expectedKits.clubs.toLocaleString("de-DE")} Klubs) im Kader-Modal und Spielbericht-Header.
+                </p>
               </div>
-              <span class="nv-badge border border-white/15 bg-[#181818] text-[11px] text-nv-ash">
-                Geplant (M4)
-              </span>
+              {#if clubKitsPack.installed}
+                <span
+                  class="nv-badge nv-num shrink-0 border border-nv-primary/60 bg-nv-primary/15 px-2.5 py-1 text-xs font-bold text-nv-primary"
+                  data-testid="dlc-kits-status-badge">
+                  Installiert · {clubKitsPack.file_count.toLocaleString("de-DE")} Trikots · {formatBytesMiB(clubKitsPack.total_bytes)}
+                </span>
+              {:else}
+                <span
+                  class="nv-badge shrink-0 border border-white/15 bg-[#181818] px-2.5 py-1 text-xs font-bold text-nv-ash"
+                  data-testid="dlc-kits-status-badge">
+                  Nicht installiert · Ausgeblendet
+                </span>
+              {/if}
             </div>
-            <p class="text-xs text-nv-ash">
-              Heim- & Auswärtstrikots für alle Vereine über dieselbe DLC-Architektur vorbereitet.
-            </p>
+
+            {#if clubKitsPack.installed}
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/10 pt-2.5 text-xs text-nv-ash">
+                {#if clubKitsPack.version}
+                  <span>Version: <strong class="nv-num text-nv-on-dark">{clubKitsPack.version}</strong></span>
+                {/if}
+                {#if clubKitsPack.installed_at}
+                  <span>Installiert: <strong class="nv-num text-nv-on-dark">{formatTimestamp(clubKitsPack.installed_at)}</strong></span>
+                {/if}
+              </div>
+            {/if}
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                class="nv-btn-primary px-4 text-sm"
+                data-testid="dlc-kits-import-zip-btn"
+                disabled={busy}
+                onclick={handleImportZipClick}>
+                {clubKitsPack.installed ? "DLC-ZIP aktualisieren" : "DLC-ZIP importieren"}
+              </button>
+
+              {#if isTauri}
+                <button
+                  type="button"
+                  class="nv-btn-outline px-4 text-sm"
+                  data-testid="dlc-kits-import-folder-btn"
+                  disabled={busy}
+                  onclick={() => handleImportFolderClick(PACK_CLUB_KITS)}>
+                  Lokalen Ordner importieren
+                </button>
+              {/if}
+
+              {#if clubKitsPack.installed}
+                {#if confirmRemoveId === PACK_CLUB_KITS}
+                  <button
+                    type="button"
+                    class="nv-btn-danger px-4 text-sm"
+                    data-testid="dlc-kits-remove-confirm-btn"
+                    disabled={busy}
+                    onclick={() => handleRemovePack(PACK_CLUB_KITS)}>
+                    Wirklich entfernen
+                  </button>
+                  <button
+                    type="button"
+                    class="nv-btn-neutral px-3 text-sm"
+                    disabled={busy}
+                    onclick={() => (confirmRemoveId = null)}>
+                    Abbrechen
+                  </button>
+                {:else}
+                  <button
+                    type="button"
+                    class="nv-btn-neutral px-4 text-sm text-nv-ash hover:text-nv-on-dark"
+                    data-testid="dlc-kits-remove-btn"
+                    disabled={busy}
+                    onclick={() => (confirmRemoveId = PACK_CLUB_KITS)}>
+                    Entfernen
+                  </button>
+                {/if}
+              {/if}
+            </div>
           </section>
         </div>
       </Dialog.Content>

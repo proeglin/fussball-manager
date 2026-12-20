@@ -435,8 +435,9 @@ pub fn import_dlc_zip_into_root(dlc_root: &Path, zip_path: &Path) -> Result<DlcP
     Ok(read_pack_status(dlc_root, &manifest.pack_id))
 }
 
-/// Importiert benötigte PNGs direkt aus einem lokalen Quellordner (z. B. `K:\Football_Data\Player`
-/// oder einem entpackten DLC-Ordner) 1:1 verlustfrei nach `<dlc_root>/<pack_id>/players/<uid>.png`.
+/// Importiert benötigte PNGs direkt aus einem lokalen Quellordner (z. B. `K:\Football_Data\Player`,
+/// `K:\Football_Data\Kits` oder einem entpackten DLC-Ordner) 1:1 verlustfrei nach
+/// `<dlc_root>/<pack_id>/{players,kits}/...`.
 pub fn import_dlc_local_dir_into_root(
     dlc_root: &Path,
     pack_id: &str,
@@ -451,9 +452,12 @@ pub fn import_dlc_local_dir_into_root(
         ));
     }
 
-    // Falls der Ordner ein `players/`-Unterverzeichnis hat, ebenfalls prüfen
-    let search_dir = if source_dir.join("players").is_dir() {
-        source_dir.join("players")
+    let is_kits = pack_id == PACK_CLUB_KITS;
+    let sub_name = if is_kits { "kits" } else { "players" };
+
+    // Falls der Ordner das passende Unterverzeichnis (`players/` bzw. `kits/`) hat, ebenfalls prüfen
+    let search_dir = if source_dir.join(sub_name).is_dir() {
+        source_dir.join(sub_name)
     } else {
         source_dir.to_path_buf()
     };
@@ -473,35 +477,59 @@ pub fn import_dlc_local_dir_into_root(
     if staging_dir.exists() {
         let _ = fs::remove_dir_all(&staging_dir);
     }
-    let players_dest = staging_dir.join("players");
-    fs::create_dir_all(&players_dest)
+    let assets_dest = staging_dir.join(sub_name);
+    fs::create_dir_all(&assets_dest)
         .map_err(|e| format!("Staging-Verzeichnis nicht erstellbar: {e}"))?;
 
     let mut file_count = 0usize;
     let mut total_bytes = 0u64;
 
     let copy_result: Result<(), String> = (|| {
-        for uid in unique_ids {
-            let face_src = search_dir.join(format!("face_{uid}.png"));
-            let plain_src = search_dir.join(format!("{uid}.png"));
-            let src = if face_src.is_file() {
-                face_src
-            } else if plain_src.is_file() {
-                plain_src
-            } else {
-                continue;
-            };
-            let dest = players_dest.join(format!("{uid}.png"));
-            let copied = fs::copy(&src, &dest)
-                .map_err(|e| format!("PNG '{uid}.png' konnte nicht kopiert werden: {e}"))?;
-            file_count += 1;
-            total_bytes += copied;
-        }
-        if file_count == 0 {
-            return Err(format!(
-                "Keine passenden Spielerbilder (face_<UID>.png oder <UID>.png) in {} gefunden",
-                search_dir.display()
-            ));
+        if is_kits {
+            for fm_id in unique_ids {
+                for variant in ["home", "away"] {
+                    let filename = format!("{fm_id}_{variant}.png");
+                    let src = search_dir.join(&filename);
+                    if !src.is_file() {
+                        continue;
+                    }
+                    let dest = assets_dest.join(&filename);
+                    let copied = fs::copy(&src, &dest).map_err(|e| {
+                        format!("PNG '{filename}' konnte nicht kopiert werden: {e}")
+                    })?;
+                    file_count += 1;
+                    total_bytes += copied;
+                }
+            }
+            if file_count == 0 {
+                return Err(format!(
+                    "Keine passenden Trikot-PNGs (<FM_ID>_home.png oder <FM_ID>_away.png) in {} gefunden",
+                    search_dir.display()
+                ));
+            }
+        } else {
+            for uid in unique_ids {
+                let face_src = search_dir.join(format!("face_{uid}.png"));
+                let plain_src = search_dir.join(format!("{uid}.png"));
+                let src = if face_src.is_file() {
+                    face_src
+                } else if plain_src.is_file() {
+                    plain_src
+                } else {
+                    continue;
+                };
+                let dest = assets_dest.join(format!("{uid}.png"));
+                let copied = fs::copy(&src, &dest)
+                    .map_err(|e| format!("PNG '{uid}.png' konnte nicht kopiert werden: {e}"))?;
+                file_count += 1;
+                total_bytes += copied;
+            }
+            if file_count == 0 {
+                return Err(format!(
+                    "Keine passenden Spielerbilder (face_<UID>.png oder <UID>.png) in {} gefunden",
+                    search_dir.display()
+                ));
+            }
         }
         let manifest = DlcManifest {
             pack_id: pack_id.to_string(),
@@ -605,7 +633,7 @@ pub fn pick_folder_native() -> Result<Option<String>, String> {
     let script = r#"
 Add-Type -AssemblyName System.Windows.Forms
 $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
-$dlg.Description = 'Lokalen FM27-Spielerbilder-Ordner auswählen (z. B. K:\Football_Data\Player)'
+$dlg.Description = 'Lokalen FM27-Grafikordner auswählen (z. B. K:\Football_Data\Player oder K:\Football_Data\Kits)'
 $dlg.ShowNewFolderButton = $false
 if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -850,6 +878,105 @@ mod tests {
             b"MBAPPE"
         );
         assert!(!dlc_root.join("player-faces/players/99999999.png").exists());
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn club_kits_zip_import_protocol_and_remove() {
+        let tmp = make_temp_dir("kits-zip-roundtrip");
+        let dlc_root = tmp.join("dlc");
+        let zip_path = tmp.join("test-kits.zip");
+
+        let home_png: &[u8] = b"\x89PNG\r\n\x1a\nHOMEKIT1736";
+        let away_png: &[u8] = b"\x89PNG\r\n\x1a\nAWAYKIT1736";
+        let manifest = serde_json::json!({
+            "pack_id": "club-kits",
+            "name": "FM27 HD-Trikots",
+            "version": "1.0.0",
+            "file_count": 2,
+            "total_bytes": home_png.len() + away_png.len()
+        })
+        .to_string();
+
+        let zip_bytes = build_test_zip(&[
+            ("manifest.json", manifest.as_bytes(), 0),
+            ("kits/1736_home.png", home_png, 0),
+            ("kits/1736_away.png", away_png, 0),
+        ]);
+        fs::write(&zip_path, zip_bytes).unwrap();
+
+        let initial = list_dlc_status(&dlc_root);
+        let kits_init = initial
+            .iter()
+            .find(|p| p.pack_id == PACK_CLUB_KITS)
+            .unwrap();
+        assert!(!kits_init.installed);
+
+        let status = import_dlc_zip_into_root(&dlc_root, &zip_path).unwrap();
+        assert!(status.installed);
+        assert_eq!(status.pack_id, PACK_CLUB_KITS);
+        assert_eq!(status.file_count, 2);
+        assert_eq!(status.total_bytes, (home_png.len() + away_png.len()) as u64);
+
+        let resp_home = handle_dlc_protocol_request(&dlc_root, "/club-kits/kits/1736_home.png");
+        assert_eq!(resp_home.status(), 200);
+        assert_eq!(resp_home.body(), home_png);
+
+        let resp_away = handle_dlc_protocol_request(&dlc_root, "/club-kits/kits/1736_away.png");
+        assert_eq!(resp_away.status(), 200);
+        assert_eq!(resp_away.body(), away_png);
+
+        let resp_404 = handle_dlc_protocol_request(&dlc_root, "/club-kits/kits/999_home.png");
+        assert_eq!(resp_404.status(), 404);
+
+        let after_rm = remove_dlc_pack(&dlc_root, PACK_CLUB_KITS).unwrap();
+        let kits_after = after_rm
+            .iter()
+            .find(|p| p.pack_id == PACK_CLUB_KITS)
+            .unwrap();
+        assert!(!kits_after.installed);
+        assert!(!dlc_root.join(PACK_CLUB_KITS).exists());
+
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn local_dir_import_copies_club_kits_home_and_away() {
+        let tmp = make_temp_dir("local-kits-dir");
+        let dlc_root = tmp.join("dlc");
+        let src_dir = tmp.join("Kits");
+        fs::create_dir_all(&src_dir).unwrap();
+        fs::write(src_dir.join("1736_home.png"), b"REAL_HOME").unwrap();
+        fs::write(src_dir.join("1736_away.png"), b"REAL_AWAY").unwrap();
+        fs::write(src_dir.join("1736_third.png"), b"REAL_THIRD_IGNORED").unwrap();
+        fs::write(src_dir.join("1708_home.png"), b"BARCA_HOME").unwrap();
+        fs::write(src_dir.join("999999_home.png"), b"OTHER_IGNORED").unwrap();
+
+        let status = import_dlc_local_dir_into_root(
+            &dlc_root,
+            PACK_CLUB_KITS,
+            &src_dir,
+            &["1736".to_string(), "1708".to_string(), "915".to_string()],
+        )
+        .unwrap();
+        assert!(status.installed);
+        assert_eq!(status.pack_id, PACK_CLUB_KITS);
+        assert_eq!(status.file_count, 3);
+        assert_eq!(
+            fs::read(dlc_root.join("club-kits/kits/1736_home.png")).unwrap(),
+            b"REAL_HOME"
+        );
+        assert_eq!(
+            fs::read(dlc_root.join("club-kits/kits/1736_away.png")).unwrap(),
+            b"REAL_AWAY"
+        );
+        assert_eq!(
+            fs::read(dlc_root.join("club-kits/kits/1708_home.png")).unwrap(),
+            b"BARCA_HOME"
+        );
+        assert!(!dlc_root.join("club-kits/kits/1736_third.png").exists());
+        assert!(!dlc_root.join("club-kits/kits/999999_home.png").exists());
 
         let _ = fs::remove_dir_all(&tmp);
     }

@@ -15,6 +15,7 @@ import {
   type DlcImportProgress,
   type DlcPackStatus,
 } from "./dlcStorage";
+import clubKitsRaw from "./clubKits.json";
 import playerFmIdsRaw from "./playerFmIds.json";
 
 export type { DlcImportProgress, DlcPackStatus };
@@ -24,7 +25,16 @@ interface PlayerFmIdMap {
   byNameDob: Record<string, string>;
 }
 
+export interface ClubKitEntry {
+  fm_id: number;
+  home: boolean;
+  away: boolean;
+}
+
+export type KitVariant = "home" | "away";
+
 const playerFmIds = playerFmIdsRaw as PlayerFmIdMap;
+const clubKits = clubKitsRaw as Record<string, ClubKitEntry>;
 
 export const PACK_PLAYER_FACES = "player-faces";
 export const PACK_CLUB_KITS = "club-kits";
@@ -55,6 +65,10 @@ export const dlcRevision = writable<number>(0);
 
 export const playerFacesInstalled = derived(dlcPacks, ($packs) =>
   $packs.some((p) => p.pack_id === PACK_PLAYER_FACES && p.installed),
+);
+
+export const clubKitsInstalled = derived(dlcPacks, ($packs) =>
+  $packs.some((p) => p.pack_id === PACK_CLUB_KITS && p.installed),
 );
 
 let initialized = false;
@@ -107,6 +121,83 @@ export function getAllExpectedPlayerFmUids(): string[] {
 
 export function getExpectedPlayerFaceCount(): number {
   return Object.keys(playerFmIds.byApiId).length;
+}
+
+/** Ermittelt die FM27-Trikot-Metadaten für einen Verein anhand des internen Vereinsnamens. */
+export function resolveClubKitInfo(clubName?: string | null): ClubKitEntry | null {
+  if (!clubName) return null;
+  return clubKits[clubName] ?? null;
+}
+
+/** Prüft, ob für einen Verein ein Heim- oder Auswärtstrikot im DLC existiert. */
+export function hasClubKit(clubName?: string | null, variant?: KitVariant): boolean {
+  const entry = resolveClubKitInfo(clubName);
+  if (!entry) return false;
+  if (!variant) return entry.home || entry.away;
+  return variant === "home" ? entry.home : entry.away;
+}
+
+/** Liefert alle FM27-Club-IDs mit verfügbaren Trikots (für den Desktop-Ordner-Import). */
+export function getAllExpectedClubKitFmIds(): string[] {
+  const ids = new Set<string>();
+  for (const entry of Object.values(clubKits)) {
+    if (entry.home || entry.away) {
+      ids.add(String(entry.fm_id));
+    }
+  }
+  return Array.from(ids);
+}
+
+export function getExpectedClubKitCounts(): { clubs: number; kits: number; home: number; away: number } {
+  let clubs = 0;
+  let home = 0;
+  let away = 0;
+  for (const entry of Object.values(clubKits)) {
+    if (entry.home) home += 1;
+    if (entry.away) away += 1;
+    if (entry.home || entry.away) clubs += 1;
+  }
+  return { clubs, kits: home + away, home, away };
+}
+
+function clubKitRelPath(clubName: string | null | undefined, variant: KitVariant): string | null {
+  const entry = resolveClubKitInfo(clubName);
+  if (!entry) return null;
+  if (variant === "home" && !entry.home) return null;
+  if (variant === "away" && !entry.away) return null;
+  return `kits/${entry.fm_id}_${variant}.png`;
+}
+
+/** Synchroner URL-Check für Vereins-Trikots (Tauri sofort, Browser aus ObjectURL-Cache). */
+export function getClubKitUrlSync(
+  clubName: string | null | undefined,
+  variant: KitVariant,
+  installed: boolean,
+  rev: number,
+): string | null {
+  if (!installed) return null;
+  const relPath = clubKitRelPath(clubName, variant);
+  if (!relPath) return null;
+  if (isTauri) {
+    return buildTauriDlcUrl(PACK_CLUB_KITS, relPath, rev);
+  }
+  return getCachedBrowserAssetUrl(PACK_CLUB_KITS, relPath);
+}
+
+/** Lädt im Browser/PWA-Modus die Trikot-PNG-ObjectURL aus IndexedDB; in Tauri sofortige Protokoll-URL. */
+export async function getClubKitUrl(
+  clubName: string | null | undefined,
+  variant: KitVariant,
+): Promise<string | null> {
+  const installed = get(clubKitsInstalled);
+  const rev = get(dlcRevision);
+  if (!installed) return null;
+  const relPath = clubKitRelPath(clubName, variant);
+  if (!relPath) return null;
+  if (isTauri) {
+    return buildTauriDlcUrl(PACK_CLUB_KITS, relPath, rev);
+  }
+  return loadBrowserAssetUrl(PACK_CLUB_KITS, relPath);
 }
 
 /** Synchroner URL-Check für Tauri (sofort) oder bereits gecachte Browser-ObjectURLs. */
@@ -186,7 +277,12 @@ export async function importDlcLocalFolder(
   if (!isTauri) {
     throw new Error("Lokaler Ordner-Import ist nur in der Desktop-App verfügbar.");
   }
-  const expectedIds = packId === PACK_PLAYER_FACES ? getAllExpectedPlayerFmUids() : [];
+  const expectedIds =
+    packId === PACK_PLAYER_FACES
+      ? getAllExpectedPlayerFmUids()
+      : packId === PACK_CLUB_KITS
+        ? getAllExpectedClubKitFmIds()
+        : [];
   const status = await tauriInvoke<DlcPackStatus>("dlc_import_local_dir", {
     packId,
     sourceDir,

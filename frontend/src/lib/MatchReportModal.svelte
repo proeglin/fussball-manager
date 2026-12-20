@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ClubKit from "./ClubKit.svelte";
   import Logo from "./Logo.svelte";
   import PlayerAvatar from "./PlayerAvatar.svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
@@ -159,8 +160,9 @@
           </div>
 
           {#if report}
-            <div class="nv-subpanel mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3 p-3.5 md:p-4">
-              <div class="flex min-w-0 items-center justify-end gap-2.5 text-right">
+            <div class="nv-subpanel mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 p-3.5 md:gap-3 md:p-4">
+              <div class="flex min-w-0 items-center justify-end gap-2 text-right md:gap-2.5">
+                <ClubKit clubName={report.home_name} variant="home" size={34} class="hidden sm:inline-block" />
                 <span class="truncate text-sm font-bold text-nv-on-dark md:text-base">{report.home_name}</span>
                 <Logo name={report.home_name} size={34} />
               </div>
@@ -174,9 +176,10 @@
                   </span>
                 {/if}
               </div>
-              <div class="flex min-w-0 items-center justify-start gap-2.5 text-left">
+              <div class="flex min-w-0 items-center justify-start gap-2 text-left md:gap-2.5">
                 <Logo name={report.away_name} size={34} />
                 <span class="truncate text-sm font-bold text-nv-on-dark md:text-base">{report.away_name}</span>
+                <ClubKit clubName={report.away_name} variant="away" size={34} class="hidden sm:inline-block" />
               </div>
             </div>
           {/if}

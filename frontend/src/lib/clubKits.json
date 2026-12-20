@@ -1,0 +1,1442 @@
+{
+  "1. FC Heidenheim": {
+    "fm_id": 880295,
+    "home": false,
+    "away": false
+  },
+  "1. FC Kaiserslautern": {
+    "fm_id": 945,
+    "home": false,
+    "away": false
+  },
+  "1. FC Köln": {
+    "fm_id": 916,
+    "home": false,
+    "away": false
+  },
+  "1. FC Magdeburg": {
+    "fm_id": 2233,
+    "home": false,
+    "away": false
+  },
+  "1. FC Nürnberg": {
+    "fm_id": 899,
+    "home": false,
+    "away": false
+  },
+  "1. FC Union Berlin": {
+    "fm_id": 121182,
+    "home": false,
+    "away": false
+  },
+  "1. FSV Mainz 05": {
+    "fm_id": 918,
+    "home": false,
+    "away": false
+  },
+  "AC Horsens": {
+    "fm_id": 481,
+    "home": false,
+    "away": false
+  },
+  "AC Mailand": {
+    "fm_id": 1099,
+    "home": true,
+    "away": true
+  },
+  "AC Monza": {
+    "fm_id": 1149,
+    "home": false,
+    "away": false
+  },
+  "AC Pisa": {
+    "fm_id": 2215,
+    "home": false,
+    "away": false
+  },
+  "ACF Fiorentina": {
+    "fm_id": 1129,
+    "home": false,
+    "away": false
+  },
+  "AD Ceuta": {
+    "fm_id": 4203146,
+    "home": false,
+    "away": false
+  },
+  "ADO Den Haag": {
+    "fm_id": 986,
+    "home": false,
+    "away": false
+  },
+  "AEK Athen": {
+    "fm_id": 967,
+    "home": true,
+    "away": true
+  },
+  "AFC Bournemouth": {
+    "fm_id": 600,
+    "home": false,
+    "away": false
+  },
+  "AGF Aarhus": {
+    "fm_id": 482,
+    "home": false,
+    "away": false
+  },
+  "AS Rom": {
+    "fm_id": 1100,
+    "home": false,
+    "away": false
+  },
+  "AZ Alkmaar": {
+    "fm_id": 991,
+    "home": false,
+    "away": false
+  },
+  "Aalesund": {
+    "fm_id": 1289,
+    "home": true,
+    "away": true
+  },
+  "Académico de Viseu": {
+    "fm_id": 2388,
+    "home": true,
+    "away": true
+  },
+  "Ajax": {
+    "fm_id": 992,
+    "home": false,
+    "away": false
+  },
+  "Alanyaspor": {
+    "fm_id": 458718,
+    "home": true,
+    "away": true
+  },
+  "Albacete Balompié": {
+    "fm_id": 1660,
+    "home": true,
+    "away": true
+  },
+  "Alverca": {
+    "fm_id": 2391,
+    "home": true,
+    "away": true
+  },
+  "Amed": {
+    "fm_id": 455675,
+    "home": true,
+    "away": true
+  },
+  "Anderlecht": {
+    "fm_id": 256,
+    "home": false,
+    "away": false
+  },
+  "Angers": {
+    "fm_id": 875,
+    "home": false,
+    "away": false
+  },
+  "Ararat-Armenia": {
+    "fm_id": 59136074,
+    "home": false,
+    "away": false
+  },
+  "Arminia Bielefeld": {
+    "fm_id": 904,
+    "home": false,
+    "away": false
+  },
+  "Arouca": {
+    "fm_id": 729500,
+    "home": true,
+    "away": true
+  },
+  "Arsenal": {
+    "fm_id": 602,
+    "home": false,
+    "away": false
+  },
+  "Ascoli Calcio": {
+    "fm_id": 1105,
+    "home": false,
+    "away": false
+  },
+  "Aston Villa": {
+    "fm_id": 603,
+    "home": false,
+    "away": false
+  },
+  "Atalanta": {
+    "fm_id": 1106,
+    "home": true,
+    "away": true
+  },
+  "Athletic Club": {
+    "fm_id": 1664,
+    "home": true,
+    "away": true
+  },
+  "Atlético de Madrid": {
+    "fm_id": 1687,
+    "home": true,
+    "away": true
+  },
+  "Auxerre": {
+    "fm_id": 824,
+    "home": false,
+    "away": false
+  },
+  "Bayer 04 Leverkusen": {
+    "fm_id": 901,
+    "home": false,
+    "away": false
+  },
+  "Benevento Calcio": {
+    "fm_id": 2188,
+    "home": false,
+    "away": false
+  },
+  "Benfica": {
+    "fm_id": 1487,
+    "home": false,
+    "away": false
+  },
+  "Beşiktaş": {
+    "fm_id": 1866,
+    "home": true,
+    "away": true
+  },
+  "Birmingham City": {
+    "fm_id": 609,
+    "home": false,
+    "away": false
+  },
+  "Blackburn Rovers": {
+    "fm_id": 612,
+    "home": false,
+    "away": false
+  },
+  "Bodø/Glimt": {
+    "fm_id": 1293,
+    "home": true,
+    "away": true
+  },
+  "Bolton Wanderers": {
+    "fm_id": 614,
+    "home": false,
+    "away": false
+  },
+  "Borussia Dortmund": {
+    "fm_id": 907,
+    "home": false,
+    "away": false
+  },
+  "Borussia Mönchengladbach": {
+    "fm_id": 908,
+    "home": false,
+    "away": false
+  },
+  "Braga": {
+    "fm_id": 1488,
+    "home": true,
+    "away": true
+  },
+  "Brann": {
+    "fm_id": 1378,
+    "home": true,
+    "away": true
+  },
+  "Brentford": {
+    "fm_id": 617,
+    "home": false,
+    "away": false
+  },
+  "Brest": {
+    "fm_id": 2061,
+    "home": false,
+    "away": false
+  },
+  "Brighton & Hove Albion": {
+    "fm_id": 618,
+    "home": false,
+    "away": false
+  },
+  "Bristol City": {
+    "fm_id": 619,
+    "home": false,
+    "away": false
+  },
+  "Brøndby": {
+    "fm_id": 496,
+    "home": false,
+    "away": false
+  },
+  "Burgos CF": {
+    "fm_id": 4200566,
+    "home": true,
+    "away": true
+  },
+  "Burnley": {
+    "fm_id": 622,
+    "home": false,
+    "away": false
+  },
+  "CA Osasuna": {
+    "fm_id": 1685,
+    "home": true,
+    "away": true
+  },
+  "CD Castellón": {
+    "fm_id": 1690,
+    "home": true,
+    "away": true
+  },
+  "CD Eldense": {
+    "fm_id": 4212207,
+    "home": true,
+    "away": true
+  },
+  "CD Leganés": {
+    "fm_id": 1678,
+    "home": true,
+    "away": true
+  },
+  "CD Tenerife": {
+    "fm_id": 1680,
+    "home": true,
+    "away": true
+  },
+  "CE Sabadell": {
+    "fm_id": 1675,
+    "home": true,
+    "away": true
+  },
+  "Cagliari": {
+    "fm_id": 1114,
+    "home": false,
+    "away": false
+  },
+  "Cambuur": {
+    "fm_id": 994,
+    "home": false,
+    "away": false
+  },
+  "Cardiff City": {
+    "fm_id": 625,
+    "home": false,
+    "away": false
+  },
+  "Carrarese Calcio": {
+    "fm_id": 1116,
+    "home": false,
+    "away": false
+  },
+  "Casa Pia": {
+    "fm_id": 2443,
+    "home": true,
+    "away": true
+  },
+  "Celje": {
+    "fm_id": 1637,
+    "home": true,
+    "away": true
+  },
+  "Celta Fortuna": {
+    "fm_id": 2092,
+    "home": true,
+    "away": true
+  },
+  "Celta de Vigo": {
+    "fm_id": 1724,
+    "home": true,
+    "away": true
+  },
+  "Celtic": {
+    "fm_id": 1569,
+    "home": false,
+    "away": false
+  },
+  "Cesena FC": {
+    "fm_id": 1120,
+    "home": false,
+    "away": false
+  },
+  "Charlton Athletic": {
+    "fm_id": 628,
+    "home": false,
+    "away": false
+  },
+  "Chelsea": {
+    "fm_id": 630,
+    "home": false,
+    "away": false
+  },
+  "Club Brugge": {
+    "fm_id": 186,
+    "home": false,
+    "away": false
+  },
+  "Como 1907": {
+    "fm_id": 1123,
+    "home": true,
+    "away": true
+  },
+  "Coventry City": {
+    "fm_id": 639,
+    "home": false,
+    "away": false
+  },
+  "Crystal Palace": {
+    "fm_id": 642,
+    "home": false,
+    "away": false
+  },
+  "Cádiz CF": {
+    "fm_id": 1682,
+    "home": true,
+    "away": true
+  },
+  "Córdoba CF": {
+    "fm_id": 1704,
+    "home": true,
+    "away": true
+  },
+  "Deportivo Alavés": {
+    "fm_id": 1688,
+    "home": true,
+    "away": true
+  },
+  "Deportivo La Coruña": {
+    "fm_id": 1705,
+    "home": true,
+    "away": true
+  },
+  "Derby County": {
+    "fm_id": 645,
+    "home": false,
+    "away": false
+  },
+  "Dinamo Zagreb": {
+    "fm_id": 432,
+    "home": false,
+    "away": false
+  },
+  "Dynamo Dresden": {
+    "fm_id": 911,
+    "home": false,
+    "away": false
+  },
+  "Eintracht Braunschweig": {
+    "fm_id": 2237,
+    "home": false,
+    "away": false
+  },
+  "Eintracht Frankfurt": {
+    "fm_id": 912,
+    "home": false,
+    "away": false
+  },
+  "Elche CF": {
+    "fm_id": 1707,
+    "home": true,
+    "away": true
+  },
+  "Erzurumspor": {
+    "fm_id": 130337,
+    "home": true,
+    "away": true
+  },
+  "Estoril Praia": {
+    "fm_id": 2390,
+    "home": true,
+    "away": true
+  },
+  "Estrela Amadora": {
+    "fm_id": 1473,
+    "home": false,
+    "away": false
+  },
+  "Everton": {
+    "fm_id": 650,
+    "home": false,
+    "away": false
+  },
+  "Excelsior": {
+    "fm_id": 1004,
+    "home": false,
+    "away": false
+  },
+  "Eyüpspor": {
+    "fm_id": 130289,
+    "home": true,
+    "away": true
+  },
+  "FC Andorra": {
+    "fm_id": 1709,
+    "home": true,
+    "away": true
+  },
+  "FC Augsburg": {
+    "fm_id": 2238,
+    "home": false,
+    "away": false
+  },
+  "FC Barcelona": {
+    "fm_id": 1708,
+    "home": true,
+    "away": true
+  },
+  "FC Bayern München": {
+    "fm_id": 915,
+    "home": false,
+    "away": false
+  },
+  "FC Bologna": {
+    "fm_id": 1111,
+    "home": false,
+    "away": false
+  },
+  "FC Copenhagen": {
+    "fm_id": 505,
+    "home": false,
+    "away": false
+  },
+  "FC Empoli": {
+    "fm_id": 1126,
+    "home": false,
+    "away": false
+  },
+  "FC Energie Cottbus": {
+    "fm_id": 2240,
+    "home": false,
+    "away": false
+  },
+  "FC Midtjylland": {
+    "fm_id": 526,
+    "home": false,
+    "away": false
+  },
+  "FC Nordsjælland": {
+    "fm_id": 932443,
+    "home": false,
+    "away": false
+  },
+  "FC Porto": {
+    "fm_id": 1478,
+    "home": false,
+    "away": false
+  },
+  "FC Schalke 04": {
+    "fm_id": 920,
+    "home": false,
+    "away": false
+  },
+  "FC St. Pauli": {
+    "fm_id": 946,
+    "home": false,
+    "away": false
+  },
+  "FC Turin": {
+    "fm_id": 1174,
+    "home": false,
+    "away": false
+  },
+  "Famalicao": {
+    "fm_id": 2397,
+    "home": true,
+    "away": true
+  },
+  "Fenerbahçe": {
+    "fm_id": 1870,
+    "home": true,
+    "away": true
+  },
+  "Ferencváros": {
+    "fm_id": 1055,
+    "home": true,
+    "away": true
+  },
+  "Feyenoord": {
+    "fm_id": 1013,
+    "home": false,
+    "away": false
+  },
+  "Fortuna Sittard": {
+    "fm_id": 1014,
+    "home": false,
+    "away": false
+  },
+  "Fredrikstad": {
+    "fm_id": 1312,
+    "home": true,
+    "away": true
+  },
+  "Frosinone Calcio": {
+    "fm_id": 2199,
+    "home": true,
+    "away": true
+  },
+  "Fulham": {
+    "fm_id": 654,
+    "home": false,
+    "away": false
+  },
+  "Galatasaray": {
+    "fm_id": 1871,
+    "home": true,
+    "away": true
+  },
+  "Gaziantep": {
+    "fm_id": 130341,
+    "home": true,
+    "away": true
+  },
+  "Genua": {
+    "fm_id": 1132,
+    "home": false,
+    "away": false
+  },
+  "Gençlerbirliği": {
+    "fm_id": 1873,
+    "home": true,
+    "away": true
+  },
+  "Getafe CF": {
+    "fm_id": 1710,
+    "home": true,
+    "away": true
+  },
+  "Gil Vicente": {
+    "fm_id": 1481,
+    "home": true,
+    "away": true
+  },
+  "Girona FC": {
+    "fm_id": 814089,
+    "home": true,
+    "away": true
+  },
+  "Go Ahead Eagles": {
+    "fm_id": 1015,
+    "home": false,
+    "away": false
+  },
+  "Granada CF": {
+    "fm_id": 1714,
+    "home": true,
+    "away": true
+  },
+  "Groningen": {
+    "fm_id": 1007,
+    "home": false,
+    "away": false
+  },
+  "Göztepe": {
+    "fm_id": 130338,
+    "home": true,
+    "away": true
+  },
+  "Hamarkameratene": {
+    "fm_id": 103283,
+    "home": true,
+    "away": true
+  },
+  "Hamburger SV": {
+    "fm_id": 947,
+    "home": false,
+    "away": false
+  },
+  "Hannover 96": {
+    "fm_id": 927,
+    "home": false,
+    "away": false
+  },
+  "Hapoel Be'er Sheva": {
+    "fm_id": 1085,
+    "home": false,
+    "away": false
+  },
+  "Heerenveen": {
+    "fm_id": 1036,
+    "home": false,
+    "away": false
+  },
+  "Hellas Verona": {
+    "fm_id": 2201,
+    "home": false,
+    "away": false
+  },
+  "Hertha BSC": {
+    "fm_id": 2247,
+    "home": false,
+    "away": false
+  },
+  "Holstein Kiel": {
+    "fm_id": 2245,
+    "home": false,
+    "away": false
+  },
+  "Hull City": {
+    "fm_id": 665,
+    "home": false,
+    "away": false
+  },
+  "Inter Mailand": {
+    "fm_id": 1135,
+    "home": true,
+    "away": true
+  },
+  "Ipswich Town": {
+    "fm_id": 667,
+    "home": false,
+    "away": false
+  },
+  "Jagiellonia Białystok": {
+    "fm_id": 710052,
+    "home": false,
+    "away": false
+  },
+  "Juve Stabia": {
+    "fm_id": 1138,
+    "home": false,
+    "away": false
+  },
+  "Juventus": {
+    "fm_id": 1139,
+    "home": false,
+    "away": false
+  },
+  "KFUM-Kameratene Oslo": {
+    "fm_id": 800118,
+    "home": true,
+    "away": true
+  },
+  "Karlsruher SC": {
+    "fm_id": 931,
+    "home": false,
+    "away": false
+  },
+  "Kasımpaşa": {
+    "fm_id": 130360,
+    "home": true,
+    "away": true
+  },
+  "Kocaelispor": {
+    "fm_id": 1876,
+    "home": true,
+    "away": true
+  },
+  "Konyaspor": {
+    "fm_id": 130344,
+    "home": true,
+    "away": true
+  },
+  "Kristiansund": {
+    "fm_id": 763464,
+    "home": true,
+    "away": true
+  },
+  "LASK": {
+    "fm_id": 154,
+    "home": true,
+    "away": true
+  },
+  "LR Vicenza": {
+    "fm_id": 1181,
+    "home": false,
+    "away": false
+  },
+  "Lazio Rom": {
+    "fm_id": 1140,
+    "home": true,
+    "away": true
+  },
+  "Le Havre": {
+    "fm_id": 856,
+    "home": false,
+    "away": false
+  },
+  "Le Mans": {
+    "fm_id": 857,
+    "home": false,
+    "away": false
+  },
+  "Lech Poznań": {
+    "fm_id": 1455,
+    "home": false,
+    "away": false
+  },
+  "Leeds United": {
+    "fm_id": 671,
+    "home": false,
+    "away": false
+  },
+  "Levante UD": {
+    "fm_id": 1717,
+    "home": true,
+    "away": true
+  },
+  "Levski Sofia": {
+    "fm_id": 349,
+    "home": false,
+    "away": false
+  },
+  "Lille OSC": {
+    "fm_id": 858,
+    "home": false,
+    "away": false
+  },
+  "Lillestrøm": {
+    "fm_id": 1341,
+    "home": true,
+    "away": true
+  },
+  "Lincoln City": {
+    "fm_id": 675,
+    "home": false,
+    "away": false
+  },
+  "Liverpool": {
+    "fm_id": 676,
+    "home": false,
+    "away": false
+  },
+  "Lorient": {
+    "fm_id": 2005,
+    "home": false,
+    "away": false
+  },
+  "Lyngby": {
+    "fm_id": 533,
+    "home": false,
+    "away": false
+  },
+  "Lyon": {
+    "fm_id": 865,
+    "home": false,
+    "away": false
+  },
+  "Manchester City": {
+    "fm_id": 679,
+    "home": false,
+    "away": false
+  },
+  "Manchester United": {
+    "fm_id": 680,
+    "home": false,
+    "away": false
+  },
+  "Mantova": {
+    "fm_id": 700198,
+    "home": false,
+    "away": false
+  },
+  "Marseille": {
+    "fm_id": 866,
+    "home": false,
+    "away": false
+  },
+  "Marítimo": {
+    "fm_id": 1476,
+    "home": true,
+    "away": true
+  },
+  "Middlesbrough": {
+    "fm_id": 685,
+    "home": false,
+    "away": false
+  },
+  "Millwall": {
+    "fm_id": 686,
+    "home": false,
+    "away": false
+  },
+  "Modena FC": {
+    "fm_id": 1147,
+    "home": false,
+    "away": false
+  },
+  "Molde": {
+    "fm_id": 1353,
+    "home": true,
+    "away": true
+  },
+  "Monaco": {
+    "fm_id": 826,
+    "home": false,
+    "away": false
+  },
+  "Moreirense": {
+    "fm_id": 2389,
+    "home": true,
+    "away": true
+  },
+  "Málaga CF": {
+    "fm_id": 2096,
+    "home": true,
+    "away": true
+  },
+  "NEC Nijmegen": {
+    "fm_id": 1025,
+    "home": false,
+    "away": false
+  },
+  "Nacional de Madeira": {
+    "fm_id": 2433,
+    "home": true,
+    "away": true
+  },
+  "Newcastle United": {
+    "fm_id": 688,
+    "home": false,
+    "away": false
+  },
+  "Nice": {
+    "fm_id": 862,
+    "home": false,
+    "away": false
+  },
+  "Norwich City": {
+    "fm_id": 691,
+    "home": false,
+    "away": false
+  },
+  "Nottingham Forest": {
+    "fm_id": 692,
+    "home": false,
+    "away": false
+  },
+  "OFI": {
+    "fm_id": 980,
+    "home": true,
+    "away": true
+  },
+  "Odense BK": {
+    "fm_id": 545,
+    "home": false,
+    "away": false
+  },
+  "Olympiacos": {
+    "fm_id": 981,
+    "home": true,
+    "away": true
+  },
+  "Omonia Nicosia": {
+    "fm_id": 460,
+    "home": false,
+    "away": false
+  },
+  "PEC Zwolle": {
+    "fm_id": 1012,
+    "home": false,
+    "away": false
+  },
+  "PSV Eindhoven": {
+    "fm_id": 1028,
+    "home": false,
+    "away": false
+  },
+  "Padova": {
+    "fm_id": 1154,
+    "home": false,
+    "away": false
+  },
+  "Palermo FC": {
+    "fm_id": 2194,
+    "home": false,
+    "away": false
+  },
+  "Paris FC": {
+    "fm_id": 867,
+    "home": false,
+    "away": false
+  },
+  "Paris SG": {
+    "fm_id": 868,
+    "home": false,
+    "away": false
+  },
+  "Parma": {
+    "fm_id": 1156,
+    "home": false,
+    "away": false
+  },
+  "Portsmouth": {
+    "fm_id": 699,
+    "home": false,
+    "away": false
+  },
+  "Preston North End": {
+    "fm_id": 700,
+    "home": false,
+    "away": false
+  },
+  "Queens Park Rangers": {
+    "fm_id": 701,
+    "home": false,
+    "away": false
+  },
+  "RB Leipzig": {
+    "fm_id": 91013388,
+    "home": false,
+    "away": false
+  },
+  "RC Lens": {
+    "fm_id": 871,
+    "home": false,
+    "away": false
+  },
+  "RCD Espanyol": {
+    "fm_id": 1725,
+    "home": true,
+    "away": true
+  },
+  "RCD Mallorca": {
+    "fm_id": 1726,
+    "home": true,
+    "away": true
+  },
+  "Racing de Santander": {
+    "fm_id": 1728,
+    "home": true,
+    "away": true
+  },
+  "Randers FC": {
+    "fm_id": 930621,
+    "home": false,
+    "away": false
+  },
+  "Rayo Vallecano": {
+    "fm_id": 1729,
+    "home": true,
+    "away": true
+  },
+  "Real Betis": {
+    "fm_id": 1733,
+    "home": true,
+    "away": true
+  },
+  "Real Madrid": {
+    "fm_id": 1736,
+    "home": true,
+    "away": true
+  },
+  "Real Oviedo": {
+    "fm_id": 1741,
+    "home": true,
+    "away": true
+  },
+  "Real Sociedad": {
+    "fm_id": 1742,
+    "home": true,
+    "away": true
+  },
+  "Real Sociedad B": {
+    "fm_id": 1743,
+    "home": true,
+    "away": true
+  },
+  "Real Sporting de Gijón": {
+    "fm_id": 1744,
+    "home": true,
+    "away": true
+  },
+  "Real Valladolid": {
+    "fm_id": 1747,
+    "home": true,
+    "away": true
+  },
+  "Red Bull Salzburg": {
+    "fm_id": 158,
+    "home": true,
+    "away": true
+  },
+  "Rennes": {
+    "fm_id": 884,
+    "home": false,
+    "away": false
+  },
+  "Rio Ave": {
+    "fm_id": 2383,
+    "home": true,
+    "away": true
+  },
+  "Rizespor": {
+    "fm_id": 130366,
+    "home": true,
+    "away": true
+  },
+  "Rosenborg": {
+    "fm_id": 1376,
+    "home": true,
+    "away": true
+  },
+  "SC Freiburg": {
+    "fm_id": 944,
+    "home": false,
+    "away": false
+  },
+  "SC Paderborn 07": {
+    "fm_id": 121198,
+    "home": false,
+    "away": false
+  },
+  "SD Eibar": {
+    "fm_id": 1753,
+    "home": true,
+    "away": true
+  },
+  "SS Arezzo": {
+    "fm_id": 2185,
+    "home": false,
+    "away": false
+  },
+  "SSC Neapel": {
+    "fm_id": 1150,
+    "home": true,
+    "away": true
+  },
+  "SV Darmstadt 98": {
+    "fm_id": 108997,
+    "home": false,
+    "away": false
+  },
+  "SV Elversberg": {
+    "fm_id": 121200,
+    "home": false,
+    "away": false
+  },
+  "SV Werder Bremen": {
+    "fm_id": 948,
+    "home": false,
+    "away": false
+  },
+  "Sabah Baku": {
+    "fm_id": 59130752,
+    "home": false,
+    "away": false
+  },
+  "Sampdoria": {
+    "fm_id": 1167,
+    "home": false,
+    "away": false
+  },
+  "Samsunspor": {
+    "fm_id": 1878,
+    "home": true,
+    "away": true
+  },
+  "Sandefjord": {
+    "fm_id": 1380,
+    "home": true,
+    "away": true
+  },
+  "Santa Clara": {
+    "fm_id": 2448,
+    "home": true,
+    "away": true
+  },
+  "Sarpsborg 08": {
+    "fm_id": 53021327,
+    "home": true,
+    "away": true
+  },
+  "Sevilla FC": {
+    "fm_id": 1759,
+    "home": true,
+    "away": true
+  },
+  "Shakhtar Donetsk": {
+    "fm_id": 1895,
+    "home": true,
+    "away": true
+  },
+  "Sheffield United": {
+    "fm_id": 708,
+    "home": false,
+    "away": false
+  },
+  "Silkeborg IF": {
+    "fm_id": 551,
+    "home": false,
+    "away": false
+  },
+  "Slavia Prague": {
+    "fm_id": 474,
+    "home": false,
+    "away": false
+  },
+  "Slovan Bratislava": {
+    "fm_id": 1622,
+    "home": true,
+    "away": true
+  },
+  "Southampton": {
+    "fm_id": 713,
+    "home": false,
+    "away": false
+  },
+  "SpVgg Greuther Fürth": {
+    "fm_id": 2253,
+    "home": false,
+    "away": false
+  },
+  "Sparta Prague": {
+    "fm_id": 476,
+    "home": false,
+    "away": false
+  },
+  "Sparta Rotterdam": {
+    "fm_id": 1039,
+    "home": false,
+    "away": false
+  },
+  "Sporting CP": {
+    "fm_id": 1489,
+    "home": false,
+    "away": false
+  },
+  "Start": {
+    "fm_id": 1397,
+    "home": true,
+    "away": true
+  },
+  "Stoke City": {
+    "fm_id": 721,
+    "home": false,
+    "away": false
+  },
+  "Strasbourg": {
+    "fm_id": 872,
+    "home": false,
+    "away": false
+  },
+  "Sturm Graz": {
+    "fm_id": 156,
+    "home": true,
+    "away": true
+  },
+  "Sunderland": {
+    "fm_id": 722,
+    "home": false,
+    "away": false
+  },
+  "Swansea City": {
+    "fm_id": 724,
+    "home": false,
+    "away": false
+  },
+  "Sønderjyske": {
+    "fm_id": 926867,
+    "home": false,
+    "away": false
+  },
+  "Südtirol": {
+    "fm_id": 829172,
+    "home": false,
+    "away": false
+  },
+  "TSG Hoffenheim": {
+    "fm_id": 879226,
+    "home": false,
+    "away": false
+  },
+  "Telstar": {
+    "fm_id": 1043,
+    "home": false,
+    "away": false
+  },
+  "Torreense": {
+    "fm_id": 2422,
+    "home": true,
+    "away": true
+  },
+  "Tottenham Hotspur": {
+    "fm_id": 728,
+    "home": false,
+    "away": false
+  },
+  "Toulouse": {
+    "fm_id": 886,
+    "home": false,
+    "away": false
+  },
+  "Trabzonspor": {
+    "fm_id": 1879,
+    "home": true,
+    "away": true
+  },
+  "Tromsø": {
+    "fm_id": 1410,
+    "home": true,
+    "away": true
+  },
+  "Troyes": {
+    "fm_id": 1971,
+    "home": false,
+    "away": false
+  },
+  "Twente": {
+    "fm_id": 1009,
+    "home": false,
+    "away": false
+  },
+  "UD Almería": {
+    "fm_id": 1661,
+    "home": true,
+    "away": true
+  },
+  "UD Las Palmas": {
+    "fm_id": 1772,
+    "home": true,
+    "away": true
+  },
+  "US Avellino 1912": {
+    "fm_id": 1108,
+    "home": false,
+    "away": false
+  },
+  "US Catanzaro": {
+    "fm_id": 1119,
+    "home": false,
+    "away": false
+  },
+  "US Cremonese": {
+    "fm_id": 1125,
+    "home": false,
+    "away": false
+  },
+  "US Lecce": {
+    "fm_id": 1141,
+    "home": false,
+    "away": false
+  },
+  "US Sassuolo": {
+    "fm_id": 3800256,
+    "home": false,
+    "away": false
+  },
+  "Udinese": {
+    "fm_id": 1178,
+    "home": false,
+    "away": false
+  },
+  "Union Saint-Gilloise": {
+    "fm_id": 288,
+    "home": false,
+    "away": false
+  },
+  "Utrecht": {
+    "fm_id": 1010,
+    "home": false,
+    "away": false
+  },
+  "Valencia CF": {
+    "fm_id": 1775,
+    "home": true,
+    "away": true
+  },
+  "Venezia FC": {
+    "fm_id": 1179,
+    "home": true,
+    "away": true
+  },
+  "VfB Stuttgart": {
+    "fm_id": 960,
+    "home": false,
+    "away": false
+  },
+  "VfL Bochum": {
+    "fm_id": 905,
+    "home": false,
+    "away": false
+  },
+  "VfL Osnabrück": {
+    "fm_id": 937,
+    "home": false,
+    "away": false
+  },
+  "VfL Wolfsburg": {
+    "fm_id": 961,
+    "home": false,
+    "away": false
+  },
+  "Viborg": {
+    "fm_id": 569,
+    "home": false,
+    "away": false
+  },
+  "Viking FK": {
+    "fm_id": 1422,
+    "home": true,
+    "away": true
+  },
+  "Viktoria Plzeň": {
+    "fm_id": 477,
+    "home": false,
+    "away": false
+  },
+  "Villarreal CF": {
+    "fm_id": 1777,
+    "home": true,
+    "away": true
+  },
+  "Virtus Entella": {
+    "fm_id": 43036943,
+    "home": false,
+    "away": false
+  },
+  "Vitória de Guimarães": {
+    "fm_id": 1494,
+    "home": true,
+    "away": true
+  },
+  "Vålerenga": {
+    "fm_id": 1426,
+    "home": true,
+    "away": true
+  },
+  "Watford": {
+    "fm_id": 732,
+    "home": false,
+    "away": false
+  },
+  "West Bromwich Albion": {
+    "fm_id": 734,
+    "home": false,
+    "away": false
+  },
+  "West Ham United": {
+    "fm_id": 735,
+    "home": false,
+    "away": false
+  },
+  "Willem II": {
+    "fm_id": 1047,
+    "home": false,
+    "away": false
+  },
+  "Wolverhampton Wanderers": {
+    "fm_id": 740,
+    "home": false,
+    "away": false
+  },
+  "Wrexham": {
+    "fm_id": 741,
+    "home": false,
+    "away": false
+  },
+  "Çorum": {
+    "fm_id": 70055738,
+    "home": true,
+    "away": true
+  },
+  "İstanbul Başakşehir": {
+    "fm_id": 130343,
+    "home": true,
+    "away": true
+  }
+}
