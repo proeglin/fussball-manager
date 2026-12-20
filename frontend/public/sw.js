@@ -9,7 +9,7 @@
 const BUILD_ID = "__BUILD_ID__";
 const HAS_BUILD_ID = BUILD_ID !== "__BUILD_" + "ID__";
 const SHELL_CACHE = `saison-pwa-${HAS_BUILD_ID ? BUILD_ID : "dev"}`;
-const LOGO_CACHE = "saison-logos-v1";
+const LOGO_CACHE = "saison-logos-v2";
 
 function withBuildVersion(relPath) {
   return HAS_BUILD_ID ? `${relPath}?v=${encodeURIComponent(BUILD_ID)}` : relPath;
@@ -116,6 +116,13 @@ self.addEventListener("fetch", (event) => {
   // Gehashte Vite-Assets: Cache-First.
   if (url.pathname.startsWith(`${basePath}assets/`)) {
     event.respondWith(cacheFirst(request, SHELL_CACHE));
+    return;
+  }
+
+  // Lokale HD-Vereins- und Wettbewerbslogos: Stale-While-Revalidate im persistenten LOGO_CACHE
+  // (ohne das Precache-Array mit 288+ Einzeldateien zu sprengen).
+  if (url.pathname.startsWith(`${basePath}logos/`)) {
+    event.respondWith(staleWhileRevalidate(request, LOGO_CACHE));
     return;
   }
 

@@ -1,0 +1,2431 @@
+{
+  "source_db": "2700_fm",
+  "competitions": {
+    "bundesliga": {
+      "fm27_id": 22,
+      "fm27_name": "Bundesliga",
+      "file": "bundesliga.png",
+      "bytes": 107316
+    },
+    "bundesliga2": {
+      "fm27_id": 23,
+      "fm27_name": "Bundesliga 2",
+      "file": "bundesliga2.png",
+      "bytes": 108936
+    },
+    "premier-league": {
+      "fm27_id": 11,
+      "fm27_name": "Premier League",
+      "file": "premier-league.png",
+      "bytes": 100000
+    },
+    "championship": {
+      "fm27_id": 12,
+      "fm27_name": "Sky Bet Championship",
+      "file": "championship.png",
+      "bytes": 126776
+    },
+    "laliga": {
+      "fm27_id": 67,
+      "fm27_name": "Spanish First Division",
+      "file": "laliga.png",
+      "bytes": 52156
+    },
+    "laliga2": {
+      "fm27_id": 68,
+      "fm27_name": "Spanish Second Division",
+      "file": "laliga2.png",
+      "bytes": 56392
+    },
+    "serie-a": {
+      "fm27_id": 32,
+      "fm27_name": "Italian Serie A",
+      "file": "serie-a.png",
+      "bytes": 96715
+    },
+    "serie-b": {
+      "fm27_id": 33,
+      "fm27_name": "Serie BKT",
+      "file": "serie-b.png",
+      "bytes": 89764
+    },
+    "ligue-1": {
+      "fm27_id": 16,
+      "fm27_name": "Ligue 1 McDonald's",
+      "file": "ligue-1.png",
+      "bytes": 33322
+    },
+    "eredivisie": {
+      "fm27_id": 29,
+      "fm27_name": "VriendenLoterij Eredivisie",
+      "file": "eredivisie.png",
+      "bytes": 82818
+    },
+    "superliga": {
+      "fm27_id": 6,
+      "fm27_name": "3F Superliga",
+      "file": "superliga.png",
+      "bytes": 25928
+    },
+    "eliteserien": {
+      "fm27_id": 1300397,
+      "fm27_name": "Norwegian Premier Division",
+      "file": "eliteserien.png",
+      "bytes": 39269
+    },
+    "primeira-liga": {
+      "fm27_id": 60,
+      "fm27_name": "Portuguese Premier League",
+      "file": "primeira-liga.png",
+      "bytes": 128432
+    },
+    "super-lig": {
+      "fm27_id": 130286,
+      "fm27_name": "Turkish Super League",
+      "file": "super-lig.png",
+      "bytes": 29119
+    },
+    "dfb-pokal": {
+      "fm27_id": 1301410,
+      "fm27_name": "DFB-Pokal",
+      "file": "dfb-pokal.png",
+      "bytes": 93118
+    },
+    "fa-cup": {
+      "fm27_id": 1301426,
+      "fm27_name": "English FA Cup",
+      "file": "fa-cup.png",
+      "bytes": 52558
+    },
+    "copa-del-rey": {
+      "fm27_id": 1301422,
+      "fm27_name": "Spanish Cup",
+      "file": "copa-del-rey.png",
+      "bytes": 94115
+    },
+    "coppa-italia": {
+      "fm27_id": 1301412,
+      "fm27_name": "Italian Cup",
+      "file": "coppa-italia.png",
+      "bytes": 97812
+    },
+    "champions-league": {
+      "fm27_id": 1301394,
+      "fm27_name": "UEFA Champions League",
+      "file": "champions-league.png",
+      "bytes": 36720
+    },
+    "europa-league": {
+      "fm27_id": 1301396,
+      "fm27_name": "UEFA Europa League",
+      "file": "europa-league.png",
+      "bytes": 44305
+    }
+  },
+  "clubs": {
+    "Borussia Dortmund": {
+      "league_id": "bundesliga",
+      "fm27_id": 907,
+      "fm27_name": "Borussia Dortmund",
+      "nation": "GER",
+      "file": "907.png",
+      "bytes": 100301
+    },
+    "Hamburger SV": {
+      "league_id": "bundesliga",
+      "fm27_id": 947,
+      "fm27_name": "Hamburger Sport-Verein",
+      "nation": "GER",
+      "file": "947.png",
+      "bytes": 115430
+    },
+    "FC Augsburg": {
+      "league_id": "bundesliga",
+      "fm27_id": 2238,
+      "fm27_name": "FC Augsburg",
+      "nation": "GER",
+      "file": "2238.png",
+      "bytes": 78283
+    },
+    "SC Freiburg": {
+      "league_id": "bundesliga",
+      "fm27_id": 944,
+      "fm27_name": "Sport-Club Freiburg",
+      "nation": "GER",
+      "file": "944.png",
+      "bytes": 49292
+    },
+    "1. FC Köln": {
+      "league_id": "bundesliga",
+      "fm27_id": 916,
+      "fm27_name": "1. FC Köln",
+      "nation": "GER",
+      "file": "916.png",
+      "bytes": 81818
+    },
+    "TSG Hoffenheim": {
+      "league_id": "bundesliga",
+      "fm27_id": 879226,
+      "fm27_name": "TSG 1899 Hoffenheim",
+      "nation": "GER",
+      "file": "879226.png",
+      "bytes": 111246
+    },
+    "VfB Stuttgart": {
+      "league_id": "bundesliga",
+      "fm27_id": 960,
+      "fm27_name": "VfB Stuttgart",
+      "nation": "GER",
+      "file": "960.png",
+      "bytes": 80475
+    },
+    "FC Schalke 04": {
+      "league_id": "bundesliga",
+      "fm27_id": 920,
+      "fm27_name": "FC Schalke 04",
+      "nation": "GER",
+      "file": "920.png",
+      "bytes": 114287
+    },
+    "SV Werder Bremen": {
+      "league_id": "bundesliga",
+      "fm27_id": 948,
+      "fm27_name": "SV Werder Bremen",
+      "nation": "GER",
+      "file": "948.png",
+      "bytes": 66026
+    },
+    "FC Bayern München": {
+      "league_id": "bundesliga",
+      "fm27_id": 915,
+      "fm27_name": "FC Bayern München",
+      "nation": "GER",
+      "file": "915.png",
+      "bytes": 150220
+    },
+    "1. FSV Mainz 05": {
+      "league_id": "bundesliga",
+      "fm27_id": 918,
+      "fm27_name": "1. FSV Mainz 05",
+      "nation": "GER",
+      "file": "918.png",
+      "bytes": 99164
+    },
+    "Bayer 04 Leverkusen": {
+      "league_id": "bundesliga",
+      "fm27_id": 901,
+      "fm27_name": "Bayer 04 Leverkusen",
+      "nation": "GER",
+      "file": "901.png",
+      "bytes": 101634
+    },
+    "Eintracht Frankfurt": {
+      "league_id": "bundesliga",
+      "fm27_id": 912,
+      "fm27_name": "Eintracht Frankfurt",
+      "nation": "GER",
+      "file": "912.png",
+      "bytes": 101346
+    },
+    "SC Paderborn 07": {
+      "league_id": "bundesliga",
+      "fm27_id": 121198,
+      "fm27_name": "SC Paderborn 07",
+      "nation": "GER",
+      "file": "121198.png",
+      "bytes": 73777
+    },
+    "1. FC Union Berlin": {
+      "league_id": "bundesliga",
+      "fm27_id": 121182,
+      "fm27_name": "1. FC Union Berlin",
+      "nation": "GER",
+      "file": "121182.png",
+      "bytes": 40912
+    },
+    "RB Leipzig": {
+      "league_id": "bundesliga",
+      "fm27_id": 91013388,
+      "fm27_name": "RB Leipzig",
+      "nation": "GER",
+      "file": "91013388.png",
+      "bytes": 81172
+    },
+    "Borussia Mönchengladbach": {
+      "league_id": "bundesliga",
+      "fm27_id": 908,
+      "fm27_name": "Borussia Mönchengladbach",
+      "nation": "GER",
+      "file": "908.png",
+      "bytes": 33435
+    },
+    "SV Elversberg": {
+      "league_id": "bundesliga",
+      "fm27_id": 121200,
+      "fm27_name": "SV Elversberg",
+      "nation": "GER",
+      "file": "121200.png",
+      "bytes": 75998
+    },
+    "VfL Wolfsburg": {
+      "league_id": "bundesliga2",
+      "fm27_id": 961,
+      "fm27_name": "VfL Wolfsburg",
+      "nation": "GER",
+      "file": "961.png",
+      "bytes": 143997
+    },
+    "Hannover 96": {
+      "league_id": "bundesliga2",
+      "fm27_id": 927,
+      "fm27_name": "Hannover 96",
+      "nation": "GER",
+      "file": "927.png",
+      "bytes": 56021
+    },
+    "Hertha BSC": {
+      "league_id": "bundesliga2",
+      "fm27_id": 2247,
+      "fm27_name": "Hertha BSC",
+      "nation": "GER",
+      "file": "2247.png",
+      "bytes": 60986
+    },
+    "1. FC Nürnberg": {
+      "league_id": "bundesliga2",
+      "fm27_id": 899,
+      "fm27_name": "1. FC Nürnberg",
+      "nation": "GER",
+      "file": "899.png",
+      "bytes": 89588
+    },
+    "1. FC Kaiserslautern": {
+      "league_id": "bundesliga2",
+      "fm27_id": 945,
+      "fm27_name": "1. FC Kaiserslautern",
+      "nation": "GER",
+      "file": "945.png",
+      "bytes": 150661
+    },
+    "FC St. Pauli": {
+      "league_id": "bundesliga2",
+      "fm27_id": 946,
+      "fm27_name": "FC St. Pauli",
+      "nation": "GER",
+      "file": "946.png",
+      "bytes": 156961
+    },
+    "VfL Bochum": {
+      "league_id": "bundesliga2",
+      "fm27_id": 905,
+      "fm27_name": "VfL Bochum 1848",
+      "nation": "GER",
+      "file": "905.png",
+      "bytes": 91574
+    },
+    "Arminia Bielefeld": {
+      "league_id": "bundesliga2",
+      "fm27_id": 904,
+      "fm27_name": "DSC Arminia Bielefeld",
+      "nation": "GER",
+      "file": "904.png",
+      "bytes": 148799
+    },
+    "FC Energie Cottbus": {
+      "league_id": "bundesliga2",
+      "fm27_id": 2240,
+      "fm27_name": "FC Energie Cottbus",
+      "nation": "GER",
+      "file": "2240.png",
+      "bytes": 108588
+    },
+    "SpVgg Greuther Fürth": {
+      "league_id": "bundesliga2",
+      "fm27_id": 2253,
+      "fm27_name": "SpVgg Greuther Fürth",
+      "nation": "GER",
+      "file": "2253.png",
+      "bytes": 145440
+    },
+    "Eintracht Braunschweig": {
+      "league_id": "bundesliga2",
+      "fm27_id": 2237,
+      "fm27_name": "Eintracht Braunschweig",
+      "nation": "GER",
+      "file": "2237.png",
+      "bytes": 111456
+    },
+    "SV Darmstadt 98": {
+      "league_id": "bundesliga2",
+      "fm27_id": 108997,
+      "fm27_name": "SV Darmstadt 98",
+      "nation": "GER",
+      "file": "108997.png",
+      "bytes": 156785
+    },
+    "1. FC Heidenheim": {
+      "league_id": "bundesliga2",
+      "fm27_id": 880295,
+      "fm27_name": "1. FC Heidenheim 1846",
+      "nation": "GER",
+      "file": "880295.png",
+      "bytes": 82199
+    },
+    "Karlsruher SC": {
+      "league_id": "bundesliga2",
+      "fm27_id": 931,
+      "fm27_name": "Karlsruher SC",
+      "nation": "GER",
+      "file": "931.png",
+      "bytes": 96931
+    },
+    "Dynamo Dresden": {
+      "league_id": "bundesliga2",
+      "fm27_id": 911,
+      "fm27_name": "SG Dynamo Dresden",
+      "nation": "GER",
+      "file": "911.png",
+      "bytes": 87564
+    },
+    "Holstein Kiel": {
+      "league_id": "bundesliga2",
+      "fm27_id": 2245,
+      "fm27_name": "Holstein Kiel",
+      "nation": "GER",
+      "file": "2245.png",
+      "bytes": 107412
+    },
+    "1. FC Magdeburg": {
+      "league_id": "bundesliga2",
+      "fm27_id": 2233,
+      "fm27_name": "1. FC Magdeburg",
+      "nation": "GER",
+      "file": "2233.png",
+      "bytes": 100980
+    },
+    "VfL Osnabrück": {
+      "league_id": "bundesliga2",
+      "fm27_id": 937,
+      "fm27_name": "VfL Osnabrück",
+      "nation": "GER",
+      "file": "937.png",
+      "bytes": 98808
+    },
+    "Fulham": {
+      "league_id": "premier-league",
+      "fm27_id": 654,
+      "fm27_name": "Fulham",
+      "nation": "ENG",
+      "file": "654.png",
+      "bytes": 70594
+    },
+    "Aston Villa": {
+      "league_id": "premier-league",
+      "fm27_id": 603,
+      "fm27_name": "Aston Villa",
+      "nation": "ENG",
+      "file": "603.png",
+      "bytes": 123551
+    },
+    "Liverpool": {
+      "league_id": "premier-league",
+      "fm27_id": 676,
+      "fm27_name": "Liverpool",
+      "nation": "ENG",
+      "file": "676.png",
+      "bytes": 42021
+    },
+    "Sunderland": {
+      "league_id": "premier-league",
+      "fm27_id": 722,
+      "fm27_name": "Sunderland",
+      "nation": "ENG",
+      "file": "722.png",
+      "bytes": 69031
+    },
+    "Arsenal": {
+      "league_id": "premier-league",
+      "fm27_id": 602,
+      "fm27_name": "Arsenal",
+      "nation": "ENG",
+      "file": "602.png",
+      "bytes": 89113
+    },
+    "Chelsea": {
+      "league_id": "premier-league",
+      "fm27_id": 630,
+      "fm27_name": "Chelsea",
+      "nation": "ENG",
+      "file": "630.png",
+      "bytes": 144713
+    },
+    "Manchester United": {
+      "league_id": "premier-league",
+      "fm27_id": 680,
+      "fm27_name": "Manchester United",
+      "nation": "ENG",
+      "file": "680.png",
+      "bytes": 134890
+    },
+    "Manchester City": {
+      "league_id": "premier-league",
+      "fm27_id": 679,
+      "fm27_name": "Manchester City",
+      "nation": "ENG",
+      "file": "679.png",
+      "bytes": 103902
+    },
+    "Everton": {
+      "league_id": "premier-league",
+      "fm27_id": 650,
+      "fm27_name": "Everton",
+      "nation": "ENG",
+      "file": "650.png",
+      "bytes": 127370
+    },
+    "Tottenham Hotspur": {
+      "league_id": "premier-league",
+      "fm27_id": 728,
+      "fm27_name": "Tottenham Hotspur",
+      "nation": "ENG",
+      "file": "728.png",
+      "bytes": 34759
+    },
+    "Hull City": {
+      "league_id": "premier-league",
+      "fm27_id": 665,
+      "fm27_name": "Hull City",
+      "nation": "ENG",
+      "file": "665.png",
+      "bytes": 91559
+    },
+    "Brighton & Hove Albion": {
+      "league_id": "premier-league",
+      "fm27_id": 618,
+      "fm27_name": "Brighton & Hove Albion",
+      "nation": "ENG",
+      "file": "618.png",
+      "bytes": 145879
+    },
+    "Ipswich Town": {
+      "league_id": "premier-league",
+      "fm27_id": 667,
+      "fm27_name": "Ipswich Town",
+      "nation": "ENG",
+      "file": "667.png",
+      "bytes": 118834
+    },
+    "Coventry City": {
+      "league_id": "premier-league",
+      "fm27_id": 639,
+      "fm27_name": "Coventry City",
+      "nation": "ENG",
+      "file": "639.png",
+      "bytes": 91706
+    },
+    "Crystal Palace": {
+      "league_id": "premier-league",
+      "fm27_id": 642,
+      "fm27_name": "Crystal Palace",
+      "nation": "ENG",
+      "file": "642.png",
+      "bytes": 66522
+    },
+    "Leeds United": {
+      "league_id": "premier-league",
+      "fm27_id": 671,
+      "fm27_name": "Leeds United",
+      "nation": "ENG",
+      "file": "671.png",
+      "bytes": 114082
+    },
+    "Nottingham Forest": {
+      "league_id": "premier-league",
+      "fm27_id": 692,
+      "fm27_name": "Nottingham Forest",
+      "nation": "ENG",
+      "file": "692.png",
+      "bytes": 33595
+    },
+    "AFC Bournemouth": {
+      "league_id": "premier-league",
+      "fm27_id": 600,
+      "fm27_name": "AFC Bournemouth",
+      "nation": "ENG",
+      "file": "600.png",
+      "bytes": 91437
+    },
+    "Brentford": {
+      "league_id": "premier-league",
+      "fm27_id": 617,
+      "fm27_name": "Brentford",
+      "nation": "ENG",
+      "file": "617.png",
+      "bytes": 102583
+    },
+    "Newcastle United": {
+      "league_id": "premier-league",
+      "fm27_id": 688,
+      "fm27_name": "Newcastle United",
+      "nation": "ENG",
+      "file": "688.png",
+      "bytes": 88136
+    },
+    "Birmingham City": {
+      "league_id": "championship",
+      "fm27_id": 609,
+      "fm27_name": "Birmingham City",
+      "nation": "ENG",
+      "file": "609.png",
+      "bytes": 78103
+    },
+    "Blackburn Rovers": {
+      "league_id": "championship",
+      "fm27_id": 612,
+      "fm27_name": "Blackburn Rovers",
+      "nation": "ENG",
+      "file": "612.png",
+      "bytes": 102792
+    },
+    "Wolverhampton Wanderers": {
+      "league_id": "championship",
+      "fm27_id": 740,
+      "fm27_name": "Wolverhampton Wanderers",
+      "nation": "ENG",
+      "file": "740.png",
+      "bytes": 109750
+    },
+    "Queens Park Rangers": {
+      "league_id": "championship",
+      "fm27_id": 701,
+      "fm27_name": "Queens Park Rangers",
+      "nation": "ENG",
+      "file": "701.png",
+      "bytes": 158422
+    },
+    "Bolton Wanderers": {
+      "league_id": "championship",
+      "fm27_id": 614,
+      "fm27_name": "Bolton Wanderers",
+      "nation": "ENG",
+      "file": "614.png",
+      "bytes": 83775
+    },
+    "Norwich City": {
+      "league_id": "championship",
+      "fm27_id": 691,
+      "fm27_name": "Norwich City",
+      "nation": "ENG",
+      "file": "691.png",
+      "bytes": 130723
+    },
+    "Stoke City": {
+      "league_id": "championship",
+      "fm27_id": 721,
+      "fm27_name": "Stoke City",
+      "nation": "ENG",
+      "file": "721.png",
+      "bytes": 98697
+    },
+    "West Bromwich Albion": {
+      "league_id": "championship",
+      "fm27_id": 734,
+      "fm27_name": "West Bromwich Albion",
+      "nation": "ENG",
+      "file": "734.png",
+      "bytes": 82231
+    },
+    "Swansea City": {
+      "league_id": "championship",
+      "fm27_id": 724,
+      "fm27_name": "Swansea City",
+      "nation": "ENG",
+      "file": "724.png",
+      "bytes": 49401
+    },
+    "Bristol City": {
+      "league_id": "championship",
+      "fm27_id": 619,
+      "fm27_name": "Bristol City",
+      "nation": "ENG",
+      "file": "619.png",
+      "bytes": 144806
+    },
+    "Burnley": {
+      "league_id": "championship",
+      "fm27_id": 622,
+      "fm27_name": "Burnley",
+      "nation": "ENG",
+      "file": "622.png",
+      "bytes": 139442
+    },
+    "Watford": {
+      "league_id": "championship",
+      "fm27_id": 732,
+      "fm27_name": "Watford",
+      "nation": "ENG",
+      "file": "732.png",
+      "bytes": 76448
+    },
+    "Derby County": {
+      "league_id": "championship",
+      "fm27_id": 645,
+      "fm27_name": "Derby County",
+      "nation": "ENG",
+      "file": "645.png",
+      "bytes": 62084
+    },
+    "Middlesbrough": {
+      "league_id": "championship",
+      "fm27_id": 685,
+      "fm27_name": "Middlesbrough",
+      "nation": "ENG",
+      "file": "685.png",
+      "bytes": 162743
+    },
+    "Portsmouth": {
+      "league_id": "championship",
+      "fm27_id": 699,
+      "fm27_name": "Portsmouth",
+      "nation": "ENG",
+      "file": "699.png",
+      "bytes": 150109
+    },
+    "Millwall": {
+      "league_id": "championship",
+      "fm27_id": 686,
+      "fm27_name": "Millwall",
+      "nation": "ENG",
+      "file": "686.png",
+      "bytes": 100283
+    },
+    "West Ham United": {
+      "league_id": "championship",
+      "fm27_id": 735,
+      "fm27_name": "West Ham United",
+      "nation": "ENG",
+      "file": "735.png",
+      "bytes": 76313
+    },
+    "Cardiff City": {
+      "league_id": "championship",
+      "fm27_id": 625,
+      "fm27_name": "Cardiff City",
+      "nation": "ENG",
+      "file": "625.png",
+      "bytes": 92034
+    },
+    "Preston North End": {
+      "league_id": "championship",
+      "fm27_id": 700,
+      "fm27_name": "Preston North End",
+      "nation": "ENG",
+      "file": "700.png",
+      "bytes": 120353
+    },
+    "Sheffield United": {
+      "league_id": "championship",
+      "fm27_id": 708,
+      "fm27_name": "Sheffield United",
+      "nation": "ENG",
+      "file": "708.png",
+      "bytes": 124940
+    },
+    "Charlton Athletic": {
+      "league_id": "championship",
+      "fm27_id": 628,
+      "fm27_name": "Charlton Athletic",
+      "nation": "ENG",
+      "file": "628.png",
+      "bytes": 133130
+    },
+    "Wrexham": {
+      "league_id": "championship",
+      "fm27_id": 741,
+      "fm27_name": "Wrexham",
+      "nation": "ENG",
+      "file": "741.png",
+      "bytes": 102371
+    },
+    "Southampton": {
+      "league_id": "championship",
+      "fm27_id": 713,
+      "fm27_name": "Southampton",
+      "nation": "ENG",
+      "file": "713.png",
+      "bytes": 66286
+    },
+    "Lincoln City": {
+      "league_id": "championship",
+      "fm27_id": 675,
+      "fm27_name": "Lincoln City",
+      "nation": "ENG",
+      "file": "675.png",
+      "bytes": 38160
+    },
+    "Real Betis": {
+      "league_id": "laliga",
+      "fm27_id": 1733,
+      "fm27_name": "Real Hispalis",
+      "nation": "ESP",
+      "file": "1733.png",
+      "bytes": 64572
+    },
+    "Real Sociedad": {
+      "league_id": "laliga",
+      "fm27_id": 1742,
+      "fm27_name": "Real San Sebastián",
+      "nation": "ESP",
+      "file": "1742.png",
+      "bytes": 85815
+    },
+    "Valencia CF": {
+      "league_id": "laliga",
+      "fm27_id": 1775,
+      "fm27_name": "Valencia",
+      "nation": "ESP",
+      "file": "1775.png",
+      "bytes": 82382
+    },
+    "Racing de Santander": {
+      "league_id": "laliga",
+      "fm27_id": 1728,
+      "fm27_name": "R. Santander",
+      "nation": "ESP",
+      "file": "1728.png",
+      "bytes": 57895
+    },
+    "Athletic Club": {
+      "league_id": "laliga",
+      "fm27_id": 1664,
+      "fm27_name": "A. Bilbao",
+      "nation": "ESP",
+      "file": "1664.png",
+      "bytes": 110460
+    },
+    "Rayo Vallecano": {
+      "league_id": "laliga",
+      "fm27_id": 1729,
+      "fm27_name": "Vallecano",
+      "nation": "ESP",
+      "file": "1729.png",
+      "bytes": 71850
+    },
+    "Atlético de Madrid": {
+      "league_id": "laliga",
+      "fm27_id": 1687,
+      "fm27_name": "A. Madrid",
+      "nation": "ESP",
+      "file": "1687.png",
+      "bytes": 118095
+    },
+    "CA Osasuna": {
+      "league_id": "laliga",
+      "fm27_id": 1685,
+      "fm27_name": "Atlético Pamplona",
+      "nation": "ESP",
+      "file": "1685.png",
+      "bytes": 74631
+    },
+    "Getafe CF": {
+      "league_id": "laliga",
+      "fm27_id": 1710,
+      "fm27_name": "Getafe",
+      "nation": "ESP",
+      "file": "1710.png",
+      "bytes": 127684
+    },
+    "Levante UD": {
+      "league_id": "laliga",
+      "fm27_id": 1717,
+      "fm27_name": "Levante",
+      "nation": "ESP",
+      "file": "1717.png",
+      "bytes": 71747
+    },
+    "RCD Espanyol": {
+      "league_id": "laliga",
+      "fm27_id": 1725,
+      "fm27_name": "Espanyol",
+      "nation": "ESP",
+      "file": "1725.png",
+      "bytes": 87713
+    },
+    "Sevilla FC": {
+      "league_id": "laliga",
+      "fm27_id": 1759,
+      "fm27_name": "Sevilla",
+      "nation": "ESP",
+      "file": "1759.png",
+      "bytes": 101952
+    },
+    "Málaga CF": {
+      "league_id": "laliga",
+      "fm27_id": 2096,
+      "fm27_name": "Málaga",
+      "nation": "ESP",
+      "file": "2096.png",
+      "bytes": 75802
+    },
+    "Real Madrid": {
+      "league_id": "laliga",
+      "fm27_id": 1736,
+      "fm27_name": "R. Madrid",
+      "nation": "ESP",
+      "file": "1736.png",
+      "bytes": 102582
+    },
+    "FC Barcelona": {
+      "league_id": "laliga",
+      "fm27_id": 1708,
+      "fm27_name": "Barcelona",
+      "nation": "ESP",
+      "file": "1708.png",
+      "bytes": 108939
+    },
+    "Villarreal CF": {
+      "league_id": "laliga",
+      "fm27_id": 1777,
+      "fm27_name": "Villarreal",
+      "nation": "ESP",
+      "file": "1777.png",
+      "bytes": 90090
+    },
+    "Deportivo La Coruña": {
+      "league_id": "laliga",
+      "fm27_id": 1705,
+      "fm27_name": "Coruña",
+      "nation": "ESP",
+      "file": "1705.png",
+      "bytes": 104506
+    },
+    "Celta de Vigo": {
+      "league_id": "laliga",
+      "fm27_id": 1724,
+      "fm27_name": "Vigo",
+      "nation": "ESP",
+      "file": "1724.png",
+      "bytes": 34874
+    },
+    "Deportivo Alavés": {
+      "league_id": "laliga",
+      "fm27_id": 1688,
+      "fm27_name": "Alavés",
+      "nation": "ESP",
+      "file": "1688.png",
+      "bytes": 151728
+    },
+    "Elche CF": {
+      "league_id": "laliga",
+      "fm27_id": 1707,
+      "fm27_name": "Elche",
+      "nation": "ESP",
+      "file": "1707.png",
+      "bytes": 75947
+    },
+    "Granada CF": {
+      "league_id": "laliga2",
+      "fm27_id": 1714,
+      "fm27_name": "Granada",
+      "nation": "ESP",
+      "file": "1714.png",
+      "bytes": 61497
+    },
+    "Real Sporting de Gijón": {
+      "league_id": "laliga2",
+      "fm27_id": 1744,
+      "fm27_name": "S. Gijón",
+      "nation": "ESP",
+      "file": "1744.png",
+      "bytes": 40789
+    },
+    "RCD Mallorca": {
+      "league_id": "laliga2",
+      "fm27_id": 1726,
+      "fm27_name": "Mallorca",
+      "nation": "ESP",
+      "file": "1726.png",
+      "bytes": 103360
+    },
+    "UD Almería": {
+      "league_id": "laliga2",
+      "fm27_id": 1661,
+      "fm27_name": "Almería",
+      "nation": "ESP",
+      "file": "1661.png",
+      "bytes": 60366
+    },
+    "CD Tenerife": {
+      "league_id": "laliga2",
+      "fm27_id": 1680,
+      "fm27_name": "Tenerife",
+      "nation": "ESP",
+      "file": "1680.png",
+      "bytes": 107852
+    },
+    "Real Valladolid": {
+      "league_id": "laliga2",
+      "fm27_id": 1747,
+      "fm27_name": "Valladolid",
+      "nation": "ESP",
+      "file": "1747.png",
+      "bytes": 87763
+    },
+    "Cádiz CF": {
+      "league_id": "laliga2",
+      "fm27_id": 1682,
+      "fm27_name": "Cádiz",
+      "nation": "ESP",
+      "file": "1682.png",
+      "bytes": 62271
+    },
+    "Albacete Balompié": {
+      "league_id": "laliga2",
+      "fm27_id": 1660,
+      "fm27_name": "Albacete",
+      "nation": "ESP",
+      "file": "1660.png",
+      "bytes": 33554
+    },
+    "UD Las Palmas": {
+      "league_id": "laliga2",
+      "fm27_id": 1772,
+      "fm27_name": "Las Palmas",
+      "nation": "ESP",
+      "file": "1772.png",
+      "bytes": 63203
+    },
+    "SD Eibar": {
+      "league_id": "laliga2",
+      "fm27_id": 1753,
+      "fm27_name": "Eibar",
+      "nation": "ESP",
+      "file": "1753.png",
+      "bytes": 61881
+    },
+    "Córdoba CF": {
+      "league_id": "laliga2",
+      "fm27_id": 1704,
+      "fm27_name": "Córdoba",
+      "nation": "ESP",
+      "file": "1704.png",
+      "bytes": 46102
+    },
+    "Girona FC": {
+      "league_id": "laliga2",
+      "fm27_id": 814089,
+      "fm27_name": "Girona",
+      "nation": "ESP",
+      "file": "814089.png",
+      "bytes": 150747
+    },
+    "CD Leganés": {
+      "league_id": "laliga2",
+      "fm27_id": 1678,
+      "fm27_name": "Leganés",
+      "nation": "ESP",
+      "file": "1678.png",
+      "bytes": 88414
+    },
+    "CE Sabadell": {
+      "league_id": "laliga2",
+      "fm27_id": 1675,
+      "fm27_name": "Sabadell",
+      "nation": "ESP",
+      "file": "1675.png",
+      "bytes": 93919
+    },
+    "Real Oviedo": {
+      "league_id": "laliga2",
+      "fm27_id": 1741,
+      "fm27_name": "Oviedo",
+      "nation": "ESP",
+      "file": "1741.png",
+      "bytes": 72928
+    },
+    "Celta Fortuna": {
+      "league_id": "laliga2",
+      "fm27_id": 2092,
+      "fm27_name": "Vigo B",
+      "nation": "ESP",
+      "file": "2092.png",
+      "bytes": 34874
+    },
+    "Real Sociedad B": {
+      "league_id": "laliga2",
+      "fm27_id": 1743,
+      "fm27_name": "Real San Sebastián B",
+      "nation": "ESP",
+      "file": "1743.png",
+      "bytes": 85815
+    },
+    "Burgos CF": {
+      "league_id": "laliga2",
+      "fm27_id": 4200566,
+      "fm27_name": "Burgos",
+      "nation": "ESP",
+      "file": "4200566.png",
+      "bytes": 77664
+    },
+    "FC Andorra": {
+      "league_id": "laliga2",
+      "fm27_id": 1709,
+      "fm27_name": "F.C. Andorra",
+      "nation": "ESP",
+      "file": "1709.png",
+      "bytes": 138009
+    },
+    "CD Castellón": {
+      "league_id": "laliga2",
+      "fm27_id": 1690,
+      "fm27_name": "Castellón",
+      "nation": "ESP",
+      "file": "1690.png",
+      "bytes": 82124
+    },
+    "AD Ceuta": {
+      "league_id": "laliga2",
+      "fm27_id": 4203146,
+      "fm27_name": "A.D. Ceuta",
+      "nation": "ESP",
+      "file": "4203146.png",
+      "bytes": 67953
+    },
+    "CD Eldense": {
+      "league_id": "laliga2",
+      "fm27_id": 4212207,
+      "fm27_name": "Eldense",
+      "nation": "ESP",
+      "file": "4212207.png",
+      "bytes": 95396
+    },
+    "AC Mailand": {
+      "league_id": "serie-a",
+      "fm27_id": 1099,
+      "fm27_name": "Associazione Calcio Milan",
+      "nation": "ITA",
+      "file": "1099.png",
+      "bytes": 100827
+    },
+    "Lazio Rom": {
+      "league_id": "serie-a",
+      "fm27_id": 1140,
+      "fm27_name": "S.S. Lazio",
+      "nation": "ITA",
+      "file": "1140.png",
+      "bytes": 48728
+    },
+    "SSC Neapel": {
+      "league_id": "serie-a",
+      "fm27_id": 1150,
+      "fm27_name": "Napoli",
+      "nation": "ITA",
+      "file": "1150.png",
+      "bytes": 154617
+    },
+    "ACF Fiorentina": {
+      "league_id": "serie-a",
+      "fm27_id": 1129,
+      "fm27_name": "ACF Fiorentina",
+      "nation": "ITA",
+      "file": "1129.png",
+      "bytes": 65726
+    },
+    "Genua": {
+      "league_id": "serie-a",
+      "fm27_id": 1132,
+      "fm27_name": "Genoa",
+      "nation": "ITA",
+      "file": "1132.png",
+      "bytes": 66549
+    },
+    "Juventus": {
+      "league_id": "serie-a",
+      "fm27_id": 1139,
+      "fm27_name": "Juventus",
+      "nation": "ITA",
+      "file": "1139.png",
+      "bytes": 51344
+    },
+    "US Lecce": {
+      "league_id": "serie-a",
+      "fm27_id": 1141,
+      "fm27_name": "Unione Sportiva Lecce",
+      "nation": "ITA",
+      "file": "1141.png",
+      "bytes": 99895
+    },
+    "Udinese": {
+      "league_id": "serie-a",
+      "fm27_id": 1178,
+      "fm27_name": "Udinese Calcio",
+      "nation": "ITA",
+      "file": "1178.png",
+      "bytes": 84283
+    },
+    "Inter Mailand": {
+      "league_id": "serie-a",
+      "fm27_id": 1135,
+      "fm27_name": "FC Internazionale Milano",
+      "nation": "ITA",
+      "file": "1135.png",
+      "bytes": 85817
+    },
+    "AS Rom": {
+      "league_id": "serie-a",
+      "fm27_id": 1100,
+      "fm27_name": "Associazione Sportiva Roma",
+      "nation": "ITA",
+      "file": "1100.png",
+      "bytes": 98101
+    },
+    "FC Turin": {
+      "league_id": "serie-a",
+      "fm27_id": 1174,
+      "fm27_name": "Torino",
+      "nation": "ITA",
+      "file": "1174.png",
+      "bytes": 74811
+    },
+    "US Sassuolo": {
+      "league_id": "serie-a",
+      "fm27_id": 3800256,
+      "fm27_name": "U.S. Sassuolo Calcio",
+      "nation": "ITA",
+      "file": "3800256.png",
+      "bytes": 81612
+    },
+    "Frosinone Calcio": {
+      "league_id": "serie-a",
+      "fm27_id": 2199,
+      "fm27_name": "Frosinone Calcio",
+      "nation": "ITA",
+      "file": "2199.png",
+      "bytes": 89140
+    },
+    "Venezia FC": {
+      "league_id": "serie-a",
+      "fm27_id": 1179,
+      "fm27_name": "Venezia Football Club",
+      "nation": "ITA",
+      "file": "1179.png",
+      "bytes": 65407
+    },
+    "Como 1907": {
+      "league_id": "serie-a",
+      "fm27_id": 1123,
+      "fm27_name": "Como 1907",
+      "nation": "ITA",
+      "file": "1123.png",
+      "bytes": 115549
+    },
+    "AC Monza": {
+      "league_id": "serie-a",
+      "fm27_id": 1149,
+      "fm27_name": "Associazione Calcio Monza",
+      "nation": "ITA",
+      "file": "1149.png",
+      "bytes": 75135
+    },
+    "FC Bologna": {
+      "league_id": "serie-a",
+      "fm27_id": 1111,
+      "fm27_name": "Bologna FC 1909",
+      "nation": "ITA",
+      "file": "1111.png",
+      "bytes": 67721
+    },
+    "Atalanta": {
+      "league_id": "serie-a",
+      "fm27_id": 1106,
+      "fm27_name": "Atalanta",
+      "nation": "ITA",
+      "file": "1106.png",
+      "bytes": 130787
+    },
+    "Cagliari": {
+      "league_id": "serie-a",
+      "fm27_id": 1114,
+      "fm27_name": "Cagliari Calcio",
+      "nation": "ITA",
+      "file": "1114.png",
+      "bytes": 82112
+    },
+    "Parma": {
+      "league_id": "serie-a",
+      "fm27_id": 1156,
+      "fm27_name": "Parma Calcio 1913",
+      "nation": "ITA",
+      "file": "1156.png",
+      "bytes": 90429
+    },
+    "Cesena FC": {
+      "league_id": "serie-b",
+      "fm27_id": 1120,
+      "fm27_name": "Cesena Football Club",
+      "nation": "ITA",
+      "file": "1120.png",
+      "bytes": 63840
+    },
+    "Sampdoria": {
+      "league_id": "serie-b",
+      "fm27_id": 1167,
+      "fm27_name": "Unione Calcio Sampdoria",
+      "nation": "ITA",
+      "file": "1167.png",
+      "bytes": 68936
+    },
+    "Ascoli Calcio": {
+      "league_id": "serie-b",
+      "fm27_id": 1105,
+      "fm27_name": "Ascoli Calcio 1898",
+      "nation": "ITA",
+      "file": "1105.png",
+      "bytes": 137145
+    },
+    "FC Empoli": {
+      "league_id": "serie-b",
+      "fm27_id": 1126,
+      "fm27_name": "Empoli Football Club",
+      "nation": "ITA",
+      "file": "1126.png",
+      "bytes": 89949
+    },
+    "Juve Stabia": {
+      "league_id": "serie-b",
+      "fm27_id": 1138,
+      "fm27_name": "S.S. Juve Stabia 1907",
+      "nation": "ITA",
+      "file": "1138.png",
+      "bytes": 124810
+    },
+    "Modena FC": {
+      "league_id": "serie-b",
+      "fm27_id": 1147,
+      "fm27_name": "Modena F.C. 2018 S.R.L",
+      "nation": "ITA",
+      "file": "1147.png",
+      "bytes": 59698
+    },
+    "Mantova": {
+      "league_id": "serie-b",
+      "fm27_id": 700198,
+      "fm27_name": "Mantova 1911",
+      "nation": "ITA",
+      "file": "700198.png",
+      "bytes": 113755
+    },
+    "US Avellino 1912": {
+      "league_id": "serie-b",
+      "fm27_id": 1108,
+      "fm27_name": "Unione Sportiva Avellino 1912",
+      "nation": "ITA",
+      "file": "1108.png",
+      "bytes": 139868
+    },
+    "AC Pisa": {
+      "league_id": "serie-b",
+      "fm27_id": 2215,
+      "fm27_name": "Pisa Sporting Club",
+      "nation": "ITA",
+      "file": "2215.png",
+      "bytes": 68458
+    },
+    "SS Arezzo": {
+      "league_id": "serie-b",
+      "fm27_id": 2185,
+      "fm27_name": "Arezzo",
+      "nation": "ITA",
+      "file": "2185.png",
+      "bytes": 77074
+    },
+    "US Catanzaro": {
+      "league_id": "serie-b",
+      "fm27_id": 1119,
+      "fm27_name": "Catanzaro 1929",
+      "nation": "ITA",
+      "file": "1119.png",
+      "bytes": 87740
+    },
+    "US Cremonese": {
+      "league_id": "serie-b",
+      "fm27_id": 1125,
+      "fm27_name": "U.S. Cremonese",
+      "nation": "ITA",
+      "file": "1125.png",
+      "bytes": 64376
+    },
+    "Virtus Entella": {
+      "league_id": "serie-b",
+      "fm27_id": 43036943,
+      "fm27_name": "Virtus Entella",
+      "nation": "ITA",
+      "file": "43036943.png",
+      "bytes": 119169
+    },
+    "Südtirol": {
+      "league_id": "serie-b",
+      "fm27_id": 829172,
+      "fm27_name": "FC Südtirol",
+      "nation": "ITA",
+      "file": "829172.png",
+      "bytes": 130556
+    },
+    "Carrarese Calcio": {
+      "league_id": "serie-b",
+      "fm27_id": 1116,
+      "fm27_name": "Carrarese Calcio 1908",
+      "nation": "ITA",
+      "file": "1116.png",
+      "bytes": 102350
+    },
+    "Benevento Calcio": {
+      "league_id": "serie-b",
+      "fm27_id": 2188,
+      "fm27_name": "Benevento",
+      "nation": "ITA",
+      "file": "2188.png",
+      "bytes": 73910
+    },
+    "Hellas Verona": {
+      "league_id": "serie-b",
+      "fm27_id": 2201,
+      "fm27_name": "Hellas Verona FC",
+      "nation": "ITA",
+      "file": "2201.png",
+      "bytes": 56932
+    },
+    "Padova": {
+      "league_id": "serie-b",
+      "fm27_id": 1154,
+      "fm27_name": "Calcio Padova",
+      "nation": "ITA",
+      "file": "1154.png",
+      "bytes": 94987
+    },
+    "LR Vicenza": {
+      "league_id": "serie-b",
+      "fm27_id": 1181,
+      "fm27_name": "Lanerossi Vicenza",
+      "nation": "ITA",
+      "file": "1181.png",
+      "bytes": 83224
+    },
+    "Palermo FC": {
+      "league_id": "serie-b",
+      "fm27_id": 2194,
+      "fm27_name": "Palermo F.C.",
+      "nation": "ITA",
+      "file": "2194.png",
+      "bytes": 58130
+    },
+    "Angers": {
+      "league_id": "ligue-1",
+      "fm27_id": 875,
+      "fm27_name": "Angers SCO",
+      "nation": "FRA",
+      "file": "875.png",
+      "bytes": 90346
+    },
+    "Auxerre": {
+      "league_id": "ligue-1",
+      "fm27_id": 824,
+      "fm27_name": "AJ Auxerre",
+      "nation": "FRA",
+      "file": "824.png",
+      "bytes": 126392
+    },
+    "Brest": {
+      "league_id": "ligue-1",
+      "fm27_id": 2061,
+      "fm27_name": "Stade Brestois 29",
+      "nation": "FRA",
+      "file": "2061.png",
+      "bytes": 87273
+    },
+    "Le Havre": {
+      "league_id": "ligue-1",
+      "fm27_id": 856,
+      "fm27_name": "Havre AC",
+      "nation": "FRA",
+      "file": "856.png",
+      "bytes": 70326
+    },
+    "Le Mans": {
+      "league_id": "ligue-1",
+      "fm27_id": 857,
+      "fm27_name": "Le Mans FC",
+      "nation": "FRA",
+      "file": "857.png",
+      "bytes": 99574
+    },
+    "RC Lens": {
+      "league_id": "ligue-1",
+      "fm27_id": 871,
+      "fm27_name": "RC Lens",
+      "nation": "FRA",
+      "file": "871.png",
+      "bytes": 42430
+    },
+    "Lille OSC": {
+      "league_id": "ligue-1",
+      "fm27_id": 858,
+      "fm27_name": "LOSC",
+      "nation": "FRA",
+      "file": "858.png",
+      "bytes": 79611
+    },
+    "Lorient": {
+      "league_id": "ligue-1",
+      "fm27_id": 2005,
+      "fm27_name": "FC Lorient",
+      "nation": "FRA",
+      "file": "2005.png",
+      "bytes": 106382
+    },
+    "Lyon": {
+      "league_id": "ligue-1",
+      "fm27_id": 865,
+      "fm27_name": "Olympique Lyonnais",
+      "nation": "FRA",
+      "file": "865.png",
+      "bytes": 77860
+    },
+    "Marseille": {
+      "league_id": "ligue-1",
+      "fm27_id": 866,
+      "fm27_name": "Olympique de Marseille",
+      "nation": "FRA",
+      "file": "866.png",
+      "bytes": 149217
+    },
+    "Monaco": {
+      "league_id": "ligue-1",
+      "fm27_id": 826,
+      "fm27_name": "AS Monaco",
+      "nation": "FRA",
+      "file": "826.png",
+      "bytes": 54171
+    },
+    "Nice": {
+      "league_id": "ligue-1",
+      "fm27_id": 862,
+      "fm27_name": "OGC Nice",
+      "nation": "FRA",
+      "file": "862.png",
+      "bytes": 67654
+    },
+    "Paris FC": {
+      "league_id": "ligue-1",
+      "fm27_id": 867,
+      "fm27_name": "Paris FC",
+      "nation": "FRA",
+      "file": "867.png",
+      "bytes": 110817
+    },
+    "Paris SG": {
+      "league_id": "ligue-1",
+      "fm27_id": 868,
+      "fm27_name": "Paris Saint-Germain",
+      "nation": "FRA",
+      "file": "868.png",
+      "bytes": 94315
+    },
+    "Rennes": {
+      "league_id": "ligue-1",
+      "fm27_id": 884,
+      "fm27_name": "Stade Rennais FC",
+      "nation": "FRA",
+      "file": "884.png",
+      "bytes": 59591
+    },
+    "Strasbourg": {
+      "league_id": "ligue-1",
+      "fm27_id": 872,
+      "fm27_name": "RC Strasbourg Alsace",
+      "nation": "FRA",
+      "file": "872.png",
+      "bytes": 145458
+    },
+    "Toulouse": {
+      "league_id": "ligue-1",
+      "fm27_id": 886,
+      "fm27_name": "Toulouse FC",
+      "nation": "FRA",
+      "file": "886.png",
+      "bytes": 94497
+    },
+    "Troyes": {
+      "league_id": "ligue-1",
+      "fm27_id": 1971,
+      "fm27_name": "ESTAC Troyes",
+      "nation": "FRA",
+      "file": "1971.png",
+      "bytes": 82845
+    },
+    "ADO Den Haag": {
+      "league_id": "eredivisie",
+      "fm27_id": 986,
+      "fm27_name": "ADO Den Haag",
+      "nation": "NED",
+      "file": "986.png",
+      "bytes": 75194
+    },
+    "AZ Alkmaar": {
+      "league_id": "eredivisie",
+      "fm27_id": 991,
+      "fm27_name": "AZ Alkmaar",
+      "nation": "NED",
+      "file": "991.png",
+      "bytes": 56342
+    },
+    "Ajax": {
+      "league_id": "eredivisie",
+      "fm27_id": 992,
+      "fm27_name": "AFC Ajax",
+      "nation": "NED",
+      "file": "992.png",
+      "bytes": 168552
+    },
+    "Cambuur": {
+      "league_id": "eredivisie",
+      "fm27_id": 994,
+      "fm27_name": "SC Cambuur",
+      "nation": "NED",
+      "file": "994.png",
+      "bytes": 108443
+    },
+    "Excelsior": {
+      "league_id": "eredivisie",
+      "fm27_id": 1004,
+      "fm27_name": "Excelsior Rotterdam",
+      "nation": "NED",
+      "file": "1004.png",
+      "bytes": 114854
+    },
+    "Feyenoord": {
+      "league_id": "eredivisie",
+      "fm27_id": 1013,
+      "fm27_name": "Feyenoord Rotterdam",
+      "nation": "NED",
+      "file": "1013.png",
+      "bytes": 112874
+    },
+    "Fortuna Sittard": {
+      "league_id": "eredivisie",
+      "fm27_id": 1014,
+      "fm27_name": "Fortuna Sittard",
+      "nation": "NED",
+      "file": "1014.png",
+      "bytes": 103887
+    },
+    "Go Ahead Eagles": {
+      "league_id": "eredivisie",
+      "fm27_id": 1015,
+      "fm27_name": "Go Ahead Eagles",
+      "nation": "NED",
+      "file": "1015.png",
+      "bytes": 96072
+    },
+    "Groningen": {
+      "league_id": "eredivisie",
+      "fm27_id": 1007,
+      "fm27_name": "FC Groningen",
+      "nation": "NED",
+      "file": "1007.png",
+      "bytes": 108424
+    },
+    "Heerenveen": {
+      "league_id": "eredivisie",
+      "fm27_id": 1036,
+      "fm27_name": "sc Heerenveen",
+      "nation": "NED",
+      "file": "1036.png",
+      "bytes": 124966
+    },
+    "NEC Nijmegen": {
+      "league_id": "eredivisie",
+      "fm27_id": 1025,
+      "fm27_name": "N.E.C. Nijmegen",
+      "nation": "NED",
+      "file": "1025.png",
+      "bytes": 81594
+    },
+    "PEC Zwolle": {
+      "league_id": "eredivisie",
+      "fm27_id": 1012,
+      "fm27_name": "PEC Zwolle",
+      "nation": "NED",
+      "file": "1012.png",
+      "bytes": 82156
+    },
+    "PSV Eindhoven": {
+      "league_id": "eredivisie",
+      "fm27_id": 1028,
+      "fm27_name": "PSV",
+      "nation": "NED",
+      "file": "1028.png",
+      "bytes": 74757
+    },
+    "Sparta Rotterdam": {
+      "league_id": "eredivisie",
+      "fm27_id": 1039,
+      "fm27_name": "Sparta Rotterdam",
+      "nation": "NED",
+      "file": "1039.png",
+      "bytes": 153990
+    },
+    "Telstar": {
+      "league_id": "eredivisie",
+      "fm27_id": 1043,
+      "fm27_name": "Telstar",
+      "nation": "NED",
+      "file": "1043.png",
+      "bytes": 67681
+    },
+    "Twente": {
+      "league_id": "eredivisie",
+      "fm27_id": 1009,
+      "fm27_name": "FC Twente",
+      "nation": "NED",
+      "file": "1009.png",
+      "bytes": 91293
+    },
+    "Utrecht": {
+      "league_id": "eredivisie",
+      "fm27_id": 1010,
+      "fm27_name": "FC Utrecht",
+      "nation": "NED",
+      "file": "1010.png",
+      "bytes": 108422
+    },
+    "Willem II": {
+      "league_id": "eredivisie",
+      "fm27_id": 1047,
+      "fm27_name": "Willem II",
+      "nation": "NED",
+      "file": "1047.png",
+      "bytes": 83317
+    },
+    "AC Horsens": {
+      "league_id": "superliga",
+      "fm27_id": 481,
+      "fm27_name": "Alliance Club Horsens",
+      "nation": "DEN",
+      "file": "481.png",
+      "bytes": 131161
+    },
+    "AGF Aarhus": {
+      "league_id": "superliga",
+      "fm27_id": 482,
+      "fm27_name": "Aarhus Gymnastikforening",
+      "nation": "DEN",
+      "file": "482.png",
+      "bytes": 144904
+    },
+    "Brøndby": {
+      "league_id": "superliga",
+      "fm27_id": 496,
+      "fm27_name": "Brøndbyernes Idrætsforening",
+      "nation": "DEN",
+      "file": "496.png",
+      "bytes": 114743
+    },
+    "FC Copenhagen": {
+      "league_id": "superliga",
+      "fm27_id": 505,
+      "fm27_name": "Football Club København",
+      "nation": "DEN",
+      "file": "505.png",
+      "bytes": 141257
+    },
+    "FC Midtjylland": {
+      "league_id": "superliga",
+      "fm27_id": 526,
+      "fm27_name": "Football Club Midtjylland",
+      "nation": "DEN",
+      "file": "526.png",
+      "bytes": 105719
+    },
+    "FC Nordsjælland": {
+      "league_id": "superliga",
+      "fm27_id": 932443,
+      "fm27_name": "Football Club Nordsjælland",
+      "nation": "DEN",
+      "file": "932443.png",
+      "bytes": 77621
+    },
+    "Lyngby": {
+      "league_id": "superliga",
+      "fm27_id": 533,
+      "fm27_name": "Lyngby Boldklub",
+      "nation": "DEN",
+      "file": "533.png",
+      "bytes": 147483
+    },
+    "Odense BK": {
+      "league_id": "superliga",
+      "fm27_id": 545,
+      "fm27_name": "Odense Boldklub",
+      "nation": "DEN",
+      "file": "545.png",
+      "bytes": 155938
+    },
+    "Randers FC": {
+      "league_id": "superliga",
+      "fm27_id": 930621,
+      "fm27_name": "Randers Football Club",
+      "nation": "DEN",
+      "file": "930621.png",
+      "bytes": 70158
+    },
+    "Silkeborg IF": {
+      "league_id": "superliga",
+      "fm27_id": 551,
+      "fm27_name": "Silkeborg Idrætsforening",
+      "nation": "DEN",
+      "file": "551.png",
+      "bytes": 146117
+    },
+    "Sønderjyske": {
+      "league_id": "superliga",
+      "fm27_id": 926867,
+      "fm27_name": "Sønderjyske Fodbold",
+      "nation": "DEN",
+      "file": "926867.png",
+      "bytes": 60106
+    },
+    "Viborg": {
+      "league_id": "superliga",
+      "fm27_id": 569,
+      "fm27_name": "Viborg Fodsports Forening",
+      "nation": "DEN",
+      "file": "569.png",
+      "bytes": 162583
+    },
+    "Aalesund": {
+      "league_id": "eliteserien",
+      "fm27_id": 1289,
+      "fm27_name": "Aalesunds FK",
+      "nation": "NOR",
+      "file": "1289.png",
+      "bytes": 135657
+    },
+    "Bodø/Glimt": {
+      "league_id": "eliteserien",
+      "fm27_id": 1293,
+      "fm27_name": "FK Bodø/Glimt",
+      "nation": "NOR",
+      "file": "1293.png",
+      "bytes": 91350
+    },
+    "Brann": {
+      "league_id": "eliteserien",
+      "fm27_id": 1378,
+      "fm27_name": "SK Brann",
+      "nation": "NOR",
+      "file": "1378.png",
+      "bytes": 31916
+    },
+    "Fredrikstad": {
+      "league_id": "eliteserien",
+      "fm27_id": 1312,
+      "fm27_name": "Fredrikstad FK",
+      "nation": "NOR",
+      "file": "1312.png",
+      "bytes": 78408
+    },
+    "Hamarkameratene": {
+      "league_id": "eliteserien",
+      "fm27_id": 103283,
+      "fm27_name": "Hamarkameratene",
+      "nation": "NOR",
+      "file": "103283.png",
+      "bytes": 162620
+    },
+    "KFUM-Kameratene Oslo": {
+      "league_id": "eliteserien",
+      "fm27_id": 800118,
+      "fm27_name": "KFUM-Kameratene Oslo",
+      "nation": "NOR",
+      "file": "800118.png",
+      "bytes": 148373
+    },
+    "Kristiansund": {
+      "league_id": "eliteserien",
+      "fm27_id": 763464,
+      "fm27_name": "Kristiansund BK",
+      "nation": "NOR",
+      "file": "763464.png",
+      "bytes": 126318
+    },
+    "Lillestrøm": {
+      "league_id": "eliteserien",
+      "fm27_id": 1341,
+      "fm27_name": "Lillestrøm SK",
+      "nation": "NOR",
+      "file": "1341.png",
+      "bytes": 90546
+    },
+    "Molde": {
+      "league_id": "eliteserien",
+      "fm27_id": 1353,
+      "fm27_name": "Molde FK",
+      "nation": "NOR",
+      "file": "1353.png",
+      "bytes": 60166
+    },
+    "Rosenborg": {
+      "league_id": "eliteserien",
+      "fm27_id": 1376,
+      "fm27_name": "Rosenborg BK",
+      "nation": "NOR",
+      "file": "1376.png",
+      "bytes": 20479
+    },
+    "Sandefjord": {
+      "league_id": "eliteserien",
+      "fm27_id": 1380,
+      "fm27_name": "Sandefjord Fotball",
+      "nation": "NOR",
+      "file": "1380.png",
+      "bytes": 82471
+    },
+    "Sarpsborg 08": {
+      "league_id": "eliteserien",
+      "fm27_id": 53021327,
+      "fm27_name": "Sarpsborg 08 FF",
+      "nation": "NOR",
+      "file": "53021327.png",
+      "bytes": 98570
+    },
+    "Start": {
+      "league_id": "eliteserien",
+      "fm27_id": 1397,
+      "fm27_name": "IK Start",
+      "nation": "NOR",
+      "file": "1397.png",
+      "bytes": 58514
+    },
+    "Tromsø": {
+      "league_id": "eliteserien",
+      "fm27_id": 1410,
+      "fm27_name": "Tromsø IL",
+      "nation": "NOR",
+      "file": "1410.png",
+      "bytes": 101221
+    },
+    "Viking FK": {
+      "league_id": "eliteserien",
+      "fm27_id": 1422,
+      "fm27_name": "Viking FK",
+      "nation": "NOR",
+      "file": "1422.png",
+      "bytes": 92104
+    },
+    "Vålerenga": {
+      "league_id": "eliteserien",
+      "fm27_id": 1426,
+      "fm27_name": "Vålerenga Fotball",
+      "nation": "NOR",
+      "file": "1426.png",
+      "bytes": 94392
+    },
+    "Académico de Viseu": {
+      "league_id": "primeira-liga",
+      "fm27_id": 2388,
+      "fm27_name": "Académico de Viseu Futebol Clube",
+      "nation": "POR",
+      "file": "2388.png",
+      "bytes": 51267
+    },
+    "Alverca": {
+      "league_id": "primeira-liga",
+      "fm27_id": 2391,
+      "fm27_name": "Futebol Clube de Alverca - SAD",
+      "nation": "POR",
+      "file": "2391.png",
+      "bytes": 113269
+    },
+    "Arouca": {
+      "league_id": "primeira-liga",
+      "fm27_id": 729500,
+      "fm27_name": "Futebol Clube de Arouca",
+      "nation": "POR",
+      "file": "729500.png",
+      "bytes": 121299
+    },
+    "Benfica": {
+      "league_id": "primeira-liga",
+      "fm27_id": 1487,
+      "fm27_name": "Sport Lisboa e Benfica",
+      "nation": "POR",
+      "file": "1487.png",
+      "bytes": 110359
+    },
+    "Braga": {
+      "league_id": "primeira-liga",
+      "fm27_id": 1488,
+      "fm27_name": "Sporting Clube de Braga",
+      "nation": "POR",
+      "file": "1488.png",
+      "bytes": 98108
+    },
+    "Casa Pia": {
+      "league_id": "primeira-liga",
+      "fm27_id": 2443,
+      "fm27_name": "Casa Pia Atlético Clube",
+      "nation": "POR",
+      "file": "2443.png",
+      "bytes": 49637
+    },
+    "Estoril Praia": {
+      "league_id": "primeira-liga",
+      "fm27_id": 2390,
+      "fm27_name": "Grupo Desportivo Estoril Praia - SAD",
+      "nation": "POR",
+      "file": "2390.png",
+      "bytes": 71623
+    },
+    "Estrela Amadora": {
+      "league_id": "primeira-liga",
+      "fm27_id": 1473,
+      "fm27_name": "Clube de Futebol Estrela da Amadora",
+      "nation": "POR",
+      "file": "1473.png",
+      "bytes": 99626
+    },
+    "Famalicao": {
+      "league_id": "primeira-liga",
+      "fm27_id": 2397,
+      "fm27_name": "Futebol Clube de Famalicão",
+      "nation": "POR",
+      "file": "2397.png",
+      "bytes": 98573
+    },
+    "Gil Vicente": {
+      "league_id": "primeira-liga",
+      "fm27_id": 1481,
+      "fm27_name": "Gil Vicente Futebol Clube",
+      "nation": "POR",
+      "file": "1481.png",
+      "bytes": 76647
+    },
+    "Marítimo": {
+      "league_id": "primeira-liga",
+      "fm27_id": 1476,
+      "fm27_name": "Club Sport Marítimo - SAD",
+      "nation": "POR",
+      "file": "1476.png",
+      "bytes": 111403
+    },
+    "Moreirense": {
+      "league_id": "primeira-liga",
+      "fm27_id": 2389,
+      "fm27_name": "Moreirense Futebol Clube",
+      "nation": "POR",
+      "file": "2389.png",
+      "bytes": 51433
+    },
+    "Nacional de Madeira": {
+      "league_id": "primeira-liga",
+      "fm27_id": 2433,
+      "fm27_name": "Clube Desportivo Nacional",
+      "nation": "POR",
+      "file": "2433.png",
+      "bytes": 108217
+    },
+    "FC Porto": {
+      "league_id": "primeira-liga",
+      "fm27_id": 1478,
+      "fm27_name": "Futebol Clube do Porto",
+      "nation": "POR",
+      "file": "1478.png",
+      "bytes": 98498
+    },
+    "Rio Ave": {
+      "league_id": "primeira-liga",
+      "fm27_id": 2383,
+      "fm27_name": "Rio Ave Futebol Clube",
+      "nation": "POR",
+      "file": "2383.png",
+      "bytes": 73531
+    },
+    "Santa Clara": {
+      "league_id": "primeira-liga",
+      "fm27_id": 2448,
+      "fm27_name": "Santa Clara Açores Futebol",
+      "nation": "POR",
+      "file": "2448.png",
+      "bytes": 110631
+    },
+    "Sporting CP": {
+      "league_id": "primeira-liga",
+      "fm27_id": 1489,
+      "fm27_name": "Sporting Clube de Portugal",
+      "nation": "POR",
+      "file": "1489.png",
+      "bytes": 97560
+    },
+    "Vitória de Guimarães": {
+      "league_id": "primeira-liga",
+      "fm27_id": 1494,
+      "fm27_name": "Vitória Sport Clube",
+      "nation": "POR",
+      "file": "1494.png",
+      "bytes": 71394
+    },
+    "Alanyaspor": {
+      "league_id": "super-lig",
+      "fm27_id": 458718,
+      "fm27_name": "Alanyaspor",
+      "nation": "TUR",
+      "file": "458718.png",
+      "bytes": 104612
+    },
+    "Amed": {
+      "league_id": "super-lig",
+      "fm27_id": 455675,
+      "fm27_name": "Amed Sportif Faaliyetler",
+      "nation": "TUR",
+      "file": "455675.png",
+      "bytes": 60515
+    },
+    "Beşiktaş": {
+      "league_id": "super-lig",
+      "fm27_id": 1866,
+      "fm27_name": "Beşiktaş A.Ş.",
+      "nation": "TUR",
+      "file": "1866.png",
+      "bytes": 66532
+    },
+    "Erzurumspor": {
+      "league_id": "super-lig",
+      "fm27_id": 130337,
+      "fm27_name": "Erzurumspor",
+      "nation": "TUR",
+      "file": "130337.png",
+      "bytes": 126506
+    },
+    "Eyüpspor": {
+      "league_id": "super-lig",
+      "fm27_id": 130289,
+      "fm27_name": "Eyüpspor",
+      "nation": "TUR",
+      "file": "130289.png",
+      "bytes": 76211
+    },
+    "Fenerbahçe": {
+      "league_id": "super-lig",
+      "fm27_id": 1870,
+      "fm27_name": "Fenerbahçe A.Ş.",
+      "nation": "TUR",
+      "file": "1870.png",
+      "bytes": 135120
+    },
+    "Galatasaray": {
+      "league_id": "super-lig",
+      "fm27_id": 1871,
+      "fm27_name": "Galatasaray A.Ş.",
+      "nation": "TUR",
+      "file": "1871.png",
+      "bytes": 109505
+    },
+    "Gaziantep": {
+      "league_id": "super-lig",
+      "fm27_id": 130341,
+      "fm27_name": "Gaziantep Futbol Kulübü A.Ş.",
+      "nation": "TUR",
+      "file": "130341.png",
+      "bytes": 94232
+    },
+    "Gençlerbirliği": {
+      "league_id": "super-lig",
+      "fm27_id": 1873,
+      "fm27_name": "Gençlerbirliği",
+      "nation": "TUR",
+      "file": "1873.png",
+      "bytes": 152080
+    },
+    "Göztepe": {
+      "league_id": "super-lig",
+      "fm27_id": 130338,
+      "fm27_name": "Göztepe A.Ş.",
+      "nation": "TUR",
+      "file": "130338.png",
+      "bytes": 111785
+    },
+    "Kasımpaşa": {
+      "league_id": "super-lig",
+      "fm27_id": 130360,
+      "fm27_name": "Kasımpaşa A.Ş.",
+      "nation": "TUR",
+      "file": "130360.png",
+      "bytes": 72416
+    },
+    "Kocaelispor": {
+      "league_id": "super-lig",
+      "fm27_id": 1876,
+      "fm27_name": "Kocaelispor",
+      "nation": "TUR",
+      "file": "1876.png",
+      "bytes": 65854
+    },
+    "Konyaspor": {
+      "league_id": "super-lig",
+      "fm27_id": 130344,
+      "fm27_name": "Konyaspor",
+      "nation": "TUR",
+      "file": "130344.png",
+      "bytes": 126005
+    },
+    "Rizespor": {
+      "league_id": "super-lig",
+      "fm27_id": 130366,
+      "fm27_name": "Rizespor A.Ş.",
+      "nation": "TUR",
+      "file": "130366.png",
+      "bytes": 148901
+    },
+    "Samsunspor": {
+      "league_id": "super-lig",
+      "fm27_id": 1878,
+      "fm27_name": "Samsunspor A.Ş.",
+      "nation": "TUR",
+      "file": "1878.png",
+      "bytes": 119929
+    },
+    "Trabzonspor": {
+      "league_id": "super-lig",
+      "fm27_id": 1879,
+      "fm27_name": "Trabzonspor A.Ş.",
+      "nation": "TUR",
+      "file": "1879.png",
+      "bytes": 82462
+    },
+    "Çorum": {
+      "league_id": "super-lig",
+      "fm27_id": 70055738,
+      "fm27_name": "Çorum Futbol Kulübü A.Ş.",
+      "nation": "TUR",
+      "file": "70055738.png",
+      "bytes": 130172
+    },
+    "İstanbul Başakşehir": {
+      "league_id": "super-lig",
+      "fm27_id": 130343,
+      "fm27_name": "Başakşehir Futbol Kulübü",
+      "nation": "TUR",
+      "file": "130343.png",
+      "bytes": 78000
+    },
+    "Club Brugge": {
+      "league_id": "extern",
+      "fm27_id": 186,
+      "fm27_name": "Club Brugge KV",
+      "nation": "BEL",
+      "file": "186.png",
+      "bytes": 94371
+    },
+    "Shakhtar Donetsk": {
+      "league_id": "extern",
+      "fm27_id": 1895,
+      "fm27_name": "Shakhtar Donetsk",
+      "nation": "UKR",
+      "file": "1895.png",
+      "bytes": 54986
+    },
+    "AEK Athen": {
+      "league_id": "extern",
+      "fm27_id": 967,
+      "fm27_name": "AEK Athens",
+      "nation": "GRE",
+      "file": "967.png",
+      "bytes": 45040
+    },
+    "LASK": {
+      "league_id": "extern",
+      "fm27_id": 154,
+      "fm27_name": "Linzer Athletik-Sport-Klub",
+      "nation": "AUT",
+      "file": "154.png",
+      "bytes": 95259
+    },
+    "Slavia Prague": {
+      "league_id": "extern",
+      "fm27_id": 474,
+      "fm27_name": "SK Slavia Praha",
+      "nation": "CZE",
+      "file": "474.png",
+      "bytes": 44347
+    },
+    "Slovan Bratislava": {
+      "league_id": "extern",
+      "fm27_id": 1622,
+      "fm27_name": "ŠK Slovan Bratislava",
+      "nation": "SVK",
+      "file": "1622.png",
+      "bytes": 64567
+    },
+    "Sabah Baku": {
+      "league_id": "extern",
+      "fm27_id": 59130752,
+      "fm27_name": "Sabah Futbol Klubu",
+      "nation": "AZE",
+      "file": "59130752.png",
+      "bytes": 75425
+    },
+    "Anderlecht": {
+      "league_id": "extern",
+      "fm27_id": 256,
+      "fm27_name": "RSC Anderlecht",
+      "nation": "BEL",
+      "file": "256.png",
+      "bytes": 79522
+    },
+    "Ararat-Armenia": {
+      "league_id": "extern",
+      "fm27_id": 59136074,
+      "fm27_name": "Ararat-Armenia Yerevan",
+      "nation": "ARM",
+      "file": "59136074.png",
+      "bytes": 66742
+    },
+    "Celje": {
+      "league_id": "extern",
+      "fm27_id": 1637,
+      "fm27_name": "NK Celje",
+      "nation": "SVN",
+      "file": "1637.png",
+      "bytes": 150996
+    },
+    "Celtic": {
+      "league_id": "extern",
+      "fm27_id": 1569,
+      "fm27_name": "Celtic",
+      "nation": "SCO",
+      "file": "1569.png",
+      "bytes": 140655
+    },
+    "Dinamo Zagreb": {
+      "league_id": "extern",
+      "fm27_id": 432,
+      "fm27_name": "GNK Dinamo Zagreb",
+      "nation": "CRO",
+      "file": "432.png",
+      "bytes": 138465
+    },
+    "Ferencváros": {
+      "league_id": "extern",
+      "fm27_id": 1055,
+      "fm27_name": "Ferencvárosi Torna Club",
+      "nation": "HUN",
+      "file": "1055.png",
+      "bytes": 79864
+    },
+    "Hapoel Be'er Sheva": {
+      "league_id": "extern",
+      "fm27_id": 1085,
+      "fm27_name": "Hapoel Be'er-Sheva",
+      "nation": "ISR",
+      "file": "1085.png",
+      "bytes": 103431
+    },
+    "Jagiellonia Białystok": {
+      "league_id": "extern",
+      "fm27_id": 710052,
+      "fm27_name": "Jagiellonia Białystok",
+      "nation": "POL",
+      "file": "710052.png",
+      "bytes": 74528
+    },
+    "Lech Poznań": {
+      "league_id": "extern",
+      "fm27_id": 1455,
+      "fm27_name": "Lech Poznań",
+      "nation": "POL",
+      "file": "1455.png",
+      "bytes": 115447
+    },
+    "Levski Sofia": {
+      "league_id": "extern",
+      "fm27_id": 349,
+      "fm27_name": "Levski Sofia",
+      "nation": "BUL",
+      "file": "349.png",
+      "bytes": 155475
+    },
+    "OFI": {
+      "league_id": "extern",
+      "fm27_id": 980,
+      "fm27_name": "OFI Crete",
+      "nation": "GRE",
+      "file": "980.png",
+      "bytes": 71531
+    },
+    "Olympiacos": {
+      "league_id": "extern",
+      "fm27_id": 981,
+      "fm27_name": "Olympiacos SF Piraeus",
+      "nation": "GRE",
+      "file": "981.png",
+      "bytes": 106703
+    },
+    "Omonia Nicosia": {
+      "league_id": "extern",
+      "fm27_id": 460,
+      "fm27_name": "Omonoia Nicosia",
+      "nation": "CYP",
+      "file": "460.png",
+      "bytes": 58376
+    },
+    "Red Bull Salzburg": {
+      "league_id": "extern",
+      "fm27_id": 158,
+      "fm27_name": "Fussballclub RB Salzburg",
+      "nation": "AUT",
+      "file": "158.png",
+      "bytes": 107463
+    },
+    "Sparta Prague": {
+      "league_id": "extern",
+      "fm27_id": 476,
+      "fm27_name": "Sparta Prague",
+      "nation": "CZE",
+      "file": "476.png",
+      "bytes": 48235
+    },
+    "Sturm Graz": {
+      "league_id": "extern",
+      "fm27_id": 156,
+      "fm27_name": "Sportklub Sturm Graz",
+      "nation": "AUT",
+      "file": "156.png",
+      "bytes": 127806
+    },
+    "Torreense": {
+      "league_id": "extern",
+      "fm27_id": 2422,
+      "fm27_name": "Sport Clube União Torreense",
+      "nation": "POR",
+      "file": "2422.png",
+      "bytes": 92028
+    },
+    "Union Saint-Gilloise": {
+      "league_id": "extern",
+      "fm27_id": 288,
+      "fm27_name": "Royale Union Saint-Gilloise",
+      "nation": "BEL",
+      "file": "288.png",
+      "bytes": 66716
+    },
+    "Viktoria Plzeň": {
+      "league_id": "extern",
+      "fm27_id": 477,
+      "fm27_name": "Viktoria Plzeň",
+      "nation": "CZE",
+      "file": "477.png",
+      "bytes": 110143
+    }
+  }
+}
