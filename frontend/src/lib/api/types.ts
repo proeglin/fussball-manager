@@ -766,6 +766,8 @@ export interface AchievementCardView {
   subtitle: string;
   artwork_path?: string | null;
   reveal_video_path?: string | null;
+  reveal_freeze_at_sec?: number | null;
+  reveal_zoom_origin?: [number, number] | null;
   flavor_text: string;
 }
 

@@ -88,6 +88,8 @@ export const HAND_OF_GOD_PREVIEW_REQUEST: ImmersiveRevealRequest = {
     subtitle: "Saison-Edition",
     artwork_path: "cards/card_04.webp",
     reveal_video_path: "cards/card_04_reveal.mp4",
+    reveal_freeze_at_sec: 10.2,
+    reveal_zoom_origin: [0.498, 0.378],
     flavor_text:
       "1986: Im Viertelfinale gegen England erzielt Diego Maradona ein irreguläres Tor mit der Hand",
   },

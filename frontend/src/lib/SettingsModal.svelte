@@ -329,8 +329,8 @@
                     04/39 · Die Hand Gottes <span class="text-xs font-normal text-nv-ash">(Immersive 3D-Reveal)</span>
                   </p>
                   <p class="text-xs leading-relaxed text-nv-ash">
-                    Startet die 4-Phasen-Enthüllungsanimation mit historischer WM-1986-Aufnahme und interaktiver
-                    3D-Hologramm-Karte. Reine Vorschau — die Karte wird dadurch nicht im Profil freigeschaltet.
+                    Startet die 3-Phasen-Enthüllungsanimation mit historischer WM-1986-Aufnahme, Zoom-Morph bei 10,2 s
+                    und interaktiver 3D-Hologramm-Karte. Reine Vorschau — die Karte wird dadurch nicht im Profil freigeschaltet.
                   </p>
                 </div>
                 <button

@@ -97,18 +97,21 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   `<app_data_dir>/profile/achievements.json` in Tauri (`FUSSBALL_SAISON_PROFILE_DIR` für Tests) bzw. im eigenen
   IndexedDB-Store `achievements` (DB-Version 4) im Browser/iPad-PWA. UI: Header-Button `Sammelkarten X/39` bleibt bei
   `unlocked_count === 0` unsichtbar und erscheint ab der 1. Karte, spartanischer Erhalt-Platzhalter mit Queue
-  (`AchievementToast.svelte`) für Karten ohne Video sowie **4-Phasen-Immersive-Reveal** (`ImmersiveCardReveal.svelte`:
-  `intro` → `dive` → `footage` → `emerge`/`showcase`) + wiederverwendbare **3D-Holografie-Sammelkarte**
+  (`AchievementToast.svelte`) für Karten ohne Video sowie **3-Phasen-Immersive-Reveal** (`ImmersiveCardReveal.svelte`:
+  `footage` mit Kino-Untertitel aus `card.flavor_text` → `morph` als frame-genauer Zoom-Morph am Freeze-Punkt
+  `reveal_freeze_at_sec` auf `reveal_zoom_origin` → `showcase`) + wiederverwendbare **3D-Holografie-Sammelkarte**
   (`TradingCard.svelte`, 2:3-Format, interaktiver 3D-Tilt & Refractor-Glanz, `prefers-reduced-motion`-konform) im
   Sammelalbum & Detail-Inspektor (`AchievementsModal.svelte` inkl. Button „Immersive-Animation abspielen“).
-  Prototyp-Karte `04/39 · Die Hand Gottes` (`ach_04`) ist bereits mit `frontend/public/cards/card_04.webp` und
+  Prototyp-Karte `04/39 · Die Hand Gottes` (`ach_04`) ist bereits mit `frontend/public/cards/card_04.webp`,
   `frontend/public/cards/card_04_reveal.mp4` (H.264 Main@4.0 `1280×720` 30fps + AAC-LC 48 kHz `-16 LUFS`, `+faststart`)
+  sowie `reveal_freeze_at_sec: 10.2` / `reveal_zoom_origin: [0.498, 0.378]`
   aktiv und in `SettingsModal.svelte` über „Animation testen“ sofort als reine Vorschau (ohne Profil-Unlock) abrufbar.
   `sw.js` streamt `./cards/*.mp4` (Range-Requests) direkt über das Netzwerk und cacht Karten-Artworks Network-First im
   eigenen `CARD_CACHE` (`saison-cards-v1`).
   **Weitere Artworks/Videos ergänzen (ohne Code-Umbau):**
   1. Fertige Karten-Artworks (`.webp`/`.png`) und optionale Reveal-Videos (`.mp4`) unter `frontend/public/cards/`
-     ablegen und im Katalog `card.artwork_path` sowie optional `card.reveal_video_path` eintragen (Auflösung über
+     ablegen und im Katalog `card.artwork_path` sowie optional `card.reveal_video_path`, `card.reveal_freeze_at_sec`
+     und `card.reveal_zoom_origin` eintragen (Auflösung über
      `resolveCardAssetUrl` in `frontend/src/lib/cardAssets.ts`, vorbereitet für ein künftiges `cards-media`-DLC).
   2. Danach `cargo test --workspace` sowie `npm --prefix frontend run wasm` ausführen, damit der aktualisierte
      eingebettete Katalog auch im WASM-Build enthalten ist.

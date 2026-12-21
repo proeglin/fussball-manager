@@ -118,7 +118,7 @@ pub enum AchievementCondition {
 }
 
 /// Metadaten der zugehörigen exklusiven digitalen Sammelkarte.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CollectibleCardMeta {
     pub card_id: String,
     pub card_number: String,
@@ -128,11 +128,15 @@ pub struct CollectibleCardMeta {
     pub artwork_path: Option<String>,
     #[serde(default)]
     pub reveal_video_path: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reveal_freeze_at_sec: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reveal_zoom_origin: Option<[f64; 2]>,
     pub flavor_text: String,
 }
 
 /// Ein Eintrag im zentralen Achievement-Katalog (`catalog.json`).
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AchievementDefinition {
     pub id: String,
     pub number: u16,
@@ -189,7 +193,7 @@ pub struct AchievementStats {
 }
 
 /// Persistentes Spielerprofil für Achievements & Sammelkarten (spielstandübergreifend).
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AchievementProfile {
     #[serde(default = "default_schema_version")]
     pub schema_version: u32,
@@ -305,7 +309,7 @@ pub enum AchievementEvent {
 }
 
 /// Benachrichtigung für das UI (Toast), sobald ein Achievement neu entdeckt wurde.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UnlockedAchievementNotice {
     pub id: String,
     pub number: u16,
@@ -320,7 +324,7 @@ pub struct UnlockedAchievementNotice {
 }
 
 /// Spoiler-sichere Kartenansicht für das UI-Sammelalbum.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AchievementCardView {
     pub card_id: String,
     pub card_number: String,
@@ -330,11 +334,15 @@ pub struct AchievementCardView {
     pub artwork_path: Option<String>,
     #[serde(default)]
     pub reveal_video_path: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reveal_freeze_at_sec: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reveal_zoom_origin: Option<[f64; 2]>,
     pub flavor_text: String,
 }
 
 /// Ein einzelner Slot in der UI-Übersicht (versteckte, gesperrte Einträge sind spoilerfrei maskiert).
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AchievementOverviewEntry {
     pub id: String,
     pub number: u16,
@@ -353,7 +361,7 @@ pub struct AchievementOverviewEntry {
 }
 
 /// Gesamtübersicht für das Sammelkarten-Album & Header-Zähler.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AchievementsOverview {
     pub schema_version: u32,
     pub unlocked_count: usize,
@@ -637,6 +645,8 @@ pub fn overview(
                     subtitle: "Versteckte Sammelkarte".to_string(),
                     artwork_path: None,
                     reveal_video_path: None,
+                    reveal_freeze_at_sec: None,
+                    reveal_zoom_origin: None,
                     flavor_text: String::new(),
                 }
             } else {
@@ -647,6 +657,8 @@ pub fn overview(
                     subtitle: def.card.subtitle.clone(),
                     artwork_path: def.card.artwork_path.clone(),
                     reveal_video_path: def.card.reveal_video_path.clone(),
+                    reveal_freeze_at_sec: def.card.reveal_freeze_at_sec,
+                    reveal_zoom_origin: def.card.reveal_zoom_origin,
                     flavor_text: def.card.flavor_text.clone(),
                 }
             };

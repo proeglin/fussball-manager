@@ -35,6 +35,8 @@ fn make_test_def(
             subtitle: "Test-Edition".into(),
             artwork_path: Some(format!("cards/card_{number:02}.png")),
             reveal_video_path: Some(format!("cards/card_{number:02}_reveal.mp4")),
+            reveal_freeze_at_sec: Some(10.2),
+            reveal_zoom_origin: Some([0.498, 0.378]),
             flavor_text: format!("Exklusiver Sammlertext für {id}."),
         },
     }
@@ -91,7 +93,7 @@ fn catalog_has_exact_39_configured_cards_from_sheet() {
         AchievementCondition::AllOtherUnlocked
     );
 
-    // Prototyp-Karte 04/39 ("Die Hand Gottes") hat Artwork + Reveal-Video
+    // Prototyp-Karte 04/39 ("Die Hand Gottes") hat Artwork + Reveal-Video + Freeze/Zoom-Morph-Metadaten
     assert_eq!(entries[3].id, "ach_04");
     assert_eq!(
         entries[3].card.artwork_path.as_deref(),
@@ -101,6 +103,8 @@ fn catalog_has_exact_39_configured_cards_from_sheet() {
         entries[3].card.reveal_video_path.as_deref(),
         Some("cards/card_04_reveal.mp4")
     );
+    assert_eq!(entries[3].card.reveal_freeze_at_sec, Some(10.2));
+    assert_eq!(entries[3].card.reveal_zoom_origin, Some([0.498, 0.378]));
 }
 
 #[test]
@@ -324,6 +328,8 @@ fn overview_masks_spoilers_before_unlock_and_reveals_after_unlock() {
     assert_eq!(locked_item.card.title, "???");
     assert_eq!(locked_item.card.artwork_path, None);
     assert_eq!(locked_item.card.reveal_video_path, None);
+    assert_eq!(locked_item.card.reveal_freeze_at_sec, None);
+    assert_eq!(locked_item.card.reveal_zoom_origin, None);
     assert!(locked_item.card.flavor_text.is_empty());
 
     record_event_and_evaluate(
@@ -354,6 +360,8 @@ fn overview_masks_spoilers_before_unlock_and_reveals_after_unlock() {
         unlocked_item.card.reveal_video_path.as_deref(),
         Some("cards/card_01_reveal.mp4")
     );
+    assert_eq!(unlocked_item.card.reveal_freeze_at_sec, Some(10.2));
+    assert_eq!(unlocked_item.card.reveal_zoom_origin, Some([0.498, 0.378]));
     assert_eq!(
         unlocked_item.unlocked_at_iso.as_deref(),
         Some("2026-12-18T11:30:00Z")
