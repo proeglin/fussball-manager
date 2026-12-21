@@ -17,8 +17,10 @@
 
   let {
     onback,
+    onachievements,
   }: {
     onback: () => void;
+    onachievements?: () => void;
   } = $props();
 
   type FilterKind = "all" | TournamentKind;
@@ -61,6 +63,7 @@
     try {
       const list = await api.tournamentList();
       catalog = list;
+      onachievements?.();
       let existing = await api.tournamentState();
       if (!existing) {
         existing = await tournamentStorage.loadIntoCore().catch(() => null);
@@ -135,6 +138,7 @@
     } catch {
       // Auto-Save im Browser kann z. B. im privaten Modus ohne IndexedDB fehlschlagen
     }
+    onachievements?.();
   }
 
   async function startTournament(id: string) {
@@ -1073,6 +1077,7 @@
       tournamentId={active.id}
       teamCode={squadModalTeam.code}
       teamName={squadModalTeam.name}
+      onloaded={() => onachievements?.()}
       onclose={() => (squadModalTeam = null)} />
   {/if}
 </section>

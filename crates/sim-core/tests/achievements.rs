@@ -4,7 +4,9 @@ use sim_core::achievements::{
     AchievementDefinition, AchievementEvent, AchievementProfile, CardRarity, CollectibleCardMeta,
     ACHIEVEMENT_SCHEMA_VERSION, EXPECTED_CATALOG_SIZE,
 };
-use sim_core::{api, editor::CustomDatabase, tournaments::TournamentState, GameState, Selection};
+use sim_core::editor::CustomDatabase;
+use sim_core::model::{Event, EventKind, Formation, MatchStatus};
+use sim_core::{api, tournaments::TournamentState, GameState, Selection};
 use std::collections::BTreeSet;
 
 fn make_test_def(
@@ -38,7 +40,7 @@ fn make_test_def(
 }
 
 #[test]
-fn catalog_has_exact_39_valid_hidden_unconfigured_slots() {
+fn catalog_has_exact_39_configured_cards_from_sheet() {
     let entries = catalog();
     assert_eq!(entries.len(), EXPECTED_CATALOG_SIZE);
 
@@ -55,59 +57,38 @@ fn catalog_has_exact_39_valid_hidden_unconfigured_slots() {
         assert_eq!(entry.id, expected_id);
         assert_eq!(entry.card.card_id, expected_card_id);
         assert_eq!(entry.card.card_number, expected_card_num);
-        assert!(
-            entry.hidden,
-            "Slot {} muss standardmäßig versteckt sein",
-            entry.id
-        );
-        assert_eq!(
+        assert!(entry.hidden, "Slot {} muss versteckt sein", entry.id);
+        assert_ne!(
             entry.condition,
             AchievementCondition::Unconfigured,
-            "Slot {} muss zunächst Unconfigured sein",
+            "Slot {} darf nicht unconfigured sein",
             entry.id
         );
+        assert!(!entry.title.trim().is_empty());
+        assert_eq!(entry.title, entry.title.trim());
+        assert_eq!(entry.title, entry.card.title);
+        assert!(!entry.description.trim().is_empty());
+        assert_eq!(entry.description, entry.description.trim());
+        assert!(!entry.card.flavor_text.trim().is_empty());
+        assert_eq!(entry.card.flavor_text, entry.card.flavor_text.trim());
         assert!(seen_ids.insert(entry.id.clone()));
         assert!(seen_card_ids.insert(entry.card.card_id.clone()));
     }
 
-    // Im normalen Spielbetrieb darf kein Platzhalter versehentlich freischalten,
-    // aber die kumulativen Stats müssen sauber hochgezählt werden.
-    let mut profile = AchievementProfile::default();
-    let events = vec![
-        AchievementEvent::MatchesSimulated {
-            count: 50,
-            max_goals_in_match: 9,
-            context_note: Some("Spieltag 1".into()),
-        },
-        AchievementEvent::TransferCompleted {
-            fee_eur: 120_000_000,
-            context_note: Some("Rekordtransfer".into()),
-        },
-        AchievementEvent::SeasonCompleted {
-            season_label: Some("2025/26".into()),
-        },
-        AchievementEvent::TournamentMatchPlayed {
-            total_goals: 6,
-            tournament_finished: true,
-            tournament_name: Some("WM 2014".into()),
-        },
-        AchievementEvent::CustomFlag {
-            key: "easter_egg".into(),
-            context_note: None,
-        },
-    ];
-    for ev in events {
-        let unlocked = record_event_and_evaluate(&mut profile, ev, entries, "2026-12-18T12:00:00Z");
-        assert!(unlocked.is_empty());
-    }
-    assert!(profile.unlocked.is_empty());
-    assert_eq!(profile.stats.matches_simulated, 51);
-    assert_eq!(profile.stats.transfers_completed, 1);
-    assert_eq!(profile.stats.seasons_completed, 1);
-    assert_eq!(profile.stats.tournaments_completed, 1);
-    assert_eq!(profile.stats.max_goals_in_match, 9);
-    assert_eq!(profile.stats.max_transfer_fee_eur, 120_000_000);
-    assert!(profile.stats.custom_flags.contains("easter_egg"));
+    // Stichproben auf exakte Diakritika und Korrekturen aus dem Google Sheet
+    assert_eq!(entries[0].title, "Der totale Fußball");
+    assert!(entries[0].card.flavor_text.contains("Ștefan Kovács"));
+    assert_eq!(entries[2].title, "Schande von Gijón");
+    assert_eq!(entries[11].title, "Pelés erster Titel");
+    assert_eq!(entries[19].title, "Das „Mineiraço“ (7:1)");
+    assert!(entries[27].card.flavor_text.starts_with("1989: Am Freitag"));
+    assert_eq!(entries[37].title, "„Agüeroooo!“");
+    assert!(entries[37].card.flavor_text.contains("Džeko"));
+    assert_eq!(entries[38].title, "Das Wunder von Leicester");
+    assert_eq!(
+        entries[38].condition,
+        AchievementCondition::AllOtherUnlocked
+    );
 }
 
 #[test]
@@ -193,12 +174,12 @@ fn evaluation_engine_unlocks_all_condition_types_idempotently() {
 
     let mut profile = AchievementProfile::default();
 
-    // Unter Schwellenwert -> kein Unlock
     let u1 = record_event_and_evaluate(
         &mut profile,
         AchievementEvent::MatchesSimulated {
             count: 9,
             max_goals_in_match: 6,
+            max_goal_diff_in_match: 3,
             context_note: Some("ST 1".into()),
         },
         &test_catalog,
@@ -206,11 +187,11 @@ fn evaluation_engine_unlocks_all_condition_types_idempotently() {
     );
     assert!(u1.is_empty());
 
-    // Schwellenwert erreicht: MatchesSimulated (>= 10) & GoalsInSingleMatch (>= 7)
     let u2 = record_event_and_evaluate(
         &mut profile,
         AchievementEvent::MatchSubmitted {
             total_goals: 7,
+            goal_diff: 1,
             context_note: Some("4:3".into()),
         },
         &test_catalog,
@@ -220,11 +201,11 @@ fn evaluation_engine_unlocks_all_condition_types_idempotently() {
     assert_eq!(u2[0].id, "t_matches");
     assert_eq!(u2[1].id, "t_goals");
 
-    // Idempotenz: erneutes Event darf bereits freigeschaltete Achievements nicht erneut melden
     let u2_repeat = record_event_and_evaluate(
         &mut profile,
         AchievementEvent::MatchSubmitted {
             total_goals: 8,
+            goal_diff: 2,
             context_note: None,
         },
         &test_catalog,
@@ -236,11 +217,11 @@ fn evaluation_engine_unlocks_all_condition_types_idempotently() {
         "2026-12-18T10:05:00Z"
     );
 
-    // Transfers: erst 1 Transfer mit hoher Ablöse -> schaltet nur t_fee frei
     let u3 = record_event_and_evaluate(
         &mut profile,
         AchievementEvent::TransferCompleted {
             fee_eur: 60_000_000,
+            player_overall: 85,
             context_note: Some("Star-Transfer".into()),
         },
         &test_catalog,
@@ -249,11 +230,11 @@ fn evaluation_engine_unlocks_all_condition_types_idempotently() {
     assert_eq!(u3.len(), 1);
     assert_eq!(u3[0].id, "t_fee");
 
-    // Zweiter Transfer -> schaltet t_transfers frei
     let u4 = record_event_and_evaluate(
         &mut profile,
         AchievementEvent::TransferCompleted {
             fee_eur: 5_000_000,
+            player_overall: 74,
             context_note: None,
         },
         &test_catalog,
@@ -262,7 +243,6 @@ fn evaluation_engine_unlocks_all_condition_types_idempotently() {
     assert_eq!(u4.len(), 1);
     assert_eq!(u4[0].id, "t_transfers");
 
-    // Saison beendet -> t_season
     let u5 = record_event_and_evaluate(
         &mut profile,
         AchievementEvent::SeasonCompleted {
@@ -274,12 +254,13 @@ fn evaluation_engine_unlocks_all_condition_types_idempotently() {
     assert_eq!(u5.len(), 1);
     assert_eq!(u5[0].id, "t_season");
 
-    // Turnier beendet -> t_tournament
     let u6 = record_event_and_evaluate(
         &mut profile,
         AchievementEvent::TournamentMatchPlayed {
             total_goals: 3,
             tournament_finished: true,
+            tournament_id: Some("wc_2014".into()),
+            tournament_kind: Some("world_cup".into()),
             tournament_name: Some("WM 2014".into()),
         },
         &test_catalog,
@@ -288,7 +269,6 @@ fn evaluation_engine_unlocks_all_condition_types_idempotently() {
     assert_eq!(u6.len(), 1);
     assert_eq!(u6[0].id, "t_tournament");
 
-    // CustomFlag -> t_flag
     let u7 = record_event_and_evaluate(
         &mut profile,
         AchievementEvent::CustomFlag {
@@ -301,7 +281,6 @@ fn evaluation_engine_unlocks_all_condition_types_idempotently() {
     assert_eq!(u7.len(), 1);
     assert_eq!(u7[0].id, "t_flag");
 
-    // Unconfigured bleibt gesperrt -> genau 7 von 8 freigeschaltet
     assert_eq!(profile.unlocked.len(), 7);
     assert!(!profile.unlocked.contains_key("t_unconf"));
 }
@@ -328,6 +307,7 @@ fn overview_masks_spoilers_before_unlock_and_reveals_after_unlock() {
     assert!(!locked_item.unlocked);
     assert_eq!(locked_item.title, "Verstecktes Achievement");
     assert_eq!(locked_item.description, None);
+    assert_eq!(locked_item.rarity_label, "Legendär");
     assert_eq!(locked_item.hint.as_deref(), Some("Ein kleiner Hinweis."));
     assert_eq!(locked_item.card.title, "???");
     assert_eq!(locked_item.card.artwork_path, None);
@@ -364,23 +344,49 @@ fn overview_masks_spoilers_before_unlock_and_reveals_after_unlock() {
 }
 
 #[test]
-fn profile_json_roundtrip_and_cross_save_independence() {
-    let mut profile = AchievementProfile::default();
-    assert_eq!(profile.schema_version, ACHIEVEMENT_SCHEMA_VERSION);
-    profile.stats.matches_simulated = 42;
-    profile.stats.custom_flags.insert("flag_a".into());
+fn legacy_profile_json_backward_compatibility() {
+    // Altes Profil ohne neue Zähler/Sets muss fehlerfrei geladen werden.
+    let legacy_json = r#"{
+        "schema_version": 1,
+        "unlocked": {
+            "ach_01": {
+                "id": "ach_01",
+                "unlocked_at_iso": "2026-11-01T10:00:00Z"
+            }
+        },
+        "stats": {
+            "matches_simulated": 12,
+            "transfers_completed": 3,
+            "seasons_completed": 1,
+            "tournaments_completed": 0,
+            "max_goals_in_match": 5,
+            "max_transfer_fee_eur": 40000000,
+            "editor_actions": 2,
+            "custom_flags": ["legacy_flag"]
+        }
+    }"#;
 
-    let raw = profile.to_json().unwrap();
-    let restored = AchievementProfile::from_json(&raw).unwrap();
-    assert_eq!(restored, profile);
+    let restored = AchievementProfile::from_json(legacy_json).unwrap();
+    assert_eq!(restored.schema_version, ACHIEVEMENT_SCHEMA_VERSION);
+    assert!(restored.unlocked.contains_key("ach_01"));
+    assert_eq!(restored.stats.matches_simulated, 12);
+    assert_eq!(restored.stats.manual_matches_played, 0);
+    assert_eq!(restored.stats.total_transfer_volume_eur, 0);
+    assert!(restored.stats.historical_tournaments_played.is_empty());
+    assert!(restored.stats.stats_tabs_visited.is_empty());
+    assert!(restored.stats.custom_flags.contains("legacy_flag"));
 
     // Unbekannte künftige Schema-Version wird sauber abgewiesen
     let future_json = r#"{"schema_version": 99, "unlocked": {}, "stats": {}}"#;
     assert!(AchievementProfile::from_json(future_json).is_err());
+}
 
-    // Spielstand-Neustart (`new_game`) verändert das Profil niemals
+#[test]
+fn triggers_season_start_lineup_manual_matches_and_transfers() {
+    let entries = catalog();
+    let mut profile = AchievementProfile::default();
     let mut state = GameState::new_embedded_with(
-        1,
+        7,
         Some(Selection {
             leagues: vec!["bundesliga".into()],
             competitions: vec![],
@@ -388,17 +394,583 @@ fn profile_json_roundtrip_and_cross_save_independence() {
     )
     .unwrap();
     let mut db = CustomDatabase::default();
-    let res = api::dispatch_with_db(&mut state, &mut db, "new_game", json!({"seed": 99})).unwrap();
-    let mutated = api::record_game_command_hook(
+
+    // #01: Saisonstart über new_game (behält bestehende Flags bei!)
+    profile.stats.custom_flags.insert("existing_flag".into());
+    let new_res = api::dispatch_with_db(
+        &mut state,
+        &mut db,
+        "new_game",
+        json!({"seed": 7, "leagues": ["bundesliga"], "competitions": []}),
+    )
+    .unwrap();
+    assert!(api::record_game_command_hook(
         &mut profile,
         &state,
         "new_game",
-        &res,
-        "2026-12-18T12:00:00Z",
+        &new_res,
+        "2026-12-20T10:00:00Z",
+    ));
+    assert!(profile.unlocked.contains_key("ach_01"));
+    assert!(profile.stats.custom_flags.contains("existing_flag"));
+
+    // #02: Aufstellung manuell gespeichert
+    let first_match = state.leagues[0].fixtures[0].clone();
+    let home_club = state.club_any(first_match.home).unwrap().clone();
+    let starters: Vec<u32> = home_club.players.iter().take(11).map(|p| p.id).collect();
+    let lineup_res = api::dispatch_with_db(
+        &mut state,
+        &mut db,
+        "set_match_lineup",
+        json!({
+            "match_id": first_match.id,
+            "side": "home",
+            "formation": "4-3-3",
+            "starter_ids": starters,
+        }),
+    )
+    .unwrap();
+    assert!(api::record_game_command_hook(
+        &mut profile,
+        &state,
+        "set_match_lineup",
+        &lineup_res,
+        "2026-12-20T10:01:00Z",
+    ));
+    assert!(profile.unlocked.contains_key("ach_02"));
+
+    // #07..#12: 1, 5, 10, 25, 50, 100 manuell simulierte Spiele
+    for i in 1..=100u32 {
+        record_event_and_evaluate(
+            &mut profile,
+            AchievementEvent::MatchSubmitted {
+                total_goals: 2,
+                goal_diff: 2,
+                context_note: Some(format!("Match {i}")),
+            },
+            entries,
+            "2026-12-20T10:02:00Z",
+        );
+    }
+    for id in ["ach_07", "ach_08", "ach_09", "ach_10", "ach_11", "ach_12"] {
+        assert!(
+            profile.unlocked.contains_key(id),
+            "{id} muss freigeschaltet sein"
+        );
+    }
+
+    // #13..#17: Transfers
+    record_event_and_evaluate(
+        &mut profile,
+        AchievementEvent::TransferCompleted {
+            fee_eur: 10_000_000,
+            player_overall: 78,
+            context_note: None,
+        },
+        entries,
+        "2026-12-20T10:03:00Z",
     );
-    assert!(!mutated);
-    assert_eq!(profile.stats.matches_simulated, 42);
-    assert!(profile.stats.custom_flags.contains("flag_a"));
+    assert!(profile.unlocked.contains_key("ach_13"));
+    assert!(!profile.unlocked.contains_key("ach_14"));
+    assert!(!profile.unlocked.contains_key("ach_15"));
+
+    // Top-Spieler Stärke >= 88 schaltet #15 frei
+    record_event_and_evaluate(
+        &mut profile,
+        AchievementEvent::TransferCompleted {
+            fee_eur: 45_000_000,
+            player_overall: 89,
+            context_note: None,
+        },
+        entries,
+        "2026-12-20T10:04:00Z",
+    );
+    assert!(profile.unlocked.contains_key("ach_15"));
+
+    // 3 weitere Transfers -> 5 gesamt -> #14; und Volumen >= 500 Mio. € -> #17
+    for _ in 0..3 {
+        record_event_and_evaluate(
+            &mut profile,
+            AchievementEvent::TransferCompleted {
+                fee_eur: 160_000_000,
+                player_overall: 84,
+                context_note: None,
+            },
+            entries,
+            "2026-12-20T10:05:00Z",
+        );
+    }
+    assert!(profile.unlocked.contains_key("ach_14"));
+    assert!(profile.unlocked.contains_key("ach_17"));
+
+    // #16: Direkter Transfer vom Konkurrenten derselben Liga (>= 30 Mio. €)
+    let club_a_id = state.leagues[0].clubs[0].id;
+    let club_b_id = state.leagues[0].clubs[1].id;
+    state.find_club_mut(club_b_id).unwrap().budget = 500_000_000;
+    let exp_player_id = state.leagues[0].clubs[0]
+        .players
+        .iter()
+        .max_by_key(|p| p.market_value)
+        .unwrap()
+        .id;
+    let tr_res = api::dispatch_with_db(
+        &mut state,
+        &mut db,
+        "transfer",
+        json!({
+            "player_id": exp_player_id,
+            "to_club_id": club_b_id,
+        }),
+    )
+    .unwrap();
+    assert!(api::record_game_command_hook(
+        &mut profile,
+        &state,
+        "transfer",
+        &tr_res,
+        "2026-12-20T10:06:00Z",
+    ));
+    assert!(profile.unlocked.contains_key("ach_16"));
+    let _ = club_a_id;
+}
+
+#[test]
+fn triggers_stats_blowout_double_and_historical_tournaments() {
+    let entries = catalog();
+    let mut profile = AchievementProfile::default();
+
+    // #18 & #19: Statistik-Center & Tabs
+    record_event_and_evaluate(
+        &mut profile,
+        AchievementEvent::CustomFlag {
+            key: "stats_center_opened".into(),
+            context_note: None,
+        },
+        entries,
+        "2026-12-20T11:00:00Z",
+    );
+    assert!(profile.unlocked.contains_key("ach_18"));
+    for tab in ["goals", "assists", "cards"] {
+        record_event_and_evaluate(
+            &mut profile,
+            AchievementEvent::StatsTabVisited { tab: tab.into() },
+            entries,
+            "2026-12-20T11:01:00Z",
+        );
+    }
+    assert!(!profile.unlocked.contains_key("ach_19"));
+    record_event_and_evaluate(
+        &mut profile,
+        AchievementEvent::StatsTabVisited {
+            tab: "teams".into(),
+        },
+        entries,
+        "2026-12-20T11:02:00Z",
+    );
+    assert!(profile.unlocked.contains_key("ach_19"));
+
+    // #20: Kantersieg >= 6 Tore Differenz
+    record_event_and_evaluate(
+        &mut profile,
+        AchievementEvent::MatchesSimulated {
+            count: 1,
+            max_goals_in_match: 8,
+            max_goal_diff_in_match: 6,
+            context_note: Some("7:1".into()),
+        },
+        entries,
+        "2026-12-20T11:03:00Z",
+    );
+    assert!(profile.unlocked.contains_key("ach_20"));
+
+    // #23..#28: Historische Turniere
+    assert!(api::record_tournament_command_hook(
+        &mut profile,
+        0,
+        false,
+        None,
+        "tournament_list",
+        "2026-12-20T11:04:00Z",
+    ));
+    assert!(profile.unlocked.contains_key("ach_23"));
+
+    assert!(api::record_tournament_command_hook(
+        &mut profile,
+        0,
+        false,
+        None,
+        "tournament_team_squad",
+        "2026-12-20T11:05:00Z",
+    ));
+    assert!(profile.unlocked.contains_key("ach_24"));
+
+    let all_15 = [
+        ("wc_1998", "world_cup"),
+        ("wc_2002", "world_cup"),
+        ("wc_2006", "world_cup"),
+        ("wc_2010", "world_cup"),
+        ("wc_2014", "world_cup"),
+        ("euro_2000", "euro"),
+        ("euro_2004", "euro"),
+        ("euro_2008", "euro"),
+        ("euro_2012", "euro"),
+        ("euro_2016", "euro"),
+        ("wc_2018", "world_cup"),
+        ("euro_2020", "euro"),
+        ("wc_2022", "world_cup"),
+        ("euro_2024", "euro"),
+        ("wc_2026", "world_cup"),
+    ];
+    for (idx, (tid, kind)) in all_15.iter().enumerate() {
+        record_event_and_evaluate(
+            &mut profile,
+            AchievementEvent::TournamentMatchPlayed {
+                total_goals: 3,
+                tournament_finished: true,
+                tournament_id: Some((*tid).into()),
+                tournament_kind: Some((*kind).into()),
+                tournament_name: Some((*tid).into()),
+            },
+            entries,
+            "2026-12-20T11:06:00Z",
+        );
+        if idx == 0 {
+            assert!(profile.unlocked.contains_key("ach_25"));
+        }
+        if idx == 4 {
+            // 5 WMs, aber noch keine EM -> #26 noch gesperrt!
+            assert!(!profile.unlocked.contains_key("ach_26"));
+        }
+        if idx == 5 {
+            // Jetzt WM + EM und >= 5 gesamt -> #26 frei!
+            assert!(profile.unlocked.contains_key("ach_26"));
+        }
+        if idx == 9 {
+            assert!(profile.unlocked.contains_key("ach_27"));
+        }
+    }
+    assert!(profile.unlocked.contains_key("ach_28"));
+}
+
+#[test]
+fn triggers_editor_and_custom_db_season() {
+    let mut profile = AchievementProfile::default();
+    let mut state = GameState::new_embedded_with(
+        11,
+        Some(Selection {
+            leagues: vec!["bundesliga".into()],
+            competitions: vec![],
+        }),
+    )
+    .unwrap();
+    let mut db = CustomDatabase::default();
+
+    let list_res =
+        api::dispatch_with_db(&mut state, &mut db, "editor_list_clubs", json!({})).unwrap();
+    assert!(api::record_game_command_hook(
+        &mut profile,
+        &state,
+        "editor_list_clubs",
+        &list_res,
+        "2026-12-20T12:00:00Z",
+    ));
+    assert!(profile.unlocked.contains_key("ach_29"));
+
+    let club_name = state.leagues[0].clubs[0].name.clone();
+    let sample_st_attrs = state.leagues[0].clubs[0]
+        .players
+        .iter()
+        .find(|p| p.position == sim_core::Position::ST)
+        .unwrap()
+        .attributes
+        .clone();
+    for i in 1..=10 {
+        let add_res = api::dispatch_with_db(
+            &mut state,
+            &mut db,
+            "editor_add_player",
+            json!({
+                "club_name": club_name,
+                "name": format!("Talent {i}"),
+                "first_name": "Talent",
+                "last_name": format!("Nr{i}"),
+                "position": "ST",
+                "birth_date": "2004-05-12",
+                "strength": 75,
+                "market_value": 5_000_000,
+                "contract_until": 2030,
+                "attributes": sample_st_attrs,
+            }),
+        )
+        .unwrap();
+        assert!(api::record_game_command_hook(
+            &mut profile,
+            &state,
+            "editor_add_player",
+            &add_res,
+            "2026-12-20T12:01:00Z",
+        ));
+    }
+    assert!(profile.unlocked.contains_key("ach_30"));
+    assert!(profile.unlocked.contains_key("ach_31"));
+    assert!(profile.unlocked.contains_key("ach_32"));
+
+    // Neue Saison mit Custom-DB starten & 1 Spieltag spielen -> #33
+    let new_res = api::dispatch_with_db(
+        &mut state,
+        &mut db,
+        "new_game",
+        json!({"seed": 12, "leagues": ["bundesliga"], "competitions": []}),
+    )
+    .unwrap();
+    api::record_game_command_hook(
+        &mut profile,
+        &state,
+        "new_game",
+        &new_res,
+        "2026-12-20T12:02:00Z",
+    );
+    assert!(state.uses_custom_db);
+
+    let fin_res = api::dispatch_with_db(&mut state, &mut db, "finish_matchday", json!({})).unwrap();
+    api::record_game_command_hook(
+        &mut profile,
+        &state,
+        "finish_matchday",
+        &fin_res,
+        "2026-12-20T12:03:00Z",
+    );
+    assert!(profile.unlocked.contains_key("ach_33"));
+}
+
+#[test]
+fn triggers_secret_cards_34_to_38_and_platinum_39() {
+    let entries = catalog();
+    let mut profile = AchievementProfile::default();
+    let mut state = GameState::new_embedded_with(
+        21,
+        Some(Selection {
+            leagues: vec!["bundesliga".into()],
+            competitions: vec!["dfb-pokal".into()],
+        }),
+    )
+    .unwrap();
+    let mut db = CustomDatabase::default();
+
+    // #35: K.-o.-Spiel (DFB-Pokal) bis zum Elfmeterschießen selbst simuliert
+    while !state.competitions[0]
+        .fixtures
+        .iter()
+        .any(|m| m.step == state.current_matchday && m.status == MatchStatus::Scheduled)
+    {
+        state.finish_matchday().unwrap();
+    }
+    let ko_match = state.competitions[0]
+        .fixtures
+        .iter()
+        .find(|m| m.step == state.current_matchday && m.status == MatchStatus::Scheduled)
+        .unwrap()
+        .clone();
+    let ko_res = api::dispatch_with_db(
+        &mut state,
+        &mut db,
+        "submit_match",
+        json!({
+            "match_id": ko_match.id,
+            "events": [],
+            "winner_id": ko_match.home,
+        }),
+    )
+    .unwrap();
+    assert!(api::record_game_command_hook(
+        &mut profile,
+        &state,
+        "submit_match",
+        &ko_res,
+        "2026-12-20T12:55:00Z",
+    ));
+    assert!(
+        profile.unlocked.contains_key("ach_35"),
+        "#35 K.-o.-Elfmeterschießen"
+    );
+
+    // Finde das erste Liga-Spiel für #34, #36, #37, #38
+    while !state.leagues[0]
+        .fixtures
+        .iter()
+        .any(|m| m.step == state.current_matchday && m.status == MatchStatus::Scheduled)
+    {
+        state.finish_matchday().unwrap();
+    }
+    let m1 = state.leagues[0]
+        .fixtures
+        .iter()
+        .find(|m| m.step == state.current_matchday && m.status == MatchStatus::Scheduled)
+        .unwrap()
+        .clone();
+    let h_club = state.club_any(m1.home).unwrap().clone();
+    let a_club = state.club_any(m1.away).unwrap().clone();
+
+    // Aufstellung für Heim speichern -> #34 vorbereiten
+    let h_starters: Vec<u32> = h_club.players.iter().take(11).map(|p| p.id).collect();
+    state
+        .set_match_lineup(m1.id, true, Formation::F433, h_starters)
+        .unwrap();
+
+    let hp1 = h_club.players[0].id;
+    let hp2 = h_club.players[1].id;
+    let ap1 = a_club.players[0].id;
+    let ap2 = a_club.players[1].id;
+
+    // 0:3 Rückstand -> 4:3 gedreht mit Siegtor in Minute 92 + 2 Rote Karten (1 glatt Rot + 1 Gelb-Rot)
+    let events = vec![
+        Event {
+            minute: 10,
+            club_id: m1.away,
+            kind: EventKind::Goal {
+                scorer: ap1,
+                assist: None,
+                penalty: false,
+                own_goal: false,
+            },
+        },
+        Event {
+            minute: 20,
+            club_id: m1.away,
+            kind: EventKind::Goal {
+                scorer: ap1,
+                assist: None,
+                penalty: false,
+                own_goal: false,
+            },
+        },
+        Event {
+            minute: 30,
+            club_id: m1.away,
+            kind: EventKind::Goal {
+                scorer: ap1,
+                assist: None,
+                penalty: false,
+                own_goal: false,
+            },
+        },
+        Event {
+            minute: 40,
+            club_id: m1.away,
+            kind: EventKind::RedCard { player: ap2 },
+        },
+        Event {
+            minute: 45,
+            club_id: m1.home,
+            kind: EventKind::YellowCard { player: hp2 },
+        },
+        Event {
+            minute: 50,
+            club_id: m1.home,
+            kind: EventKind::YellowCard { player: hp2 },
+        },
+        Event {
+            minute: 55,
+            club_id: m1.home,
+            kind: EventKind::Goal {
+                scorer: hp1,
+                assist: None,
+                penalty: false,
+                own_goal: false,
+            },
+        },
+        Event {
+            minute: 65,
+            club_id: m1.home,
+            kind: EventKind::Goal {
+                scorer: hp1,
+                assist: None,
+                penalty: false,
+                own_goal: false,
+            },
+        },
+        Event {
+            minute: 80,
+            club_id: m1.home,
+            kind: EventKind::Goal {
+                scorer: hp1,
+                assist: None,
+                penalty: false,
+                own_goal: false,
+            },
+        },
+        Event {
+            minute: 92,
+            club_id: m1.home,
+            kind: EventKind::Goal {
+                scorer: hp1,
+                assist: None,
+                penalty: false,
+                own_goal: false,
+            },
+        },
+    ];
+    let sub_res = api::dispatch_with_db(
+        &mut state,
+        &mut db,
+        "submit_match",
+        json!({
+            "match_id": m1.id,
+            "events": events,
+        }),
+    )
+    .unwrap();
+    assert!(api::record_game_command_hook(
+        &mut profile,
+        &state,
+        "submit_match",
+        &sub_res,
+        "2026-12-20T13:00:00Z",
+    ));
+    assert!(
+        profile.unlocked.contains_key("ach_34"),
+        "#34 Eigene Aufstellung + Sieg"
+    );
+    assert!(
+        profile.unlocked.contains_key("ach_36"),
+        "#36 2 Rote Karten (inkl. Gelb-Rot)"
+    );
+    assert!(
+        profile.unlocked.contains_key("ach_37"),
+        "#37 0:3 -> 4:3 Comeback"
+    );
+    assert!(profile.unlocked.contains_key("ach_38"), "#38 90.+ Siegtor");
+
+    // #39 (Platin-Karte): Alle anderen 38 Karten freischalten -> #39 schaltet automatisch frei!
+    let mut plat_profile = AchievementProfile::default();
+    for i in 1..=37u16 {
+        let id = format!("ach_{i:02}");
+        plat_profile.unlocked.insert(
+            id.clone(),
+            sim_core::achievements::UnlockedAchievement {
+                id,
+                unlocked_at_iso: "2026-12-20T14:00:00Z".into(),
+                context_note: None,
+            },
+        );
+    }
+    assert_eq!(plat_profile.unlocked.len(), 37);
+    assert!(!plat_profile.unlocked.contains_key("ach_39"));
+
+    // Jetzt 38. Karte (ach_38) auslösen -> ach_38 UND automatisch ach_39 müssen freischalten!
+    let unlocked = record_event_and_evaluate(
+        &mut plat_profile,
+        AchievementEvent::CustomFlag {
+            key: "secret_aguero_moment".into(),
+            context_note: Some("93:20".into()),
+        },
+        entries,
+        "2026-12-20T14:01:00Z",
+    );
+    assert_eq!(unlocked.len(), 2);
+    assert_eq!(unlocked[0].id, "ach_38");
+    assert_eq!(unlocked[1].id, "ach_39");
+    assert_eq!(plat_profile.unlocked.len(), 39);
 }
 
 #[test]
@@ -452,7 +1024,6 @@ fn api_dispatch_and_hooks_track_stats_across_game_and_tournament() {
     )
     .unwrap();
     assert_eq!(ov["total_count"], 39);
-    assert_eq!(ov["unlocked_count"], 0);
 
     let exported = api::dispatch_achievements(
         &mut profile,

@@ -16,7 +16,22 @@
   import { suspensionReasonLabel } from "../lib/availability";
   import { positionBadgeClass, positionLabel } from "../lib/positions";
 
-  let { overview }: { overview: Overview } = $props();
+  let {
+    overview,
+    onachievements,
+    onstatsvisit,
+  }: {
+    overview: Overview;
+    onachievements?: () => void;
+    onstatsvisit?: (tab: string) => void;
+  } = $props();
+
+  const reportedTabs = new Set<string>();
+  function markTabVisited(tabId: string) {
+    if (reportedTabs.has(tabId)) return;
+    reportedTabs.add(tabId);
+    onstatsvisit?.(tabId);
+  }
 
   type ViewMode = "players" | "teams" | "history";
   type PlayerCategory = "scorers" | "goals" | "assists" | "duels" | "cards";
@@ -70,6 +85,7 @@
       .then((res) => {
         if (selectedComp === compId) {
           data = res;
+          onachievements?.();
         }
       })
       .catch((e) => {
@@ -96,6 +112,17 @@
       .catch(() => {
         seasonHistory = [];
       });
+  });
+
+  $effect(() => {
+    if (!data) return;
+    if (viewMode === "players") {
+      markTabVisited(category);
+    } else if (viewMode === "teams") {
+      markTabVisited("teams");
+    } else if (viewMode === "history") {
+      markTabVisited("history");
+    }
   });
 
   const categories: [PlayerCategory, string][] = [

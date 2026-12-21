@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick } from "svelte";
+  import { fade } from "svelte/transition";
   import {
     api,
     backendName,
@@ -44,6 +45,10 @@
   let achievementsInitialId = $state<string | null>(null);
   let achievementsOverview = $state<AchievementsOverview | null>(null);
   let achievementNotices = $state<UnlockedAchievementNotice[]>([]);
+  let activeAchievementNotice = $derived<UnlockedAchievementNotice | null>(
+    achievementNotices[0] ?? null,
+  );
+  let achievementToastTimer: ReturnType<typeof setTimeout> | null = null;
   let rolloverNotice = $state("");
   let autosaveInfo = $state<SaveSlotInfo | null>(null);
   let mainEl = $state<HTMLElement | null>(null);
@@ -68,16 +73,46 @@
     }
   });
 
+  function clearAchievementToastTimer() {
+    if (achievementToastTimer !== null) {
+      clearTimeout(achievementToastTimer);
+      achievementToastTimer = null;
+    }
+  }
+
+  function dismissAchievementNotice(id: string) {
+    achievementNotices = achievementNotices.filter((n) => n.id !== id);
+  }
+
+  $effect(() => {
+    const current = activeAchievementNotice;
+    clearAchievementToastTimer();
+    if (!current) return;
+    const currentId = current.id;
+    achievementToastTimer = setTimeout(() => {
+      achievementToastTimer = null;
+      dismissAchievementNotice(currentId);
+    }, 5500);
+    return () => clearAchievementToastTimer();
+  });
+
   function pushAchievementNotices(items: UnlockedAchievementNotice[]) {
     if (!items.length) return;
     const existingIds = new Set(achievementNotices.map((n) => n.id));
     const fresh = items.filter((n) => !existingIds.has(n.id));
     if (!fresh.length) return;
     achievementNotices = [...achievementNotices, ...fresh];
-    for (const notice of fresh) {
-      setTimeout(() => {
-        achievementNotices = achievementNotices.filter((n) => n.id !== notice.id);
-      }, 6500);
+  }
+
+  async function recordStatsTabVisit(tab: string) {
+    try {
+      const res = await achievementsStorage.recordEvent({ type: "stats_tab_visited", tab });
+      achievementsOverview = res.overview;
+      if (res.newly_unlocked.length > 0) {
+        pushAchievementNotices(res.newly_unlocked);
+      }
+    } catch {
+      // Achievement-Tracking darf den Spielfluss niemals blockieren
     }
   }
 
@@ -238,19 +273,22 @@
 
       {#if !initializing}
         <div class="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            class="nv-btn-neutral px-3 text-sm"
-            data-testid="header-achievements-btn"
-            onclick={() => openAchievementsModal(null)}>
-            <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <rect x="4" y="2.5" width="12" height="15" stroke-linejoin="miter" />
-              <path d="M7.5 8h5M7.5 11.5h5M10 5.5v0" stroke-linecap="square" />
-            </svg>
-            <span class="nv-num">
-              Sammelkarten {achievementsOverview ? `${achievementsOverview.unlocked_count}/${achievementsOverview.total_count}` : "0/39"}
-            </span>
-          </button>
+          {#if (achievementsOverview?.unlocked_count ?? 0) > 0}
+            <button
+              type="button"
+              class="nv-btn-neutral px-3 text-sm"
+              data-testid="header-achievements-btn"
+              transition:fade={{ duration: 180 }}
+              onclick={() => openAchievementsModal(null)}>
+              <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="4" y="2.5" width="12" height="15" stroke-linejoin="miter" />
+                <path d="M7.5 8h5M7.5 11.5h5M10 5.5v0" stroke-linecap="square" />
+              </svg>
+              <span class="nv-num">
+                Sammelkarten {achievementsOverview!.unlocked_count}/{achievementsOverview!.total_count}
+              </span>
+            </button>
+          {/if}
           {#if tournamentsMode}
             <button
               type="button"
@@ -382,6 +420,7 @@
       <p class="text-nv-ash">Lade Spielstand …</p>
     {:else if tournamentsMode}
       <HistoricalTournaments
+        onachievements={syncAchievements}
         onback={() => {
           tournamentsMode = false;
           setup = true;
@@ -401,6 +440,7 @@
           autosaveNotice = "";
           rolloverNotice = "";
           persistAutosave();
+          syncAchievements();
         }}
         oncancel={() => {
           setup = false;
@@ -414,7 +454,10 @@
         <Matchday
           {overview}
           onchange={refreshAndAutosave}
-          onautosave={persistAutosave}
+          onautosave={() => {
+            persistAutosave();
+            syncAchievements();
+          }}
           onopenseasonend={() => (seasonEndModalOpen = true)}
           onfinishcomplete={handleMatchdayFinishComplete}
         />
@@ -425,7 +468,11 @@
           onback={() => (screen = "dashboard")}
         />
       {:else}
-        <Stats {overview} />
+        <Stats
+          {overview}
+          onachievements={syncAchievements}
+          onstatsvisit={recordStatsTabVisit}
+        />
       {/if}
     {:else}
       <p class="text-nv-ash">Lade …</p>
@@ -437,6 +484,7 @@
   <EditorModal
     {hasActiveSeason}
     onclose={() => (editorModalOpen = false)}
+    onachievements={syncAchievements}
     onmutated={() => {
       syncAchievements();
       if (hasActiveSeason) {
@@ -466,13 +514,14 @@
 {/if}
 
 <AchievementToast
-  notices={achievementNotices}
+  notice={activeAchievementNotice}
+  remainingCount={Math.max(0, achievementNotices.length - 1)}
   onopen={(id) => {
-    achievementNotices = achievementNotices.filter((n) => n.id !== id);
+    dismissAchievementNotice(id);
     openAchievementsModal(id);
   }}
   ondismiss={(id) => {
-    achievementNotices = achievementNotices.filter((n) => n.id !== id);
+    dismissAchievementNotice(id);
   }}
 />
 

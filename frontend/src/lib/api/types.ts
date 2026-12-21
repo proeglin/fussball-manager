@@ -770,12 +770,21 @@ export interface AchievementCardView {
 
 export interface AchievementStats {
   matches_simulated: number;
+  manual_matches_played?: number;
   transfers_completed: number;
+  total_transfer_volume_eur?: number;
+  seasons_started?: number;
   seasons_completed: number;
   tournaments_completed: number;
   max_goals_in_match: number;
+  max_goal_diff_in_match?: number;
   max_transfer_fee_eur: number;
+  max_transfer_player_overall?: number;
   editor_actions: number;
+  stats_tabs_visited?: string[];
+  historical_tournaments_played?: string[];
+  historical_wc_completed?: boolean;
+  historical_euro_completed?: boolean;
   custom_flags: string[];
 }
 
@@ -817,16 +826,26 @@ export interface UnlockedAchievementNotice {
 }
 
 export type AchievementEvent =
-  | { type: "matches_simulated"; count: number; max_goals_in_match?: number; context_note?: string | null }
-  | { type: "match_submitted"; total_goals: number; context_note?: string | null }
-  | { type: "transfer_completed"; fee_eur: number; context_note?: string | null }
+  | { type: "season_started"; context_note?: string | null }
+  | {
+      type: "matches_simulated";
+      count: number;
+      max_goals_in_match?: number;
+      max_goal_diff_in_match?: number;
+      context_note?: string | null;
+    }
+  | { type: "match_submitted"; total_goals: number; goal_diff?: number; context_note?: string | null }
+  | { type: "transfer_completed"; fee_eur: number; player_overall?: number; context_note?: string | null }
   | { type: "season_completed"; season_label?: string | null }
   | {
       type: "tournament_match_played";
       total_goals: number;
       tournament_finished?: boolean;
+      tournament_id?: string | null;
+      tournament_kind?: string | null;
       tournament_name?: string | null;
     }
+  | { type: "stats_tab_visited"; tab: string }
   | { type: "editor_action"; action: string }
   | { type: "custom_flag"; key: string; context_note?: string | null };
 

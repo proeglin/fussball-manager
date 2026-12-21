@@ -25,10 +25,12 @@
     hasActiveSeason = false,
     onclose,
     onmutated,
+    onachievements,
   }: {
     hasActiveSeason?: boolean;
     onclose: () => void;
     onmutated?: () => void;
+    onachievements?: () => void;
   } = $props();
 
   let clubs = $state<EditorClubSummary[]>([]);
@@ -105,6 +107,7 @@
     try {
       const list = await api.editorListClubs();
       clubs = list;
+      onachievements?.();
       if (!keepSelection || !selectedClubName || !list.some((c) => c.club_name === selectedClubName)) {
         const first = list[0]?.club_name ?? null;
         if (first) {

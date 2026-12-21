@@ -85,25 +85,24 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   * **Web-Audio-Live-Mixer (`frontend/src/lib/matchAudio.ts`) & PWA-IndexedDB (`dlcStorage.ts`, `dlc.ts`):** 3-Kanal-Web-Audio-Graph (Kanal 1 Stadion-Grundbett mit Crossfade-Loop, Kanal 2 Fangesänge-Scheduler ~75 % Heim / ~25 % Gast, Kanal 3 Effekte & Hymnen mit Auto-Ducking auf Kanal 1 & 2, Überlappungsschutz und Master-`GainNode` persistent in `settings.ts`). `loadDlcAudioBuffer` lädt unter Tauri via `fetch('http://dlc.localhost/...')` und unter Browser/iPad-PWA direkt via `Blob.arrayBuffer()` aus IndexedDB `fussball_saison_dlc` ohne Blob-URL-Leak. Pre-Match-Hymne in `Matchday.svelte`, Live-Audio-Bar in `ManualMatchModal.svelte`, Audio-Einstellungen & Test-Pfiff in `SettingsModal.svelte`.
   * **UI, Einstellungen & Windows Update-Release (`SettingsModal.svelte`, `DlcSection.svelte`, `DlcModal.svelte`, `scripts/build_windows_update_zip.py`):** Header-Button **`Einstellungen`** öffnet das zentrale Update-, Audio- & DLC-Modal für Desktop & iPad/Mobile (zusätzlich bleibt `Grafik-DLC` im Hauptmenü erhalten). `PlayerAvatar.svelte` fällt ohne DLC nahtlos auf Cartoons/Initialen zurück; `ClubKit.svelte` zeigt Heim-/Auswärtstrikots im `SquadModal`-Header sowie im `MatchReportModal`-Scoreboard und blendet ohne installiertes Paket oder fehlendes Trikot rückstandsfrei aus (0 Fehler, 0 404s). `python scripts/build_windows_update_zip.py` baut `dlc-builds/fussball-saison-v<VERSION>-windows-update.zip` (`fussball-saison.exe`, `update-windows.ps1`, `UPDATE-ANLEITUNG.txt`) für schnelle Windows-Updates ohne DLC-Neukopie. Da DLCs getrennt vom Programmordner unter `<app_data_dir>/dlc/` (Tauri) bzw. in der dedizierten IndexedDB `fussball_saison_dlc` (Browser/iPad-PWA) abgelegt werden, bleiben installierte Pakete bei App-Updates erhalten. **Größenbilanz:** Basis-App-Logos im Repo (`clubs` 33,60 MiB + `competitions` 1,80 MiB + `nations` 7,68 MiB + `trophies` 2,42 MiB = **45,49 MiB** / 499 PNGs) vs. 4 optionale DLCs (**1.592,54 MiB** ZIP über 12.423 Dateien: `player-faces` 274,03 MiB, `club-kits` 136,90 MiB, `club-anthems` 467,51 MiB, `club-chants` 714,10 MiB). Ein GitHub-Release umfasst damit **7 Assets** (NSIS-Setup, MSI-Installer, Windows Update-ZIP + 4 DLC-ZIPs).
 * **Startbildschirm** mit Checkboxen für alle 26 Wettbewerbe; nur gewählte werden simuliert.
-* **Achievements & Sammelkarten (39 versteckte Slots, spielstandübergreifend):** Zentrales System in
+* **Achievements & Sammelkarten (39 aktive Karten & Trigger, spielstandübergreifend):** Zentrales System in
   `crates/sim-core/src/achievements.rs` + `crates/sim-core/data/achievements/catalog.json` (exakt 39 nummerierte
-  Slots `ach_01`–`ach_39` mit zugehörigen Sammelkarten `card_01`–`card_39` und Seltenheiten `common`/`rare`/`epic`/`legend`).
-  Alle Slots starten als `hidden: true` und `condition: { "type": "unconfigured" }` (lösen also im normalen Spielbetrieb
-  nicht vorzeitig aus, während Backend-Hooks in `sim-core::api` alle kumulativen Zähler wie `matches_simulated`,
-  `transfers_completed`, `seasons_completed`, `tournaments_completed`, `max_goals_in_match`, `max_transfer_fee_eur`,
-  `editor_actions` und `custom_flags` bereits spielstandübergreifend mitschreiben).
-  Persistenz auf Profil-Ebene (bleibt bei Spielstand-Wechsel/Saison-Neustart erhalten): atomar unter
+  Karten `ach_01`–`ach_39` / `01/39`–`39/39` mit Seltenheiten `common`/`rare`/`epic`/`legend` → `Gewöhnlich`/`Selten`/`Episch`/`Legendär`, `0` `unconfigured`).
+  Alle 39 Freischalt-Trigger sind über Backend-Hooks in `sim-core::api` (`record_game_command_hook`,
+  `record_tournament_command_hook`) sowie gezieltes Frontend-Tracking (`stats_tab_visited` in `Stats.svelte`)
+  spielstandübergreifend verdrahtet (Saison `01–06`, manuelle Spiele `07–12`, Transfers `13–17`, Statistiken `18–22`,
+  Historische Turniere `23–28` über alle 15 WM/EM-Turniere, Editor & Custom-DB-Saison `29–33`, Geheim-Trigger `34–38`
+  inkl. 3-Tore-Comeback & 90.+-Siegtor sowie automatisch freischaltende Platin-Karte `39/39` via `all_other_unlocked`).
+  Persistenz auf Profil-Ebene (abwärtskompatibel über `#[serde(default)]`): atomar unter
   `<app_data_dir>/profile/achievements.json` in Tauri (`FUSSBALL_SAISON_PROFILE_DIR` für Tests) bzw. im eigenen
-  IndexedDB-Store `achievements` (DB-Version 4) im Browser/iPad-PWA. UI: Header-Button `Sammelkarten 0/39`,
-  Sammelalbum + Detail-Inspektor (`AchievementsModal.svelte`) und Unlock-Benachrichtigung (`AchievementToast.svelte`).
-  **Späteres Befüllen (ohne Code-Umbau):**
-  1. In `crates/sim-core/data/achievements/catalog.json` pro Slot `title`, `description`, optional `hint`, `condition`
-     (`matches_simulated`, `goals_in_single_match`, `transfers_completed`, `single_transfer_fee_at_least`,
-     `seasons_completed`, `tournament_completed` oder `custom_flag`) sowie `card.title`, `card.subtitle`, `card.flavor_text` pflegen.
-  2. Fertige Karten-Artworks unter `frontend/public/cards/` (z. B. `frontend/public/cards/card_01.png`) ablegen und
+  IndexedDB-Store `achievements` (DB-Version 4) im Browser/iPad-PWA. UI: Header-Button `Sammelkarten X/39` bleibt bei
+  `unlocked_count === 0` unsichtbar und erscheint ab der 1. Karte, spartanischer Erhalt-Platzhalter mit Queue
+  (`AchievementToast.svelte`) sowie Sammelalbum + Detail-Inspektor (`AchievementsModal.svelte`).
+  **Künftige Artworks/Videos (ohne Code-Umbau):**
+  1. Fertige Karten-Artworks unter `frontend/public/cards/` (z. B. `frontend/public/cards/card_01.png`) ablegen und
      im Katalog `card.artwork_path: "cards/card_01.png"` eintragen (bei `null` rendert das UI automatisch den
-     generierten NVIDIA-Sammelkarten-Platzhalterrahmen).
-  3. Danach `cargo test --workspace` sowie `npm --prefix frontend run wasm` ausführen, damit der aktualisierte
+     schlichten Platzhalter-Rahmen).
+  2. Danach `cargo test --workspace` sowie `npm --prefix frontend run wasm` ausführen, damit der aktualisierte
      eingebettete Katalog auch im WASM-Build enthalten ist.
 
 ### Architektur

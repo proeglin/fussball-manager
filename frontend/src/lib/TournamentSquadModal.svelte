@@ -15,11 +15,13 @@
     tournamentId,
     teamCode,
     teamName = "",
+    onloaded,
     onclose,
   }: {
     tournamentId: string;
     teamCode: string;
     teamName?: string;
+    onloaded?: () => void;
     onclose: () => void;
   } = $props();
 
@@ -39,7 +41,10 @@
     expandedPlayerKey = null;
     api
       .tournamentTeamSquad(tid, code)
-      .then((s) => (squad = s))
+      .then((s) => {
+        squad = s;
+        onloaded?.();
+      })
       .catch((e) => (error = String(e)));
   });
 

@@ -106,10 +106,10 @@
 
   const rarities: { id: "all" | CardRarity; label: string }[] = [
     { id: "all", label: "Alle Seltenheiten" },
-    { id: "common", label: "Standard" },
+    { id: "common", label: "Gewöhnlich" },
     { id: "rare", label: "Selten" },
     { id: "epic", label: "Episch" },
-    { id: "legend", label: "Legende" },
+    { id: "legend", label: "Legendär" },
   ];
 
   const lockedCount = $derived(Math.max(0, overview.total_count - overview.unlocked_count));
@@ -345,9 +345,9 @@
                       </span>
                     </div>
 
-                    <!-- Artwork-Container -->
+                    <!-- Artwork-Container / Platzhalter für künftiges Motiv/Video -->
                     <div
-                      class="relative my-2 flex flex-1 items-center justify-center overflow-hidden rounded-[1px] border border-white/10 bg-[#0a0a0a]">
+                      class="relative my-2 flex flex-1 items-center justify-center overflow-hidden rounded-[1px] border border-dashed border-white/15 bg-[#0a0a0a]">
                       {#if artUrl}
                         <img
                           src={artUrl}
@@ -355,20 +355,12 @@
                           class="h-full w-full object-cover"
                           loading="lazy" />
                       {:else}
-                        <div class="flex flex-col items-center justify-center gap-2 p-2 text-center">
-                          <svg
-                            viewBox="0 0 48 48"
-                            class="size-11 text-nv-primary"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            aria-hidden="true">
-                            <rect x="7" y="5" width="34" height="38" />
-                            <path d="M15 15h18v9a9 9 0 0 1-18 0v-9z" />
-                            <path d="M24 33v5M18 38h12" />
-                          </svg>
-                          <span class="nv-num text-[10px] font-bold tracking-widest uppercase text-nv-ash">
+                        <div class="flex flex-col items-center justify-center gap-1.5 p-2 text-center">
+                          <span class="nv-num text-xs font-bold tracking-widest text-nv-primary">
                             {entry.card.card_number}
+                          </span>
+                          <span class="text-[10px] uppercase tracking-wider text-nv-stone">
+                            Artwork-Platzhalter
                           </span>
                         </div>
                       {/if}
@@ -495,21 +487,18 @@
                       </span>
                     </div>
                     <div
-                      class="my-2 flex flex-1 items-center justify-center overflow-hidden rounded-[1px] border border-white/10 bg-[#141414]">
+                      class="my-2 flex flex-1 items-center justify-center overflow-hidden rounded-[1px] border border-dashed border-white/20 bg-[#141414]">
                       {#if artUrl}
                         <img src={artUrl} alt={selectedEntry.card.title} class="h-full w-full object-cover" />
                       {:else}
-                        <svg
-                          viewBox="0 0 48 48"
-                          class="size-16 text-nv-primary"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                          aria-hidden="true">
-                          <rect x="7" y="5" width="34" height="38" />
-                          <path d="M15 15h18v9a9 9 0 0 1-18 0v-9z" />
-                          <path d="M24 33v5M18 38h12" />
-                        </svg>
+                        <div class="flex flex-col items-center justify-center gap-1.5 px-3 text-center">
+                          <span class="nv-num text-sm font-bold tracking-widest text-nv-primary">
+                            {selectedEntry.card.card_number}
+                          </span>
+                          <span class="text-[10px] uppercase tracking-wider text-nv-stone">
+                            Artwork / Video folgt
+                          </span>
+                        </div>
                       {/if}
                     </div>
                     <div>
@@ -530,16 +519,18 @@
                         </span>
                       </div>
                       <div>
-                        <p class="text-xs font-bold tracking-wider uppercase text-nv-ash">Achievement</p>
-                        <p class="mt-0.5 text-base font-bold text-nv-on-dark">{selectedEntry.title}</p>
+                        <p class="text-xs font-bold tracking-wider uppercase text-nv-ash">Bedingung</p>
                         {#if selectedEntry.description}
-                          <p class="mt-1 text-sm text-nv-on-dark-mute">{selectedEntry.description}</p>
+                          <p class="mt-1 text-sm text-nv-on-dark">{selectedEntry.description}</p>
                         {/if}
                       </div>
                       {#if selectedEntry.card.flavor_text}
-                        <blockquote class="border-l-2 border-nv-primary bg-[#111111] px-3 py-2 text-xs italic text-nv-ash">
-                          {selectedEntry.card.flavor_text}
-                        </blockquote>
+                        <div>
+                          <p class="text-xs font-bold tracking-wider uppercase text-nv-ash">Historischer Hintergrund</p>
+                          <blockquote class="mt-1 border-l-2 border-nv-primary bg-[#111111] px-3 py-2 text-xs leading-relaxed text-nv-on-dark-mute">
+                            {selectedEntry.card.flavor_text}
+                          </blockquote>
+                        </div>
                       {/if}
                     </div>
 

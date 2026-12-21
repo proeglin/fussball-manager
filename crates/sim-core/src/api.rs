@@ -935,7 +935,7 @@ pub fn dispatch_with_db(
                 winner_id,
             } = args(a)?;
             let (h, g) = state.submit_match_ext(match_id, events, winner_id)?;
-            Ok(json!({"home_goals": h, "away_goals": g}))
+            Ok(json!({"match_id": match_id, "home_goals": h, "away_goals": g}))
         }
         "finish_matchday" => to_json(&state.finish_matchday()?),
         "step_results" => {
@@ -1304,6 +1304,283 @@ pub fn dispatch_achievements_json(
     dispatch_achievements(profile, cmd, a, now_iso).map(|v| v.to_string())
 }
 
+fn is_match_knockout(state: &GameState, m: &Match) -> bool {
+    if let Some(round) = state
+        .competition(&m.league_id)
+        .and_then(|c| c.rounds.get(m.matchday.saturating_sub(1) as usize))
+    {
+        return round.phase == RoundPhase::Knockout;
+    }
+    if let Some(tie) = state.postseason_tie(&m.league_id) {
+        return match tie.kind {
+            PostseasonKind::PromotionPlayoffs => true,
+            PostseasonKind::RelegationTwoLegged => m.matchday == 2,
+        };
+    }
+    false
+}
+
+fn evaluate_manual_match_secrets(
+    profile: &mut AchievementProfile,
+    state: &GameState,
+    m: &Match,
+    catalog: &[achievements::AchievementDefinition],
+    now_iso: &str,
+) {
+    let score_note = Some(format!("{}:{}", m.home_goals, m.away_goals));
+
+    // #34: Spiel mit eigener Aufstellung selbst angepfiffen, mind. 1 Tor eingetragen und gewonnen
+    let home_won = m.home_goals > m.away_goals || m.winner == Some(m.home);
+    let away_won = m.away_goals > m.home_goals || m.winner == Some(m.away);
+    let custom_lineup_win = (m.home_lineup.is_some() && home_won && m.home_goals >= 1)
+        || (m.away_lineup.is_some() && away_won && m.away_goals >= 1);
+    if custom_lineup_win {
+        achievements::record_event_and_evaluate(
+            profile,
+            AchievementEvent::CustomFlag {
+                key: "secret_custom_lineup_win".to_string(),
+                context_note: score_note.clone(),
+            },
+            catalog,
+            now_iso,
+        );
+    }
+
+    // #35: K.-o.-Spiel (Pokal/CL/EL/Postseason) selbst simuliert, erst im Elfmeterschießen entschieden
+    if is_match_knockout(state, m) && m.winner.is_some() {
+        let (eff_h, eff_a) = state
+            .postseason_tie(&m.league_id)
+            .and_then(|t| t.prior_leg_goals_for(m))
+            .map_or((m.home_goals as u16, m.away_goals as u16), |(ph, pa)| {
+                (
+                    ph as u16 + m.home_goals as u16,
+                    pa as u16 + m.away_goals as u16,
+                )
+            });
+        if eff_h == eff_a {
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "secret_ko_penalties".to_string(),
+                    context_note: score_note.clone(),
+                },
+                catalog,
+                now_iso,
+            );
+        }
+    }
+
+    // #36: Mindestens 2 Rote Karten (inkl. Gelb-Rot) ODER mindestens 6 Karten gesamt
+    let mut total_cards: u32 = 0;
+    let mut yellows_by_player: BTreeMap<(ClubId, PlayerId), u8> = BTreeMap::new();
+    let mut direct_reds_by_player: BTreeMap<(ClubId, PlayerId), u8> = BTreeMap::new();
+    for e in &m.events {
+        match &e.kind {
+            EventKind::YellowCard { player } => {
+                total_cards += 1;
+                *yellows_by_player.entry((e.club_id, *player)).or_insert(0) += 1;
+            }
+            EventKind::RedCard { player } => {
+                total_cards += 1;
+                *direct_reds_by_player
+                    .entry((e.club_id, *player))
+                    .or_insert(0) += 1;
+            }
+            _ => {}
+        }
+    }
+    let mut red_cards: u32 = 0;
+    let mut carded_players = std::collections::BTreeSet::new();
+    carded_players.extend(yellows_by_player.keys().copied());
+    carded_players.extend(direct_reds_by_player.keys().copied());
+    for key in carded_players {
+        let y = yellows_by_player.get(&key).copied().unwrap_or(0);
+        let r = direct_reds_by_player.get(&key).copied().unwrap_or(0);
+        if r > 0 {
+            red_cards += r as u32;
+        } else if y >= 2 {
+            red_cards += 1;
+        }
+    }
+    if red_cards >= 2 || total_cards >= 6 {
+        achievements::record_event_and_evaluate(
+            profile,
+            AchievementEvent::CustomFlag {
+                key: "secret_card_festival".to_string(),
+                context_note: score_note.clone(),
+            },
+            catalog,
+            now_iso,
+        );
+    }
+
+    // #37 (3-Tore-Rückstand aufgeholt/gedreht) & #38 (entscheidendes Siegtor in 90.+ Minute)
+    let mut sorted_goals: Vec<(u8, bool)> = m
+        .events
+        .iter()
+        .filter_map(|e| match &e.kind {
+            EventKind::Goal { own_goal, .. } => {
+                let for_home = (e.club_id == m.home) != *own_goal;
+                Some((e.minute, for_home))
+            }
+            _ => None,
+        })
+        .collect();
+    sorted_goals.sort_by_key(|(min, _)| *min);
+
+    let mut h: i32 = 0;
+    let mut a: i32 = 0;
+    let mut max_home_deficit: i32 = 0;
+    let mut max_away_deficit: i32 = 0;
+    let final_home_wins = m.home_goals > m.away_goals;
+    let final_away_wins = m.away_goals > m.home_goals;
+    let mut decisive_win_minute: Option<u8> = None;
+
+    for (min, for_home) in sorted_goals {
+        let prev_home_ahead = h > a;
+        let prev_away_ahead = a > h;
+        if for_home {
+            h += 1;
+        } else {
+            a += 1;
+        }
+        max_home_deficit = max_home_deficit.max(a - h);
+        max_away_deficit = max_away_deficit.max(h - a);
+
+        if final_home_wins && !prev_home_ahead && h > a {
+            decisive_win_minute = Some(min);
+        } else if final_away_wins && !prev_away_ahead && a > h {
+            decisive_win_minute = Some(min);
+        }
+    }
+
+    if (max_home_deficit >= 3 && h >= a) || (max_away_deficit >= 3 && a >= h) {
+        achievements::record_event_and_evaluate(
+            profile,
+            AchievementEvent::CustomFlag {
+                key: "secret_three_goal_comeback".to_string(),
+                context_note: score_note.clone(),
+            },
+            catalog,
+            now_iso,
+        );
+    }
+
+    if decisive_win_minute.is_some_and(|min| min >= 90) {
+        achievements::record_event_and_evaluate(
+            profile,
+            AchievementEvent::CustomFlag {
+                key: "secret_aguero_moment".to_string(),
+                context_note: score_note,
+            },
+            catalog,
+            now_iso,
+        );
+    }
+}
+
+fn evaluate_season_end_achievements(
+    profile: &mut AchievementProfile,
+    state: &GameState,
+    catalog: &[achievements::AchievementDefinition],
+    now_iso: &str,
+) {
+    let season_label = state.season_label();
+    achievements::record_event_and_evaluate(
+        profile,
+        AchievementEvent::SeasonCompleted {
+            season_label: Some(season_label.clone()),
+        },
+        catalog,
+        now_iso,
+    );
+
+    // #06: Alle 26 Wettbewerbe (20 Ligen + 6 Pokale/Europapokale) gleichzeitig bis zum Saisonende
+    if state.leagues.len() + state.competitions.len() >= 26 {
+        achievements::record_event_and_evaluate(
+            profile,
+            AchievementEvent::CustomFlag {
+                key: "all_26_competitions_season_completed".to_string(),
+                context_note: Some(season_label.clone()),
+            },
+            catalog,
+            now_iso,
+        );
+    }
+
+    // #38 (Alternative): Liga-Meisterschaft punktgleich über Tordifferenz entschieden
+    let decided_by_gd = state.leagues.iter().any(|l| {
+        let tbl = table::compute_table(l);
+        tbl.len() >= 2 && tbl[0].points == tbl[1].points
+    });
+    if decided_by_gd {
+        achievements::record_event_and_evaluate(
+            profile,
+            AchievementEvent::CustomFlag {
+                key: "secret_aguero_moment".to_string(),
+                context_note: Some(format!("Meisterschaft nach Tordifferenz ({season_label})")),
+            },
+            catalog,
+            now_iso,
+        );
+    }
+
+    if let Ok(summary) = state.season_summary() {
+        // #21: Double oder Triple (Liga + mind. ein Pokal/Europapokal)
+        let league_champions: std::collections::HashSet<ClubId> =
+            summary.leagues.iter().map(|l| l.champion.club_id).collect();
+        let double_winner = summary
+            .cups
+            .iter()
+            .find(|c| league_champions.contains(&c.winner.club_id))
+            .map(|c| c.winner.club_name.clone());
+        if let Some(club_name) = double_winner {
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "double_or_triple_won".to_string(),
+                    context_note: Some(format!("{club_name} ({season_label})")),
+                },
+                catalog,
+                now_iso,
+            );
+        }
+
+        // #22: Spieler erzielt >= 35 Ligatore ODER ein Aufsteiger wird direkt Meister
+        let has_35_goal_scorer = summary
+            .leagues
+            .iter()
+            .any(|l| l.top_scorer.as_ref().is_some_and(|ts| ts.goals >= 35));
+        let promoted_last_season: std::collections::HashSet<(&str, ClubId)> = state
+            .season_history
+            .last()
+            .into_iter()
+            .flat_map(|prev| prev.promotion_relegation.iter())
+            .flat_map(|pr| {
+                pr.promoted
+                    .iter()
+                    .map(move |c| (pr.upper_league_id.as_str(), c.club_id))
+            })
+            .collect();
+        let promoted_became_champion = summary
+            .leagues
+            .iter()
+            .any(|l| promoted_last_season.contains(&(l.league_id.as_str(), l.champion.club_id)));
+
+        if has_35_goal_scorer || promoted_became_champion {
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "scorer_35_or_promoted_champion".to_string(),
+                    context_note: Some(season_label),
+                },
+                catalog,
+                now_iso,
+            );
+        }
+    }
+}
+
 /// Automatischer Backend-Hook für zentrale Liga-, Transfer-, Saison- und Editor-Aktionen.
 /// Gibt `true` zurück, falls `profile` aktualisiert wurde und persistiert werden sollte.
 pub fn record_game_command_hook(
@@ -1314,26 +1591,126 @@ pub fn record_game_command_hook(
     now_iso: &str,
 ) -> bool {
     let catalog = achievements::catalog();
-    let event = match cmd {
+    match cmd {
+        "new_game" => {
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::SeasonStarted {
+                    context_note: Some(state.season_label()),
+                },
+                catalog,
+                now_iso,
+            );
+            true
+        }
+        "set_match_lineup" => {
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "lineup_saved".to_string(),
+                    context_note: None,
+                },
+                catalog,
+                now_iso,
+            );
+            true
+        }
+        "stats_center" => {
+            if profile.stats.custom_flags.contains("stats_center_opened") {
+                return false;
+            }
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "stats_center_opened".to_string(),
+                    context_note: None,
+                },
+                catalog,
+                now_iso,
+            );
+            true
+        }
+        "editor_list_clubs" => {
+            if profile.stats.custom_flags.contains("editor_opened") {
+                return false;
+            }
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "editor_opened".to_string(),
+                    context_note: None,
+                },
+                catalog,
+                now_iso,
+            );
+            true
+        }
         "finish_matchday" => {
             let simulated = result
                 .get("simulated")
                 .and_then(|v| v.as_u64())
                 .unwrap_or(0) as u32;
-            let finished_step = state.current_matchday.saturating_sub(1);
-            let max_goals = all_fixtures(state, None)
+            let finished_step = result
+                .get("finished_matchday")
+                .and_then(|v| v.as_u64())
+                .map(|v| v as u16)
+                .unwrap_or_else(|| state.current_matchday.saturating_sub(1));
+            let mut max_goals: u8 = 0;
+            let mut max_goal_diff: u8 = 0;
+            for m in all_fixtures(state, None)
                 .filter(|m| m.step == finished_step && m.status == MatchStatus::Played)
-                .map(|m| m.home_goals.saturating_add(m.away_goals))
-                .max()
-                .unwrap_or(0);
-            if simulated == 0 && max_goals == 0 {
-                return false;
+            {
+                max_goals = max_goals.max(m.home_goals.saturating_add(m.away_goals));
+                max_goal_diff = max_goal_diff.max(m.home_goals.abs_diff(m.away_goals));
             }
-            AchievementEvent::MatchesSimulated {
-                count: simulated,
-                max_goals_in_match: max_goals,
-                context_note: Some(format!("Spieltag {finished_step}")),
+            let season_over = result
+                .get("season_over")
+                .and_then(|v| v.as_bool())
+                .unwrap_or_else(|| state.season_over());
+
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::MatchesSimulated {
+                    count: simulated,
+                    max_goals_in_match: max_goals,
+                    max_goal_diff_in_match: max_goal_diff,
+                    context_note: Some(format!("Spieltag {finished_step}")),
+                },
+                catalog,
+                now_iso,
+            );
+
+            // #03: Komplette Hinrunde abgeschlossen (Hälfte aller Spieltage)
+            let max_steps = state.max_matchday();
+            if max_steps > 0 && finished_step.saturating_mul(2) >= max_steps {
+                achievements::record_event_and_evaluate(
+                    profile,
+                    AchievementEvent::CustomFlag {
+                        key: "hinrunde_completed".to_string(),
+                        context_note: Some(format!("Spieltag {finished_step}/{max_steps}")),
+                    },
+                    catalog,
+                    now_iso,
+                );
             }
+
+            // #33: Saison mit eigener, im Editor angepasster Datenbank und mind. 1 Spieltag gespielt
+            if state.uses_custom_db && finished_step >= 1 {
+                achievements::record_event_and_evaluate(
+                    profile,
+                    AchievementEvent::CustomFlag {
+                        key: "custom_db_season_matchday_played".to_string(),
+                        context_note: Some(state.season_label()),
+                    },
+                    catalog,
+                    now_iso,
+                );
+            }
+
+            if season_over {
+                evaluate_season_end_achievements(profile, state, catalog, now_iso);
+            }
+            true
         }
         "submit_match" => {
             let h = result
@@ -1344,36 +1721,143 @@ pub fn record_game_command_hook(
                 .get("away_goals")
                 .and_then(|v| v.as_u64())
                 .unwrap_or(0) as u8;
-            AchievementEvent::MatchSubmitted {
-                total_goals: h.saturating_add(g),
-                context_note: Some(format!("{h}:{g}")),
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::MatchSubmitted {
+                    total_goals: h.saturating_add(g),
+                    goal_diff: h.abs_diff(g),
+                    context_note: Some(format!("{h}:{g}")),
+                },
+                catalog,
+                now_iso,
+            );
+            if let Some(match_id) = result.get("match_id").and_then(|v| v.as_u64()) {
+                if let Some(m) = all_fixtures(state, None).find(|m| m.id == match_id as MatchId) {
+                    evaluate_manual_match_secrets(profile, state, m, catalog, now_iso);
+                }
             }
+            true
         }
         "transfer" => {
             let fee = result.get("fee").and_then(|v| v.as_u64()).unwrap_or(0);
-            AchievementEvent::TransferCompleted {
-                fee_eur: fee,
-                context_note: result
-                    .get("player_name")
-                    .and_then(|v| v.as_str())
-                    .map(|s| s.to_string()),
-            }
-        }
-        "advance_season" => AchievementEvent::SeasonCompleted {
-            season_label: result
-                .get("previous_season")
+            let player_id = result
+                .get("player_id")
+                .and_then(|v| v.as_u64())
+                .map(|v| v as PlayerId);
+            let player_overall = player_id
+                .and_then(|pid| state.find_player(pid))
+                .map(|(_, p)| p.overall)
+                .unwrap_or(0);
+            let player_name = result
+                .get("player_name")
                 .and_then(|v| v.as_str())
-                .map(|s| s.to_string()),
-        },
-        "editor_add_player" | "editor_remove_player" | "editor_reset_club" | "editor_reset_all" => {
-            AchievementEvent::EditorAction {
-                action: cmd.to_string(),
+                .map(|s| s.to_string());
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::TransferCompleted {
+                    fee_eur: fee,
+                    player_overall,
+                    context_note: player_name.clone(),
+                },
+                catalog,
+                now_iso,
+            );
+
+            // #16: Direkt von einem Konkurrenten aus derselben Liga (Ablöse >= 30 Mio. €)
+            if fee >= 30_000_000 {
+                let from_id = result
+                    .get("from_club")
+                    .and_then(|v| v.as_u64())
+                    .map(|v| v as ClubId);
+                let to_id = result
+                    .get("to_club")
+                    .and_then(|v| v.as_u64())
+                    .map(|v| v as ClubId);
+                if let (Some(fid), Some(tid)) = (from_id, to_id) {
+                    if let (Some(from_club), Some(to_club)) =
+                        (state.club_any(fid), state.club_any(tid))
+                    {
+                        if !from_club.league_id.is_empty()
+                            && from_club.league_id != "extern"
+                            && from_club.league_id == to_club.league_id
+                        {
+                            achievements::record_event_and_evaluate(
+                                profile,
+                                AchievementEvent::CustomFlag {
+                                    key: "rival_same_league_transfer_30m".to_string(),
+                                    context_note: player_name,
+                                },
+                                catalog,
+                                now_iso,
+                            );
+                        }
+                    }
+                }
             }
+            true
         }
-        _ => return false,
-    };
-    achievements::record_event_and_evaluate(profile, event, catalog, now_iso);
-    true
+        "editor_add_player" => {
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::EditorAction {
+                    action: cmd.to_string(),
+                },
+                catalog,
+                now_iso,
+            );
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "editor_player_saved".to_string(),
+                    context_note: Some("editor_add_player".to_string()),
+                },
+                catalog,
+                now_iso,
+            );
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "editor_player_created".to_string(),
+                    context_note: Some("editor_add_player".to_string()),
+                },
+                catalog,
+                now_iso,
+            );
+            true
+        }
+        "editor_remove_player" => {
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::EditorAction {
+                    action: cmd.to_string(),
+                },
+                catalog,
+                now_iso,
+            );
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "editor_player_saved".to_string(),
+                    context_note: Some("editor_remove_player".to_string()),
+                },
+                catalog,
+                now_iso,
+            );
+            true
+        }
+        "editor_reset_club" | "editor_reset_all" => {
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::EditorAction {
+                    action: cmd.to_string(),
+                },
+                catalog,
+                now_iso,
+            );
+            true
+        }
+        _ => false,
+    }
 }
 
 /// Automatischer Backend-Hook für Historische Turniere.
@@ -1385,11 +1869,44 @@ pub fn record_tournament_command_hook(
     cmd: &str,
     now_iso: &str,
 ) -> bool {
-    if !matches!(
-        cmd,
-        "tournament_set_result" | "tournament_simulate_match" | "tournament_simulate_round"
-    ) {
-        return false;
+    let catalog = achievements::catalog();
+    match cmd {
+        "tournament_list" => {
+            if profile.stats.custom_flags.contains("tournaments_opened") {
+                return false;
+            }
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "tournaments_opened".to_string(),
+                    context_note: None,
+                },
+                catalog,
+                now_iso,
+            );
+            return true;
+        }
+        "tournament_team_squad" => {
+            if profile
+                .stats
+                .custom_flags
+                .contains("tournament_squad_opened")
+            {
+                return false;
+            }
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "tournament_squad_opened".to_string(),
+                    context_note: None,
+                },
+                catalog,
+                now_iso,
+            );
+            return true;
+        }
+        "tournament_set_result" | "tournament_simulate_match" | "tournament_simulate_round" => {}
+        _ => return false,
     }
     let Some(st) = tournament else {
         return false;
@@ -1409,7 +1926,10 @@ pub fn record_tournament_command_hook(
     if newly_played == 0 && !just_finished {
         return false;
     }
-    let catalog = achievements::catalog();
+    let tournament_kind = match st.kind {
+        tournaments::TournamentKind::WorldCup => "world_cup",
+        tournaments::TournamentKind::Euro => "euro",
+    };
     // Bei Runden-Simulation können mehrere Partien gleichzeitig gespielt worden sein:
     if newly_played > 1 {
         achievements::record_event_and_evaluate(
@@ -1417,6 +1937,7 @@ pub fn record_tournament_command_hook(
             AchievementEvent::MatchesSimulated {
                 count: (newly_played - 1) as u32,
                 max_goals_in_match: max_goals,
+                max_goal_diff_in_match: 0,
                 context_note: Some(st.name.clone()),
             },
             catalog,
@@ -1428,6 +1949,8 @@ pub fn record_tournament_command_hook(
         AchievementEvent::TournamentMatchPlayed {
             total_goals: max_goals,
             tournament_finished: just_finished,
+            tournament_id: Some(st.id.clone()),
+            tournament_kind: Some(tournament_kind.to_string()),
             tournament_name: Some(st.name.clone()),
         },
         catalog,

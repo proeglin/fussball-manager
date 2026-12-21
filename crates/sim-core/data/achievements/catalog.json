@@ -5,17 +5,20 @@
     "hidden": true,
     "category": "season",
     "rarity": "common",
-    "title": "Geheimes Achievement #01",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Der totale Fußball",
+    "description": "Deine erste Saison gestartet",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "seasons_started",
+      "min": 1
+    },
     "card": {
       "card_id": "card_01",
       "card_number": "01/39",
-      "title": "Exklusive Sammelkarte #01",
+      "title": "Der totale Fußball",
       "subtitle": "Saison-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #01 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1965‑1974: Von 1965 bis 1974 entwickelt Rinus Michels bei Ajax und danach in der Nationalmannschaft ein Spiel, in dem die Spieler die Positionen tauschen und hoch pressen. Ajax gewinnt den Europapokal der Landesmeister 1971 mit ihm, danach zweimal mit Ștefan Kovács; die Niederlande erreichen das WM‑Finale 1974."
     }
   },
   {
@@ -24,17 +27,20 @@
     "hidden": true,
     "category": "season",
     "rarity": "common",
-    "title": "Geheimes Achievement #02",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Das italienische 3‑5‑2",
+    "description": "Vor einem Spiel die Taktik / Startelf manuell angepasst und gespeichert",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "lineup_saved"
+    },
     "card": {
       "card_id": "card_02",
       "card_number": "02/39",
-      "title": "Exklusive Sammelkarte #02",
+      "title": "Das italienische 3‑5‑2",
       "subtitle": "Saison-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #02 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1989‑1996: Ein Libero, zwei Manndecker, zwei Außenspieler, die die ganze Seitenlinie beackern: Mit diesem System führt Nevio Scala den AC Parma 1990 in die Serie A und danach in vier Spielzeiten zu einem italienischen Pokal und drei Europapokalen."
     }
   },
   {
@@ -43,17 +49,20 @@
     "hidden": true,
     "category": "season",
     "rarity": "common",
-    "title": "Geheimes Achievement #03",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Schande von Gijón",
+    "description": "Eine komplette Hinrunde (Hälfte aller Spieltage einer Saison) abgeschlossen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "hinrunde_completed"
+    },
     "card": {
       "card_id": "card_03",
       "card_number": "03/39",
-      "title": "Exklusive Sammelkarte #03",
+      "title": "Schande von Gijón",
       "subtitle": "Saison-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #03 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1982: Am 25. Juni in Gijón schlägt Deutschland Österreich durch ein Tor von Horst Hrubesch 1‑0, danach stellen beide Mannschaften das Spielen ein: Das Ergebnis bringt beide weiter und wirft Algerien raus, die FIFA ändert daraufhin ihre Regeln."
     }
   },
   {
@@ -62,17 +71,20 @@
     "hidden": true,
     "category": "season",
     "rarity": "rare",
-    "title": "Geheimes Achievement #04",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Die Hand Gottes",
+    "description": "Deine erste komplette Saison bis zum Saisonende durchgespielt",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "seasons_completed",
+      "min": 1
+    },
     "card": {
       "card_id": "card_04",
       "card_number": "04/39",
-      "title": "Exklusive Sammelkarte #04",
+      "title": "Die Hand Gottes",
       "subtitle": "Saison-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #04 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1986: Im Viertelfinale gegen England erzielt Diego Maradona ein irreguläres Tor mit der Hand"
     }
   },
   {
@@ -81,17 +93,20 @@
     "hidden": true,
     "category": "season",
     "rarity": "epic",
-    "title": "Geheimes Achievement #05",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "33 Jahre Warten",
+    "description": "5 komplette Saisons abgeschlossen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "seasons_completed",
+      "min": 5
+    },
     "card": {
       "card_id": "card_05",
       "card_number": "05/39",
-      "title": "Exklusive Sammelkarte #05",
+      "title": "33 Jahre Warten",
       "subtitle": "Saison-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #05 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2022/23: Erst über drei Jahrzehnte nach der Maradona-Ära gewinnt die SSC Neapel (angeführt von Victor Osimhen und Khvicha Kvaratskhelia) unter Luciano Spalletti wieder den Meistertitel und versetzt die Stadt in einen monatelangen Ausnahmezustand."
     }
   },
   {
@@ -100,17 +115,20 @@
     "hidden": true,
     "category": "season",
     "rarity": "legend",
-    "title": "Geheimes Achievement #06",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Korruptionsvorwürfe",
+    "description": "Eine Saison mit allen 26 Wettbewerben gleichzeitig gestartet und komplett bis zum Ende durchgespielt",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "all_26_competitions_season_completed"
+    },
     "card": {
       "card_id": "card_06",
       "card_number": "06/39",
-      "title": "Exklusive Sammelkarte #06",
+      "title": "Korruptionsvorwürfe",
       "subtitle": "Saison-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #06 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2010: Am 2. Dezember 2010 vergibt die FIFA in Zürich die WM 2022 mit 14 zu 8 Stimmen an Katar"
     }
   },
   {
@@ -119,17 +137,20 @@
     "hidden": true,
     "category": "matchday",
     "rarity": "common",
-    "title": "Geheimes Achievement #07",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Das Drama von Pasadena",
+    "description": "Du hast dein erstes Spiel selbst simuliert",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "manual_matches_played",
+      "min": 1
+    },
     "card": {
       "card_id": "card_07",
       "card_number": "07/39",
-      "title": "Exklusive Sammelkarte #07",
+      "title": "Das Drama von Pasadena",
       "subtitle": "Spieltag-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #07 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1994: Erstmals wird ein WM-Finale im Elfmeterschießen entschieden: Brasilien schlägt Italien, nachdem Superstar Roberto Baggio den entscheidenden Strafstoß über das Tor schießt."
     }
   },
   {
@@ -138,17 +159,20 @@
     "hidden": true,
     "category": "matchday",
     "rarity": "common",
-    "title": "Geheimes Achievement #08",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Das Wunder von Bern",
+    "description": "Du hast 5 Spiele selbst simuliert",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "manual_matches_played",
+      "min": 5
+    },
     "card": {
       "card_id": "card_08",
       "card_number": "08/39",
-      "title": "Exklusive Sammelkarte #08",
+      "title": "Das Wunder von Bern",
       "subtitle": "Spieltag-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #08 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1954: Am 4. Juli 1954 im Berner Wankdorfstadion schlägt Deutschland unter Sepp Herberger, nach acht Minuten 0‑2 im Rückstand, das seit vier Jahren ungeschlagene Ungarn von Puskás 3‑2 und gewinnt seine erste Weltmeisterschaft."
     }
   },
   {
@@ -157,17 +181,20 @@
     "hidden": true,
     "category": "matchday",
     "rarity": "common",
-    "title": "Geheimes Achievement #09",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Tiki‑Taka",
+    "description": "Du hast 10 Spiele selbst simuliert",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "manual_matches_played",
+      "min": 10
+    },
     "card": {
       "card_id": "card_09",
       "card_number": "09/39",
-      "title": "Exklusive Sammelkarte #09",
+      "title": "Tiki‑Taka",
       "subtitle": "Spieltag-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #09 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2008‑2012: Kurzpässe, ein oder zwei Kontakte, Geduld bis zur Lücke: Von 2008 bis 2012 gewinnt Guardiolas Barça 14 von 19 Titeln, und Spanien holt mit diesem Spiel nacheinander die EM 2008, die WM 2010 und die EM 2012."
     }
   },
   {
@@ -176,17 +203,20 @@
     "hidden": true,
     "category": "matchday",
     "rarity": "rare",
-    "title": "Geheimes Achievement #10",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Das dänische Sommermärchen",
+    "description": "Du hast 25 Spiele selbst simuliert",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "manual_matches_played",
+      "min": 25
+    },
     "card": {
       "card_id": "card_10",
       "card_number": "10/39",
-      "title": "Exklusive Sammelkarte #10",
+      "title": "Das dänische Sommermärchen",
       "subtitle": "Spieltag-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #10 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1992: Dänemark rückt für das ausgeschlossene Jugoslawien kurzfristig nach, reist ohne lange Vorbereitung an und besiegt im Finale Weltmeister Deutschland sensationell mit 2:0."
     }
   },
   {
@@ -195,17 +225,20 @@
     "hidden": true,
     "category": "matchday",
     "rarity": "rare",
-    "title": "Geheimes Achievement #11",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Griechisches Wunder",
+    "description": "Du hast 50 Spiele selbst simuliert",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "manual_matches_played",
+      "min": 50
+    },
     "card": {
       "card_id": "card_11",
       "card_number": "11/39",
-      "title": "Exklusive Sammelkarte #11",
+      "title": "Griechisches Wunder",
       "subtitle": "Spieltag-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #11 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2004: Außenseiter Griechenland gewinnt unter Trainer Otto Rehhagel mit minimalistischem Defensivfußball das Turnier – inklusive zweier Siege gegen Gastgeber Portugal (Eröffnungsspiel und Finale)."
     }
   },
   {
@@ -214,17 +247,20 @@
     "hidden": true,
     "category": "matchday",
     "rarity": "epic",
-    "title": "Geheimes Achievement #12",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Pelés erster Titel",
+    "description": "Du hast 100 Spiele selbst simuliert",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "manual_matches_played",
+      "min": 100
+    },
     "card": {
       "card_id": "card_12",
       "card_number": "12/39",
-      "title": "Exklusive Sammelkarte #12",
+      "title": "Pelés erster Titel",
       "subtitle": "Spieltag-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #12 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1958: Am 29. Juni im Råsunda‑Stadion von Solna schlägt Brasilien Schweden 5‑2 und gewinnt seine erste Weltmeisterschaft; der 17-jährige Pelé trifft zweimal und wird jüngster Torschütze eines Finales."
     }
   },
   {
@@ -233,17 +269,20 @@
     "hidden": true,
     "category": "transfer_market",
     "rarity": "common",
-    "title": "Geheimes Achievement #13",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Der 4-Minuten-Meister",
+    "description": "Deinen ersten Spielertransfer auf dem Transfermarkt abgeschlossen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "transfers_completed",
+      "min": 1
+    },
     "card": {
       "card_id": "card_13",
       "card_number": "13/39",
-      "title": "Exklusive Sammelkarte #13",
+      "title": "Der 4-Minuten-Meister",
       "subtitle": "Transfermarkt-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #13 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2001: Am letzten Spieltag wähnt sich der FC Schalke 04 nach einem 5:3 gegen Unterhaching bereits als Meister, bis Patrik Andersson in der 94. Minute per indirektem Freistoß den späten Ausgleich für den FC Bayern in Hamburg erzielt und die Schale nach München holt."
     }
   },
   {
@@ -252,17 +291,20 @@
     "hidden": true,
     "category": "transfer_market",
     "rarity": "common",
-    "title": "Geheimes Achievement #14",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Gelbe und Rote Karten",
+    "description": "5 Spielertransfers abgeschlossen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "transfers_completed",
+      "min": 5
+    },
     "card": {
       "card_id": "card_14",
       "card_number": "14/39",
-      "title": "Exklusive Sammelkarte #14",
+      "title": "Gelbe und Rote Karten",
       "subtitle": "Transfermarkt-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #14 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1970: Erdacht vom englischen Schiedsrichter Ken Aston nach dem WM‑Viertelfinale England gegen Argentinien 1966, werden die Gelbe und die Rote Karte bei den Olympischen Spielen 1968 getestet und bei der Weltmeisterschaft 1970 eingesetzt, bei der kein Spieler vom Platz fliegt."
     }
   },
   {
@@ -271,17 +313,21 @@
     "hidden": true,
     "category": "transfer_market",
     "rarity": "rare",
-    "title": "Geheimes Achievement #15",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Leverkusens „Unbesiegbare“",
+    "description": "Einen Top-Spieler (Stärke ≥ 88) oder einen Transfer über mind. 100 Mio. € verpflichtet",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "top_transfer_or_fee",
+      "min_overall": 88,
+      "min_fee_eur": 100000000
+    },
     "card": {
       "card_id": "card_15",
       "card_number": "15/39",
-      "title": "Exklusive Sammelkarte #15",
+      "title": "Leverkusens „Unbesiegbare“",
       "subtitle": "Transfermarkt-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #15 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2023/24: Bayer 04 Leverkusen beendet die elfjährige Meisterserie des FC Bayern und gewinnt unter Xabi Alonso die erste Meisterschaft der Vereinsgeschichte – als erstes Team überhaupt ohne eine einzige Niederlage in einer kompletten Bundesliga-Saison."
     }
   },
   {
@@ -290,17 +336,20 @@
     "hidden": true,
     "category": "transfer_market",
     "rarity": "rare",
-    "title": "Geheimes Achievement #16",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Der Schweinekopf",
+    "description": "Einen Spieler direkt von einem Konkurrenten aus derselben Liga (Ablöse ≥ 30 Mio. €) abgeworben",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "rival_same_league_transfer_30m"
+    },
     "card": {
       "card_id": "card_16",
       "card_number": "16/39",
-      "title": "Exklusive Sammelkarte #16",
+      "title": "Der Schweinekopf",
       "subtitle": "Transfermarkt-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #16 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2000: Luís Figo wechselt als Kapitän des FC Barcelona direkt zum Erzrivalen Real Madrid. Bei seiner Rückkehr ins Camp Nou (2002) eskaliert die Stimmung so sehr, dass ein abgetrennter Schweinekopf auf das Spielfeld fliegt."
     }
   },
   {
@@ -309,17 +358,21 @@
     "hidden": true,
     "category": "transfer_market",
     "rarity": "epic",
-    "title": "Geheimes Achievement #17",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "„Invincibles“",
+    "description": "25 Transfers abgeschlossen oder mind. 500 Mio. € Gesamt-Transfervolumen bewegt",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "transfers_or_volume",
+      "min_transfers": 25,
+      "min_volume_eur": 500000000
+    },
     "card": {
       "card_id": "card_17",
       "card_number": "17/39",
-      "title": "Exklusive Sammelkarte #17",
+      "title": "„Invincibles“",
       "subtitle": "Transfermarkt-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #17 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2003/04: Unter Arsène Wenger bleibt der FC Arsenal eine komplette Saison lang in allen 38 Ligaspielen ungeschlagen (26 Siege, 12 Unentschieden)."
     }
   },
   {
@@ -328,17 +381,20 @@
     "hidden": true,
     "category": "statistics",
     "rarity": "common",
-    "title": "Geheimes Achievement #18",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Das erste Golden Goal",
+    "description": "Das Statistik-Center zum ersten Mal geöffnet",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "stats_center_opened"
+    },
     "card": {
       "card_id": "card_18",
       "card_number": "18/39",
-      "title": "Exklusive Sammelkarte #18",
+      "title": "Das erste Golden Goal",
       "subtitle": "Statistik-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #18 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1996: Oliver Bierhoff erzielt im Finale gegen Tschechien in der Verlängerung das erste „Golden Goal“ der Fußballgeschichte und beendet das Spiel sofort zum 2:1-Titelgewinn für Deutschland."
     }
   },
   {
@@ -347,17 +403,25 @@
     "hidden": true,
     "category": "statistics",
     "rarity": "common",
-    "title": "Geheimes Achievement #19",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Hillsborough‑Katastrophe",
+    "description": "Alle Bereiche im Statistik-Center (Torschützen, Vorlagen, Fairplay, Teams & Chronik) angesehen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "stats_tabs_visited",
+      "required": [
+        "goals",
+        "assists",
+        "cards",
+        "teams"
+      ]
+    },
     "card": {
       "card_id": "card_19",
       "card_number": "19/39",
-      "title": "Exklusive Sammelkarte #19",
+      "title": "Hillsborough‑Katastrophe",
       "subtitle": "Statistik-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #19 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1989: Am 15. April, im FA‑Cup‑Halbfinale zwischen Liverpool und Nottingham Forest in Sheffield, strömen nach der Öffnung von Tor C Fans in die bereits vollen mittleren Pferche der Leppings‑Lane‑Tribüne: 97 Tote, 766 Verletzte."
     }
   },
   {
@@ -366,17 +430,20 @@
     "hidden": true,
     "category": "statistics",
     "rarity": "rare",
-    "title": "Geheimes Achievement #20",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Das „Mineiraço“ (7:1)",
+    "description": "In einer laufenden Saison fällt ein Kantersieg mit mindestens 6 Toren Differenz",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "goal_diff_in_single_match",
+      "min_diff": 6
+    },
     "card": {
       "card_id": "card_20",
       "card_number": "20/39",
-      "title": "Exklusive Sammelkarte #20",
+      "title": "Das „Mineiraço“ (7:1)",
       "subtitle": "Statistik-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #20 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2014: Deutschland demütigt Gastgeber Brasilien im Halbfinale in Belo Horizonte historisch mit 7:1 und krönt sich anschließend im Maracanã gegen Argentinien zum Weltmeister."
     }
   },
   {
@@ -385,17 +452,20 @@
     "hidden": true,
     "category": "statistics",
     "rarity": "rare",
-    "title": "Geheimes Achievement #21",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Das „Wunder von Camp Nou“",
+    "description": "Ein Verein gewinnt in einer Saison das Double oder Triple (in der Chronik verewigt)",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "double_or_triple_won"
+    },
     "card": {
       "card_id": "card_21",
       "card_number": "21/39",
-      "title": "Exklusive Sammelkarte #21",
+      "title": "Das „Wunder von Camp Nou“",
       "subtitle": "Statistik-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #21 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1999: Im Finale gegen den FC Bayern München liegt Manchester United bis in die Nachspielzeit mit 0:1 zurück, dreht das Spiel jedoch durch zwei Eckball-Tore von Teddy Sheringham (91.) und Ole Gunnar Solskjær (93.) binnen zwei Minuten."
     }
   },
   {
@@ -404,17 +474,20 @@
     "hidden": true,
     "category": "statistics",
     "rarity": "epic",
-    "title": "Geheimes Achievement #22",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Aufsteiger-Meister (Bundesliga)",
+    "description": "Ein Spieler erzielt in einer Saison mind. 35 Ligatore (oder ein Aufsteiger wird direkt Meister)",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "scorer_35_or_promoted_champion"
+    },
     "card": {
       "card_id": "card_22",
       "card_number": "22/39",
-      "title": "Exklusive Sammelkarte #22",
+      "title": "Aufsteiger-Meister (Bundesliga)",
       "subtitle": "Statistik-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #22 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1997/98: Unter Otto Rehhagel gelingt dem 1. FC Kaiserslautern das bis heute einmalige Kunststück in Deutschland, direkt nach dem Aufstieg aus der 2. Liga Deutscher Meister zu werden."
     }
   },
   {
@@ -423,17 +496,20 @@
     "hidden": true,
     "category": "tournaments",
     "rarity": "common",
-    "title": "Geheimes Achievement #23",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Panenkas Lupfer",
+    "description": "Den Bereich „Historische Turniere“ zum ersten Mal geöffnet",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "tournaments_opened"
+    },
     "card": {
       "card_id": "card_23",
       "card_number": "23/39",
-      "title": "Exklusive Sammelkarte #23",
+      "title": "Panenkas Lupfer",
       "subtitle": "Turnier-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #23 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1976: Im Finale gegen Deutschland entscheidet Antonín Panenka das erste Elfmeterschießen eines großen Turniers mit einem frechen Lupfer in die Tormitte für die Tschechoslowakei."
     }
   },
   {
@@ -442,17 +518,20 @@
     "hidden": true,
     "category": "tournaments",
     "rarity": "common",
-    "title": "Geheimes Achievement #24",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Eine Million Pfund",
+    "description": "Einen historischen Nationalteam-Kader im Turnier-Archiv geöffnet",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "tournament_squad_opened"
+    },
     "card": {
       "card_id": "card_24",
       "card_number": "24/39",
-      "title": "Exklusive Sammelkarte #24",
+      "title": "Eine Million Pfund",
       "subtitle": "Turnier-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #24 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1979: Am 9. Februar kauft Nottingham Forest Trevor Francis für rund 1,15 Millionen Pfund von Birmingham City, der erste Millionentransfer im britischen Fußball; am 30. Mai bringt sein Kopfballtor Forest den Europapokal der Landesmeister."
     }
   },
   {
@@ -461,17 +540,21 @@
     "hidden": true,
     "category": "tournaments",
     "rarity": "common",
-    "title": "Geheimes Achievement #25",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Wembley-Tor",
+    "description": "Dein erstes historisches Turnier (WM oder EM) komplett gespielt und abgeschlossen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "historical_tournaments_completed",
+      "min": 1,
+      "require_both_kinds": false
+    },
     "card": {
       "card_id": "card_25",
       "card_number": "25/39",
-      "title": "Exklusive Sammelkarte #25",
+      "title": "Wembley-Tor",
       "subtitle": "Turnier-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #25 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1966: Am 30. Juli in Wembley schlägt England Deutschland nach Verlängerung 4‑2 und gewinnt seine einzige Weltmeisterschaft, dank eines Dreierpacks von Geoff Hurst, dessen zweites Tor, vom Linienrichter Tofiq Bahramov gegeben, bis heute umstritten ist."
     }
   },
   {
@@ -480,17 +563,21 @@
     "hidden": true,
     "category": "tournaments",
     "rarity": "rare",
-    "title": "Geheimes Achievement #26",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Das Jahrhundertfinale von Lusail",
+    "description": "Sowohl eine WM als auch eine EM (mind. 5 historische Turniere gesamt) komplett gespielt und abgeschlossen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "historical_tournaments_completed",
+      "min": 5,
+      "require_both_kinds": true
+    },
     "card": {
       "card_id": "card_26",
       "card_number": "26/39",
-      "title": "Exklusive Sammelkarte #26",
+      "title": "Das Jahrhundertfinale von Lusail",
       "subtitle": "Turnier-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #26 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2022: Argentinien und Frankreich liefern sich ein dramatisches 3:3 nach Verlängerung (inklusive Kylian Mbappés Dreierpack), ehe Lionel Messi im Elfmeterschießen seinen ersten WM-Titel gewinnt."
     }
   },
   {
@@ -499,17 +586,21 @@
     "hidden": true,
     "category": "tournaments",
     "rarity": "epic",
-    "title": "Geheimes Achievement #27",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Kopfstoß im Finale",
+    "description": "Mindestens 10 historische Turniere komplett gespielt und abgeschlossen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "historical_tournaments_completed",
+      "min": 10,
+      "require_both_kinds": false
+    },
     "card": {
       "card_id": "card_27",
       "card_number": "27/39",
-      "title": "Exklusive Sammelkarte #27",
+      "title": "Kopfstoß im Finale",
       "subtitle": "Turnier-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #27 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2006: Im Endspiel zwischen Italien und Frankreich beendet Zinédine Zidane seine Weltkarriere mit einer Roten Karte nach einem Kopfstoß gegen Marco Materazzi. Italien wird Weltmeister."
     }
   },
   {
@@ -518,17 +609,21 @@
     "hidden": true,
     "category": "tournaments",
     "rarity": "legend",
-    "title": "Geheimes Achievement #28",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Anfield 89",
+    "description": "Alle 15 historischen Turniere (WM 1998–2026 & EM 2000–2024) komplett gespielt und abgeschlossen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "historical_tournaments_completed",
+      "min": 15,
+      "require_both_kinds": true
+    },
     "card": {
       "card_id": "card_28",
       "card_number": "28/39",
-      "title": "Exklusive Sammelkarte #28",
+      "title": "Anfield 89",
       "subtitle": "Turnier-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #28 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1989: Am Freitag, dem 26. Mai, um 20.05 Uhr bestreitet Arsenal in Anfield das letzte Spiel der Meisterschaft. Um Meister zu werden, muss es mit zwei Toren Unterschied gewinnen. Liverpool hat seit drei Jahren zu Hause nicht mehr mit zwei Toren verloren, Arsenal seit 15 Jahren nicht mehr in Anfield gewonnen. Michael Thomas trifft in den letzten Sekunden der Nachspielzeit für Arsenal und schenkt seiner Mannschaft den Titel."
     }
   },
   {
@@ -537,17 +632,20 @@
     "hidden": true,
     "category": "editor",
     "rarity": "common",
-    "title": "Geheimes Achievement #29",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Islands „Huh“-Sensation",
+    "description": "Den Datenbank-Editor zum ersten Mal geöffnet",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "editor_opened"
+    },
     "card": {
       "card_id": "card_29",
       "card_number": "29/39",
-      "title": "Exklusive Sammelkarte #29",
+      "title": "Islands „Huh“-Sensation",
       "subtitle": "Editor-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #29 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2016: EM-Debütant Island (rund 330.000 Einwohner) wirft England im Achtelfinale aus dem Turnier und begeistert mit dem Fangesang der Fans weltweit."
     }
   },
   {
@@ -556,17 +654,20 @@
     "hidden": true,
     "category": "editor",
     "rarity": "common",
-    "title": "Geheimes Achievement #30",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "91 Tore in einem Kalenderjahr",
+    "description": "Einen Spieler im Editor bearbeitet und gespeichert",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "editor_player_saved"
+    },
     "card": {
       "card_id": "card_30",
       "card_number": "30/39",
-      "title": "Exklusive Sammelkarte #30",
+      "title": "91 Tore in einem Kalenderjahr",
       "subtitle": "Editor-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #30 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2012: Am 22. Dezember in Valladolid erzielt Lionel Messi sein 91. Tor des Kalenderjahres, 79 für den FC Barcelona und 12 für Argentinien."
     }
   },
   {
@@ -575,17 +676,20 @@
     "hidden": true,
     "category": "editor",
     "rarity": "rare",
-    "title": "Geheimes Achievement #31",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "13 Tore bei einer WM",
+    "description": "Einen neuen Spieler im Editor angelegt und einem Verein zugewiesen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "editor_player_created"
+    },
     "card": {
       "card_id": "card_31",
       "card_number": "31/39",
-      "title": "Exklusive Sammelkarte #31",
+      "title": "13 Tore bei einer WM",
       "subtitle": "Editor-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #31 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1958: Bei der WM in Schweden erzielt Just Fontaine in geliehenen Schuhen 13 Tore in sechs Spielen, davon vier gegen Westdeutschland im Spiel um Platz drei: Niemand hat bei einem einzigen Turnier mehr geschafft."
     }
   },
   {
@@ -594,17 +698,20 @@
     "hidden": true,
     "category": "editor",
     "rarity": "rare",
-    "title": "Geheimes Achievement #32",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Schlacht von Montevideo",
+    "description": "Mindestens 10 Änderungen im Editor vorgenommen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "editor_actions",
+      "min": 10
+    },
     "card": {
       "card_id": "card_32",
       "card_number": "32/39",
-      "title": "Exklusive Sammelkarte #32",
+      "title": "Schlacht von Montevideo",
       "subtitle": "Editor-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #32 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1967: Am 4. November 1967 im Estadio Centenario in Montevideo schlägt Racing Club Celtic im Entscheidungsspiel des Weltpokals 1‑0, nach einer Partie mit sechs Platzverweisen und mehreren Polizeieinsätzen."
     }
   },
   {
@@ -613,17 +720,20 @@
     "hidden": true,
     "category": "editor",
     "rarity": "epic",
-    "title": "Geheimes Achievement #33",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Corner taken quickly",
+    "description": "Eine neue Saison mit eigener, im Editor angepasster Datenbank gestartet und mind. 1 Spieltag gespielt",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "custom_db_season_matchday_played"
+    },
     "card": {
       "card_id": "card_33",
       "card_number": "33/39",
-      "title": "Exklusive Sammelkarte #33",
+      "title": "Corner taken quickly",
       "subtitle": "Editor-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #33 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2019: In Anfield fegt Liverpool nach einem 0‑3 im Hinspiel den FC Barcelona im Halbfinal‑Rückspiel der Champions League mit 4‑0 vom Platz; das letzte Tor entsteht aus einer blitzschnell ausgeführten Ecke von Trent Alexander‑Arnold."
     }
   },
   {
@@ -632,17 +742,20 @@
     "hidden": true,
     "category": "secret",
     "rarity": "common",
-    "title": "Geheimes Achievement #34",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Cruyffs Dream Team",
+    "description": "Ein Spiel mit eigener Aufstellung selbst angepfiffen, mind. 1 Tor eingetragen und gewonnen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "secret_custom_lineup_win"
+    },
     "card": {
       "card_id": "card_34",
       "card_number": "34/39",
-      "title": "Exklusive Sammelkarte #34",
+      "title": "Cruyffs Dream Team",
       "subtitle": "Geheimnis-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #34 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1988‑1996: Ein aufbauender Libero, eine Raute im Mittelfeld, Flügelspieler an der Seitenlinie: Mit diesem 3‑4‑3 holt Johan Cruyff 1992 in Wembley den ersten Europapokal der Landesmeister für den FC Barcelona und gewinnt von 1991 bis 1994 viermal in Folge La Liga."
     }
   },
   {
@@ -651,17 +764,20 @@
     "hidden": true,
     "category": "secret",
     "rarity": "rare",
-    "title": "Geheimes Achievement #35",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Jahrhundertspiel",
+    "description": "Ein K.-o.-Spiel (Pokal/CL/EL) selbst simuliert, das erst im Elfmeterschießen entschieden wird",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "secret_ko_penalties"
+    },
     "card": {
       "card_id": "card_35",
       "card_number": "35/39",
-      "title": "Exklusive Sammelkarte #35",
+      "title": "Jahrhundertspiel",
       "subtitle": "Geheimnis-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #35 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1970: Am 17. Juni im Aztekenstadion von Mexiko‑Stadt schlägt Italien Deutschland im WM‑Halbfinale 4‑3, nach einer Verlängerung mit fünf Toren, die Gianni Rivera in der 111. Minute entscheidet."
     }
   },
   {
@@ -670,17 +786,20 @@
     "hidden": true,
     "category": "secret",
     "rarity": "epic",
-    "title": "Geheimes Achievement #36",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Schlacht von Santiago",
+    "description": "In einem selbst simulierten Spiel mindestens 2 Rote Karten (oder ≥ 6 Karten gesamt) eingetragen",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "secret_card_festival"
+    },
     "card": {
       "card_id": "card_36",
       "card_number": "36/39",
-      "title": "Exklusive Sammelkarte #36",
+      "title": "Schlacht von Santiago",
       "subtitle": "Geheimnis-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #36 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "1962: Am 2. Juni in Santiago schlägt Chile Italien bei der Weltmeisterschaft 2‑0 in einem Spiel mit zwei italienischen Platzverweisen, einer gebrochenen Nase und vier Polizeieinsätzen."
     }
   },
   {
@@ -689,17 +808,20 @@
     "hidden": true,
     "category": "secret",
     "rarity": "epic",
-    "title": "Geheimes Achievement #37",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Das „Wunder von Istanbul“",
+    "description": "In einem selbst simulierten Spiel einen 3-Tore-Rückstand (z. B. 0:3) noch aufgeholt oder gedreht",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "secret_three_goal_comeback"
+    },
     "card": {
       "card_id": "card_37",
       "card_number": "37/39",
-      "title": "Exklusive Sammelkarte #37",
+      "title": "Das „Wunder von Istanbul“",
       "subtitle": "Geheimnis-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #37 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2005: Der FC Liverpool liegt zur Halbzeit gegen die AC Mailand scheinbar aussichtslos mit 0:3 hinten, gleicht binnen sechs Minuten (54.–60. Minute) zum 3:3 aus und gewinnt das Finale im Elfmeterschießen."
     }
   },
   {
@@ -708,17 +830,20 @@
     "hidden": true,
     "category": "secret",
     "rarity": "legend",
-    "title": "Geheimes Achievement #38",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "„Agüeroooo!“",
+    "description": "In einem selbst simulierten Spiel das entscheidende Siegtor in der 90.+ Minute eingetragen (oder Meisterschaft am letzten Spieltag per Tordifferenz)",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "custom_flag",
+      "key": "secret_aguero_moment"
+    },
     "card": {
       "card_id": "card_38",
       "card_number": "38/39",
-      "title": "Exklusive Sammelkarte #38",
+      "title": "„Agüeroooo!“",
       "subtitle": "Geheimnis-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #38 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2011/12: Manchester City liegt am letzten Spieltag bis in die Nachspielzeit gegen die Queens Park Rangers zurück, dreht das Spiel durch zwei späte Tore (Džeko und Sergio Agüero in Minute 93:20) zum 3:2 und schnappt Lokalrivale Manchester United den Titel weg."
     }
   },
   {
@@ -727,17 +852,19 @@
     "hidden": true,
     "category": "secret",
     "rarity": "legend",
-    "title": "Geheimes Achievement #39",
-    "description": "Die genaue Bedingung für dieses versteckte Achievement wird später ergänzt.",
+    "title": "Das Wunder von Leicester",
+    "description": "Platin-Karte: Alle anderen 38 Sammelkarten freigeschaltet",
     "hint": null,
-    "condition": { "type": "unconfigured" },
+    "condition": {
+      "type": "all_other_unlocked"
+    },
     "card": {
       "card_id": "card_39",
       "card_number": "39/39",
-      "title": "Exklusive Sammelkarte #39",
+      "title": "Das Wunder von Leicester",
       "subtitle": "Geheimnis-Edition",
       "artwork_path": null,
-      "flavor_text": "Exklusive digitale Sammelkarte #39 – Motiv und Sammlertext werden später ergänzt."
+      "flavor_text": "2015/16: Mit einer Meisterquote von 5000:1 zu Saisonbeginn gewinnt der Abstiegskandidat der Vorsaison um Jamie Vardy und N'Golo Kanté sensationell die englische Meisterschaft."
     }
   }
 ]

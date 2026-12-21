@@ -37,6 +37,9 @@ pub struct GameState {
     /// Automatisch erzeugte Postseason-Serien (Relegation & Aufstiegs-Playoffs) nach den regulären Spieltagen.
     #[serde(default)]
     pub postseason: Vec<PostseasonTie>,
+    /// Markiert, ob dieser Spielstand mit einer im Editor angepassten Custom-Datenbank gestartet wurde.
+    #[serde(default)]
+    pub uses_custom_db: bool,
     pub transfers: Vec<TransferRecord>,
     rng: Rng,
 }
@@ -170,6 +173,7 @@ impl GameState {
                     .and_then(|c| season::parse_season_year(&c.season))
             })
             .unwrap_or(season::DEFAULT_SEASON_YEAR);
+        let uses_custom_db = overrides.is_some_and(|db| !db.is_empty());
         let mut s = Self {
             seed,
             leagues,
@@ -181,6 +185,7 @@ impl GameState {
             season_year,
             season_history: Vec::new(),
             postseason: Vec::new(),
+            uses_custom_db,
             transfers: Vec::new(),
             rng,
         };

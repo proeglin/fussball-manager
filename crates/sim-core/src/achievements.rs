@@ -50,10 +50,10 @@ pub enum CardRarity {
 impl CardRarity {
     pub fn label(self) -> &'static str {
         match self {
-            Self::Common => "Standard",
+            Self::Common => "Gewöhnlich",
             Self::Rare => "Selten",
             Self::Epic => "Episch",
-            Self::Legend => "Legende",
+            Self::Legend => "Legendär",
         }
     }
 }
@@ -64,11 +64,20 @@ impl CardRarity {
 pub enum AchievementCondition {
     /// Platzhalter-Slot: löst im normalen Spielbetrieb niemals unbeabsichtigt aus.
     Unconfigured,
+    SeasonsStarted {
+        min: u32,
+    },
     MatchesSimulated {
+        min: u32,
+    },
+    ManualMatchesPlayed {
         min: u32,
     },
     GoalsInSingleMatch {
         min: u8,
+    },
+    GoalDiffInSingleMatch {
+        min_diff: u8,
     },
     TransfersCompleted {
         min: u32,
@@ -76,15 +85,36 @@ pub enum AchievementCondition {
     SingleTransferFeeAtLeast {
         min_eur: u64,
     },
+    TopTransferOrFee {
+        min_overall: u8,
+        min_fee_eur: u64,
+    },
+    TransfersOrVolume {
+        min_transfers: u32,
+        min_volume_eur: u64,
+    },
     SeasonsCompleted {
         min: u32,
     },
     TournamentCompleted {
         min: u32,
     },
+    HistoricalTournamentsCompleted {
+        min: u32,
+        #[serde(default)]
+        require_both_kinds: bool,
+    },
+    StatsTabsVisited {
+        required: Vec<String>,
+    },
+    EditorActions {
+        min: u32,
+    },
     CustomFlag {
         key: String,
     },
+    /// Platin-Karte: schaltet automatisch frei, sobald alle anderen Katalog-Karten freigeschaltet sind.
+    AllOtherUnlocked,
 }
 
 /// Metadaten der zugehörigen exklusiven digitalen Sammelkarte.
@@ -138,12 +168,21 @@ pub struct UnlockedAchievement {
 #[serde(default)]
 pub struct AchievementStats {
     pub matches_simulated: u32,
+    pub manual_matches_played: u32,
     pub transfers_completed: u32,
+    pub total_transfer_volume_eur: u64,
+    pub seasons_started: u32,
     pub seasons_completed: u32,
     pub tournaments_completed: u32,
     pub max_goals_in_match: u8,
+    pub max_goal_diff_in_match: u8,
     pub max_transfer_fee_eur: u64,
+    pub max_transfer_player_overall: u8,
     pub editor_actions: u32,
+    pub stats_tabs_visited: BTreeSet<String>,
+    pub historical_tournaments_played: BTreeSet<String>,
+    pub historical_wc_completed: bool,
+    pub historical_euro_completed: bool,
     pub custom_flags: BTreeSet<String>,
 }
 
@@ -208,20 +247,30 @@ impl AchievementProfile {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum AchievementEvent {
+    SeasonStarted {
+        #[serde(default)]
+        context_note: Option<String>,
+    },
     MatchesSimulated {
         count: u32,
         #[serde(default)]
         max_goals_in_match: u8,
+        #[serde(default)]
+        max_goal_diff_in_match: u8,
         #[serde(default)]
         context_note: Option<String>,
     },
     MatchSubmitted {
         total_goals: u8,
         #[serde(default)]
+        goal_diff: u8,
+        #[serde(default)]
         context_note: Option<String>,
     },
     TransferCompleted {
         fee_eur: u64,
+        #[serde(default)]
+        player_overall: u8,
         #[serde(default)]
         context_note: Option<String>,
     },
@@ -234,7 +283,14 @@ pub enum AchievementEvent {
         #[serde(default)]
         tournament_finished: bool,
         #[serde(default)]
+        tournament_id: Option<String>,
+        #[serde(default)]
+        tournament_kind: Option<String>,
+        #[serde(default)]
         tournament_name: Option<String>,
+    },
+    StatsTabVisited {
+        tab: String,
     },
     EditorAction {
         action: String,
@@ -313,7 +369,8 @@ pub fn catalog() -> &'static [AchievementDefinition] {
 
 fn event_context_note(event: &AchievementEvent) -> Option<String> {
     match event {
-        AchievementEvent::MatchesSimulated { context_note, .. }
+        AchievementEvent::SeasonStarted { context_note }
+        | AchievementEvent::MatchesSimulated { context_note, .. }
         | AchievementEvent::MatchSubmitted { context_note, .. }
         | AchievementEvent::TransferCompleted { context_note, .. }
         | AchievementEvent::CustomFlag { context_note, .. } => context_note.clone(),
@@ -321,27 +378,48 @@ fn event_context_note(event: &AchievementEvent) -> Option<String> {
         AchievementEvent::TournamentMatchPlayed {
             tournament_name, ..
         } => tournament_name.clone(),
+        AchievementEvent::StatsTabVisited { tab } => Some(tab.clone()),
         AchievementEvent::EditorAction { action } => Some(action.clone()),
     }
 }
 
 fn apply_event_to_stats(stats: &mut AchievementStats, event: &AchievementEvent) {
     match event {
+        AchievementEvent::SeasonStarted { .. } => {
+            stats.seasons_started = stats.seasons_started.saturating_add(1);
+        }
         AchievementEvent::MatchesSimulated {
             count,
             max_goals_in_match,
+            max_goal_diff_in_match,
             ..
         } => {
             stats.matches_simulated = stats.matches_simulated.saturating_add(*count);
             stats.max_goals_in_match = stats.max_goals_in_match.max(*max_goals_in_match);
+            stats.max_goal_diff_in_match =
+                stats.max_goal_diff_in_match.max(*max_goal_diff_in_match);
         }
-        AchievementEvent::MatchSubmitted { total_goals, .. } => {
+        AchievementEvent::MatchSubmitted {
+            total_goals,
+            goal_diff,
+            ..
+        } => {
             stats.matches_simulated = stats.matches_simulated.saturating_add(1);
+            stats.manual_matches_played = stats.manual_matches_played.saturating_add(1);
             stats.max_goals_in_match = stats.max_goals_in_match.max(*total_goals);
+            stats.max_goal_diff_in_match = stats.max_goal_diff_in_match.max(*goal_diff);
         }
-        AchievementEvent::TransferCompleted { fee_eur, .. } => {
+        AchievementEvent::TransferCompleted {
+            fee_eur,
+            player_overall,
+            ..
+        } => {
             stats.transfers_completed = stats.transfers_completed.saturating_add(1);
+            stats.total_transfer_volume_eur =
+                stats.total_transfer_volume_eur.saturating_add(*fee_eur);
             stats.max_transfer_fee_eur = stats.max_transfer_fee_eur.max(*fee_eur);
+            stats.max_transfer_player_overall =
+                stats.max_transfer_player_overall.max(*player_overall);
         }
         AchievementEvent::SeasonCompleted { .. } => {
             stats.seasons_completed = stats.seasons_completed.saturating_add(1);
@@ -349,12 +427,39 @@ fn apply_event_to_stats(stats: &mut AchievementStats, event: &AchievementEvent) 
         AchievementEvent::TournamentMatchPlayed {
             total_goals,
             tournament_finished,
+            tournament_id,
+            tournament_kind,
             ..
         } => {
             stats.matches_simulated = stats.matches_simulated.saturating_add(1);
             stats.max_goals_in_match = stats.max_goals_in_match.max(*total_goals);
             if *tournament_finished {
                 stats.tournaments_completed = stats.tournaments_completed.saturating_add(1);
+                if let Some(tid) = tournament_id
+                    .as_deref()
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                {
+                    stats.historical_tournaments_played.insert(tid.to_string());
+                    if tid.starts_with("wc_") || tid.starts_with("wm") {
+                        stats.historical_wc_completed = true;
+                    } else if tid.starts_with("euro_") || tid.starts_with("em") {
+                        stats.historical_euro_completed = true;
+                    }
+                }
+                if let Some(kind) = tournament_kind.as_deref() {
+                    match kind.trim().to_ascii_lowercase().as_str() {
+                        "world_cup" | "wm" => stats.historical_wc_completed = true,
+                        "euro" | "em" => stats.historical_euro_completed = true,
+                        _ => {}
+                    }
+                }
+            }
+        }
+        AchievementEvent::StatsTabVisited { tab } => {
+            let trimmed = tab.trim();
+            if !trimmed.is_empty() {
+                stats.stats_tabs_visited.insert(trimmed.to_string());
             }
         }
         AchievementEvent::EditorAction { .. } => {
@@ -372,20 +477,85 @@ fn apply_event_to_stats(stats: &mut AchievementStats, event: &AchievementEvent) 
 fn condition_met(condition: &AchievementCondition, stats: &AchievementStats) -> bool {
     match condition {
         AchievementCondition::Unconfigured => false,
+        AchievementCondition::SeasonsStarted { min } => stats.seasons_started >= *min,
         AchievementCondition::MatchesSimulated { min } => stats.matches_simulated >= *min,
+        AchievementCondition::ManualMatchesPlayed { min } => stats.manual_matches_played >= *min,
         AchievementCondition::GoalsInSingleMatch { min } => stats.max_goals_in_match >= *min,
+        AchievementCondition::GoalDiffInSingleMatch { min_diff } => {
+            stats.max_goal_diff_in_match >= *min_diff
+        }
         AchievementCondition::TransfersCompleted { min } => stats.transfers_completed >= *min,
         AchievementCondition::SingleTransferFeeAtLeast { min_eur } => {
             stats.max_transfer_fee_eur >= *min_eur
         }
+        AchievementCondition::TopTransferOrFee {
+            min_overall,
+            min_fee_eur,
+        } => {
+            stats.max_transfer_player_overall >= *min_overall
+                || stats.max_transfer_fee_eur >= *min_fee_eur
+        }
+        AchievementCondition::TransfersOrVolume {
+            min_transfers,
+            min_volume_eur,
+        } => {
+            stats.transfers_completed >= *min_transfers
+                || stats.total_transfer_volume_eur >= *min_volume_eur
+        }
         AchievementCondition::SeasonsCompleted { min } => stats.seasons_completed >= *min,
         AchievementCondition::TournamentCompleted { min } => stats.tournaments_completed >= *min,
+        AchievementCondition::HistoricalTournamentsCompleted {
+            min,
+            require_both_kinds,
+        } => {
+            stats.historical_tournaments_played.len() >= *min as usize
+                && (!*require_both_kinds
+                    || (stats.historical_wc_completed && stats.historical_euro_completed))
+        }
+        AchievementCondition::StatsTabsVisited { required } => {
+            !required.is_empty()
+                && required
+                    .iter()
+                    .all(|tab| stats.stats_tabs_visited.contains(tab))
+        }
+        AchievementCondition::EditorActions { min } => stats.editor_actions >= *min,
         AchievementCondition::CustomFlag { key } => stats.custom_flags.contains(key),
+        AchievementCondition::AllOtherUnlocked => false,
     }
 }
 
+fn unlock_def(
+    profile: &mut AchievementProfile,
+    def: &AchievementDefinition,
+    ts: &str,
+    context_note: Option<String>,
+) -> UnlockedAchievementNotice {
+    profile.unlocked.insert(
+        def.id.clone(),
+        UnlockedAchievement {
+            id: def.id.clone(),
+            unlocked_at_iso: ts.to_string(),
+            context_note: context_note.clone(),
+        },
+    );
+    let notice = UnlockedAchievementNotice {
+        id: def.id.clone(),
+        number: def.number,
+        title: def.title.clone(),
+        description: def.description.clone(),
+        category: def.category,
+        rarity: def.rarity,
+        unlocked_at_iso: ts.to_string(),
+        context_note,
+        card: def.card.clone(),
+    };
+    profile.pending_notices.push(notice.clone());
+    notice
+}
+
 /// Reine Evaluierungs-Engine: schreibt Event in `profile.stats` fort, prüft alle noch
-/// gesperrten Katalog-Einträge und liefert neu freigeschaltete Achievements zurück.
+/// gesperrten Katalog-Einträge (inkl. Platin-Karte `AllOtherUnlocked`) und liefert
+/// neu freigeschaltete Achievements zurück.
 pub fn record_event_and_evaluate(
     profile: &mut AchievementProfile,
     event: AchievementEvent,
@@ -406,27 +576,34 @@ pub fn record_event_and_evaluate(
         if profile.unlocked.contains_key(&def.id) {
             continue;
         }
+        if matches!(def.condition, AchievementCondition::AllOtherUnlocked) {
+            continue;
+        }
         if condition_met(&def.condition, &profile.stats) {
-            profile.unlocked.insert(
-                def.id.clone(),
-                UnlockedAchievement {
-                    id: def.id.clone(),
-                    unlocked_at_iso: ts.clone(),
-                    context_note: context_note.clone(),
-                },
+            let notice = unlock_def(profile, def, &ts, context_note.clone());
+            newly_unlocked.push(notice);
+        }
+    }
+
+    // Zweiter Durchlauf: Platin-Karte(n) (`AllOtherUnlocked`) automatisch prüfen.
+    for def in catalog {
+        if profile.unlocked.contains_key(&def.id) {
+            continue;
+        }
+        if !matches!(def.condition, AchievementCondition::AllOtherUnlocked) {
+            continue;
+        }
+        let all_others_done = catalog
+            .iter()
+            .filter(|other| other.id != def.id)
+            .all(|other| profile.unlocked.contains_key(&other.id));
+        if all_others_done && catalog.len() > 1 {
+            let notice = unlock_def(
+                profile,
+                def,
+                &ts,
+                Some("Alle anderen Sammelkarten freigeschaltet".to_string()),
             );
-            let notice = UnlockedAchievementNotice {
-                id: def.id.clone(),
-                number: def.number,
-                title: def.title.clone(),
-                description: def.description.clone(),
-                category: def.category,
-                rarity: def.rarity,
-                unlocked_at_iso: ts.clone(),
-                context_note: context_note.clone(),
-                card: def.card.clone(),
-            };
-            profile.pending_notices.push(notice.clone());
             newly_unlocked.push(notice);
         }
     }
