@@ -41,7 +41,7 @@ export const FALLBACK_DLC_ASSETS = {
 } as const;
 
 export const APP_VERSION: string =
-  typeof __APP_VERSION__ === "string" && __APP_VERSION__.length > 0 ? __APP_VERSION__ : "0.4.0";
+  typeof __APP_VERSION__ === "string" && __APP_VERSION__.length > 0 ? __APP_VERSION__ : "0.5.0";
 
 export const APP_BUILD_ID: string =
   typeof __APP_BUILD_ID__ === "string" && __APP_BUILD_ID__.length > 0 ? __APP_BUILD_ID__ : "dev";

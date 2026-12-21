@@ -1,6 +1,6 @@
 [package]
 name = "fussball-saison"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 description = "Tauri-2-Shell für die Fußball-Saison-Simulation"
 
