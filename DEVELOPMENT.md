@@ -212,12 +212,13 @@ jiaolong/                         Repo-Root (Cargo-Workspace + npm-Hilfsskripte)
         ├── screens/
         │   ├── Setup.svelte      Startbildschirm: 13 Wettbewerbe als antippbares Card-Grid -> api.newGame
         │   ├── Dashboard.svelte  Tabelle/Ergebnisse/Torschützen bzw. Pokalrunden/CL-Ligaphase; klickbare Vereine & Spielberichte
-        │   ├── Matchday.svelte   Spiel wählen -> Live-Ticker-Eingabe -> Rest simulieren/Spieltag abschließen
+        │   ├── Matchday.svelte   Spiel wählen (User-Icon) -> Pre-Match-Panel (Aufstellung/Ausfälle) -> Anpfiff -> ManualMatchModal (Abpfiff) -> Rest simulieren
         │   ├── Transfers.svelte  Marktsuche (Filter Liga/Position/Positionsgruppe/Name), Käufer wählen, Transferhistorie
         │   └── Stats.svelte      Statistik-Center: KPIs, Top-Scorer/Vorlagen/Zweikämpfe/Karten, Team-Statistiken & Saison-Chronik
         └── lib/
             ├── SquadModal.svelte       Kader-Popup (11 Positionen gruppiert in TW/ABW/MF/ST; Ausfall-Badges, Alter, Stärke, Marktwert)
             ├── LineupModal.svelte      Aufstellungs- & Taktik-Popup (4-3-3, 4-4-2, 4-2-3-1, Live-Ratings, 11 Slots mit Tausch-Dropdown)
+            ├── ManualMatchModal.svelte Nicht wegklickbares Live-Simulations-Popup nach Anpfiff (Ereignisse, K.-o.-Elfmeterschießen, Abpfiff)
             ├── MatchReportModal.svelte Spielbericht-Popup (Ereignis-Zeitleiste, Torchancen, Zweikämpfe, Karten, Verletzungen, Startaufstellungen)
             ├── MatchdayLiveModal.svelte Live-Konferenz-Popup (Echtzeit-Minutenzähler oben links, 30 s/HZ, Halbzeitpause ohne 2.-HZ-Spoiler, Gesamtübersicht)
             ├── settings.ts             Einstellungen in `localStorage` (`fussball_sim_settings`, u. a. `simHalfDurationSeconds = 30`, geclamped `1..=120`)
