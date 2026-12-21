@@ -126,6 +126,8 @@ pub struct CollectibleCardMeta {
     pub subtitle: String,
     #[serde(default)]
     pub artwork_path: Option<String>,
+    #[serde(default)]
+    pub reveal_video_path: Option<String>,
     pub flavor_text: String,
 }
 
@@ -326,6 +328,8 @@ pub struct AchievementCardView {
     pub subtitle: String,
     #[serde(default)]
     pub artwork_path: Option<String>,
+    #[serde(default)]
+    pub reveal_video_path: Option<String>,
     pub flavor_text: String,
 }
 
@@ -632,6 +636,7 @@ pub fn overview(
                     title: "???".to_string(),
                     subtitle: "Versteckte Sammelkarte".to_string(),
                     artwork_path: None,
+                    reveal_video_path: None,
                     flavor_text: String::new(),
                 }
             } else {
@@ -641,6 +646,7 @@ pub fn overview(
                     title: def.card.title.clone(),
                     subtitle: def.card.subtitle.clone(),
                     artwork_path: def.card.artwork_path.clone(),
+                    reveal_video_path: def.card.reveal_video_path.clone(),
                     flavor_text: def.card.flavor_text.clone(),
                 }
             };

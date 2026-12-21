@@ -13,6 +13,8 @@
   } from "./lib/api";
   import AchievementsModal from "./lib/AchievementsModal.svelte";
   import AchievementToast from "./lib/AchievementToast.svelte";
+  import ImmersiveCardReveal from "./lib/ImmersiveCardReveal.svelte";
+  import { rarityLabelFor, type ImmersiveRevealRequest } from "./lib/cardAssets";
   import DlcModal from "./lib/DlcModal.svelte";
   import { clubKitsInstalled, initDlc, playerFacesInstalled } from "./lib/dlc";
   import EditorModal from "./lib/EditorModal.svelte";
@@ -48,6 +50,9 @@
   let activeAchievementNotice = $derived<UnlockedAchievementNotice | null>(
     achievementNotices[0] ?? null,
   );
+  let revealQueue = $state<ImmersiveRevealRequest[]>([]);
+  let activeReveal = $derived<ImmersiveRevealRequest | null>(revealQueue[0] ?? null);
+  let reopenAchievementsAfterReveal = $state<string | null>(null);
   let achievementToastTimer: ReturnType<typeof setTimeout> | null = null;
   let rolloverNotice = $state("");
   let autosaveInfo = $state<SaveSlotInfo | null>(null);
@@ -96,12 +101,54 @@
     return () => clearAchievementToastTimer();
   });
 
+  function enqueueReveal(req: ImmersiveRevealRequest) {
+    revealQueue = [...revealQueue, req];
+  }
+
+  function closeActiveReveal() {
+    revealQueue = revealQueue.slice(1);
+    if (revealQueue.length === 0 && reopenAchievementsAfterReveal !== null) {
+      const targetId = reopenAchievementsAfterReveal;
+      reopenAchievementsAfterReveal = null;
+      achievementsInitialId = targetId;
+      achievementsModalOpen = true;
+    }
+  }
+
   function pushAchievementNotices(items: UnlockedAchievementNotice[]) {
     if (!items.length) return;
-    const existingIds = new Set(achievementNotices.map((n) => n.id));
-    const fresh = items.filter((n) => !existingIds.has(n.id));
-    if (!fresh.length) return;
-    achievementNotices = [...achievementNotices, ...fresh];
+    const existingToastIds = new Set(achievementNotices.map((n) => n.id));
+    const existingRevealIds = new Set(
+      revealQueue.filter((r) => !r.isPreview).map((r) => r.achievementId),
+    );
+    const toastFresh: UnlockedAchievementNotice[] = [];
+    const revealFresh: ImmersiveRevealRequest[] = [];
+
+    for (const item of items) {
+      if (item.card.reveal_video_path) {
+        if (!existingRevealIds.has(item.id)) {
+          existingRevealIds.add(item.id);
+          revealFresh.push({
+            achievementId: item.id,
+            card: item.card,
+            rarity: item.rarity,
+            rarityLabel: rarityLabelFor(item.rarity),
+            userInitiated: false,
+            isPreview: false,
+          });
+        }
+      } else if (!existingToastIds.has(item.id)) {
+        existingToastIds.add(item.id);
+        toastFresh.push(item);
+      }
+    }
+
+    if (toastFresh.length > 0) {
+      achievementNotices = [...achievementNotices, ...toastFresh];
+    }
+    if (revealFresh.length > 0) {
+      revealQueue = [...revealQueue, ...revealFresh];
+    }
   }
 
   async function recordStatsTabVisit(tab: string) {
@@ -499,18 +546,32 @@
 {/if}
 
 {#if settingsModalOpen}
-  <SettingsModal onclose={() => (settingsModalOpen = false)} />
+  <SettingsModal
+    onpreviewcard={(req) => {
+      settingsModalOpen = false;
+      enqueueReveal(req);
+    }}
+    onclose={() => (settingsModalOpen = false)} />
 {/if}
 
 {#if achievementsModalOpen && achievementsOverview}
   <AchievementsModal
     overview={achievementsOverview}
     initialSelectedId={achievementsInitialId}
+    onreplay={(req) => {
+      reopenAchievementsAfterReveal = req.achievementId;
+      achievementsModalOpen = false;
+      enqueueReveal(req);
+    }}
     onclose={() => {
       achievementsModalOpen = false;
       achievementsInitialId = null;
     }}
   />
+{/if}
+
+{#if activeReveal}
+  <ImmersiveCardReveal request={activeReveal} onclose={closeActiveReveal} />
 {/if}
 
 <AchievementToast

@@ -83,7 +83,8 @@
       "card_number": "04/39",
       "title": "Die Hand Gottes",
       "subtitle": "Saison-Edition",
-      "artwork_path": null,
+      "artwork_path": "cards/card_04.webp",
+      "reveal_video_path": "cards/card_04_reveal.mp4",
       "flavor_text": "1986: Im Viertelfinale gegen England erzielt Diego Maradona ein irreguläres Tor mit der Hand"
     }
   },

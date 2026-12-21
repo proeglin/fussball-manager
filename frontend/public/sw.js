@@ -10,6 +10,7 @@ const BUILD_ID = "__BUILD_ID__";
 const HAS_BUILD_ID = BUILD_ID !== "__BUILD_" + "ID__";
 const SHELL_CACHE = `saison-pwa-${HAS_BUILD_ID ? BUILD_ID : "dev"}`;
 const LOGO_CACHE = "saison-logos-v2";
+const CARD_CACHE = "saison-cards-v1";
 
 function withBuildVersion(relPath) {
   return HAS_BUILD_ID ? `${relPath}?v=${encodeURIComponent(BUILD_ID)}` : relPath;
@@ -70,7 +71,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== SHELL_CACHE && key !== LOGO_CACHE)
+            .filter((key) => key !== SHELL_CACHE && key !== LOGO_CACHE && key !== CARD_CACHE)
             .map((key) => caches.delete(key)),
         ),
       )
@@ -139,6 +140,16 @@ self.addEventListener("fetch", (event) => {
   // Gehashte Vite-Assets: Cache-First.
   if (url.pathname.startsWith(`${basePath}assets/`)) {
     event.respondWith(cacheFirst(request, SHELL_CACHE));
+    return;
+  }
+
+  // Sammelkarten-Medien (./cards/): Videos (Range-Requests / .mp4) direkt ueber Netzwerk streamen,
+  // Artworks (.webp/.png) Network-First im dedizierten CARD_CACHE (ohne Precache-Aufblaehung).
+  if (url.pathname.startsWith(`${basePath}cards/`)) {
+    if (request.headers.has("range") || url.pathname.endsWith(".mp4")) {
+      return;
+    }
+    event.respondWith(networkFirstAsset(request, CARD_CACHE));
     return;
   }
 

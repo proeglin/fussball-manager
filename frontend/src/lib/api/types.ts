@@ -765,6 +765,7 @@ export interface AchievementCardView {
   title: string;
   subtitle: string;
   artwork_path?: string | null;
+  reveal_video_path?: string | null;
   flavor_text: string;
 }
 

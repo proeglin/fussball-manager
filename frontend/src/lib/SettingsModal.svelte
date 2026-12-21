@@ -20,10 +20,16 @@
     setAudioVolume,
     toggleAudioMuted,
   } from "./matchAudio";
+  import {
+    HAND_OF_GOD_PREVIEW_REQUEST,
+    type ImmersiveRevealRequest,
+  } from "./cardAssets";
 
   let {
+    onpreviewcard,
     onclose,
   }: {
+    onpreviewcard?: (req: ImmersiveRevealRequest) => void;
     onclose: () => void;
   } = $props();
 
@@ -311,7 +317,34 @@
             </div>
           </section>
 
-          <!-- Abschnitt 3: DLC herunterladen & aktualisieren -->
+          <!-- Abschnitt 3: Sammelkarten-Vorschau (Prototyp) -->
+          {#if onpreviewcard}
+            <section class="space-y-3" data-testid="settings-card-preview-section">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-nv-primary">
+                Sammelkarten-Vorschau: Die Hand Gottes (04/39)
+              </h2>
+              <div class="nv-subpanel flex flex-wrap items-center justify-between gap-3 p-4">
+                <div class="min-w-0 flex-1 space-y-1">
+                  <p class="text-sm font-bold text-nv-on-dark">
+                    04/39 · Die Hand Gottes <span class="text-xs font-normal text-nv-ash">(Immersive 3D-Reveal)</span>
+                  </p>
+                  <p class="text-xs leading-relaxed text-nv-ash">
+                    Startet die 4-Phasen-Enthüllungsanimation mit historischer WM-1986-Aufnahme und interaktiver
+                    3D-Hologramm-Karte. Reine Vorschau — die Karte wird dadurch nicht im Profil freigeschaltet.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="nv-btn-primary min-h-10 shrink-0 px-4 text-xs font-bold"
+                  data-testid="settings-card-preview-btn"
+                  onclick={() => onpreviewcard(HAND_OF_GOD_PREVIEW_REQUEST)}>
+                  Animation testen
+                </button>
+              </div>
+            </section>
+          {/if}
+
+          <!-- Abschnitt 4: DLC herunterladen & aktualisieren -->
           <section class="space-y-3" data-testid="settings-dlc-section">
             <h2 class="text-sm font-bold uppercase tracking-wider text-nv-primary">
               DLC herunterladen & aktualisieren

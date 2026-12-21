@@ -8,14 +8,18 @@
     CardRarity,
   } from "./api";
   import { formatTimestamp } from "./storage";
+  import TradingCard from "./TradingCard.svelte";
+  import type { ImmersiveRevealRequest } from "./cardAssets";
 
   let {
     overview,
     initialSelectedId = null,
+    onreplay,
     onclose,
   }: {
     overview: AchievementsOverview;
     initialSelectedId?: string | null;
+    onreplay?: (req: ImmersiveRevealRequest) => void;
     onclose: () => void;
   } = $props();
 
@@ -174,19 +178,22 @@
     }
   }
 
-  function cardArtworkUrl(path?: string | null): string | null {
-    if (!path) return null;
-    const trimmed = path.trim();
-    if (!trimmed) return null;
-    if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("/")) return trimmed;
-    const base = import.meta.env.BASE_URL || "/";
-    return `${base.replace(/\/$/, "")}/${trimmed.replace(/^\//, "")}`;
-  }
-
   function resetFilters() {
     statusFilter = "all";
     categoryFilter = "all";
     rarityFilter = "all";
+  }
+
+  function triggerReplay(entry: AchievementOverviewEntry) {
+    if (!entry.card.reveal_video_path || !onreplay) return;
+    onreplay({
+      achievementId: entry.id,
+      card: entry.card,
+      rarity: entry.rarity,
+      rarityLabel: entry.rarity_label,
+      userInitiated: true,
+      isPreview: false,
+    });
   }
 </script>
 
@@ -325,65 +332,28 @@
               class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
               data-testid="achievements-card-grid">
               {#each filteredEntries as entry (entry.id)}
-                {@const artUrl = entry.unlocked ? cardArtworkUrl(entry.card.artwork_path) : null}
                 {#if entry.unlocked}
                   <!-- Freigeschaltete digitale Sammelkarte -->
                   <button
                     type="button"
                     data-testid="achievement-card-{entry.id}"
-                    class="group relative flex aspect-[5/7] scroll-my-6 flex-col overflow-hidden rounded-[2px] border {rarityBorderClass(entry.rarity)} bg-[#111111] p-2.5 text-left transition-colors hover:bg-[#161616]"
+                    class="group relative block scroll-my-6 rounded-[10px] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nv-primary"
                     onfocus={(e) => e.currentTarget.scrollIntoView({ block: "nearest" })}
                     onclick={() => openDetail(entry.id)}>
-                    <span
-                      class="absolute top-0 left-0 size-2.5 {rarityAccentBg(entry.rarity)}"
-                      aria-hidden="true"></span>
-
-                    <div class="flex items-center justify-between gap-1 text-[11px] font-bold">
-                      <span class="nv-num text-nv-ash">#{pad2(entry.number)}</span>
-                      <span class="nv-badge border px-1.5 py-0.5 text-[10px] uppercase {rarityBadgeClass(entry.rarity)}">
-                        {entry.rarity_label}
-                      </span>
-                    </div>
-
-                    <!-- Artwork-Container / Platzhalter für künftiges Motiv/Video -->
-                    <div
-                      class="relative my-2 flex flex-1 items-center justify-center overflow-hidden rounded-[1px] border border-dashed border-white/15 bg-[#0a0a0a]">
-                      {#if artUrl}
-                        <img
-                          src={artUrl}
-                          alt={entry.card.title}
-                          class="h-full w-full object-cover"
-                          loading="lazy" />
-                      {:else}
-                        <div class="flex flex-col items-center justify-center gap-1.5 p-2 text-center">
-                          <span class="nv-num text-xs font-bold tracking-widest text-nv-primary">
-                            {entry.card.card_number}
-                          </span>
-                          <span class="text-[10px] uppercase tracking-wider text-nv-stone">
-                            Artwork-Platzhalter
-                          </span>
-                        </div>
-                      {/if}
-                    </div>
-
-                    <!-- Kartentitel & Meta -->
-                    <div class="space-y-1">
-                      <p class="line-clamp-2 text-xs leading-snug font-bold text-nv-on-dark">
-                        {entry.card.title}
-                      </p>
-                      <p class="truncate text-[11px] text-nv-ash">{entry.card.subtitle}</p>
-                      <div class="flex items-center justify-between gap-1 pt-0.5 text-[10px] text-nv-stone">
-                        <span class="truncate uppercase">{entry.category_label}</span>
-                        <span class="nv-num shrink-0">{entry.card.card_number}</span>
-                      </div>
-                    </div>
+                    <TradingCard
+                      card={entry.card}
+                      rarity={entry.rarity}
+                      rarityLabel={entry.rarity_label}
+                      categoryLabel={entry.category_label}
+                      size="grid"
+                      interactive={Boolean(entry.card.artwork_path)} />
                   </button>
                 {:else}
                   <!-- Versteckte / gesperrte Kartenrückseite -->
                   <button
                     type="button"
                     data-testid="achievement-card-{entry.id}"
-                    class="group relative flex aspect-[5/7] scroll-my-6 flex-col justify-between overflow-hidden rounded-[2px] border border-white/15 bg-[#111111] p-2.5 text-left transition-colors hover:border-nv-primary/70 hover:bg-[#151515]"
+                    class="group relative flex aspect-[2/3] scroll-my-6 flex-col justify-between overflow-hidden rounded-[10px] border border-white/15 bg-[#111111] p-2.5 text-left transition-colors hover:border-nv-primary/70 hover:bg-[#151515]"
                     onfocus={(e) => e.currentTarget.scrollIntoView({ block: "nearest" })}
                     onclick={() => openDetail(entry.id)}>
                     <!-- Dezente Seltenheits-Kopfzeile -->
@@ -434,7 +404,6 @@
 
         <!-- Karten-Detailansicht (Inspektor-Overlay) -->
         {#if selectedEntry}
-          {@const artUrl = selectedEntry.unlocked ? cardArtworkUrl(selectedEntry.card.artwork_path) : null}
           <div
             bind:this={detailOverlayEl}
             class="absolute inset-0 z-20 flex items-center justify-center bg-black/85 p-4 md:p-8"
@@ -476,35 +445,16 @@
               </div>
 
               {#if selectedEntry.unlocked}
-                <div class="mt-5 grid gap-5 sm:grid-cols-[200px_1fr]">
-                  <!-- Große digitale Sammelkarte -->
-                  <div
-                    class="relative mx-auto flex aspect-[5/7] w-full max-w-[200px] flex-col justify-between overflow-hidden rounded-[2px] border-2 {rarityBorderClass(selectedEntry.rarity)} bg-[#0d0d0d] p-3">
-                    <div class="flex items-center justify-between text-xs font-bold">
-                      <span class="nv-num text-nv-ash">{selectedEntry.card.card_number}</span>
-                      <span class="nv-badge border text-[10px] uppercase {rarityBadgeClass(selectedEntry.rarity)}">
-                        {selectedEntry.rarity_label}
-                      </span>
-                    </div>
-                    <div
-                      class="my-2 flex flex-1 items-center justify-center overflow-hidden rounded-[1px] border border-dashed border-white/20 bg-[#141414]">
-                      {#if artUrl}
-                        <img src={artUrl} alt={selectedEntry.card.title} class="h-full w-full object-cover" />
-                      {:else}
-                        <div class="flex flex-col items-center justify-center gap-1.5 px-3 text-center">
-                          <span class="nv-num text-sm font-bold tracking-widest text-nv-primary">
-                            {selectedEntry.card.card_number}
-                          </span>
-                          <span class="text-[10px] uppercase tracking-wider text-nv-stone">
-                            Artwork / Video folgt
-                          </span>
-                        </div>
-                      {/if}
-                    </div>
-                    <div>
-                      <p class="text-sm font-bold text-nv-on-dark">{selectedEntry.card.title}</p>
-                      <p class="text-xs text-nv-ash">{selectedEntry.card.subtitle}</p>
-                    </div>
+                <div class="mt-5 grid gap-5 sm:grid-cols-[210px_1fr]">
+                  <!-- Große interaktive 3D-Sammelkarte -->
+                  <div class="mx-auto w-full max-w-[210px]">
+                    <TradingCard
+                      card={selectedEntry.card}
+                      rarity={selectedEntry.rarity}
+                      rarityLabel={selectedEntry.rarity_label}
+                      categoryLabel={selectedEntry.category_label}
+                      size="detail"
+                      interactive={true} />
                   </div>
 
                   <!-- Achievement- & Kartendetails -->
@@ -530,6 +480,17 @@
                           <blockquote class="mt-1 border-l-2 border-nv-primary bg-[#111111] px-3 py-2 text-xs leading-relaxed text-nv-on-dark-mute">
                             {selectedEntry.card.flavor_text}
                           </blockquote>
+                        </div>
+                      {/if}
+                      {#if selectedEntry.card.reveal_video_path && onreplay}
+                        <div class="pt-1">
+                          <button
+                            type="button"
+                            class="nv-btn-primary w-full px-4 text-sm font-bold sm:w-auto"
+                            data-testid="achievement-detail-replay-btn"
+                            onclick={() => triggerReplay(selectedEntry)}>
+                            Immersive-Animation abspielen
+                          </button>
                         </div>
                       {/if}
                     </div>
