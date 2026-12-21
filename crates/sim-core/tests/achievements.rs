@@ -105,6 +105,10 @@ fn catalog_has_exact_39_configured_cards_from_sheet() {
     );
     assert_eq!(entries[3].card.reveal_freeze_at_sec, Some(10.2));
     assert_eq!(entries[3].card.reveal_zoom_origin, Some([0.498, 0.378]));
+    assert_eq!(
+        entries[3].card.flavor_text,
+        "1986: Im Viertelfinale gegen England erzielt Diego Maradona ein irreguläres Tor mit der Hand. Nach dem Spiel erklärt Maradona sein erstes Tor mit „ein bisschen Maradonas Kopf und ein bisschen die Hand Gottes“."
+    );
 }
 
 #[test]

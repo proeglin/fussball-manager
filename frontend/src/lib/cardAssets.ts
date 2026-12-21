@@ -70,6 +70,122 @@ export function extractHistoricalBadge(card: AchievementCardView): string {
   return card.subtitle.toUpperCase();
 }
 
+export interface SubtitleCue {
+  text: string;
+  startSec: number;
+  endSec: number;
+}
+
+const GERMAN_ABBREV_RE =
+  /(?:^|[\s(„"'])(?:z|B|bzw|ca|Mio|Mrd|Nr|St|Dr|Prof|usw|etc|mind|max|inkl|ggf|evtl|v|u|a|d|h|S|Jh|Min|Sek)\.$/i;
+
+/**
+ * Zerlegt einen deutschen Beschreibungstext sauber in Sätze, ohne nach
+ * Datumsangaben / Ordinalzahlen (`25. Juni`, `2. Dezember`, `94. Minute`, `1. FC`)
+ * oder gängigen Abkürzungen (`z. B.`, `Mio.`) zu trennen.
+ */
+function splitGermanSentences(text: string): string[] {
+  const cleaned = text.replace(/\s+/g, " ").trim();
+  if (!cleaned) return [];
+
+  const sentences: string[] = [];
+  let start = 0;
+
+  for (let i = 0; i < cleaned.length; i++) {
+    const ch = cleaned[i];
+    if (ch !== "." && ch !== "!" && ch !== "?") continue;
+
+    // Optionale schließende Anführungszeichen / Klammern hinter dem Satzzeichen einschließen
+    let endIdx = i + 1;
+    while (endIdx < cleaned.length && /[“"»’')\]}]/.test(cleaned[endIdx])) {
+      endIdx++;
+    }
+
+    // Satzende erfordert danach Leerzeichen oder Textende
+    if (endIdx < cleaned.length && !/\s/.test(cleaned[endIdx])) {
+      continue;
+    }
+
+    if (ch === ".") {
+      const beforeDot = cleaned.slice(start, i + 1);
+      // Nicht nach Zahl + Punkt trennen (z. B. "25. Juni", "2. Dezember", "1. FC", "94. Minute")
+      if (/\d\.$/.test(beforeDot)) continue;
+      // Nicht nach bekannten deutschen Abkürzungen trennen
+      if (GERMAN_ABBREV_RE.test(beforeDot)) continue;
+    }
+
+    const segment = cleaned.slice(start, endIdx).trim();
+    if (segment) {
+      sentences.push(segment);
+    }
+    start = endIdx;
+    while (start < cleaned.length && /\s/.test(cleaned[start])) {
+      start++;
+    }
+    i = start - 1;
+  }
+
+  const tail = cleaned.slice(start).trim();
+  if (tail) {
+    sentences.push(tail);
+  }
+  return sentences;
+}
+
+/**
+ * Erstellt getimte Kino-Untertitel-Cues für das Videofenster (`0,25 s` bis kurz vor Freeze).
+ * - Kurze Texte (`<= 125` Zeichen oder nur 1 Satz) bleiben ein einzelner Cue.
+ * - Längere Texte (`> 125` Zeichen mit 2+ Sätzen) werden in 2–3 ausgewogene Satz-Cues
+ *   proportional zur Zeichenlänge aufgeteilt, mit kurzem Crossfade-Puffer dazwischen.
+ */
+export function buildSubtitleCues(text: string, totalDurationSec: number): SubtitleCue[] {
+  const trimmed = text.replace(/\s+/g, " ").trim();
+  if (!trimmed) return [];
+
+  const safeDuration =
+    Number.isFinite(totalDurationSec) && totalDurationSec > 1 ? totalDurationSec : 10.2;
+  const windowStart = 0.25;
+  const singleEnd = Math.max(windowStart + 0.5, safeDuration - 0.15);
+
+  const rawSentences = splitGermanSentences(trimmed);
+  if (trimmed.length <= 125 || rawSentences.length <= 1) {
+    return [{ text: trimmed, startSec: windowStart, endSec: singleEnd }];
+  }
+
+  // Bei 4+ Sätzen benachbarte kürzeste Paare zusammenführen, bis maximal 3 ausgewogene Cues übrig sind
+  const groups = [...rawSentences];
+  while (groups.length > 3) {
+    let bestIdx = 0;
+    let bestLen = Infinity;
+    for (let i = 0; i < groups.length - 1; i++) {
+      const combined = groups[i].length + groups[i + 1].length;
+      if (combined < bestLen) {
+        bestLen = combined;
+        bestIdx = i;
+      }
+    }
+    groups.splice(bestIdx, 2, `${groups[bestIdx]} ${groups[bestIdx + 1]}`);
+  }
+
+  const windowEnd = Math.max(windowStart + 1.2, safeDuration - 0.1);
+  const gapSec = 0.2;
+  const totalAvailable = Math.max(0.8, windowEnd - windowStart - gapSec * (groups.length - 1));
+  const totalChars = groups.reduce((acc, s) => acc + s.length, 0) || 1;
+
+  const cues: SubtitleCue[] = [];
+  let cursor = windowStart;
+  for (let i = 0; i < groups.length; i++) {
+    const share = groups[i].length / totalChars;
+    const dur = i === groups.length - 1 ? windowEnd - cursor : totalAvailable * share;
+    const startSec = Number(cursor.toFixed(2));
+    const endSec = Number(Math.min(windowEnd, cursor + dur).toFixed(2));
+    cues.push({ text: groups[i], startSec, endSec });
+    cursor = endSec + gapSec;
+  }
+
+  return cues;
+}
+
 /**
  * Prototyp-Vorschau-Definition für Karte 04/39 ("Die Hand Gottes").
  * Wird in den Einstellungen verwendet, ohne den Spielstand/das Achievement-Profil zu verändern.
@@ -91,6 +207,6 @@ export const HAND_OF_GOD_PREVIEW_REQUEST: ImmersiveRevealRequest = {
     reveal_freeze_at_sec: 10.2,
     reveal_zoom_origin: [0.498, 0.378],
     flavor_text:
-      "1986: Im Viertelfinale gegen England erzielt Diego Maradona ein irreguläres Tor mit der Hand",
+      "1986: Im Viertelfinale gegen England erzielt Diego Maradona ein irreguläres Tor mit der Hand. Nach dem Spiel erklärt Maradona sein erstes Tor mit „ein bisschen Maradonas Kopf und ein bisschen die Hand Gottes“.",
   },
 };

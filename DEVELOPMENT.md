@@ -97,9 +97,10 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   `<app_data_dir>/profile/achievements.json` in Tauri (`FUSSBALL_SAISON_PROFILE_DIR` für Tests) bzw. im eigenen
   IndexedDB-Store `achievements` (DB-Version 4) im Browser/iPad-PWA. UI: Header-Button `Sammelkarten X/39` bleibt bei
   `unlocked_count === 0` unsichtbar und erscheint ab der 1. Karte, spartanischer Erhalt-Platzhalter mit Queue
-  (`AchievementToast.svelte`) für Karten ohne Video sowie **3-Phasen-Immersive-Reveal** (`ImmersiveCardReveal.svelte`:
-  `footage` mit Kino-Untertitel aus `card.flavor_text` → `morph` als frame-genauer Zoom-Morph am Freeze-Punkt
-  `reveal_freeze_at_sec` auf `reveal_zoom_origin` → `showcase`) + wiederverwendbare **3D-Holografie-Sammelkarte**
+  (`AchievementToast.svelte`) für Karten ohne Video sowie **5-Phasen-Immersive-Reveal** (`ImmersiveCardReveal.svelte`:
+  `footage` mit getimten Satz-Cue-Untertiteln via `buildSubtitleCues` → `hold` `1,2 s` Standbild am Freeze-Punkt
+  `reveal_freeze_at_sec` → `zoom` `2,5 s` langsamer S-Kurven-Kamera-Zoom auf `reveal_zoom_origin` → `morph` `2,6 s`
+  radialer Gold-Morph mit Energie-Saum & Foil-Kristallisation → `showcase`) + wiederverwendbare **3D-Holografie-Sammelkarte**
   (`TradingCard.svelte`, 2:3-Format, interaktiver 3D-Tilt & Refractor-Glanz, `prefers-reduced-motion`-konform) im
   Sammelalbum & Detail-Inspektor (`AchievementsModal.svelte` inkl. Button „Immersive-Animation abspielen“).
   Prototyp-Karte `04/39 · Die Hand Gottes` (`ach_04`) ist bereits mit `frontend/public/cards/card_04.webp`,
