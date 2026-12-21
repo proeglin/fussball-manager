@@ -10,11 +10,13 @@ import {
   getBrowserDlcStatuses,
   getCachedBrowserAssetUrl,
   importBrowserDlcZip,
+  loadBrowserAssetArrayBuffer,
   loadBrowserAssetUrl,
   removeBrowserDlcPack,
   type DlcImportProgress,
   type DlcPackStatus,
 } from "./dlcStorage";
+import clubAudioRaw from "./clubAudio.json";
 import clubKitsRaw from "./clubKits.json";
 import playerFmIdsRaw from "./playerFmIds.json";
 
@@ -31,13 +33,29 @@ export interface ClubKitEntry {
   away: boolean;
 }
 
+export interface ClubAudioEntry {
+  fm_id: number;
+  hymne?: string;
+  tor?: string;
+  chants?: string[];
+}
+
+export interface ClubAudioManifest {
+  defaults: Record<string, string[]>;
+  clubs: Record<string, ClubAudioEntry>;
+}
+
+export type DlcPackId = "player-faces" | "club-kits" | "club-anthems" | "club-chants";
 export type KitVariant = "home" | "away";
 
 const playerFmIds = playerFmIdsRaw as PlayerFmIdMap;
 const clubKits = clubKitsRaw as Record<string, ClubKitEntry>;
+const clubAudio = clubAudioRaw as ClubAudioManifest;
 
-export const PACK_PLAYER_FACES = "player-faces";
-export const PACK_CLUB_KITS = "club-kits";
+export const PACK_PLAYER_FACES: DlcPackId = "player-faces";
+export const PACK_CLUB_KITS: DlcPackId = "club-kits";
+export const PACK_CLUB_ANTHEMS: DlcPackId = "club-anthems";
+export const PACK_CLUB_CHANTS: DlcPackId = "club-chants";
 
 export const dlcPacks = writable<DlcPackStatus[]>([
   {
@@ -60,6 +78,26 @@ export const dlcPacks = writable<DlcPackStatus[]>([
     total_bytes: 0,
     installed_at: null,
   },
+  {
+    pack_id: PACK_CLUB_ANTHEMS,
+    name: "Stadion-Hymnen & SFX",
+    installed: false,
+    version: null,
+    release_tag: null,
+    file_count: 0,
+    total_bytes: 0,
+    installed_at: null,
+  },
+  {
+    pack_id: PACK_CLUB_CHANTS,
+    name: "Stadion-Fangesänge",
+    installed: false,
+    version: null,
+    release_tag: null,
+    file_count: 0,
+    total_bytes: 0,
+    installed_at: null,
+  },
 ]);
 
 /** Monoton steigende Revision, damit Komponenten nach Import/Remove sofort neu rendern. */
@@ -71,6 +109,20 @@ export const playerFacesInstalled = derived(dlcPacks, ($packs) =>
 
 export const clubKitsInstalled = derived(dlcPacks, ($packs) =>
   $packs.some((p) => p.pack_id === PACK_CLUB_KITS && p.installed),
+);
+
+export const clubAnthemsInstalled = derived(dlcPacks, ($packs) =>
+  $packs.some((p) => p.pack_id === PACK_CLUB_ANTHEMS && p.installed),
+);
+
+export const clubChantsInstalled = derived(dlcPacks, ($packs) =>
+  $packs.some((p) => p.pack_id === PACK_CLUB_CHANTS && p.installed),
+);
+
+export const anyAudioDlcInstalled = derived(dlcPacks, ($packs) =>
+  $packs.some(
+    (p) => (p.pack_id === PACK_CLUB_ANTHEMS || p.pack_id === PACK_CLUB_CHANTS) && p.installed,
+  ),
 );
 
 let initialized = false;
@@ -165,6 +217,68 @@ export function getExpectedClubKitCounts(): { clubs: number; kits: number; home:
     if (entry.home || entry.away) clubs += 1;
   }
   return { clubs, kits: home + away, home, away };
+}
+
+/** Liefert die Audio-Metadaten für einen Verein anhand des internen Vereinsnamens. */
+export function resolveClubAudioInfo(clubName?: string | null): ClubAudioEntry | null {
+  if (!clubName) return null;
+  return clubAudio.clubs[clubName] ?? null;
+}
+
+/** Liefert die Default-Audio-Dateipfade für eine Event-Kategorie (z. B. `kickoff`, `fulltime`, `whistle`, `boo`, `crowd`, `cheer`). */
+export function getDefaultAudioPaths(category: string): string[] {
+  return clubAudio.defaults[category] ?? [];
+}
+
+/** Prüft, ob für einen Verein eine Vereinshymne im Manifest existiert. */
+export function hasClubAnthem(clubName?: string | null): boolean {
+  return Boolean(resolveClubAudioInfo(clubName)?.hymne);
+}
+
+/** Liefert Kennzahlen der verfügbaren Stadion-Audio-Assets aus `clubAudio.json`. */
+export function getExpectedClubAudioCounts(): {
+  anthemClubs: number;
+  chantClubs: number;
+  chants: number;
+  defaults: number;
+} {
+  let anthemClubs = 0;
+  let chantClubs = 0;
+  let chants = 0;
+  for (const entry of Object.values(clubAudio.clubs)) {
+    if (entry.hymne || entry.tor) anthemClubs += 1;
+    if (entry.chants && entry.chants.length > 0) {
+      chantClubs += 1;
+      chants += entry.chants.length;
+    }
+  }
+  const defaults = Object.values(clubAudio.defaults).reduce((sum, list) => sum + list.length, 0);
+  return { anthemClubs, chantClubs, chants, defaults };
+}
+
+/**
+ * Lädt ein Audio-DLC-Asset als `ArrayBuffer`:
+ * - Unter Tauri via `http://dlc.localhost/<pack>/<relPath>`
+ * - Unter Browser/iPad-PWA direkt aus IndexedDB (`Blob.arrayBuffer()`, kein Blob-URL-Leak)
+ */
+export async function loadDlcAudioBuffer(
+  packId: DlcPackId,
+  relPath: string,
+): Promise<ArrayBuffer | null> {
+  const isInstalled = get(dlcPacks).some((p) => p.pack_id === packId && p.installed);
+  if (!isInstalled || !relPath) return null;
+
+  if (isTauri) {
+    try {
+      const url = buildTauriDlcUrl(packId, relPath, get(dlcRevision));
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      return await res.arrayBuffer();
+    } catch {
+      return null;
+    }
+  }
+  return loadBrowserAssetArrayBuffer(packId, relPath);
 }
 
 function clubKitRelPath(clubName: string | null | undefined, variant: KitVariant): string | null {

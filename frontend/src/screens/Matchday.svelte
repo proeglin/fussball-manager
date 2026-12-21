@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onDestroy } from "svelte";
   import Logo from "../lib/Logo.svelte";
   import LineupModal from "../lib/LineupModal.svelte";
   import ManualMatchModal from "../lib/ManualMatchModal.svelte";
@@ -18,6 +19,13 @@
     isUnavailable,
     suspensionBadgeText,
   } from "../lib/availability";
+  import { clubAnthemsInstalled, hasClubAnthem } from "../lib/dlc";
+  import {
+    preMatchAnthemPlaying,
+    stopPreMatchAnthem,
+    togglePreMatchAnthem,
+    unlockAudio,
+  } from "../lib/matchAudio";
 
   let {
     overview,
@@ -68,6 +76,13 @@
   const awayAbsences = $derived<Player[]>(
     selected ? (squads[selected.away_id]?.players ?? []).filter(isUnavailable) : [],
   );
+  const canPlayHomeAnthem = $derived(
+    Boolean(selected && $clubAnthemsInstalled && hasClubAnthem(selected.home_name)),
+  );
+
+  onDestroy(() => {
+    stopPreMatchAnthem(0.3);
+  });
 
   async function load() {
     try {
@@ -81,6 +96,7 @@
     leagueId;
     overview.current_matchday;
     overview.season_year;
+    stopPreMatchAnthem(0.4);
     selected = null;
     lastFinished = null;
     manualLiveOpen = false;
@@ -98,6 +114,7 @@
   }
 
   async function select(m: MatchView) {
+    stopPreMatchAnthem(0.4);
     if (m.status === "played") {
       reportMatchId = m.id;
       return;
@@ -121,6 +138,9 @@
 
   async function startKickoff() {
     if (!selected || loadingSquads) return;
+    // Synchron im Click-Handler entsperren (iPadOS Safari) & Pre-Match-Hymne sanft ausblenden
+    unlockAudio();
+    stopPreMatchAnthem(0.8);
     error = "";
     if (!squads[selected.home_id] || !squads[selected.away_id]) {
       loadingSquads = true;
@@ -455,6 +475,35 @@
             </div>
           {/if}
         </div>
+
+        {#if canPlayHomeAnthem}
+          <div class="nv-subpanel flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5">
+            <div class="min-w-0 space-y-0.5 text-xs">
+              <span class="block font-bold uppercase tracking-wider text-nv-ash">Stadion-Atmosphäre</span>
+              <span class="block truncate text-nv-on-dark">
+                Vereinshymne · {selected.home_name}
+              </span>
+            </div>
+            <button
+              type="button"
+              class="{$preMatchAnthemPlaying ? 'nv-btn-primary' : 'nv-btn-outline'} shrink-0 gap-2 text-sm"
+              data-testid="pre-match-anthem-btn"
+              aria-pressed={$preMatchAnthemPlaying}
+              onclick={() => selected && void togglePreMatchAnthem(selected.home_name)}>
+              {#if $preMatchAnthemPlaying}
+                <svg viewBox="0 0 16 16" class="size-3.5" fill="currentColor" aria-hidden="true">
+                  <rect x="3" y="3" width="10" height="10" />
+                </svg>
+                Hymne stoppen
+              {:else}
+                <svg viewBox="0 0 16 16" class="size-3.5" fill="currentColor" aria-hidden="true">
+                  <polygon points="4,2 14,8 4,14" />
+                </svg>
+                Vereinshymne
+              {/if}
+            </button>
+          </div>
+        {/if}
 
         <button
           type="button"

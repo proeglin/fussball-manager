@@ -6,7 +6,12 @@
 //   Sammelkarten, Grafik-DLCs) und `localStorage` bleiben garantiert unangetastet.
 
 import { isTauri, tauriInvoke } from "./api/transport";
-import { PACK_CLUB_KITS, PACK_PLAYER_FACES } from "./dlc";
+import {
+  PACK_CLUB_ANTHEMS,
+  PACK_CLUB_CHANTS,
+  PACK_CLUB_KITS,
+  PACK_PLAYER_FACES,
+} from "./dlc";
 
 export const GITHUB_REPO = "proeglin/fussball-manager";
 export const GITHUB_RELEASES_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
@@ -22,6 +27,16 @@ export const FALLBACK_DLC_ASSETS = {
     name: "fussball-saison-club-kits-dlc.zip",
     downloadUrl: `https://github.com/${GITHUB_REPO}/releases/latest/download/fussball-saison-club-kits-dlc.zip`,
     size: 143_551_679, // ~137 MiB Fallback
+  },
+  [PACK_CLUB_ANTHEMS]: {
+    name: "fussball-saison-club-anthems-dlc.zip",
+    downloadUrl: `https://github.com/${GITHUB_REPO}/releases/latest/download/fussball-saison-club-anthems-dlc.zip`,
+    size: 490_224_507, // ~467,5 MiB Fallback
+  },
+  [PACK_CLUB_CHANTS]: {
+    name: "fussball-saison-club-chants-dlc.zip",
+    downloadUrl: `https://github.com/${GITHUB_REPO}/releases/latest/download/fussball-saison-club-chants-dlc.zip`,
+    size: 748_791_564, // ~714,1 MiB Fallback
   },
 } as const;
 
@@ -47,6 +62,8 @@ export interface GithubReleaseInfo {
   windowsMsi: ReleaseAssetInfo | null;
   playerFacesDlc: ReleaseAssetInfo;
   clubKitsDlc: ReleaseAssetInfo;
+  clubAnthemsDlc: ReleaseAssetInfo;
+  clubChantsDlc: ReleaseAssetInfo;
 }
 
 export interface PwaVersionMetadata {
@@ -104,6 +121,12 @@ export function getDlcAssetForPack(
   }
   if (packId === PACK_CLUB_KITS) {
     return release?.clubKitsDlc ?? FALLBACK_DLC_ASSETS[PACK_CLUB_KITS];
+  }
+  if (packId === PACK_CLUB_ANTHEMS) {
+    return release?.clubAnthemsDlc ?? FALLBACK_DLC_ASSETS[PACK_CLUB_ANTHEMS];
+  }
+  if (packId === PACK_CLUB_CHANTS) {
+    return release?.clubChantsDlc ?? FALLBACK_DLC_ASSETS[PACK_CLUB_CHANTS];
   }
   return {
     name: `${packId}.zip`,
@@ -174,6 +197,12 @@ export async function fetchGithubLatestRelease(): Promise<GithubReleaseInfo> {
   const clubKitsDlc =
     findAsset((a) => typeof a.name === "string" && /club-kits-dlc\.zip$/i.test(a.name)) ??
     FALLBACK_DLC_ASSETS[PACK_CLUB_KITS];
+  const clubAnthemsDlc =
+    findAsset((a) => typeof a.name === "string" && /club-anthems-dlc\.zip$/i.test(a.name)) ??
+    FALLBACK_DLC_ASSETS[PACK_CLUB_ANTHEMS];
+  const clubChantsDlc =
+    findAsset((a) => typeof a.name === "string" && /club-chants-dlc\.zip$/i.test(a.name)) ??
+    FALLBACK_DLC_ASSETS[PACK_CLUB_CHANTS];
 
   return {
     tagName,
@@ -185,6 +214,8 @@ export async function fetchGithubLatestRelease(): Promise<GithubReleaseInfo> {
     windowsMsi,
     playerFacesDlc,
     clubKitsDlc,
+    clubAnthemsDlc,
+    clubChantsDlc,
   };
 }
 

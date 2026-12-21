@@ -12,7 +12,14 @@
     type UpdateCheckResult,
   } from "./appUpdate";
   import DlcSection from "./DlcSection.svelte";
-  import { formatBytesMiB } from "./dlc";
+  import { anyAudioDlcInstalled, formatBytesMiB } from "./dlc";
+  import {
+    audioMuted,
+    audioVolume,
+    playTestSound,
+    setAudioVolume,
+    toggleAudioMuted,
+  } from "./matchAudio";
 
   let {
     onclose,
@@ -80,7 +87,7 @@
           <div class="min-w-0">
             <Dialog.Title class="text-xl font-bold text-nv-on-dark">Einstellungen</Dialog.Title>
             <Dialog.Description class="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-nv-ash">
-              <span>App-Updates & Grafik-DLCs</span>
+              <span>App-Updates, Stadion-Audio &amp; DLCs</span>
               <span class="text-white/25">·</span>
               <span
                 class="nv-badge border border-nv-primary/40 bg-nv-primary/10 px-2 py-0.5 text-[11px] font-bold text-nv-primary"
@@ -256,7 +263,55 @@
             </div>
           </section>
 
-          <!-- Abschnitt 2: DLC herunterladen & aktualisieren -->
+          <!-- Abschnitt 2: Stadion-Audio -->
+          <section class="space-y-3" data-testid="settings-audio-section">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-nv-primary">
+              Stadion-Audio
+            </h2>
+            <div class="nv-subpanel flex flex-wrap items-center justify-between gap-3 p-4">
+              <div class="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  class="nv-btn-outline min-h-10 px-3 text-xs font-bold"
+                  data-testid="settings-audio-mute-btn"
+                  aria-pressed={$audioMuted}
+                  onclick={toggleAudioMuted}>
+                  {$audioMuted ? "Stumm (Aus)" : "Ton aktiv"}
+                </button>
+                <label class="flex min-w-44 flex-1 items-center gap-2.5 text-xs text-nv-ash">
+                  <span class="shrink-0 font-bold uppercase tracking-wider">Lautstärke</span>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="1"
+                    value={$audioVolume}
+                    disabled={$audioMuted}
+                    aria-label="Stadion-Audio Master-Lautstärke"
+                    data-testid="settings-audio-volume-slider"
+                    class="h-2 flex-1 cursor-pointer accent-[#76b900] disabled:opacity-40"
+                    oninput={(e) => setAudioVolume(Number((e.currentTarget as HTMLInputElement).value))} />
+                  <span class="nv-num w-10 text-right font-bold text-nv-on-dark" data-testid="settings-audio-volume-value">
+                    {$audioMuted ? "0%" : `${$audioVolume}%`}
+                  </span>
+                </label>
+              </div>
+              {#if $anyAudioDlcInstalled}
+                <button
+                  type="button"
+                  class="nv-btn-neutral min-h-10 shrink-0 px-3.5 text-xs font-bold"
+                  data-testid="settings-audio-test-btn"
+                  disabled={$audioMuted}
+                  onclick={() => void playTestSound()}>
+                  Test-Pfiff
+                </button>
+              {:else}
+                <span class="text-xs text-nv-ash">Kein Audio-DLC installiert</span>
+              {/if}
+            </div>
+          </section>
+
+          <!-- Abschnitt 3: DLC herunterladen & aktualisieren -->
           <section class="space-y-3" data-testid="settings-dlc-section">
             <h2 class="text-sm font-bold uppercase tracking-wider text-nv-primary">
               DLC herunterladen & aktualisieren

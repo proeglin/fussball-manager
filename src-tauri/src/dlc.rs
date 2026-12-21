@@ -1,11 +1,13 @@
-//! Optionales DLC-Grafikpaket-System für die Tauri-Desktop-App.
+//! Optionales DLC-System (Grafik- & Stadion-Audio-Pakete) für die Tauri-Desktop-App.
 //!
-//! Ablageort: `<app_data_dir>/dlc/<pack_id>/` (z. B. `player-faces/players/<fm_uid>.png`
-//! plus `manifest.json`). Optional über `FUSSBALL_SAISON_DLC_DIR` für isolierte Tests überschreibbar.
+//! Ablageort: `<app_data_dir>/dlc/<pack_id>/` (z. B. `player-faces/players/<fm_uid>.png`,
+//! `club-anthems/anthems/<fm_uid>/hymne.m4a`, `club-chants/chants/<fm_uid>/01.m4a` plus
+//! `manifest.json`). Optional über `FUSSBALL_SAISON_DLC_DIR` für isolierte Tests überschreibbar.
 //!
 //! Auslieferung an die WebView erfolgt über das Custom-URI-Scheme `dlc://` (Windows WebView2:
 //! `http://dlc.localhost/<pack_id>/<rel_path>`, macOS/Linux: `dlc://localhost/<pack_id>/<rel_path>`)
-//! mit striktem Path-Traversal-Schutz (`..` verboten, nur `[a-z0-9_-]` + `.png`).
+//! mit striktem Path-Traversal-Schutz (`..` verboten, nur `[a-z0-9_-]` + `.png`/`.m4a`/`.mp3`)
+//! sowie HTTP-`Range`-Unterstützung (`206 Partial Content`) für Audio-Streaming & Web Audio.
 
 use flate2::read::DeflateDecoder;
 use serde::{Deserialize, Serialize};
@@ -20,10 +22,14 @@ use crate::storage;
 
 pub const PACK_PLAYER_FACES: &str = "player-faces";
 pub const PACK_CLUB_KITS: &str = "club-kits";
+pub const PACK_CLUB_ANTHEMS: &str = "club-anthems";
+pub const PACK_CLUB_CHANTS: &str = "club-chants";
 
 const KNOWN_PACKS: &[(&str, &str)] = &[
     (PACK_PLAYER_FACES, "FM27 HD-Spielerbilder"),
     (PACK_CLUB_KITS, "FM27 HD-Trikots"),
+    (PACK_CLUB_ANTHEMS, "Stadion-Hymnen & SFX"),
+    (PACK_CLUB_CHANTS, "Stadion-Fangesänge"),
 ];
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -98,9 +104,36 @@ pub fn validate_pack_id(pack_id: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Validiert einen relativen PNG-Asset-Pfad innerhalb eines DLC-Pakets (z. B. `players/29179241.png`).
+const ALLOWED_ASSET_EXTS: &[&str] = &[".png", ".m4a", ".mp3"];
+
+fn strip_allowed_asset_ext(filename: &str) -> Option<&str> {
+    for ext in ALLOWED_ASSET_EXTS {
+        if let Some(stem) = filename.strip_suffix(ext) {
+            return Some(stem);
+        }
+    }
+    None
+}
+
+/// Liefert den MIME-Typ für ein validiertes DLC-Asset.
+pub fn content_type_for_asset_path(path: &Path) -> &'static str {
+    match path
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|s| s.to_ascii_lowercase())
+        .as_deref()
+    {
+        Some("png") => "image/png",
+        Some("m4a") => "audio/mp4",
+        Some("mp3") => "audio/mpeg",
+        _ => "application/octet-stream",
+    }
+}
+
+/// Validiert einen relativen Asset-Pfad innerhalb eines DLC-Pakets (z. B. `players/29179241.png`,
+/// `anthems/915/hymne.m4a`, `default/whistle_match_start.m4a`).
 /// Verhindert Path-Traversal (`..`, absolute Pfade, Backslashes, unerlaubte Zeichen/Endungen).
-pub fn validate_relative_png_path(rel_path: &str) -> Result<PathBuf, String> {
+pub fn validate_relative_asset_path(rel_path: &str) -> Result<PathBuf, String> {
     if rel_path.is_empty() || rel_path.starts_with('/') || rel_path.contains('\\') {
         return Err(format!("Ungültiger DLC-Asset-Pfad: '{rel_path}'"));
     }
@@ -115,15 +148,13 @@ pub fn validate_relative_png_path(rel_path: &str) -> Result<PathBuf, String> {
         }
         let is_last = idx + 1 == segments.len();
         if is_last {
-            let Some(stem) = seg.strip_suffix(".png") else {
+            let Some(stem) = strip_allowed_asset_ext(seg) else {
                 return Err(format!(
-                    "Nur .png-Dateien erlaubt im DLC-Asset: '{rel_path}'"
+                    "Nur .png-, .m4a- und .mp3-Dateien erlaubt im DLC-Asset: '{rel_path}'"
                 ));
             };
             if !is_valid_ident(stem) {
-                return Err(format!(
-                    "Ungültiger PNG-Dateiname im DLC-Asset: '{rel_path}'"
-                ));
+                return Err(format!("Ungültiger Dateiname im DLC-Asset: '{rel_path}'"));
             }
         } else if !is_valid_ident(seg) {
             return Err(format!(
@@ -142,7 +173,7 @@ pub fn resolve_dlc_asset_path(dlc_root: &Path, uri_path: &str) -> Result<PathBuf
         return Err(format!("Ungültige DLC-URI: '{uri_path}'"));
     };
     validate_pack_id(pack_id)?;
-    let safe_rel = validate_relative_png_path(rel_path)?;
+    let safe_rel = validate_relative_asset_path(rel_path)?;
     Ok(dlc_root.join(pack_id).join(safe_rel))
 }
 
@@ -439,7 +470,7 @@ pub fn import_dlc_zip_into_root_with_meta(
             if entry.name == "manifest.json" || entry.name.ends_with('/') {
                 continue;
             }
-            let safe_rel = validate_relative_png_path(&entry.name)?;
+            let safe_rel = validate_relative_asset_path(&entry.name)?;
             let data = read_zip_entry_bytes(&mut file, entry)?;
             let dest = staging_dir.join(&safe_rel);
             if let Some(parent) = dest.parent() {
@@ -456,7 +487,7 @@ pub fn import_dlc_zip_into_root_with_meta(
             total_bytes += data.len() as u64;
         }
         if file_count == 0 {
-            return Err("DLC-ZIP enthält keine gültigen PNG-Assets".to_string());
+            return Err("DLC-ZIP enthält keine gültigen DLC-Assets".to_string());
         }
         manifest.file_count = file_count;
         manifest.total_bytes = total_bytes;
@@ -477,9 +508,39 @@ pub fn import_dlc_zip_into_root_with_meta(
     Ok(read_pack_status(dlc_root, &manifest.pack_id))
 }
 
-/// Importiert benötigte PNGs direkt aus einem lokalen Quellordner (z. B. `K:\Football_Data\Player`,
-/// `K:\Football_Data\Kits` oder einem entpackten DLC-Ordner) 1:1 verlustfrei nach
-/// `<dlc_root>/<pack_id>/{players,kits}/...`.
+fn collect_audio_dir_files(
+    base: &Path,
+    current: &Path,
+    out: &mut Vec<(String, PathBuf)>,
+) -> Result<(), String> {
+    let entries = fs::read_dir(current)
+        .map_err(|e| format!("Ordner {} nicht lesbar: {e}", current.display()))?;
+    for entry in entries {
+        let entry = entry.map_err(|e| format!("Ordnereintrag nicht lesbar: {e}"))?;
+        let path = entry.path();
+        if path.is_dir() {
+            collect_audio_dir_files(base, &path, out)?;
+        } else if path.is_file() {
+            let rel = path
+                .strip_prefix(base)
+                .map_err(|e| format!("Relativer Pfad nicht bestimmbar: {e}"))?;
+            let rel_posix = rel.to_string_lossy().replace('\\', "/");
+            if rel_posix == "manifest.json" {
+                continue;
+            }
+            if (rel_posix.ends_with(".m4a") || rel_posix.ends_with(".mp3"))
+                && validate_relative_asset_path(&rel_posix).is_ok()
+            {
+                out.push((rel_posix, path));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Importiert benötigte Assets direkt aus einem lokalen Quellordner (z. B. `K:\Football_Data\Player`,
+/// `K:\Football_Data\Kits` oder einem entpackten Grafik-/Audio-DLC-Ordner) 1:1 verlustfrei nach
+/// `<dlc_root>/<pack_id>/...`.
 pub fn import_dlc_local_dir_into_root(
     dlc_root: &Path,
     pack_id: &str,
@@ -492,6 +553,64 @@ pub fn import_dlc_local_dir_into_root(
             "Quellordner existiert nicht: {}",
             source_dir.display()
         ));
+    }
+
+    if pack_id == PACK_CLUB_ANTHEMS || pack_id == PACK_CLUB_CHANTS {
+        fs::create_dir_all(dlc_root)
+            .map_err(|e| format!("DLC-Basisverzeichnis nicht erstellbar: {e}"))?;
+        let staging_dir = dlc_root.join(format!(".staging-{pack_id}-{}", std::process::id()));
+        if staging_dir.exists() {
+            let _ = fs::remove_dir_all(&staging_dir);
+        }
+        fs::create_dir_all(&staging_dir)
+            .map_err(|e| format!("Staging-Verzeichnis nicht erstellbar: {e}"))?;
+
+        let mut file_count = 0usize;
+        let mut total_bytes = 0u64;
+        let copy_res: Result<(), String> = (|| {
+            let mut found = Vec::new();
+            collect_audio_dir_files(source_dir, source_dir, &mut found)?;
+            for (rel_posix, src) in found {
+                let safe_rel = validate_relative_asset_path(&rel_posix)?;
+                let dest = staging_dir.join(&safe_rel);
+                if let Some(parent) = dest.parent() {
+                    fs::create_dir_all(parent)
+                        .map_err(|e| format!("Unterverzeichnis nicht erstellbar: {e}"))?;
+                }
+                let copied = fs::copy(&src, &dest).map_err(|e| {
+                    format!("Audio-Asset '{rel_posix}' konnte nicht kopiert werden: {e}")
+                })?;
+                file_count += 1;
+                total_bytes += copied;
+            }
+            if file_count == 0 {
+                return Err(format!(
+                    "Keine gültigen Audio-DLC-Dateien (.m4a/.mp3) in {} gefunden",
+                    source_dir.display()
+                ));
+            }
+            let manifest = DlcManifest {
+                pack_id: pack_id.to_string(),
+                name: default_pack_name(pack_id),
+                version: "1.0.0-local".to_string(),
+                release_tag: None,
+                file_count,
+                total_bytes,
+                installed_at: Some(storage::normalize_timestamp(None)),
+            };
+            let manifest_json = serde_json::to_string_pretty(&manifest)
+                .map_err(|e| format!("manifest.json konnte nicht serialisiert werden: {e}"))?;
+            fs::write(staging_dir.join("manifest.json"), manifest_json)
+                .map_err(|e| format!("manifest.json konnte nicht gespeichert werden: {e}"))?;
+            Ok(())
+        })();
+
+        if let Err(err) = copy_res {
+            let _ = fs::remove_dir_all(&staging_dir);
+            return Err(err);
+        }
+        swap_staging_into_pack(dlc_root, pack_id, &staging_dir)?;
+        return Ok(read_pack_status(dlc_root, pack_id));
     }
 
     let is_kits = pack_id == PACK_CLUB_KITS;
@@ -598,10 +717,62 @@ pub fn import_dlc_local_dir_into_root(
     Ok(read_pack_status(dlc_root, pack_id))
 }
 
-/// Baut eine HTTP-Antwort für das Custom-Protokoll `dlc://`.
-pub fn handle_dlc_protocol_request(
+/// Parst einen einzelnen HTTP-`Range`-Header (`bytes=start-end`, `bytes=start-`, `bytes=-suffix`).
+/// Liefert `Ok(Some((start, end_inclusive)))`, `Ok(None)` wenn kein gültiges `bytes=`-Schema vorliegt,
+/// oder `Err(())` wenn der Bereich außerhalb von `total_len` liegt (`416 Range Not Satisfiable`).
+pub fn parse_byte_range(
+    range_header: &str,
+    total_len: usize,
+) -> Result<Option<(usize, usize)>, ()> {
+    let trimmed = range_header.trim();
+    let Some(spec) = trimmed
+        .strip_prefix("bytes=")
+        .or_else(|| trimmed.strip_prefix("BYTES="))
+    else {
+        return Ok(None);
+    };
+    // Mehrfach-Ranges nicht unterstützt -> erste Range auswerten
+    let first = spec.split(',').next().unwrap_or("").trim();
+    let Some((start_str, end_str)) = first.split_once('-') else {
+        return Ok(None);
+    };
+    if total_len == 0 {
+        return Err(());
+    }
+    let start_str = start_str.trim();
+    let end_str = end_str.trim();
+
+    if start_str.is_empty() {
+        // Suffix-Range: `bytes=-N` (letzte N Bytes)
+        let suffix: usize = end_str.parse().map_err(|_| ())?;
+        if suffix == 0 {
+            return Err(());
+        }
+        let start = total_len.saturating_sub(suffix);
+        return Ok(Some((start, total_len - 1)));
+    }
+
+    let start: usize = start_str.parse().map_err(|_| ())?;
+    if start >= total_len {
+        return Err(());
+    }
+    let end = if end_str.is_empty() {
+        total_len - 1
+    } else {
+        let parsed_end: usize = end_str.parse().map_err(|_| ())?;
+        if parsed_end < start {
+            return Err(());
+        }
+        parsed_end.min(total_len - 1)
+    };
+    Ok(Some((start, end)))
+}
+
+/// Baut eine HTTP-Antwort für das Custom-Protokoll `dlc://` inkl. `Accept-Ranges` & `206 Partial Content`.
+pub fn handle_dlc_protocol_request_with_range(
     dlc_root: &Path,
     uri_path: &str,
+    range_header: Option<&str>,
 ) -> tauri::http::Response<Vec<u8>> {
     let resolved = match resolve_dlc_asset_path(dlc_root, uri_path) {
         Ok(p) => p,
@@ -614,21 +785,75 @@ pub fn handle_dlc_protocol_request(
                 .unwrap();
         }
     };
-    match fs::read(&resolved) {
-        Ok(bytes) => tauri::http::Response::builder()
-            .status(200)
-            .header("Content-Type", "image/png")
-            .header("Access-Control-Allow-Origin", "*")
-            .header("Cache-Control", "public, max-age=31536000, immutable")
-            .body(bytes)
-            .unwrap(),
-        Err(_) => tauri::http::Response::builder()
-            .status(404)
-            .header("Content-Type", "text/plain; charset=utf-8")
-            .header("Access-Control-Allow-Origin", "*")
-            .body(b"DLC asset not found".to_vec())
-            .unwrap(),
+    let content_type = content_type_for_asset_path(&resolved);
+    let bytes = match fs::read(&resolved) {
+        Ok(b) => b,
+        Err(_) => {
+            return tauri::http::Response::builder()
+                .status(404)
+                .header("Content-Type", "text/plain; charset=utf-8")
+                .header("Access-Control-Allow-Origin", "*")
+                .body(b"DLC asset not found".to_vec())
+                .unwrap();
+        }
+    };
+
+    let total_len = bytes.len();
+    if let Some(range_raw) = range_header {
+        match parse_byte_range(range_raw, total_len) {
+            Ok(Some((start, end))) => {
+                let slice = bytes[start..=end].to_vec();
+                return tauri::http::Response::builder()
+                    .status(206)
+                    .header("Content-Type", content_type)
+                    .header("Accept-Ranges", "bytes")
+                    .header("Content-Range", format!("bytes {start}-{end}/{total_len}"))
+                    .header("Content-Length", slice.len().to_string())
+                    .header("Access-Control-Allow-Origin", "*")
+                    .header(
+                        "Access-Control-Expose-Headers",
+                        "Content-Range, Accept-Ranges, Content-Length",
+                    )
+                    .header("Cache-Control", "public, max-age=31536000, immutable")
+                    .body(slice)
+                    .unwrap();
+            }
+            Err(()) => {
+                return tauri::http::Response::builder()
+                    .status(416)
+                    .header("Content-Type", "text/plain; charset=utf-8")
+                    .header("Accept-Ranges", "bytes")
+                    .header("Content-Range", format!("bytes */{total_len}"))
+                    .header("Access-Control-Allow-Origin", "*")
+                    .body(b"Range Not Satisfiable".to_vec())
+                    .unwrap();
+            }
+            Ok(None) => {}
+        }
     }
+
+    tauri::http::Response::builder()
+        .status(200)
+        .header("Content-Type", content_type)
+        .header("Accept-Ranges", "bytes")
+        .header("Content-Length", total_len.to_string())
+        .header("Access-Control-Allow-Origin", "*")
+        .header(
+            "Access-Control-Expose-Headers",
+            "Content-Range, Accept-Ranges, Content-Length",
+        )
+        .header("Cache-Control", "public, max-age=31536000, immutable")
+        .body(bytes)
+        .unwrap()
+}
+
+/// Abwärtskompatibler Helfer ohne `Range`-Header.
+#[allow(dead_code)]
+pub fn handle_dlc_protocol_request(
+    dlc_root: &Path,
+    uri_path: &str,
+) -> tauri::http::Response<Vec<u8>> {
+    handle_dlc_protocol_request_with_range(dlc_root, uri_path, None)
 }
 
 /// Öffnet unter Windows einen nativen Dateiauswahldialog für `.zip`-DLC-Archive.
@@ -639,7 +864,7 @@ pub fn pick_zip_file_native() -> Result<Option<String>, String> {
     let script = r#"
 Add-Type -AssemblyName System.Windows.Forms
 $dlg = New-Object System.Windows.Forms.OpenFileDialog
-$dlg.Title = 'Grafik-DLC ZIP-Archiv auswählen'
+$dlg.Title = 'DLC ZIP-Archiv auswählen'
 $dlg.Filter = 'DLC-ZIP-Archive (*.zip)|*.zip|Alle Dateien (*.*)|*.*'
 $dlg.CheckFileExists = $true
 if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
@@ -676,7 +901,7 @@ pub fn pick_folder_native() -> Result<Option<String>, String> {
     let script = r#"
 Add-Type -AssemblyName System.Windows.Forms
 $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
-$dlg.Description = 'Lokalen FM27-Grafikordner auswählen (z. B. K:\Football_Data\Player oder K:\Football_Data\Kits)'
+$dlg.Description = 'Lokalen Grafik- oder Audio-DLC-Ordner auswählen (z. B. K:\Football_Data\Player, Kits oder entpackter Audio-DLC)'
 $dlg.ShowNewFolderButton = $false
 if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -1252,5 +1477,158 @@ mod tests {
         )
         .is_ok());
         assert!(validate_external_https_url("javascript:alert(1)").is_err());
+    }
+
+    #[test]
+    fn audio_asset_paths_and_traversal_validation() {
+        let root = Path::new("/tmp/dlc");
+        assert!(resolve_dlc_asset_path(root, "/club-anthems/anthems/915/hymne.m4a").is_ok());
+        assert!(
+            resolve_dlc_asset_path(root, "/club-anthems/default/whistle_match_start.m4a").is_ok()
+        );
+        assert!(resolve_dlc_asset_path(root, "/club-chants/chants/915/01.mp3").is_ok());
+
+        // Traversal & disallowed extensions
+        assert!(resolve_dlc_asset_path(root, "/club-anthems/anthems/915/hymne.wav").is_err());
+        assert!(resolve_dlc_asset_path(root, "/club-anthems/anthems/915/hymne.exe").is_err());
+        assert!(resolve_dlc_asset_path(root, "/club-anthems/../secret.m4a").is_err());
+        assert!(resolve_dlc_asset_path(root, "/club-chants/chants/915\\01.m4a").is_err());
+        assert!(resolve_dlc_asset_path(root, "/club-chants/chants/915/Bad Name.m4a").is_err());
+        assert!(resolve_dlc_asset_path(root, "/club-chants/a/b/c/d/e.m4a").is_err());
+    }
+
+    #[test]
+    fn byte_range_parser_handles_standard_suffix_and_invalid_ranges() {
+        assert_eq!(parse_byte_range("bytes=0-9", 100), Ok(Some((0, 9))));
+        assert_eq!(parse_byte_range("bytes=50-", 100), Ok(Some((50, 99))));
+        assert_eq!(parse_byte_range("bytes=-10", 100), Ok(Some((90, 99))));
+        assert_eq!(parse_byte_range("bytes=90-500", 100), Ok(Some((90, 99))));
+        assert_eq!(parse_byte_range("bytes=-500", 100), Ok(Some((0, 99))));
+        assert_eq!(parse_byte_range("items=0-5", 100), Ok(None));
+
+        // Unsatisfiable ranges
+        assert_eq!(parse_byte_range("bytes=100-110", 100), Err(()));
+        assert_eq!(parse_byte_range("bytes=20-10", 100), Err(()));
+        assert_eq!(parse_byte_range("bytes=-0", 100), Err(()));
+        assert_eq!(parse_byte_range("bytes=0-0", 0), Err(()));
+    }
+
+    #[test]
+    fn audio_dlc_zip_import_200_and_206_range_responses_and_remove() {
+        let tmp = make_temp_dir("audio-dlc-roundtrip");
+        let dlc_root = tmp.join("dlc");
+        let anthems_zip = tmp.join("club-anthems.zip");
+        let chants_zip = tmp.join("club-chants.zip");
+
+        let fake_m4a: Vec<u8> = (0u8..=255u8).cycle().take(2048).collect();
+        let fake_mp3: &[u8] = b"ID3FAKE_MP3_PAYLOAD_DATA";
+
+        let anthems_manifest = serde_json::json!({
+            "pack_id": PACK_CLUB_ANTHEMS,
+            "name": "Stadion-Hymnen & SFX",
+            "version": "1.0.0",
+            "file_count": 2,
+            "total_bytes": fake_m4a.len() + fake_mp3.len()
+        })
+        .to_string();
+        let anthems_bytes = build_test_zip(&[
+            ("manifest.json", anthems_manifest.as_bytes(), 0),
+            ("anthems/915/hymne.m4a", &fake_m4a, 0),
+            ("default/whistle_match_start.mp3", fake_mp3, 0),
+        ]);
+        fs::write(&anthems_zip, anthems_bytes).unwrap();
+
+        let chants_manifest = serde_json::json!({
+            "pack_id": PACK_CLUB_CHANTS,
+            "name": "Stadion-Fangesänge",
+            "version": "1.0.0",
+            "file_count": 1,
+            "total_bytes": fake_m4a.len()
+        })
+        .to_string();
+        let chants_bytes = build_test_zip(&[
+            ("manifest.json", chants_manifest.as_bytes(), 0),
+            ("chants/915/01.m4a", &fake_m4a, 0),
+        ]);
+        fs::write(&chants_zip, chants_bytes).unwrap();
+
+        // All 4 packs are listed
+        let initial = list_dlc_status(&dlc_root);
+        assert_eq!(initial.len(), 4);
+        assert!(initial
+            .iter()
+            .any(|p| p.pack_id == PACK_CLUB_ANTHEMS && !p.installed));
+        assert!(initial
+            .iter()
+            .any(|p| p.pack_id == PACK_CLUB_CHANTS && !p.installed));
+
+        // Import both audio DLCs
+        let st_a = import_dlc_zip_into_root(&dlc_root, &anthems_zip).unwrap();
+        assert!(st_a.installed);
+        assert_eq!(st_a.pack_id, PACK_CLUB_ANTHEMS);
+        assert_eq!(st_a.file_count, 2);
+
+        let st_c = import_dlc_zip_into_root(&dlc_root, &chants_zip).unwrap();
+        assert!(st_c.installed);
+        assert_eq!(st_c.pack_id, PACK_CLUB_CHANTS);
+        assert_eq!(st_c.file_count, 1);
+
+        // Full 200 OK response with audio/mp4 + Accept-Ranges
+        let r200 = handle_dlc_protocol_request_with_range(
+            &dlc_root,
+            "/club-anthems/anthems/915/hymne.m4a",
+            None,
+        );
+        assert_eq!(r200.status(), 200);
+        assert_eq!(r200.headers().get("Content-Type").unwrap(), "audio/mp4");
+        assert_eq!(r200.headers().get("Accept-Ranges").unwrap(), "bytes");
+        assert_eq!(r200.headers().get("Content-Length").unwrap(), "2048");
+        assert_eq!(r200.body(), &fake_m4a);
+
+        // 206 Partial Content response
+        let r206 = handle_dlc_protocol_request_with_range(
+            &dlc_root,
+            "/club-anthems/anthems/915/hymne.m4a",
+            Some("bytes=0-1023"),
+        );
+        assert_eq!(r206.status(), 206);
+        assert_eq!(r206.headers().get("Content-Type").unwrap(), "audio/mp4");
+        assert_eq!(
+            r206.headers().get("Content-Range").unwrap(),
+            "bytes 0-1023/2048"
+        );
+        assert_eq!(r206.headers().get("Content-Length").unwrap(), "1024");
+        assert_eq!(r206.body(), &fake_m4a[0..1024]);
+
+        // 416 Range Not Satisfiable
+        let r416 = handle_dlc_protocol_request_with_range(
+            &dlc_root,
+            "/club-anthems/anthems/915/hymne.m4a",
+            Some("bytes=5000-6000"),
+        );
+        assert_eq!(r416.status(), 416);
+        assert_eq!(r416.headers().get("Content-Range").unwrap(), "bytes */2048");
+
+        // audio/mpeg MIME type
+        let r_mp3 = handle_dlc_protocol_request_with_range(
+            &dlc_root,
+            "/club-anthems/default/whistle_match_start.mp3",
+            None,
+        );
+        assert_eq!(r_mp3.status(), 200);
+        assert_eq!(r_mp3.headers().get("Content-Type").unwrap(), "audio/mpeg");
+        assert_eq!(r_mp3.body(), fake_mp3);
+
+        // Remove both
+        let after_a = remove_dlc_pack(&dlc_root, PACK_CLUB_ANTHEMS).unwrap();
+        assert!(after_a
+            .iter()
+            .any(|p| p.pack_id == PACK_CLUB_ANTHEMS && !p.installed));
+        let after_c = remove_dlc_pack(&dlc_root, PACK_CLUB_CHANTS).unwrap();
+        assert!(after_c
+            .iter()
+            .any(|p| p.pack_id == PACK_CLUB_CHANTS && !p.installed));
+
+        let _ = fs::remove_dir_all(&tmp);
     }
 }

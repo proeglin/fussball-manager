@@ -42,6 +42,8 @@ const STORE_ASSETS = "assets";
 const KNOWN_PACKS: ReadonlyArray<{ pack_id: string; name: string }> = [
   { pack_id: "player-faces", name: "FM27 HD-Spielerbilder" },
   { pack_id: "club-kits", name: "FM27 HD-Trikots" },
+  { pack_id: "club-anthems", name: "Stadion-Hymnen & SFX" },
+  { pack_id: "club-chants", name: "Stadion-Fangesänge" },
 ];
 
 let dbPromise: Promise<IDBDatabase> | null = null;
@@ -92,7 +94,16 @@ function isValidIdent(s: string): boolean {
   return /^[a-z0-9_-]{1,64}$/.test(s);
 }
 
-function validateRelativePngPath(relPath: string): string {
+const ALLOWED_ASSET_EXTS = [".png", ".m4a", ".mp3"] as const;
+
+function mimeTypeForAssetPath(relPath: string): string {
+  if (relPath.endsWith(".png")) return "image/png";
+  if (relPath.endsWith(".m4a")) return "audio/mp4";
+  if (relPath.endsWith(".mp3")) return "audio/mpeg";
+  return "application/octet-stream";
+}
+
+function validateRelativeAssetPath(relPath: string): string {
   if (!relPath || relPath.startsWith("/") || relPath.includes("\\")) {
     throw new Error(`Ungültiger DLC-Asset-Pfad: ${relPath}`);
   }
@@ -106,12 +117,13 @@ function validateRelativePngPath(relPath: string): string {
       throw new Error(`Path-Traversal im DLC-Asset erkannt: ${relPath}`);
     }
     if (i === segs.length - 1) {
-      if (!seg.endsWith(".png")) {
-        throw new Error(`Nur .png-Dateien im DLC erlaubt: ${relPath}`);
+      const matchedExt = ALLOWED_ASSET_EXTS.find((ext) => seg.endsWith(ext));
+      if (!matchedExt) {
+        throw new Error(`Nur .png-, .m4a- und .mp3-Dateien im DLC erlaubt: ${relPath}`);
       }
-      const stem = seg.slice(0, -4);
+      const stem = seg.slice(0, -matchedExt.length);
       if (!isValidIdent(stem)) {
-        throw new Error(`Ungültiger PNG-Dateiname: ${relPath}`);
+        throw new Error(`Ungültiger Asset-Dateiname: ${relPath}`);
       }
     } else if (!isValidIdent(seg)) {
       throw new Error(`Ungültiger Verzeichnisname im DLC-Asset: ${relPath}`);
@@ -327,11 +339,11 @@ export async function importBrowserDlcZip(
 
   const assetEntries = entries.filter((e) => e.name !== "manifest.json" && !e.name.endsWith("/"));
   if (assetEntries.length === 0) {
-    throw new Error("DLC-ZIP enthält keine gültigen PNG-Assets.");
+    throw new Error("DLC-ZIP enthält keine gültigen DLC-Assets.");
   }
   // Pfade vorab komplett validieren
   for (const entry of assetEntries) {
-    validateRelativePngPath(entry.name);
+    validateRelativeAssetPath(entry.name);
   }
 
   // Vorherige Assets dieses Pakets entfernen
@@ -353,7 +365,7 @@ export async function importBrowserDlcZip(
       decoded.push({
         key: `${packId}/${entry.name}`,
         pack_id: packId,
-        blob: new Blob([copy], { type: "image/png" }),
+        blob: new Blob([copy], { type: mimeTypeForAssetPath(entry.name) }),
       });
     }
     const tx = db.transaction(STORE_ASSETS, "readwrite");
@@ -423,4 +435,23 @@ export async function loadBrowserAssetUrl(packId: string, relPath: string): Prom
   })();
   inflightAssetLoads.set(key, task);
   return task;
+}
+
+/** Lädt im Browser/PWA-Modus ein DLC-Asset direkt als ArrayBuffer aus IndexedDB (ohne Blob-URL-Leak). */
+export async function loadBrowserAssetArrayBuffer(
+  packId: string,
+  relPath: string,
+): Promise<ArrayBuffer | null> {
+  const key = `${packId}/${relPath}`;
+  try {
+    const db = await openDlcDb();
+    const tx = db.transaction(STORE_ASSETS, "readonly");
+    const rec = (await idbReq(tx.objectStore(STORE_ASSETS).get(key))) as
+      | StoredAssetRecord
+      | undefined;
+    if (!rec?.blob) return null;
+    return await rec.blob.arrayBuffer();
+  } catch {
+    return null;
+  }
 }

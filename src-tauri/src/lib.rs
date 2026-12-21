@@ -295,8 +295,13 @@ async fn dlc_pick_folder() -> Result<Option<String>, String> {
 pub fn run() {
     tauri::Builder::default()
         .register_uri_scheme_protocol("dlc", |ctx, request| {
+            let range_header = request.headers().get("range").and_then(|v| v.to_str().ok());
             match dlc::dlc_root_dir(ctx.app_handle()) {
-                Ok(root) => dlc::handle_dlc_protocol_request(&root, request.uri().path()),
+                Ok(root) => dlc::handle_dlc_protocol_request_with_range(
+                    &root,
+                    request.uri().path(),
+                    range_header,
+                ),
                 Err(msg) => tauri::http::Response::builder()
                     .status(500)
                     .header("Content-Type", "text/plain; charset=utf-8")

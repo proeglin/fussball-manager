@@ -33,9 +33,9 @@
 
         <header class="flex items-center justify-between gap-3 border-b border-white/15 bg-[#111111] p-4">
           <div class="min-w-0">
-            <Dialog.Title class="text-xl font-bold text-nv-on-dark">Grafik-DLC verwalten</Dialog.Title>
+            <Dialog.Title class="text-xl font-bold text-nv-on-dark">DLC-Pakete verwalten</Dialog.Title>
             <Dialog.Description class="mt-0.5 text-xs text-nv-ash">
-              Optionale HD-Grafikpakete · Speicherort: {isTauri
+              Optionale Grafik- &amp; Stadion-Audio-DLCs · Speicherort: {isTauri
                 ? "Lokales App-Verzeichnis (Tauri · dlc://)"
                 : "IndexedDB (Browser / iPad-PWA)"}
             </Dialog.Description>

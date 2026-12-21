@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onDestroy, onMount } from "svelte";
   import Logo from "./Logo.svelte";
   import {
     api,
@@ -12,6 +13,16 @@
     isUnavailable,
     suspensionShortText,
   } from "./availability";
+  import { anyAudioDlcInstalled } from "./dlc";
+  import {
+    audioMuted,
+    audioVolume,
+    playLiveMatchEvent,
+    setAudioVolume,
+    startLiveMatchAudio,
+    stopLiveMatchAudio,
+    toggleAudioMuted,
+  } from "./matchAudio";
 
   let {
     match,
@@ -27,6 +38,17 @@
   let winnerId = $state<number | null>(null);
   let saving = $state(false);
   let error = $state("");
+  let audioStoppedOnFinish = false;
+
+  onMount(() => {
+    startLiveMatchAudio(match.home_name, match.away_name);
+  });
+
+  onDestroy(() => {
+    if (!audioStoppedOnFinish) {
+      stopLiveMatchAudio(false);
+    }
+  });
 
   // Live-Ticker-Formular
   let minute = $state(1);
@@ -139,6 +161,7 @@
       e = { ...base, type, player: p1 } as MatchEvent;
     }
     events = [...events, e].sort((a, b) => a.minute - b.minute);
+    playLiveMatchEvent(e, match.home_id, match.home_name, match.away_name);
     p1 = p2 = null;
   }
 
@@ -146,6 +169,8 @@
     if (saving) return;
     saving = true;
     error = "";
+    audioStoppedOnFinish = true;
+    stopLiveMatchAudio(true);
     try {
       const r = await api.submitMatch(match.id, events, needsKnockoutDecision ? (winnerId ?? undefined) : undefined);
       await onfinished({ ...r, eventsCount: events.length });
@@ -219,13 +244,54 @@
 
     <!-- Kopfzeile (sticky oben): LIVE-Indikator + Live-Scoreboard (bewusst ohne Schließen-Button) -->
     <header class="shrink-0 border-b border-white/15 bg-[#111111] px-4 py-3.5 md:px-5">
-      <div class="mb-2 flex items-center justify-between gap-2">
-        <span class="nv-badge inline-flex items-center gap-1.5 border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
-          <span class="inline-block size-2 animate-pulse rounded-full bg-nv-primary" aria-hidden="true"></span>
-          LIVE
-        </span>
-        {#if match.round_name}
-          <span class="truncate text-xs font-bold uppercase tracking-wider text-nv-ash">{match.round_name}</span>
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="nv-badge inline-flex items-center gap-1.5 border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
+            <span class="inline-block size-2 animate-pulse rounded-full bg-nv-primary" aria-hidden="true"></span>
+            LIVE
+          </span>
+          {#if match.round_name}
+            <span class="truncate text-xs font-bold uppercase tracking-wider text-nv-ash">{match.round_name}</span>
+          {/if}
+        </div>
+        {#if $anyAudioDlcInstalled}
+          <div
+            class="flex shrink-0 items-center gap-2 rounded-[2px] border border-white/12 bg-[#181818] px-2 py-1"
+            data-testid="live-audio-controls">
+            <button
+              type="button"
+              class="inline-flex size-8 items-center justify-center rounded-[2px] border border-white/15 bg-[#111111] text-nv-on-dark transition-colors hover:border-nv-primary"
+              aria-label={$audioMuted ? "Stadion-Audio einschalten" : "Stadion-Audio stummschalten"}
+              aria-pressed={$audioMuted}
+              data-testid="live-audio-mute-btn"
+              onclick={toggleAudioMuted}>
+              {#if $audioMuted}
+                <svg viewBox="0 0 20 20" class="size-4 text-nv-ash" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor" stroke="none" />
+                  <path d="M13 7.5l4 5M17 7.5l-4 5" stroke-linecap="square" />
+                </svg>
+              {:else}
+                <svg viewBox="0 0 20 20" class="size-4 text-nv-primary" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor" stroke="none" />
+                  <path d="M13 7a4 4 0 0 1 0 6M15.2 4.8a7 7 0 0 1 0 10.4" stroke-linecap="round" />
+                </svg>
+              {/if}
+            </button>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value={$audioVolume}
+              disabled={$audioMuted}
+              aria-label="Stadion-Audio Lautstärke"
+              data-testid="live-audio-volume-slider"
+              class="h-1.5 w-20 cursor-pointer accent-[#76b900] disabled:opacity-40 sm:w-24"
+              oninput={(e) => setAudioVolume(Number((e.currentTarget as HTMLInputElement).value))} />
+            <span class="nv-num w-8 text-right text-[11px] font-bold text-nv-ash">
+              {$audioMuted ? "Aus" : `${$audioVolume}%`}
+            </span>
+          </div>
         {/if}
       </div>
 

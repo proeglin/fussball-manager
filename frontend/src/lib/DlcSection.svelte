@@ -8,11 +8,14 @@
     dlcPacks,
     downloadDlcLatest,
     formatBytesMiB,
+    getExpectedClubAudioCounts,
     getExpectedClubKitCounts,
     getExpectedPlayerFaceCount,
     importDlcLocalFolder,
     importDlcZipFile,
     importDlcZipPath,
+    PACK_CLUB_ANTHEMS,
+    PACK_CLUB_CHANTS,
     PACK_CLUB_KITS,
     PACK_PLAYER_FACES,
     pickDlcFolderPath,
@@ -21,6 +24,7 @@
     removeDlcPack,
     type DlcDownloadProgress,
     type DlcImportProgress,
+    type DlcPackId,
     type DlcPackStatus,
   } from "./dlc";
   import { formatTimestamp } from "./storage";
@@ -45,34 +49,109 @@
 
   const expectedFacesCount = getExpectedPlayerFaceCount();
   const expectedKits = getExpectedClubKitCounts();
+  const expectedAudio = getExpectedClubAudioCounts();
 
-  const playerFacesPack = $derived<DlcPackStatus>(
-    $dlcPacks.find((p) => p.pack_id === PACK_PLAYER_FACES) ?? {
-      pack_id: PACK_PLAYER_FACES,
-      name: "FM27 HD-Spielerbilder",
-      installed: false,
-      version: null,
-      release_tag: null,
-      file_count: 0,
-      total_bytes: 0,
-      installed_at: null,
-    },
-  );
-  const clubKitsPack = $derived<DlcPackStatus>(
-    $dlcPacks.find((p) => p.pack_id === PACK_CLUB_KITS) ?? {
-      pack_id: PACK_CLUB_KITS,
-      name: "FM27 HD-Trikots",
-      installed: false,
-      version: null,
-      release_tag: null,
-      file_count: 0,
-      total_bytes: 0,
-      installed_at: null,
-    },
-  );
+  function getPackStatus(packId: DlcPackId, fallbackName: string): DlcPackStatus {
+    return (
+      $dlcPacks.find((p) => p.pack_id === packId) ?? {
+        pack_id: packId,
+        name: fallbackName,
+        installed: false,
+        version: null,
+        release_tag: null,
+        file_count: 0,
+        total_bytes: 0,
+        installed_at: null,
+      }
+    );
+  }
 
-  const facesAsset = $derived(getDlcAssetForPack(release, PACK_PLAYER_FACES));
-  const kitsAsset = $derived(getDlcAssetForPack(release, PACK_CLUB_KITS));
+  interface PackCardMeta {
+    id: DlcPackId;
+    fallbackName: string;
+    description: string;
+    unitPlural: string;
+    notInstalledLabel: string;
+    removeDoneMessage: string;
+    downloadBtnTestId: string;
+    downloadLinkTestId: string;
+    importZipTestId: string;
+    importFolderTestId: string;
+    statusBadgeTestId: string;
+    removeBtnTestId: string;
+    removeConfirmTestId: string;
+  }
+
+  const graphicsPackMetas: PackCardMeta[] = [
+    {
+      id: PACK_PLAYER_FACES,
+      fallbackName: "FM27 HD-Spielerbilder",
+      description: `Originalgetreue HD-Spielerporträts für bis zu ${expectedFacesCount.toLocaleString("de-DE")} aktuelle Kader-Spieler in Kader, Aufstellung, Transfermarkt, Statistiken & Editor.`,
+      unitPlural: "Bilder",
+      notInstalledLabel: "Nicht installiert · Cartoons aktiv",
+      removeDoneMessage:
+        "FM27 HD-Spielerbilder entfernt. Standard-Cartoons und Initialen sind wieder aktiv.",
+      downloadBtnTestId: "dlc-download-faces-btn",
+      downloadLinkTestId: "dlc-download-faces-link",
+      importZipTestId: "dlc-import-zip-btn",
+      importFolderTestId: "dlc-import-folder-btn",
+      statusBadgeTestId: "dlc-status-badge",
+      removeBtnTestId: "dlc-remove-btn",
+      removeConfirmTestId: "dlc-remove-confirm-btn",
+    },
+    {
+      id: PACK_CLUB_KITS,
+      fallbackName: "FM27 HD-Trikots",
+      description: `Originalgetreue HD-Heim- & Auswärtstrikots (${expectedKits.kits.toLocaleString("de-DE")} Trikots für ${expectedKits.clubs.toLocaleString("de-DE")} Klubs) im Kader-Modal und Spielbericht-Header.`,
+      unitPlural: "Trikots",
+      notInstalledLabel: "Nicht installiert · Ausgeblendet",
+      removeDoneMessage: "FM27 HD-Trikots entfernt. Trikot-Slots wurden sauber ausgeblendet.",
+      downloadBtnTestId: "dlc-download-kits-btn",
+      downloadLinkTestId: "dlc-download-kits-link",
+      importZipTestId: "dlc-kits-import-zip-btn",
+      importFolderTestId: "dlc-kits-import-folder-btn",
+      statusBadgeTestId: "dlc-kits-status-badge",
+      removeBtnTestId: "dlc-kits-remove-btn",
+      removeConfirmTestId: "dlc-kits-remove-confirm-btn",
+    },
+  ];
+
+  const audioPackMetas: PackCardMeta[] = [
+    {
+      id: PACK_CLUB_ANTHEMS,
+      fallbackName: "Stadion-Hymnen & SFX",
+      description: `Vereins- & Torhymnen für ${expectedAudio.anthemClubs.toLocaleString("de-DE")} Klubs plus ${expectedAudio.defaults} normalisierte Stadion-SFX (Anpfiff-/Abpfiff-Pfiffe, Foul-Pfiffe, Buh-Rufe, Jubel & Stadion-Grundrauschen).`,
+      unitPlural: "Audio-Clips",
+      notInstalledLabel: "Nicht installiert · Stumm",
+      removeDoneMessage: "Stadion-Hymnen & SFX entfernt.",
+      downloadBtnTestId: "dlc-download-anthems-btn",
+      downloadLinkTestId: "dlc-download-anthems-link",
+      importZipTestId: "dlc-anthems-import-zip-btn",
+      importFolderTestId: "dlc-anthems-import-folder-btn",
+      statusBadgeTestId: "dlc-anthems-status-badge",
+      removeBtnTestId: "dlc-anthems-remove-btn",
+      removeConfirmTestId: "dlc-anthems-remove-confirm-btn",
+    },
+    {
+      id: PACK_CLUB_CHANTS,
+      fallbackName: "Stadion-Fangesänge",
+      description: `${expectedAudio.chants.toLocaleString("de-DE")} authentische Fangesänge für ${expectedAudio.chantClubs.toLocaleString("de-DE")} Klubs (inkl. Stadion-SFX) für den dynamischen Live-Match-Mixer.`,
+      unitPlural: "Audio-Clips",
+      notInstalledLabel: "Nicht installiert · Ausgeblendet",
+      removeDoneMessage: "Stadion-Fangesänge entfernt.",
+      downloadBtnTestId: "dlc-download-chants-btn",
+      downloadLinkTestId: "dlc-download-chants-link",
+      importZipTestId: "dlc-chants-import-zip-btn",
+      importFolderTestId: "dlc-chants-import-folder-btn",
+      statusBadgeTestId: "dlc-chants-status-badge",
+      removeBtnTestId: "dlc-chants-remove-btn",
+      removeConfirmTestId: "dlc-chants-remove-confirm-btn",
+    },
+  ];
+
+  const allPackMetas = [...graphicsPackMetas, ...audioPackMetas];
+  const metaById = new Map<string, PackCardMeta>(allPackMetas.map((m) => [m.id, m]));
+
   const latestTag = $derived(release?.tagName ?? null);
 
   function setBusyState(next: boolean, packId: string | null = null, label = "") {
@@ -85,6 +164,10 @@
   function hasDlcUpdate(pack: DlcPackStatus): boolean {
     if (!pack.installed || !latestTag) return false;
     return pack.release_tag !== latestTag;
+  }
+
+  function unitForPack(packId: string): string {
+    return metaById.get(packId)?.unitPlural ?? "Dateien";
   }
 
   const progressPercent = $derived.by(() => {
@@ -101,7 +184,7 @@
   const progressDetailText = $derived.by(() => {
     if (downloadProgress) {
       if (downloadProgress.phase === "extracting") {
-        return "Entpacke Original-PNGs verlustfrei …";
+        return "Entpacke DLC-Assets …";
       }
       const dl = formatBytesMiB(downloadProgress.downloaded_bytes);
       if (downloadProgress.total_bytes && downloadProgress.total_bytes > 0) {
@@ -118,13 +201,13 @@
 
   refreshDlcStatus();
 
-  async function handleDownloadLatestClick(packId: string) {
+  async function handleDownloadLatestClick(packId: DlcPackId) {
     if (!isTauri || busy) return;
     error = "";
     message = "";
     confirmRemoveId = null;
     const asset = getDlcAssetForPack(release, packId);
-    const labelName = packId === PACK_CLUB_KITS ? "FM27 HD-Trikots" : "FM27 HD-Spielerbilder";
+    const labelName = metaById.get(packId)?.fallbackName ?? packId;
     setBusyState(true, packId, `Lade ${labelName} von GitHub herunter …`);
     importProgress = null;
     downloadProgress = {
@@ -138,11 +221,11 @@
       const status = await downloadDlcLatest(packId, asset.downloadUrl, latestTag, (p) => {
         downloadProgress = p;
         if (p.phase === "extracting") {
-          busyLabel = `Installiere ${labelName} verlustfrei …`;
+          busyLabel = `Installiere ${labelName} …`;
         }
       });
       const tagNote = status.release_tag ? ` (${status.release_tag})` : "";
-      message = `${status.name}${tagNote} installiert: ${status.file_count.toLocaleString("de-DE")} Original-PNGs (${formatBytesMiB(status.total_bytes)}).`;
+      message = `${status.name}${tagNote} installiert: ${status.file_count.toLocaleString("de-DE")} ${unitForPack(status.pack_id)} (${formatBytesMiB(status.total_bytes)}).`;
     } catch (err) {
       error = String(err);
     } finally {
@@ -162,11 +245,11 @@
       try {
         const picked = await pickDlcZipPath();
         if (!picked) return;
-        setBusyState(true, null, "Entpacke DLC-ZIP verlustfrei …");
+        setBusyState(true, null, "Entpacke DLC-ZIP …");
         importProgress = null;
         downloadProgress = null;
         const status = await importDlcZipPath(picked, latestTag);
-        message = `${status.name} installiert: ${status.file_count.toLocaleString("de-DE")} Original-PNGs (${formatBytesMiB(status.total_bytes)}).`;
+        message = `${status.name} installiert: ${status.file_count.toLocaleString("de-DE")} ${unitForPack(status.pack_id)} (${formatBytesMiB(status.total_bytes)}).`;
       } catch (err) {
         error = String(err);
       } finally {
@@ -200,7 +283,7 @@
         latestTag,
       );
       const tagNote = status.release_tag ? ` (${status.release_tag})` : "";
-      message = `${status.name}${tagNote} installiert: ${status.file_count.toLocaleString("de-DE")} Original-PNGs (${formatBytesMiB(status.total_bytes)}).`;
+      message = `${status.name}${tagNote} installiert: ${status.file_count.toLocaleString("de-DE")} ${unitForPack(status.pack_id)} (${formatBytesMiB(status.total_bytes)}).`;
     } catch (err) {
       error = String(err);
     } finally {
@@ -210,7 +293,7 @@
     }
   }
 
-  async function handleImportFolderClick(packId: string) {
+  async function handleImportFolderClick(packId: DlcPackId) {
     if (!isTauri || busy) return;
     error = "";
     message = "";
@@ -218,18 +301,12 @@
     try {
       const picked = await pickDlcFolderPath();
       if (!picked) return;
-      setBusyState(
-        true,
-        packId,
-        packId === PACK_CLUB_KITS
-          ? "Kopiere passende Original-Trikot-PNGs aus lokalem Ordner …"
-          : "Kopiere passende Original-PNGs aus lokalem Ordner …",
-      );
+      const labelName = metaById.get(packId)?.fallbackName ?? packId;
+      setBusyState(true, packId, `Kopiere ${labelName} aus lokalem Ordner …`);
       importProgress = null;
       downloadProgress = null;
       const status = await importDlcLocalFolder(packId, picked);
-      const unit = packId === PACK_CLUB_KITS ? "Trikots" : "Bilder";
-      message = `${status.name} aus lokalem Ordner importiert: ${status.file_count.toLocaleString("de-DE")} ${unit} (${formatBytesMiB(status.total_bytes)}).`;
+      message = `${status.name} aus lokalem Ordner importiert: ${status.file_count.toLocaleString("de-DE")} ${unitForPack(status.pack_id)} (${formatBytesMiB(status.total_bytes)}).`;
     } catch (err) {
       error = String(err);
     } finally {
@@ -239,18 +316,15 @@
     }
   }
 
-  async function handleRemovePack(packId: string) {
+  async function handleRemovePack(packId: DlcPackId) {
     if (busy) return;
     error = "";
     message = "";
-    setBusyState(true, packId, "Entferne Grafik-DLC …");
+    setBusyState(true, packId, "Entferne DLC-Paket …");
     try {
       await removeDlcPack(packId);
       confirmRemoveId = null;
-      message =
-        packId === PACK_CLUB_KITS
-          ? "FM27 HD-Trikots entfernt. Trikot-Slots wurden sauber ausgeblendet."
-          : "FM27 HD-Spielerbilder entfernt. Standard-Cartoons und Initialen sind wieder aktiv.";
+      message = metaById.get(packId)?.removeDoneMessage ?? "DLC-Paket entfernt.";
     } catch (err) {
       error = String(err);
     } finally {
@@ -259,17 +333,152 @@
   }
 </script>
 
-<div class="space-y-4">
+{#snippet packCard(meta: PackCardMeta)}
+  {@const pack = getPackStatus(meta.id, meta.fallbackName)}
+  {@const asset = getDlcAssetForPack(release, meta.id)}
+  <section class="nv-subpanel space-y-3.5 p-4" data-testid="dlc-pack-{meta.id}">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="min-w-0 space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <h4 class="text-base font-bold text-nv-on-dark">{pack.name}</h4>
+          <span class="nv-badge border border-white/15 bg-[#141414] font-mono text-[10px] text-nv-ash">
+            {meta.id}
+          </span>
+          {#if hasDlcUpdate(pack)}
+            <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-[10px] font-bold text-nv-primary">
+              Update {latestTag} verfügbar
+            </span>
+          {/if}
+        </div>
+        <p class="text-xs text-nv-ash">{meta.description}</p>
+      </div>
+      {#if pack.installed}
+        <span
+          class="nv-badge nv-num shrink-0 border border-nv-primary/60 bg-nv-primary/15 px-2.5 py-1 text-xs font-bold text-nv-primary"
+          data-testid={meta.statusBadgeTestId}>
+          Installiert · {pack.file_count.toLocaleString("de-DE")} {meta.unitPlural} · {formatBytesMiB(pack.total_bytes)}
+        </span>
+      {:else}
+        <span
+          class="nv-badge shrink-0 border border-white/15 bg-[#181818] px-2.5 py-1 text-xs font-bold text-nv-ash"
+          data-testid={meta.statusBadgeTestId}>
+          {meta.notInstalledLabel}
+        </span>
+      {/if}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/10 pt-2.5 text-xs text-nv-ash">
+      <span>
+        GitHub-Stand:
+        <strong class="nv-num text-nv-on-dark">
+          {latestTag ?? "neuestes Release"} (~{formatBytesMiB(asset.size)})
+        </strong>
+      </span>
+      {#if pack.installed}
+        <span>
+          Installierter Stand:
+          <strong class="nv-num text-nv-on-dark">
+            {pack.release_tag ?? (pack.version ? `v${pack.version} (ohne Release-Tag)` : "lokal")}
+          </strong>
+        </span>
+        {#if pack.installed_at}
+          <span>Datum: <strong class="nv-num text-nv-on-dark">{formatTimestamp(pack.installed_at)}</strong></span>
+        {/if}
+      {/if}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+      {#if isTauri}
+        <button
+          type="button"
+          class="nv-btn-primary px-4 text-sm"
+          data-testid={meta.downloadBtnTestId}
+          disabled={busy}
+          onclick={() => handleDownloadLatestClick(meta.id)}>
+          {busy && busyPackId === meta.id
+            ? "Wird geladen …"
+            : pack.installed
+              ? `DLC aktualisieren (~${formatBytesMiB(asset.size)})`
+              : `Neuestes DLC laden (~${formatBytesMiB(asset.size)})`}
+        </button>
+        <button
+          type="button"
+          class="nv-btn-outline px-3.5 text-sm"
+          data-testid={meta.importZipTestId}
+          disabled={busy}
+          onclick={handleImportZipClick}>
+          Lokale ZIP importieren
+        </button>
+        <button
+          type="button"
+          class="nv-btn-outline px-3.5 text-sm"
+          data-testid={meta.importFolderTestId}
+          disabled={busy}
+          onclick={() => handleImportFolderClick(meta.id)}>
+          Lokalen Ordner importieren
+        </button>
+      {:else}
+        <a
+          href={asset.downloadUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nv-btn-primary inline-flex items-center px-4 text-sm no-underline"
+          data-testid={meta.downloadLinkTestId}>
+          DLC herunterladen (~{formatBytesMiB(asset.size)})
+        </a>
+        <button
+          type="button"
+          class="nv-btn-outline px-4 text-sm"
+          data-testid={meta.importZipTestId}
+          disabled={busy}
+          onclick={handleImportZipClick}>
+          {pack.installed ? "ZIP importieren / aktualisieren" : "ZIP importieren"}
+        </button>
+      {/if}
+
+      {#if pack.installed}
+        {#if confirmRemoveId === meta.id}
+          <button
+            type="button"
+            class="nv-btn-danger px-4 text-sm"
+            data-testid={meta.removeConfirmTestId}
+            disabled={busy}
+            onclick={() => handleRemovePack(meta.id)}>
+            Wirklich entfernen
+          </button>
+          <button
+            type="button"
+            class="nv-btn-neutral px-3 text-sm"
+            disabled={busy}
+            onclick={() => (confirmRemoveId = null)}>
+            Abbrechen
+          </button>
+        {:else}
+          <button
+            type="button"
+            class="nv-btn-neutral px-3.5 text-sm text-nv-ash hover:text-nv-on-dark"
+            data-testid={meta.removeBtnTestId}
+            disabled={busy}
+            onclick={() => (confirmRemoveId = meta.id)}>
+            Entfernen
+          </button>
+        {/if}
+      {/if}
+    </div>
+  </section>
+{/snippet}
+
+<div class="space-y-5">
   {#if !isTauri}
     <p
       class="rounded-[2px] border border-nv-primary/35 bg-nv-primary/10 px-3.5 py-2.5 text-xs leading-relaxed text-nv-on-dark"
       data-testid="dlc-ipad-hint">
-      Auf dem iPad zuerst die ZIP über Safari laden, danach hier direkt importieren – Spielstände bleiben erhalten.
+      Auf dem iPad zuerst die gewünschte ZIP über Safari laden, danach hier direkt importieren – Spielstände bleiben erhalten.
     </p>
   {:else}
     <p class="rounded-[2px] border border-white/10 bg-[#111111] px-3.5 py-2.5 text-xs leading-relaxed text-nv-ash">
-      Grafik-DLCs sind vollständig optional und werden getrennt im App-Datenordner gespeichert (bleiben bei
-      App-Updates erhalten). Ohne installiertes Paket nutzt das Spiel automatisch Cartoons und Initialen.
+      Alle Grafik- und Stadion-Audio-DLCs sind vollständig optional und werden getrennt im App-Datenordner gespeichert
+      (bleiben bei App-Updates erhalten).
     </p>
   {/if}
 
@@ -309,282 +518,26 @@
     </div>
   {/if}
 
-  <!-- Paket 1: FM27 HD-Spielerbilder -->
-  <section class="nv-subpanel space-y-3.5 p-4" data-testid="dlc-pack-player-faces">
-    <div class="flex flex-wrap items-start justify-between gap-3">
-      <div class="min-w-0 space-y-1">
-        <div class="flex flex-wrap items-center gap-2">
-          <h3 class="text-base font-bold text-nv-on-dark">{playerFacesPack.name}</h3>
-          <span class="nv-badge border border-white/15 bg-[#141414] font-mono text-[10px] text-nv-ash">
-            player-faces
-          </span>
-          {#if hasDlcUpdate(playerFacesPack)}
-            <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-[10px] font-bold text-nv-primary">
-              Update {latestTag} verfügbar
-            </span>
-          {/if}
-        </div>
-        <p class="text-xs text-nv-ash">
-          Originalgetreue HD-Spielerporträts für bis zu {expectedFacesCount.toLocaleString("de-DE")} aktuelle
-          Kader-Spieler in Kader, Aufstellung, Transfermarkt, Statistiken & Editor.
-        </p>
-      </div>
-      {#if playerFacesPack.installed}
-        <span
-          class="nv-badge nv-num shrink-0 border border-nv-primary/60 bg-nv-primary/15 px-2.5 py-1 text-xs font-bold text-nv-primary"
-          data-testid="dlc-status-badge">
-          Installiert · {playerFacesPack.file_count.toLocaleString("de-DE")} Bilder · {formatBytesMiB(playerFacesPack.total_bytes)}
-        </span>
-      {:else}
-        <span
-          class="nv-badge shrink-0 border border-white/15 bg-[#181818] px-2.5 py-1 text-xs font-bold text-nv-ash"
-          data-testid="dlc-status-badge">
-          Nicht installiert · Cartoons aktiv
-        </span>
-      {/if}
-    </div>
+  <div class="space-y-3" data-testid="dlc-group-graphics">
+    <h3 class="text-xs font-bold uppercase tracking-wider text-nv-ash">Grafik-DLCs</h3>
+    {#each graphicsPackMetas as meta (meta.id)}
+      {@render packCard(meta)}
+    {/each}
+  </div>
 
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/10 pt-2.5 text-xs text-nv-ash">
-      <span>
-        GitHub-Stand:
-        <strong class="nv-num text-nv-on-dark">
-          {latestTag ?? "neuestes Release"} (~{formatBytesMiB(facesAsset.size)})
-        </strong>
-      </span>
-      {#if playerFacesPack.installed}
-        <span>
-          Installierter Stand:
-          <strong class="nv-num text-nv-on-dark">
-            {playerFacesPack.release_tag ?? (playerFacesPack.version ? `v${playerFacesPack.version} (ohne Release-Tag)` : "lokal")}
-          </strong>
-        </span>
-        {#if playerFacesPack.installed_at}
-          <span>Datum: <strong class="nv-num text-nv-on-dark">{formatTimestamp(playerFacesPack.installed_at)}</strong></span>
-        {/if}
-      {/if}
-    </div>
+  <div class="space-y-3" data-testid="dlc-group-audio">
+    <h3 class="text-xs font-bold uppercase tracking-wider text-nv-ash">Stadion-Audio-DLCs</h3>
+    {#each audioPackMetas as meta (meta.id)}
+      {@render packCard(meta)}
+    {/each}
+  </div>
 
-    <div class="flex flex-wrap items-center gap-2 pt-0.5">
-      {#if isTauri}
-        <button
-          type="button"
-          class="nv-btn-primary px-4 text-sm"
-          data-testid="dlc-download-faces-btn"
-          disabled={busy}
-          onclick={() => handleDownloadLatestClick(PACK_PLAYER_FACES)}>
-          {busy && busyPackId === PACK_PLAYER_FACES
-            ? "Wird geladen …"
-            : playerFacesPack.installed
-              ? `DLC aktualisieren (~${formatBytesMiB(facesAsset.size)})`
-              : `Neuestes DLC laden (~${formatBytesMiB(facesAsset.size)})`}
-        </button>
-        <button
-          type="button"
-          class="nv-btn-outline px-3.5 text-sm"
-          data-testid="dlc-import-zip-btn"
-          disabled={busy}
-          onclick={handleImportZipClick}>
-          Lokale ZIP importieren
-        </button>
-        <button
-          type="button"
-          class="nv-btn-outline px-3.5 text-sm"
-          data-testid="dlc-import-folder-btn"
-          disabled={busy}
-          onclick={() => handleImportFolderClick(PACK_PLAYER_FACES)}>
-          Lokalen Ordner importieren
-        </button>
-      {:else}
-        <a
-          href={facesAsset.downloadUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="nv-btn-primary inline-flex items-center px-4 text-sm no-underline"
-          data-testid="dlc-download-faces-link">
-          DLC herunterladen (~{formatBytesMiB(facesAsset.size)})
-        </a>
-        <button
-          type="button"
-          class="nv-btn-outline px-4 text-sm"
-          data-testid="dlc-import-zip-btn"
-          disabled={busy}
-          onclick={handleImportZipClick}>
-          {playerFacesPack.installed ? "ZIP importieren / aktualisieren" : "ZIP importieren"}
-        </button>
-      {/if}
-
-      {#if playerFacesPack.installed}
-        {#if confirmRemoveId === PACK_PLAYER_FACES}
-          <button
-            type="button"
-            class="nv-btn-danger px-4 text-sm"
-            data-testid="dlc-remove-confirm-btn"
-            disabled={busy}
-            onclick={() => handleRemovePack(PACK_PLAYER_FACES)}>
-            Wirklich entfernen
-          </button>
-          <button
-            type="button"
-            class="nv-btn-neutral px-3 text-sm"
-            disabled={busy}
-            onclick={() => (confirmRemoveId = null)}>
-            Abbrechen
-          </button>
-        {:else}
-          <button
-            type="button"
-            class="nv-btn-neutral px-3.5 text-sm text-nv-ash hover:text-nv-on-dark"
-            data-testid="dlc-remove-btn"
-            disabled={busy}
-            onclick={() => (confirmRemoveId = PACK_PLAYER_FACES)}>
-            Entfernen
-          </button>
-        {/if}
-      {/if}
-    </div>
-
-    <input
-      bind:this={fileInput}
-      type="file"
-      accept=".zip,application/zip"
-      class="hidden"
-      tabindex="-1"
-      onchange={handleBrowserFileSelected}
-    />
-  </section>
-
-  <!-- Paket 2: FM27 HD-Trikots -->
-  <section class="nv-subpanel space-y-3.5 p-4" data-testid="dlc-pack-club-kits">
-    <div class="flex flex-wrap items-start justify-between gap-3">
-      <div class="min-w-0 space-y-1">
-        <div class="flex flex-wrap items-center gap-2">
-          <h3 class="text-base font-bold text-nv-on-dark">{clubKitsPack.name}</h3>
-          <span class="nv-badge border border-white/15 bg-[#141414] font-mono text-[10px] text-nv-ash">
-            club-kits
-          </span>
-          {#if hasDlcUpdate(clubKitsPack)}
-            <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-[10px] font-bold text-nv-primary">
-              Update {latestTag} verfügbar
-            </span>
-          {/if}
-        </div>
-        <p class="text-xs text-nv-ash">
-          Originalgetreue HD-Heim- & Auswärtstrikots ({expectedKits.kits.toLocaleString("de-DE")} Trikots
-          für {expectedKits.clubs.toLocaleString("de-DE")} Klubs) im Kader-Modal und Spielbericht-Header.
-        </p>
-      </div>
-      {#if clubKitsPack.installed}
-        <span
-          class="nv-badge nv-num shrink-0 border border-nv-primary/60 bg-nv-primary/15 px-2.5 py-1 text-xs font-bold text-nv-primary"
-          data-testid="dlc-kits-status-badge">
-          Installiert · {clubKitsPack.file_count.toLocaleString("de-DE")} Trikots · {formatBytesMiB(clubKitsPack.total_bytes)}
-        </span>
-      {:else}
-        <span
-          class="nv-badge shrink-0 border border-white/15 bg-[#181818] px-2.5 py-1 text-xs font-bold text-nv-ash"
-          data-testid="dlc-kits-status-badge">
-          Nicht installiert · Ausgeblendet
-        </span>
-      {/if}
-    </div>
-
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/10 pt-2.5 text-xs text-nv-ash">
-      <span>
-        GitHub-Stand:
-        <strong class="nv-num text-nv-on-dark">
-          {latestTag ?? "neuestes Release"} (~{formatBytesMiB(kitsAsset.size)})
-        </strong>
-      </span>
-      {#if clubKitsPack.installed}
-        <span>
-          Installierter Stand:
-          <strong class="nv-num text-nv-on-dark">
-            {clubKitsPack.release_tag ?? (clubKitsPack.version ? `v${clubKitsPack.version} (ohne Release-Tag)` : "lokal")}
-          </strong>
-        </span>
-        {#if clubKitsPack.installed_at}
-          <span>Datum: <strong class="nv-num text-nv-on-dark">{formatTimestamp(clubKitsPack.installed_at)}</strong></span>
-        {/if}
-      {/if}
-    </div>
-
-    <div class="flex flex-wrap items-center gap-2 pt-0.5">
-      {#if isTauri}
-        <button
-          type="button"
-          class="nv-btn-primary px-4 text-sm"
-          data-testid="dlc-download-kits-btn"
-          disabled={busy}
-          onclick={() => handleDownloadLatestClick(PACK_CLUB_KITS)}>
-          {busy && busyPackId === PACK_CLUB_KITS
-            ? "Wird geladen …"
-            : clubKitsPack.installed
-              ? `DLC aktualisieren (~${formatBytesMiB(kitsAsset.size)})`
-              : `Neuestes DLC laden (~${formatBytesMiB(kitsAsset.size)})`}
-        </button>
-        <button
-          type="button"
-          class="nv-btn-outline px-3.5 text-sm"
-          data-testid="dlc-kits-import-zip-btn"
-          disabled={busy}
-          onclick={handleImportZipClick}>
-          Lokale ZIP importieren
-        </button>
-        <button
-          type="button"
-          class="nv-btn-outline px-3.5 text-sm"
-          data-testid="dlc-kits-import-folder-btn"
-          disabled={busy}
-          onclick={() => handleImportFolderClick(PACK_CLUB_KITS)}>
-          Lokalen Ordner importieren
-        </button>
-      {:else}
-        <a
-          href={kitsAsset.downloadUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="nv-btn-primary inline-flex items-center px-4 text-sm no-underline"
-          data-testid="dlc-download-kits-link">
-          DLC herunterladen (~{formatBytesMiB(kitsAsset.size)})
-        </a>
-        <button
-          type="button"
-          class="nv-btn-outline px-4 text-sm"
-          data-testid="dlc-kits-import-zip-btn"
-          disabled={busy}
-          onclick={handleImportZipClick}>
-          {clubKitsPack.installed ? "ZIP importieren / aktualisieren" : "ZIP importieren"}
-        </button>
-      {/if}
-
-      {#if clubKitsPack.installed}
-        {#if confirmRemoveId === PACK_CLUB_KITS}
-          <button
-            type="button"
-            class="nv-btn-danger px-4 text-sm"
-            data-testid="dlc-kits-remove-confirm-btn"
-            disabled={busy}
-            onclick={() => handleRemovePack(PACK_CLUB_KITS)}>
-            Wirklich entfernen
-          </button>
-          <button
-            type="button"
-            class="nv-btn-neutral px-3 text-sm"
-            disabled={busy}
-            onclick={() => (confirmRemoveId = null)}>
-            Abbrechen
-          </button>
-        {:else}
-          <button
-            type="button"
-            class="nv-btn-neutral px-3.5 text-sm text-nv-ash hover:text-nv-on-dark"
-            data-testid="dlc-kits-remove-btn"
-            disabled={busy}
-            onclick={() => (confirmRemoveId = PACK_CLUB_KITS)}>
-            Entfernen
-          </button>
-        {/if}
-      {/if}
-    </div>
-  </section>
+  <input
+    bind:this={fileInput}
+    type="file"
+    accept=".zip,application/zip"
+    class="hidden"
+    tabindex="-1"
+    onchange={handleBrowserFileSelected}
+  />
 </div>
