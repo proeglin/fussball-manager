@@ -93,15 +93,26 @@ fn catalog_has_exact_39_configured_cards_from_sheet() {
         AchievementCondition::AllOtherUnlocked
     );
 
-    // Fertige Gewöhnlich-Karten 01/39–03/39 und 07/39–09/39 haben Artwork, aber kein Reveal-Video
-    for (idx, expected_id, expected_artwork) in [
+    // Alle 16 Gewöhnlich-Karten (01–03, 07–09, 13–14, 18–19, 23–25, 29–30, 34) haben Artwork, aber kein Reveal-Video
+    let expected_common_cards = [
         (0usize, "ach_01", "cards/card_01.webp"),
         (1usize, "ach_02", "cards/card_02.webp"),
         (2usize, "ach_03", "cards/card_03.webp"),
         (6usize, "ach_07", "cards/card_07.webp"),
         (7usize, "ach_08", "cards/card_08.webp"),
         (8usize, "ach_09", "cards/card_09.webp"),
-    ] {
+        (12usize, "ach_13", "cards/card_13.webp"),
+        (13usize, "ach_14", "cards/card_14.webp"),
+        (17usize, "ach_18", "cards/card_18.webp"),
+        (18usize, "ach_19", "cards/card_19.webp"),
+        (22usize, "ach_23", "cards/card_23.webp"),
+        (23usize, "ach_24", "cards/card_24.webp"),
+        (24usize, "ach_25", "cards/card_25.webp"),
+        (28usize, "ach_29", "cards/card_29.webp"),
+        (29usize, "ach_30", "cards/card_30.webp"),
+        (33usize, "ach_34", "cards/card_34.webp"),
+    ];
+    for (idx, expected_id, expected_artwork) in expected_common_cards {
         assert_eq!(entries[idx].id, expected_id);
         assert_eq!(entries[idx].rarity, CardRarity::Common);
         assert_eq!(
@@ -110,6 +121,17 @@ fn catalog_has_exact_39_configured_cards_from_sheet() {
         );
         assert_eq!(entries[idx].card.reveal_video_path, None);
     }
+    let common_entries: Vec<_> = entries
+        .iter()
+        .filter(|e| e.rarity == CardRarity::Common)
+        .collect();
+    assert_eq!(common_entries.len(), 16);
+    assert!(
+        common_entries
+            .iter()
+            .all(|e| e.card.artwork_path.is_some() && e.card.reveal_video_path.is_none()),
+        "Alle 16 Gewöhnlich-Karten müssen ein Artwork und kein Reveal-Video besitzen"
+    );
 
     // Prototyp-Karte 04/39 ("Die Hand Gottes") hat Artwork + Reveal-Video + Freeze/Zoom-Morph-Metadaten
     assert_eq!(entries[3].id, "ach_04");

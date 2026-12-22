@@ -432,6 +432,178 @@ const CARD_PREVIEW_SEEDS: CardPreviewSeed[] = [
         "2008‑2012: Kurzpässe, ein oder zwei Kontakte, Geduld bis zur Lücke: Von 2008 bis 2012 gewinnt Guardiolas Barça 14 von 19 Titeln, und Spanien holt mit diesem Spiel nacheinander die EM 2008, die WM 2010 und die EM 2012.",
     },
   },
+  {
+    achievementId: "ach_13",
+    rarity: "common",
+    category: "transfer_market",
+    description: "Deinen ersten Spielertransfer auf dem Transfermarkt abgeschlossen",
+    historicalBadge: "2001 · TRANSFERMARKT",
+    card: {
+      card_id: "card_13",
+      card_number: "13/39",
+      title: "Der 4-Minuten-Meister",
+      subtitle: "Transfermarkt-Edition",
+      artwork_path: "cards/card_13.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "2001: Am letzten Spieltag wähnt sich der FC Schalke 04 nach einem 5:3 gegen Unterhaching bereits als Meister, bis Patrik Andersson in der 94. Minute per indirektem Freistoß den späten Ausgleich für den FC Bayern in Hamburg erzielt und die Schale nach München holt.",
+    },
+  },
+  {
+    achievementId: "ach_14",
+    rarity: "common",
+    category: "transfer_market",
+    description: "5 Spielertransfers abgeschlossen",
+    historicalBadge: "1970 · TRANSFERMARKT",
+    card: {
+      card_id: "card_14",
+      card_number: "14/39",
+      title: "Gelbe und Rote Karten",
+      subtitle: "Transfermarkt-Edition",
+      artwork_path: "cards/card_14.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1970: Erdacht vom englischen Schiedsrichter Ken Aston nach dem WM‑Viertelfinale England gegen Argentinien 1966, werden die Gelbe und die Rote Karte bei den Olympischen Spielen 1968 getestet und bei der Weltmeisterschaft 1970 eingesetzt, bei der kein Spieler vom Platz fliegt.",
+    },
+  },
+  {
+    achievementId: "ach_18",
+    rarity: "common",
+    category: "statistics",
+    description: "Das Statistik-Center zum ersten Mal geöffnet",
+    historicalBadge: "1996 · STATISTIKEN",
+    card: {
+      card_id: "card_18",
+      card_number: "18/39",
+      title: "Das erste Golden Goal",
+      subtitle: "Statistik-Edition",
+      artwork_path: "cards/card_18.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1996: Oliver Bierhoff erzielt im Finale gegen Tschechien in der Verlängerung das erste „Golden Goal“ der Fußballgeschichte und beendet das Spiel sofort zum 2:1-Titelgewinn für Deutschland.",
+    },
+  },
+  {
+    achievementId: "ach_19",
+    rarity: "common",
+    category: "statistics",
+    description:
+      "Alle Bereiche im Statistik-Center (Torschützen, Vorlagen, Fairplay, Teams & Chronik) angesehen",
+    historicalBadge: "1989 · STATISTIKEN",
+    card: {
+      card_id: "card_19",
+      card_number: "19/39",
+      title: "Hillsborough‑Katastrophe",
+      subtitle: "Statistik-Edition",
+      artwork_path: "cards/card_19.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1989: Am 15. April, im FA‑Cup‑Halbfinale zwischen Liverpool und Nottingham Forest in Sheffield, strömen nach der Öffnung von Tor C Fans in die bereits vollen mittleren Pferche der Leppings‑Lane‑Tribüne: 97 Tote, 766 Verletzte.",
+    },
+  },
+  {
+    achievementId: "ach_23",
+    rarity: "common",
+    category: "tournaments",
+    description: "Den Bereich „Historische Turniere“ zum ersten Mal geöffnet",
+    historicalBadge: "1976 · TURNIERE",
+    card: {
+      card_id: "card_23",
+      card_number: "23/39",
+      title: "Panenkas Lupfer",
+      subtitle: "Turnier-Edition",
+      artwork_path: "cards/card_23.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1976: Im Finale gegen Deutschland entscheidet Antonín Panenka das erste Elfmeterschießen eines großen Turniers mit einem frechen Lupfer in die Tormitte für die Tschechoslowakei.",
+    },
+  },
+  {
+    achievementId: "ach_24",
+    rarity: "common",
+    category: "tournaments",
+    description: "Einen historischen Nationalteam-Kader im Turnier-Archiv geöffnet",
+    historicalBadge: "1979 · TURNIERE",
+    card: {
+      card_id: "card_24",
+      card_number: "24/39",
+      title: "Eine Million Pfund",
+      subtitle: "Turnier-Edition",
+      artwork_path: "cards/card_24.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1979: Am 9. Februar kauft Nottingham Forest Trevor Francis für rund 1,15 Millionen Pfund von Birmingham City, der erste Millionentransfer im britischen Fußball; am 30. Mai bringt sein Kopfballtor Forest den Europapokal der Landesmeister.",
+    },
+  },
+  {
+    achievementId: "ach_25",
+    rarity: "common",
+    category: "tournaments",
+    description: "Dein erstes historisches Turnier (WM oder EM) komplett gespielt und abgeschlossen",
+    historicalBadge: "1966 · TURNIERE",
+    card: {
+      card_id: "card_25",
+      card_number: "25/39",
+      title: "Wembley-Tor",
+      subtitle: "Turnier-Edition",
+      artwork_path: "cards/card_25.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1966: Am 30. Juli in Wembley schlägt England Deutschland nach Verlängerung 4‑2 und gewinnt seine einzige Weltmeisterschaft, dank eines Dreierpacks von Geoff Hurst, dessen zweites Tor, vom Linienrichter Tofiq Bahramov gegeben, bis heute umstritten ist.",
+    },
+  },
+  {
+    achievementId: "ach_29",
+    rarity: "common",
+    category: "editor",
+    description: "Den Datenbank-Editor zum ersten Mal geöffnet",
+    historicalBadge: "2016 · EDITOR",
+    card: {
+      card_id: "card_29",
+      card_number: "29/39",
+      title: "Islands „Huh“-Sensation",
+      subtitle: "Editor-Edition",
+      artwork_path: "cards/card_29.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "2016: EM-Debütant Island (rund 330.000 Einwohner) wirft England im Achtelfinale aus dem Turnier und begeistert mit dem Fangesang der Fans weltweit.",
+    },
+  },
+  {
+    achievementId: "ach_30",
+    rarity: "common",
+    category: "editor",
+    description: "Einen Spieler im Editor bearbeitet und gespeichert",
+    historicalBadge: "2012 · EDITOR",
+    card: {
+      card_id: "card_30",
+      card_number: "30/39",
+      title: "91 Tore in einem Kalenderjahr",
+      subtitle: "Editor-Edition",
+      artwork_path: "cards/card_30.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "2012: Am 22. Dezember in Valladolid erzielt Lionel Messi sein 91. Tor des Kalenderjahres, 79 für den FC Barcelona und 12 für Argentinien.",
+    },
+  },
+  {
+    achievementId: "ach_34",
+    rarity: "common",
+    category: "secret",
+    description:
+      "Ein Spiel mit eigener Aufstellung selbst angepfiffen, mind. 1 Tor eingetragen und gewonnen",
+    historicalBadge: "1988‑1996 · GEHEIMNIS",
+    card: {
+      card_id: "card_34",
+      card_number: "34/39",
+      title: "Cruyffs Dream Team",
+      subtitle: "Geheimnis-Edition",
+      artwork_path: "cards/card_34.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1988‑1996: Ein aufbauender Libero, eine Raute im Mittelfeld, Flügelspieler an der Seitenlinie: Mit diesem 3‑4‑3 holt Johan Cruyff 1992 in Wembley den ersten Europapokal der Landesmeister für den FC Barcelona und gewinnt von 1991 bis 1994 viermal in Folge La Liga.",
+    },
+  },
 ];
 
 export const CARD_PREVIEW_ENTRIES: CardPreviewEntry[] = CARD_PREVIEW_SEEDS.map(createCardPreviewEntry);

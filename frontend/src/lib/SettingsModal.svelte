@@ -326,13 +326,15 @@
             <section class="space-y-3" data-testid="settings-card-preview-section">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 class="text-sm font-bold uppercase tracking-wider text-nv-primary">
-                  Sammelkarten-Vorschau
+                  Sammelkarten-Vorschau ({CARD_PREVIEW_ENTRIES.length})
                 </h2>
                 <span class="text-[11px] text-nv-ash">
                   Reine Vorschau · 0 Karten werden im Profil freigeschaltet
                 </span>
               </div>
-              <div class="nv-subpanel divide-y divide-white/10">
+              <div
+                class="nv-subpanel scroll-y max-h-[340px] divide-y divide-white/10"
+                data-testid="settings-card-preview-list">
                 {#each CARD_PREVIEW_ENTRIES as entry (entry.achievementId)}
                   {@const thumbUrl = resolveCardAssetUrl(entry.card.artwork_path)}
                   <div

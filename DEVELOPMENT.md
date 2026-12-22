@@ -109,20 +109,20 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   Freischalt-Bedingung, komplett ohne Video; konsistent auch beim Klick auf freigeschaltete Karten ohne Video in
   `AchievementsModal.svelte`) öffnet. Dazu kommt die wiederverwendbare **3D-Holografie-Sammelkarte** (`TradingCard.svelte`,
   2:3-Format, interaktiver 3D-Tilt & Refractor-/Bronze-Glanz, `prefers-reduced-motion`-konform).
-  Aktiv eingebundene Karten (Artworks `01–04` & `07–09`): `01/39 · Der totale Fußball` (`ach_01`, `Gewöhnlich`,
-  `frontend/public/cards/card_01.webp`, Trigger `first_matchday_completed` beim ersten abgeschlossenen Spieltag einer neuen Saison),
-  `02/39 · Das italienische 3‑5‑2` (`ach_02`, `Gewöhnlich`, `frontend/public/cards/card_02.webp`, Trigger `lineup_saved`),
-  `03/39 · Schande von Gijón` (`ach_03`, `Gewöhnlich`, `frontend/public/cards/card_03.webp`, Trigger `hinrunde_completed`),
-  `04/39 · Die Hand Gottes` (`ach_04`, `Selten`, `frontend/public/cards/card_04.webp`,
-  `frontend/public/cards/card_04_reveal.mp4` (H.264 Main@4.0 `1280×720` 30fps + AAC-LC 48 kHz `-16 LUFS`, `+faststart`)
-  sowie `reveal_freeze_at_sec: 10.2` / `reveal_zoom_origin: [0.498, 0.378]`),
-  `07/39 · Das Drama von Pasadena` (`ach_07`, `Gewöhnlich`, `frontend/public/cards/card_07.webp`, Trigger `manual_matches_played >= 1`),
-  `08/39 · Das Wunder von Bern` (`ach_08`, `Gewöhnlich`, `frontend/public/cards/card_08.webp`, Trigger `manual_matches_played >= 5`)
-  und `09/39 · Tiki‑Taka` (`ach_09`, `Gewöhnlich`, `frontend/public/cards/card_09.webp`, Trigger `manual_matches_played >= 10`).
-  Alle sieben sind datengetrieben über
-  `CARD_PREVIEW_ENTRIES` in `frontend/src/lib/cardAssets.ts` und die kompakte Vorschauliste in `SettingsModal.svelte`
-  (**„Popup + Karte testen“** bzw. **„Popup + Reveal testen“** / **„Video direkt“**) sofort als reine Vorschau
-  (0 Profil-Unlocks) abrufbar.
+  Aktiv eingebundene Karten (alle 16/16 `Gewöhnlich`-Karten + `04/39 Selten` = 17 fertige Artworks):
+  `01/39 · Der totale Fußball` (`ach_01`), `02/39 · Das italienische 3‑5‑2` (`ach_02`), `03/39 · Schande von Gijón` (`ach_03`),
+  `07/39 · Das Drama von Pasadena` (`ach_07`), `08/39 · Das Wunder von Bern` (`ach_08`), `09/39 · Tiki‑Taka` (`ach_09`),
+  `13/39 · Der 4-Minuten-Meister` (`ach_13`), `14/39 · Gelbe und Rote Karten` (`ach_14`),
+  `18/39 · Das erste Golden Goal` (`ach_18`), `19/39 · Hillsborough‑Katastrophe` (`ach_19`),
+  `23/39 · Panenkas Lupfer` (`ach_23`), `24/39 · Eine Million Pfund` (`ach_24`), `25/39 · Wembley-Tor` (`ach_25`),
+  `29/39 · Islands „Huh“-Sensation` (`ach_29`), `30/39 · 91 Tore in einem Kalenderjahr` (`ach_30`) und
+  `34/39 · Cruyffs Dream Team` (`ach_34`) – jeweils als `848×1264` WebP-Artwork unter `frontend/public/cards/card_XX.webp`
+  ohne Reveal-Video – sowie `04/39 · Die Hand Gottes` (`ach_04`, `Selten`, `frontend/public/cards/card_04.webp`,
+  `frontend/public/cards/card_04_reveal.mp4` [H.264 Main@4.0 `1280×720` 30fps + AAC-LC 48 kHz `-16 LUFS`, `+faststart`],
+  `reveal_freeze_at_sec: 10.2` / `reveal_zoom_origin: [0.498, 0.378]`).
+  Alle 17 sind datengetrieben über `CARD_PREVIEW_ENTRIES` in `frontend/src/lib/cardAssets.ts` und die kompakte,
+  scrollbare Vorschauliste (`max-h-[340px]`) in `SettingsModal.svelte` (**„Popup + Karte testen“** bzw.
+  **„Popup + Reveal testen“** / **„Video direkt“**) sofort als reine Vorschau (0 Profil-Unlocks) abrufbar.
   `sw.js` streamt `./cards/*.mp4` (Range-Requests) direkt über das Netzwerk und cacht Karten-Artworks Network-First im
   eigenen `CARD_CACHE` (`saison-cards-v1`).
   **Weitere Artworks/Videos ergänzen (ohne Code-Umbau):**
