@@ -1,5 +1,5 @@
 // Einheitliche Spielstand-Persistenz: Tauri-Dateisystem (Desktop) oder IndexedDB (Browser/PWA).
-// IndexedDB wird im Browser/iPad-PWA direkt genutzt, da volle 13-Wettbewerbe-Spielstände > 1,3 MB groß sind.
+// IndexedDB wird im Browser/iPad-PWA strikt pro angemeldetem Benutzer (`user:<slug>:`) getrennt.
 import {
   api,
   type AchievementEvent,
@@ -11,6 +11,7 @@ import {
   type TournamentView,
 } from "./api";
 import { isTauri, tauriInvoke } from "./api/transport";
+import { getActiveUserSlug, registerLegacyIndexedDbMigrator } from "./auth";
 
 const DB_NAME = "fussball-saison-saves";
 const DB_VERSION = 4;
@@ -19,10 +20,10 @@ const STORE_SLOTS = "slots";
 const STORE_CUSTOM_DB = "custom_db";
 const STORE_TOURNAMENT = "tournament_autosave";
 const STORE_ACHIEVEMENTS = "achievements";
-const AUTOSAVE_KEY = "current";
-const CUSTOM_DB_KEY = "current";
-const TOURNAMENT_KEY = "tournament_autosave";
-const ACHIEVEMENTS_KEY = "profile";
+const LEGACY_AUTOSAVE_KEY = "current";
+const LEGACY_CUSTOM_DB_KEY = "current";
+const LEGACY_TOURNAMENT_KEY = "tournament_autosave";
+const LEGACY_ACHIEVEMENTS_KEY = "profile";
 
 interface StoredRecord {
   id: string;
@@ -37,6 +38,22 @@ interface StoredCustomDbRecord {
   id: string;
   updated_at: string;
   json: string;
+}
+
+function requireActiveSlug(): string {
+  const slug = getActiveUserSlug();
+  if (!slug) {
+    throw new Error("Nicht angemeldet. Bitte zuerst einloggen.");
+  }
+  return slug;
+}
+
+function userPrefix(slug: string): string {
+  return `user:${slug}:`;
+}
+
+function scopedKey(slug: string, key: string): string {
+  return `${userPrefix(slug)}${key}`;
 }
 
 let dbPromise: Promise<IDBDatabase> | null = null;
@@ -91,9 +108,9 @@ function toSlotInfo(rec: StoredRecord): SaveSlotInfo {
   };
 }
 
-function makeBrowserSlotId(name: string, savedAt: string): string {
+function makeBrowserSlotId(slug: string, name: string, savedAt: string): string {
   const ts = savedAt.replace(/[^a-zA-Z0-9]/g, "").slice(0, 15);
-  const slug = name
+  const slugName = name
     .toLowerCase()
     .replace(/ä/g, "ae")
     .replace(/ö/g, "oe")
@@ -103,10 +120,10 @@ function makeBrowserSlotId(name: string, savedAt: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 36);
   const rand = Math.random().toString(36).slice(2, 6);
-  return `${ts}_${slug || "spielstand"}_${rand}`;
+  return scopedKey(slug, `${ts}_${slugName || "spielstand"}_${rand}`);
 }
 
-async function idbPut(storeName: string, rec: StoredRecord): Promise<void> {
+async function idbPut<T extends { id: string }>(storeName: string, rec: T): Promise<void> {
   const db = await openDb();
   const tx = db.transaction(storeName, "readwrite");
   tx.objectStore(storeName).put(rec);
@@ -117,16 +134,16 @@ async function idbPut(storeName: string, rec: StoredRecord): Promise<void> {
   });
 }
 
-async function idbGet(storeName: string, key: string): Promise<StoredRecord | undefined> {
+async function idbGet<T>(storeName: string, key: string): Promise<T | undefined> {
   const db = await openDb();
   const tx = db.transaction(storeName, "readonly");
-  return idbReq<StoredRecord | undefined>(tx.objectStore(storeName).get(key));
+  return idbReq<T | undefined>(tx.objectStore(storeName).get(key));
 }
 
-async function idbGetAll(storeName: string): Promise<StoredRecord[]> {
+async function idbGetAll<T>(storeName: string): Promise<T[]> {
   const db = await openDb();
   const tx = db.transaction(storeName, "readonly");
-  return idbReq<StoredRecord[]>(tx.objectStore(storeName).getAll());
+  return idbReq<T[]>(tx.objectStore(storeName).getAll());
 }
 
 async function idbDelete(storeName: string, key: string): Promise<void> {
@@ -139,15 +156,72 @@ async function idbDelete(storeName: string, key: string): Promise<void> {
   });
 }
 
+async function migrateSingleRecord<T extends { id: string }>(
+  storeName: string,
+  legacyKey: string,
+  targetKey: string,
+): Promise<void> {
+  const legacy = await idbGet<T>(storeName, legacyKey);
+  if (!legacy) return;
+  const existing = await idbGet<T>(storeName, targetKey);
+  if (!existing) {
+    await idbPut(storeName, { ...legacy, id: targetKey });
+  }
+  await idbDelete(storeName, legacyKey);
+}
+
+/**
+ * Migriert un-gescopte Legacy-IndexedDB-Daten einmalig und verlustfrei in den Bereich von `admin`.
+ * Globale DLCs (`fussball-saison-dlc`) bleiben unberührt.
+ */
+export async function migrateLegacyIndexedDbToUser(slug: string): Promise<void> {
+  if (isTauri || typeof indexedDB === "undefined") return;
+  await migrateSingleRecord<StoredRecord>(
+    STORE_AUTOSAVE,
+    LEGACY_AUTOSAVE_KEY,
+    scopedKey(slug, LEGACY_AUTOSAVE_KEY),
+  );
+  await migrateSingleRecord<StoredCustomDbRecord>(
+    STORE_CUSTOM_DB,
+    LEGACY_CUSTOM_DB_KEY,
+    scopedKey(slug, LEGACY_CUSTOM_DB_KEY),
+  );
+  await migrateSingleRecord<StoredCustomDbRecord>(
+    STORE_TOURNAMENT,
+    LEGACY_TOURNAMENT_KEY,
+    scopedKey(slug, LEGACY_TOURNAMENT_KEY),
+  );
+  await migrateSingleRecord<StoredCustomDbRecord>(
+    STORE_ACHIEVEMENTS,
+    LEGACY_ACHIEVEMENTS_KEY,
+    scopedKey(slug, LEGACY_ACHIEVEMENTS_KEY),
+  );
+
+  const allSlots = await idbGetAll<StoredRecord>(STORE_SLOTS);
+  for (const rec of allSlots) {
+    if (!rec.id.startsWith("user:")) {
+      const targetId = scopedKey(slug, rec.id);
+      const existing = await idbGet<StoredRecord>(STORE_SLOTS, targetId);
+      if (!existing) {
+        await idbPut(STORE_SLOTS, { ...rec, id: targetId });
+      }
+      await idbDelete(STORE_SLOTS, rec.id);
+    }
+  }
+}
+
+registerLegacyIndexedDbMigrator(migrateLegacyIndexedDbToUser);
+
 export const saveStorage = {
   async saveAutosave(): Promise<SaveSlotInfo> {
     const savedAt = new Date().toISOString();
     if (isTauri) {
       return tauriInvoke<SaveSlotInfo>("save_autosave", { savedAt });
     }
+    const slug = requireActiveSlug();
     const [json, meta] = await Promise.all([api.exportSaveJson("Auto-Save", savedAt), api.saveMeta()]);
     const rec: StoredRecord = {
-      id: AUTOSAVE_KEY,
+      id: scopedKey(slug, LEGACY_AUTOSAVE_KEY),
       name: "Auto-Save",
       saved_at: savedAt,
       meta: { ...meta, name: "Auto-Save" },
@@ -162,7 +236,8 @@ export const saveStorage = {
     if (isTauri) {
       return tauriInvoke<SaveSlotInfo | null>("get_autosave_info");
     }
-    const rec = await idbGet(STORE_AUTOSAVE, AUTOSAVE_KEY);
+    const slug = requireActiveSlug();
+    const rec = await idbGet<StoredRecord>(STORE_AUTOSAVE, scopedKey(slug, LEGACY_AUTOSAVE_KEY));
     return rec ? toSlotInfo(rec) : null;
   },
 
@@ -170,7 +245,8 @@ export const saveStorage = {
     if (isTauri) {
       return tauriInvoke<LoadedSave | null>("load_autosave");
     }
-    const rec = await idbGet(STORE_AUTOSAVE, AUTOSAVE_KEY);
+    const slug = requireActiveSlug();
+    const rec = await idbGet<StoredRecord>(STORE_AUTOSAVE, scopedKey(slug, LEGACY_AUTOSAVE_KEY));
     if (!rec) return null;
     const overview = await api.importSaveJson(rec.json);
     const meta = await api.saveMeta();
@@ -181,8 +257,11 @@ export const saveStorage = {
     if (isTauri) {
       return tauriInvoke<SaveSlotInfo[]>("list_save_slots");
     }
-    const all = await idbGetAll(STORE_SLOTS);
+    const slug = requireActiveSlug();
+    const prefix = userPrefix(slug);
+    const all = await idbGetAll<StoredRecord>(STORE_SLOTS);
     return all
+      .filter((rec) => rec.id.startsWith(prefix))
       .map(toSlotInfo)
       .sort((a, b) => b.saved_at.localeCompare(a.saved_at) || a.name.localeCompare(b.name));
   },
@@ -196,9 +275,10 @@ export const saveStorage = {
     if (isTauri) {
       return tauriInvoke<SaveSlotInfo>("save_slot", { name: trimmed, savedAt });
     }
+    const slug = requireActiveSlug();
     const [json, meta] = await Promise.all([api.exportSaveJson(trimmed, savedAt), api.saveMeta()]);
     const rec: StoredRecord = {
-      id: makeBrowserSlotId(trimmed, savedAt),
+      id: makeBrowserSlotId(slug, trimmed, savedAt),
       name: trimmed,
       saved_at: savedAt,
       meta: { ...meta, name: trimmed },
@@ -213,7 +293,11 @@ export const saveStorage = {
     if (isTauri) {
       return tauriInvoke<LoadedSave>("load_slot", { id });
     }
-    const rec = await idbGet(STORE_SLOTS, id);
+    const slug = requireActiveSlug();
+    if (!id.startsWith(userPrefix(slug))) {
+      throw new Error("Speicherstand nicht gefunden.");
+    }
+    const rec = await idbGet<StoredRecord>(STORE_SLOTS, id);
     if (!rec) {
       throw new Error("Speicherstand nicht gefunden.");
     }
@@ -226,6 +310,10 @@ export const saveStorage = {
     if (isTauri) {
       await tauriInvoke<void>("delete_slot", { id });
       return;
+    }
+    const slug = requireActiveSlug();
+    if (!id.startsWith(userPrefix(slug))) {
+      throw new Error("Speicherstand nicht gefunden.");
     }
     await idbDelete(STORE_SLOTS, id);
   },
@@ -254,14 +342,14 @@ export const saveStorage = {
   },
 };
 
-/** Dauerhafte Custom-Datenbank-Persistenz: Tauri schreibt automatisch auf Platte; Browser/PWA nutzt IndexedDB `custom_db`. */
+/** Dauerhafte Custom-Datenbank-Persistenz: Tauri schreibt pro User auf Platte; Browser/PWA nutzt IndexedDB `user:<slug>:current`. */
 export const customDbStorage = {
   async loadIntoCore(): Promise<void> {
     if (isTauri) return;
-    const db = await openDb();
-    const tx = db.transaction(STORE_CUSTOM_DB, "readonly");
-    const rec = await idbReq<StoredCustomDbRecord | undefined>(
-      tx.objectStore(STORE_CUSTOM_DB).get(CUSTOM_DB_KEY),
+    const slug = requireActiveSlug();
+    const rec = await idbGet<StoredCustomDbRecord>(
+      STORE_CUSTOM_DB,
+      scopedKey(slug, LEGACY_CUSTOM_DB_KEY),
     );
     if (rec?.json) {
       await api.importCustomDb(rec.json);
@@ -270,38 +358,31 @@ export const customDbStorage = {
 
   async persistFromCore(): Promise<void> {
     if (isTauri) return;
+    const slug = requireActiveSlug();
     const json = await api.exportCustomDb();
     const rec: StoredCustomDbRecord = {
-      id: CUSTOM_DB_KEY,
+      id: scopedKey(slug, LEGACY_CUSTOM_DB_KEY),
       updated_at: new Date().toISOString(),
       json,
     };
-    const db = await openDb();
-    const tx = db.transaction(STORE_CUSTOM_DB, "readwrite");
-    tx.objectStore(STORE_CUSTOM_DB).put(rec);
-    await new Promise<void>((resolve, reject) => {
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error ?? new Error("Custom-Datenbank konnte nicht in IndexedDB gespeichert werden."));
-      tx.onabort = () => reject(tx.error ?? new Error("IndexedDB-Transaktion abgebrochen."));
-    });
+    await idbPut(STORE_CUSTOM_DB, rec);
   },
 };
 
 /**
- * Strikt getrennte Auto-Save-Persistenz für Historische Turniere:
- * - Tauri: `<app_data_dir>/saves/tournament-autosave.json`
- * - Browser/PWA: eigener IndexedDB-Key `tournament_autosave`
- * Berührt den Liga-Auto-Save niemals!
+ * Strikt getrennte Auto-Save-Persistenz für Historische Turniere pro Benutzer:
+ * - Tauri: `<app_data_dir>/users/<slug>/saves/tournament-autosave.json`
+ * - Browser/PWA: IndexedDB-Key `user:<slug>:tournament_autosave`
  */
 export const tournamentStorage = {
   async loadIntoCore(): Promise<TournamentView | null> {
     if (isTauri) {
       return tauriInvoke<TournamentView | null>("load_tournament_autosave");
     }
-    const db = await openDb();
-    const tx = db.transaction(STORE_TOURNAMENT, "readonly");
-    const rec = await idbReq<StoredCustomDbRecord | undefined>(
-      tx.objectStore(STORE_TOURNAMENT).get(TOURNAMENT_KEY),
+    const slug = requireActiveSlug();
+    const rec = await idbGet<StoredCustomDbRecord>(
+      STORE_TOURNAMENT,
+      scopedKey(slug, LEGACY_TOURNAMENT_KEY),
     );
     if (!rec?.json) return null;
     return api.tournamentImportJson(rec.json);
@@ -312,20 +393,14 @@ export const tournamentStorage = {
       await tauriInvoke<boolean>("save_tournament_autosave");
       return;
     }
+    const slug = requireActiveSlug();
     const json = await api.tournamentExportJson();
     const rec: StoredCustomDbRecord = {
-      id: TOURNAMENT_KEY,
+      id: scopedKey(slug, LEGACY_TOURNAMENT_KEY),
       updated_at: new Date().toISOString(),
       json,
     };
-    const db = await openDb();
-    const tx = db.transaction(STORE_TOURNAMENT, "readwrite");
-    tx.objectStore(STORE_TOURNAMENT).put(rec);
-    await new Promise<void>((resolve, reject) => {
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error ?? new Error("Turnierstand konnte nicht in IndexedDB gespeichert werden."));
-      tx.onabort = () => reject(tx.error ?? new Error("IndexedDB-Transaktion abgebrochen."));
-    });
+    await idbPut(STORE_TOURNAMENT, rec);
   },
 
   async clear(): Promise<void> {
@@ -333,23 +408,24 @@ export const tournamentStorage = {
       await tauriInvoke<void>("clear_tournament_autosave");
       return;
     }
-    await idbDelete(STORE_TOURNAMENT, TOURNAMENT_KEY);
+    const slug = requireActiveSlug();
+    await idbDelete(STORE_TOURNAMENT, scopedKey(slug, LEGACY_TOURNAMENT_KEY));
   },
 };
 
 /**
- * Spielstandübergreifende Achievement- & Sammelkarten-Persistenz (Profil-Ebene):
- * - Tauri: automatisch atomar unter `<app_data_dir>/profile/achievements.json`
- * - Browser/PWA: eigener IndexedDB-Store `achievements` (bleibt bei Spielstand-Wechsel erhalten)
+ * Spielstandübergreifende Achievement- & Sammelkarten-Persistenz pro Benutzer:
+ * - Tauri: automatisch atomar unter `<app_data_dir>/users/<slug>/profile/achievements.json`
+ * - Browser/PWA: IndexedDB-Store `achievements`, Key `user:<slug>:profile`
  */
 export const achievementsStorage = {
   async loadIntoCore(): Promise<AchievementsOverview> {
     if (!isTauri) {
       try {
-        const db = await openDb();
-        const tx = db.transaction(STORE_ACHIEVEMENTS, "readonly");
-        const rec = await idbReq<StoredCustomDbRecord | undefined>(
-          tx.objectStore(STORE_ACHIEVEMENTS).get(ACHIEVEMENTS_KEY),
+        const slug = requireActiveSlug();
+        const rec = await idbGet<StoredCustomDbRecord>(
+          STORE_ACHIEVEMENTS,
+          scopedKey(slug, LEGACY_ACHIEVEMENTS_KEY),
         );
         if (rec?.json) {
           return await api.achievementsImportProfile(rec.json);
@@ -363,21 +439,14 @@ export const achievementsStorage = {
 
   async persistFromCore(): Promise<void> {
     if (isTauri) return;
+    const slug = requireActiveSlug();
     const json = await api.achievementsExportProfile();
     const rec: StoredCustomDbRecord = {
-      id: ACHIEVEMENTS_KEY,
+      id: scopedKey(slug, LEGACY_ACHIEVEMENTS_KEY),
       updated_at: new Date().toISOString(),
       json,
     };
-    const db = await openDb();
-    const tx = db.transaction(STORE_ACHIEVEMENTS, "readwrite");
-    tx.objectStore(STORE_ACHIEVEMENTS).put(rec);
-    await new Promise<void>((resolve, reject) => {
-      tx.oncomplete = () => resolve();
-      tx.onerror = () =>
-        reject(tx.error ?? new Error("Achievement-Profil konnte nicht in IndexedDB gespeichert werden."));
-      tx.onabort = () => reject(tx.error ?? new Error("IndexedDB-Transaktion abgebrochen."));
-    });
+    await idbPut(STORE_ACHIEVEMENTS, rec);
   },
 
   async recordEvent(event: AchievementEvent): Promise<AchievementRecordResult> {

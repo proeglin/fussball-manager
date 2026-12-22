@@ -167,9 +167,15 @@ zurück → Frontend rendert. Es gibt **keine** zweite Logik im Frontend: Tabell
 Transferregeln leben ausschließlich in `sim-core`. Der Spielstand ist komplett serialisierbar
 (`export_state`/`import_state`).
 
-**Designregel:** `sim-core` hängt nur von `serde` und `serde_json` ab (keine Dateisystem-, Thread-, Zeit- oder
+**Designregel:** `sim-core` hängt nur von `serde`, `serde_json` und `sha2` ab (keine Dateisystem-, Thread-, Zeit- oder
 Tauri-Abhängigkeit), damit es nach WASM kompiliert. Das ist per `cargo check -p sim-wasm --target
 wasm32-unknown-unknown` geprüft (siehe 4.1).
+
+**Authentifizierung & Mehrbenutzer-Datentrennung:**
+- Beim Start erscheint immer das blockierende `LoginModal.svelte` (kein automatisches stilles Einloggen). Beim allerersten Start wird automatisch der Standard-Testbenutzer `admin` mit Passwort `123` angelegt; eventuell vorhandene un-gescopte Legacy-Daten werden verlustfrei in den Bereich von `admin` migriert.
+- Passwörter werden ausschließlich gesalzen via PBKDF2-HMAC-SHA256 (`sim-core::password`) gespeichert (`<app_data_dir>/users.json` in Tauri bzw. `localStorage` `fussball_saison_auth_users_v1` in der Web-/iPad-PWA über WASM-Exports `auth_hash_password`/`auth_verify_password`, sodass auch unsicheres HTTP-LAN-Testing ohne `crypto.subtle` funktioniert).
+- Jeder Benutzer hat strikt getrennte Daten für Datenbank-Overrides, Achievements/Sammelkarten und Speicherstände (`<app_data_dir>/users/<slug>/{saves,custom-db,profile}` bzw. IndexedDB-Keys `user:<slug>:*`), während globale Grafik- & Audio-DLCs geteilt bleiben. Bei Login/Logout wird der komplette Backend-/WASM-Zustand atomar umgeladen bzw. zurückgesetzt (`auth_status`, `auth_login`, `auth_register`, `auth_change_password`, `auth_logout`).
+- In `SettingsModal.svelte` („Konto & Passwort“) können angemeldete Benutzer ihr Passwort ändern oder sich zum Benutzerwechsel abmelden.
 
 ---
 

@@ -27,48 +27,54 @@ pub struct LoadedSave {
     pub meta: SaveMeta,
 }
 
-/// Liefert das Basisverzeichnis für Spielstände (`<app_data_dir>/saves`).
-/// Optional über `FUSSBALL_SAISON_SAVE_DIR` für isolierte Tests überschreibbar.
-pub fn saves_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    if let Ok(override_dir) = std::env::var("FUSSBALL_SAISON_SAVE_DIR") {
+/// Liefert das Basis-App-Data-Verzeichnis.
+/// Optional über `FUSSBALL_SAISON_DATA_DIR` für isolierte Tests überschreibbar.
+pub fn app_data_root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    if let Ok(override_dir) = std::env::var("FUSSBALL_SAISON_DATA_DIR") {
         let trimmed = override_dir.trim();
         if !trimmed.is_empty() {
             let p = PathBuf::from(trimmed);
-            fs::create_dir_all(p.join("slots"))
-                .map_err(|e| format!("Speicherverzeichnis konnte nicht erstellt werden: {e}"))?;
+            fs::create_dir_all(&p)
+                .map_err(|e| format!("App-Datenverzeichnis konnte nicht erstellt werden: {e}"))?;
             return Ok(p);
         }
     }
     let base = app
         .path()
         .app_data_dir()
-        .map_err(|e| format!("App-Data-Verzeichnis nicht verfügbar: {e}"))?
-        .join("saves");
+        .map_err(|e| format!("App-Data-Verzeichnis nicht verfügbar: {e}"))?;
+    fs::create_dir_all(&base)
+        .map_err(|e| format!("App-Datenverzeichnis konnte nicht erstellt werden: {e}"))?;
+    Ok(base)
+}
+
+/// Liefert das benutzerisolierte Basisverzeichnis für Spielstände (`<root>/users/<slug>/saves`).
+pub fn saves_dir_for_user(root: &Path, slug: &str) -> Result<PathBuf, String> {
+    let user_dir = crate::auth::user_root_dir(root, slug)?;
+    let base = user_dir.join("saves");
     fs::create_dir_all(base.join("slots"))
         .map_err(|e| format!("Speicherverzeichnis konnte nicht erstellt werden: {e}"))?;
     Ok(base)
 }
 
-/// Liefert den Dateipfad für die dauerhafte Custom-Datenbank (`<app_data_dir>/custom-db/squad-overrides.json`).
-/// Optional über `FUSSBALL_SAISON_CUSTOM_DB_DIR` für isolierte Tests überschreibbar.
-pub fn custom_db_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    if let Ok(override_dir) = std::env::var("FUSSBALL_SAISON_CUSTOM_DB_DIR") {
-        let trimmed = override_dir.trim();
-        if !trimmed.is_empty() {
-            let dir = PathBuf::from(trimmed);
-            fs::create_dir_all(&dir)
-                .map_err(|e| format!("Custom-DB-Verzeichnis konnte nicht erstellt werden: {e}"))?;
-            return Ok(dir.join("squad-overrides.json"));
-        }
-    }
-    let dir = app
-        .path()
-        .app_data_dir()
-        .map_err(|e| format!("App-Data-Verzeichnis nicht verfügbar: {e}"))?
-        .join("custom-db");
+/// Liefert den benutzerisolierten Dateipfad für die dauerhafte Custom-Datenbank
+/// (`<root>/users/<slug>/custom-db/squad-overrides.json`).
+pub fn custom_db_path_for_user(root: &Path, slug: &str) -> Result<PathBuf, String> {
+    let user_dir = crate::auth::user_root_dir(root, slug)?;
+    let dir = user_dir.join("custom-db");
     fs::create_dir_all(&dir)
         .map_err(|e| format!("Custom-DB-Verzeichnis konnte nicht erstellt werden: {e}"))?;
     Ok(dir.join("squad-overrides.json"))
+}
+
+/// Liefert den benutzerisolierten Dateipfad für das Achievement-Profil
+/// (`<root>/users/<slug>/profile/achievements.json`).
+pub fn achievements_path_for_user(root: &Path, slug: &str) -> Result<PathBuf, String> {
+    let user_dir = crate::auth::user_root_dir(root, slug)?;
+    let dir = user_dir.join("profile");
+    fs::create_dir_all(&dir)
+        .map_err(|e| format!("Profil-Verzeichnis konnte nicht erstellt werden: {e}"))?;
+    Ok(dir.join("achievements.json"))
 }
 
 /// Liest die dauerhafte Custom-Datenbank (oder liefert eine leere, falls noch nicht vorhanden).
@@ -85,29 +91,6 @@ pub fn read_custom_db(path: &Path) -> Result<CustomDatabase, String> {
 pub fn write_custom_db(path: &Path, db: &CustomDatabase) -> Result<(), String> {
     let json = db.to_json()?;
     atomic_write(path, &json)
-}
-
-/// Liefert den Dateipfad für das spielstandübergreifende Achievement-Profil
-/// (`<app_data_dir>/profile/achievements.json`).
-/// Optional über `FUSSBALL_SAISON_PROFILE_DIR` für isolierte Tests überschreibbar.
-pub fn achievements_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    if let Ok(override_dir) = std::env::var("FUSSBALL_SAISON_PROFILE_DIR") {
-        let trimmed = override_dir.trim();
-        if !trimmed.is_empty() {
-            let dir = PathBuf::from(trimmed);
-            fs::create_dir_all(&dir)
-                .map_err(|e| format!("Profil-Verzeichnis konnte nicht erstellt werden: {e}"))?;
-            return Ok(dir.join("achievements.json"));
-        }
-    }
-    let dir = app
-        .path()
-        .app_data_dir()
-        .map_err(|e| format!("App-Data-Verzeichnis nicht verfügbar: {e}"))?
-        .join("profile");
-    fs::create_dir_all(&dir)
-        .map_err(|e| format!("Profil-Verzeichnis konnte nicht erstellt werden: {e}"))?;
-    Ok(dir.join("achievements.json"))
 }
 
 /// Liest das spielstandübergreifende Achievement-Profil (oder liefert ein frisches Default-Profil).

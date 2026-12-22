@@ -3,6 +3,7 @@ import type * as T from "./types";
 
 export * from "./types";
 export { backendName, isTauri } from "./transport";
+export { authApi } from "../auth";
 
 const call = <R>(cmd: string, args: Record<string, unknown> = {}) => transport(cmd, args) as Promise<R>;
 

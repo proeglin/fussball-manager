@@ -3,9 +3,11 @@
   import { fade } from "svelte/transition";
   import {
     api,
+    authApi,
     backendName,
     type AchievementsOverview,
     type AdvanceSeasonResult,
+    type AuthUser,
     type LoadedSave,
     type Overview,
     type SaveSlotInfo,
@@ -27,6 +29,7 @@
   import DlcModal from "./lib/DlcModal.svelte";
   import { clubKitsInstalled, initDlc, playerFacesInstalled } from "./lib/dlc";
   import EditorModal from "./lib/EditorModal.svelte";
+  import LoginModal from "./lib/LoginModal.svelte";
   import SaveModal from "./lib/SaveModal.svelte";
   import SeasonEndModal from "./lib/SeasonEndModal.svelte";
   import SettingsModal from "./lib/SettingsModal.svelte";
@@ -39,12 +42,14 @@
   import HistoricalTournaments from "./screens/HistoricalTournaments.svelte";
 
   type Screen = "dashboard" | "matchday" | "transfers" | "stats";
+  let authReady = $state(false);
+  let currentUser = $state<AuthUser | null>(null);
   let screen = $state<Screen>("dashboard");
   let tournamentsMode = $state(false);
   let overview = $state<Overview | null>(null);
   let error = $state("");
   let autosaveNotice = $state("");
-  let initializing = $state(true);
+  let initializing = $state(false);
   let setup = $state(true);
   let hasActiveSeason = $state(false);
   let editorModalOpen = $state(false);
@@ -256,47 +261,100 @@
     }
   }
 
-  async function init() {
-    initDlc().catch(() => {
-      // DLC-Status-Check darf den App-Start niemals blockieren
-    });
+  function resetUiState() {
+    screen = "dashboard";
+    tournamentsMode = false;
+    overview = null;
+    error = "";
+    autosaveNotice = "";
+    setup = true;
+    hasActiveSeason = false;
+    editorModalOpen = false;
+    dlcModalOpen = false;
+    settingsModalOpen = false;
+    saveModalOpen = false;
+    seasonEndModalOpen = false;
+    achievementsModalOpen = false;
+    achievementsInitialId = null;
+    achievementsOverview = null;
+    achievementNotices = [];
+    revealQueue = [];
+    showcaseQueue = [];
+    reopenAchievementsAfterReveal = null;
+    rolloverNotice = "";
+    autosaveInfo = null;
+  }
+
+  async function loadAuthenticatedUserSession() {
+    initializing = true;
     try {
-      await customDbStorage.loadIntoCore();
-    } catch {
-      // Custom-DB-Load ist optional (z. B. ohne IndexedDB)
-    }
-    try {
-      achievementsOverview = await achievementsStorage.loadIntoCore();
-    } catch {
-      // Achievement-Load ist optional
-    }
-    try {
-      const loaded = await saveStorage.loadAutosave();
-      if (loaded) {
-        overview = loaded.overview;
-        hasActiveSeason = true;
-        setup = false;
-        screen = "dashboard";
-        autosaveInfo = await saveStorage.getAutosaveInfo().catch(() => null);
-        return;
+      try {
+        await customDbStorage.loadIntoCore();
+      } catch {
+        // Custom-DB-Load ist optional (z. B. ohne IndexedDB)
       }
-    } catch (e) {
-      autosaveNotice = `Auto-Save konnte nicht geladen werden (${String(e)}). Starte im Setup.`;
-    }
-    try {
-      overview = await api.overview();
-      hasActiveSeason = false;
-      setup = true;
-    } catch (e) {
-      error = String(e);
+      try {
+        achievementsOverview = await achievementsStorage.loadIntoCore();
+      } catch {
+        // Achievement-Load ist optional
+      }
+      try {
+        const loaded = await saveStorage.loadAutosave();
+        if (loaded) {
+          overview = loaded.overview;
+          hasActiveSeason = true;
+          setup = false;
+          screen = "dashboard";
+          autosaveInfo = await saveStorage.getAutosaveInfo().catch(() => null);
+          return;
+        }
+      } catch (e) {
+        autosaveNotice = `Auto-Save konnte nicht geladen werden (${String(e)}). Starte im Setup.`;
+      }
+      try {
+        overview = await api.overview();
+        hasActiveSeason = false;
+        setup = true;
+      } catch (e) {
+        error = String(e);
+      }
     } finally {
       initializing = false;
     }
   }
 
-  init().finally(() => {
-    initializing = false;
-  });
+  async function handleAuthenticated(user: AuthUser) {
+    resetUiState();
+    currentUser = user;
+    await loadAuthenticatedUserSession();
+  }
+
+  async function handleLogout() {
+    try {
+      await authApi.logout();
+    } catch {
+      // Auch bei Fehler lokalen Zustand sauber zurücksetzen
+    }
+    resetUiState();
+    currentUser = null;
+  }
+
+  async function initApp() {
+    initDlc().catch(() => {
+      // DLC-Status-Check darf den App-Start niemals blockieren
+    });
+    try {
+      await authApi.status();
+    } catch {
+      // Bei Initialisierungsfehler bleibt Login-Modal sichtbar
+    } finally {
+      // Kein automatisches stilles Einloggen beim App-Start
+      currentUser = null;
+      authReady = true;
+    }
+  }
+
+  initApp();
 
   function handleSaveLoaded(loaded: LoadedSave) {
     overview = loaded.overview;
@@ -366,7 +424,7 @@
         </div>
       {/if}
 
-      {#if !initializing}
+      {#if currentUser && !initializing}
         <div class="flex flex-wrap items-center gap-2">
           {#if (achievementsOverview?.unlocked_count ?? 0) > 0}
             <button
@@ -468,7 +526,7 @@
       {/if}
     </div>
 
-    {#if !setup && !initializing && !tournamentsMode}
+    {#if currentUser && !setup && !initializing && !tournamentsMode}
       <nav
         class="scroll-x mx-auto flex w-full max-w-7xl gap-2 border-t border-white/10 px-4 md:gap-1 md:px-6"
         aria-label="Hauptnavigation">
@@ -509,7 +567,9 @@
       </div>
     {/if}
 
-    {#if error}
+    {#if !currentUser}
+      <p class="text-nv-ash">{authReady ? "Anmeldung erforderlich …" : "Initialisiere …"}</p>
+    {:else if error}
       <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-4 font-bold text-nv-on-dark">{error}</p>
     {:else if initializing}
       <p class="text-nv-ash">Lade Spielstand …</p>
@@ -591,8 +651,10 @@
   <DlcModal onclose={() => (dlcModalOpen = false)} />
 {/if}
 
-{#if settingsModalOpen}
+{#if settingsModalOpen && currentUser}
   <SettingsModal
+    {currentUser}
+    onlogout={handleLogout}
     onpreviewpopup={(notice) => {
       settingsModalOpen = false;
       showPreviewAchievementToast(notice);
@@ -602,6 +664,10 @@
       enqueueReveal(req);
     }}
     onclose={() => (settingsModalOpen = false)} />
+{/if}
+
+{#if authReady && !currentUser}
+  <LoginModal onauthenticated={handleAuthenticated} />
 {/if}
 
 {#if achievementsModalOpen && achievementsOverview}

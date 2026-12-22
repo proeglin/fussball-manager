@@ -16,7 +16,7 @@ use std::fs::{self, File};
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
-use tauri::{Emitter, Manager};
+use tauri::Emitter;
 
 use crate::storage;
 
@@ -79,11 +79,7 @@ pub fn dlc_root_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
             return Ok(p);
         }
     }
-    let dir = app
-        .path()
-        .app_data_dir()
-        .map_err(|e| format!("App-Data-Verzeichnis nicht verfügbar: {e}"))?
-        .join("dlc");
+    let dir = crate::storage::app_data_root(app)?.join("dlc");
     fs::create_dir_all(&dir)
         .map_err(|e| format!("DLC-Verzeichnis konnte nicht erstellt werden: {e}"))?;
     Ok(dir)

@@ -25,6 +25,33 @@ fn current_iso_timestamp() -> String {
     "1970-01-01T00:00:00Z".to_string()
 }
 
+/// Setzt den kompletten In-Memory-WASM-Zustand (Saison, Custom-DB, Turnier, Achievements)
+/// beim Login, Logout oder Benutzerwechsel sauber zurück.
+#[wasm_bindgen]
+pub fn reset_session() {
+    CUSTOM_DB.with(|db| *db.borrow_mut() = CustomDatabase::default());
+    STATE.with(|s| *s.borrow_mut() = GameState::new_embedded(1));
+    TOURNAMENT.with(|t| *t.borrow_mut() = None);
+    ACHIEVEMENTS.with(|a| *a.borrow_mut() = AchievementProfile::default());
+}
+
+/// Hasht ein Passwort per PBKDF2-HMAC-SHA256 mit übergebenem Hex-Salt (funktioniert auch ohne `crypto.subtle`).
+#[wasm_bindgen]
+pub fn auth_hash_password(
+    password: &str,
+    salt_hex: &str,
+    iterations: u32,
+) -> Result<String, JsValue> {
+    sim_core::password::hash_password_with_hex_salt(password, salt_hex, iterations)
+        .map_err(|e| JsValue::from_str(&e))
+}
+
+/// Prüft ein Passwort in konstanter Zeit gegen einen `pbkdf2-sha256$...`-Hash.
+#[wasm_bindgen]
+pub fn auth_verify_password(password: &str, encoded_hash: &str) -> bool {
+    sim_core::password::verify_password(password, encoded_hash)
+}
+
 /// Gleiche Schnittstelle wie der Tauri-Command `sim_call`: Befehl + JSON-Argumente -> JSON.
 #[wasm_bindgen]
 pub fn call(cmd: &str, args_json: &str) -> Result<String, JsValue> {

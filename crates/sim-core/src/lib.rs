@@ -6,6 +6,7 @@ pub mod data;
 pub mod editor;
 pub mod finances;
 pub mod model;
+pub mod password;
 pub mod rng;
 pub mod save;
 pub mod schedule;

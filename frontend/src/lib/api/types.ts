@@ -856,3 +856,14 @@ export interface AchievementRecordResult {
   newly_unlocked: UnlockedAchievementNotice[];
   overview: AchievementsOverview;
 }
+
+export interface AuthUser {
+  slug: string;
+  username: string;
+}
+
+export interface AuthStatus {
+  authenticated: boolean;
+  user: AuthUser | null;
+  has_users: boolean;
+}

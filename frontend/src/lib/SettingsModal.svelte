@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
-  import { isTauri } from "./api";
+  import { authApi, isTauri, type AuthUser } from "./api";
   import {
     APP_BUILD_ID,
     APP_VERSION,
@@ -28,10 +28,14 @@
   } from "./cardAssets";
 
   let {
+    currentUser = null,
+    onlogout,
     onpreviewpopup,
     onpreviewcard,
     onclose,
   }: {
+    currentUser?: AuthUser | null;
+    onlogout?: () => void | Promise<void>;
     onpreviewpopup?: (notice: UnlockToastNotice) => void;
     onpreviewcard?: (req: ImmersiveRevealRequest) => void;
     onclose: () => void;
@@ -43,8 +47,65 @@
   let updateResult = $state<UpdateCheckResult | null>(null);
   let actionError = $state("");
 
+  // Konto & Passwort ändern
+  let currentPassword = $state("");
+  let newPassword = $state("");
+  let confirmPassword = $state("");
+  let changingPassword = $state(false);
+  let loggingOut = $state(false);
+  let passwordError = $state("");
+  let passwordSuccess = $state("");
+
   const platformLabel = detectPlatformLabel();
-  const isLocked = $derived(updatingPwa || dlcBusy);
+  const isLocked = $derived(updatingPwa || dlcBusy || changingPassword || loggingOut);
+
+  function formatAuthError(err: unknown): string {
+    if (err instanceof Error) return err.message;
+    return String(err).replace(/^Error:\s*/i, "");
+  }
+
+  async function handleChangePassword(event: SubmitEvent) {
+    event.preventDefault();
+    if (changingPassword) return;
+    passwordError = "";
+    passwordSuccess = "";
+
+    if (!currentPassword) {
+      passwordError = "Bitte das aktuelle Passwort eingeben.";
+      return;
+    }
+    if (!newPassword) {
+      passwordError = "Bitte ein neues Passwort eingeben.";
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      passwordError = "Das neue Passwort und die Bestätigung stimmen nicht überein.";
+      return;
+    }
+
+    changingPassword = true;
+    try {
+      await authApi.changePassword(currentPassword, newPassword);
+      currentPassword = "";
+      newPassword = "";
+      confirmPassword = "";
+      passwordSuccess = "Passwort erfolgreich geändert. Beim nächsten Login gilt das neue Passwort.";
+    } catch (err) {
+      passwordError = formatAuthError(err);
+    } finally {
+      changingPassword = false;
+    }
+  }
+
+  async function handleLogoutClick() {
+    if (loggingOut || !onlogout) return;
+    loggingOut = true;
+    try {
+      await onlogout();
+    } finally {
+      loggingOut = false;
+    }
+  }
 
   async function runUpdateCheck() {
     if (checking) return;
@@ -97,7 +158,7 @@
           <div class="min-w-0">
             <Dialog.Title class="text-xl font-bold text-nv-on-dark">Einstellungen</Dialog.Title>
             <Dialog.Description class="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-nv-ash">
-              <span>App-Updates, Stadion-Audio &amp; DLCs</span>
+              <span>Konto &amp; Passwort, App-Updates, Stadion-Audio &amp; DLCs</span>
               <span class="text-white/25">·</span>
               <span
                 class="nv-badge border border-nv-primary/40 bg-nv-primary/10 px-2 py-0.5 text-[11px] font-bold text-nv-primary"
@@ -117,6 +178,115 @@
         </header>
 
         <div class="scroll-y flex-1 space-y-6 p-4 md:p-5">
+          <!-- Abschnitt 0: Konto & Passwort -->
+          {#if currentUser}
+            <section class="space-y-3" data-testid="settings-account-section">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-nv-primary">
+                Konto &amp; Passwort
+              </h2>
+              <div class="nv-subpanel space-y-4 p-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+                  <div class="min-w-0 space-y-0.5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-nv-ash">
+                      Aktiver Benutzer
+                    </p>
+                    <p class="truncate text-sm font-bold text-nv-on-dark" data-testid="settings-current-user">
+                      Angemeldet als: <span class="text-nv-primary">{currentUser.username}</span>
+                    </p>
+                  </div>
+                  {#if onlogout}
+                    <button
+                      type="button"
+                      class="nv-btn-outline min-h-11 px-3.5 text-xs font-bold"
+                      data-testid="settings-logout-btn"
+                      disabled={isLocked}
+                      onclick={handleLogoutClick}>
+                      {loggingOut ? "Melde ab …" : "Abmelden / Benutzer wechseln"}
+                    </button>
+                  {/if}
+                </div>
+
+                <form class="space-y-3" onsubmit={handleChangePassword} novalidate>
+                  <p class="text-xs font-bold uppercase tracking-wider text-nv-on-dark">
+                    Passwort ändern
+                  </p>
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div class="space-y-1">
+                      <label for="settings-pw-current" class="block text-[11px] font-bold uppercase tracking-wider text-nv-ash">
+                        Aktuelles Passwort
+                      </label>
+                      <input
+                        id="settings-pw-current"
+                        type="password"
+                        class="nv-field w-full text-sm"
+                        data-testid="settings-current-password"
+                        autocomplete="current-password"
+                        bind:value={currentPassword}
+                        disabled={changingPassword}
+                        required />
+                    </div>
+                    <div class="space-y-1">
+                      <label for="settings-pw-new" class="block text-[11px] font-bold uppercase tracking-wider text-nv-ash">
+                        Neues Passwort
+                      </label>
+                      <input
+                        id="settings-pw-new"
+                        type="password"
+                        class="nv-field w-full text-sm"
+                        data-testid="settings-new-password"
+                        autocomplete="new-password"
+                        bind:value={newPassword}
+                        disabled={changingPassword}
+                        required />
+                    </div>
+                    <div class="space-y-1">
+                      <label for="settings-pw-confirm" class="block text-[11px] font-bold uppercase tracking-wider text-nv-ash">
+                        Neues Passwort bestätigen
+                      </label>
+                      <input
+                        id="settings-pw-confirm"
+                        type="password"
+                        class="nv-field w-full text-sm"
+                        data-testid="settings-confirm-password"
+                        autocomplete="new-password"
+                        bind:value={confirmPassword}
+                        disabled={changingPassword}
+                        required />
+                    </div>
+                  </div>
+
+                  {#if passwordError}
+                    <p
+                      role="alert"
+                      class="rounded-[2px] border border-nv-error bg-nv-error/15 px-3 py-2 text-xs font-bold text-nv-on-dark"
+                      data-testid="settings-password-error">
+                      {passwordError}
+                    </p>
+                  {/if}
+
+                  {#if passwordSuccess}
+                    <p
+                      role="status"
+                      class="rounded-[2px] border border-nv-primary bg-nv-primary/15 px-3 py-2 text-xs font-bold text-nv-on-dark"
+                      data-testid="settings-password-success">
+                      {passwordSuccess}
+                    </p>
+                  {/if}
+
+                  <div class="flex justify-end">
+                    <button
+                      type="submit"
+                      class="nv-btn-primary min-h-11 px-4 text-sm"
+                      data-testid="settings-change-password-btn"
+                      disabled={changingPassword}>
+                      {changingPassword ? "Speichere …" : "Passwort ändern"}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          {/if}
+
           <!-- Abschnitt 1: App & Update -->
           <section class="space-y-3" data-testid="settings-app-update-section">
             <div class="flex flex-wrap items-center justify-between gap-2">
