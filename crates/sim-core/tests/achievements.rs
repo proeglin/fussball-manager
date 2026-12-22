@@ -424,7 +424,7 @@ fn triggers_season_start_lineup_manual_matches_and_transfers() {
     .unwrap();
     let mut db = CustomDatabase::default();
 
-    // #01: Saisonstart über new_game (behält bestehende Flags bei!)
+    // Saisonstart über new_game schaltet #01 NICHT frei (behält bestehende Flags bei!)
     profile.stats.custom_flags.insert("existing_flag".into());
     let new_res = api::dispatch_with_db(
         &mut state,
@@ -440,7 +440,10 @@ fn triggers_season_start_lineup_manual_matches_and_transfers() {
         &new_res,
         "2026-12-20T10:00:00Z",
     ));
-    assert!(profile.unlocked.contains_key("ach_01"));
+    assert!(
+        !profile.unlocked.contains_key("ach_01"),
+        "ach_01 darf beim bloßen Saisonstart noch nicht freigeschaltet werden"
+    );
     assert!(profile.stats.custom_flags.contains("existing_flag"));
 
     // #02: Aufstellung manuell gespeichert
@@ -467,6 +470,17 @@ fn triggers_season_start_lineup_manual_matches_and_transfers() {
         "2026-12-20T10:01:00Z",
     ));
     assert!(profile.unlocked.contains_key("ach_02"));
+
+    // #01: Ersten Spieltag einer neuen Saison abschließen -> schaltet ach_01 frei
+    let md1_res = api::dispatch_with_db(&mut state, &mut db, "finish_matchday", json!({})).unwrap();
+    assert!(api::record_game_command_hook(
+        &mut profile,
+        &state,
+        "finish_matchday",
+        &md1_res,
+        "2026-12-20T10:01:30Z",
+    ));
+    assert!(profile.unlocked.contains_key("ach_01"));
 
     // #07..#12: 1, 5, 10, 25, 50, 100 manuell simulierte Spiele
     for i in 1..=100u32 {
@@ -1080,4 +1094,66 @@ fn api_dispatch_and_hooks_track_stats_across_game_and_tournament() {
     )
     .unwrap();
     assert!(profile.stats.matches_simulated >= 9);
+}
+
+#[test]
+fn ach_01_unlocks_on_first_finished_matchday_not_season_start() {
+    let mut profile = AchievementProfile::default();
+    let mut state = GameState::new_embedded_with(
+        11,
+        Some(Selection {
+            leagues: vec!["bundesliga".into()],
+            competitions: vec![],
+        }),
+    )
+    .unwrap();
+    let mut db = CustomDatabase::default();
+
+    // 1. Neue Saison starten -> darf ach_01 NICHT freischalten
+    let new_res = api::dispatch_with_db(
+        &mut state,
+        &mut db,
+        "new_game",
+        json!({"seed": 11, "leagues": ["bundesliga"], "competitions": []}),
+    )
+    .unwrap();
+    assert!(api::record_game_command_hook(
+        &mut profile,
+        &state,
+        "new_game",
+        &new_res,
+        "2026-12-22T01:00:00Z",
+    ));
+    assert!(!profile.unlocked.contains_key("ach_01"));
+    assert!(profile.drain_pending_notices().is_empty());
+
+    // 2. Ersten Spieltag abschließen -> schaltet ach_01 ("01/39 · Der totale Fußball") frei
+    let finish_res =
+        api::dispatch_with_db(&mut state, &mut db, "finish_matchday", json!({})).unwrap();
+    assert!(api::record_game_command_hook(
+        &mut profile,
+        &state,
+        "finish_matchday",
+        &finish_res,
+        "2026-12-22T01:05:00Z",
+    ));
+    assert!(profile.unlocked.contains_key("ach_01"));
+
+    let notices = profile.drain_pending_notices();
+    let notice = notices
+        .iter()
+        .find(|n| n.id == "ach_01")
+        .expect("ach_01 muss als pending notice erscheinen");
+    assert_eq!(notice.card.card_number, "01/39");
+    assert_eq!(notice.card.title, "Der totale Fußball");
+    assert_eq!(notice.rarity, CardRarity::Common);
+    assert_eq!(
+        notice.description,
+        "Du hast zum ersten Mal einen Spieltag einer neuen Saison abgeschlossen"
+    );
+    assert_eq!(
+        notice.card.artwork_path.as_deref(),
+        Some("cards/card_01.webp")
+    );
+    assert_eq!(notice.card.reveal_video_path, None);
 }

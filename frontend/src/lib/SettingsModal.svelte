@@ -23,6 +23,7 @@
   import {
     HAND_OF_GOD_PREVIEW_REQUEST,
     HAND_OF_GOD_PREVIEW_TOAST,
+    TOTAL_FOOTBALL_PREVIEW_TOAST,
     type ImmersiveRevealRequest,
     type UnlockToastNotice,
   } from "./cardAssets";
@@ -321,16 +322,38 @@
             </div>
           </section>
 
-          <!-- Abschnitt 3: Sammelkarten-Vorschau (Prototyp) -->
+          <!-- Abschnitt 3: Sammelkarten-Vorschau -->
           {#if onpreviewpopup || onpreviewcard}
             <section class="space-y-3" data-testid="settings-card-preview-section">
               <h2 class="text-sm font-bold uppercase tracking-wider text-nv-primary">
-                Sammelkarten-Vorschau: Die Hand Gottes (04/39)
+                Sammelkarten-Vorschau
               </h2>
               <div class="nv-subpanel flex flex-wrap items-center justify-between gap-3 p-4">
                 <div class="min-w-0 flex-1 space-y-1">
                   <p class="text-sm font-bold text-nv-on-dark">
-                    04/39 · Die Hand Gottes <span class="text-xs font-normal text-nv-ash">(Immersive 3D-Reveal)</span>
+                    01/39 · Der totale Fußball <span class="text-xs font-normal text-[#86efac]">(Gewöhnlich · 3D-Karte + Beschreibung)</span>
+                  </p>
+                  <p class="text-xs leading-relaxed text-nv-ash">
+                    Testet das Top-Right-Popup für Gewöhnlich-Karten mit flüssigem Expand in die 3D-Kartenansicht
+                    inklusive Beschreibung daneben (ohne Video). Reine Vorschau — 0 Karten werden freigeschaltet.
+                  </p>
+                </div>
+                {#if onpreviewpopup}
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      class="nv-btn-primary min-h-10 shrink-0 px-4 text-xs font-bold"
+                      data-testid="settings-card-preview-common-popup-btn"
+                      onclick={() => onpreviewpopup(TOTAL_FOOTBALL_PREVIEW_TOAST)}>
+                      Popup + Karte testen
+                    </button>
+                  </div>
+                {/if}
+              </div>
+              <div class="nv-subpanel flex flex-wrap items-center justify-between gap-3 p-4">
+                <div class="min-w-0 flex-1 space-y-1">
+                  <p class="text-sm font-bold text-nv-on-dark">
+                    04/39 · Die Hand Gottes <span class="text-xs font-normal text-nv-ash">(Selten · Immersive 3D-Reveal)</span>
                   </p>
                   <p class="text-xs leading-relaxed text-nv-ash">
                     Testet das klickbare Top-Right-Popup mit flüssigem Expand in die 5-Phasen-Enthüllungsanimation

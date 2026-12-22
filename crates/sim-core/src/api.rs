@@ -1680,6 +1680,19 @@ pub fn record_game_command_hook(
                 now_iso,
             );
 
+            // #01: Zum ersten Mal einen Spieltag einer neuen Saison abgeschlossen
+            if finished_step >= 1 {
+                achievements::record_event_and_evaluate(
+                    profile,
+                    AchievementEvent::CustomFlag {
+                        key: "first_matchday_completed".to_string(),
+                        context_note: Some(format!("Spieltag {finished_step}")),
+                    },
+                    catalog,
+                    now_iso,
+                );
+            }
+
             // #03: Komplette Hinrunde abgeschlossen (Hälfte aller Spieltage)
             let max_steps = state.max_matchday();
             if max_steps > 0 && finished_step.saturating_mul(2) >= max_steps {

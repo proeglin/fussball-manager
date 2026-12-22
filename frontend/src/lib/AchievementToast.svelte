@@ -28,7 +28,9 @@
   const artworkUrl = $derived(
     notice ? resolveCardAssetUrl(notice.card.artwork_path) : null,
   );
-  const hasRevealVideo = $derived(Boolean(notice?.card.reveal_video_path));
+  const hasRevealVideo = $derived(
+    Boolean(notice?.card.reveal_video_path) && notice?.rarity !== "common",
+  );
   const rarityLabel = $derived(
     notice ? notice.rarityLabel || rarityLabelFor(notice.rarity) : "",
   );
@@ -171,11 +173,11 @@
         };
       default:
         return {
-          border: "rgba(214, 181, 96, 0.58)",
-          glow: "rgba(118, 185, 0, 0.20)",
-          badgeBg: "rgba(118, 185, 0, 0.15)",
-          badgeText: "#a3e635",
-          accent: "#d6b560",
+          border: "rgba(186, 158, 98, 0.68)",
+          glow: "rgba(134, 239, 172, 0.22)",
+          badgeBg: "rgba(134, 239, 172, 0.14)",
+          badgeText: "#86efac",
+          accent: "#c8a96a",
         };
     }
   }
@@ -214,7 +216,8 @@
           onclick={handleOpen}>
           <!-- Mini-Karten-Thumbnail oder edles goldenes Karten-Icon -->
           <div
-            class="toast-thumb relative flex h-[66px] w-[46px] shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-amber-300/55 bg-[#15171d] shadow-[0_4px_14px_rgba(0,0,0,0.55)]"
+            class="toast-thumb relative flex h-[66px] w-[46px] shrink-0 items-center justify-center overflow-hidden rounded-[6px] border bg-[#15171d] shadow-[0_4px_14px_rgba(0,0,0,0.55)]"
+            style="border-color: {theme.border};"
             aria-hidden="true">
             {#if artworkUrl && !thumbFailed}
               <img
@@ -279,7 +282,7 @@
                   <svg viewBox="0 0 16 16" class="size-3 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="square" />
                   </svg>
-                  <span>Klicken zum Öffnen</span>
+                  <span>Klicken zum Ansehen</span>
                 {/if}
               </span>
 

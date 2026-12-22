@@ -9,17 +9,19 @@
   } from "./api";
   import { formatTimestamp } from "./storage";
   import TradingCard from "./TradingCard.svelte";
-  import type { ImmersiveRevealRequest } from "./cardAssets";
+  import type { CardShowcaseRequest, ImmersiveRevealRequest } from "./cardAssets";
 
   let {
     overview,
     initialSelectedId = null,
     onreplay,
+    onshowcase,
     onclose,
   }: {
     overview: AchievementsOverview;
     initialSelectedId?: string | null;
     onreplay?: (req: ImmersiveRevealRequest) => void;
+    onshowcase?: (req: CardShowcaseRequest) => void;
     onclose: () => void;
   } = $props();
 
@@ -339,7 +341,31 @@
                     data-testid="achievement-card-{entry.id}"
                     class="group relative block scroll-my-6 rounded-[10px] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nv-primary"
                     onfocus={(e) => e.currentTarget.scrollIntoView({ block: "nearest" })}
-                    onclick={() => openDetail(entry.id)}>
+                    onclick={(e) => {
+                      if ((!entry.card.reveal_video_path || entry.rarity === "common") && onshowcase) {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        onshowcase({
+                          achievementId: entry.id,
+                          card: entry.card,
+                          rarity: entry.rarity,
+                          rarityLabel: entry.rarity_label,
+                          categoryLabel: entry.category_label,
+                          description: entry.description,
+                          unlockedAtIso: entry.unlocked_at_iso,
+                          contextNote: entry.context_note,
+                          isPreview: false,
+                          fromAlbum: true,
+                          originRect: {
+                            left: rect.left,
+                            top: rect.top,
+                            width: rect.width,
+                            height: rect.height,
+                          },
+                        });
+                      } else {
+                        openDetail(entry.id);
+                      }
+                    }}>
                     <TradingCard
                       card={entry.card}
                       rarity={entry.rarity}
@@ -355,7 +381,31 @@
                     data-testid="achievement-card-{entry.id}"
                     class="group relative flex aspect-[2/3] scroll-my-6 flex-col justify-between overflow-hidden rounded-[10px] border border-white/15 bg-[#111111] p-2.5 text-left transition-colors hover:border-nv-primary/70 hover:bg-[#151515]"
                     onfocus={(e) => e.currentTarget.scrollIntoView({ block: "nearest" })}
-                    onclick={() => openDetail(entry.id)}>
+                    onclick={(e) => {
+                      if ((!entry.card.reveal_video_path || entry.rarity === "common") && onshowcase) {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        onshowcase({
+                          achievementId: entry.id,
+                          card: entry.card,
+                          rarity: entry.rarity,
+                          rarityLabel: entry.rarity_label,
+                          categoryLabel: entry.category_label,
+                          description: entry.description,
+                          unlockedAtIso: entry.unlocked_at_iso,
+                          contextNote: entry.context_note,
+                          isPreview: false,
+                          fromAlbum: true,
+                          originRect: {
+                            left: rect.left,
+                            top: rect.top,
+                            width: rect.width,
+                            height: rect.height,
+                          },
+                        });
+                      } else {
+                        openDetail(entry.id);
+                      }
+                    }}>
                     <!-- Dezente Seltenheits-Kopfzeile -->
                     <span
                       class="absolute top-0 right-0 left-0 h-[2px] {rarityAccentBg(entry.rarity)} opacity-55 transition-opacity group-hover:opacity-100"

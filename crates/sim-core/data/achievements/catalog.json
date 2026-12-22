@@ -6,18 +6,18 @@
     "category": "season",
     "rarity": "common",
     "title": "Der totale Fußball",
-    "description": "Deine erste Saison gestartet",
+    "description": "Du hast zum ersten Mal einen Spieltag einer neuen Saison abgeschlossen",
     "hint": null,
     "condition": {
-      "type": "seasons_started",
-      "min": 1
+      "type": "custom_flag",
+      "key": "first_matchday_completed"
     },
     "card": {
       "card_id": "card_01",
       "card_number": "01/39",
       "title": "Der totale Fußball",
       "subtitle": "Saison-Edition",
-      "artwork_path": null,
+      "artwork_path": "cards/card_01.webp",
       "flavor_text": "1965‑1974: Von 1965 bis 1974 entwickelt Rinus Michels bei Ajax und danach in der Nationalmannschaft ein Spiel, in dem die Spieler die Positionen tauschen und hoch pressen. Ajax gewinnt den Europapokal der Landesmeister 1971 mit ihm, danach zweimal mit Ștefan Kovács; die Niederlande erreichen das WM‑Finale 1974."
     }
   },

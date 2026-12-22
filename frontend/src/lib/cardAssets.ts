@@ -1,4 +1,4 @@
-import type { AchievementCardView, CardRarity } from "./api";
+import type { AchievementCardView, AchievementCategory, CardRarity } from "./api";
 
 /**
  * Optionaler externer Resolver für künftige Sammelkarten-Medien-DLCs (`cards-media`).
@@ -45,10 +45,29 @@ export interface UnlockToastNotice {
   card: AchievementCardView;
   rarity: CardRarity;
   rarityLabel: string;
+  categoryLabel?: string;
+  description?: string;
   /** Kurze historische Orts-/Jahreszeile (optional). */
   historicalBadge?: string;
   /** True wenn es eine reine Vorschau aus den Einstellungen ohne Profil-Freischaltung ist. */
   isPreview?: boolean;
+}
+
+export interface CardShowcaseRequest {
+  achievementId: string;
+  card: AchievementCardView;
+  rarity: CardRarity;
+  rarityLabel: string;
+  categoryLabel?: string;
+  description?: string | null;
+  unlockedAtIso?: string | null;
+  contextNote?: string | null;
+  /** True wenn es eine reine Vorschau aus den Einstellungen ohne Profil-Freischaltung ist. */
+  isPreview?: boolean;
+  /** True wenn aus dem Sammelalbum geöffnet. */
+  fromAlbum?: boolean;
+  /** Start-Geometrie des Top-Right-Popups für die flüssige FLIP-Expand-Animation. */
+  originRect?: OriginRect | null;
 }
 
 export interface ImmersiveRevealRequest {
@@ -76,6 +95,25 @@ export function rarityLabelFor(rarity: CardRarity): string {
       return "Selten";
     default:
       return "Gewöhnlich";
+  }
+}
+
+export function categoryLabelFor(category: AchievementCategory): string {
+  switch (category) {
+    case "season":
+      return "Saison";
+    case "matchday":
+      return "Spieltag";
+    case "transfer_market":
+      return "Transfermarkt";
+    case "statistics":
+      return "Statistiken";
+    case "tournaments":
+      return "Historische Turniere";
+    case "editor":
+      return "Editor";
+    case "secret":
+      return "Geheimnis";
   }
 }
 
@@ -236,6 +274,42 @@ export const HAND_OF_GOD_PREVIEW_TOAST: UnlockToastNotice = {
   card: HAND_OF_GOD_PREVIEW_REQUEST.card,
   rarity: HAND_OF_GOD_PREVIEW_REQUEST.rarity,
   rarityLabel: HAND_OF_GOD_PREVIEW_REQUEST.rarityLabel,
+  categoryLabel: "Saison",
+  description: "Deine erste komplette Saison bis zum Saisonende durchgespielt",
   historicalBadge: HAND_OF_GOD_PREVIEW_REQUEST.historicalBadge,
+  isPreview: true,
+};
+
+/**
+ * Vorschau-Definition für Karte 01/39 ("Der totale Fußball", Seltenheit Gewöhnlich).
+ * Reine Vorschau für Einstellungen — schaltet im Profil 0 Karten frei.
+ */
+export const TOTAL_FOOTBALL_PREVIEW_SHOWCASE: CardShowcaseRequest = {
+  achievementId: "ach_01",
+  rarity: "common",
+  rarityLabel: "Gewöhnlich",
+  categoryLabel: "Saison",
+  description: "Du hast zum ersten Mal einen Spieltag einer neuen Saison abgeschlossen",
+  isPreview: true,
+  card: {
+    card_id: "card_01",
+    card_number: "01/39",
+    title: "Der totale Fußball",
+    subtitle: "Saison-Edition",
+    artwork_path: "cards/card_01.webp",
+    reveal_video_path: null,
+    flavor_text:
+      "1965‑1974: Von 1965 bis 1974 entwickelt Rinus Michels bei Ajax und danach in der Nationalmannschaft ein Spiel, in dem die Spieler die Positionen tauschen und hoch pressen. Ajax gewinnt den Europapokal der Landesmeister 1971 mit ihm, danach zweimal mit Ștefan Kovács; die Niederlande erreichen das WM‑Finale 1974.",
+  },
+};
+
+export const TOTAL_FOOTBALL_PREVIEW_TOAST: UnlockToastNotice = {
+  id: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.achievementId,
+  card: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.card,
+  rarity: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.rarity,
+  rarityLabel: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.rarityLabel,
+  categoryLabel: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.categoryLabel,
+  description: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.description ?? undefined,
+  historicalBadge: "1965‑1974 · SAISON",
   isPreview: true,
 };

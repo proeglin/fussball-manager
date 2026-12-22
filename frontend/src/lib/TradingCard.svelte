@@ -92,10 +92,10 @@
         };
       default:
         return {
-          frame: "from-[#6b7280] via-[#9ca3af] to-[#4b5563]",
-          glow: "rgba(156, 163, 175, 0.25)",
-          badge: "border-white/20 bg-white/5 text-nv-ash",
-          ring: "ring-white/30",
+          frame: "from-[#b89b62] via-[#8d7648] to-[#5a4a2c]",
+          glow: "rgba(184, 155, 98, 0.30)",
+          badge: "border-[#86efac]/45 bg-[#86efac]/10 text-[#86efac]",
+          ring: "ring-[#b89b62]/45",
         };
     }
   });
@@ -131,6 +131,7 @@
     class="tcg-card relative h-full w-full p-[3px] bg-gradient-to-br {rarityTheme.frame} {radiusClass} {interactive
       ? 'cursor-grab active:cursor-grabbing'
       : ''}"
+    class:tcg-common={rarity === "common"}
     class:tcg-hovering={hovering}
     class:tcg-foil-boost={foilBoost}
     style="--rx: {rotateX.toFixed(2)}deg; --ry: {rotateY.toFixed(2)}deg; --gx: {glareX}%; --gy: {glareY}%; --glow: {rarityTheme.glow};">
@@ -249,6 +250,27 @@
 
   .tcg-card.tcg-hovering .tcg-holo,
   .tcg-card.tcg-foil-boost .tcg-holo {
+    opacity: 0.52;
+  }
+
+  /* Dezenter, edler Bronze-/Mint-Lichtglanz für Gewöhnlich-Karten */
+  .tcg-card.tcg-common .tcg-holo {
+    opacity: 0.08;
+    background: linear-gradient(
+      118deg,
+      transparent 18%,
+      rgba(210, 184, 126, 0.36) 38%,
+      rgba(134, 239, 172, 0.24) 52%,
+      rgba(210, 184, 126, 0.32) 66%,
+      transparent 84%
+    );
+  }
+
+  .tcg-card.tcg-common.tcg-hovering .tcg-holo {
+    opacity: 0.28;
+  }
+
+  .tcg-card.tcg-common.tcg-hovering .tcg-glare {
     opacity: 0.52;
   }
 

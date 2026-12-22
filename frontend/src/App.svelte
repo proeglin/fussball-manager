@@ -13,10 +13,13 @@
   } from "./lib/api";
   import AchievementsModal from "./lib/AchievementsModal.svelte";
   import AchievementToast from "./lib/AchievementToast.svelte";
+  import CardShowcaseModal from "./lib/CardShowcaseModal.svelte";
   import ImmersiveCardReveal from "./lib/ImmersiveCardReveal.svelte";
   import {
+    categoryLabelFor,
     extractHistoricalBadge,
     rarityLabelFor,
+    type CardShowcaseRequest,
     type ImmersiveRevealRequest,
     type OriginRect,
     type UnlockToastNotice,
@@ -58,8 +61,12 @@
   );
   let revealQueue = $state<ImmersiveRevealRequest[]>([]);
   let activeReveal = $derived<ImmersiveRevealRequest | null>(revealQueue[0] ?? null);
+  let showcaseQueue = $state<CardShowcaseRequest[]>([]);
+  let activeShowcase = $derived<CardShowcaseRequest | null>(
+    activeReveal ? null : (showcaseQueue[0] ?? null),
+  );
   let visibleAchievementNotice = $derived<UnlockToastNotice | null>(
-    activeReveal ? null : activeAchievementNotice,
+    activeReveal || activeShowcase ? null : activeAchievementNotice,
   );
   let reopenAchievementsAfterReveal = $state<string | null>(null);
   let rolloverNotice = $state("");
@@ -99,14 +106,31 @@
     revealQueue = [...revealQueue, req];
   }
 
-  function closeActiveReveal() {
-    revealQueue = revealQueue.slice(1);
-    if (revealQueue.length === 0 && reopenAchievementsAfterReveal !== null) {
+  function enqueueShowcase(req: CardShowcaseRequest) {
+    showcaseQueue = [...showcaseQueue, req];
+  }
+
+  function maybeReopenAchievements() {
+    if (
+      revealQueue.length === 0 &&
+      showcaseQueue.length === 0 &&
+      reopenAchievementsAfterReveal !== null
+    ) {
       const targetId = reopenAchievementsAfterReveal;
       reopenAchievementsAfterReveal = null;
       achievementsInitialId = targetId;
       achievementsModalOpen = true;
     }
+  }
+
+  function closeActiveReveal() {
+    revealQueue = revealQueue.slice(1);
+    maybeReopenAchievements();
+  }
+
+  function closeActiveShowcase() {
+    showcaseQueue = showcaseQueue.slice(1);
+    maybeReopenAchievements();
   }
 
   function showPreviewAchievementToast(notice: UnlockToastNotice) {
@@ -121,7 +145,7 @@
     originRect: OriginRect | null,
   ) {
     dismissAchievementNotice(notice.id);
-    if (notice.card.reveal_video_path) {
+    if (notice.card.reveal_video_path && notice.rarity !== "common") {
       enqueueReveal({
         achievementId: notice.id,
         card: notice.card,
@@ -132,8 +156,18 @@
         isPreview: Boolean(notice.isPreview),
         originRect,
       });
-    } else if (!notice.isPreview) {
-      void openAchievementsModal(notice.id);
+    } else {
+      enqueueShowcase({
+        achievementId: notice.id,
+        card: notice.card,
+        rarity: notice.rarity,
+        rarityLabel: notice.rarityLabel || rarityLabelFor(notice.rarity),
+        categoryLabel: notice.categoryLabel || notice.card.subtitle,
+        description: notice.description ?? null,
+        isPreview: Boolean(notice.isPreview),
+        fromAlbum: false,
+        originRect,
+      });
     }
   }
 
@@ -152,6 +186,8 @@
           card: item.card,
           rarity: item.rarity,
           rarityLabel: rarityLabelFor(item.rarity),
+          categoryLabel: categoryLabelFor(item.category),
+          description: item.description,
           historicalBadge: extractHistoricalBadge(item.card),
           isPreview: false,
         });
@@ -579,6 +615,11 @@
       achievementsModalOpen = false;
       enqueueReveal(req);
     }}
+    onshowcase={(req) => {
+      reopenAchievementsAfterReveal = req.achievementId;
+      achievementsModalOpen = false;
+      enqueueShowcase(req);
+    }}
     onclose={() => {
       achievementsModalOpen = false;
       achievementsInitialId = null;
@@ -588,6 +629,10 @@
 
 {#if activeReveal}
   <ImmersiveCardReveal request={activeReveal} onclose={closeActiveReveal} />
+{/if}
+
+{#if activeShowcase}
+  <CardShowcaseModal request={activeShowcase} onclose={closeActiveShowcase} />
 {/if}
 
 <AchievementToast
