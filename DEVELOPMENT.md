@@ -109,13 +109,17 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   Freischalt-Bedingung, komplett ohne Video; konsistent auch beim Klick auf freigeschaltete Karten ohne Video in
   `AchievementsModal.svelte`) öffnet. Dazu kommt die wiederverwendbare **3D-Holografie-Sammelkarte** (`TradingCard.svelte`,
   2:3-Format, interaktiver 3D-Tilt & Refractor-/Bronze-Glanz, `prefers-reduced-motion`-konform).
-  Aktiv eingebundene Karten: `01/39 · Der totale Fußball` (`ach_01`, `Gewöhnlich`, `frontend/public/cards/card_01.webp`,
-  Trigger `first_matchday_completed` beim ersten abgeschlossenen Spieltag einer neuen Saison),
+  Aktiv eingebundene Karten (Artworks `01–04` & `07–09`): `01/39 · Der totale Fußball` (`ach_01`, `Gewöhnlich`,
+  `frontend/public/cards/card_01.webp`, Trigger `first_matchday_completed` beim ersten abgeschlossenen Spieltag einer neuen Saison),
   `02/39 · Das italienische 3‑5‑2` (`ach_02`, `Gewöhnlich`, `frontend/public/cards/card_02.webp`, Trigger `lineup_saved`),
-  `03/39 · Schande von Gijón` (`ach_03`, `Gewöhnlich`, `frontend/public/cards/card_03.webp`, Trigger `hinrunde_completed`)
-  und `04/39 · Die Hand Gottes` (`ach_04`, `Selten`, `frontend/public/cards/card_04.webp`,
+  `03/39 · Schande von Gijón` (`ach_03`, `Gewöhnlich`, `frontend/public/cards/card_03.webp`, Trigger `hinrunde_completed`),
+  `04/39 · Die Hand Gottes` (`ach_04`, `Selten`, `frontend/public/cards/card_04.webp`,
   `frontend/public/cards/card_04_reveal.mp4` (H.264 Main@4.0 `1280×720` 30fps + AAC-LC 48 kHz `-16 LUFS`, `+faststart`)
-  sowie `reveal_freeze_at_sec: 10.2` / `reveal_zoom_origin: [0.498, 0.378]`). Alle vier sind datengetrieben über
+  sowie `reveal_freeze_at_sec: 10.2` / `reveal_zoom_origin: [0.498, 0.378]`),
+  `07/39 · Das Drama von Pasadena` (`ach_07`, `Gewöhnlich`, `frontend/public/cards/card_07.webp`, Trigger `manual_matches_played >= 1`),
+  `08/39 · Das Wunder von Bern` (`ach_08`, `Gewöhnlich`, `frontend/public/cards/card_08.webp`, Trigger `manual_matches_played >= 5`)
+  und `09/39 · Tiki‑Taka` (`ach_09`, `Gewöhnlich`, `frontend/public/cards/card_09.webp`, Trigger `manual_matches_played >= 10`).
+  Alle sieben sind datengetrieben über
   `CARD_PREVIEW_ENTRIES` in `frontend/src/lib/cardAssets.ts` und die kompakte Vorschauliste in `SettingsModal.svelte`
   (**„Popup + Karte testen“** bzw. **„Popup + Reveal testen“** / **„Video direkt“**) sofort als reine Vorschau
   (0 Profil-Unlocks) abrufbar.

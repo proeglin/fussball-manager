@@ -93,11 +93,14 @@ fn catalog_has_exact_39_configured_cards_from_sheet() {
         AchievementCondition::AllOtherUnlocked
     );
 
-    // Fertige Gewöhnlich-Karten 01/39, 02/39 und 03/39 haben Artwork, aber kein Reveal-Video
+    // Fertige Gewöhnlich-Karten 01/39–03/39 und 07/39–09/39 haben Artwork, aber kein Reveal-Video
     for (idx, expected_id, expected_artwork) in [
         (0usize, "ach_01", "cards/card_01.webp"),
         (1usize, "ach_02", "cards/card_02.webp"),
         (2usize, "ach_03", "cards/card_03.webp"),
+        (6usize, "ach_07", "cards/card_07.webp"),
+        (7usize, "ach_08", "cards/card_08.webp"),
+        (8usize, "ach_09", "cards/card_09.webp"),
     ] {
         assert_eq!(entries[idx].id, expected_id);
         assert_eq!(entries[idx].rarity, CardRarity::Common);

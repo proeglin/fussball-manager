@@ -381,6 +381,57 @@ const CARD_PREVIEW_SEEDS: CardPreviewSeed[] = [
         "1986: Im Viertelfinale gegen England erzielt Diego Maradona ein irreguläres Tor mit der Hand. Nach dem Spiel erklärt Maradona sein erstes Tor mit „ein bisschen Maradonas Kopf und ein bisschen die Hand Gottes“.",
     },
   },
+  {
+    achievementId: "ach_07",
+    rarity: "common",
+    category: "matchday",
+    description: "Du hast dein erstes Spiel selbst simuliert",
+    historicalBadge: "1994 · SPIELTAG",
+    card: {
+      card_id: "card_07",
+      card_number: "07/39",
+      title: "Das Drama von Pasadena",
+      subtitle: "Spieltag-Edition",
+      artwork_path: "cards/card_07.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1994: Erstmals wird ein WM-Finale im Elfmeterschießen entschieden: Brasilien schlägt Italien, nachdem Superstar Roberto Baggio den entscheidenden Strafstoß über das Tor schießt.",
+    },
+  },
+  {
+    achievementId: "ach_08",
+    rarity: "common",
+    category: "matchday",
+    description: "Du hast 5 Spiele selbst simuliert",
+    historicalBadge: "1954 · SPIELTAG",
+    card: {
+      card_id: "card_08",
+      card_number: "08/39",
+      title: "Das Wunder von Bern",
+      subtitle: "Spieltag-Edition",
+      artwork_path: "cards/card_08.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1954: Am 4. Juli 1954 im Berner Wankdorfstadion schlägt Deutschland unter Sepp Herberger, nach acht Minuten 0‑2 im Rückstand, das seit vier Jahren ungeschlagene Ungarn von Puskás 3‑2 und gewinnt seine erste Weltmeisterschaft.",
+    },
+  },
+  {
+    achievementId: "ach_09",
+    rarity: "common",
+    category: "matchday",
+    description: "Du hast 10 Spiele selbst simuliert",
+    historicalBadge: "2008‑2012 · SPIELTAG",
+    card: {
+      card_id: "card_09",
+      card_number: "09/39",
+      title: "Tiki‑Taka",
+      subtitle: "Spieltag-Edition",
+      artwork_path: "cards/card_09.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "2008‑2012: Kurzpässe, ein oder zwei Kontakte, Geduld bis zur Lücke: Von 2008 bis 2012 gewinnt Guardiolas Barça 14 von 19 Titeln, und Spanien holt mit diesem Spiel nacheinander die EM 2008, die WM 2010 und die EM 2012.",
+    },
+  },
 ];
 
 export const CARD_PREVIEW_ENTRIES: CardPreviewEntry[] = CARD_PREVIEW_SEEDS.map(createCardPreviewEntry);
