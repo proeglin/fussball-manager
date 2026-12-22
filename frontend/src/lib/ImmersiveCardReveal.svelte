@@ -6,10 +6,12 @@
     buildSubtitleCues,
     resolveCardAssetUrl,
     type ImmersiveRevealRequest,
+    type OriginRect,
   } from "./cardAssets";
   import { audioMuted, audioVolume } from "./matchAudio";
 
   type RevealPhase = "footage" | "hold" | "zoom" | "morph" | "showcase";
+  type ExpandState = "from-origin" | "expanding" | "done";
 
   interface ChoreographyGeometry {
     stageW: number;
@@ -37,22 +39,32 @@
   const ZOOM_DURATION_MS = 2500;
   const MORPH_DURATION_MS = 2600;
   const REDUCED_MOTION_MORPH_MS = 520;
+  const EXPAND_DURATION_MS = 460;
   const AUDIO_FADE_LEAD_SEC = 1.4;
 
   let {
     request,
+    originRect = null,
     onclose,
   }: {
     request: ImmersiveRevealRequest;
+    originRect?: OriginRect | null;
     onclose: () => void;
   } = $props();
 
   let phase = $state<RevealPhase>("footage");
   let stageEl = $state<HTMLDivElement | null>(null);
+  let expandShellEl = $state<HTMLDivElement | null>(null);
   let videoEl = $state<HTMLVideoElement | null>(null);
   let cinemaFrameEl = $state<HTMLDivElement | null>(null);
   let cardRigEl = $state<HTMLDivElement | null>(null);
   let closeBtnEl = $state<HTMLButtonElement | null>(null);
+
+  // FLIP-Expand-Animation vom Top-Right-Popup ins Vollbild
+  let expandStarted = $state(false);
+  let expandFinished = $state(false);
+  let expandRafId: number | null = null;
+  let expandTimerId: ReturnType<typeof setTimeout> | null = null;
 
   // Audio-Zustand für die Video-Phase (startet aus App-Einstellungen)
   let muted = $state(get(audioMuted));
@@ -796,14 +808,78 @@
     return rampIn * settleOut;
   });
 
+  const effectiveOriginRect = $derived<OriginRect | null>(
+    originRect ?? request.originRect ?? null,
+  );
+  const shouldAnimateExpand = $derived(
+    Boolean(effectiveOriginRect) && !prefersReducedMotion(),
+  );
+  const expandState = $derived.by<ExpandState>(() => {
+    if (!shouldAnimateExpand || expandFinished) return "done";
+    return expandStarted ? "expanding" : "from-origin";
+  });
+
+  function computeInitialExpandStyle(rect: OriginRect): string {
+    if (typeof window === "undefined") return "";
+    const vw = Math.max(1, window.innerWidth);
+    const vh = Math.max(1, window.innerHeight);
+    const originCx = rect.left + rect.width / 2;
+    const originCy = rect.top + rect.height / 2;
+    const dx = originCx - vw / 2;
+    const dy = originCy - vh / 2;
+    const sx = clamp(rect.width / vw, 0.1, 1);
+    const sy = clamp(rect.height / vh, 0.06, 1);
+    return [
+      `transform: translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`,
+      `border-radius: 16px`,
+      `opacity: 0.78`,
+      `box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.65), 0 18px 48px rgba(0, 0, 0, 0.75)`,
+    ].join("; ");
+  }
+
+  const expandShellStyle = $derived.by(() => {
+    if (expandState === "from-origin" && effectiveOriginRect) {
+      return computeInitialExpandStyle(effectiveOriginRect);
+    }
+    if (expandState === "expanding") {
+      return "transform: translate3d(0, 0, 0) scale(1, 1); border-radius: 0px; opacity: 1; box-shadow: 0 0 0 0 rgba(250, 204, 21, 0), 0 0 0 rgba(0, 0, 0, 0);";
+    }
+    return "";
+  });
+
   onMount(() => {
     if (videoEl) {
       videoEl.setAttribute("webkit-playsinline", "true");
     }
     window.addEventListener("keydown", handleKeydown, true);
+
+    // Video direkt im Klick-/Mount-Kontext starten, damit Ton-Autoplay erhalten bleibt
     startSequence(Boolean(request.userInitiated));
+
+    if (shouldAnimateExpand) {
+      void expandShellEl?.getBoundingClientRect();
+      expandRafId = requestAnimationFrame(() => {
+        expandRafId = null;
+        expandStarted = true;
+        expandTimerId = setTimeout(() => {
+          expandTimerId = null;
+          expandFinished = true;
+        }, EXPAND_DURATION_MS + 40);
+      });
+    } else {
+      expandFinished = true;
+    }
+
     return () => {
       window.removeEventListener("keydown", handleKeydown, true);
+      if (expandRafId !== null) {
+        cancelAnimationFrame(expandRafId);
+        expandRafId = null;
+      }
+      if (expandTimerId !== null) {
+        clearTimeout(expandTimerId);
+        expandTimerId = null;
+      }
       stopRaf();
       clearTimers();
       if (videoEl && !videoEl.paused) {
@@ -815,16 +891,31 @@
 
 <div
   bind:this={stageEl}
-  class="reveal-stage fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#040406] text-nv-on-dark"
+  class="reveal-stage fixed inset-0 z-[100] overflow-hidden text-nv-on-dark"
+  class:reveal-centered-enter={!shouldAnimateExpand}
   role="dialog"
   aria-modal="true"
   aria-label="Sammelkarten-Enthüllung: {request.card.title}"
   data-testid="immersive-card-reveal"
   data-phase={phase}
+  data-expand-state={expandState}
+  data-has-origin-rect={effectiveOriginRect ? "true" : "false"}
   data-zoom-progress={zoomProgress.toFixed(3)}
   data-morph-progress={morphProgress.toFixed(3)}
   data-preview={request.isPreview ? "true" : "false"}
   data-user-initiated={runUserInitiated ? "true" : "false"}>
+  <!-- Kino-Backdrop (blendet während Expand weich ein) -->
+  <div
+    class="reveal-backdrop pointer-events-none absolute inset-0 bg-[#040406]"
+    class:is-dimmed={expandState === "from-origin"}
+    aria-hidden="true"></div>
+
+  <!-- Expand-Shell: vergrößert sich bei Klick auf Top-Right-Popup flüssig ins Vollbild -->
+  <div
+    bind:this={expandShellEl}
+    class="reveal-expand-shell relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#040406]"
+    class:is-expanding={expandState === "expanding"}
+    style={expandShellStyle}>
   <!-- Warme goldene Bühnen-Aura -->
   <div
     class="reveal-aura pointer-events-none absolute inset-0"
@@ -1070,9 +1161,45 @@
       {/if}
     </div>
   </div>
+  </div>
 </div>
 
 <style>
+  .reveal-backdrop {
+    opacity: 1;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-backdrop.is-dimmed {
+    opacity: 0;
+  }
+
+  .reveal-expand-shell {
+    transform-origin: center center;
+  }
+
+  .reveal-expand-shell.is-expanding {
+    will-change: transform, border-radius, opacity;
+    transition:
+      transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 300ms ease-out,
+      box-shadow 460ms ease-out;
+  }
+
+  .reveal-centered-enter {
+    animation: reveal-calm-fade 220ms ease-out forwards;
+  }
+
+  @keyframes reveal-calm-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
   .reveal-aura {
     background:
       radial-gradient(circle at 50% 48%, rgba(245, 190, 66, 0.2) 0%, rgba(190, 120, 20, 0.08) 32%, transparent 66%);

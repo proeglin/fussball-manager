@@ -96,17 +96,21 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   Persistenz auf Profil-Ebene (abwärtskompatibel über `#[serde(default)]`): atomar unter
   `<app_data_dir>/profile/achievements.json` in Tauri (`FUSSBALL_SAISON_PROFILE_DIR` für Tests) bzw. im eigenen
   IndexedDB-Store `achievements` (DB-Version 4) im Browser/iPad-PWA. UI: Header-Button `Sammelkarten X/39` bleibt bei
-  `unlocked_count === 0` unsichtbar und erscheint ab der 1. Karte, spartanischer Erhalt-Platzhalter mit Queue
-  (`AchievementToast.svelte`) für Karten ohne Video sowie **5-Phasen-Immersive-Reveal** (`ImmersiveCardReveal.svelte`:
-  `footage` mit getimten Satz-Cue-Untertiteln via `buildSubtitleCues` → `hold` `1,2 s` Standbild am Freeze-Punkt
-  `reveal_freeze_at_sec` → `zoom` `2,5 s` langsamer S-Kurven-Kamera-Zoom auf `reveal_zoom_origin` → `morph` `2,6 s`
-  radialer Gold-Morph mit Energie-Saum & Foil-Kristallisation → `showcase`) + wiederverwendbare **3D-Holografie-Sammelkarte**
-  (`TradingCard.svelte`, 2:3-Format, interaktiver 3D-Tilt & Refractor-Glanz, `prefers-reduced-motion`-konform) im
-  Sammelalbum & Detail-Inspektor (`AchievementsModal.svelte` inkl. Button „Immersive-Animation abspielen“).
+  `unlocked_count === 0` unsichtbar und erscheint ab der 1. Karte. Alle neu freigeschalteten Karten erscheinen zunächst
+  über das klickbare **Top-Right-Unlock-Popup** (`AchievementToast.svelte`, 12 s mit Hover-/Focus-Pause, Queue &
+  separatem `×`-Dismiss); ein Klick auf eine Karte mit `reveal_video_path` übergibt deren `DOMRect` als `originRect` an
+  `ImmersiveCardReveal.svelte` für eine flüssige FLIP-Expand-Animation (~460 ms) mit direktem Ton-Start in den
+  **5-Phasen-Immersive-Reveal** (`footage` mit getimten Satz-Cue-Untertiteln via `buildSubtitleCues` → `hold` `1,2 s`
+  Standbild am Freeze-Punkt `reveal_freeze_at_sec` → `zoom` `2,5 s` langsamer S-Kurven-Kamera-Zoom auf
+  `reveal_zoom_origin` → `morph` `2,6 s` radialer Gold-Morph mit Energie-Saum & Foil-Kristallisation → `showcase`),
+  während ein Klick auf Karten ohne Video direkt das Sammelalbum-Detail (`AchievementsModal.svelte`) öffnet. Dazu kommt
+  die wiederverwendbare **3D-Holografie-Sammelkarte** (`TradingCard.svelte`, 2:3-Format, interaktiver 3D-Tilt &
+  Refractor-Glanz, `prefers-reduced-motion`-konform) inkl. Button „Immersive-Animation abspielen“.
   Prototyp-Karte `04/39 · Die Hand Gottes` (`ach_04`) ist bereits mit `frontend/public/cards/card_04.webp`,
   `frontend/public/cards/card_04_reveal.mp4` (H.264 Main@4.0 `1280×720` 30fps + AAC-LC 48 kHz `-16 LUFS`, `+faststart`)
   sowie `reveal_freeze_at_sec: 10.2` / `reveal_zoom_origin: [0.498, 0.378]`
-  aktiv und in `SettingsModal.svelte` über „Animation testen“ sofort als reine Vorschau (ohne Profil-Unlock) abrufbar.
+  aktiv und in `SettingsModal.svelte` über **„Popup + Reveal testen“** sowie **„Video direkt starten“** sofort als reine
+  Vorschau (ohne Profil-Unlock) abrufbar.
   `sw.js` streamt `./cards/*.mp4` (Range-Requests) direkt über das Netzwerk und cacht Karten-Artworks Network-First im
   eigenen `CARD_CACHE` (`saison-cards-v1`).
   **Weitere Artworks/Videos ergänzen (ohne Code-Umbau):**

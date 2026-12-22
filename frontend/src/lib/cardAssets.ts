@@ -33,6 +33,24 @@ export function resolveCardAssetUrl(path?: string | null): string | null {
   return `${base.replace(/\/$/, "")}/${normalized}`;
 }
 
+export interface OriginRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface UnlockToastNotice {
+  id: string;
+  card: AchievementCardView;
+  rarity: CardRarity;
+  rarityLabel: string;
+  /** Kurze historische Orts-/Jahreszeile (optional). */
+  historicalBadge?: string;
+  /** True wenn es eine reine Vorschau aus den Einstellungen ohne Profil-Freischaltung ist. */
+  isPreview?: boolean;
+}
+
 export interface ImmersiveRevealRequest {
   achievementId: string;
   card: AchievementCardView;
@@ -44,6 +62,8 @@ export interface ImmersiveRevealRequest {
   userInitiated?: boolean;
   /** True wenn es eine reine Prototyp-Vorschau ohne Freischaltung ist. */
   isPreview?: boolean;
+  /** Start-Geometrie des Top-Right-Popups für die flüssige Expand-Animation ins Vollbild. */
+  originRect?: OriginRect | null;
 }
 
 export function rarityLabelFor(rarity: CardRarity): string {
@@ -209,4 +229,13 @@ export const HAND_OF_GOD_PREVIEW_REQUEST: ImmersiveRevealRequest = {
     flavor_text:
       "1986: Im Viertelfinale gegen England erzielt Diego Maradona ein irreguläres Tor mit der Hand. Nach dem Spiel erklärt Maradona sein erstes Tor mit „ein bisschen Maradonas Kopf und ein bisschen die Hand Gottes“.",
   },
+};
+
+export const HAND_OF_GOD_PREVIEW_TOAST: UnlockToastNotice = {
+  id: HAND_OF_GOD_PREVIEW_REQUEST.achievementId,
+  card: HAND_OF_GOD_PREVIEW_REQUEST.card,
+  rarity: HAND_OF_GOD_PREVIEW_REQUEST.rarity,
+  rarityLabel: HAND_OF_GOD_PREVIEW_REQUEST.rarityLabel,
+  historicalBadge: HAND_OF_GOD_PREVIEW_REQUEST.historicalBadge,
+  isPreview: true,
 };

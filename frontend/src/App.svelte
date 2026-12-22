@@ -14,7 +14,13 @@
   import AchievementsModal from "./lib/AchievementsModal.svelte";
   import AchievementToast from "./lib/AchievementToast.svelte";
   import ImmersiveCardReveal from "./lib/ImmersiveCardReveal.svelte";
-  import { rarityLabelFor, type ImmersiveRevealRequest } from "./lib/cardAssets";
+  import {
+    extractHistoricalBadge,
+    rarityLabelFor,
+    type ImmersiveRevealRequest,
+    type OriginRect,
+    type UnlockToastNotice,
+  } from "./lib/cardAssets";
   import DlcModal from "./lib/DlcModal.svelte";
   import { clubKitsInstalled, initDlc, playerFacesInstalled } from "./lib/dlc";
   import EditorModal from "./lib/EditorModal.svelte";
@@ -46,14 +52,16 @@
   let achievementsModalOpen = $state(false);
   let achievementsInitialId = $state<string | null>(null);
   let achievementsOverview = $state<AchievementsOverview | null>(null);
-  let achievementNotices = $state<UnlockedAchievementNotice[]>([]);
-  let activeAchievementNotice = $derived<UnlockedAchievementNotice | null>(
+  let achievementNotices = $state<UnlockToastNotice[]>([]);
+  let activeAchievementNotice = $derived<UnlockToastNotice | null>(
     achievementNotices[0] ?? null,
   );
   let revealQueue = $state<ImmersiveRevealRequest[]>([]);
   let activeReveal = $derived<ImmersiveRevealRequest | null>(revealQueue[0] ?? null);
+  let visibleAchievementNotice = $derived<UnlockToastNotice | null>(
+    activeReveal ? null : activeAchievementNotice,
+  );
   let reopenAchievementsAfterReveal = $state<string | null>(null);
-  let achievementToastTimer: ReturnType<typeof setTimeout> | null = null;
   let rolloverNotice = $state("");
   let autosaveInfo = $state<SaveSlotInfo | null>(null);
   let mainEl = $state<HTMLElement | null>(null);
@@ -78,28 +86,14 @@
     }
   });
 
-  function clearAchievementToastTimer() {
-    if (achievementToastTimer !== null) {
-      clearTimeout(achievementToastTimer);
-      achievementToastTimer = null;
-    }
-  }
-
   function dismissAchievementNotice(id: string) {
-    achievementNotices = achievementNotices.filter((n) => n.id !== id);
+    const idx = achievementNotices.findIndex((n) => n.id === id);
+    if (idx < 0) return;
+    achievementNotices = [
+      ...achievementNotices.slice(0, idx),
+      ...achievementNotices.slice(idx + 1),
+    ];
   }
-
-  $effect(() => {
-    const current = activeAchievementNotice;
-    clearAchievementToastTimer();
-    if (!current) return;
-    const currentId = current.id;
-    achievementToastTimer = setTimeout(() => {
-      achievementToastTimer = null;
-      dismissAchievementNotice(currentId);
-    }, 5500);
-    return () => clearAchievementToastTimer();
-  });
 
   function enqueueReveal(req: ImmersiveRevealRequest) {
     revealQueue = [...revealQueue, req];
@@ -115,39 +109,57 @@
     }
   }
 
+  function showPreviewAchievementToast(notice: UnlockToastNotice) {
+    const filtered = achievementNotices.filter(
+      (n) => !(n.isPreview && n.id === notice.id),
+    );
+    achievementNotices = [{ ...notice, isPreview: true }, ...filtered];
+  }
+
+  function handleOpenAchievementToast(
+    notice: UnlockToastNotice,
+    originRect: OriginRect | null,
+  ) {
+    dismissAchievementNotice(notice.id);
+    if (notice.card.reveal_video_path) {
+      enqueueReveal({
+        achievementId: notice.id,
+        card: notice.card,
+        rarity: notice.rarity,
+        rarityLabel: notice.rarityLabel || rarityLabelFor(notice.rarity),
+        historicalBadge: notice.historicalBadge ?? extractHistoricalBadge(notice.card),
+        userInitiated: true,
+        isPreview: Boolean(notice.isPreview),
+        originRect,
+      });
+    } else if (!notice.isPreview) {
+      void openAchievementsModal(notice.id);
+    }
+  }
+
   function pushAchievementNotices(items: UnlockedAchievementNotice[]) {
     if (!items.length) return;
-    const existingToastIds = new Set(achievementNotices.map((n) => n.id));
-    const existingRevealIds = new Set(
-      revealQueue.filter((r) => !r.isPreview).map((r) => r.achievementId),
+    const existingIds = new Set(
+      achievementNotices.filter((n) => !n.isPreview).map((n) => n.id),
     );
-    const toastFresh: UnlockedAchievementNotice[] = [];
-    const revealFresh: ImmersiveRevealRequest[] = [];
+    const fresh: UnlockToastNotice[] = [];
 
     for (const item of items) {
-      if (item.card.reveal_video_path) {
-        if (!existingRevealIds.has(item.id)) {
-          existingRevealIds.add(item.id);
-          revealFresh.push({
-            achievementId: item.id,
-            card: item.card,
-            rarity: item.rarity,
-            rarityLabel: rarityLabelFor(item.rarity),
-            userInitiated: false,
-            isPreview: false,
-          });
-        }
-      } else if (!existingToastIds.has(item.id)) {
-        existingToastIds.add(item.id);
-        toastFresh.push(item);
+      if (!existingIds.has(item.id)) {
+        existingIds.add(item.id);
+        fresh.push({
+          id: item.id,
+          card: item.card,
+          rarity: item.rarity,
+          rarityLabel: rarityLabelFor(item.rarity),
+          historicalBadge: extractHistoricalBadge(item.card),
+          isPreview: false,
+        });
       }
     }
 
-    if (toastFresh.length > 0) {
-      achievementNotices = [...achievementNotices, ...toastFresh];
-    }
-    if (revealFresh.length > 0) {
-      revealQueue = [...revealQueue, ...revealFresh];
+    if (fresh.length > 0) {
+      achievementNotices = [...achievementNotices, ...fresh];
     }
   }
 
@@ -547,6 +559,10 @@
 
 {#if settingsModalOpen}
   <SettingsModal
+    onpreviewpopup={(notice) => {
+      settingsModalOpen = false;
+      showPreviewAchievementToast(notice);
+    }}
     onpreviewcard={(req) => {
       settingsModalOpen = false;
       enqueueReveal(req);
@@ -575,15 +591,10 @@
 {/if}
 
 <AchievementToast
-  notice={activeAchievementNotice}
-  remainingCount={Math.max(0, achievementNotices.length - 1)}
-  onopen={(id) => {
-    dismissAchievementNotice(id);
-    openAchievementsModal(id);
-  }}
-  ondismiss={(id) => {
-    dismissAchievementNotice(id);
-  }}
+  notice={visibleAchievementNotice}
+  remainingCount={visibleAchievementNotice ? Math.max(0, achievementNotices.length - 1) : 0}
+  onopen={handleOpenAchievementToast}
+  ondismiss={dismissAchievementNotice}
 />
 
 {#if saveModalOpen}

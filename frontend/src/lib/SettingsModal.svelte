@@ -22,13 +22,17 @@
   } from "./matchAudio";
   import {
     HAND_OF_GOD_PREVIEW_REQUEST,
+    HAND_OF_GOD_PREVIEW_TOAST,
     type ImmersiveRevealRequest,
+    type UnlockToastNotice,
   } from "./cardAssets";
 
   let {
+    onpreviewpopup,
     onpreviewcard,
     onclose,
   }: {
+    onpreviewpopup?: (notice: UnlockToastNotice) => void;
     onpreviewcard?: (req: ImmersiveRevealRequest) => void;
     onclose: () => void;
   } = $props();
@@ -318,7 +322,7 @@
           </section>
 
           <!-- Abschnitt 3: Sammelkarten-Vorschau (Prototyp) -->
-          {#if onpreviewcard}
+          {#if onpreviewpopup || onpreviewcard}
             <section class="space-y-3" data-testid="settings-card-preview-section">
               <h2 class="text-sm font-bold uppercase tracking-wider text-nv-primary">
                 Sammelkarten-Vorschau: Die Hand Gottes (04/39)
@@ -329,17 +333,31 @@
                     04/39 · Die Hand Gottes <span class="text-xs font-normal text-nv-ash">(Immersive 3D-Reveal)</span>
                   </p>
                   <p class="text-xs leading-relaxed text-nv-ash">
-                    Startet die 3-Phasen-Enthüllungsanimation mit historischer WM-1986-Aufnahme, Zoom-Morph bei 10,2 s
-                    und interaktiver 3D-Hologramm-Karte. Reine Vorschau — die Karte wird dadurch nicht im Profil freigeschaltet.
+                    Testet das klickbare Top-Right-Popup mit flüssigem Expand in die 5-Phasen-Enthüllungsanimation
+                    (WM-1986-Video, Zoom-Morph bei 10,2 s &amp; 3D-Hologramm-Karte). Reine Vorschau — die Karte wird
+                    dadurch nicht im Profil freigeschaltet.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  class="nv-btn-primary min-h-10 shrink-0 px-4 text-xs font-bold"
-                  data-testid="settings-card-preview-btn"
-                  onclick={() => onpreviewcard(HAND_OF_GOD_PREVIEW_REQUEST)}>
-                  Animation testen
-                </button>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  {#if onpreviewpopup}
+                    <button
+                      type="button"
+                      class="nv-btn-primary min-h-10 shrink-0 px-4 text-xs font-bold"
+                      data-testid="settings-card-preview-popup-btn"
+                      onclick={() => onpreviewpopup(HAND_OF_GOD_PREVIEW_TOAST)}>
+                      Popup + Reveal testen
+                    </button>
+                  {/if}
+                  {#if onpreviewcard}
+                    <button
+                      type="button"
+                      class="nv-btn-outline min-h-10 shrink-0 px-3.5 text-xs font-bold"
+                      data-testid="settings-card-preview-btn"
+                      onclick={() => onpreviewcard(HAND_OF_GOD_PREVIEW_REQUEST)}>
+                      Video direkt starten
+                    </button>
+                  {/if}
+                </div>
               </div>
             </section>
           {/if}
