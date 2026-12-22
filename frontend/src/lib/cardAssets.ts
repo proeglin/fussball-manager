@@ -244,72 +244,152 @@ export function buildSubtitleCues(text: string, totalDurationSec: number): Subti
   return cues;
 }
 
+export interface CardPreviewSeed {
+  achievementId: string;
+  rarity: CardRarity;
+  category: AchievementCategory;
+  description: string;
+  historicalBadge?: string;
+  card: AchievementCardView;
+}
+
+export interface CardPreviewEntry {
+  achievementId: string;
+  rarity: CardRarity;
+  rarityLabel: string;
+  categoryLabel: string;
+  modeLabel: string;
+  card: AchievementCardView;
+  toast: UnlockToastNotice;
+  revealRequest: ImmersiveRevealRequest | null;
+}
+
+function createCardPreviewEntry(seed: CardPreviewSeed): CardPreviewEntry {
+  const rarityLabel = rarityLabelFor(seed.rarity);
+  const categoryLabel = categoryLabelFor(seed.category);
+  const historicalBadge = seed.historicalBadge ?? extractHistoricalBadge(seed.card);
+  const hasImmersiveReveal = Boolean(seed.card.reveal_video_path && seed.rarity !== "common");
+
+  const toast: UnlockToastNotice = {
+    id: seed.achievementId,
+    card: seed.card,
+    rarity: seed.rarity,
+    rarityLabel,
+    categoryLabel,
+    description: seed.description,
+    historicalBadge,
+    isPreview: true,
+  };
+
+  const revealRequest: ImmersiveRevealRequest | null = hasImmersiveReveal
+    ? {
+        achievementId: seed.achievementId,
+        card: seed.card,
+        rarity: seed.rarity,
+        rarityLabel,
+        historicalBadge,
+        userInitiated: true,
+        isPreview: true,
+      }
+    : null;
+
+  return {
+    achievementId: seed.achievementId,
+    rarity: seed.rarity,
+    rarityLabel,
+    categoryLabel,
+    modeLabel: hasImmersiveReveal ? "Video-Reveal" : "3D-Karte",
+    card: seed.card,
+    toast,
+    revealRequest,
+  };
+}
+
 /**
- * Prototyp-Vorschau-Definition für Karte 04/39 ("Die Hand Gottes").
- * Wird in den Einstellungen verwendet, ohne den Spielstand/das Achievement-Profil zu verändern.
+ * Datengetriebene Vorschau-Definitionen für alle fertig eingebundenen Sammelkarten.
+ * Reine Vorschau für Einstellungen — schaltet im Profil strikt 0 Karten frei.
+ * Künftige Karten (05/39 bis 39/39) können hier direkt als Eintrag ergänzt werden.
  */
-export const HAND_OF_GOD_PREVIEW_REQUEST: ImmersiveRevealRequest = {
-  achievementId: "ach_04",
-  rarity: "rare",
-  rarityLabel: "Selten",
-  historicalBadge: "WM 1986 · MEXIKO",
-  userInitiated: true,
-  isPreview: true,
-  card: {
-    card_id: "card_04",
-    card_number: "04/39",
-    title: "Die Hand Gottes",
-    subtitle: "Saison-Edition",
-    artwork_path: "cards/card_04.webp",
-    reveal_video_path: "cards/card_04_reveal.mp4",
-    reveal_freeze_at_sec: 10.2,
-    reveal_zoom_origin: [0.498, 0.378],
-    flavor_text:
-      "1986: Im Viertelfinale gegen England erzielt Diego Maradona ein irreguläres Tor mit der Hand. Nach dem Spiel erklärt Maradona sein erstes Tor mit „ein bisschen Maradonas Kopf und ein bisschen die Hand Gottes“.",
+const CARD_PREVIEW_SEEDS: CardPreviewSeed[] = [
+  {
+    achievementId: "ach_01",
+    rarity: "common",
+    category: "season",
+    description: "Du hast zum ersten Mal einen Spieltag einer neuen Saison abgeschlossen",
+    historicalBadge: "1965‑1974 · SAISON",
+    card: {
+      card_id: "card_01",
+      card_number: "01/39",
+      title: "Der totale Fußball",
+      subtitle: "Saison-Edition",
+      artwork_path: "cards/card_01.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1965‑1974: Von 1965 bis 1974 entwickelt Rinus Michels bei Ajax und danach in der Nationalmannschaft ein Spiel, in dem die Spieler die Positionen tauschen und hoch pressen. Ajax gewinnt den Europapokal der Landesmeister 1971 mit ihm, danach zweimal mit Ștefan Kovács; die Niederlande erreichen das WM‑Finale 1974.",
+    },
   },
-};
-
-export const HAND_OF_GOD_PREVIEW_TOAST: UnlockToastNotice = {
-  id: HAND_OF_GOD_PREVIEW_REQUEST.achievementId,
-  card: HAND_OF_GOD_PREVIEW_REQUEST.card,
-  rarity: HAND_OF_GOD_PREVIEW_REQUEST.rarity,
-  rarityLabel: HAND_OF_GOD_PREVIEW_REQUEST.rarityLabel,
-  categoryLabel: "Saison",
-  description: "Deine erste komplette Saison bis zum Saisonende durchgespielt",
-  historicalBadge: HAND_OF_GOD_PREVIEW_REQUEST.historicalBadge,
-  isPreview: true,
-};
-
-/**
- * Vorschau-Definition für Karte 01/39 ("Der totale Fußball", Seltenheit Gewöhnlich).
- * Reine Vorschau für Einstellungen — schaltet im Profil 0 Karten frei.
- */
-export const TOTAL_FOOTBALL_PREVIEW_SHOWCASE: CardShowcaseRequest = {
-  achievementId: "ach_01",
-  rarity: "common",
-  rarityLabel: "Gewöhnlich",
-  categoryLabel: "Saison",
-  description: "Du hast zum ersten Mal einen Spieltag einer neuen Saison abgeschlossen",
-  isPreview: true,
-  card: {
-    card_id: "card_01",
-    card_number: "01/39",
-    title: "Der totale Fußball",
-    subtitle: "Saison-Edition",
-    artwork_path: "cards/card_01.webp",
-    reveal_video_path: null,
-    flavor_text:
-      "1965‑1974: Von 1965 bis 1974 entwickelt Rinus Michels bei Ajax und danach in der Nationalmannschaft ein Spiel, in dem die Spieler die Positionen tauschen und hoch pressen. Ajax gewinnt den Europapokal der Landesmeister 1971 mit ihm, danach zweimal mit Ștefan Kovács; die Niederlande erreichen das WM‑Finale 1974.",
+  {
+    achievementId: "ach_02",
+    rarity: "common",
+    category: "season",
+    description: "Vor einem Spiel die Taktik / Startelf manuell angepasst und gespeichert",
+    historicalBadge: "1989‑1996 · SAISON",
+    card: {
+      card_id: "card_02",
+      card_number: "02/39",
+      title: "Das italienische 3‑5‑2",
+      subtitle: "Saison-Edition",
+      artwork_path: "cards/card_02.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1989‑1996: Ein Libero, zwei Manndecker, zwei Außenspieler, die die ganze Seitenlinie beackern: Mit diesem System führt Nevio Scala den AC Parma 1990 in die Serie A und danach in vier Spielzeiten zu einem italienischen Pokal und drei Europapokalen.",
+    },
   },
-};
+  {
+    achievementId: "ach_03",
+    rarity: "common",
+    category: "season",
+    description: "Eine komplette Hinrunde (Hälfte aller Spieltage einer Saison) abgeschlossen",
+    historicalBadge: "1982 · SAISON",
+    card: {
+      card_id: "card_03",
+      card_number: "03/39",
+      title: "Schande von Gijón",
+      subtitle: "Saison-Edition",
+      artwork_path: "cards/card_03.webp",
+      reveal_video_path: null,
+      flavor_text:
+        "1982: Am 25. Juni in Gijón schlägt Deutschland Österreich durch ein Tor von Horst Hrubesch 1‑0, danach stellen beide Mannschaften das Spielen ein: Das Ergebnis bringt beide weiter und wirft Algerien raus, die FIFA ändert daraufhin ihre Regeln.",
+    },
+  },
+  {
+    achievementId: "ach_04",
+    rarity: "rare",
+    category: "season",
+    description: "Deine erste komplette Saison bis zum Saisonende durchgespielt",
+    historicalBadge: "WM 1986 · MEXIKO",
+    card: {
+      card_id: "card_04",
+      card_number: "04/39",
+      title: "Die Hand Gottes",
+      subtitle: "Saison-Edition",
+      artwork_path: "cards/card_04.webp",
+      reveal_video_path: "cards/card_04_reveal.mp4",
+      reveal_freeze_at_sec: 10.2,
+      reveal_zoom_origin: [0.498, 0.378],
+      flavor_text:
+        "1986: Im Viertelfinale gegen England erzielt Diego Maradona ein irreguläres Tor mit der Hand. Nach dem Spiel erklärt Maradona sein erstes Tor mit „ein bisschen Maradonas Kopf und ein bisschen die Hand Gottes“.",
+    },
+  },
+];
 
-export const TOTAL_FOOTBALL_PREVIEW_TOAST: UnlockToastNotice = {
-  id: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.achievementId,
-  card: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.card,
-  rarity: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.rarity,
-  rarityLabel: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.rarityLabel,
-  categoryLabel: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.categoryLabel,
-  description: TOTAL_FOOTBALL_PREVIEW_SHOWCASE.description ?? undefined,
-  historicalBadge: "1965‑1974 · SAISON",
-  isPreview: true,
-};
+export const CARD_PREVIEW_ENTRIES: CardPreviewEntry[] = CARD_PREVIEW_SEEDS.map(createCardPreviewEntry);
+
+export const HAND_OF_GOD_PREVIEW_REQUEST: ImmersiveRevealRequest =
+  CARD_PREVIEW_ENTRIES.find((e) => e.achievementId === "ach_04")!.revealRequest!;
+
+export const HAND_OF_GOD_PREVIEW_TOAST: UnlockToastNotice =
+  CARD_PREVIEW_ENTRIES.find((e) => e.achievementId === "ach_04")!.toast;
+
+export const TOTAL_FOOTBALL_PREVIEW_TOAST: UnlockToastNotice =
+  CARD_PREVIEW_ENTRIES.find((e) => e.achievementId === "ach_01")!.toast;

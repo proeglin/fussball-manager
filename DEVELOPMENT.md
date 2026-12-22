@@ -110,12 +110,15 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
   `AchievementsModal.svelte`) öffnet. Dazu kommt die wiederverwendbare **3D-Holografie-Sammelkarte** (`TradingCard.svelte`,
   2:3-Format, interaktiver 3D-Tilt & Refractor-/Bronze-Glanz, `prefers-reduced-motion`-konform).
   Aktiv eingebundene Karten: `01/39 · Der totale Fußball` (`ach_01`, `Gewöhnlich`, `frontend/public/cards/card_01.webp`,
-  Trigger `first_matchday_completed` beim ersten abgeschlossenen Spieltag einer neuen Saison) und
-  `04/39 · Die Hand Gottes` (`ach_04`, `Selten`, `frontend/public/cards/card_04.webp`,
+  Trigger `first_matchday_completed` beim ersten abgeschlossenen Spieltag einer neuen Saison),
+  `02/39 · Das italienische 3‑5‑2` (`ach_02`, `Gewöhnlich`, `frontend/public/cards/card_02.webp`, Trigger `lineup_saved`),
+  `03/39 · Schande von Gijón` (`ach_03`, `Gewöhnlich`, `frontend/public/cards/card_03.webp`, Trigger `hinrunde_completed`)
+  und `04/39 · Die Hand Gottes` (`ach_04`, `Selten`, `frontend/public/cards/card_04.webp`,
   `frontend/public/cards/card_04_reveal.mp4` (H.264 Main@4.0 `1280×720` 30fps + AAC-LC 48 kHz `-16 LUFS`, `+faststart`)
-  sowie `reveal_freeze_at_sec: 10.2` / `reveal_zoom_origin: [0.498, 0.378]`). Beide sind in `SettingsModal.svelte` über
-  **„Popup + Karte testen“** (`01/39`) bzw. **„Popup + Reveal testen“** / **„Video direkt starten“** (`04/39`) sofort als
-  reine Vorschau (0 Profil-Unlocks) abrufbar.
+  sowie `reveal_freeze_at_sec: 10.2` / `reveal_zoom_origin: [0.498, 0.378]`). Alle vier sind datengetrieben über
+  `CARD_PREVIEW_ENTRIES` in `frontend/src/lib/cardAssets.ts` und die kompakte Vorschauliste in `SettingsModal.svelte`
+  (**„Popup + Karte testen“** bzw. **„Popup + Reveal testen“** / **„Video direkt“**) sofort als reine Vorschau
+  (0 Profil-Unlocks) abrufbar.
   `sw.js` streamt `./cards/*.mp4` (Range-Requests) direkt über das Netzwerk und cacht Karten-Artworks Network-First im
   eigenen `CARD_CACHE` (`saison-cards-v1`).
   **Weitere Artworks/Videos ergänzen (ohne Code-Umbau):**

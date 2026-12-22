@@ -39,7 +39,7 @@
       "card_number": "02/39",
       "title": "Das italienische 3‑5‑2",
       "subtitle": "Saison-Edition",
-      "artwork_path": null,
+      "artwork_path": "cards/card_02.webp",
       "flavor_text": "1989‑1996: Ein Libero, zwei Manndecker, zwei Außenspieler, die die ganze Seitenlinie beackern: Mit diesem System führt Nevio Scala den AC Parma 1990 in die Serie A und danach in vier Spielzeiten zu einem italienischen Pokal und drei Europapokalen."
     }
   },
@@ -61,7 +61,7 @@
       "card_number": "03/39",
       "title": "Schande von Gijón",
       "subtitle": "Saison-Edition",
-      "artwork_path": null,
+      "artwork_path": "cards/card_03.webp",
       "flavor_text": "1982: Am 25. Juni in Gijón schlägt Deutschland Österreich durch ein Tor von Horst Hrubesch 1‑0, danach stellen beide Mannschaften das Spielen ein: Das Ergebnis bringt beide weiter und wirft Algerien raus, die FIFA ändert daraufhin ihre Regeln."
     }
   },

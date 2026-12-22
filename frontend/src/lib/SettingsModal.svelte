@@ -21,9 +21,8 @@
     toggleAudioMuted,
   } from "./matchAudio";
   import {
-    HAND_OF_GOD_PREVIEW_REQUEST,
-    HAND_OF_GOD_PREVIEW_TOAST,
-    TOTAL_FOOTBALL_PREVIEW_TOAST,
+    CARD_PREVIEW_ENTRIES,
+    resolveCardAssetUrl,
     type ImmersiveRevealRequest,
     type UnlockToastNotice,
   } from "./cardAssets";
@@ -325,62 +324,74 @@
           <!-- Abschnitt 3: Sammelkarten-Vorschau -->
           {#if onpreviewpopup || onpreviewcard}
             <section class="space-y-3" data-testid="settings-card-preview-section">
-              <h2 class="text-sm font-bold uppercase tracking-wider text-nv-primary">
-                Sammelkarten-Vorschau
-              </h2>
-              <div class="nv-subpanel flex flex-wrap items-center justify-between gap-3 p-4">
-                <div class="min-w-0 flex-1 space-y-1">
-                  <p class="text-sm font-bold text-nv-on-dark">
-                    01/39 · Der totale Fußball <span class="text-xs font-normal text-[#86efac]">(Gewöhnlich · 3D-Karte + Beschreibung)</span>
-                  </p>
-                  <p class="text-xs leading-relaxed text-nv-ash">
-                    Testet das Top-Right-Popup für Gewöhnlich-Karten mit flüssigem Expand in die 3D-Kartenansicht
-                    inklusive Beschreibung daneben (ohne Video). Reine Vorschau — 0 Karten werden freigeschaltet.
-                  </p>
-                </div>
-                {#if onpreviewpopup}
-                  <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      class="nv-btn-primary min-h-10 shrink-0 px-4 text-xs font-bold"
-                      data-testid="settings-card-preview-common-popup-btn"
-                      onclick={() => onpreviewpopup(TOTAL_FOOTBALL_PREVIEW_TOAST)}>
-                      Popup + Karte testen
-                    </button>
-                  </div>
-                {/if}
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-nv-primary">
+                  Sammelkarten-Vorschau
+                </h2>
+                <span class="text-[11px] text-nv-ash">
+                  Reine Vorschau · 0 Karten werden im Profil freigeschaltet
+                </span>
               </div>
-              <div class="nv-subpanel flex flex-wrap items-center justify-between gap-3 p-4">
-                <div class="min-w-0 flex-1 space-y-1">
-                  <p class="text-sm font-bold text-nv-on-dark">
-                    04/39 · Die Hand Gottes <span class="text-xs font-normal text-nv-ash">(Selten · Immersive 3D-Reveal)</span>
-                  </p>
-                  <p class="text-xs leading-relaxed text-nv-ash">
-                    Testet das klickbare Top-Right-Popup mit flüssigem Expand in die 5-Phasen-Enthüllungsanimation
-                    (WM-1986-Video, Zoom-Morph bei 10,2 s &amp; 3D-Hologramm-Karte). Reine Vorschau — die Karte wird
-                    dadurch nicht im Profil freigeschaltet.
-                  </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                  {#if onpreviewpopup}
-                    <button
-                      type="button"
-                      class="nv-btn-primary min-h-10 shrink-0 px-4 text-xs font-bold"
-                      data-testid="settings-card-preview-popup-btn"
-                      onclick={() => onpreviewpopup(HAND_OF_GOD_PREVIEW_TOAST)}>
-                      Popup + Reveal testen
-                    </button>
-                  {/if}
-                  {#if onpreviewcard}
-                    <button
-                      type="button"
-                      class="nv-btn-outline min-h-10 shrink-0 px-3.5 text-xs font-bold"
-                      data-testid="settings-card-preview-btn"
-                      onclick={() => onpreviewcard(HAND_OF_GOD_PREVIEW_REQUEST)}>
-                      Video direkt starten
-                    </button>
-                  {/if}
-                </div>
+              <div class="nv-subpanel divide-y divide-white/10">
+                {#each CARD_PREVIEW_ENTRIES as entry (entry.achievementId)}
+                  {@const thumbUrl = resolveCardAssetUrl(entry.card.artwork_path)}
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5"
+                    data-testid={`settings-card-preview-row-${entry.card.card_id}`}>
+                    <div class="flex min-w-0 flex-1 items-center gap-3">
+                      {#if thumbUrl}
+                        <img
+                          src={thumbUrl}
+                          alt={`${entry.card.card_number} ${entry.card.title}`}
+                          class="aspect-[2/3] w-8 shrink-0 rounded-[2px] border border-white/15 object-cover"
+                          loading="lazy" />
+                      {/if}
+                      <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-bold text-nv-on-dark">
+                          <span class="nv-num text-nv-ash">{entry.card.card_number}</span>
+                          <span class="mx-1 text-white/25">·</span>
+                          <span>{entry.card.title}</span>
+                        </p>
+                        <p class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-nv-ash">
+                          <span
+                            class="font-semibold {entry.rarity === 'common'
+                              ? 'text-[#86efac]'
+                              : entry.rarity === 'rare'
+                                ? 'text-[#93c5fd]'
+                                : entry.rarity === 'epic'
+                                  ? 'text-[#d8b4fe]'
+                                  : 'text-[#fde047]'}">
+                            {entry.rarityLabel}
+                          </span>
+                          <span class="text-white/25">·</span>
+                          <span>{entry.modeLabel}</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex shrink-0 flex-wrap items-center gap-1.5">
+                      {#if onpreviewpopup}
+                        <button
+                          type="button"
+                          class="nv-btn-primary min-h-9 shrink-0 px-3 text-xs font-bold"
+                          data-testid={`settings-card-preview-popup-${entry.card.card_id}`}
+                          onclick={() => onpreviewpopup(entry.toast)}>
+                          {entry.revealRequest ? "Popup + Reveal testen" : "Popup + Karte testen"}
+                        </button>
+                      {/if}
+                      {#if onpreviewcard && entry.revealRequest}
+                        {@const req = entry.revealRequest}
+                        <button
+                          type="button"
+                          class="nv-btn-outline min-h-9 shrink-0 px-3 text-xs font-bold"
+                          data-testid={`settings-card-preview-video-${entry.card.card_id}`}
+                          onclick={() => onpreviewcard(req)}>
+                          Video direkt
+                        </button>
+                      {/if}
+                    </div>
+                  </div>
+                {/each}
               </div>
             </section>
           {/if}
