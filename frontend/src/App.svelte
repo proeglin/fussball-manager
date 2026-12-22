@@ -549,10 +549,8 @@
         <Matchday
           {overview}
           onchange={refreshAndAutosave}
-          onautosave={() => {
-            persistAutosave();
-            syncAchievements();
-          }}
+          onautosave={persistAutosave}
+          onachievements={syncAchievements}
           onopenseasonend={() => (seasonEndModalOpen = true)}
           onfinishcomplete={handleMatchdayFinishComplete}
         />

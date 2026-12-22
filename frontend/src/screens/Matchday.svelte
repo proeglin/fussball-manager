@@ -31,12 +31,14 @@
     overview,
     onchange,
     onautosave,
+    onachievements,
     onopenseasonend,
     onfinishcomplete,
   }: {
     overview: Overview;
     onchange: () => void;
     onautosave?: () => void;
+    onachievements?: () => void;
     onopenseasonend?: () => void;
     onfinishcomplete?: (seasonOver: boolean) => void;
   } = $props();
@@ -111,6 +113,7 @@
       if (fresh) selected = fresh;
     }
     onautosave?.();
+    onachievements?.();
   }
 
   async function select(m: MatchView) {
@@ -178,6 +181,7 @@
         };
     }
     onautosave?.();
+    onachievements?.();
   }
 
   async function finish() {
@@ -593,5 +597,6 @@
     simulatedMatchIds={liveModalData.simulatedMatchIds}
     initialLeagueId={liveModalData.initialLeagueId}
     seasonOver={liveModalData.seasonOver}
+    onfulltime={() => onachievements?.()}
     oncomplete={handleLiveComplete} />
 {/if}

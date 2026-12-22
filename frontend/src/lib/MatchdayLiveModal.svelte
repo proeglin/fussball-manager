@@ -12,12 +12,14 @@
     simulatedMatchIds,
     initialLeagueId = "",
     seasonOver = false,
+    onfulltime,
     oncomplete,
   }: {
     stepResults: StepResultsView;
     simulatedMatchIds: Set<number>;
     initialLeagueId?: string;
     seasonOver?: boolean;
+    onfulltime?: () => void;
     oncomplete: () => void;
   } = $props();
 
@@ -51,6 +53,14 @@
 
   // Falls alle Partien bereits manuell getickert wurden, direkt Gesamtübersicht zeigen.
   let phase = $state<Phase>(initialHasSim ? "first_half" : "fulltime");
+  let fulltimeNotified = false;
+
+  $effect(() => {
+    if (phase === "fulltime" && !fulltimeNotified) {
+      fulltimeNotified = true;
+      onfulltime?.();
+    }
+  });
   let currentMinute = $state(initialHasSim ? 0 : 90);
   let halfElapsedMs = $state(initialHasSim ? 0 : halfDurationMs);
   let paused = $state(initialHasSim && prefersReducedMotion);

@@ -186,7 +186,7 @@
 {#if notice}
   {@const theme = rarityTheme(notice.rarity)}
   <div
-    class="toast-anchor pointer-events-none fixed z-[80] w-[min(calc(100vw-2rem),23.5rem)]"
+    class="toast-anchor pointer-events-none fixed z-[80] w-[min(calc(100vw-2rem),24.5rem)]"
     role="status"
     aria-live="polite"
     data-testid="achievement-toast-stack">
@@ -265,13 +265,17 @@
               <span class="nv-num text-amber-300/90">{notice.card.card_number}</span>
               <span class="mx-1 text-white/30">·</span>
               <span>{notice.card.title}</span>
-              <span class="mx-1 text-white/30">·</span>
-              <span class="text-xs font-semibold" style="color: {theme.badgeText};">{rarityLabel}</span>
             </p>
 
-            <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[11px]">
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
               <span
-                class="inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 font-bold transition-colors"
+                class="inline-flex shrink-0 items-center rounded-[4px] border border-white/15 bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-bold tracking-wide uppercase"
+                style="color: {theme.badgeText}; border-color: {theme.border};"
+                data-testid="achievement-toast-rarity">
+                {rarityLabel}
+              </span>
+              <span
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-[4px] border px-2 py-0.5 font-bold transition-colors"
                 style="border-color: {theme.border}; background: {theme.badgeBg}; color: {theme.badgeText};">
                 {#if hasRevealVideo}
                   <svg viewBox="0 0 16 16" class="size-3 shrink-0 fill-current" aria-hidden="true">
