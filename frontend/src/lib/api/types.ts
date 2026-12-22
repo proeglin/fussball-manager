@@ -84,6 +84,72 @@ export interface PostseasonInfo {
   round1_step: number;
   round2_step: number;
 }
+export type DevelopmentPhase = "winter" | "season_end";
+
+export interface PlayerDevelopmentDelta {
+  phase: DevelopmentPhase;
+  season_label: string;
+  old_overall: number;
+  new_overall: number;
+  delta: number;
+  old_market_value: number;
+  new_market_value: number;
+  reason: string;
+}
+
+export interface DevelopmentEntry {
+  player_id: number;
+  player_name: string;
+  api_id?: string | null;
+  club_id: number;
+  club_name: string;
+  league_id: string;
+  league_name: string;
+  position: Position;
+  age: number;
+  old_overall: number;
+  new_overall: number;
+  delta: number;
+  old_market_value: number;
+  new_market_value: number;
+  reason: string;
+}
+
+export interface LeagueDevelopmentSummary {
+  league_id: string;
+  league_name: string;
+  improved_count: number;
+  declined_count: number;
+  unchanged_count: number;
+}
+
+export interface DevelopmentReport {
+  id: number;
+  phase: DevelopmentPhase;
+  phase_label: string;
+  season_year: number;
+  season_label: string;
+  trigger_step: number;
+  total_evaluated: number;
+  improved_count: number;
+  declined_count: number;
+  unchanged_count: number;
+  top_risers: DevelopmentEntry[];
+  top_fallers: DevelopmentEntry[];
+  entries: DevelopmentEntry[];
+  by_league: LeagueDevelopmentSummary[];
+}
+
+export interface DevelopmentReportMeta {
+  id: number;
+  phase: DevelopmentPhase;
+  phase_label: string;
+  season_label: string;
+  improved_count: number;
+  declined_count: number;
+  unchanged_count: number;
+}
+
 export interface Overview {
   /** Aktueller Kalenderschritt (Liga-Spieltag oder Pokalrunde(n)). */
   current_matchday: number; max_matchday: number; season_over: boolean;
@@ -92,6 +158,9 @@ export interface Overview {
   season_label: string;
   next_season_label: string;
   season_history_count: number;
+  winter_update_done?: boolean;
+  winter_trigger_step?: number | null;
+  last_development_report?: DevelopmentReportMeta | null;
   selection: Selection; current_step?: StepInfo | null; calendar: StepInfo[];
   leagues: LeagueInfo[]; competitions: CompetitionInfo[];
   postseason?: PostseasonInfo[];
@@ -179,6 +248,7 @@ export interface Player {
   suspension?: SuspensionStatus | null;
   injury?: InjuryStatus | null;
   league_yellow_cards?: number;
+  last_development?: PlayerDevelopmentDelta | null;
 }
 export interface MarketEntry extends Player { club_id: number; club_name: string; league_id: string; transfer_fee: number }
 
@@ -277,6 +347,7 @@ export interface TransferRecord {
 }
 export interface FinishSummary {
   finished_matchday: number; simulated: number; current_matchday: number; season_over: boolean;
+  winter_development_triggered?: boolean;
 }
 export interface LiveSimMatch {
   id: number;
@@ -521,6 +592,7 @@ export interface AdvanceSeasonResult {
   new_season_year: number;
   archived_summary: SeasonSummary;
   report: SeasonRolloverReport;
+  development_report?: DevelopmentReport | null;
 }
 
 export interface EditorClubSummary {

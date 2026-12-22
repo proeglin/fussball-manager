@@ -271,7 +271,20 @@
                           <td class="num">{p.age}</td>
                           <td class="nv-num text-nv-on-dark-mute">{born(p.birth_date)}</td>
                           <td class="num">
-                            <span class="nv-badge bg-nv-primary text-nv-on-primary">{p.overall}</span>
+                            <div class="inline-flex items-center justify-end gap-1.5">
+                              <span class="nv-badge bg-nv-primary text-nv-on-primary">{p.overall}</span>
+                              {#if p.last_development && p.last_development.delta !== 0}
+                                {@const d = p.last_development}
+                                <span
+                                  class="nv-badge nv-num text-[11px] font-bold {d.delta > 0
+                                    ? 'border border-nv-primary/60 bg-nv-primary/20 text-nv-accent-green-pale'
+                                    : 'border border-nv-error/70 bg-nv-error/20 text-red-300'}"
+                                  data-testid="player-dev-delta"
+                                  title={`${d.phase === "winter" ? "Winterpause" : "Saisonabschluss"}: ${d.reason} · ${d.delta > 0 ? `+${d.delta}` : d.delta} OVR (${d.old_overall} → ${d.new_overall})`}>
+                                  {d.delta > 0 ? `+${d.delta}` : d.delta}
+                                </span>
+                              {/if}
+                            </div>
                           </td>
                           <td class="num font-semibold">{eur(p.market_value)}</td>
                           <td class="num">
@@ -303,7 +316,8 @@
                                   lastName={p.last_name}
                                   position={p.position}
                                   overall={p.overall}
-                                  attributes={p.attributes} />
+                                  attributes={p.attributes}
+                                  lastDevelopment={p.last_development} />
                               </div>
                             </td>
                           </tr>

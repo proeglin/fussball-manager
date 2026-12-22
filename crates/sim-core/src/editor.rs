@@ -977,6 +977,7 @@ pub(crate) fn apply_club_overrides(
             suspension: None,
             injury: None,
             league_yellow_cards: 0,
+            last_development: None,
         });
     }
 }
@@ -1227,6 +1228,7 @@ pub fn sync_add_to_state(
         suspension: None,
         injury: None,
         league_yellow_cards: 0,
+        last_development: None,
     });
     true
 }

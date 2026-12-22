@@ -681,6 +681,17 @@ fn overview(s: &GameState) -> Value {
         "season_label": s.season_label(),
         "next_season_label": s.next_season_label(),
         "season_history_count": s.season_history.len(),
+        "winter_update_done": s.winter_update_done,
+        "winter_trigger_step": crate::development::winter_trigger_step(s),
+        "last_development_report": s.last_development_report.as_ref().map(|r| json!({
+            "id": r.id,
+            "phase": r.phase,
+            "phase_label": r.phase_label,
+            "season_label": r.season_label,
+            "improved_count": r.improved_count,
+            "declined_count": r.declined_count,
+            "unchanged_count": r.unchanged_count,
+        })),
         "selection": s.selection,
         "current_step": s.current_step().map(|st| json!({"label": st.label, "date": st.date, "league_day": st.league_day})),
         "calendar": s.calendar.iter().map(|st| json!({"label": st.label, "date": st.date, "league_day": st.league_day})).collect::<Vec<_>>(),
@@ -946,6 +957,7 @@ pub fn dispatch_with_db(
         }
         "season_summary" => to_json(&state.season_summary()?),
         "season_history" => to_json(&state.season_history),
+        "development_report" => to_json(&state.last_development_report),
         "advance_season" => {
             let res = state.advance_to_next_season()?;
             Ok(json!({
@@ -955,6 +967,7 @@ pub fn dispatch_with_db(
                 "new_season_year": res.new_season_year,
                 "archived_summary": res.archived_summary,
                 "report": res.report,
+                "development_report": res.development_report,
             }))
         }
         "market_search" => {

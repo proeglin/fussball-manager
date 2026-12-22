@@ -351,6 +351,7 @@ fn absence_of_star_player_lowers_team_rating_and_thin_squad_fallback_is_safe() {
                 suspension: None,
                 injury: None,
                 league_yellow_cards: 0,
+                last_development: None,
             });
             pid += 1;
         }

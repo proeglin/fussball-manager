@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { PlayerAttributes, Position } from "./api/types";
+  import type { PlayerAttributes, PlayerDevelopmentDelta, Position } from "./api/types";
+  import { eurSigned } from "./format";
   import {
     attrBarClass,
     attributeSectionsForKind,
@@ -18,6 +19,7 @@
     position,
     overall,
     attributes,
+    lastDevelopment = null,
   }: {
     apiId?: string | null;
     imageKey?: string | null;
@@ -27,6 +29,7 @@
     position: Position;
     overall: number;
     attributes?: PlayerAttributes;
+    lastDevelopment?: PlayerDevelopmentDelta | null;
   } = $props();
 
   const sections = $derived(attributes ? attributeSectionsForKind(attributes.kind) : []);
@@ -53,8 +56,41 @@
         <span class="nv-badge nv-num bg-nv-primary px-2.5 py-1 text-sm font-bold text-nv-on-primary">
           {overall}
         </span>
+        {#if lastDevelopment && lastDevelopment.delta !== 0}
+          <span
+            class="nv-badge nv-num text-xs font-bold {lastDevelopment.delta > 0
+              ? 'border border-nv-primary/60 bg-nv-primary/20 text-nv-accent-green-pale'
+              : 'border border-nv-error/70 bg-nv-error/20 text-red-300'}">
+            {lastDevelopment.delta > 0 ? `+${lastDevelopment.delta}` : lastDevelopment.delta}
+          </span>
+        {/if}
       </div>
     </div>
+
+    {#if lastDevelopment && lastDevelopment.delta !== 0}
+      {@const mvDiff = lastDevelopment.new_market_value - lastDevelopment.old_market_value}
+      <div
+        class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[2px] border px-2.5 py-1.5 text-xs {lastDevelopment.delta > 0
+          ? 'border-nv-primary/40 bg-nv-primary/10'
+          : 'border-nv-error/50 bg-nv-error/10'}">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-bold uppercase tracking-wider text-nv-ash">
+            {lastDevelopment.phase === "winter" ? "Winter-Update" : "Saisonabschluss"}:
+          </span>
+          <span class="font-semibold text-nv-on-dark">{lastDevelopment.reason}</span>
+        </div>
+        <div class="nv-num flex items-center gap-2">
+          <span class="text-nv-on-dark-mute">
+            OVR {lastDevelopment.old_overall} → <strong class="text-nv-on-dark">{lastDevelopment.new_overall}</strong>
+          </span>
+          {#if mvDiff !== 0}
+            <span class={mvDiff > 0 ? "font-semibold text-nv-accent-green-pale" : "font-semibold text-red-300"}>
+              ({eurSigned(mvDiff)})
+            </span>
+          {/if}
+        </div>
+      </div>
+    {/if}
 
     <div
       class="grid min-w-0 grid-cols-1 items-stretch gap-4 sm:grid-cols-[152px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">

@@ -33,6 +33,7 @@ export const api = {
   stepResults: (step?: number) => call<T.StepResultsView>("step_results", { step }),
   seasonSummary: () => call<T.SeasonSummary>("season_summary"),
   seasonHistory: () => call<T.SeasonSummary[]>("season_history"),
+  developmentReport: () => call<T.DevelopmentReport | null>("development_report"),
   advanceSeason: () => call<T.AdvanceSeasonResult>("advance_season"),
   marketSearch: (filter: T.MarketFilter) => call<T.MarketEntry[]>("market_search", { ...filter }),
   transfer: (player_id: number, to_club_id: number, fee?: number) =>

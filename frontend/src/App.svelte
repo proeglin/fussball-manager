@@ -8,6 +8,7 @@
     type AchievementsOverview,
     type AdvanceSeasonResult,
     type AuthUser,
+    type DevelopmentReportMeta,
     type LoadedSave,
     type Overview,
     type SaveSlotInfo,
@@ -16,6 +17,7 @@
   import AchievementsModal from "./lib/AchievementsModal.svelte";
   import AchievementToast from "./lib/AchievementToast.svelte";
   import CardShowcaseModal from "./lib/CardShowcaseModal.svelte";
+  import DevelopmentReportModal from "./lib/DevelopmentReportModal.svelte";
   import ImmersiveCardReveal from "./lib/ImmersiveCardReveal.svelte";
   import {
     categoryLabelFor,
@@ -33,6 +35,7 @@
   import SaveModal from "./lib/SaveModal.svelte";
   import SeasonEndModal from "./lib/SeasonEndModal.svelte";
   import SettingsModal from "./lib/SettingsModal.svelte";
+  import SquadModal from "./lib/SquadModal.svelte";
   import { achievementsStorage, customDbStorage, saveStorage } from "./lib/storage";
   import Setup from "./screens/Setup.svelte";
   import Dashboard from "./screens/Dashboard.svelte";
@@ -57,6 +60,10 @@
   let settingsModalOpen = $state(false);
   let saveModalOpen = $state(false);
   let seasonEndModalOpen = $state(false);
+  let developmentModalOpen = $state(false);
+  let devClubModalId = $state<number | null>(null);
+  let lastSeenDevReportId = $state(0);
+  let developmentBanner = $state<DevelopmentReportMeta | null>(null);
   let achievementsModalOpen = $state(false);
   let achievementsInitialId = $state<string | null>(null);
   let achievementsOverview = $state<AchievementsOverview | null>(null);
@@ -253,7 +260,13 @@
 
   async function refreshAndAutosave() {
     try {
-      overview = await api.overview();
+      const next = await api.overview();
+      overview = next;
+      const rep = next.last_development_report ?? null;
+      if (rep && rep.id > lastSeenDevReportId) {
+        lastSeenDevReportId = rep.id;
+        developmentBanner = rep;
+      }
       await persistAutosave();
       await syncAchievements();
     } catch (e) {
@@ -274,6 +287,10 @@
     settingsModalOpen = false;
     saveModalOpen = false;
     seasonEndModalOpen = false;
+    developmentModalOpen = false;
+    devClubModalId = null;
+    lastSeenDevReportId = 0;
+    developmentBanner = null;
     achievementsModalOpen = false;
     achievementsInitialId = null;
     achievementsOverview = null;
@@ -302,6 +319,8 @@
         const loaded = await saveStorage.loadAutosave();
         if (loaded) {
           overview = loaded.overview;
+          lastSeenDevReportId = loaded.overview.last_development_report?.id ?? 0;
+          developmentBanner = null;
           hasActiveSeason = true;
           setup = false;
           screen = "dashboard";
@@ -358,6 +377,10 @@
 
   function handleSaveLoaded(loaded: LoadedSave) {
     overview = loaded.overview;
+    lastSeenDevReportId = loaded.overview.last_development_report?.id ?? 0;
+    developmentBanner = null;
+    developmentModalOpen = false;
+    devClubModalId = null;
     hasActiveSeason = true;
     setup = false;
     tournamentsMode = false;
@@ -374,6 +397,11 @@
     seasonEndModalOpen = false;
     screen = "dashboard";
     error = "";
+    const rep = result.overview.last_development_report ?? null;
+    if (rep && rep.id > lastSeenDevReportId) {
+      lastSeenDevReportId = rep.id;
+      developmentBanner = rep;
+    }
     const r = result.report;
     rolloverNotice = `Saison ${result.new_season} gestartet · ${r.retired_players} Karriereenden, ${r.youth_players_added} Nachwuchsspieler`;
     await persistAutosave();
@@ -555,6 +583,44 @@
       </p>
     {/if}
 
+    {#if developmentBanner && !setup && !tournamentsMode}
+      <div
+        class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-nv-primary bg-nv-primary/15 px-4 py-3 text-sm text-nv-on-dark"
+        data-testid="development-update-banner"
+        role="status">
+        <div class="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span class="inline-block size-2.5 shrink-0 bg-nv-primary" aria-hidden="true"></span>
+          <strong class="font-bold">
+            {developmentBanner.phase === "winter"
+              ? "Winter-Werteupdate durchgeführt"
+              : "Saisonabschluss-Werteupdate durchgeführt"}
+          </strong>
+          <span class="nv-num text-xs text-nv-on-dark-mute">
+            ↑ {developmentBanner.improved_count} Aufwertungen · ↓ {developmentBanner.declined_count} Abwertungen
+          </span>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            class="nv-btn-primary min-h-9 px-3.5 py-1.5 text-xs"
+            data-testid="open-development-report-btn"
+            onclick={() => {
+              developmentModalOpen = true;
+              developmentBanner = null;
+            }}>
+            Übersicht öffnen
+          </button>
+          <button
+            type="button"
+            class="nv-btn-neutral min-h-9 px-2.5 py-1 text-xs"
+            aria-label="Hinweis schließen"
+            onclick={() => (developmentBanner = null)}>
+            ×
+          </button>
+        </div>
+      </div>
+    {/if}
+
     {#if rolloverNotice}
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-nv-primary bg-nv-primary/15 px-4 py-3 text-sm font-bold text-nv-on-dark">
         <span class="nv-num">{rolloverNotice}</span>
@@ -587,6 +653,8 @@
         canCancel={hasActiveSeason}
         onstart={(o) => {
           overview = o;
+          lastSeenDevReportId = o.last_development_report?.id ?? 0;
+          developmentBanner = null;
           hasActiveSeason = true;
           screen = "dashboard";
           setup = false;
@@ -625,6 +693,7 @@
           {overview}
           onachievements={syncAchievements}
           onstatsvisit={recordStatsTabVisit}
+          onopendevelopment={() => (developmentModalOpen = true)}
         />
       {/if}
     {:else}
@@ -722,5 +791,23 @@
     {overview}
     onclose={() => (seasonEndModalOpen = false)}
     onadvanced={handleSeasonAdvanced}
+    onopendevelopment={() => {
+      seasonEndModalOpen = false;
+      developmentModalOpen = true;
+    }}
   />
+{/if}
+
+{#if developmentModalOpen}
+  <DevelopmentReportModal
+    onclose={() => (developmentModalOpen = false)}
+    onopenclub={(cid) => {
+      developmentModalOpen = false;
+      devClubModalId = cid;
+    }}
+  />
+{/if}
+
+{#if devClubModalId !== null}
+  <SquadModal clubId={devClubModalId} onclose={() => (devClubModalId = null)} />
 {/if}

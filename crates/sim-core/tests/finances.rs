@@ -34,6 +34,7 @@ fn sample_club(id: ClubId, strength: u8, budget: u64, player_mv: u64) -> Club {
             suspension: None,
             injury: None,
             league_yellow_cards: 0,
+            last_development: None,
         })
         .collect();
     Club {

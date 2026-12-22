@@ -10,10 +10,12 @@
     overview,
     onclose,
     onadvanced,
+    onopendevelopment,
   }: {
     overview: Overview;
     onclose: () => void;
     onadvanced: (result: AdvanceSeasonResult) => void;
+    onopendevelopment?: () => void;
   } = $props();
 
   let summary = $state<SeasonSummary | null>(null);
@@ -264,6 +266,15 @@
         </div>
 
         <footer class="flex flex-wrap items-center justify-end gap-3 border-t border-white/15 bg-[#111111] p-4">
+          {#if onopendevelopment && overview.last_development_report}
+            <button
+              type="button"
+              class="nv-btn-outline mr-auto text-xs"
+              onclick={onopendevelopment}
+              disabled={advancing}>
+              Werte-Entwicklung ({overview.last_development_report.phase_label})
+            </button>
+          {/if}
           <button
             type="button"
             class="nv-btn-neutral"

@@ -267,6 +267,7 @@ pub(crate) fn real_squad(
                     suspension: None,
                     injury: None,
                     league_yellow_cards: 0,
+                    last_development: None,
                 }
             })
             .collect(),
@@ -400,6 +401,7 @@ pub(crate) fn generate_squad(
                 suspension: None,
                 injury: None,
                 league_yellow_cards: 0,
+                last_development: None,
             });
         }
     }
@@ -506,6 +508,7 @@ fn build_league(
                         suspension: None,
                         injury: None,
                         league_yellow_cards: 0,
+                        last_development: None,
                     }
                 })
                 .collect(),

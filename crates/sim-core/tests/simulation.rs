@@ -45,6 +45,7 @@ fn make_club(id: ClubId, name: &str, overall: u8) -> Club {
                 suspension: None,
                 injury: None,
                 league_yellow_cards: 0,
+                last_development: None,
             });
         }
     }

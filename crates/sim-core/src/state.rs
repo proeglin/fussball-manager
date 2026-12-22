@@ -1,6 +1,7 @@
 //! Spielzustand: Ligen, aktueller Spieltag, Ticker-Eingabe, automatische Simulation.
 use crate::competition;
 use crate::data;
+use crate::development::{self, DevelopmentReport};
 use crate::finances;
 use crate::model::*;
 use crate::rng::Rng;
@@ -40,6 +41,15 @@ pub struct GameState {
     /// Markiert, ob dieser Spielstand mit einer im Editor angepassten Custom-Datenbank gestartet wurde.
     #[serde(default)]
     pub uses_custom_db: bool,
+    /// Markiert, ob das Winter-Werteupdate (Winterpause / Jahreswechsel) in der aktuellen Saison bereits ausgelöst wurde.
+    #[serde(default)]
+    pub winter_update_done: bool,
+    /// Fortlaufende Nummer für erzeugte Entwicklungsberichte (Frontend-Benachrichtigung).
+    #[serde(default)]
+    pub development_report_seq: u32,
+    /// Zuletzt erzeugter Entwicklungsbericht (Winterpause oder Saisonabschluss).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_development_report: Option<DevelopmentReport>,
     pub transfers: Vec<TransferRecord>,
     rng: Rng,
 }
@@ -57,6 +67,7 @@ pub struct FinishSummary {
     pub simulated: usize,
     pub current_matchday: u16,
     pub season_over: bool,
+    pub winter_development_triggered: bool,
 }
 
 impl GameState {
@@ -186,6 +197,9 @@ impl GameState {
             season_history: Vec::new(),
             postseason: Vec::new(),
             uses_custom_db,
+            winter_update_done: false,
+            development_report_seq: 0,
+            last_development_report: None,
             transfers: Vec::new(),
             rng,
         };
@@ -1172,11 +1186,23 @@ impl GameState {
         self.advance_competitions();
         self.advance_postseason();
         self.maybe_generate_postseason();
+
+        // Winterpause / Jahreswechsel: genau 1× pro Saison am deterministischen Trigger-Schritt.
+        let mut winter_development_triggered = false;
+        if !self.winter_update_done
+            && !self.season_over()
+            && Some(day) == development::winter_trigger_step(self)
+        {
+            development::apply_winter_development(self, day);
+            winter_development_triggered = true;
+        }
+
         Ok(FinishSummary {
             finished_matchday: day,
             simulated,
             current_matchday: self.current_matchday,
             season_over: self.season_over(),
+            winter_development_triggered,
         })
     }
 }

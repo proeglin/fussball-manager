@@ -1,6 +1,9 @@
 //! Saisonabschluss, Auf- & Abstieg, Spieler-Entwicklung/Nachwuchs und Saisonwechsel.
 use crate::competition::{self, civil_from_days, days_from_civil};
 use crate::data::{self, market_value_for_club, new_match};
+use crate::development::{
+    self, ClubDevContext, DevelopmentEntry, DevelopmentPhase, DevelopmentReport,
+};
 use crate::finances;
 use crate::model::*;
 use crate::rng::Rng;
@@ -129,6 +132,8 @@ pub struct AdvanceSeasonResult {
     pub new_season_year: u16,
     pub archived_summary: SeasonSummary,
     pub report: SeasonRolloverReport,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub development_report: Option<DevelopmentReport>,
 }
 
 /// Anzahl direkter Auf-/Absteiger je Ligen-Paar (Tier 1 <-> Tier 2).
@@ -605,46 +610,6 @@ fn generate_league_dates(season_year: u16, matchday_count: u16) -> Vec<String> {
     out
 }
 
-/// Berechnet eine realistische Stärke-Änderung für ein neues Lebensjahr (gedeckt auf 35..=99).
-fn develop_overall(player: &Player, club_strength: u8, rng: &mut Rng) -> u8 {
-    let delta: i32 = match player.age {
-        0..=22 => {
-            // Talente: +0 bis +4 (leicht stärkeres Wachstum, wenn noch unter Vereinsniveau)
-            let w = if player.overall + 3 < club_strength {
-                [10.0, 25.0, 32.0, 23.0, 10.0]
-            } else {
-                [20.0, 35.0, 28.0, 13.0, 4.0]
-            };
-            rng.weighted_index(&w).unwrap_or(1) as i32
-        }
-        23..=29 => {
-            // Prime: -1 bis +2
-            let w = [18.0, 42.0, 30.0, 10.0];
-            rng.weighted_index(&w).unwrap_or(1) as i32 - 1
-        }
-        30..=33 => {
-            // Erfahrene: -2 bis +1 (Torhüter stabiler)
-            let w = if player.position == Position::TW {
-                [8.0, 24.0, 50.0, 18.0]
-            } else {
-                [16.0, 36.0, 38.0, 10.0]
-            };
-            rng.weighted_index(&w).unwrap_or(2) as i32 - 2
-        }
-        _ => {
-            // Veteranen (>= 34): schrittweiser Abbau, Torhüter langsamer
-            if player.position == Position::TW {
-                let w = [20.0, 45.0, 35.0]; // -2, -1, 0
-                rng.weighted_index(&w).unwrap_or(1) as i32 - 2
-            } else {
-                let w = [8.0, 18.0, 34.0, 40.0]; // -4, -3, -2, -1
-                rng.weighted_index(&w).unwrap_or(3) as i32 - 4
-            }
-        }
-    };
-    (player.overall as i32 + delta).clamp(35, 99) as u8
-}
-
 /// Prüft, ob ein Spieler nach dem Altern seine Karriere beendet.
 fn should_retire(player: &Player, rng: &mut Rng) -> bool {
     let p = if player.position == Position::TW {
@@ -705,26 +670,52 @@ fn generate_youth_player(
         suspension: None,
         injury: None,
         league_yellow_cards: 0,
+        last_development: None,
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn update_club_squad_for_new_season(
     club: &mut Club,
     league_tier: u8,
+    completed_season_year: u16,
+    completed_season_label: &str,
     new_season_year: u16,
+    state_seed: u64,
+    club_dev_ctx: Option<&ClubDevContext>,
     next_player_id: &mut PlayerId,
     rng: &mut Rng,
     report: &mut SeasonRolloverReport,
+    total_evaluated: &mut usize,
+    all_dev_changes: &mut Vec<DevelopmentEntry>,
+    league_counts: Option<&mut (String, usize, usize, usize)>,
 ) {
     let mut retired_positions: Vec<Position> = Vec::new();
     let mut kept_players: Vec<Player> = Vec::with_capacity(club.players.len());
+    let mut league_counts = league_counts;
+
+    let fallback_ctx = ClubDevContext {
+        club_id: club.id,
+        club_name: club.name.clone(),
+        club_strength: club.strength,
+        league_id: club.league_id.clone(),
+        league_name: club.league_id.clone(),
+        league_tier,
+        league_avg_ovr: club.strength as f64,
+        league_avg_ga_per_match: 1.35,
+        matches_played: 0,
+        goals_against: 0,
+        clean_sheets: 0,
+        team_overperformance: 0.0,
+        is_champion: false,
+        is_cup_winner: false,
+        is_promoted: false,
+        is_relegated: false,
+    };
+    let cctx = club_dev_ctx.unwrap_or(&fallback_ctx);
 
     for mut p in club.players.drain(..) {
         p.age = p.age.saturating_add(1);
-        p.stats = PlayerStats::default();
-        p.league_yellow_cards = 0;
-        p.suspension = None;
-        p.injury = None;
 
         if should_retire(&p, rng) {
             retired_positions.push(p.position);
@@ -732,17 +723,43 @@ fn update_club_squad_for_new_season(
             continue;
         }
 
-        let old_ovr = p.overall;
-        let new_ovr = develop_overall(&p, club.strength, rng);
-        if new_ovr > old_ovr {
-            report.players_improved += 1;
-        } else if new_ovr < old_ovr {
-            report.players_declined += 1;
+        // Saisonabschluss-Werteupdate exakt 1x (mit vollen Saisonstatistiken & neuem Alter),
+        // integriert mit Attribut-, Gesamtstärke- und Marktwert-Kalibrierung.
+        *total_evaluated += 1;
+        match development::evaluate_and_apply_player(
+            &mut p,
+            cctx,
+            DevelopmentPhase::SeasonEnd,
+            completed_season_year,
+            completed_season_label,
+            state_seed,
+        ) {
+            Some(dev) => {
+                if dev.delta > 0 {
+                    report.players_improved += 1;
+                    if let Some(lc) = league_counts.as_deref_mut() {
+                        lc.1 += 1;
+                    }
+                } else if dev.delta < 0 {
+                    report.players_declined += 1;
+                    if let Some(lc) = league_counts.as_deref_mut() {
+                        lc.2 += 1;
+                    }
+                }
+                all_dev_changes.push(dev);
+            }
+            None => {
+                if let Some(lc) = league_counts.as_deref_mut() {
+                    lc.3 += 1;
+                }
+            }
         }
-        p.overall = new_ovr;
-        p.attributes
-            .adjust_for_delta(new_ovr as i32 - old_ovr as i32, rng);
-        p.market_value = market_value_for_club(p.overall, p.age, league_tier, club.strength);
+
+        // Saisonstatistiken, Karten & Ausfälle nach der Bewertung sauber für die neue Saison zurücksetzen.
+        p.stats = PlayerStats::default();
+        p.league_yellow_cards = 0;
+        p.suspension = None;
+        p.injury = None;
 
         // Auslaufende Verträge (`contract_until <= new_season_year`):
         // Großteil wird realistisch verlängert (+2 bis +4 Jahre je nach Alter),
@@ -879,11 +896,28 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
 
     // 2. Platzierungs- und erfolgsabhängige Saisonabschluss-Prämien (TV, Meister, Aufstieg, Pokal/Europa)
     //    sowie frischer Saisonstart der `season_finance`-Statistik.
+    let champions: HashSet<ClubId> = summary.leagues.iter().map(|l| l.champion.club_id).collect();
+    let cup_winners: HashSet<ClubId> = summary.cups.iter().map(|c| c.winner.club_id).collect();
     let promoted_ids: HashSet<ClubId> = summary
         .promotion_relegation
         .iter()
         .flat_map(|pr| pr.promoted.iter().map(|c| c.club_id))
         .collect();
+    let relegated_ids: HashSet<ClubId> = summary
+        .promotion_relegation
+        .iter()
+        .flat_map(|pr| pr.relegated.iter().map(|c| c.club_id))
+        .collect();
+
+    // Kontext für das Saisonabschluss-Werteupdate VOR Auf-/Abstieg & Stats-Reset einsammeln.
+    let dev_ctx = development::build_context(
+        state,
+        &champions,
+        &cup_winners,
+        &promoted_ids,
+        &relegated_ids,
+    );
+
     let (payout_by_club, _) = finances::compute_season_payouts(
         &state.leagues,
         &finished_tables,
@@ -960,7 +994,7 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
         state.leagues[lower_idx].clubs = staying_down;
     }
 
-    // 4. Spieler altern (+1 Jahr), Stärke-Entwicklung, Stats/Sperren/Verletzungen resetten, Karriereenden & Nachwuchs.
+    // 4. Spieler altern (+1 Jahr), leistungsbasierte Saisonabschluss-Entwicklung, Stats/Sperren/Verletzungen resetten, Karriereenden & Nachwuchs.
     let mut next_player_id: PlayerId = state
         .leagues
         .iter()
@@ -971,30 +1005,75 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
         .max()
         .unwrap_or(0);
 
+    let completed_season_year = state.season_year;
+    let state_seed = state.seed;
+    let mut total_dev_evaluated = 0usize;
+    let mut all_dev_changes: Vec<DevelopmentEntry> = Vec::new();
+    let mut league_dev_counts: HashMap<LeagueId, (String, usize, usize, usize)> = HashMap::new();
+
     let mut rng = state.rng_mut().clone();
     for league in &mut state.leagues {
         let tier = league.tier;
         for club in &mut league.clubs {
+            let cctx = dev_ctx.clubs.get(&club.id);
+            let lc_key = cctx
+                .map(|c| c.league_id.clone())
+                .unwrap_or_else(|| league.id.clone());
+            let lc_name = cctx
+                .map(|c| c.league_name.clone())
+                .unwrap_or_else(|| league.name.clone());
+            let lc = league_dev_counts
+                .entry(lc_key)
+                .or_insert_with(|| (lc_name, 0, 0, 0));
             update_club_squad_for_new_season(
                 club,
                 tier,
+                completed_season_year,
+                &previous_season,
                 new_season_year,
+                state_seed,
+                cctx,
                 &mut next_player_id,
                 &mut rng,
                 &mut report,
+                &mut total_dev_evaluated,
+                &mut all_dev_changes,
+                Some(lc),
             );
         }
     }
     for club in &mut state.external_clubs {
+        let cctx = dev_ctx.clubs.get(&club.id);
         update_club_squad_for_new_season(
             club,
             1,
+            completed_season_year,
+            &previous_season,
             new_season_year,
+            state_seed,
+            cctx,
             &mut next_player_id,
             &mut rng,
             &mut report,
+            &mut total_dev_evaluated,
+            &mut all_dev_changes,
+            None,
         );
     }
+
+    state.development_report_seq = state.development_report_seq.saturating_add(1);
+    let dev_report = development::finalize_report(
+        state.development_report_seq,
+        DevelopmentPhase::SeasonEnd,
+        completed_season_year,
+        previous_season.clone(),
+        0,
+        total_dev_evaluated,
+        all_dev_changes,
+        league_dev_counts,
+    );
+    state.last_development_report = Some(dev_report.clone());
+    state.winter_update_done = false;
 
     // 5. Abgeschlossene Saison inkl. Rollover-Bericht in der Chronik archivieren.
     summary.rollover_report = Some(report.clone());
@@ -1315,5 +1394,6 @@ pub fn advance_to_next_season(state: &mut GameState) -> Result<AdvanceSeasonResu
         new_season_year,
         archived_summary: summary,
         report,
+        development_report: Some(dev_report),
     })
 }

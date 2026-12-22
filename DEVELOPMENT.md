@@ -40,6 +40,15 @@ Inhalt: [1 Überblick](#1-projektüberblick) · [2 Repo-Struktur](#2-repo-strukt
 * **Saisonwechsel & Auf-/Abstieg:** Am Saisonende fasst `SeasonEndModal` Meister, Pokalsieger und Auf-/Absteiger
   zusammen und startet nahtlos die nächste Saison (Auf-/Abstieg, Prämien, Alterung/Entwicklung/Nachwuchs,
   Berger-Spielpläne für alle 20 Ligen, dynamische CL- & Europa-League-Qualifikation, Chronik).
+* **Dynamische Spielerwert-Entwicklung (`crates/sim-core/src/development.rs`):** Aktualisiert im laufenden
+  Spielstand exakt 2× pro Saison — einmal deterministisch zum Jahreswechsel/Winterpause in `finish_matchday`
+  (`winter_update_done`, via `winter_trigger_step`) und einmal beim Saisonabschluss in `advance_to_next_season`
+  (vor dem Stats-Reset, integriert mit +1 Alterung ohne Doppel-Update) — die positionsbezogenen
+  EA-FC-27-Detailattribute, `overall` (Winter `−2..+3`, Saisonabschluss `−4..+4`, OVR/Attribute geclampt) und
+  Marktwerte (`data::market_value_for_club`). Neue Felder (`Player::last_development`, `GameState::winter_update_done`,
+  `development_report_seq`, `last_development_report`) tragen `#[serde(default)]` für 100 % Abwärtskompatibilität.
+  API-Befehl: `development_report`; UI: Banner in `App.svelte`, `DevelopmentReportModal.svelte` (auch aus
+  `Stats.svelte` & `SeasonEndModal.svelte`) sowie Delta-Badges in `SquadModal.svelte` & `PlayerAttributesPanel.svelte`.
 * **Persistenz & Datenbank-Editor:** Automatisches Speichern (Auto-Save), benannte Slots und portabler
   `.json`-Export/-Import (Tauri-Dateisystem atomar bzw. Browser-IndexedDB) sowie ein dauerhafter
   **Datenbank-Editor** (`EditorModal`) für alle 363 Klubs.

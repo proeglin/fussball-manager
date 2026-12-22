@@ -627,6 +627,9 @@ pub struct Player {
     /// Akkumulierte Gelbe Karten im Ligabetrieb (für Gelbsperre bei 5., 10., 15., ...).
     #[serde(default, skip_serializing_if = "is_zero_u16")]
     pub league_yellow_cards: u16,
+    /// Letzte Wertveränderung aus dem dynamischen Entwicklungssystem (Winterpause / Saisonabschluss).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_development: Option<crate::development::PlayerDevelopmentDelta>,
 }
 
 #[derive(Deserialize)]
@@ -657,6 +660,8 @@ struct PlayerWire {
     injury: Option<InjuryStatus>,
     #[serde(default)]
     league_yellow_cards: u16,
+    #[serde(default)]
+    last_development: Option<crate::development::PlayerDevelopmentDelta>,
 }
 
 impl<'de> Deserialize<'de> for Player {
@@ -695,6 +700,7 @@ impl<'de> Deserialize<'de> for Player {
             suspension: w.suspension,
             injury: w.injury,
             league_yellow_cards: w.league_yellow_cards,
+            last_development: w.last_development,
         })
     }
 }

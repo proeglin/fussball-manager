@@ -20,10 +20,12 @@
     overview,
     onachievements,
     onstatsvisit,
+    onopendevelopment,
   }: {
     overview: Overview;
     onachievements?: () => void;
     onstatsvisit?: (tab: string) => void;
+    onopendevelopment?: () => void;
   } = $props();
 
   const reportedTabs = new Set<string>();
@@ -468,14 +470,26 @@
           {/if}
         </div>
 
-        <div class="nv-num text-xs font-bold uppercase tracking-wider text-nv-ash">
-          {#if viewMode === "players"}
-            {filteredPlayers.length} {filteredPlayers.length === 1 ? "Spieler" : "Spieler"}
-          {:else if viewMode === "teams"}
-            {sortedTeams.length} {sortedTeams.length === 1 ? "Verein" : "Vereine"}
-          {:else}
-            {seasonHistory.length} {seasonHistory.length === 1 ? "abgeschlossene Saison" : "abgeschlossene Saisons"}
+        <div class="flex flex-wrap items-center gap-3">
+          {#if onopendevelopment && overview.last_development_report}
+            <button
+              type="button"
+              class="nv-btn-outline min-h-9 gap-2 px-3 text-xs"
+              data-testid="stats-open-dev-report-btn"
+              onclick={onopendevelopment}>
+              <span class="inline-block size-2 bg-nv-primary" aria-hidden="true"></span>
+              <span>Werte-Entwicklung ({overview.last_development_report.phase_label})</span>
+            </button>
           {/if}
+          <div class="nv-num text-xs font-bold uppercase tracking-wider text-nv-ash">
+            {#if viewMode === "players"}
+              {filteredPlayers.length} {filteredPlayers.length === 1 ? "Spieler" : "Spieler"}
+            {:else if viewMode === "teams"}
+              {sortedTeams.length} {sortedTeams.length === 1 ? "Verein" : "Vereine"}
+            {:else}
+              {seasonHistory.length} {seasonHistory.length === 1 ? "abgeschlossene Saison" : "abgeschlossene Saisons"}
+            {/if}
+          </div>
         </div>
       </div>
 

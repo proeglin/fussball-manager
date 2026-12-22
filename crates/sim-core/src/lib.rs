@@ -3,6 +3,7 @@ pub mod achievements;
 pub mod api;
 pub mod competition;
 pub mod data;
+pub mod development;
 pub mod editor;
 pub mod finances;
 pub mod model;
