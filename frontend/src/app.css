@@ -499,3 +499,433 @@
     background-color: rgba(255, 255, 255, 0.06);
   }
 }
+
+/* ===================================================================== */
+/* FS27 v2 DESIGN SYSTEM (FIFA 15-19 Flat Design × NVIDIA Dark)          */
+/* ===================================================================== */
+.fs27-stage {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+  background-color: #0a0c0f;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #f4f6f8;
+  font-family: "Bahnschrift", "NVIDIA-EMEA", "DIN Next", "Segoe UI", "Arial Narrow", system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.fs27-tile {
+  background: rgba(20, 24, 29, 0.93);
+  border: 1px solid #2b333b;
+  padding: 14px 16px;
+}
+
+.fs27-tile-bevel {
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+}
+
+.fs27-tile-hero {
+  background: #76b900;
+  border: 1px solid #88d100;
+  color: #0b0d0f;
+}
+
+.fs27-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #76b900;
+  margin-bottom: 3px;
+}
+
+.fs27-tile-hero .fs27-kicker {
+  color: #0b0d0f;
+  opacity: 0.8;
+}
+
+.fs27-head {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.fs27-sub {
+  font-size: 12px;
+  color: #9aa4ae;
+  margin: 0;
+}
+
+.fs27-tile-hero .fs27-sub {
+  color: #0b0d0f;
+  opacity: 0.88;
+  font-weight: 700;
+}
+
+.fs27-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  background: #1c2127;
+  border: 1px solid #2e3740;
+  color: #cfd6dd;
+  white-space: nowrap;
+}
+
+.fs27-chip-on {
+  background: rgba(118, 185, 0, 0.18);
+  border-color: #76b900;
+  color: #a5ea24;
+}
+
+.fs27-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(22, 26, 30, 0.94);
+  border: 1px solid #2b333b;
+  color: #b8c2cc;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.fs27-pill:hover {
+  border-color: #76b900;
+  color: #f4f6f8;
+}
+
+.fs27-pill-active {
+  background: #76b900;
+  border-color: #76b900;
+  color: #0b0d0f;
+}
+
+.fs27-pill-active:hover {
+  background: #84cc00;
+  border-color: #84cc00;
+  color: #0b0d0f;
+}
+
+.fs27-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 26px;
+  background: #76b900;
+  border: 1px solid #8cd600;
+  color: #0b0d0f;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.fs27-cta:hover:not(:disabled) {
+  background: #87cf00;
+  border-color: #9be214;
+}
+
+.fs27-cta:disabled {
+  background: #232a31;
+  border-color: #35404b;
+  color: #7d8792;
+  cursor: not-allowed;
+}
+
+.fs27-btn-flat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 14px;
+  background: rgba(22, 26, 30, 0.94);
+  border: 1px solid #2b333b;
+  color: #d6dce2;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.fs27-btn-flat:hover:not(:disabled) {
+  border-color: #76b900;
+  color: #f4f6f8;
+  background: rgba(28, 33, 39, 0.98);
+}
+
+.fs27-btn-flat:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Compact Console Table inside FS27 Flat Tiles & Accordions */
+.fs27-ctbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.fs27-ctbl thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #12161b;
+  text-align: left;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #76b900;
+  padding: 6px 6px;
+  border-bottom: 1px solid #2b333b;
+  white-space: nowrap;
+}
+
+.fs27-ctbl tbody td {
+  padding: 5px 6px;
+  border-bottom: 1px solid rgba(43, 51, 59, 0.48);
+  color: #e3e8ee;
+  white-space: nowrap;
+}
+
+.fs27-ctbl tbody tr:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.fs27-ctbl tbody tr.lead {
+  background: rgba(118, 185, 0, 0.14);
+}
+
+.fs27-ctbl tbody tr.zone-cl td:first-child {
+  box-shadow: inset 3px 0 0 #76b900;
+}
+
+.fs27-ctbl tbody tr.zone-rel td:first-child {
+  box-shadow: inset 3px 0 0 #d97706;
+}
+
+.fs27-ctbl tbody tr.zone-dn td:first-child {
+  box-shadow: inset 3px 0 0 #dc2626;
+}
+
+.fs27-ctbl th.r,
+.fs27-ctbl td.r {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* StarfallCSS Horizontal Expanding Accordion (Tabellen & Pokale) */
+.sf-track-scroll {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sf-track {
+  width: max-content;
+  min-width: 100%;
+  height: min(500px, calc(100dvh - 205px));
+  min-height: 360px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 5px;
+}
+
+.sf-slide {
+  position: relative;
+  overflow: hidden;
+  background: rgba(18, 22, 27, 0.94);
+  border: 1px solid #2b333b;
+  flex: 0 0 48px;
+  min-width: 48px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    flex-grow 380ms cubic-bezier(0.26, 0.08, 0.16, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.sf-slide:hover {
+  border-color: #76b900;
+}
+
+.sf-slide.sf-active {
+  flex: 1 1 480px;
+  min-width: 420px;
+  border-color: #76b900;
+  background: rgba(20, 24, 29, 0.96);
+}
+
+.sf-spine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 4px 10px 4px;
+  border: 0;
+  cursor: pointer;
+  user-select: none;
+  background: linear-gradient(180deg, rgba(28, 33, 39, 0.96) 0%, rgba(15, 19, 24, 0.96) 100%);
+  color: inherit;
+}
+
+.sf-spine:hover .sf-spine-title {
+  color: #f4f6f8;
+}
+
+.sf-spine-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sf-spine-stripe {
+  width: 24px;
+  height: 4px;
+  background: var(--accent, #76b900);
+}
+
+.sf-spine-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sf-spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #c7cfd7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 220px;
+}
+
+.sf-spine-code {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #76b900;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.sf-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px 15px;
+  min-width: 0;
+}
+
+.sf-body-hdr {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #2b333b;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.sf-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 720px) {
+  .sf-track-scroll {
+    overflow-x: visible;
+  }
+  .sf-track {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+  .sf-slide {
+    flex: 0 0 48px;
+    min-width: 0;
+    width: 100%;
+  }
+  .sf-slide.sf-active {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    max-height: 560px;
+  }
+  .sf-spine {
+    flex-direction: row;
+    padding: 6px 12px;
+  }
+  .sf-spine-top {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .sf-spine-stripe {
+    width: 4px;
+    height: 24px;
+  }
+  .sf-spine-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    max-height: none;
+    flex: 1;
+    text-align: left;
+  }
+  .sf-scroll {
+    max-height: 410px;
+  }
+}

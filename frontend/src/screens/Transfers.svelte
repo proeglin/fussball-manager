@@ -13,7 +13,12 @@
   } from "../lib/api";
   import { injuryShortText, suspensionShortText } from "../lib/availability";
   import { eur } from "../lib/format";
-  import { ALL_POSITIONS, POSITION_GROUPS, positionBadgeClass, positionLabel } from "../lib/positions";
+  import {
+    ALL_POSITIONS,
+    POSITION_GROUPS,
+    positionBadgeClass,
+    positionLabel,
+  } from "../lib/positions";
 
   interface SelectableClub {
     id: number;
@@ -37,9 +42,7 @@
 
   const leagueNameById = $derived.by(() => {
     const map = new Map<string, string>();
-    for (const l of overview.leagues) {
-      map.set(l.id, l.name);
-    }
+    for (const l of overview.leagues) map.set(l.id, l.name);
     map.set("extern", "Europapokal-Gäste (extern)");
     return map;
   });
@@ -75,19 +78,26 @@
 
   const clubName = (id: number) => clubs.find((c) => c.id === id)?.name ?? `#${id}`;
 
-  // Wird bei jedem Neu-Betreten des Reiters Transfermarkt frisch auf null initialisiert.
+  // Schritt 1 -> Schritt 2 (wird beim Neu-Betreten des Tabs frisch auf null gesetzt)
+  let pendingClubId = $state<number | null>(null);
   let selectedBuyerClubId = $state<number | null>(null);
   let buyerSearch = $state("");
   let buyerLeagueFilter = $state("");
 
   const selectedBuyerClub = $derived(
-    selectedBuyerClubId === null ? null : (clubs.find((c) => c.id === selectedBuyerClubId) ?? null),
+    selectedBuyerClubId === null
+      ? null
+      : (clubs.find((c) => c.id === selectedBuyerClubId) ?? null),
   );
 
-  // Falls ein anderer Spielstand geladen wird und die gewählte Vereins-ID nicht mehr existiert, zurücksetzen.
   $effect(() => {
     if (selectedBuyerClubId !== null && !clubs.some((c) => c.id === selectedBuyerClubId)) {
       selectedBuyerClubId = null;
+    }
+    if (pendingClubId === null && clubs.length > 0) {
+      pendingClubId = clubs[0].id;
+    } else if (pendingClubId !== null && !clubs.some((c) => c.id === pendingClubId)) {
+      pendingClubId = clubs[0]?.id ?? null;
     }
   });
 
@@ -104,19 +114,27 @@
     });
   });
 
+  const pendingClub = $derived(
+    pendingClubId === null ? null : (clubs.find((c) => c.id === pendingClubId) ?? null),
+  );
+
+  // Schritt 2: Filter & Rubriken (100 % der bisherigen Transfer-App-Rubriken erhalten)
+  let rightPane = $state<"market" | "history">("market");
   let leagueId = $state("");
   let position = $state<PositionFilter | "">("");
   let name = $state("");
+  let minOverallInput = $state("");
+  let maxValueMioInput = $state("");
   let expiringOnly = $state(false);
   let sortBy = $state<MarketSortBy>("market_value");
   let sortDir = $state<SortDir>("desc");
+
   let results = $state<MarketEntry[]>([]);
   let history = $state<TransferRecord[]>([]);
   let expandedPlayerId = $state<number | null>(null);
   let buyingId = $state<number | null>(null);
   let confirmBuyPlayer = $state<MarketEntry | null>(null);
   let confirmBuyBtn = $state<HTMLButtonElement | null>(null);
-  let buyerPanelEl = $state<HTMLElement | null>(null);
   let message = $state("");
   let toastMessage = $state("");
   let toastBudget = $state("");
@@ -186,16 +204,28 @@
     expandedPlayerId = expandedPlayerId === id ? null : id;
   }
 
+  function parseOptionalInt(raw: string): number | undefined {
+    const n = Number(raw.trim().replace(",", "."));
+    return raw.trim() !== "" && Number.isFinite(n) && n > 0 ? Math.round(n) : undefined;
+  }
+
+  function parseMaxValueEur(raw: string): number | undefined {
+    const n = Number(raw.trim().replace(",", "."));
+    return raw.trim() !== "" && Number.isFinite(n) && n > 0 ? Math.round(n * 1_000_000) : undefined;
+  }
+
   async function search() {
     try {
       results = await api.marketSearch({
         league_id: leagueId || undefined,
         position: position || undefined,
         name: name || undefined,
+        min_overall: parseOptionalInt(minOverallInput),
+        max_value: parseMaxValueEur(maxValueMioInput),
         expiring_only: expiringOnly || undefined,
         sort_by: sortBy,
         sort_dir: sortDir,
-        limit: 50,
+        limit: 60,
       });
       history = (await api.transfers()).slice().reverse();
     } catch (e) {
@@ -203,19 +233,33 @@
     }
   }
 
-  function selectBuyerClub(id: number) {
+  function resetFilters() {
+    leagueId = "";
+    position = "";
+    name = "";
+    minOverallInput = "";
+    maxValueMioInput = "";
+    expiringOnly = false;
+    sortBy = "market_value";
+    sortDir = "desc";
+    search();
+  }
+
+  function enterMarket(id: number) {
     selectedBuyerClubId = id;
+    pendingClubId = id;
+    rightPane = "market";
     confirmBuyPlayer = null;
     message = "";
     toastMessage = "";
     error = "";
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-    }
     search();
-    tick().then(() => {
-      buyerPanelEl?.focus({ preventScroll: true });
-    });
+  }
+
+  function switchBuyerClub() {
+    selectedBuyerClubId = null;
+    confirmBuyPlayer = null;
+    error = "";
   }
 
   function toggleExpiring() {
@@ -269,70 +313,51 @@
 {#snippet sortHeader(col: MarketSortBy, label: string, numeric = false, extraClass = "")}
   {@const active = sortBy === col}
   <th
-    class="{numeric ? 'num' : ''} {extraClass}"
+    class="{numeric ? 'r' : ''} {extraClass}"
     aria-sort={active ? (sortDir === "asc" ? "ascending" : "descending") : "none"}>
     <button
       type="button"
       data-sort-col={col}
-      class="inline-flex min-h-9 min-w-7 cursor-pointer items-center gap-0.5 whitespace-nowrap px-0.5 font-bold uppercase tracking-wider transition-colors lg:min-w-9 lg:gap-1 lg:px-1.5 {numeric
-        ? 'ml-auto justify-end'
-        : 'justify-start'} {active ? 'text-nv-primary' : 'text-nv-ash hover:text-nv-on-dark'}"
+      class="tr-sort-btn {numeric ? 'is-num' : ''} {active ? 'is-active' : ''}"
       onclick={() => toggleSort(col)}>
       <span>{label}</span>
       {#if active}
-        <span class="text-[11px] leading-none text-nv-primary" aria-hidden="true">
-          {sortDir === "asc" ? "▲" : "▼"}
-        </span>
+        <span aria-hidden="true">{sortDir === "asc" ? "▲" : "▼"}</span>
       {/if}
     </button>
   </th>
 {/snippet}
 
-{#if !selectedBuyerClub}
-  <!-- Geführte Vereinsauswahl beim Öffnen des Transfermarkts -->
-  <div
-    class="mx-auto max-w-4xl py-2 md:py-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="buyer-select-title">
-    <section class="nv-panel relative overflow-hidden border-nv-primary/40 p-5 md:p-7">
-      <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
-
-      <div class="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-white/12 pb-4">
-        <div class="space-y-1.5">
-          <p class="text-[11px] font-bold uppercase tracking-widest text-nv-primary">
-            Transfermarkt · Vereinsauswahl
-          </p>
-          <h2 id="buyer-select-title" class="text-xl font-bold tracking-tight text-nv-on-dark md:text-2xl">
-            Mit welchem Verein möchtest du Transfers tätigen?
+<section class="tr-wrap" data-testid="tab-transfer" aria-label="Transfermarkt">
+  {#if !selectedBuyerClub}
+    <!-- SCHRITT 1: Kompaktes zentriertes Frage-Fenster -->
+    <div class="club-modal" data-testid="transfer-step-1" role="region" aria-labelledby="buyer-select-title">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="fs27-kicker">Transfermarkt · Schritt 1</div>
+          <h2 id="buyer-select-title" class="fs27-head" style="font-size: 17px; margin-bottom: 4px;">
+            MIT WELCHEM VEREIN WILLST DU HANDELN?
           </h2>
-          <p class="text-sm text-nv-ash">
-            Wähle deinen aktiven Käufer-Verein für diese Transfermarkt-Sitzung. Alle Käufe werden ausschließlich im
-            aktuellen Spielstand gespeichert.
-          </p>
         </div>
         {#if onback}
-          <button
-            type="button"
-            class="nv-btn-neutral min-h-11 shrink-0 px-4 text-sm"
-            onclick={onback}>
-            ← Zurück zum Liga-Dashboard
+          <button type="button" class="fs27-btn-flat min-h-8 px-2.5 py-1 text-[10.5px]" onclick={onback}>
+            ◀ Saison
           </button>
         {/if}
       </div>
+      <p class="fs27-sub mb-3">
+        Wähle deinen Käufer-Verein für diesen Besuch. Beim Verlassen des Tabs wird die Auswahl zurückgesetzt.
+      </p>
 
-      <div class="mb-4 grid gap-2.5 sm:grid-cols-[1.5fr_1fr]">
+      <div class="mb-2.5 grid grid-cols-1 gap-2 sm:grid-cols-[1.2fr_1fr]">
         <input
           type="search"
-          class="nv-field min-h-11 w-full"
-          placeholder="Verein oder Liga suchen …"
-          aria-label="Verein oder Liga suchen"
+          class="tr-input"
+          placeholder="Verein suchen …"
+          aria-label="Verein suchen"
           bind:value={buyerSearch} />
-        <select
-          class="nv-field min-h-11 w-full"
-          aria-label="Liga filtern"
-          bind:value={buyerLeagueFilter}>
-          <option value="">Alle Ligen ({clubs.length} Vereine)</option>
+        <select class="tr-input" aria-label="Liga filtern" bind:value={buyerLeagueFilter}>
+          <option value="">Alle Ligen ({clubs.length})</option>
           {#each overview.leagues as l}
             <option value={l.id}>{l.name} ({l.clubs.length})</option>
           {/each}
@@ -342,483 +367,722 @@
         </select>
       </div>
 
-      <div class="scroll-y max-h-[58vh] pr-1">
-        <div class="grid gap-2.5 sm:grid-cols-2">
-          {#each filteredBuyerClubs as c (c.id)}
-            <button
-              type="button"
-              data-buyer-club-id={c.id}
-              class="touch group flex min-h-16 w-full cursor-pointer items-center justify-between gap-3 rounded-[2px] border border-white/14 bg-[#121212] px-3.5 py-2.5 text-left transition-colors hover:border-nv-primary hover:bg-[#181f10] focus-visible:border-nv-primary"
-              onclick={() => selectBuyerClub(c.id)}>
-              <div class="flex min-w-0 items-center gap-3">
-                <Logo name={c.name} size={28} />
-                <div class="min-w-0">
-                  <div class="truncate text-sm font-bold text-nv-on-dark group-hover:text-nv-primary">
-                    {c.name}
-                  </div>
-                  <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-nv-ash">
-                    <span class="truncate">{c.leagueName}</span>
-                    {#if c.squadSize !== undefined}
-                      <span class="text-white/25">·</span>
-                      <span class="nv-num">{c.squadSize} Spieler</span>
-                    {/if}
-                  </div>
-                </div>
-              </div>
-              <div class="shrink-0 text-right">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-nv-ash">Budget</div>
-                <div class="nv-num text-sm font-bold text-nv-primary">{eur(c.budget)}</div>
-              </div>
-            </button>
-          {:else}
-            <p class="col-span-full py-6 text-center text-sm text-nv-ash">
-              Kein Verein für „{buyerSearch}“ gefunden.
-            </p>
-          {/each}
-        </div>
-      </div>
-    </section>
-  </div>
-{:else}
-  <!-- Aktiver Käufer-Verein (ausgegraut / fixiert für diese Transfermarkt-Sitzung) -->
-  <section
-    bind:this={buyerPanelEl}
-    tabindex="-1"
-    class="nv-panel relative mb-4 border-white/15 bg-[#121212] p-3.5 focus:outline-none md:p-4"
-    aria-label="Gewählter Käufer-Verein">
-    <span class="absolute top-0 left-0 size-2.5 bg-nv-ash/70" aria-hidden="true"></span>
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div
-        class="flex min-w-0 flex-1 items-center gap-3 rounded-[2px] border border-white/12 bg-[#1a1a1a]/90 px-3.5 py-2.5 opacity-80 select-none"
-        aria-disabled="true"
-        data-locked-buyer={selectedBuyerClub.id}>
-        <div class="shrink-0 opacity-85 grayscale-[30%]">
-          <Logo name={selectedBuyerClub.name} size={32} />
-        </div>
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-nv-ash">
-              Aktiver Käufer-Verein
+      <div class="club-pick-grid scroll-y">
+        {#each filteredBuyerClubs as c (c.id)}
+          {@const isPending = pendingClubId === c.id}
+          <button
+            type="button"
+            data-buyer-club-id={c.id}
+            class="club-opt {isPending ? 'is-active' : ''}"
+            onclick={() => (pendingClubId = c.id)}
+            ondblclick={() => enterMarket(c.id)}>
+            <span class="flex min-w-0 items-center gap-2">
+              <Logo name={c.name} size={20} />
+              <span class="min-w-0 truncate">
+                <span class="block truncate font-bold">{c.name}</span>
+                <span class="block truncate text-[10px] opacity-75">{c.leagueName}</span>
+              </span>
             </span>
-            <span
-              class="inline-flex items-center gap-1 rounded-[2px] border border-white/15 bg-black/50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-nv-ash">
-              <svg
-                viewBox="0 0 16 16"
-                class="size-3 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                aria-hidden="true">
-                <rect x="3" y="7" width="10" height="7" rx="1" />
-                <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
-              </svg>
-              Fixiert
-            </span>
-          </div>
-          <div class="mt-0.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-            <span class="truncate text-base font-bold text-nv-on-dark-mute md:text-lg">
-              {selectedBuyerClub.name}
-            </span>
-            <span class="text-xs text-nv-ash">{selectedBuyerClub.leagueName}</span>
-            {#if selectedBuyerClub.squadSize !== undefined}
-              <span class="nv-num text-xs text-nv-ash">· Kader: {selectedBuyerClub.squadSize} Spieler</span>
-            {/if}
-          </div>
-        </div>
+            <span class="club-opt-budget nv-num">{eur(c.budget)}</span>
+          </button>
+        {:else}
+          <p class="col-span-full py-5 text-center text-xs text-[#9AA4AE]">
+            Kein Verein für „{buyerSearch}“ gefunden.
+          </p>
+        {/each}
       </div>
 
-      <div class="flex flex-wrap items-center gap-4">
-        <div class="rounded-[2px] border border-nv-primary/35 bg-[#0f1706] px-4 py-2 text-right">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-nv-ash">Restbudget</div>
-          <div class="nv-num text-lg font-bold text-nv-primary md:text-xl" data-buyer-budget>
-            {eur(selectedBuyerClub.budget)}
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="mt-2 text-xs text-nv-ash">
-      Verlassen des Transfermarkts setzt die Vereinsauswahl zurück. Getätigte Transfers gelten nur für diesen
-      Spielstand.
-    </p>
-  </section>
-
-  <!-- Such- und Filterleiste -->
-  <div class="nv-panel mb-4 space-y-2.5 p-3.5">
-    <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr_auto]">
-      <select class="nv-field w-full" bind:value={leagueId} onchange={search} aria-label="Liga">
-        <option value="">Alle Ligen</option>
-        {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
-        <option value="extern">Europapokal-Gäste (extern)</option>
-      </select>
-      <select class="nv-field w-full" bind:value={position} onchange={search} aria-label="Position">
-        <option value="">Alle Positionen</option>
-        <optgroup label="Mannschaftsteile">
-          {#each POSITION_GROUPS as g}
-            <option value={g.id}>{g.label} ({g.positions.join(", ")})</option>
-          {/each}
-        </optgroup>
-        <optgroup label="Einzelpositionen">
-          {#each ALL_POSITIONS as p}
-            <option value={p}>{p} – {positionLabel(p)}</option>
-          {/each}
-        </optgroup>
-      </select>
-      <div class="w-full">
-        <label class="sr-only" for="transfer-search">Spielername suchen</label>
-        <input
-          id="transfer-search"
-          type="search"
-          class="nv-field w-full"
-          placeholder="Spielername suchen …"
-          aria-label="Spielername suchen"
-          bind:value={name}
-          oninput={scheduleSearch}
-          onkeydown={(e) => e.key === "Enter" && search()} />
-      </div>
-      <button type="button" class="nv-btn-primary" onclick={search}>Suchen</button>
-    </div>
-    <div class="flex flex-wrap items-center gap-2 pt-0.5">
       <button
         type="button"
-        class="touch inline-flex min-h-11 items-center gap-2 rounded-[2px] border px-3.5 text-xs font-bold uppercase tracking-wider transition-colors {expiringOnly
-          ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
-          : 'border-white/20 bg-[#111111] text-nv-on-dark hover:border-nv-warning-bright/70'}"
-        aria-pressed={expiringOnly}
-        onclick={toggleExpiring}>
-        <span
-          class="inline-block size-2 {expiringOnly ? 'bg-black' : 'bg-nv-warning-bright'}"
-          aria-hidden="true"></span>
-        <span>Nur auslaufende Verträge</span>
+        class="tr-confirm-club"
+        data-testid="transfer-enter-market-btn"
+        disabled={!pendingClub}
+        onclick={() => pendingClub && enterMarket(pendingClub.id)}>
+        {#if pendingClub}
+          Mit {pendingClub.name} handeln →
+        {:else}
+          Bitte Verein wählen
+        {/if}
       </button>
-      <span class="text-xs text-nv-ash">
-        Ablöse berücksichtigt Restlaufzeit (Auslaufend ≈ 55 %, Ablösefrei = 0 €, ≥ 4 J. ≈ 115 %).
-      </span>
     </div>
-  </div>
-
-  {#if message}
-    <p
-      class="mb-4 rounded-[2px] border border-nv-primary bg-nv-primary/15 p-3.5 font-bold text-nv-on-dark"
-      role="status">
-      {message}
-    </p>
-  {/if}
-  {#if error}
-    <p
-      class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-3.5 font-bold text-nv-on-dark"
-      role="alert">
-      {error}
-    </p>
-  {/if}
-
-  <!-- Vollbreite Spielertabelle (keine abgeschnittenen Spalten auf Desktop & iPad Portrait) -->
-  <section class="nv-panel relative mb-5 min-w-0 p-3 lg:p-5">
-    <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
-    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-        <h2 class="text-lg font-bold text-nv-on-dark">Transfermarkt</h2>
-        <span class="text-xs text-nv-ash">
-          Sortiert nach <strong class="text-nv-primary">{sortLabels[sortBy]}</strong>
-          ({sortDir === "asc" ? "aufsteigend ▲" : "absteigend ▼"})
-        </span>
-      </div>
-      <span class="nv-badge nv-num border border-white/15 bg-[#111111] text-nv-ash">
-        {results.length} Treffer
-      </span>
-    </div>
-
-    <div class="scroll-x scroll-y max-h-[68vh] rounded-[2px] border border-white/12">
-      <table class="data-table transfer-table w-full">
-        <thead class="sticky top-0 z-10">
-          <tr>
-            {@render sortHeader("position", "Pos")}
-            {@render sortHeader("name", "Name")}
-            {@render sortHeader("age", "Alter", true)}
-            {@render sortHeader("strength", "Stärke", true)}
-            {@render sortHeader("market_value", "Marktwert", true)}
-            {@render sortHeader("contract_until", "Vertrag")}
-            {@render sortHeader("transfer_fee", "Ablöse", true)}
-            {@render sortHeader("club", "Verein")}
-            <th class="num">Aktion</th>
-          </tr>
-        </thead>
-        <tbody>
-          {#each results as p (p.id)}
-            {@const susp = suspensionShortText(p)}
-            {@const inj = injuryShortText(p)}
-            {@const expanded = expandedPlayerId === p.id}
-            {@const isFree = p.contract_until <= overview.season_year}
-            {@const isExpiring = !isFree && p.contract_until <= overview.season_year + 1}
-            {@const isOwnClub = p.club_id === selectedBuyerClub.id}
-            {@const canAfford = selectedBuyerClub.budget >= p.transfer_fee}
-            <tr class={expanded ? "bg-nv-primary/10" : ""}>
-              <td>
-                <span
-                  class="nv-badge {positionBadgeClass(p.position)}"
-                  title={positionLabel(p.position)}>
-                  {p.position}
-                </span>
-              </td>
-              <td class="max-w-[104px] lg:max-w-[230px]">
-                <div class="flex flex-wrap items-center gap-1 whitespace-normal">
-                  <button
-                    type="button"
-                    class="touch -my-1.5 inline-flex items-center gap-1 py-1.5 text-left font-bold text-nv-on-dark hover:text-nv-primary lg:gap-1.5"
-                    aria-expanded={expanded}
-                    onclick={() => togglePlayer(p.id)}>
-                    <svg
-                      viewBox="0 0 12 12"
-                      class="size-2.5 shrink-0 text-nv-primary transition-transform lg:size-3 {expanded ? 'rotate-90' : ''}"
-                      fill="currentColor"
-                      aria-hidden="true">
-                      <path d="M3 2l6 4-6 4V2z" />
-                    </svg>
-                    <span class="leading-tight">{p.name}</span>
-                  </button>
-                  {#if susp}
-                    <span class="nv-badge border border-nv-error bg-nv-error/20 text-[10px] text-nv-on-dark">
-                      {susp}
-                    </span>
-                  {/if}
-                  {#if inj}
-                    <span
-                      class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 text-[10px] text-nv-warning-bright">
-                      {inj}
-                    </span>
-                  {/if}
-                </div>
-              </td>
-              <td class="num">{p.age}</td>
-              <td class="num">
-                <span class="nv-badge bg-nv-primary text-nv-on-primary">{p.overall}</span>
-              </td>
-              <td class="num font-semibold text-nv-on-dark-mute">{eur(p.market_value)}</td>
-              <td>
-                {#if isFree}
-                  <span class="nv-badge border border-nv-primary bg-nv-primary/15 text-[11px] text-nv-primary">
-                    Ablösefrei
-                  </span>
-                {:else if isExpiring}
-                  <span
-                    class="nv-badge nv-num border border-nv-warning-bright/60 bg-nv-warning-bright/15 text-[11px] text-nv-warning-bright">
-                    {p.contract_until}
-                  </span>
-                {:else}
-                  <span class="nv-num text-xs text-nv-on-dark-mute">{p.contract_until}</span>
+  {:else}
+    <!-- SCHRITT 2: Kompakter 2-Spalten-Split (Links Filter | Rechts Ergebnisse) -->
+    <div class="tr-split" data-testid="transfer-step-2">
+      <!-- Linkes Fenster: Aktiver Verein + Alle Suchkriterien -->
+      <aside class="fs27-tile fs27-tile-bevel tr-filter-pane" aria-label="Suchkriterien">
+        <div class="fs27-kicker">Aktiver Verein · Fixiert</div>
+        <div class="mb-2 flex items-center justify-between gap-2" data-locked-buyer={selectedBuyerClub.id}>
+          <div class="flex min-w-0 items-center gap-2">
+            <Logo name={selectedBuyerClub.name} size={24} />
+            <div class="min-w-0">
+              <div class="truncate text-[13px] font-extrabold uppercase tracking-wide text-[#F4F6F8]">
+                {selectedBuyerClub.name}
+              </div>
+              <div class="truncate text-[10.5px] text-[#9AA4AE]">
+                {selectedBuyerClub.leagueName}
+                {#if selectedBuyerClub.squadSize !== undefined}
+                  · {selectedBuyerClub.squadSize} Sp.
                 {/if}
-              </td>
-              <td class="num font-bold {isFree || isExpiring ? 'text-nv-primary' : 'text-nv-on-dark'}">
-                {p.transfer_fee === 0 ? "0 €" : eur(p.transfer_fee)}
-              </td>
-              <td class="max-w-[92px] lg:max-w-[200px]">
-                <span class="inline-flex max-w-full items-center gap-1 lg:gap-1.5" title={p.club_name}>
-                  <Logo name={p.club_name} size={18} />
-                  <span class="truncate">{p.club_name}</span>
-                </span>
-              </td>
-              <td class="text-right">
-                {#if isOwnClub}
-                  <span
-                    class="inline-flex min-h-11 max-w-[76px] items-center justify-center rounded-[2px] border border-white/15 bg-white/5 px-1.5 text-center text-[10px] font-bold leading-tight uppercase tracking-wider whitespace-normal text-nv-ash lg:max-w-none lg:px-2.5 lg:text-[11px] lg:whitespace-nowrap">
-                    Eigener Verein
-                  </span>
-                {:else if !canAfford}
-                  <button
-                    type="button"
-                    disabled
-                    title="Budget zu gering (benötigt {eur(p.transfer_fee)}, verfügbar {eur(selectedBuyerClub.budget)})"
-                    class="inline-flex min-h-11 max-w-[78px] cursor-not-allowed items-center justify-center rounded-[2px] border border-white/25 bg-[#232323] px-1.5 text-center text-[10px] font-bold leading-tight whitespace-normal text-[#c8c8c8] lg:max-w-none lg:px-2.5 lg:text-xs lg:whitespace-nowrap">
-                    Budget zu gering
-                  </button>
-                {:else}
-                  <button
-                    type="button"
-                    data-buy-player={p.id}
-                    disabled={buyingId === p.id}
-                    class="touch inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[2px] border border-nv-primary bg-nv-primary px-2 text-xs font-bold text-nv-on-primary transition-colors hover:bg-nv-primary-dark disabled:opacity-60 lg:px-4 lg:text-sm"
-                    onclick={() => requestBuy(p)}>
-                    {buyingId === p.id ? "…" : "Kaufen"}
-                  </button>
-                {/if}
-              </td>
-            </tr>
-            {#if expanded}
-              <tr class="bg-black/40">
-                <td colspan="9" class="attr-expand-cell p-3 whitespace-normal">
-                  <div class="sticky left-0 w-full max-w-[calc(100vw-3rem)] min-w-0 sm:static sm:max-w-full">
-                    <PlayerAttributesPanel
-                      apiId={p.api_id}
-                      name={p.name}
-                      firstName={p.first_name}
-                      lastName={p.last_name}
-                      position={p.position}
-                      overall={p.overall}
-                      attributes={p.attributes} />
-                  </div>
-                </td>
-              </tr>
-            {/if}
-          {:else}
-            <tr>
-              <td colspan="9" class="py-4 text-sm text-nv-ash">Keine Spieler für diesen Filter gefunden.</td>
-            </tr>
-          {/each}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- Getätigte Transfers unterhalb der Tabelle -->
-  <section class="nv-panel min-w-0 p-4 md:p-5" aria-label="Getätigte Transfers">
-    <div class="mb-3 flex items-center justify-between gap-2 border-b border-white/12 pb-2">
-      <h2 class="text-lg font-bold text-nv-on-dark">Getätigte Transfers</h2>
-      <span class="nv-badge nv-num border border-white/15 bg-[#111111] text-nv-ash">{history.length}</span>
-    </div>
-    {#if history.length > 0}
-      <ul class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-        {#each history as t}
-          <li class="space-y-1 rounded-[2px] border border-white/12 bg-[#121212] p-3 text-sm">
-            <div class="flex items-center justify-between gap-2">
-              <span class="truncate font-bold text-nv-on-dark">{t.player_name}</span>
-              <span class="nv-badge shrink-0 border border-white/15 bg-[#1a1a1a] text-nv-ash">
-                ST {t.matchday}
-              </span>
+              </div>
             </div>
-            <div class="truncate text-xs text-nv-on-dark-mute">
-              {clubName(t.from_club)} → {clubName(t.to_club)}
-            </div>
-            <div class="nv-num text-xs font-bold text-nv-primary">
-              {t.fee === 0 ? "Ablösefrei (0 €)" : eur(t.fee)}
-            </div>
-          </li>
-        {/each}
-      </ul>
-    {:else}
-      <p class="py-2 text-sm text-nv-ash">Noch keine Transfers in dieser Saison.</p>
-    {/if}
-  </section>
-
-  <!-- 2-Schritt-Kaufbestätigung -->
-  {#if confirmBuyPlayer}
-    {@const target = confirmBuyPlayer}
-    {@const afterBudget = Math.max(0, selectedBuyerClub.budget - target.transfer_fee)}
-    <div
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="confirm-buy-title"
-      data-testid="transfer-confirm-modal"
-      tabindex="-1"
-      onkeydown={(e) => {
-        if (e.key === "Escape") {
-          e.preventDefault();
-          confirmBuyPlayer = null;
-        }
-      }}>
-      <div class="relative w-full max-w-md rounded-[2px] border border-nv-primary bg-nv-surface-elevated p-5 text-nv-on-dark">
-        <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
-        <p class="text-[11px] font-bold uppercase tracking-widest text-nv-primary">Transfer bestätigen</p>
-        <h3 id="confirm-buy-title" class="mt-1 text-lg font-bold text-nv-on-dark">
-          {target.name} verpflichten?
-        </h3>
-        <p class="mt-1 text-sm text-nv-ash">
-          {target.position} · Stärke {target.overall} · von <strong class="text-nv-on-dark">{target.club_name}</strong> zu <strong class="text-nv-on-dark">{selectedBuyerClub.name}</strong>
-        </p>
-
-        <div class="nv-subpanel nv-num mt-4 space-y-1.5 p-3.5 text-sm">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-nv-ash">Ablöse</span>
-            <strong class="text-nv-primary">
-              {target.transfer_fee === 0 ? "Ablösefrei (0 €)" : eur(target.transfer_fee)}
-            </strong>
           </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-nv-ash">Aktuelles Budget</span>
-            <span>{eur(selectedBuyerClub.budget)}</span>
-          </div>
-          <div class="flex items-center justify-between gap-2 border-t border-white/10 pt-1.5">
-            <span class="text-nv-ash">Restbudget danach</span>
-            <strong class="text-nv-on-dark">{eur(afterBudget)}</strong>
-          </div>
-        </div>
-
-        <div class="mt-5 flex flex-wrap justify-end gap-2">
           <button
             type="button"
-            class="nv-btn-neutral px-4 text-sm"
-            onclick={() => (confirmBuyPlayer = null)}>
-            Abbrechen
-          </button>
-          <button
-            bind:this={confirmBuyBtn}
-            type="button"
-            data-testid="confirm-buy-btn"
-            class="nv-btn-primary px-5 text-sm"
-            onclick={confirmBuy}>
-            Kauf bestätigen
+            class="fs27-chip cursor-pointer hover:border-[#76B900] hover:text-[#76B900]"
+            title="Verein wechseln"
+            data-testid="transfer-change-club-btn"
+            onclick={switchBuyerClub}>
+            ↺
           </button>
         </div>
-      </div>
-    </div>
-  {/if}
 
-  <!-- Immer sichtbares Transfer-Feedback-Banner (auch bei gescrollter Tabelle) -->
-  {#if toastMessage}
-    <div
-      class="fixed right-4 bottom-4 left-4 z-40 mx-auto max-w-md rounded-[2px] border border-nv-primary bg-[#111a06] p-4 text-sm text-nv-on-dark shadow-[0_6px_24px_rgba(0,0,0,0.65)] sm:left-auto"
-      role="status"
-      aria-live="polite"
-      data-testid="transfer-toast">
-      <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0 space-y-1">
-          <p class="font-bold text-nv-on-dark">{toastMessage}</p>
-          {#if toastBudget}
-            <p class="nv-num text-xs font-bold text-nv-primary">
-              Neues Restbudget: {toastBudget}
-            </p>
-          {/if}
+        <div class="tr-budget-box">
+          <span>Restbudget</span>
+          <strong class="nv-num text-[#76B900]" data-buyer-budget>{eur(selectedBuyerClub.budget)}</strong>
         </div>
+
+        <div class="tr-field">
+          <label class="tr-lbl" for="transfer-search">Spielername</label>
+          <input
+            id="transfer-search"
+            type="search"
+            class="tr-input"
+            placeholder="Suche …"
+            bind:value={name}
+            oninput={scheduleSearch}
+            onkeydown={(e) => e.key === "Enter" && search()} />
+        </div>
+
+        <div class="tr-field">
+          <label class="tr-lbl" for="transfer-league">Liga</label>
+          <select id="transfer-league" class="tr-input" bind:value={leagueId} onchange={search}>
+            <option value="">Alle Ligen</option>
+            {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
+            <option value="extern">Europapokal-Gäste (extern)</option>
+          </select>
+        </div>
+
+        <div class="tr-field">
+          <label class="tr-lbl" for="transfer-pos">Position</label>
+          <select id="transfer-pos" class="tr-input" bind:value={position} onchange={search}>
+            <option value="">Alle (TW / ABW / MF / ST)</option>
+            <optgroup label="Mannschaftsteile">
+              {#each POSITION_GROUPS as g}
+                <option value={g.id}>{g.label} ({g.positions.join(", ")})</option>
+              {/each}
+            </optgroup>
+            <optgroup label="Einzelpositionen">
+              {#each ALL_POSITIONS as p}
+                <option value={p}>{p} – {positionLabel(p)}</option>
+              {/each}
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="tr-field">
+            <label class="tr-lbl" for="transfer-min-ovr">Min. Stärke</label>
+            <input
+              id="transfer-min-ovr"
+              type="number"
+              min="1"
+              max="99"
+              class="tr-input nv-num"
+              placeholder="z. B. 80"
+              bind:value={minOverallInput}
+              oninput={scheduleSearch} />
+          </div>
+          <div class="tr-field">
+            <label class="tr-lbl" for="transfer-max-val">Max. Wert (Mio €)</label>
+            <input
+              id="transfer-max-val"
+              type="number"
+              min="0"
+              step="1"
+              class="tr-input nv-num"
+              placeholder="z. B. 50"
+              bind:value={maxValueMioInput}
+              oninput={scheduleSearch} />
+          </div>
+        </div>
+
         <button
           type="button"
-          class="nv-btn-neutral min-h-9 shrink-0 px-2.5 py-1 text-xs"
-          aria-label="Hinweis schließen"
-          onclick={() => {
-            toastMessage = "";
-            toastBudget = "";
-          }}>
-          OK
+          class="tr-expiring-btn {expiringOnly ? 'is-on' : ''}"
+          aria-pressed={expiringOnly}
+          data-testid="transfer-expiring-toggle"
+          onclick={toggleExpiring}>
+          <span class="dot-ind" aria-hidden="true"></span>
+          <span>Nur auslaufende Verträge</span>
+        </button>
+
+        <div class="mt-2.5 flex gap-1.5">
+          <button type="button" class="tr-search-btn flex-1" onclick={search}>Suchen</button>
+          <button type="button" class="fs27-btn-flat min-h-9 px-2.5 text-[10.5px]" onclick={resetFilters}>
+            Reset
+          </button>
+        </div>
+
+        <p class="mt-2 text-[10px] leading-snug text-[#8B96A2]">
+          Ablöse richtet sich nach Restlaufzeit (Auslaufend ≈ 55 %, Ablösefrei = 0 €, ≥ 4 J. ≈ 115 %).
+        </p>
+      </aside>
+
+      <!-- Rechtes Fenster: Suchergebnisse & Transfer-Chronik -->
+      <div class="fs27-tile tr-results-pane">
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#2B333B] pb-2">
+          <div>
+            <div class="fs27-head" style="margin: 0; font-size: 14px;">
+              {#if rightPane === "market"}
+                <span>SUCHERGEBNISSE ({results.length} SPIELER)</span>
+              {:else}
+                <span>TRANSFER-CHRONIK ({history.length})</span>
+              {/if}
+            </div>
+            {#if rightPane === "market"}
+              <div class="text-[10.5px] text-[#9AA4AE]">
+                Sortiert: <strong class="text-[#76B900]">{sortLabels[sortBy]}</strong>
+                ({sortDir === "asc" ? "▲" : "▼"}) · Spielername anklicken für Detail-Attribute
+              </div>
+            {/if}
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              class="fs27-chip cursor-pointer {rightPane === 'market' ? 'fs27-chip-on' : ''}"
+              data-testid="transfer-pane-market"
+              onclick={() => (rightPane = "market")}>
+              Markt ({results.length})
+            </button>
+            <button
+              type="button"
+              class="fs27-chip cursor-pointer {rightPane === 'history' ? 'fs27-chip-on' : ''}"
+              data-testid="transfer-pane-history"
+              onclick={() => (rightPane = "history")}>
+              Chronik ({history.length})
+            </button>
+          </div>
+        </div>
+
+        {#if message}
+          <p class="mb-2 border border-[#76B900] bg-[#76B900]/15 px-3 py-2 text-xs font-bold text-[#F4F6F8]" role="status">
+            {message}
+          </p>
+        {/if}
+        {#if error}
+          <p class="mb-2 border border-nv-error bg-nv-error/15 px-3 py-2 text-xs font-bold text-[#F4F6F8]" role="alert">
+            {error}
+          </p>
+        {/if}
+
+        {#if rightPane === "market"}
+          <div class="tr-table-scroll scroll-y scroll-x">
+            <table class="fs27-ctbl">
+              <thead>
+                <tr>
+                  {@render sortHeader("position", "Pos")}
+                  {@render sortHeader("name", "Name")}
+                  {@render sortHeader("age", "Alt", true)}
+                  {@render sortHeader("strength", "GES", true)}
+                  {@render sortHeader("market_value", "Wert", true)}
+                  {@render sortHeader("contract_until", "Vertr.")}
+                  {@render sortHeader("transfer_fee", "Ablöse", true)}
+                  {@render sortHeader("club", "Verein")}
+                  <th class="r">Deal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {#each results as p (p.id)}
+                  {@const susp = suspensionShortText(p)}
+                  {@const inj = injuryShortText(p)}
+                  {@const expanded = expandedPlayerId === p.id}
+                  {@const isFree = p.contract_until <= overview.season_year}
+                  {@const isExpiring = !isFree && p.contract_until <= overview.season_year + 1}
+                  {@const isOwnClub = p.club_id === selectedBuyerClub.id}
+                  {@const canAfford = selectedBuyerClub.budget >= p.transfer_fee}
+                  {@const devDelta = p.last_development?.delta ?? 0}
+                  <tr class={expanded ? "lead" : ""}>
+                    <td>
+                      <span
+                        class="nv-badge px-1.5 py-0.5 text-[10px] {positionBadgeClass(p.position)}"
+                        title={positionLabel(p.position)}>
+                        {p.position}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="flex flex-wrap items-center gap-1">
+                        <button
+                          type="button"
+                          class="tr-name-btn"
+                          aria-expanded={expanded}
+                          onclick={() => togglePlayer(p.id)}>
+                          <span class="text-[9px] text-[#76B900]">{expanded ? "▼" : "▶"}</span>
+                          <span class="max-w-[130px] truncate">{p.name}</span>
+                        </button>
+                        {#if susp}
+                          <span class="nv-badge border border-nv-error bg-nv-error/20 px-1 py-0 text-[9px] text-white">
+                            {susp}
+                          </span>
+                        {/if}
+                        {#if inj}
+                          <span class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 px-1 py-0 text-[9px] text-nv-warning-bright">
+                            {inj}
+                          </span>
+                        {/if}
+                      </div>
+                    </td>
+                    <td class="r">{p.age}</td>
+                    <td class="r">
+                      <span class="font-extrabold text-[#F4F6F8]">{p.overall}</span>
+                      {#if devDelta > 0}
+                        <span class="ml-0.5 text-[10px] font-extrabold text-[#76B900]">▲{devDelta}</span>
+                      {:else if devDelta < 0}
+                        <span class="ml-0.5 text-[10px] font-extrabold text-[#EF4444]">▼{Math.abs(devDelta)}</span>
+                      {/if}
+                    </td>
+                    <td class="r text-[#C7CFD7]">{eur(p.market_value)}</td>
+                    <td>
+                      {#if isFree}
+                        <span class="text-[10px] font-extrabold uppercase text-[#76B900]">Frei</span>
+                      {:else if isExpiring}
+                        <span class="nv-num text-[11px] font-extrabold text-[#F59E0B]">{p.contract_until}</span>
+                      {:else}
+                        <span class="nv-num text-[11px] text-[#9AA4AE]">{p.contract_until}</span>
+                      {/if}
+                    </td>
+                    <td class="r font-bold {isFree || isExpiring ? 'text-[#76B900]' : 'text-[#F4F6F8]'}">
+                      {p.transfer_fee === 0 ? "0 €" : eur(p.transfer_fee)}
+                    </td>
+                    <td>
+                      <span class="inline-flex max-w-[110px] items-center gap-1" title={p.club_name}>
+                        <Logo name={p.club_name} size={14} />
+                        <span class="truncate">{p.club_name}</span>
+                      </span>
+                    </td>
+                    <td class="r">
+                      {#if isOwnClub}
+                        <span class="text-[10px] font-bold uppercase text-[#8B96A2]">Eigener</span>
+                      {:else if !canAfford}
+                        <button
+                          type="button"
+                          disabled
+                          title="Budget zu gering"
+                          class="tr-buy-btn is-disabled">
+                          Budget
+                        </button>
+                      {:else}
+                        <button
+                          type="button"
+                          data-buy-player={p.id}
+                          disabled={buyingId === p.id}
+                          class="tr-buy-btn"
+                          onclick={() => requestBuy(p)}>
+                          {buyingId === p.id ? "…" : "Kaufen"}
+                        </button>
+                      {/if}
+                    </td>
+                  </tr>
+                  {#if expanded}
+                    <tr class="bg-black/45">
+                      <td colspan="9" class="p-3 whitespace-normal">
+                        <PlayerAttributesPanel
+                          apiId={p.api_id}
+                          name={p.name}
+                          firstName={p.first_name}
+                          lastName={p.last_name}
+                          position={p.position}
+                          overall={p.overall}
+                          attributes={p.attributes} />
+                      </td>
+                    </tr>
+                  {/if}
+                {:else}
+                  <tr>
+                    <td colspan="9" class="py-6 text-center text-xs text-[#9AA4AE]">
+                      Keine Spieler für diesen Filter gefunden.
+                    </td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        {:else}
+          <!-- Transfer-Chronik -->
+          <div class="tr-table-scroll scroll-y">
+            {#if history.length > 0}
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {#each history as t}
+                  <div class="border border-[#2B333B] bg-[#12161B] p-2.5 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                      <strong class="truncate text-[#F4F6F8]">{t.player_name}</strong>
+                      <span class="fs27-chip nv-num">ST {t.matchday}</span>
+                    </div>
+                    <div class="mt-1 truncate text-[11px] text-[#9AA4AE]">
+                      {clubName(t.from_club)} → {clubName(t.to_club)}
+                    </div>
+                    <div class="nv-num mt-1 font-extrabold text-[#76B900]">
+                      {t.fee === 0 ? "Ablösefrei (0 €)" : eur(t.fee)}
+                    </div>
+                  </div>
+                {/each}
+              </div>
+            {:else}
+              <p class="py-8 text-center text-xs text-[#9AA4AE]">
+                Noch keine Transfers in dieser Saison getätigt.
+              </p>
+            {/if}
+          </div>
+        {/if}
+      </div>
+    </div>
+  {/if}
+</section>
+
+<!-- 2-Schritt-Kaufbestätigung -->
+{#if confirmBuyPlayer && selectedBuyerClub}
+  {@const target = confirmBuyPlayer}
+  {@const afterBudget = Math.max(0, selectedBuyerClub.budget - target.transfer_fee)}
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-buy-title"
+    data-testid="transfer-confirm-modal"
+    tabindex="-1"
+    onkeydown={(e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        confirmBuyPlayer = null;
+      }
+    }}>
+    <div class="relative w-full max-w-md border border-[#76B900] bg-[#14181D] p-5 text-[#F4F6F8]">
+      <span class="absolute top-0 left-0 size-3 bg-[#76B900]" aria-hidden="true"></span>
+      <p class="fs27-kicker">Transfer bestätigen</p>
+      <h3 id="confirm-buy-title" class="mt-1 text-lg font-extrabold text-[#F4F6F8]">
+        {target.name} verpflichten?
+      </h3>
+      <p class="mt-1 text-xs text-[#9AA4AE]">
+        {target.position} · Stärke {target.overall} · von <strong class="text-white">{target.club_name}</strong> zu
+        <strong class="text-white">{selectedBuyerClub.name}</strong>
+      </p>
+
+      <div class="nv-num mt-4 space-y-1.5 border border-[#2B333B] bg-[#0E1115] p-3 text-xs">
+        <div class="flex justify-between">
+          <span class="text-[#9AA4AE]">Ablöse</span>
+          <strong class="text-[#76B900]">
+            {target.transfer_fee === 0 ? "Ablösefrei (0 €)" : eur(target.transfer_fee)}
+          </strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-[#9AA4AE]">Aktuelles Budget</span>
+          <span>{eur(selectedBuyerClub.budget)}</span>
+        </div>
+        <div class="flex justify-between border-t border-[#2B333B] pt-1.5">
+          <span class="text-[#9AA4AE]">Restbudget danach</span>
+          <strong class="text-white">{eur(afterBudget)}</strong>
+        </div>
+      </div>
+
+      <div class="mt-4 flex justify-end gap-2">
+        <button type="button" class="fs27-btn-flat" onclick={() => (confirmBuyPlayer = null)}>
+          Abbrechen
+        </button>
+        <button
+          bind:this={confirmBuyBtn}
+          type="button"
+          data-testid="confirm-buy-btn"
+          class="fs27-cta min-h-10 px-5 py-2 text-xs"
+          onclick={confirmBuy}>
+          Kauf bestätigen
         </button>
       </div>
     </div>
-  {/if}
+  </div>
+{/if}
+
+{#if toastMessage}
+  <div
+    class="fixed right-4 bottom-4 left-4 z-40 mx-auto max-w-md border border-[#76B900] bg-[#111a06] p-3.5 text-xs text-[#F4F6F8] sm:left-auto"
+    role="status"
+    aria-live="polite"
+    data-testid="transfer-toast">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0 space-y-0.5">
+        <p class="font-bold">{toastMessage}</p>
+        {#if toastBudget}
+          <p class="nv-num font-extrabold text-[#76B900]">Neues Restbudget: {toastBudget}</p>
+        {/if}
+      </div>
+      <button
+        type="button"
+        class="fs27-btn-flat min-h-8 px-2 text-[10px]"
+        onclick={() => {
+          toastMessage = "";
+          toastBudget = "";
+        }}>
+        OK
+      </button>
+    </div>
+  </div>
 {/if}
 
 <style>
-  /* Kompakte Zellen auf schmalen Viewports (z. B. iPad Portrait 768px), damit alle 9 Spalten inkl. Verein & Kaufen ohne Abschneiden sichtbar sind. */
-  .transfer-table :global(th) {
-    padding-left: 0.2rem;
-    padding-right: 0.2rem;
-    font-size: 0.625rem;
+  .tr-wrap {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
   }
-  .transfer-table :global(td) {
-    padding-left: 0.2rem;
-    padding-right: 0.2rem;
-    font-size: 0.72rem;
+
+  .club-modal {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    background: rgba(20, 24, 29, 0.96);
+    border: 1px solid #76b900;
+    padding: 18px 20px;
+    clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
   }
-  .transfer-table :global(td.attr-expand-cell) {
-    padding: 0.75rem;
-    white-space: normal;
+
+  .club-pick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    max-height: 255px;
+    padding-right: 4px;
+    margin-bottom: 12px;
   }
-  @media (min-width: 1024px) {
-    .transfer-table :global(th) {
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
-      font-size: 0.75rem;
+
+  .club-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #12161b;
+    border: 1px solid #2b333b;
+    color: #e3e8ee;
+    font-size: 11.5px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .club-opt:hover {
+    border-color: #76b900;
+  }
+
+  .club-opt-budget {
+    font-weight: 800;
+    color: #76b900;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .club-opt.is-active {
+    background: #76b900;
+    border-color: #8ee000;
+    color: #0b0d0f;
+  }
+
+  .club-opt.is-active .club-opt-budget {
+    color: #0b0d0f;
+  }
+
+  .tr-confirm-club {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    background: #76b900;
+    border: 1px solid #8ee000;
+    color: #0b0d0f;
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .tr-confirm-club:disabled {
+    background: #232a31;
+    border-color: #35404b;
+    color: #7d8792;
+    cursor: not-allowed;
+  }
+
+  .tr-split {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  .tr-budget-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 9px;
+    margin-bottom: 10px;
+    background: rgba(118, 185, 0, 0.12);
+    border: 1px solid rgba(118, 185, 0, 0.45);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #cfd6dd;
+  }
+
+  .tr-field {
+    margin-bottom: 8px;
+  }
+
+  .tr-lbl {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9aa4ae;
+    margin-bottom: 3px;
+  }
+
+  .tr-input {
+    width: 100%;
+    min-height: 34px;
+    padding: 5px 8px;
+    background: #101418;
+    border: 1px solid #2b333b;
+    color: #f4f6f8;
+    font-size: 11.5px;
+  }
+
+  .tr-input:focus {
+    border-color: #76b900;
+    outline: none;
+  }
+
+  .tr-expiring-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    background: #111519;
+    border: 1px solid #2b333b;
+    color: #cfd6dd;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+
+  .tr-expiring-btn .dot-ind {
+    width: 8px;
+    height: 8px;
+    background: #f59e0b;
+    flex-shrink: 0;
+  }
+
+  .tr-expiring-btn.is-on {
+    background: #76b900;
+    border-color: #76b900;
+    color: #0b0d0f;
+  }
+
+  .tr-expiring-btn.is-on .dot-ind {
+    background: #0b0d0f;
+  }
+
+  .tr-search-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    background: #76b900;
+    border: 1px solid #88d100;
+    color: #0b0d0f;
+    font-size: 11.5px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+
+  .tr-results-pane {
+    min-width: 0;
+  }
+
+  .tr-table-scroll {
+    max-height: min(430px, calc(100dvh - 280px));
+    min-height: 240px;
+  }
+
+  .tr-sort-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: #9aa4ae;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .tr-sort-btn.is-num {
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+
+  .tr-sort-btn.is-active,
+  .tr-sort-btn:hover {
+    color: #76b900;
+  }
+
+  .tr-name-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: 0;
+    padding: 1px 0;
+    color: #f4f6f8;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .tr-name-btn:hover {
+    color: #76b900;
+  }
+
+  .tr-buy-btn {
+    padding: 3px 8px;
+    background: #76b900;
+    border: 1px solid #76b900;
+    color: #0b0d0f;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+
+  .tr-buy-btn.is-disabled {
+    background: #232a31;
+    border-color: #35404b;
+    color: #8b96a2;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 900px) {
+    .tr-split {
+      grid-template-columns: 1fr;
     }
-    .transfer-table :global(td) {
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
-      font-size: 0.875rem;
+  }
+
+  @media (max-width: 520px) {
+    .club-pick-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

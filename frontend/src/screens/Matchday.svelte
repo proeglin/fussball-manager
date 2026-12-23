@@ -43,22 +43,20 @@
     onfinishcomplete?: (seasonOver: boolean) => void;
   } = $props();
 
-  // "" = alle Wettbewerbe des aktuellen Kalenderschritts
-  let leagueId = $state("");
-  const compName = (id: string) =>
-    overview.leagues.find((l) => l.id === id)?.name ??
-    overview.competitions.find((c) => c.id === id)?.name ??
-    overview.postseason?.find((p) => p.id === id)?.name ??
-    id;
-  const isPostseasonMatch = (id: string) =>
-    (overview.postseason ?? []).some((p) => p.id === id);
+  let allMatches = $state<MatchView[]>([]);
+  let leagueFilter = $state("");
+  let markedSelfIds = $state<Set<number>>(new Set());
 
-  let matches = $state<MatchView[]>([]);
-  let selected = $state<MatchView | null>(null);
-  let lastFinished = $state<MatchView | null>(null);
-  let loadingSquads = $state(false);
+  // Queue für markierte Selbst-Simulationen beim Klick auf "Spieltag beginnen"
+  let selfSimQueue = $state<MatchView[]>([]);
+  let queueTotal = $state(0);
+  let activeSelfMatch = $state<MatchView | null>(null);
+  let preMatchOpen = $state(false);
   let lineupOpen = $state(false);
   let manualLiveOpen = $state(false);
+  let loadingSquads = $state(false);
+  let squads = $state<Record<number, Squad>>({});
+
   let reportMatchId = $state<number | null>(null);
   let finishing = $state(false);
   let liveModalData = $state<{
@@ -67,71 +65,101 @@
     initialLeagueId: string;
     seasonOver: boolean;
   } | null>(null);
-  let squads = $state<Record<number, Squad>>({});
-  let message = $state("");
   let error = $state("");
 
-  const hasCustomLineup = $derived(Boolean(selected?.home_lineup || selected?.away_lineup));
+  const compName = (id: string) =>
+    overview.leagues.find((l) => l.id === id)?.name ??
+    overview.competitions.find((c) => c.id === id)?.name ??
+    overview.postseason?.find((p) => p.id === id)?.name ??
+    id;
+
+  const isSeasonOver = $derived(overview.season_finished || overview.season_over);
+
+  const stepCompetitions = $derived.by(() => {
+    const ids = Array.from(new Set(allMatches.map((m) => m.league_id)));
+    return ids.map((id) => ({ id, name: compName(id) }));
+  });
+
+  const visibleMatches = $derived(
+    leagueFilter ? allMatches.filter((m) => m.league_id === leagueFilter) : allMatches,
+  );
+
+  const markedCount = $derived(
+    allMatches.filter((m) => m.status === "scheduled" && markedSelfIds.has(m.id)).length,
+  );
+
   const homeAbsences = $derived<Player[]>(
-    selected ? (squads[selected.home_id]?.players ?? []).filter(isUnavailable) : [],
+    activeSelfMatch
+      ? (squads[activeSelfMatch.home_id]?.players ?? []).filter(isUnavailable)
+      : [],
   );
   const awayAbsences = $derived<Player[]>(
-    selected ? (squads[selected.away_id]?.players ?? []).filter(isUnavailable) : [],
+    activeSelfMatch
+      ? (squads[activeSelfMatch.away_id]?.players ?? []).filter(isUnavailable)
+      : [],
   );
   const canPlayHomeAnthem = $derived(
-    Boolean(selected && $clubAnthemsInstalled && hasClubAnthem(selected.home_name)),
+    Boolean(
+      activeSelfMatch && $clubAnthemsInstalled && hasClubAnthem(activeSelfMatch.home_name),
+    ),
   );
 
   onDestroy(() => {
     stopPreMatchAnthem(0.3);
   });
 
-  async function load() {
+  async function loadMatches() {
     try {
-      matches = await api.matchday(leagueId || undefined);
+      allMatches = await api.matchday(undefined);
     } catch (e) {
       error = String(e);
     }
   }
 
   $effect(() => {
-    leagueId;
     overview.current_matchday;
     overview.season_year;
     stopPreMatchAnthem(0.4);
-    selected = null;
-    lastFinished = null;
+    leagueFilter = "";
+    markedSelfIds = new Set();
+    selfSimQueue = [];
+    activeSelfMatch = null;
+    preMatchOpen = false;
+    lineupOpen = false;
     manualLiveOpen = false;
     squads = {};
-    load();
+    error = "";
+    loadMatches();
   });
 
-  async function handleLineupSaved(updated: MatchLineupOptions) {
-    await load();
-    if (selected && selected.id === updated.match_id) {
-      const fresh = matches.find((m) => m.id === updated.match_id);
-      if (fresh) selected = fresh;
-    }
-    onautosave?.();
-    onachievements?.();
-  }
-
-  async function select(m: MatchView) {
-    stopPreMatchAnthem(0.4);
+  function toggleMatchSelection(m: MatchView) {
     if (m.status === "played") {
       reportMatchId = m.id;
       return;
     }
-    selected = m;
-    lastFinished = null;
+    const next = new Set(markedSelfIds);
+    if (next.has(m.id)) {
+      next.delete(m.id);
+    } else {
+      next.add(m.id);
+    }
+    markedSelfIds = next;
+  }
+
+  async function openPreMatch(m: MatchView) {
+    stopPreMatchAnthem(0.3);
+    activeSelfMatch = m;
+    preMatchOpen = true;
     lineupOpen = false;
     manualLiveOpen = false;
-    message = error = "";
     loadingSquads = true;
+    error = "";
     try {
+      const nextSquads: Record<number, Squad> = { ...squads };
       for (const id of [m.home_id, m.away_id]) {
-        squads[id] = await api.squad(id);
+        nextSquads[id] = await api.squad(id);
       }
+      squads = nextSquads;
     } catch (e) {
       error = String(e);
     } finally {
@@ -139,69 +167,82 @@
     }
   }
 
-  async function startKickoff() {
-    if (!selected || loadingSquads) return;
-    // Synchron im Click-Handler entsperren (iPadOS Safari) & Pre-Match-Hymne sanft ausblenden
+  async function startMatchday() {
+    if (finishing || isSeasonOver) return;
     unlockAudio();
-    stopPreMatchAnthem(0.8);
     error = "";
-    if (!squads[selected.home_id] || !squads[selected.away_id]) {
-      loadingSquads = true;
-      try {
-        for (const id of [selected.home_id, selected.away_id]) {
-          squads[id] = await api.squad(id);
-        }
-      } catch (e) {
-        error = String(e);
-        loadingSquads = false;
-        return;
-      }
-      loadingSquads = false;
+    const queue = allMatches.filter(
+      (m) => m.status === "scheduled" && markedSelfIds.has(m.id),
+    );
+    if (queue.length > 0) {
+      selfSimQueue = queue.slice(1);
+      queueTotal = queue.length;
+      await openPreMatch(queue[0]);
+      return;
     }
+    await finishRemainingMatches();
+  }
+
+  async function startKickoff() {
+    if (!activeSelfMatch || loadingSquads) return;
+    unlockAudio();
+    stopPreMatchAnthem(0.7);
+    preMatchOpen = false;
     lineupOpen = false;
     manualLiveOpen = true;
   }
 
-  async function handleManualFinished(r: { home_goals: number; away_goals: number; eventsCount: number }) {
-    const finished = selected;
-    manualLiveOpen = false;
-    selected = null;
-    if (finished) {
-      message = `${finished.home_name} ${r.home_goals}:${r.away_goals} ${finished.away_name} gespeichert`;
-    }
-    await load();
-    if (finished) {
-      lastFinished =
-        matches.find((m) => m.id === finished.id) ?? {
-          ...finished,
-          status: "played",
-          manual: true,
-          home_goals: r.home_goals,
-          away_goals: r.away_goals,
-        };
+  async function handleLineupSaved(updated: MatchLineupOptions) {
+    await loadMatches();
+    if (activeSelfMatch && activeSelfMatch.id === updated.match_id) {
+      const fresh = allMatches.find((m) => m.id === updated.match_id);
+      if (fresh) activeSelfMatch = fresh;
     }
     onautosave?.();
     onachievements?.();
   }
 
-  async function finish() {
+  async function handleManualFinished() {
+    manualLiveOpen = false;
+    const finishedId = activeSelfMatch?.id ?? null;
+    if (finishedId !== null) {
+      const nextMarked = new Set(markedSelfIds);
+      nextMarked.delete(finishedId);
+      markedSelfIds = nextMarked;
+    }
+    activeSelfMatch = null;
+    onautosave?.();
+    onachievements?.();
+    await loadMatches();
+
+    if (selfSimQueue.length > 0) {
+      const [nextMatch, ...rest] = selfSimQueue;
+      selfSimQueue = rest;
+      const fresh = allMatches.find((m) => m.id === nextMatch.id) ?? nextMatch;
+      await openPreMatch(fresh);
+      return;
+    }
+
+    // Alle markierten Partien gespielt -> Rest per KI simulieren und Spieltag abschließen
+    await finishRemainingMatches();
+  }
+
+  async function finishRemainingMatches() {
     if (finishing) return;
     finishing = true;
     error = "";
     try {
-      const allStepMatches = await api.matchday(undefined, overview.current_matchday);
+      const currentStepMatches = await api.matchday(undefined, overview.current_matchday);
       const openIds = new Set(
-        allStepMatches.filter((m) => m.status === "scheduled").map((m) => m.id),
+        currentStepMatches.filter((m) => m.status === "scheduled").map((m) => m.id),
       );
       const s = await api.finishMatchday();
       const stepResults = await api.stepResults(s.finished_matchday);
-      selected = null;
-      lastFinished = null;
       onautosave?.();
       liveModalData = {
         stepResults,
         simulatedMatchIds: openIds,
-        initialLeagueId: leagueId,
+        initialLeagueId: leagueFilter,
         seasonOver: s.season_over,
       };
     } catch (e) {
@@ -220,369 +261,233 @@
       onchange();
     }
   }
+
+  function cancelPreMatchQueue() {
+    stopPreMatchAnthem(0.3);
+    preMatchOpen = false;
+    activeSelfMatch = null;
+    selfSimQueue = [];
+  }
 </script>
 
-{#if overview.season_finished || overview.season_over}
-  <section
-    class="nv-panel relative mb-5 flex flex-wrap items-center justify-between gap-4 border-nv-primary p-5 md:p-6"
-    aria-label="Saisonabschluss">
-    <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
-    <div class="min-w-0">
-      <p class="text-[11px] font-bold uppercase tracking-wider text-nv-primary">Saisonende erreicht</p>
-      <h2 class="mt-0.5 text-xl font-bold text-nv-on-dark md:text-2xl">
-        Saison {overview.season_label} abgeschlossen
-      </h2>
-      <p class="mt-1 text-sm text-nv-on-dark-mute">
-        Alle Spieltage und Pokalrunden wurden gespielt. Starte jetzt den Übergang in die Saison {overview.next_season_label}.
+<section class="md-wrap" data-testid="tab-spieltag" aria-label="Spieltag">
+  {#if isSeasonOver}
+    <div class="fs27-tile fs27-tile-bevel w-full max-w-md text-center">
+      <div class="fs27-kicker">Saisonende erreicht</div>
+      <div class="fs27-head justify-center">SAISON {overview.season_label} ABGESCHLOSSEN</div>
+      <p class="fs27-sub mb-4">
+        Alle Spieltage und Pokalrunden wurden absolviert. Öffne den Saisonabschluss für den Übergang in {overview.next_season_label}.
       </p>
+      {#if onopenseasonend}
+        <button type="button" class="fs27-cta" onclick={onopenseasonend}>
+          Saisonabschluss öffnen ▶
+        </button>
+      {/if}
     </div>
-    {#if onopenseasonend}
-      <button
-        type="button"
-        class="nv-btn-primary w-full sm:w-auto"
-        onclick={onopenseasonend}>
-        Saisonabschluss &amp; Wechsel
-      </button>
-    {/if}
-  </section>
-{:else}
-  <div class="nv-panel mb-5 flex flex-wrap items-center gap-3 p-3.5">
-    <select class="nv-field w-full md:w-auto md:min-w-72" bind:value={leagueId} aria-label="Wettbewerb filtern">
-      <option value="">Alle Wettbewerbe</option>
-      {#each overview.leagues as l}<option value={l.id}>{l.name}</option>{/each}
-      {#each overview.competitions as c}<option value={c.id}>{c.name}</option>{/each}
-      {#each overview.postseason ?? [] as p}<option value={p.id}>{p.name}</option>{/each}
-    </select>
-    <button
-      type="button"
-      class="nv-btn-primary w-full md:ml-auto md:w-auto"
-      disabled={finishing}
-      onclick={finish}>
-      {finishing ? "Starte Simulation …" : "Spieltag abschließen (Rest simulieren)"}
-    </button>
-  </div>
-{/if}
+  {:else}
+    <!-- Kompakter Spieltag-Kopf -->
+    <div class="md-hdr">
+      <span class="fs27-chip fs27-chip-on nv-num">
+        {overview.current_step?.label ?? `${overview.current_matchday}. Spieltag`}
+        {#if overview.current_step?.date}· {overview.current_step.date}{/if}
+      </span>
 
-{#if message}
-  <p class="mb-4 rounded-[2px] border border-nv-primary bg-nv-primary/15 p-3.5 font-bold text-nv-on-dark">{message}</p>
-{/if}
-{#if error}
-  <p class="mb-4 rounded-[2px] border border-nv-error bg-nv-error/15 p-3.5 font-bold text-nv-on-dark">{error}</p>
-{/if}
+      {#if stepCompetitions.length > 1}
+        <select
+          class="md-select"
+          aria-label="Wettbewerb filtern"
+          bind:value={leagueFilter}>
+          <option value="">Alle Wettbewerbe ({allMatches.length})</option>
+          {#each stepCompetitions as c}
+            <option value={c.id}>{c.name}</option>
+          {/each}
+        </select>
+      {/if}
 
-{#if !(overview.season_finished || overview.season_over)}
-  <div class="grid min-w-0 items-start gap-5 lg:grid-cols-2">
-    <section class="nv-panel relative min-w-0 overflow-hidden p-4 md:p-5">
-      <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
-      <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-white/12 pb-2.5">
-        <h2 class="text-lg font-bold text-nv-on-dark">
-          {overview.current_step?.label ?? `${overview.current_matchday}. Spieltag`}
-        </h2>
-        {#if overview.current_step?.date}
-          <span class="nv-num text-xs font-bold text-nv-ash">{overview.current_step.date}</span>
-        {/if}
-      </div>
-
-      <ul class="scroll-y max-h-[70vh] space-y-2 pr-1">
-        {#each matches as m}
-          {@const isSelected = selected?.id === m.id}
-          {@const isOpen = m.status === "scheduled"}
-          <li>
-            <button
-              type="button"
-              class="touch flex w-full min-w-0 cursor-pointer flex-wrap items-center gap-2 rounded-[2px] border p-3 text-left transition-colors sm:flex-nowrap sm:gap-3 {isSelected
-                ? 'border-nv-primary bg-[#1d2b06] text-nv-on-dark'
-                : isOpen
-                  ? 'border-white/12 bg-[#111111] text-nv-on-dark hover:border-nv-hairline-strong'
-                  : 'border-white/15 bg-[#101010] text-nv-on-dark hover:border-nv-primary'}"
-              data-testid={isOpen ? "match-row-open" : "match-row-played"}
-              onclick={() => select(m)}>
-              <span class="min-w-0 flex-1 basis-[12rem]">
-                <span class="flex items-center gap-1.5 truncate text-xs text-nv-ash">
-                  {#if isPostseasonMatch(m.league_id)}
-                    <span class="nv-badge border border-nv-warning-bright/60 bg-nv-warning-bright/15 px-1.5 py-0 text-[10px] text-nv-warning-bright">
-                      Postseason
-                    </span>
-                  {/if}
-                  <span class="truncate">{compName(m.league_id)}{m.round_name ? ` · ${m.round_name}` : ""}</span>
-                </span>
-                <span class="mt-0.5 flex min-w-0 items-center gap-1.5 text-sm font-bold text-nv-on-dark">
-                  <Logo name={m.home_name} size={18} />
-                  <span class="min-w-0 truncate">{m.home_name}</span>
-                  <span class="shrink-0 text-nv-stone">–</span>
-                  <span class="min-w-0 truncate">{m.away_name}</span>
-                  <Logo name={m.away_name} size={18} />
-                </span>
-              </span>
-
-              <span class="ml-auto flex shrink-0 items-center gap-2">
-                <span class="nv-badge border border-white/20 bg-black px-2.5 py-1 text-sm text-nv-on-dark">
-                  {m.status === "played" ? `${m.home_goals}:${m.away_goals}` : "–:–"}
-                </span>
-
-                {#if isOpen}
-                  <span class="flex items-center gap-1.5">
-                    {#if m.home_lineup || m.away_lineup}
-                      <span
-                        class="inline-block size-2 bg-nv-primary"
-                        title="Eigene Startaufstellung gesetzt"
-                        aria-label="Eigene Startaufstellung gesetzt"></span>
-                    {/if}
-                    <span
-                      class="inline-flex size-9 items-center justify-center rounded-[2px] border transition-colors {isSelected
-                        ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
-                        : 'border-nv-primary/60 bg-nv-primary/15 text-nv-primary'}"
-                      role="img"
-                      title="Spiel selbst simulieren"
-                      aria-label="Spiel selbst simulieren"
-                      data-testid="match-user-sim-icon">
-                      <svg
-                        viewBox="0 0 24 24"
-                        class="size-4.5"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true">
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M5 20a7 7 0 0 1 14 0" />
-                      </svg>
-                    </span>
-                  </span>
-                {:else if m.manual}
-                  <span class="nv-badge bg-nv-primary text-nv-on-primary">Ticker · Bericht</span>
-                {:else}
-                  <span class="nv-badge border border-white/20 bg-[#1f1f1f] text-nv-on-dark">Bericht</span>
-                {/if}
-              </span>
-            </button>
-          </li>
+      <span class="md-hint">
+        {#if markedCount > 0}
+          <strong class="text-[#76B900]">{markedCount}</strong> zum Selbst-Simulieren markiert
         {:else}
-          <li class="py-3 text-sm text-nv-ash">Keine Spiele in diesem Schritt.</li>
-        {/each}
-      </ul>
-    </section>
+          Spiele anklicken zum Selbst-Simulieren
+        {/if}
+      </span>
+    </div>
 
-    {#if selected}
-      <section class="nv-panel relative space-y-4 p-4 md:p-5" data-testid="pre-match-panel">
-        <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
-        <div class="nv-subpanel flex flex-wrap items-center justify-center gap-3 p-4 text-center">
-          <div class="flex items-center gap-2 text-base font-bold text-nv-on-dark md:text-lg">
-            <Logo name={selected.home_name} size={32} />
-            <span>{selected.home_name}</span>
-          </div>
-          <span class="nv-badge nv-num bg-nv-primary px-4 py-1.5 text-2xl font-bold text-nv-on-primary">
-            0:0
-          </span>
-          <div class="flex items-center gap-2 text-base font-bold text-nv-on-dark md:text-lg">
-            <span>{selected.away_name}</span>
-            <Logo name={selected.away_name} size={32} />
-          </div>
-          {#if selected.prior_home_goals != null && selected.prior_away_goals != null}
-            <div class="w-full border-t border-white/10 pt-2 text-xs text-nv-ash">
-              Hinspiel: {selected.away_name} {selected.prior_away_goals}:{selected.prior_home_goals} {selected.home_name}
-              · <strong class="nv-num text-nv-warning-bright">
-                Gesamt: {selected.prior_home_goals}:{selected.prior_away_goals}
-              </strong>
-            </div>
-          {/if}
-        </div>
+    {#if error}
+      <p class="w-full border border-nv-error bg-nv-error/15 px-3 py-2 text-xs font-bold text-white">
+        {error}
+      </p>
+    {/if}
 
-        <div class="nv-subpanel flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5">
-          <div class="min-w-0 space-y-0.5 text-xs">
-            <span class="block font-bold uppercase tracking-wider text-nv-ash">Taktik &amp; Startelf</span>
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-nv-on-dark">
-              {#if selected.home_lineup}
-                <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
-                  Heim: {selected.home_lineup.formation} · Eigene Aufstellung
-                </span>
-              {/if}
-              {#if selected.away_lineup}
-                <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
-                  Gast: {selected.away_lineup.formation} · Eigene Aufstellung
-                </span>
-              {/if}
-              {#if !selected.home_lineup && !selected.away_lineup}
-                <span class="text-nv-ash">Automatik (optional vor Anpfiff anpassbar)</span>
-              {/if}
-            </div>
-          </div>
+    <!-- Kompaktes 3-spaltiges Kachel-Grid (intern scrollbar bei > 9 Spielen) -->
+    <div class="md-grid-scroll scroll-y">
+      <div class="md-grid" data-testid="matchday-grid">
+        {#each visibleMatches as m (m.id)}
+          {@const isOpen = m.status === "scheduled"}
+          {@const isSelf = isOpen && markedSelfIds.has(m.id)}
           <button
             type="button"
-            class="nv-btn-outline shrink-0 text-sm"
-            onclick={() => (lineupOpen = true)}>
-            {#if hasCustomLineup}
-              <span class="inline-block size-2 bg-nv-primary" aria-hidden="true"></span>
-            {/if}
-            Aufstellung
-          </button>
-        </div>
-
-        <div class="nv-subpanel space-y-2 p-3 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold uppercase tracking-wider text-nv-ash">Ausfälle</span>
-            <span class="nv-num text-nv-ash">
-              {homeAbsences.length + awayAbsences.length === 0
-                ? "Beide Teams komplett"
-                : `${homeAbsences.length + awayAbsences.length} gesamt`}
-            </span>
-          </div>
-          {#if homeAbsences.length > 0 || awayAbsences.length > 0}
-            <div class="grid gap-2.5 sm:grid-cols-2">
-              <div class="min-w-0 space-y-1">
-                <span class="block truncate font-bold text-nv-on-dark">{selected.home_name}</span>
-                {#if homeAbsences.length > 0}
-                  <div class="flex flex-wrap gap-1">
-                    {#each homeAbsences as p (p.id)}
-                      {@const susp = suspensionBadgeText(p)}
-                      {@const inj = injuryBadgeText(p)}
-                      {#if susp}
-                        <span class="nv-badge max-w-full whitespace-normal border border-nv-error bg-nv-error/20 text-left text-[11px] text-nv-on-dark">
-                          {p.name} · {susp}
-                        </span>
-                      {/if}
-                      {#if inj}
-                        <span class="nv-badge max-w-full whitespace-normal border border-nv-warning-bright bg-nv-warning-bright/15 text-left text-[11px] text-nv-warning-bright">
-                          {p.name} · {inj}
-                        </span>
-                      {/if}
-                    {/each}
-                  </div>
-                {:else}
-                  <span class="text-nv-ash">Keine Ausfälle</span>
-                {/if}
-              </div>
-              <div class="min-w-0 space-y-1">
-                <span class="block truncate font-bold text-nv-on-dark">{selected.away_name}</span>
-                {#if awayAbsences.length > 0}
-                  <div class="flex flex-wrap gap-1">
-                    {#each awayAbsences as p (p.id)}
-                      {@const susp = suspensionBadgeText(p)}
-                      {@const inj = injuryBadgeText(p)}
-                      {#if susp}
-                        <span class="nv-badge max-w-full whitespace-normal border border-nv-error bg-nv-error/20 text-left text-[11px] text-nv-on-dark">
-                          {p.name} · {susp}
-                        </span>
-                      {/if}
-                      {#if inj}
-                        <span class="nv-badge max-w-full whitespace-normal border border-nv-warning-bright bg-nv-warning-bright/15 text-left text-[11px] text-nv-warning-bright">
-                          {p.name} · {inj}
-                        </span>
-                      {/if}
-                    {/each}
-                  </div>
-                {:else}
-                  <span class="text-nv-ash">Keine Ausfälle</span>
-                {/if}
-              </div>
+            class="md-tile {isSelf ? 'is-self' : ''} {!isOpen ? 'is-played' : ''}"
+            data-testid={isOpen ? "match-tile-open" : "match-tile-played"}
+            data-match-id={m.id}
+            data-mode={isOpen ? (isSelf ? "self" : "ai") : "played"}
+            aria-pressed={isOpen ? isSelf : undefined}
+            onclick={() => toggleMatchSelection(m)}>
+            <div class="md-top">
+              <span class="truncate">
+                {compName(m.league_id)}{m.round_name ? ` · ${m.round_name}` : ""}
+              </span>
+              {#if isOpen}
+                <span class="md-badge">{isSelf ? "● SELBST" : "KI-SIM"}</span>
+              {:else}
+                <span class="md-badge is-score nv-num">{m.home_goals}:{m.away_goals}</span>
+              {/if}
             </div>
-          {/if}
-        </div>
-
-        {#if canPlayHomeAnthem}
-          <div class="nv-subpanel flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5">
-            <div class="min-w-0 space-y-0.5 text-xs">
-              <span class="block font-bold uppercase tracking-wider text-nv-ash">Stadion-Atmosphäre</span>
-              <span class="block truncate text-nv-on-dark">
-                Vereinshymne · {selected.home_name}
+            <div class="md-teams">
+              <span class="md-team">
+                <Logo name={m.home_name} size={15} />
+                <span class="truncate">{m.home_name}</span>
+              </span>
+              <span class="vs">vs</span>
+              <span class="md-team">
+                <Logo name={m.away_name} size={15} />
+                <span class="truncate">{m.away_name}</span>
               </span>
             </div>
-            <button
-              type="button"
-              class="{$preMatchAnthemPlaying ? 'nv-btn-primary' : 'nv-btn-outline'} shrink-0 gap-2 text-sm"
-              data-testid="pre-match-anthem-btn"
-              aria-pressed={$preMatchAnthemPlaying}
-              onclick={() => selected && void togglePreMatchAnthem(selected.home_name)}>
-              {#if $preMatchAnthemPlaying}
-                <svg viewBox="0 0 16 16" class="size-3.5" fill="currentColor" aria-hidden="true">
-                  <rect x="3" y="3" width="10" height="10" />
-                </svg>
-                Hymne stoppen
-              {:else}
-                <svg viewBox="0 0 16 16" class="size-3.5" fill="currentColor" aria-hidden="true">
-                  <polygon points="4,2 14,8 4,14" />
-                </svg>
-                Vereinshymne
-              {/if}
-            </button>
+          </button>
+        {:else}
+          <div class="fs27-tile col-span-full text-center text-xs text-[#9AA4AE]">
+            Keine Spiele in diesem Wettbewerb an diesem Spieltag.
           </div>
+        {/each}
+      </div>
+    </div>
+
+    <!-- Genau EIN zentrierter Primär-Button -->
+    <button
+      type="button"
+      class="fs27-cta"
+      data-testid="start-matchday-btn"
+      disabled={finishing}
+      onclick={startMatchday}>
+      {finishing ? "Simuliere Spieltag …" : "Spieltag beginnen ▶"}
+    </button>
+  {/if}
+</section>
+
+<!-- Kompakter Pre-Match-Anpfiff-Dialog für markierte Selbst-Simulationen (erhält Aufstellung & Hymne) -->
+{#if preMatchOpen && activeSelfMatch}
+  {@const idxInQueue = queueTotal - selfSimQueue.length}
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="prematch-title"
+    data-testid="pre-match-modal">
+    <div class="relative w-full max-w-lg border border-[#76B900] bg-[#14181D] p-5 text-[#F4F6F8]">
+      <span class="absolute top-0 left-0 size-3 bg-[#76B900]" aria-hidden="true"></span>
+      <div class="mb-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="fs27-kicker">
+            Selbst-Simulation · Partie {idxInQueue} von {queueTotal}
+          </div>
+          <h3 id="prematch-title" class="fs27-head" style="margin: 0; font-size: 16px;">
+            {compName(activeSelfMatch.league_id)}{activeSelfMatch.round_name ? ` · ${activeSelfMatch.round_name}` : ""}
+          </h3>
+        </div>
+        <button type="button" class="fs27-btn-flat min-h-8 px-2.5 py-1 text-[11px]" onclick={cancelPreMatchQueue}>
+          ✕
+        </button>
+      </div>
+
+      <div class="mb-3 flex flex-wrap items-center justify-center gap-3 border border-[#2B333B] bg-[#0D1014] p-4">
+        <div class="flex items-center gap-2 font-bold">
+          <Logo name={activeSelfMatch.home_name} size={28} />
+          <span>{activeSelfMatch.home_name}</span>
+        </div>
+        <span class="bg-[#76B900] px-3 py-1 text-base font-black text-[#0B0D0F]">VS</span>
+        <div class="flex items-center gap-2 font-bold">
+          <span>{activeSelfMatch.away_name}</span>
+          <Logo name={activeSelfMatch.away_name} size={28} />
+        </div>
+      </div>
+
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border border-[#2B333B] bg-[#101418] px-3 py-2 text-xs">
+        <span class="text-[#9AA4AE]">
+          {#if activeSelfMatch.home_lineup || activeSelfMatch.away_lineup}
+            <strong class="text-[#76B900]">Eigene Startaufstellung aktiv</strong>
+          {:else}
+            Startelf: Automatik (optional vor Anpfiff anpassen)
+          {/if}
+        </span>
+        <button
+          type="button"
+          class="fs27-btn-flat min-h-8 px-3 py-1 text-[11px]"
+          onclick={() => (lineupOpen = true)}>
+          Aufstellung
+        </button>
+      </div>
+
+      {#if homeAbsences.length > 0 || awayAbsences.length > 0}
+        <div class="mb-3 border border-[#2B333B] bg-[#101418] px-3 py-2 text-[11px]">
+          <div class="mb-1 font-bold uppercase tracking-wider text-[#9AA4AE]">
+            Ausfälle ({homeAbsences.length + awayAbsences.length})
+          </div>
+          <div class="flex flex-wrap gap-1">
+            {#each [...homeAbsences, ...awayAbsences] as p (p.id)}
+              {@const susp = suspensionBadgeText(p)}
+              {@const inj = injuryBadgeText(p)}
+              {#if susp}
+                <span class="nv-badge border border-nv-error bg-nv-error/20 text-[10px] text-white">
+                  {p.name} · {susp}
+                </span>
+              {/if}
+              {#if inj}
+                <span class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 text-[10px] text-nv-warning-bright">
+                  {p.name} · {inj}
+                </span>
+              {/if}
+            {/each}
+          </div>
+        </div>
+      {/if}
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        {#if canPlayHomeAnthem}
+          <button
+            type="button"
+            class="fs27-btn-flat"
+            onclick={() => activeSelfMatch && void togglePreMatchAnthem(activeSelfMatch.home_name)}>
+            {$preMatchAnthemPlaying ? "■ Hymne stoppen" : "▶ Vereinshymne"}
+          </button>
+        {:else}
+          <span></span>
         {/if}
 
         <button
           type="button"
-          class="nv-btn-primary w-full text-base"
+          class="fs27-cta"
           disabled={loadingSquads}
           data-testid="kickoff-btn"
           onclick={startKickoff}>
-          {loadingSquads ? "Kader wird geladen …" : "Anpfiff"}
+          {loadingSquads ? "Kader wird geladen …" : "Anpfiff ▶"}
         </button>
-      </section>
-    {:else if lastFinished}
-      <section class="nv-panel relative space-y-4 p-4 md:p-5" data-testid="post-match-panel">
-        <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
-        <div class="flex items-center justify-between gap-2">
-          <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
-            Abgepfiffen · Gespeichert
-          </span>
-          <span class="truncate text-xs text-nv-ash">
-            {compName(lastFinished.league_id)}{lastFinished.round_name ? ` · ${lastFinished.round_name}` : ""}
-          </span>
-        </div>
-
-        <div class="nv-subpanel flex flex-wrap items-center justify-center gap-3 p-4 text-center">
-          <div class="flex items-center gap-2 text-base font-bold text-nv-on-dark md:text-lg">
-            <Logo name={lastFinished.home_name} size={32} />
-            <span>{lastFinished.home_name}</span>
-          </div>
-          <span
-            class="nv-badge nv-num bg-nv-primary px-4 py-1.5 text-2xl font-bold text-nv-on-primary"
-            data-testid="post-match-score">
-            {lastFinished.home_goals}:{lastFinished.away_goals}
-          </span>
-          <div class="flex items-center gap-2 text-base font-bold text-nv-on-dark md:text-lg">
-            <span>{lastFinished.away_name}</span>
-            <Logo name={lastFinished.away_name} size={32} />
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <p class="text-xs text-nv-ash">
-            Wähle links ein weiteres Spiel aus oder schließe den Spieltag oben ab.
-          </p>
-          <button
-            type="button"
-            class="nv-btn-outline w-full sm:w-auto"
-            onclick={() => {
-              if (lastFinished) reportMatchId = lastFinished.id;
-            }}>
-            Spielbericht öffnen
-          </button>
-        </div>
-      </section>
-    {:else}
-      <section class="nv-panel flex min-h-64 flex-col items-center justify-center p-8 text-center">
-        <span class="mb-3 inline-block size-3 bg-nv-primary" aria-hidden="true"></span>
-        <h3 class="text-lg font-bold text-nv-on-dark">Spiel selbst simulieren</h3>
-        <p class="mt-1.5 max-w-sm text-sm text-nv-on-dark-mute">
-          Wähle links ein anstehendes Spiel aus, passe bei Bedarf die Aufstellung an und starte die Live-Simulation per Anpfiff. Alle übrigen Spiele werden beim Abschließen automatisch simuliert.
-        </p>
-      </section>
-    {/if}
+      </div>
+    </div>
   </div>
 {/if}
 
-{#if lineupOpen && selected}
+{#if lineupOpen && activeSelfMatch}
   <LineupModal
-    matchId={selected.id}
+    matchId={activeSelfMatch.id}
     initialSide="home"
     onclose={() => (lineupOpen = false)}
     onsaved={handleLineupSaved} />
 {/if}
 
-{#if manualLiveOpen && selected}
+{#if manualLiveOpen && activeSelfMatch}
   <ManualMatchModal
-    match={selected}
+    match={activeSelfMatch}
     {squads}
     onfinished={handleManualFinished} />
 {/if}
@@ -600,3 +505,156 @@
     onfulltime={() => onachievements?.()}
     oncomplete={handleLiveComplete} />
 {/if}
+
+<style>
+  .md-wrap {
+    width: 100%;
+    max-width: 840px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .md-hdr {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #c7cfd7;
+  }
+
+  .md-select {
+    min-height: 32px;
+    padding: 4px 10px;
+    background: rgba(20, 24, 29, 0.94);
+    border: 1px solid #2b333b;
+    color: #f4f6f8;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .md-select:focus {
+    border-color: #76b900;
+    outline: none;
+  }
+
+  .md-hint {
+    font-size: 12px;
+    color: #c7cfd7;
+  }
+
+  .md-grid-scroll {
+    width: 100%;
+    max-height: min(360px, calc(100dvh - 290px));
+    padding-right: 4px;
+  }
+
+  .md-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .md-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 11px;
+    background: rgba(20, 24, 29, 0.93);
+    border: 1px solid #2b333b;
+    color: #f4f6f8;
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .md-tile:hover {
+    border-color: #76b900;
+  }
+
+  .md-tile.is-self {
+    background: rgba(118, 185, 0, 0.19);
+    border-color: #76b900;
+    box-shadow: inset 3px 0 0 #76b900;
+  }
+
+  .md-tile.is-played {
+    opacity: 0.85;
+  }
+
+  .md-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8a95a1;
+  }
+
+  .md-badge {
+    padding: 2px 6px;
+    font-size: 9.5px;
+    font-weight: 800;
+    background: #232a31;
+    color: #9aa4ae;
+    flex-shrink: 0;
+  }
+
+  .md-tile.is-self .md-badge {
+    background: #76b900;
+    color: #0b0d0f;
+  }
+
+  .md-badge.is-score {
+    border: 1px solid #76b900;
+    color: #76b900;
+  }
+
+  .md-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #f4f6f8;
+    min-width: 0;
+  }
+
+  .md-team {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .md-teams .vs {
+    color: #76b900;
+    font-size: 10px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 720px) {
+    .md-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .md-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
