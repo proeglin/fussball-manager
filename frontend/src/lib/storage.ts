@@ -12,6 +12,7 @@ import {
 } from "./api";
 import { isTauri, tauriInvoke } from "./api/transport";
 import { getActiveUserSlug, registerLegacyIndexedDbMigrator } from "./auth";
+import { formatDateTimeDMY } from "./format";
 
 const DB_NAME = "fussball-saison-saves";
 const DB_VERSION = 4;
@@ -463,14 +464,60 @@ export function formatBytes(bytes: number): string {
 }
 
 export function formatTimestamp(iso?: string | null): string {
-  if (!iso) return "–";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString("de-DE", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  return formatDateTimeDMY(iso, "–");
 }
+
+const WEB_AVATAR_STORAGE_PREFIX = "fussball_saison_avatar_v1:";
+
+/**
+ * Benutzer-isolierte Avatar-Persistenz:
+ * - Tauri Desktop: atomar unter `<app_data_dir>/users/<slug>/profile/avatar.json`
+ * - Web / iPad-PWA: localStorage-Schlüssel `fussball_saison_avatar_v1:<slug>`
+ */
+export const userProfileStorage = {
+  async getAvatar(): Promise<string | null> {
+    if (isTauri) {
+      return tauriInvoke<string | null>("user_get_avatar");
+    }
+    const slug = getActiveUserSlug();
+    if (!slug || typeof window === "undefined" || !window.localStorage) {
+      return null;
+    }
+    try {
+      const val = window.localStorage.getItem(`${WEB_AVATAR_STORAGE_PREFIX}${slug}`);
+      if (val && val.startsWith("data:image/")) {
+        return val;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  },
+
+  async setAvatar(dataUrl: string): Promise<void> {
+    const trimmed = dataUrl.trim();
+    if (!trimmed.startsWith("data:image/") || !trimmed.includes(";base64,")) {
+      throw new Error("Ungültiges Bildformat für den Benutzer-Avatar.");
+    }
+    if (isTauri) {
+      await tauriInvoke<void>("user_set_avatar", { dataUrl: trimmed });
+      return;
+    }
+    const slug = requireActiveSlug();
+    if (typeof window === "undefined" || !window.localStorage) {
+      throw new Error("localStorage ist in diesem Browser nicht verfügbar.");
+    }
+    window.localStorage.setItem(`${WEB_AVATAR_STORAGE_PREFIX}${slug}`, trimmed);
+  },
+
+  async deleteAvatar(): Promise<void> {
+    if (isTauri) {
+      await tauriInvoke<void>("user_delete_avatar");
+      return;
+    }
+    const slug = requireActiveSlug();
+    if (typeof window !== "undefined" && window.localStorage) {
+      window.localStorage.removeItem(`${WEB_AVATAR_STORAGE_PREFIX}${slug}`);
+    }
+  },
+};

@@ -272,6 +272,24 @@ impl BackendSession {
         self.tournament = None;
         Ok(())
     }
+
+    fn get_user_avatar(&self, root: &Path) -> Result<Option<String>, String> {
+        let slug = self.require_user()?.slug.clone();
+        let path = storage::avatar_path_for_user(root, &slug)?;
+        storage::read_user_avatar(&path)
+    }
+
+    fn set_user_avatar(&self, root: &Path, data_url: &str) -> Result<(), String> {
+        let slug = self.require_user()?.slug.clone();
+        let path = storage::avatar_path_for_user(root, &slug)?;
+        storage::write_user_avatar(&path, data_url)
+    }
+
+    fn delete_user_avatar(&self, root: &Path) -> Result<(), String> {
+        let slug = self.require_user()?.slug.clone();
+        let path = storage::avatar_path_for_user(root, &slug)?;
+        storage::delete_user_avatar(&path)
+    }
 }
 
 struct SessionState(Mutex<BackendSession>);
@@ -346,6 +364,31 @@ fn auth_logout(session: State<SessionState>) -> Result<(), String> {
     let mut s = session.0.lock().map_err(|e| e.to_string())?;
     s.logout();
     Ok(())
+}
+
+#[tauri::command]
+fn user_get_avatar(app: AppHandle, session: State<SessionState>) -> Result<Option<String>, String> {
+    let root = storage::app_data_root(&app)?;
+    let s = session.0.lock().map_err(|e| e.to_string())?;
+    s.get_user_avatar(&root)
+}
+
+#[tauri::command]
+fn user_set_avatar(
+    app: AppHandle,
+    session: State<SessionState>,
+    data_url: String,
+) -> Result<(), String> {
+    let root = storage::app_data_root(&app)?;
+    let s = session.0.lock().map_err(|e| e.to_string())?;
+    s.set_user_avatar(&root, &data_url)
+}
+
+#[tauri::command]
+fn user_delete_avatar(app: AppHandle, session: State<SessionState>) -> Result<(), String> {
+    let root = storage::app_data_root(&app)?;
+    let s = session.0.lock().map_err(|e| e.to_string())?;
+    s.delete_user_avatar(&root)
 }
 
 /// Einziger Simulations-Command: dünner Durchlauf in `sim_core::api` (nur mit aktivem Login).
@@ -569,6 +612,9 @@ pub fn run() {
             auth_register,
             auth_change_password,
             auth_logout,
+            user_get_avatar,
+            user_set_avatar,
+            user_delete_avatar,
             sim_call,
             save_autosave,
             get_autosave_info,
@@ -788,6 +834,39 @@ mod session_tests {
         assert!(session.login(&root, "admin", "123").is_err());
         let user = session.login(&root, "admin", "neu456").unwrap();
         assert_eq!(user.slug, "admin");
+
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn user_avatars_are_isolated_and_persist_across_relogin() {
+        let root = temp_root("avatar_session");
+        let mut session = BackendSession::new_unauthenticated();
+        assert!(session.get_user_avatar(&root).is_err());
+
+        session.login(&root, "admin", "123").unwrap();
+        assert_eq!(session.get_user_avatar(&root).unwrap(), None);
+
+        let sample = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2dIAAAAASUVORK5CYII=";
+        session.set_user_avatar(&root, sample).unwrap();
+        assert_eq!(
+            session.get_user_avatar(&root).unwrap().as_deref(),
+            Some(sample)
+        );
+
+        session.logout();
+        session.register(&root, "spieler2", "geheim2").unwrap();
+        assert_eq!(session.get_user_avatar(&root).unwrap(), None);
+
+        session.logout();
+        session.login(&root, "admin", "123").unwrap();
+        assert_eq!(
+            session.get_user_avatar(&root).unwrap().as_deref(),
+            Some(sample)
+        );
+
+        session.delete_user_avatar(&root).unwrap();
+        assert_eq!(session.get_user_avatar(&root).unwrap(), None);
 
         let _ = fs::remove_dir_all(&root);
     }

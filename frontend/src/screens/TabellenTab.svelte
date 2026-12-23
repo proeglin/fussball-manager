@@ -12,6 +12,7 @@
     type TableRow,
   } from "../lib/api";
   import { metaFor } from "../lib/competitionMeta";
+  import { formatDateDMY } from "../lib/format";
 
   let { overview }: { overview: Overview } = $props();
 
@@ -162,21 +163,24 @@
                   </div>
                 </div>
 
-                <div class="flex shrink-0 items-center gap-1.5">
+                <div class="flex shrink-0 items-center gap-1.5" data-testid="tabellen-header-actions">
                   <TrophyLogo id={lg.id} size={24} title={`${lg.name} Trophäe`} />
-                  <button
-                    type="button"
-                    class="fs27-chip cursor-pointer {subView === 'table' ? 'fs27-chip-on' : ''}"
-                    onclick={() => (subView = "table")}>
-                    Tabelle ({lg.club_count})
-                  </button>
                   {#if playedRounds.length > 0}
-                    <button
-                      type="button"
-                      class="fs27-chip cursor-pointer {subView === 'results' ? 'fs27-chip-on' : ''}"
-                      onclick={() => (subView = "results")}>
-                      Ergebnisse
-                    </button>
+                    {#if subView === "results"}
+                      <button
+                        type="button"
+                        class="fs27-chip cursor-pointer"
+                        onclick={() => (subView = "table")}>
+                        ◀ Zur Tabelle
+                      </button>
+                    {:else}
+                      <button
+                        type="button"
+                        class="fs27-chip cursor-pointer"
+                        onclick={() => (subView = "results")}>
+                        Ergebnisse
+                      </button>
+                    {/if}
                   {/if}
                 </div>
               </div>
@@ -197,7 +201,9 @@
                       onclick={() => (selectedRoundIdx = Math.max(0, selectedRoundIdx - 1))}>
                       ◀
                     </button>
-                    <span class="fs27-chip fs27-chip-on nv-num">{activeRound.round_label}</span>
+                    <span class="fs27-chip fs27-chip-on nv-num">
+                      {activeRound.round_label}{#if activeRound.date} · {formatDateDMY(activeRound.date)}{/if}
+                    </span>
                     <button
                       type="button"
                       class="fs27-btn-flat min-h-8 px-2.5 py-1 text-[11px]"

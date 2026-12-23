@@ -15,6 +15,7 @@
     type TeamStatRow,
   } from "../lib/api";
   import { suspensionReasonLabel } from "../lib/availability";
+  import { sortCups } from "../lib/competitionMeta";
   import { positionBadgeClass, positionLabel } from "../lib/positions";
 
   let {
@@ -59,7 +60,11 @@
 
   const compOptions = $derived([
     ...overview.leagues.map((l) => ({ id: l.id, name: l.name, cup: false })),
-    ...overview.competitions.map((c) => ({ id: c.id, name: c.name, cup: true })),
+    ...sortCups(
+      overview.competitions,
+      (c) => c.id,
+      (c) => c.name,
+    ).map((c) => ({ id: c.id, name: c.name, cup: true })),
   ]);
 
   let selectedComp = $state<string>("all");

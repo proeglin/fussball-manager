@@ -3,7 +3,7 @@
   import TrophyLogo from "../lib/TrophyLogo.svelte";
   import { api, type CatalogEntry, type Overview, type Selection } from "../lib/api";
   import { sceneBackgroundUrl } from "../lib/backgrounds";
-  import { metaFor } from "../lib/competitionMeta";
+  import { metaFor, sortCups } from "../lib/competitionMeta";
 
   let {
     current,
@@ -38,7 +38,13 @@
     .catch((e) => (error = String(e)));
 
   const leagues = $derived(catalog.filter((e) => e.kind === "league"));
-  const cups = $derived(catalog.filter((e) => e.kind === "cup"));
+  const cups = $derived(
+    sortCups(
+      catalog.filter((e) => e.kind === "cup"),
+      (e) => e.id,
+      (e) => e.name,
+    ),
+  );
   const activeList = $derived(step === 1 ? leagues : cups);
   const selectedLeaguesCount = $derived(leagues.filter((e) => chosen[e.id]).length);
   const selectedCupsCount = $derived(cups.filter((e) => chosen[e.id]).length);

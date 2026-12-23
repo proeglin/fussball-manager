@@ -1,9 +1,12 @@
 <script lang="ts">
   import { onDestroy, untrack } from "svelte";
+  import { flip } from "svelte/animate";
   import Logo from "./Logo.svelte";
   import MatchReportModal from "./MatchReportModal.svelte";
   import type { LiveSimMatch, MatchReportEvent, StepResultsView } from "./api";
-  import { getSimHalfDurationSeconds } from "./settings";
+  import { sortCompetitionsWithCupsLast } from "./competitionMeta";
+  import { formatDateDMY } from "./format";
+  import { formatHalfDuration, getSimHalfDurationSeconds } from "./settings";
 
   type Phase = "first_half" | "halftime" | "second_half" | "fulltime";
 
@@ -61,6 +64,7 @@
       onfulltime?.();
     }
   });
+
   let currentMinute = $state(initialHasSim ? 0 : 90);
   let halfElapsedMs = $state(initialHasSim ? 0 : halfDurationMs);
   let paused = $state(initialHasSim && prefersReducedMotion);
@@ -70,11 +74,15 @@
   // Filter: übernimmt initialen Wettbewerb aus Matchday, falls in diesem Schritt aktiv
   let activeCompId = $state(initialActiveComp);
 
-  // Flash-Animationen bei Toren & Roten Karten
+  // Flash-Animationen & dynamische Move-to-Top-Sortierung bei jedem neuen Live-Ereignis
+  let eventFlashUntil = $state<Record<number, number>>({});
   let goalFlashUntil = $state<Record<number, number>>({});
   let redFlashUntil = $state<Record<number, number>>({});
+  let lastEventSeq = $state<Record<number, number>>({});
+  let lastEventKind = $state<Record<number, MatchReportEvent["type"]>>({});
   let nowTs = $state(Date.now());
 
+  let eventSeqCounter = 0;
   let prevRevealedMinute = -1;
   let lastTickPerf = 0;
   let timerId: ReturnType<typeof setInterval> | null = null;
@@ -86,31 +94,68 @@
     }
   }
 
+  function clearFlashes() {
+    eventFlashUntil = {};
+    goalFlashUntil = {};
+    redFlashUntil = {};
+  }
+
   function triggerEventFlashes(fromExclusive: number, toInclusive: number) {
     if (toInclusive <= fromExclusive) return;
-    const now = Date.now();
-    let updatedGoals = false;
-    let updatedReds = false;
-    const nextGoals = { ...goalFlashUntil };
-    const nextReds = { ...redFlashUntil };
+    const newlyRevealed: Array<{
+      matchId: number;
+      minute: number;
+      type: MatchReportEvent["type"];
+      orderIdx: number;
+    }> = [];
 
+    let orderIdx = 0;
     for (const m of simulatedMatches) {
       for (const e of m.events) {
         if (e.minute > fromExclusive && e.minute <= toInclusive) {
-          if (e.type === "goal") {
-            nextGoals[m.id] = now + FLASH_DURATION_MS;
-            updatedGoals = true;
-          } else if (e.type === "red_card") {
-            nextReds[m.id] = now + FLASH_DURATION_MS;
-            updatedReds = true;
-          }
+          newlyRevealed.push({
+            matchId: m.id,
+            minute: e.minute,
+            type: e.type,
+            orderIdx: orderIdx++,
+          });
         }
       }
     }
 
+    if (newlyRevealed.length === 0) return;
+
+    newlyRevealed.sort((a, b) => a.minute - b.minute || a.orderIdx - b.orderIdx);
+
+    const now = Date.now();
+    const nextEventFlash = { ...eventFlashUntil };
+    const nextEventSeq = { ...lastEventSeq };
+    const nextEventKind = { ...lastEventKind };
+    const nextGoals = { ...goalFlashUntil };
+    const nextReds = { ...redFlashUntil };
+    let updatedGoals = false;
+    let updatedReds = false;
+
+    for (const ev of newlyRevealed) {
+      eventSeqCounter += 1;
+      nextEventSeq[ev.matchId] = eventSeqCounter;
+      nextEventFlash[ev.matchId] = now + FLASH_DURATION_MS;
+      nextEventKind[ev.matchId] = ev.type;
+      if (ev.type === "goal") {
+        nextGoals[ev.matchId] = now + FLASH_DURATION_MS;
+        updatedGoals = true;
+      } else if (ev.type === "red_card") {
+        nextReds[ev.matchId] = now + FLASH_DURATION_MS;
+        updatedReds = true;
+      }
+    }
+
+    eventFlashUntil = nextEventFlash;
+    lastEventSeq = nextEventSeq;
+    lastEventKind = nextEventKind;
     if (updatedGoals) goalFlashUntil = nextGoals;
     if (updatedReds) redFlashUntil = nextReds;
-    if (updatedGoals || updatedReds) nowTs = now;
+    nowTs = now;
   }
 
   $effect(() => {
@@ -182,8 +227,7 @@
   }
 
   function skipCurrentHalf() {
-    goalFlashUntil = {};
-    redFlashUntil = {};
+    clearFlashes();
     paused = false;
     if (phase === "first_half") {
       halfElapsedMs = halfDurationMs;
@@ -200,8 +244,7 @@
   }
 
   function skipToFulltime() {
-    goalFlashUntil = {};
-    redFlashUntil = {};
+    clearFlashes();
     paused = false;
     halfElapsedMs = halfDurationMs;
     currentMinute = 90;
@@ -213,8 +256,7 @@
   function startSecondHalf() {
     if (phase !== "halftime") return;
     expandedMatchId = null;
-    goalFlashUntil = {};
-    redFlashUntil = {};
+    clearFlashes();
     halfElapsedMs = 0;
     currentMinute = 46;
     prevRevealedMinute = 45;
@@ -243,7 +285,11 @@
         });
       }
     }
-    return [...map.values()];
+    return sortCompetitionsWithCupsLast(
+      [...map.values()],
+      (c) => c.id,
+      (c) => c.name,
+    );
   });
 
   const filteredMatches = $derived(
@@ -251,6 +297,21 @@
       ? phaseMatches.filter((m) => m.league_id === activeCompId)
       : phaseMatches,
   );
+
+  // Dynamische Sortierung: Neuestes Ereignis immer ganz oben (Position 1),
+  // Spiele ohne Ereignis bleiben in ihrer stabilen Originalreihenfolge darunter.
+  const orderedMatches = $derived.by(() => {
+    const indexed = filteredMatches.map((m, idx) => ({
+      match: m,
+      idx,
+      seq: lastEventSeq[m.id] ?? 0,
+    }));
+    indexed.sort((a, b) => {
+      if (b.seq !== a.seq) return b.seq - a.seq;
+      return a.idx - b.idx;
+    });
+    return indexed.map((entry) => entry.match);
+  });
 
   // Falls Filter im aktuellen Modus keine Spiele hat (z. B. nur manuelles Spiel in einer Liga), zurück auf Alle
   $effect(() => {
@@ -292,6 +353,11 @@
     ).length;
   }
 
+  function isEventFlashing(matchId: number): boolean {
+    if (phase !== "first_half" && phase !== "second_half") return false;
+    return (eventFlashUntil[matchId] ?? 0) > nowTs;
+  }
+
   function isGoalFlashing(matchId: number): boolean {
     if (phase !== "first_half" && phase !== "second_half") return false;
     return (goalFlashUntil[matchId] ?? 0) > nowTs;
@@ -300,6 +366,26 @@
   function isRedFlashing(matchId: number): boolean {
     if (phase !== "first_half" && phase !== "second_half") return false;
     return (redFlashUntil[matchId] ?? 0) > nowTs;
+  }
+
+  function flashBadgeLabel(matchId: number): string {
+    const kind = lastEventKind[matchId];
+    switch (kind) {
+      case "goal":
+        return "TOR!";
+      case "red_card":
+        return "ROT!";
+      case "yellow_card":
+        return "GELB";
+      case "injury":
+        return "VERLETZT";
+      case "penalty_missed":
+        return "11M ✕";
+      case "substitution":
+        return "WECHSEL";
+      default:
+        return "LIVE";
+    }
   }
 
   function isPenaltyDecided(m: LiveSimMatch): boolean {
@@ -314,33 +400,27 @@
     return m.winner_id === m.home_id ? m.home_name : m.away_name;
   }
 
-  function formatDate(d?: string | null): string {
-    if (!d) return "";
-    const parts = d.split("-");
-    return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : d;
-  }
-
   function eventSummaryLine(e: MatchReportEvent): string {
     switch (e.type) {
       case "goal": {
-        const tag = e.own_goal ? " (ET)" : e.penalty ? " (Elfmeter)" : "";
-        const assist = e.assist_name ? ` · Vorlage: ${e.assist_name}` : "";
+        const tag = e.own_goal ? " (ET)" : e.penalty ? " (11m)" : "";
+        const assist = e.assist_name ? ` · ${e.assist_name}` : "";
         return `${e.scorer_name ?? `#${e.scorer}`}${tag}${assist}`;
       }
       case "yellow_card":
-        return `Gelbe Karte · ${e.player_name ?? `#${e.player}`}`;
+        return `Gelb · ${e.player_name ?? `#${e.player}`}`;
       case "red_card":
-        return `Rote Karte · ${e.player_name ?? `#${e.player}`}`;
+        return `Rot · ${e.player_name ?? `#${e.player}`}`;
       case "injury": {
         const extra = e.injury_kind
           ? ` (${e.injury_kind}${e.matches_out ? `, ${e.matches_out} Sp.` : ""})`
           : "";
-        return `Verletzung · ${e.player_name ?? `#${e.player}`}${extra}`;
+        return `Verletzt · ${e.player_name ?? `#${e.player}`}${extra}`;
       }
       case "substitution":
-        return `Wechsel: ${e.player_out_name ?? `#${e.player_out}`} → ${e.player_in_name ?? `#${e.player_in}`}`;
+        return `${e.player_out_name ?? `#${e.player_out}`} → ${e.player_in_name ?? `#${e.player_in}`}`;
       case "penalty_missed":
-        return `Elfmeter verschossen · ${e.player_name ?? `#${e.player}`}`;
+        return `11m verschossen · ${e.player_name ?? `#${e.player}`}`;
     }
   }
 
@@ -408,21 +488,20 @@
 
 <!-- Zentrales Live-Konferenz-Overlay (kein Backdrop-Close während Simulation) -->
 <div
-  class="fixed inset-0 z-40 flex items-center justify-center bg-black/85 p-2 md:p-6"
+  class="fixed inset-0 z-40 flex items-center justify-center bg-black/85 p-2 md:p-3"
   role="dialog"
   aria-modal="true"
   aria-label="Live-Konferenz Spieltags-Simulation">
   <div
-    class="relative flex max-h-[94dvh] w-full max-w-6xl flex-col rounded-[2px] border border-nv-hairline-strong bg-nv-surface-elevated text-nv-on-dark">
-    <span class="absolute top-0 left-0 z-10 size-3 bg-nv-primary" aria-hidden="true"></span>
+    class="relative flex max-h-[95dvh] w-full max-w-6xl flex-col rounded-[2px] border border-nv-hairline-strong bg-nv-surface-elevated text-nv-on-dark">
+    <span class="absolute top-0 left-0 z-10 size-2.5 bg-nv-primary" aria-hidden="true"></span>
 
-    <!-- Kopfzeile: Minutenzähler OBEN LINKS, Spieltag-Info mittig, Controls OBEN RECHTS -->
+    <!-- Kompakte Kopfzeile: Minutenzähler OBEN LINKS, Spieltag-Info mittig, Controls OBEN RECHTS -->
     <header class="border-b border-white/15 bg-[#111111]">
-      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 md:px-5">
-        <div class="flex min-w-0 items-center gap-3.5">
-          <!-- Prominenter Minutenzähler oben links -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2 md:px-4">
+        <div class="flex min-w-0 items-center gap-3">
           <div
-            class="flex min-w-[5.75rem] items-center justify-center gap-2 rounded-[2px] border px-3 py-2 {phase === 'halftime'
+            class="flex min-w-[4.75rem] items-center justify-center gap-1.5 rounded-[2px] border px-2.5 py-1.5 {phase === 'halftime'
               ? 'border-nv-warning-bright bg-nv-warning-bright/10'
               : phase === 'fulltime'
                 ? 'border-nv-primary bg-nv-primary/15'
@@ -430,13 +509,13 @@
             data-testid="live-clock">
             {#if phase === "first_half" || phase === "second_half"}
               <span
-                class="inline-block size-2.5 shrink-0 rounded-full {paused
+                class="inline-block size-2 shrink-0 rounded-full {paused
                   ? 'bg-nv-stone'
                   : 'animate-pulse bg-nv-primary'}"
                 aria-hidden="true"></span>
             {/if}
             <span
-              class="nv-num text-2xl font-bold leading-none tracking-tight md:text-3xl {phase === 'halftime'
+              class="nv-num text-xl font-bold leading-none tracking-tight md:text-2xl {phase === 'halftime'
                 ? 'text-nv-warning-bright'
                 : phase === 'fulltime'
                   ? 'text-nv-primary'
@@ -447,60 +526,60 @@
           </div>
 
           <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
               {#if phase === "first_half"}
-                <span class="nv-badge bg-nv-primary text-nv-on-primary">1. HALBZEIT</span>
+                <span class="nv-badge bg-nv-primary px-2 py-0.5 text-[10px] text-nv-on-primary">1. HALBZEIT</span>
               {:else if phase === "halftime"}
                 <span
-                  class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 text-nv-warning-bright"
+                  class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 px-2 py-0.5 text-[10px] text-nv-warning-bright"
                   data-testid="phase-badge">
                   HALBZEIT · 45'
                 </span>
               {:else if phase === "second_half"}
-                <span class="nv-badge bg-nv-primary text-nv-on-primary">2. HALBZEIT</span>
+                <span class="nv-badge bg-nv-primary px-2 py-0.5 text-[10px] text-nv-on-primary">2. HALBZEIT</span>
               {:else}
                 <span
-                  class="nv-badge bg-nv-primary text-nv-on-primary"
+                  class="nv-badge bg-nv-primary px-2 py-0.5 text-[10px] text-nv-on-primary"
                   data-testid="phase-badge">
                   ABPFIFF · 90'
                 </span>
               {/if}
 
               {#if paused && (phase === "first_half" || phase === "second_half")}
-                <span class="nv-badge border border-nv-warning-bright/70 bg-nv-warning-bright/15 text-nv-warning-bright">
+                <span class="nv-badge border border-nv-warning-bright/70 bg-nv-warning-bright/15 px-2 py-0.5 text-[10px] text-nv-warning-bright">
                   PAUSIERT
                 </span>
               {/if}
 
-              <span class="nv-badge nv-num border border-white/15 bg-black text-nv-ash">
+              <span class="nv-badge nv-num border border-white/15 bg-black px-2 py-0.5 text-[10px] text-nv-ash">
                 {visibleGoalsTotal} {visibleGoalsTotal === 1 ? "Tor" : "Tore"}
               </span>
             </div>
 
-            <h2 class="mt-1 truncate text-base font-bold text-nv-on-dark md:text-lg">
+            <h2 class="mt-0.5 truncate text-sm font-bold text-nv-on-dark md:text-base">
               {stepResults.step_label}
               {#if stepResults.date}
-                <span class="nv-num font-normal text-nv-ash">· {formatDate(stepResults.date)}</span>
+                <span class="nv-num font-normal text-nv-ash">· {formatDateDMY(stepResults.date)}</span>
               {/if}
             </h2>
           </div>
         </div>
 
         <!-- Komfort-Controls oben rechts -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5">
           {#if phase === "first_half" || phase === "second_half"}
             <button
               type="button"
-              class="nv-btn-neutral px-3.5 text-sm"
+              class="nv-btn-neutral min-h-9 px-3 py-1.5 text-xs"
               onclick={togglePause}
               data-testid="live-pause-btn">
               {#if paused}
-                <svg viewBox="0 0 16 16" class="size-3.5 text-nv-primary" fill="currentColor" aria-hidden="true">
+                <svg viewBox="0 0 16 16" class="size-3 text-nv-primary" fill="currentColor" aria-hidden="true">
                   <polygon points="3,2 14,8 3,14" />
                 </svg>
                 <span>{currentMinute === 0 || currentMinute === 46 ? "Starten" : "Weiter"}</span>
               {:else}
-                <svg viewBox="0 0 16 16" class="size-3.5" fill="currentColor" aria-hidden="true">
+                <svg viewBox="0 0 16 16" class="size-3" fill="currentColor" aria-hidden="true">
                   <rect x="3" y="2" width="3.5" height="12" />
                   <rect x="9.5" y="2" width="3.5" height="12" />
                 </svg>
@@ -509,11 +588,11 @@
             </button>
             <button
               type="button"
-              class="nv-btn-neutral px-3.5 text-sm"
+              class="nv-btn-neutral min-h-9 px-3 py-1.5 text-xs"
               onclick={skipCurrentHalf}
               data-testid="live-skip-btn">
               <span>Überspringen</span>
-              <svg viewBox="0 0 16 16" class="size-3.5 text-nv-ash" fill="currentColor" aria-hidden="true">
+              <svg viewBox="0 0 16 16" class="size-3 text-nv-ash" fill="currentColor" aria-hidden="true">
                 <polygon points="2,3 9,8 2,13" />
                 <polygon points="8,3 14,8 8,13" />
               </svg>
@@ -521,7 +600,7 @@
             {#if prefersReducedMotion}
               <button
                 type="button"
-                class="nv-btn-primary px-3.5 text-sm"
+                class="nv-btn-primary min-h-9 px-3 py-1.5 text-xs"
                 onclick={skipToFulltime}
                 data-testid="live-instant-btn">
                 Sofort auswerten
@@ -550,14 +629,14 @@
       </div>
     </header>
 
-    <!-- Wettbewerbs-Filterleiste -->
+    <!-- Kompakte Wettbewerbs-Filterleiste (kanonische Pokalreihenfolge) -->
     {#if competitions.length > 0}
-      <div class="border-b border-white/10 bg-[#0d0d0d] px-4 py-2.5 md:px-5">
+      <div class="border-b border-white/10 bg-[#0d0d0d] px-3.5 py-1.5 md:px-4">
         <div class="scroll-x">
           <div class="flex w-max items-center gap-1.5">
             <button
               type="button"
-              class="touch nv-num rounded-[2px] border px-3 text-xs font-bold transition-colors {activeCompId === ''
+              class="nv-num min-h-8 cursor-pointer rounded-[2px] border px-2.5 py-1 text-xs font-bold transition-colors {activeCompId === ''
                 ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
                 : 'border-white/15 bg-[#161616] text-nv-on-dark hover:border-nv-hairline-strong'}"
               onclick={() => (activeCompId = "")}>
@@ -566,7 +645,7 @@
             {#each competitions as comp (comp.id)}
               <button
                 type="button"
-                class="touch nv-num rounded-[2px] border px-3 text-xs font-bold transition-colors {activeCompId === comp.id
+                class="nv-num min-h-8 cursor-pointer rounded-[2px] border px-2.5 py-1 text-xs font-bold transition-colors {activeCompId === comp.id
                   ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
                   : 'border-white/15 bg-[#161616] text-nv-on-dark hover:border-nv-hairline-strong'}"
                 onclick={() => (activeCompId = comp.id)}>
@@ -578,22 +657,22 @@
       </div>
     {/if}
 
-    <!-- Hinweisbanner bei Halbzeit oder wenn manuelle Spiele existieren -->
+    <!-- Kompakter Hinweisbanner bei Halbzeit / Abpfiff -->
     {#if phase === "halftime"}
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-nv-warning-bright/30 bg-nv-warning-bright/10 px-4 py-2 text-xs text-nv-on-dark md:px-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-nv-warning-bright/30 bg-nv-warning-bright/10 px-3.5 py-1.5 text-[11px] text-nv-on-dark md:px-4">
         <span class="font-semibold">
-          <strong class="text-nv-warning-bright">Halbzeitpause:</strong> Tippe auf eine beliebige Partie, um alle Spielereignisse bis zur 45. Minute anzusehen.
+          <strong class="text-nv-warning-bright">Halbzeitpause:</strong> Partie anklicken für alle Spielereignisse bis 45'.
         </span>
         {#if manualMatches.length > 0}
           <span class="nv-num text-nv-ash">
-            + {manualMatches.length} bereits manuell getickerte {manualMatches.length === 1 ? "Partie folgt" : "Partien folgen"} in der Gesamtübersicht
+            + {manualMatches.length} manuell getickerte {manualMatches.length === 1 ? "Partie" : "Partien"} bei Abpfiff
           </span>
         {/if}
       </div>
     {:else if phase === "fulltime"}
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-nv-primary/30 bg-nv-primary/10 px-4 py-2 text-xs text-nv-on-dark md:px-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-nv-primary/30 bg-nv-primary/10 px-3.5 py-1.5 text-[11px] text-nv-on-dark md:px-4">
         <span class="font-semibold">
-          <strong class="text-nv-primary">Spieltag abgeschlossen:</strong> Gesamtübersicht aller Ergebnisse. Tippe auf eine Partie für Ereignisse &amp; vollständigen Spielbericht.
+          <strong class="text-nv-primary">Spieltag abgeschlossen:</strong> Partie anklicken für Ereignisse &amp; vollständigen Spielbericht.
         </span>
         {#if manualMatches.length > 0}
           <span class="nv-num text-nv-ash">
@@ -603,12 +682,13 @@
       </div>
     {/if}
 
-    <!-- Live-Spiele-Grid (2 Spalten Desktop >=1024px, 1 Spalte iPad Hochkant / schmal) -->
-    <div class="scroll-y flex-1 p-3.5 md:p-5">
-      <div class="grid gap-3 lg:grid-cols-2" data-testid="live-matches-grid">
-        {#each filteredMatches as m (m.id)}
+    <!-- Kompakte flache Live-Ticker-Liste: 7-8+ Spiele gleichzeitig ohne Scrollen sichtbar + automatisches Nach-oben-Rücken bei Ereignis -->
+    <div class="scroll-y flex-1 px-3 py-2 md:px-4 md:py-2.5" data-testid="live-matches-viewport">
+      <div class="flex flex-col gap-1.5" data-testid="live-matches-grid">
+        {#each orderedMatches as m (m.id)}
           {@const evs = visibleEvents(m)}
           {@const [hGoals, aGoals] = liveScore(m)}
+          {@const eventFlash = isEventFlashing(m.id)}
           {@const goalFlash = isGoalFlashing(m.id)}
           {@const redFlash = isRedFlashing(m.id)}
           {@const homeReds = redCardCount(m, m.home_id)}
@@ -619,118 +699,121 @@
           {@const penDecided = isPenaltyDecided(m)}
 
           <article
-            class="flex flex-col rounded-[2px] border transition-colors duration-200 {goalFlash
+            animate:flip={{ duration: prefersReducedMotion ? 0 : 260 }}
+            class="flex flex-col rounded-[2px] border transition-colors duration-200 {eventFlash
               ? 'border-nv-primary bg-[#1a2b04]'
-              : redFlash
-                ? 'border-nv-error bg-[#2a0c0c]'
-                : isExpanded
-                  ? 'border-nv-primary bg-[#141414]'
-                  : 'border-white/14 bg-[#111111]'}"
+              : isExpanded
+                ? 'border-nv-primary bg-[#141414]'
+                : 'border-white/14 bg-[#111111]'}"
             data-testid="live-match-card"
-            data-match-id={m.id}>
+            data-match-id={m.id}
+            data-event-seq={lastEventSeq[m.id] ?? 0}
+            data-flashing={eventFlash ? "true" : "false"}>
             <button
               type="button"
-              class="touch flex w-full flex-col gap-2 p-3 text-left {canInspectEvents
+              class="flex min-h-[48px] w-full flex-col justify-center gap-1 px-3 py-1.5 text-left lg:grid lg:grid-cols-[132px_minmax(0,1fr)_250px] lg:items-center lg:gap-3 {canInspectEvents
                 ? 'cursor-pointer hover:bg-white/[0.03]'
                 : 'cursor-default'}"
               aria-expanded={canInspectEvents ? isExpanded : undefined}
               onclick={() => toggleExpand(m.id)}>
-              <!-- Meta-Zeile: Wettbewerb + Live-Status/Badges -->
-              <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="truncate font-semibold text-nv-ash">
-                  {m.competition_name}{m.round_name ? ` · ${m.round_name}` : ""}
+              <!-- Spalte 1 (Desktop): Wettbewerb -->
+              <div class="hidden min-w-0 lg:block">
+                <span class="block truncate text-[11px] font-semibold text-nv-ash" title={`${m.competition_name}${m.round_name ? ` · ${m.round_name}` : ""}`}>
+                  {m.competition_name}
                 </span>
-                <div class="flex shrink-0 items-center gap-1.5">
-                  {#if goalFlash}
-                    <span class="nv-badge bg-nv-primary px-2 py-0.5 text-[10px] text-nv-on-primary">
-                      TOR!
-                    </span>
-                  {:else if redFlash}
-                    <span class="nv-badge bg-nv-error px-2 py-0.5 text-[10px] text-white">
-                      ROT!
-                    </span>
-                  {:else if manual}
-                    <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 px-2 py-0.5 text-[10px] text-nv-primary">
-                      Manuell
-                    </span>
-                  {:else if phase === "halftime"}
-                    <span class="nv-badge nv-num border border-white/15 bg-black px-2 py-0.5 text-[10px] text-nv-ash">
-                      {evs.length} {evs.length === 1 ? "Ereignis" : "Ereignisse"} {isExpanded ? "▴" : "▾"}
-                    </span>
-                  {:else if phase === "fulltime"}
-                    {#if penDecided}
-                      <span class="nv-badge border border-nv-warning-bright bg-nv-warning-bright/15 px-2 py-0.5 text-[10px] text-nv-warning-bright">
-                        n. E.
-                      </span>
-                    {/if}
-                    <span class="nv-badge nv-num border border-white/15 bg-black px-2 py-0.5 text-[10px] text-nv-ash">
-                      {isExpanded ? "▴" : "▾"}
-                    </span>
-                  {/if}
-                </div>
               </div>
 
-              <!-- Spielstand-Zeile -->
-              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
+              <!-- Spalte 2: Spielstand-Zeile -->
+              <div class="grid w-full grid-cols-[minmax(0,1fr)_64px_minmax(0,1fr)] items-center gap-2">
                 <div class="flex min-w-0 items-center justify-end gap-1.5 text-right">
                   {#if homeReds > 0}
                     <span class="inline-flex shrink-0 items-center gap-0.5" title="Rote Karte Heim">
                       {#each Array(homeReds) as _}
-                        <span class="inline-block h-3 w-2 rounded-[1px] bg-nv-error" aria-label="Rote Karte"></span>
+                        <span class="inline-block h-2.5 w-1.5 rounded-[1px] bg-nv-error" aria-label="Rote Karte"></span>
                       {/each}
                     </span>
                   {/if}
-                  <span class="truncate text-sm font-bold text-nv-on-dark">{m.home_name}</span>
-                  <Logo name={m.home_name} size={22} />
+                  <span class="truncate text-[13px] font-bold text-nv-on-dark">{m.home_name}</span>
+                  <Logo name={m.home_name} size={18} />
                 </div>
 
-                <div class="flex flex-col items-center">
+                <div class="flex items-center justify-center">
                   <span
-                    class="nv-num rounded-[2px] px-3 py-1 text-lg font-bold leading-none transition-colors {goalFlash
+                    class="nv-num w-full rounded-[2px] px-2 py-1 text-center text-[15px] font-extrabold leading-none transition-colors {goalFlash
                       ? 'bg-nv-primary text-nv-on-primary'
-                      : phase === 'fulltime'
-                        ? 'border border-nv-primary/60 bg-black text-nv-primary'
-                        : 'border border-white/20 bg-black text-nv-on-dark'}"
+                      : eventFlash
+                        ? 'border border-nv-primary bg-black text-nv-primary'
+                        : phase === 'fulltime'
+                          ? 'border border-nv-primary/60 bg-black text-nv-primary'
+                          : 'border border-white/20 bg-black text-nv-on-dark'}"
                     data-testid="live-score">
                     {hGoals}:{aGoals}
                   </span>
                 </div>
 
                 <div class="flex min-w-0 items-center justify-start gap-1.5 text-left">
-                  <Logo name={m.away_name} size={22} />
-                  <span class="truncate text-sm font-bold text-nv-on-dark">{m.away_name}</span>
+                  <Logo name={m.away_name} size={18} />
+                  <span class="truncate text-[13px] font-bold text-nv-on-dark">{m.away_name}</span>
                   {#if awayReds > 0}
                     <span class="inline-flex shrink-0 items-center gap-0.5" title="Rote Karte Gast">
                       {#each Array(awayReds) as _}
-                        <span class="inline-block h-3 w-2 rounded-[1px] bg-nv-error" aria-label="Rote Karte"></span>
+                        <span class="inline-block h-2.5 w-1.5 rounded-[1px] bg-nv-error" aria-label="Rote Karte"></span>
                       {/each}
                     </span>
                   {/if}
                 </div>
               </div>
 
-              {#if penDecided && winnerName(m)}
-                <p class="text-center text-[11px] font-bold text-nv-warning-bright">
-                  Elfmeterschießen · Weiter: {winnerName(m)} (n. E.)
-                </p>
-              {/if}
+              <!-- Spalte 3 (Desktop) / Kompakt-Subzeile (<lg): Wettbewerb (mobil) + Letztes Ereignis + Status-Badge -->
+              <div class="flex min-w-0 items-center justify-between gap-2 text-[11px] lg:justify-end">
+                <span class="truncate font-semibold text-nv-ash lg:hidden">
+                  {m.competition_name}
+                </span>
 
-              <!-- Letztes sichtbares Ereignis direkt in der Karte -->
-              {#if !isExpanded && latestEv}
-                <div class="flex items-center gap-1.5 border-t border-white/8 pt-1.5 text-xs text-nv-on-dark-mute">
-                  <span class="nv-num shrink-0 font-bold text-nv-primary">{latestEv.minute}'</span>
-                  {@render eventIcon(latestEv.type)}
-                  <span class="min-w-0 flex-1 truncate">{eventSummaryLine(latestEv)}</span>
+                <div class="flex min-w-0 flex-1 items-center justify-end gap-1.5">
+                  {#if !isExpanded && latestEv}
+                    <span class="nv-num shrink-0 font-bold text-nv-primary">{latestEv.minute}'</span>
+                    {@render eventIcon(latestEv.type)}
+                    <span class="min-w-0 truncate text-nv-on-dark-mute">{eventSummaryLine(latestEv)}</span>
+                  {:else if penDecided && winnerName(m)}
+                    <span class="truncate font-bold text-nv-warning-bright">Weiter: {winnerName(m)} (n. E.)</span>
+                  {/if}
+
+                  {#if eventFlash}
+                    <span
+                      class="nv-badge shrink-0 px-1.5 py-0.5 text-[10px] {redFlash
+                        ? 'bg-nv-error text-white'
+                        : 'bg-nv-primary text-nv-on-primary'}">
+                      {flashBadgeLabel(m.id)}
+                    </span>
+                  {:else if manual}
+                    <span class="nv-badge shrink-0 border border-nv-primary/60 bg-nv-primary/15 px-1.5 py-0.5 text-[10px] text-nv-primary">
+                      Manuell
+                    </span>
+                  {:else if phase === "halftime"}
+                    <span class="nv-badge nv-num shrink-0 border border-white/15 bg-black px-1.5 py-0.5 text-[10px] text-nv-ash">
+                      {evs.length} {isExpanded ? "▴" : "▾"}
+                    </span>
+                  {:else if phase === "fulltime"}
+                    {#if penDecided}
+                      <span class="nv-badge shrink-0 border border-nv-warning-bright bg-nv-warning-bright/15 px-1.5 py-0.5 text-[10px] text-nv-warning-bright">
+                        n. E.
+                      </span>
+                    {/if}
+                    <span class="nv-badge nv-num shrink-0 border border-white/15 bg-black px-1.5 py-0.5 text-[10px] text-nv-ash">
+                      {isExpanded ? "▴" : "▾"}
+                    </span>
+                  {/if}
                 </div>
-              {/if}
+              </div>
             </button>
 
             <!-- Aufklappbare Ereignisliste (Halbzeit: strikt <= 45', Abpfiff: alle + Spielbericht-Link) -->
             {#if isExpanded}
               <div
-                class="border-t border-white/12 bg-black/60 px-3 py-2.5"
+                class="border-t border-white/12 bg-black/60 px-3 py-2"
                 data-testid="expanded-events">
-                <div class="mb-2 flex items-center justify-between gap-2">
+                <div class="mb-1.5 flex items-center justify-between gap-2">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-nv-ash">
                     {phase === "halftime"
                       ? "Bisherige Ereignisse (bis 45')"
@@ -741,7 +824,7 @@
                   {#if phase === "fulltime"}
                     <button
                       type="button"
-                      class="nv-btn-outline min-h-9 px-2.5 py-1 text-xs"
+                      class="nv-btn-outline min-h-8 px-2.5 py-1 text-xs"
                       onclick={() => (reportMatchId = m.id)}>
                       Vollständiger Spielbericht
                     </button>
@@ -758,7 +841,7 @@
                   <ul class="divide-y divide-white/8">
                     {#each evs as e, idx (idx)}
                       {@const isHome = e.club_id === m.home_id}
-                      <li class="flex items-center gap-2 py-1.5 text-xs">
+                      <li class="flex items-center gap-2 py-1 text-xs">
                         <span class="nv-num w-8 shrink-0 font-bold text-nv-primary">{e.minute}'</span>
                         {@render eventIcon(e.type)}
                         <span class="min-w-0 flex-1 text-nv-on-dark">{eventSummaryLine(e)}</span>
@@ -776,22 +859,22 @@
             {/if}
           </article>
         {:else}
-          <p class="col-span-full py-6 text-center text-sm text-nv-ash">
+          <p class="py-6 text-center text-sm text-nv-ash">
             Keine Spiele für diesen Filter in diesem Schritt.
           </p>
         {/each}
       </div>
     </div>
 
-    <!-- Fußzeile mit phasenspezifischem Haupt-CTA -->
-    <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 bg-[#111111] px-4 py-3.5 md:px-5">
+    <!-- Kompakte Fußzeile mit phasenspezifischem Haupt-CTA -->
+    <footer class="flex flex-wrap items-center justify-between gap-2.5 border-t border-white/15 bg-[#111111] px-3.5 py-2 md:px-4">
       <div class="text-xs text-nv-ash">
         {#if phase === "first_half"}
-          <span>1. Halbzeit läuft ({halfDurationSeconds} s) · Echtzeit-Konferenz</span>
+          <span>1. Halbzeit läuft ({formatHalfDuration(halfDurationSeconds)}) · Echtzeit-Konferenz</span>
         {:else if phase === "halftime"}
           <span>Halbzeitstand nach 45 Minuten · Bereit für die 2. Hälfte</span>
         {:else if phase === "second_half"}
-          <span>2. Halbzeit läuft ({halfDurationSeconds} s) · Schlussphase</span>
+          <span>2. Halbzeit läuft ({formatHalfDuration(halfDurationSeconds)}) · Schlussphase</span>
         {:else}
           <span>Alle Partien des Spieltags beendet · Bereit zur Rückkehr ins Liga-Dashboard</span>
         {/if}
@@ -801,14 +884,14 @@
         {#if phase === "halftime"}
           <button
             type="button"
-            class="nv-btn-neutral w-full sm:w-auto"
+            class="nv-btn-neutral min-h-9 w-full px-3 py-1.5 text-xs sm:w-auto"
             onclick={skipToFulltime}
             data-testid="skip-second-half-btn">
             2. Halbzeit überspringen (Abpfiff)
           </button>
           <button
             type="button"
-            class="nv-btn-primary w-full sm:w-auto"
+            class="nv-btn-primary min-h-9 w-full px-3.5 py-1.5 text-xs sm:w-auto"
             onclick={startSecondHalf}
             data-testid="start-second-half-btn">
             2. Halbzeit starten →
@@ -816,7 +899,7 @@
         {:else if phase === "fulltime"}
           <button
             type="button"
-            class="nv-btn-primary w-full sm:w-auto"
+            class="nv-btn-primary min-h-9 w-full px-3.5 py-1.5 text-xs sm:w-auto"
             onclick={oncomplete}
             data-testid="to-dashboard-btn">
             {seasonOver ? "Zum Saisonabschluss" : "Zum Liga-Dashboard"}
@@ -824,20 +907,20 @@
         {:else if paused}
           <button
             type="button"
-            class="nv-btn-outline w-full sm:w-auto"
+            class="nv-btn-outline min-h-9 w-full px-3 py-1.5 text-xs sm:w-auto"
             onclick={skipToFulltime}
             data-testid="footer-instant-btn">
             Sofort auswerten
           </button>
           <button
             type="button"
-            class="nv-btn-primary w-full sm:w-auto"
+            class="nv-btn-primary min-h-9 w-full px-3.5 py-1.5 text-xs sm:w-auto"
             onclick={togglePause}
             data-testid="footer-start-btn">
             {currentMinute === 0 || currentMinute === 46 ? "Starten" : "Weiter"}
           </button>
         {:else}
-          <span class="nv-badge border border-white/15 bg-black px-3 py-2 text-xs text-nv-ash">
+          <span class="nv-badge border border-white/15 bg-black px-2.5 py-1.5 text-[11px] text-nv-ash">
             Simulation läuft …
           </span>
         {/if}

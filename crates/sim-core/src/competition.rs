@@ -67,7 +67,25 @@ pub struct CatalogEntry {
     pub country: String,
 }
 
-/// Alle wählbaren Wettbewerbe (Ligen zuerst), ohne einen Spielstand zu bauen.
+/// Kanonische Anzeigereihenfolge für alle Pokalwettbewerbe in der gesamten App:
+/// 1. Champions League, 2. Europa League, 3. DFB-Pokal, 4. FA-Cup, 5. Copa Del Rey, 6. Coppa Italia.
+pub fn cup_order_index(id_or_name: &str) -> usize {
+    let normalized = id_or_name
+        .trim()
+        .to_ascii_lowercase()
+        .replace(['_', ' '], "-");
+    match normalized.as_str() {
+        "champions-league" | "uefa-champions-league" | "ucl" => 0,
+        "europa-league" | "uefa-europa-league" | "uel" => 1,
+        "dfb-pokal" => 2,
+        "fa-cup" => 3,
+        "copa-del-rey" => 4,
+        "coppa-italia" => 5,
+        _ => usize::MAX,
+    }
+}
+
+/// Alle wählbaren Wettbewerbe (Ligen zuerst, Pokale in fester kanonischer Reihenfolge), ohne einen Spielstand zu bauen.
 pub fn catalog<S: AsRef<str>, C: AsRef<str>>(
     leagues: &[S],
     comps: &[C],
@@ -82,15 +100,22 @@ pub fn catalog<S: AsRef<str>, C: AsRef<str>>(
             country: d.country,
         });
     }
+    let mut cups = Vec::new();
     for s in comps {
         let d: CompDef = serde_json::from_str(s.as_ref()).map_err(|e| e.to_string())?;
-        out.push(CatalogEntry {
+        cups.push(CatalogEntry {
             id: d.id,
             name: d.name,
             kind: "cup",
             country: d.country,
         });
     }
+    cups.sort_by(|a, b| {
+        cup_order_index(&a.id)
+            .cmp(&cup_order_index(&b.id))
+            .then_with(|| a.name.cmp(&b.name))
+    });
+    out.extend(cups);
     Ok(out)
 }
 

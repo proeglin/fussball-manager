@@ -4,6 +4,7 @@
   import PlayerAvatar from "./PlayerAvatar.svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { api, type MatchReportEvent, type MatchReportLineup, type MatchReportView } from "./api";
+  import { formatDateDMY } from "./format";
   import { positionBadgeClass } from "./positions";
 
   let { matchId, onclose }: { matchId: number; onclose: () => void } = $props();
@@ -26,12 +27,6 @@
     if (total <= 0) return [50, 50];
     const h = Math.round((home / total) * 100);
     return [h, 100 - h];
-  }
-
-  function formatDate(d?: string | null): string {
-    if (!d) return "";
-    const parts = d.split("-");
-    return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : d;
   }
 
   function winnerName(r: MatchReportView): string | null {
@@ -141,7 +136,7 @@
                   <span>{report.round_name ?? `${report.matchday}. Spieltag`}</span>
                   {#if report.date}
                     <span>·</span>
-                    <span>{formatDate(report.date)}</span>
+                    <span>{formatDateDMY(report.date)}</span>
                   {/if}
                   <span
                     class="nv-badge ml-1 {report.manual

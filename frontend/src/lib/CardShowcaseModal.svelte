@@ -6,6 +6,7 @@
     type CardShowcaseRequest,
     type OriginRect,
   } from "./cardAssets";
+  import { formatDateTimeDMY } from "./format";
   import TradingCard from "./TradingCard.svelte";
 
   type ExpandState = "from-origin" | "expanding" | "done";
@@ -48,16 +49,7 @@
   }
 
   function formatTimestamp(iso?: string | null): string {
-    if (!iso) return "";
-    const parsed = new Date(iso);
-    if (Number.isNaN(parsed.getTime())) return iso;
-    return new Intl.DateTimeFormat("de-DE", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(parsed);
+    return formatDateTimeDMY(iso, "");
   }
 
   function themeFor(rarity: CardRarity): {

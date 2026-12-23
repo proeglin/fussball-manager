@@ -498,11 +498,16 @@ pub fn build_season_summary(state: &GameState) -> Result<SeasonSummary, String> 
         });
     }
 
-    let cups: Vec<CupSeasonSummary> = state
+    let mut cups: Vec<CupSeasonSummary> = state
         .competitions
         .iter()
         .filter_map(|c| build_cup_summary(state, c))
         .collect();
+    cups.sort_by(|a, b| {
+        crate::competition::cup_order_index(&a.competition_id)
+            .cmp(&crate::competition::cup_order_index(&b.competition_id))
+            .then_with(|| a.competition_name.cmp(&b.competition_name))
+    });
 
     let promoted_ids: HashSet<ClubId> = promotion_relegation
         .iter()

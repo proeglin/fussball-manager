@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { eur, eurSigned } from "./format";
+  import { eur, eurSigned, formatDateDMY } from "./format";
   import ClubKit from "./ClubKit.svelte";
   import Logo from "./Logo.svelte";
   import PlayerAvatar from "./PlayerAvatar.svelte";
@@ -44,7 +44,7 @@
       .filter((p) => positionGroupOf(p.position) === groupId)
       .sort((a, b) => b.overall - a.overall);
 
-  const born = (d?: string | null) => (d ? d.split("-").reverse().join(".") : "–");
+  const born = (d?: string | null) => (d ? formatDateDMY(d) : "–");
 </script>
 
 <Dialog open onOpenChange={(d) => !d.open && onclose()}>

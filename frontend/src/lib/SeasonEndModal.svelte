@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { eur } from "./format";
+  import { sortCups } from "./competitionMeta";
   import CompLogo from "./CompLogo.svelte";
   import Logo from "./Logo.svelte";
   import TrophyLogo from "./TrophyLogo.svelte";
@@ -34,6 +35,16 @@
       loading = false;
     }
   }
+
+  const sortedSummaryCups = $derived(
+    summary
+      ? sortCups(
+          summary.cups,
+          (c) => c.competition_id,
+          (c) => c.competition_name,
+        )
+      : [],
+  );
 
   loadSummary();
 
@@ -168,7 +179,7 @@
                 </div>
 
                 <div class="grid gap-3 md:grid-cols-2">
-                  {#each summary.cups as cup (cup.competition_id)}
+                  {#each sortedSummaryCups as cup (cup.competition_id)}
                     <div class="nv-subpanel space-y-2.5 p-3.5">
                       <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
                         <div class="flex min-w-0 items-center gap-2">

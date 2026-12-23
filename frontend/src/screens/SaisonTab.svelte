@@ -7,7 +7,7 @@
     type Overview,
     type TransferRecord,
   } from "../lib/api";
-  import { eur } from "../lib/format";
+  import { eur, formatDateDMY } from "../lib/format";
 
   let {
     overview,
@@ -171,7 +171,7 @@
       items.push({
         tag: "Termin",
         title: "Nächster Pokaltermin:",
-        text: `${nextCupStep.label}${nextCupStep.date ? ` am ${nextCupStep.date}` : ` (Schritt ${nextCupStep.stepNum})`}.`,
+        text: `${nextCupStep.label}${nextCupStep.date ? ` am ${formatDateDMY(nextCupStep.date)}` : ` (Schritt ${nextCupStep.stepNum})`}.`,
       });
     }
 
@@ -249,7 +249,7 @@
         </p>
         <div class="saison-hero-foot nv-num">
           <span>{openMatches.length} {openMatches.length === 1 ? "Partie" : "Partien"} offen</span>
-          <span>{overview.current_step?.date ?? `Schritt ${overview.current_matchday}`}</span>
+          <span>{overview.current_step?.date ? formatDateDMY(overview.current_step.date) : `Schritt ${overview.current_matchday}`}</span>
         </div>
       </button>
     {/if}

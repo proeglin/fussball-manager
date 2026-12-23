@@ -26,6 +26,9 @@ const initialSettings = loadSettings();
 
 export const audioVolume = writable<number>(initialSettings.audioVolume);
 export const audioMuted = writable<boolean>(initialSettings.audioMuted);
+export const soundChantsEnabled = writable<boolean>(initialSettings.soundChantsEnabled);
+export const soundAtmosphereEnabled = writable<boolean>(initialSettings.soundAtmosphereEnabled);
+export const soundGoalAnthemsEnabled = writable<boolean>(initialSettings.soundGoalAnthemsEnabled);
 export const preMatchAnthemPlaying = writable<boolean>(false);
 
 let ctx: AudioContext | null = null;
@@ -102,6 +105,72 @@ export function toggleAudioMuted(): void {
   setAudioMuted(!get(audioMuted));
 }
 
+export function syncAudioSettingsFromStorage(): void {
+  const s = loadSettings();
+  audioVolume.set(s.audioVolume);
+  audioMuted.set(s.audioMuted);
+  soundChantsEnabled.set(s.soundChantsEnabled);
+  soundAtmosphereEnabled.set(s.soundAtmosphereEnabled);
+  soundGoalAnthemsEnabled.set(s.soundGoalAnthemsEnabled);
+  applyMasterGain(true);
+}
+
+export function setSoundChantsEnabled(enabled: boolean): void {
+  soundChantsEnabled.set(enabled);
+  saveSettings({ soundChantsEnabled: enabled });
+  if (ctx && chantGain) {
+    chantGain.gain.setTargetAtTime(enabled ? 0.58 : 0, ctx.currentTime, 0.04);
+  }
+  if (!enabled) {
+    if (chantSchedulerTimer !== null) {
+      clearTimeout(chantSchedulerTimer);
+      chantSchedulerTimer = null;
+    }
+    if (activeChantVoice) {
+      stopVoice(activeChantVoice, 0.25);
+      activeChantVoice = null;
+    }
+  } else if (liveActive && get(clubChantsInstalled) && !activeChantVoice && !chantSchedulerTimer) {
+    scheduleNextChant(liveSessionId, 800);
+  }
+}
+
+export function setSoundAtmosphereEnabled(enabled: boolean): void {
+  soundAtmosphereEnabled.set(enabled);
+  saveSettings({ soundAtmosphereEnabled: enabled });
+  if (ctx && bedGain) {
+    bedGain.gain.setTargetAtTime(enabled ? 0.28 : 0, ctx.currentTime, 0.04);
+  }
+  if (!enabled) {
+    if (bedLoopTimer !== null) {
+      clearTimeout(bedLoopTimer);
+      bedLoopTimer = null;
+    }
+    for (const voice of activeBedVoices) {
+      stopVoice(voice, 0.25);
+    }
+    activeBedVoices.clear();
+    for (const voice of activeSfxVoices) {
+      stopVoice(voice, 0.2);
+    }
+    activeSfxVoices.clear();
+  } else if (liveActive && activeBedVoices.size === 0 && !bedLoopTimer) {
+    void scheduleCrowdBedLoop(liveSessionId);
+  }
+}
+
+export function setSoundGoalAnthemsEnabled(enabled: boolean): void {
+  soundGoalAnthemsEnabled.set(enabled);
+  saveSettings({ soundGoalAnthemsEnabled: enabled });
+  if (!enabled) {
+    if (goalAnthemVoice) {
+      stopVoice(goalAnthemVoice, 0.25);
+      goalAnthemVoice = null;
+    }
+    stopPreMatchAnthem(0.25);
+  }
+}
+
 function ensureAudioGraph(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!ctx) {
@@ -120,11 +189,11 @@ function ensureAudioGraph(): AudioContext | null {
       duckGain.connect(masterGain);
 
       bedGain = ctx.createGain();
-      bedGain.gain.setValueAtTime(0.28, ctx.currentTime);
+      bedGain.gain.setValueAtTime(get(soundAtmosphereEnabled) ? 0.28 : 0, ctx.currentTime);
       bedGain.connect(duckGain);
 
       chantGain = ctx.createGain();
-      chantGain.gain.setValueAtTime(0.58, ctx.currentTime);
+      chantGain.gain.setValueAtTime(get(soundChantsEnabled) ? 0.58 : 0, ctx.currentTime);
       chantGain.connect(duckGain);
 
       sfxGain = ctx.createGain();
@@ -330,8 +399,10 @@ async function playDefaultCategory(
     fadeOut?: number;
     maxDuration?: number;
     delay?: number;
+    ignoreAtmosphereToggle?: boolean;
   } = {},
 ): Promise<boolean> {
+  if (!opts.ignoreAtmosphereToggle && !get(soundAtmosphereEnabled)) return false;
   const packId = resolveDefaultPackId();
   if (!packId) return false;
   const paths = getDefaultAudioPaths(category);
@@ -370,6 +441,7 @@ export async function togglePreMatchAnthem(homeClubName: string): Promise<void> 
     stopPreMatchAnthem(0.5);
     return;
   }
+  if (!get(soundGoalAnthemsEnabled)) return;
   if (!get(clubAnthemsInstalled)) return;
   const info = resolveClubAudioInfo(homeClubName);
   if (!info?.hymne) return;
@@ -407,6 +479,7 @@ export async function togglePreMatchAnthem(homeClubName: string): Promise<void> 
 
 async function scheduleCrowdBedLoop(sessionId: number): Promise<void> {
   if (!liveActive || sessionId !== liveSessionId) return;
+  if (!get(soundAtmosphereEnabled)) return;
   const packId = resolveDefaultPackId();
   if (!packId) return;
   const crowdPaths = getDefaultAudioPaths("crowd");
@@ -453,6 +526,7 @@ function scheduleNextChant(sessionId: number, delayMs: number): void {
 
 async function playScheduledChant(sessionId: number): Promise<void> {
   if (!liveActive || sessionId !== liveSessionId) return;
+  if (!get(soundChantsEnabled)) return;
   if (!get(clubChantsInstalled)) return;
 
   const homeChants = resolveClubAudioInfo(liveHomeClub)?.chants ?? [];
@@ -525,14 +599,15 @@ export function startLiveMatchAudio(homeClubName: string, awayClubName: string):
   liveAwayClub = awayClubName;
   lastChantPath = "";
 
-  // Anpfiff-Pfiff auf Kanal 3
-  void playDefaultCategory("kickoff", { gain: 1.0 });
-
-  // Kanal 1: Stadion-Grundbett starten
-  void scheduleCrowdBedLoop(sessionId);
+  // Anpfiff-Pfiff auf Kanal 3 (Stimmung)
+  if (get(soundAtmosphereEnabled)) {
+    void playDefaultCategory("kickoff", { gain: 1.0 });
+    // Kanal 1: Stadion-Grundbett starten
+    void scheduleCrowdBedLoop(sessionId);
+  }
 
   // Kanal 2: Fangesänge-Scheduler mit kurzer natürlicher Verzögerung nach Anpfiff
-  if (get(clubChantsInstalled)) {
+  if (get(soundChantsEnabled) && get(clubChantsInstalled)) {
     scheduleNextChant(sessionId, 2200);
   }
 }
@@ -544,21 +619,24 @@ async function playHomeGoalAnthem(homeClubName: string): Promise<void> {
     goalAnthemVoice = null;
   }
 
+  const anthemsAllowed = get(soundGoalAnthemsEnabled);
   const hasAnthems = get(clubAnthemsInstalled);
-  const torPath = hasAnthems ? resolveClubAudioInfo(homeClubName)?.tor : undefined;
+  const torPath = anthemsAllowed && hasAnthems ? resolveClubAudioInfo(homeClubName)?.tor : undefined;
 
   if (torPath) {
     duckBedAndChants(0.2, 20);
-    // Kurzer Torjubel als Layer beim Einschlag
-    void playDefaultCategory("cheer", {
-      gain: 0.45,
-      fadeIn: 0.15,
-      fadeOut: 2.0,
-      maxDuration: 7.5,
-    });
+    // Kurzer Torjubel als Layer beim Einschlag (nur wenn Stimmung aktiv)
+    if (get(soundAtmosphereEnabled)) {
+      void playDefaultCategory("cheer", {
+        gain: 0.45,
+        fadeIn: 0.15,
+        fadeOut: 2.0,
+        maxDuration: 7.5,
+      });
+    }
 
     const buffer = await decodeDlcAudio(PACK_CLUB_ANTHEMS, torPath);
-    if (!buffer || !sfxGain || !liveActive) return;
+    if (!buffer || !sfxGain || !liveActive || !get(soundGoalAnthemsEnabled)) return;
 
     const maxDur = Math.min(buffer.duration, 22);
     duckBedAndChants(0.2, Math.max(4, maxDur - 1.5));
@@ -576,8 +654,8 @@ async function playHomeGoalAnthem(homeClubName: string): Promise<void> {
     if (voice) {
       goalAnthemVoice = voice;
     }
-  } else {
-    // Fallback wenn nur `club-chants` installiert oder kein Klub-Tor-Song existiert
+  } else if (get(soundAtmosphereEnabled)) {
+    // Fallback wenn Torhymnen aus oder kein Klub-Tor-Song existiert (nur wenn Stimmung aktiv)
     duckBedAndChants(0.3, 8);
     void playDefaultCategory("cheer", {
       gain: 0.9,
@@ -754,5 +832,5 @@ export function stopLiveMatchAudio(playFulltimeWhistle = false): void {
 /** Spielt einen kurzen Test-Pfiff (für den Audio-Test-Button in den Einstellungen). */
 export async function playTestSound(): Promise<boolean> {
   unlockAudio();
-  return playDefaultCategory("kickoff", { gain: 0.95 });
+  return playDefaultCategory("kickoff", { gain: 0.95, ignoreAtmosphereToggle: true });
 }

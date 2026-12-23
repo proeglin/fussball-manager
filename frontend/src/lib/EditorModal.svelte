@@ -10,7 +10,7 @@
     type Position,
     type PositionGroupFilter,
   } from "./api";
-  import { eur } from "./format";
+  import { eur, formatDateDMY } from "./format";
   import Logo from "./Logo.svelte";
   import PlayerAttributesPanel from "./PlayerAttributesPanel.svelte";
   import {
@@ -519,7 +519,7 @@
       .filter((p) => positionGroupOf(p.position) === groupId)
       .sort((a, b) => b.strength - a.strength || a.name.localeCompare(b.name, "de"));
 
-  const born = (d?: string | null) => (d ? d.split("-").reverse().join(".") : "–");
+  const born = (d?: string | null) => (d ? formatDateDMY(d) : "–");
 </script>
 
 <Dialog open onOpenChange={(d) => !d.open && onclose()}>

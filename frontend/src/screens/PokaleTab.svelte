@@ -5,9 +5,18 @@
   import SquadModal from "../lib/SquadModal.svelte";
   import MatchReportModal from "../lib/MatchReportModal.svelte";
   import { api, type CompetitionView, type Overview, type RoundView } from "../lib/api";
-  import { metaFor, shortRoundCode } from "../lib/competitionMeta";
+  import { metaFor, shortRoundCode, sortCups } from "../lib/competitionMeta";
+  import { formatDateDMY } from "../lib/format";
 
   let { overview }: { overview: Overview } = $props();
+
+  const sortedCompetitions = $derived(
+    sortCups(
+      overview.competitions,
+      (c) => c.id,
+      (c) => c.name,
+    ),
+  );
 
   let activeCupId = $state("");
   let cupCache = $state<Record<string, CompetitionView>>({});
@@ -20,16 +29,16 @@
 
   $effect(() => {
     if (
-      overview.competitions.length > 0 &&
-      !overview.competitions.some((c) => c.id === activeCupId)
+      sortedCompetitions.length > 0 &&
+      !sortedCompetitions.some((c) => c.id === activeCupId)
     ) {
-      activeCupId = overview.competitions[0].id;
+      activeCupId = sortedCompetitions[0].id;
     }
   });
 
   // Alle aktiven Pokale vorladen, damit jede eingeklappte Leiste den echten Runden-Code (AF/VF/LP) zeigt.
   $effect(() => {
-    const ids = overview.competitions.map((c) => c.id);
+    const ids = sortedCompetitions.map((c) => c.id);
     const md = overview.current_matchday;
     const yr = overview.season_year;
     if (ids.length === 0) return;
@@ -99,7 +108,7 @@
   }
 </script>
 
-{#if overview.competitions.length === 0}
+{#if sortedCompetitions.length === 0}
   <div class="fs27-tile fs27-tile-bevel mx-auto max-w-md text-center" data-testid="tab-pokale">
     <div class="fs27-kicker">Pokale</div>
     <div class="fs27-head justify-center">KEINE POKALE AKTIV</div>
@@ -108,7 +117,7 @@
 {:else}
   <section class="sf-track-scroll" data-testid="tab-pokale" aria-label="Pokalwettbewerbe">
     <div class="sf-track" data-testid="pokale-accordion">
-      {#each overview.competitions as cup (cup.id)}
+      {#each sortedCompetitions as cup (cup.id)}
         {@const isActive = cup.id === activeCupId}
         {@const meta = metaFor(cup.id, "cup")}
         <div
@@ -141,7 +150,7 @@
                   <TrophyLogo id={cup.id} size={26} title={`${cup.name} Pokal`} />
                   <div class="min-w-0">
                     <div class="fs27-kicker">
-                      {cup.country} · {activeRound ? activeRound.name : `Saison ${cup.season}`}
+                      {cup.country} · {activeRound ? activeRound.name : `Saison ${cup.season}`}{#if activeRound?.date} · {formatDateDMY(activeRound.date)}{/if}
                     </div>
                     <div class="fs27-head truncate" style="margin: 0;">
                       <span class="truncate">{cup.name}</span>

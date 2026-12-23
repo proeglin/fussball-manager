@@ -77,6 +77,69 @@ pub fn achievements_path_for_user(root: &Path, slug: &str) -> Result<PathBuf, St
     Ok(dir.join("achievements.json"))
 }
 
+/// Liefert den benutzerisolierten Dateipfad für das Profilbild / Avatar
+/// (`<root>/users/<slug>/profile/avatar.json`).
+pub fn avatar_path_for_user(root: &Path, slug: &str) -> Result<PathBuf, String> {
+    let user_dir = crate::auth::user_root_dir(root, slug)?;
+    let dir = user_dir.join("profile");
+    fs::create_dir_all(&dir)
+        .map_err(|e| format!("Profil-Verzeichnis konnte nicht erstellt werden: {e}"))?;
+    Ok(dir.join("avatar.json"))
+}
+
+const MAX_AVATAR_DATA_URL_BYTES: usize = 700_000;
+
+#[derive(Clone, Debug, Serialize, serde::Deserialize)]
+struct StoredAvatar {
+    data_url: String,
+}
+
+pub fn validate_avatar_data_url(data_url: &str) -> Result<&str, String> {
+    let trimmed = data_url.trim();
+    if trimmed.is_empty() {
+        return Err("Avatar-Bilddaten dürfen nicht leer sein.".into());
+    }
+    if trimmed.len() > MAX_AVATAR_DATA_URL_BYTES {
+        return Err("Das Avatar-Bild ist zu groß (maximal ca. 500 KB erlaubt).".into());
+    }
+    if !trimmed.starts_with("data:image/") || !trimmed.contains(";base64,") {
+        return Err("Ungültiges Bildformat für den Benutzer-Avatar.".into());
+    }
+    Ok(trimmed)
+}
+
+pub fn read_user_avatar(path: &Path) -> Result<Option<String>, String> {
+    if !path.exists() {
+        return Ok(None);
+    }
+    let raw = fs::read_to_string(path)
+        .map_err(|e| format!("Benutzer-Avatar konnte nicht gelesen werden: {e}"))?;
+    let parsed: StoredAvatar =
+        serde_json::from_str(&raw).map_err(|e| format!("Benutzer-Avatar ist beschädigt: {e}"))?;
+    if validate_avatar_data_url(&parsed.data_url).is_err() {
+        return Ok(None);
+    }
+    Ok(Some(parsed.data_url))
+}
+
+pub fn write_user_avatar(path: &Path, data_url: &str) -> Result<(), String> {
+    let clean = validate_avatar_data_url(data_url)?;
+    let payload = StoredAvatar {
+        data_url: clean.to_string(),
+    };
+    let json = serde_json::to_string(&payload)
+        .map_err(|e| format!("Benutzer-Avatar konnte nicht serialisiert werden: {e}"))?;
+    atomic_write(path, &json)
+}
+
+pub fn delete_user_avatar(path: &Path) -> Result<(), String> {
+    if path.exists() {
+        fs::remove_file(path)
+            .map_err(|e| format!("Benutzer-Avatar konnte nicht entfernt werden: {e}"))?;
+    }
+    Ok(())
+}
+
 /// Liest die dauerhafte Custom-Datenbank (oder liefert eine leere, falls noch nicht vorhanden).
 pub fn read_custom_db(path: &Path) -> Result<CustomDatabase, String> {
     if !path.exists() {

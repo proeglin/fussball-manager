@@ -19,6 +19,8 @@
     isUnavailable,
     suspensionBadgeText,
   } from "../lib/availability";
+  import { sortCompetitionsWithCupsLast } from "../lib/competitionMeta";
+  import { formatDateDMY } from "../lib/format";
   import { clubAnthemsInstalled, hasClubAnthem } from "../lib/dlc";
   import {
     preMatchAnthemPlaying,
@@ -77,7 +79,11 @@
 
   const stepCompetitions = $derived.by(() => {
     const ids = Array.from(new Set(allMatches.map((m) => m.league_id)));
-    return ids.map((id) => ({ id, name: compName(id) }));
+    return sortCompetitionsWithCupsLast(
+      ids.map((id) => ({ id, name: compName(id) })),
+      (c) => c.id,
+      (c) => c.name,
+    );
   });
 
   const visibleMatches = $derived(
@@ -289,7 +295,7 @@
     <div class="md-hdr">
       <span class="fs27-chip fs27-chip-on nv-num">
         {overview.current_step?.label ?? `${overview.current_matchday}. Spieltag`}
-        {#if overview.current_step?.date}· {overview.current_step.date}{/if}
+        {#if overview.current_step?.date}· {formatDateDMY(overview.current_step.date)}{/if}
       </span>
 
       {#if stepCompetitions.length > 1}

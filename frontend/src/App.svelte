@@ -28,13 +28,15 @@
     type UnlockToastNotice,
   } from "./lib/cardAssets";
   import { initDlc } from "./lib/dlc";
+  import { formatDateDMY } from "./lib/format";
+  import { syncAudioSettingsFromStorage } from "./lib/matchAudio";
   import EditorModal from "./lib/EditorModal.svelte";
   import LoginModal from "./lib/LoginModal.svelte";
   import SaveModal from "./lib/SaveModal.svelte";
   import SeasonEndModal from "./lib/SeasonEndModal.svelte";
   import SettingsModal from "./lib/SettingsModal.svelte";
   import SquadModal from "./lib/SquadModal.svelte";
-  import { achievementsStorage, customDbStorage, saveStorage } from "./lib/storage";
+  import { achievementsStorage, customDbStorage, saveStorage, userProfileStorage } from "./lib/storage";
   import StartScreen from "./screens/StartScreen.svelte";
   import Setup from "./screens/Setup.svelte";
   import SaisonTab from "./screens/SaisonTab.svelte";
@@ -50,6 +52,7 @@
 
   let authReady = $state(false);
   let currentUser = $state<AuthUser | null>(null);
+  let userAvatar = $state<string | null>(null);
   let view = $state<AppView>("start");
   let tab = $state<HubTab>("saison");
   let overview = $state<Overview | null>(null);
@@ -324,11 +327,14 @@
     reopenAchievementsAfterReveal = null;
     rolloverNotice = "";
     autosaveInfo = null;
+    userAvatar = null;
   }
 
   async function loadAuthenticatedUserSession() {
     initializing = true;
     try {
+      syncAudioSettingsFromStorage();
+      userAvatar = await userProfileStorage.getAvatar().catch(() => null);
       try {
         await customDbStorage.loadIntoCore();
       } catch {
@@ -471,6 +477,7 @@
 {:else if view === "start"}
   <StartScreen
     {currentUser}
+    {userAvatar}
     {hasActiveSeason}
     {hasExistingSave}
     {autosaveInfo}
@@ -547,8 +554,16 @@
     <!-- GEMEINSAMER TOP-HEADER: Links Benutzer/Saison | Mitte FS27 | Rechts AUSSCHLIESSLICH 3 Icons -->
     <header class="hub-header" data-testid="fs27-hub-header">
       <div class="hdr-left">
-        <div class="hdr-avatar" aria-hidden="true">
-          {currentUser.username.slice(0, 2).toUpperCase()}
+        <div class="hdr-avatar" aria-hidden={userAvatar ? undefined : "true"}>
+          {#if userAvatar}
+            <img
+              src={userAvatar}
+              alt={`Avatar von ${currentUser.username}`}
+              class="hdr-avatar-img"
+              data-testid="hub-user-avatar-img" />
+          {:else}
+            {currentUser.username.slice(0, 2).toUpperCase()}
+          {/if}
         </div>
         <div class="min-w-0">
           <div class="hdr-user truncate">
@@ -560,6 +575,9 @@
             {:else}
               {overview.current_step?.label ?? `${overview.current_matchday}. Spieltag`}
               · {overview.current_matchday}/{overview.max_matchday}
+              {#if overview.current_step?.date}
+                · {formatDateDMY(overview.current_step.date)}
+              {/if}
             {/if}
           </div>
         </div>
@@ -703,6 +721,8 @@
 {#if settingsModalOpen && currentUser}
   <SettingsModal
     {currentUser}
+    {userAvatar}
+    onavatarchange={(next) => (userAvatar = next)}
     onlogout={handleLogout}
     onpreviewpopup={(notice) => {
       settingsModalOpen = false;
@@ -833,6 +853,14 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .hdr-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .hdr-user {

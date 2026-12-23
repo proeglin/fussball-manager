@@ -4,6 +4,7 @@
 
   let {
     currentUser,
+    userAvatar = null,
     hasActiveSeason,
     hasExistingSave,
     autosaveInfo,
@@ -16,6 +17,7 @@
     onAchievements,
   }: {
     currentUser: AuthUser;
+    userAvatar?: string | null;
     hasActiveSeason: boolean;
     hasExistingSave: boolean;
     autosaveInfo: SaveSlotInfo | null;
@@ -28,11 +30,6 @@
     onAchievements: () => void;
   } = $props();
 
-  type TileId = "new" | "load" | "tournaments" | "editor" | "settings" | "cards";
-  let hoveredTile = $state<TileId | null>(null);
-
-  const defaultHighlight = $derived<TileId>(hasExistingSave || hasActiveSeason ? "load" : "new");
-  const activeTile = $derived<TileId>(hoveredTile ?? defaultHighlight);
   const bgUrl = sceneBackgroundUrl("start");
 
   const unlockedCount = $derived(achievementsOverview?.unlocked_count ?? 0);
@@ -48,7 +45,17 @@
   <!-- Subtile Benutzer-Plakette oben links -->
   <div class="start-top">
     <div class="start-user-plaque">
-      <span class="start-avatar" aria-hidden="true">{userInitials}</span>
+      <span class="start-avatar" aria-hidden={userAvatar ? undefined : "true"}>
+        {#if userAvatar}
+          <img
+            src={userAvatar}
+            alt={`Avatar von ${currentUser.username}`}
+            class="start-avatar-img"
+            data-testid="start-user-avatar-img" />
+        {:else}
+          {userInitials}
+        {/if}
+      </span>
       <div class="min-w-0">
         <div class="start-user-name">{currentUser.username}</div>
         <div class="start-user-sub">
@@ -74,15 +81,12 @@
     <nav
       class="start-tiles"
       aria-label="Startmenü"
-      data-testid="start-tiles"
-      onmouseleave={() => (hoveredTile = null)}>
+      data-testid="start-tiles">
       <!-- 1. Neue Saison -->
       <button
         type="button"
-        class="start-tile {activeTile === 'new' ? 'is-active' : ''}"
+        class="start-tile"
         data-testid="start-tile-new-season"
-        onmouseenter={() => (hoveredTile = "new")}
-        onfocus={() => (hoveredTile = "new")}
         onclick={onNewSeason}>
         <span class="start-tile-title">Neue Saison</span>
         <span class="start-tile-icon" aria-hidden="true">
@@ -97,10 +101,8 @@
       <!-- 2. Spielstand laden -->
       <button
         type="button"
-        class="start-tile {activeTile === 'load' ? 'is-active' : ''}"
+        class="start-tile"
         data-testid="start-tile-load-save"
-        onmouseenter={() => (hoveredTile = "load")}
-        onfocus={() => (hoveredTile = "load")}
         onclick={onLoadSave}>
         <span class="start-tile-title">Spielstand laden</span>
         {#if hasExistingSave || hasActiveSeason}
@@ -118,10 +120,8 @@
       <!-- 3. Historische Turniere -->
       <button
         type="button"
-        class="start-tile {activeTile === 'tournaments' ? 'is-active' : ''}"
+        class="start-tile"
         data-testid="start-tile-tournaments"
-        onmouseenter={() => (hoveredTile = "tournaments")}
-        onfocus={() => (hoveredTile = "tournaments")}
         onclick={onTournaments}>
         <span class="start-tile-title">Historische Turniere</span>
         <span class="start-tile-icon" aria-hidden="true">
@@ -138,10 +138,8 @@
       <!-- 4. Editor -->
       <button
         type="button"
-        class="start-tile {activeTile === 'editor' ? 'is-active' : ''}"
+        class="start-tile"
         data-testid="start-tile-editor"
-        onmouseenter={() => (hoveredTile = "editor")}
-        onfocus={() => (hoveredTile = "editor")}
         onclick={onEditor}>
         <span class="start-tile-title">Editor</span>
         <span class="start-tile-icon" aria-hidden="true">
@@ -155,10 +153,8 @@
       <!-- 5. Einstellungen -->
       <button
         type="button"
-        class="start-tile {activeTile === 'settings' ? 'is-active' : ''}"
+        class="start-tile"
         data-testid="start-tile-settings"
-        onmouseenter={() => (hoveredTile = "settings")}
-        onfocus={() => (hoveredTile = "settings")}
         onclick={onSettings}>
         <span class="start-tile-title">Einstellungen</span>
         <span class="start-tile-icon" aria-hidden="true">
@@ -172,10 +168,8 @@
       <!-- 6. Sammelkarten -->
       <button
         type="button"
-        class="start-tile {activeTile === 'cards' ? 'is-active' : ''} {unlockedCount === 0 ? 'is-muted' : ''}"
+        class="start-tile {unlockedCount === 0 ? 'is-muted' : ''}"
         data-testid="start-tile-cards"
-        onmouseenter={() => (hoveredTile = "cards")}
-        onfocus={() => (hoveredTile = "cards")}
         onclick={onAchievements}>
         <span class="start-tile-title">Sammelkarten</span>
         <span class="start-tile-meta nv-num">
@@ -225,6 +219,14 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .start-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .start-user-name {
@@ -313,16 +315,12 @@
       transform 140ms ease;
   }
 
-  .start-tile.is-muted:not(.is-active) {
+  .start-tile.is-muted:not(:hover):not(:focus-visible) {
     color: #b4bec8;
   }
 
   .start-tile:hover,
   .start-tile:focus-visible {
-    border-color: #76b900;
-  }
-
-  .start-tile.is-active {
     background: #76b900;
     border-color: #8ee000;
     color: #0b0d0f;
@@ -347,7 +345,8 @@
     color: #76b900;
   }
 
-  .start-tile.is-active .start-tile-meta {
+  .start-tile:hover .start-tile-meta,
+  .start-tile:focus-visible .start-tile-meta {
     color: #0b0d0f;
     opacity: 0.8;
   }
@@ -364,11 +363,12 @@
     color: #e3e8ee;
   }
 
-  .start-tile.is-muted:not(.is-active) .start-tile-icon {
+  .start-tile.is-muted:not(:hover):not(:focus-visible) .start-tile-icon {
     color: #8f9aa5;
   }
 
-  .start-tile.is-active .start-tile-icon {
+  .start-tile:hover .start-tile-icon,
+  .start-tile:focus-visible .start-tile-icon {
     color: #0b0d0f;
   }
 

@@ -672,6 +672,12 @@ fn to_json<T: Serialize>(v: &T) -> Result<Value, String> {
 }
 
 fn overview(s: &GameState) -> Value {
+    let mut ordered_competitions: Vec<_> = s.competitions.iter().collect();
+    ordered_competitions.sort_by(|a, b| {
+        crate::competition::cup_order_index(&a.id)
+            .cmp(&crate::competition::cup_order_index(&b.id))
+            .then_with(|| a.name.cmp(&b.name))
+    });
     json!({
         "current_matchday": s.current_matchday,
         "max_matchday": s.max_matchday(),
@@ -701,7 +707,7 @@ fn overview(s: &GameState) -> Value {
             "clubs": l.clubs.iter().map(|c| json!({"id": c.id, "name": c.name, "short": c.short, "budget": c.budget, "squad_size": c.players.len()})).collect::<Vec<_>>(),
         })).collect::<Vec<_>>(),
         "external_clubs": s.external_clubs.iter().map(|c| json!({"id": c.id, "name": c.name, "short": c.short, "budget": c.budget, "squad_size": c.players.len(), "league_id": c.league_id})).collect::<Vec<_>>(),
-        "competitions": s.competitions.iter().map(|c| json!({
+        "competitions": ordered_competitions.into_iter().map(|c| json!({
             "id": c.id, "name": c.name, "country": c.country, "season": c.season,
             "round_count": c.rounds.len(), "has_league_phase": c.qualify > 0,
             "champion_id": c.champion(),
