@@ -4,6 +4,7 @@
   import PlayerAvatar from "./PlayerAvatar.svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { api, type MatchReportEvent, type MatchReportLineup, type MatchReportView } from "./api";
+  import { keepDialogOpenForCardOverlays } from "./cardAssets";
   import { formatDateDMY } from "./format";
   import { positionBadgeClass } from "./positions";
 
@@ -115,7 +116,7 @@
   </div>
 {/snippet}
 
-<Dialog open onOpenChange={(d) => !d.open && onclose()}>
+<Dialog open onInteractOutside={keepDialogOpenForCardOverlays} onOpenChange={(d) => !d.open && onclose()}>
   <Portal>
     <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/80" />
     <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-6">

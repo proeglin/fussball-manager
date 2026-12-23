@@ -40,6 +40,27 @@ export interface OriginRect {
   height: number;
 }
 
+/**
+ * Verhindert, dass ein darunterliegender Skeleton-/Zag-Dialog (z. B. EditorModal)
+ * geschlossen wird, wenn der Nutzer auf das Sammelkarten-Popup oben rechts oder ein
+ * aktives Sammelkarten-Overlay klickt (insbesondere auf breiten Monitoren außerhalb
+ * der Dialog-Rechteckgrenzen).
+ */
+export function keepDialogOpenForCardOverlays(event: {
+  preventDefault: () => void;
+  detail?: { target?: EventTarget | null; originalEvent?: Event };
+}): void {
+  const target = event.detail?.target ?? event.detail?.originalEvent?.target ?? null;
+  if (
+    target instanceof Element &&
+    target.closest(
+      '[data-testid="achievement-toast-stack"], [data-testid="card-showcase-modal"], [data-testid="immersive-card-reveal"]',
+    )
+  ) {
+    event.preventDefault();
+  }
+}
+
 export interface UnlockToastNotice {
   id: string;
   card: AchievementCardView;

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { authApi, isTauri, type AuthUser } from "./api";
+  import { keepDialogOpenForCardOverlays } from "./cardAssets";
   import {
     APP_BUILD_ID,
     APP_VERSION,
@@ -289,7 +290,7 @@
   runUpdateCheck();
 </script>
 
-<Dialog open onOpenChange={(d) => !d.open && !isLocked && onclose()}>
+<Dialog open onInteractOutside={keepDialogOpenForCardOverlays} onOpenChange={(d) => !d.open && !isLocked && onclose()}>
   <Portal>
     <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/82" />
     <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-6">

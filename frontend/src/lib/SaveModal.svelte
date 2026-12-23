@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { api, isTauri, type LoadedSave, type Overview, type SaveMeta, type SaveSlotInfo } from "./api";
+  import { keepDialogOpenForCardOverlays } from "./cardAssets";
   import { formatBytes, formatTimestamp, saveStorage } from "./storage";
 
   let {
@@ -179,7 +180,7 @@
   }
 </script>
 
-<Dialog open onOpenChange={(d) => !d.open && onclose()}>
+<Dialog open onInteractOutside={keepDialogOpenForCardOverlays} onOpenChange={(d) => !d.open && onclose()}>
   <Portal>
     <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/80" />
     <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-6">

@@ -7,6 +7,7 @@
   import { clubKitsInstalled, hasClubKit } from "./dlc";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { api, type Player, type PositionGroupFilter, type Squad } from "./api";
+  import { keepDialogOpenForCardOverlays } from "./cardAssets";
   import { POSITION_GROUPS, positionBadgeClass, positionGroupOf, positionLabel } from "./positions";
   import {
     absenceCounts,
@@ -47,7 +48,7 @@
   const born = (d?: string | null) => (d ? formatDateDMY(d) : "–");
 </script>
 
-<Dialog open onOpenChange={(d) => !d.open && onclose()}>
+<Dialog open onInteractOutside={keepDialogOpenForCardOverlays} onOpenChange={(d) => !d.open && onclose()}>
   <Portal>
     <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/80" />
     <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-6">

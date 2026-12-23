@@ -9,7 +9,11 @@
   } from "./api";
   import { formatTimestamp } from "./storage";
   import TradingCard from "./TradingCard.svelte";
-  import type { CardShowcaseRequest, ImmersiveRevealRequest } from "./cardAssets";
+  import {
+    keepDialogOpenForCardOverlays,
+    type CardShowcaseRequest,
+    type ImmersiveRevealRequest,
+  } from "./cardAssets";
 
   let {
     overview,
@@ -201,6 +205,7 @@
 
 <Dialog
   open
+  onInteractOutside={keepDialogOpenForCardOverlays}
   onOpenChange={(d) => {
     if (!d.open) {
       if (selectedId) {

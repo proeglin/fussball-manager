@@ -13,11 +13,8 @@
   import { eur, formatDateDMY } from "./format";
   import Logo from "./Logo.svelte";
   import PlayerAttributesPanel from "./PlayerAttributesPanel.svelte";
-  import {
-    attributeKindForPosition,
-    attributeSectionsForPosition,
-    suggestAttributesFromStrength,
-  } from "./attributes";
+  import { attributeKindForPosition, attributeSectionsForPosition, suggestAttributesFromStrength } from "./attributes";
+  import { keepDialogOpenForCardOverlays } from "./cardAssets";
   import { ALL_POSITIONS, POSITION_GROUPS, positionBadgeClass, positionGroupOf, positionLabel } from "./positions";
   import { customDbStorage } from "./storage";
 
@@ -522,7 +519,7 @@
   const born = (d?: string | null) => (d ? formatDateDMY(d) : "–");
 </script>
 
-<Dialog open onOpenChange={(d) => !d.open && onclose()}>
+<Dialog open onInteractOutside={keepDialogOpenForCardOverlays} onOpenChange={(d) => !d.open && onclose()}>
   <Portal>
     <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/80" />
     <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-4">

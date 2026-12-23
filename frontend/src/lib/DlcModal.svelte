@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { isTauri } from "./api";
+  import { keepDialogOpenForCardOverlays } from "./cardAssets";
   import { fetchGithubLatestRelease, type GithubReleaseInfo } from "./appUpdate";
   import DlcSection from "./DlcSection.svelte";
 
@@ -22,7 +23,7 @@
     });
 </script>
 
-<Dialog open onOpenChange={(d) => !d.open && !busy && onclose()}>
+<Dialog open onInteractOutside={keepDialogOpenForCardOverlays} onOpenChange={(d) => !d.open && !busy && onclose()}>
   <Portal>
     <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/80" />
     <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-6">

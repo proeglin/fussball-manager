@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
+  import { keepDialogOpenForCardOverlays } from "./cardAssets";
   import { eur } from "./format";
   import { sortCups } from "./competitionMeta";
   import CompLogo from "./CompLogo.svelte";
@@ -62,7 +63,7 @@
   }
 </script>
 
-<Dialog open onOpenChange={(d) => !d.open && !advancing && onclose()}>
+<Dialog open onInteractOutside={keepDialogOpenForCardOverlays} onOpenChange={(d) => !d.open && !advancing && onclose()}>
   <Portal>
     <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/80" />
     <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-6">

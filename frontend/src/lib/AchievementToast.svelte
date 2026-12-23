@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Portal } from "@skeletonlabs/skeleton-svelte";
   import type { CardRarity } from "./api";
   import {
     rarityLabelFor,
@@ -185,6 +186,7 @@
 
 {#if notice}
   {@const theme = rarityTheme(notice.rarity)}
+  <Portal>
   <div
     class="toast-anchor pointer-events-none fixed z-[80] w-[min(calc(100vw-2rem),24.5rem)]"
     role="status"
@@ -313,6 +315,7 @@
       </div>
     {/key}
   </div>
+  </Portal>
 {/if}
 
 <style>

@@ -6,6 +6,7 @@
     type TournamentPlayer,
     type TournamentTeamSquad,
   } from "./api";
+  import { keepDialogOpenForCardOverlays } from "./cardAssets";
   import NationLogo from "./NationLogo.svelte";
   import PlayerAttributesPanel from "./PlayerAttributesPanel.svelte";
   import PlayerAvatar from "./PlayerAvatar.svelte";
@@ -54,7 +55,7 @@
       .sort((a, b) => b.overall - a.overall || a.shirt_number - b.shirt_number);
 </script>
 
-<Dialog open onOpenChange={(d) => !d.open && onclose()}>
+<Dialog open onInteractOutside={keepDialogOpenForCardOverlays} onOpenChange={(d) => !d.open && onclose()}>
   <Portal>
     <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/80" />
     <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-6">

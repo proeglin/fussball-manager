@@ -761,11 +761,15 @@
 {/if}
 
 {#if activeReveal}
-  <ImmersiveCardReveal request={activeReveal} onclose={closeActiveReveal} />
+  {#key `${activeReveal.achievementId}-${activeReveal.isPreview ? "p" : "r"}`}
+    <ImmersiveCardReveal request={activeReveal} onclose={closeActiveReveal} />
+  {/key}
 {/if}
 
 {#if activeShowcase}
-  <CardShowcaseModal request={activeShowcase} onclose={closeActiveShowcase} />
+  {#key `${activeShowcase.achievementId}-${activeShowcase.isPreview ? "p" : "r"}`}
+    <CardShowcaseModal request={activeShowcase} onclose={closeActiveShowcase} />
+  {/key}
 {/if}
 
 <AchievementToast

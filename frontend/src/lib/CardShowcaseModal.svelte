@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onDestroy } from "svelte";
+  import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import type { CardRarity } from "./api";
   import {
     rarityLabelFor,
@@ -135,29 +136,19 @@
     return base;
   });
 
-  function handleKeydown(e: KeyboardEvent) {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      e.stopPropagation();
-      onclose();
-    }
-  }
+  let expandInitialized = false;
 
-  function handleBackdropClick(e: MouseEvent) {
-    if (e.target === e.currentTarget) {
-      onclose();
-    }
-  }
-
-  onMount(() => {
-    window.addEventListener("keydown", handleKeydown, true);
+  $effect(() => {
+    const el = panelEl;
+    if (!el || expandInitialized) return;
+    expandInitialized = true;
 
     const origin = request.originRect ?? null;
-    if (origin && panelEl && !prefersReducedMotion()) {
-      const targetRect = panelEl.getBoundingClientRect();
+    if (origin && !prefersReducedMotion()) {
+      const targetRect = el.getBoundingClientRect();
       initialTransformStyle = computeOriginTransform(origin, targetRect);
       expandState = "from-origin";
-      void panelEl.getBoundingClientRect();
+      void el.getBoundingClientRect();
       expandRafId = requestAnimationFrame(() => {
         expandRafId = null;
         expandState = "expanding";
@@ -172,173 +163,175 @@
       expandState = "done";
       closeBtnEl?.focus({ preventScroll: true });
     }
+  });
 
-    return () => {
-      window.removeEventListener("keydown", handleKeydown, true);
-      if (expandRafId !== null) {
-        cancelAnimationFrame(expandRafId);
-        expandRafId = null;
-      }
-      if (expandTimerId !== null) {
-        clearTimeout(expandTimerId);
-        expandTimerId = null;
-      }
-    };
+  onDestroy(() => {
+    if (expandRafId !== null) {
+      cancelAnimationFrame(expandRafId);
+      expandRafId = null;
+    }
+    if (expandTimerId !== null) {
+      clearTimeout(expandTimerId);
+      expandTimerId = null;
+    }
   });
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events -->
-<div
-  class="showcase-backdrop fixed inset-0 z-[95] flex items-center justify-center overflow-y-auto bg-black/82 p-4 backdrop-blur-md sm:p-6"
-  class:is-dimmed={expandState === "from-origin"}
-  role="dialog"
-  aria-modal="true"
-  aria-label="Sammelkarten-Ansicht: {request.card.title}"
-  tabindex="-1"
-  data-testid="card-showcase-modal"
-  data-card-id={request.card.card_id}
-  data-rarity={request.rarity}
-  data-preview={request.isPreview ? "true" : "false"}
-  data-expand-state={expandState}
-  onclick={handleBackdropClick}>
-  <div
-    bind:this={panelEl}
-    class="showcase-panel relative my-auto w-full max-w-[760px] overflow-hidden rounded-[14px] border bg-gradient-to-br from-[#16181e] via-[#111318] to-[#0b0c10] text-nv-on-dark"
-    class:is-expanding={expandState === "expanding"}
-    style={panelInlineStyle}
-    data-testid="card-showcase-panel">
-    <!-- Edle Akzent-Lichtkante oben -->
-    <div
-      class="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
-      style="background: {theme.topBar};"
-      aria-hidden="true"></div>
+<Dialog
+  open
+  closeOnInteractOutside={true}
+  closeOnEscape={true}
+  initialFocusEl={() => closeBtnEl}
+  onOpenChange={(d) => {
+    if (!d.open) onclose();
+  }}>
+  <Portal>
+    <Dialog.Backdrop
+      class="pointer-events-auto fixed inset-0 z-[94] bg-black/82 backdrop-blur-md transition-opacity duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] {expandState === 'from-origin'
+        ? 'opacity-0'
+        : 'opacity-100'}" />
+    <Dialog.Positioner
+      class="pointer-events-auto fixed inset-0 z-[95] flex items-center justify-center overflow-y-auto p-4 sm:p-6"
+      data-testid="card-showcase-modal"
+      data-card-id={request.card.card_id}
+      data-rarity={request.rarity}
+      data-preview={request.isPreview ? "true" : "false"}
+      data-expand-state={expandState}>
+      <Dialog.Content
+        class="pointer-events-auto my-auto w-full max-w-[760px] outline-none"
+        aria-label="Sammelkarten-Ansicht: {request.card.title}">
+        <div
+          bind:this={panelEl}
+          class="showcase-panel relative w-full overflow-hidden rounded-[14px] border bg-gradient-to-br from-[#16181e] via-[#111318] to-[#0b0c10] text-nv-on-dark"
+          class:is-expanding={expandState === "expanding"}
+          style={panelInlineStyle}
+          data-testid="card-showcase-panel">
+          <!-- Edle Akzent-Lichtkante oben -->
+          <div
+            class="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+            style="background: {theme.topBar};"
+            aria-hidden="true"></div>
 
-    <!-- Schließen-Button oben rechts -->
-    <button
-      bind:this={closeBtnEl}
-      type="button"
-      class="absolute top-3.5 right-3.5 z-10 flex size-10 cursor-pointer items-center justify-center rounded-[8px] border border-white/15 bg-black/55 text-nv-ash transition-colors hover:border-white/40 hover:bg-black/80 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#86efac]"
-      aria-label="Kartenansicht schließen"
-      data-testid="card-showcase-close-btn"
-      onclick={onclose}>
-      <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M3 3l10 10M13 3L3 13" stroke-linecap="square" />
-      </svg>
-    </button>
+          <!-- Schließen-Button oben rechts -->
+          <button
+            bind:this={closeBtnEl}
+            type="button"
+            class="absolute top-3.5 right-3.5 z-10 flex size-10 cursor-pointer items-center justify-center rounded-[8px] border border-white/15 bg-black/55 text-nv-ash transition-colors hover:border-white/40 hover:bg-black/80 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#86efac]"
+            aria-label="Kartenansicht schließen"
+            data-testid="card-showcase-close-btn"
+            onclick={onclose}>
+            <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3l10 10M13 3L3 13" stroke-linecap="square" />
+            </svg>
+          </button>
 
-    <!-- Nebeneinander-Layout ab sm (640px — inkl. iPad 768×1024 & Desktop), darunter sauber gestapelt -->
-    <div class="grid items-center gap-6 p-5 sm:grid-cols-[248px_1fr] sm:gap-7 sm:p-7 md:grid-cols-[276px_1fr] md:gap-8 md:p-8">
-      <!-- Links: Interaktive 3D-Sammelkarte -->
-      <div class="mx-auto flex w-full max-w-[248px] flex-col items-center gap-3 sm:max-w-none">
-        <div class="w-full" data-testid="card-showcase-3d-wrap">
-          <TradingCard
-            card={request.card}
-            rarity={request.rarity}
-            rarityLabel={request.rarityLabel}
-            categoryLabel={categoryLabel}
-            size="showcase"
-            interactive={true} />
-        </div>
-        <p class="text-center text-[11px] font-medium tracking-wide text-nv-ash">
-          Bewege die Karte leicht für 3D-Effekt
-        </p>
-      </div>
-
-      <!-- Rechts direkt neben der Karte: Kopfzeile, Titel, Beschreibung & Bedingung -->
-      <div class="flex min-w-0 flex-col justify-between gap-5 sm:pr-4">
-        <div class="space-y-4">
-          <!-- Kopfzeile: Kartennummer · Seltenheit · Bereich (+ optional Vorschau) -->
-          <div class="flex flex-wrap items-center gap-2 pr-10 sm:pr-6">
-            <span
-              class="nv-num text-xs font-extrabold tracking-widest"
-              style="color: {theme.numberText};">
-              {request.card.card_number}
-            </span>
-            <span class="text-white/25" aria-hidden="true">·</span>
-            <span
-              class="inline-flex items-center rounded-[4px] border px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase"
-              style="border-color: {theme.badgeBorder}; background: {theme.badgeBg}; color: {theme.badgeText};">
-              {rarityLabel}
-            </span>
-            <span class="text-white/25" aria-hidden="true">·</span>
-            <span class="rounded-[4px] border border-white/15 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-nv-ash">
-              {categoryLabel}
-            </span>
-            {#if request.isPreview}
-              <span
-                class="rounded-[4px] border border-amber-300/40 bg-amber-300/10 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase text-amber-200"
-                data-testid="card-showcase-preview-badge">
-                Vorschau
-              </span>
-            {/if}
-          </div>
-
-          <!-- Großer Kartentitel -->
-          <h2 class="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-[26px]">
-            {request.card.title}
-          </h2>
-
-          <!-- Beschreibung (flavor_text aus catalog.json) -->
-          {#if request.card.flavor_text}
-            <div class="space-y-1.5">
-              <p class="text-[11px] font-bold tracking-widest uppercase text-nv-ash">
-                Beschreibung
+          <!-- Nebeneinander-Layout ab sm (640px — inkl. iPad 768×1024 & Desktop), darunter sauber gestapelt -->
+          <div class="grid items-center gap-6 p-5 sm:grid-cols-[248px_1fr] sm:gap-7 sm:p-7 md:grid-cols-[276px_1fr] md:gap-8 md:p-8">
+            <!-- Links: Interaktive 3D-Sammelkarte -->
+            <div class="mx-auto flex w-full max-w-[248px] flex-col items-center gap-3 sm:max-w-none">
+              <div class="w-full" data-testid="card-showcase-3d-wrap">
+                <TradingCard
+                  card={request.card}
+                  rarity={request.rarity}
+                  rarityLabel={request.rarityLabel}
+                  categoryLabel={categoryLabel}
+                  size="showcase"
+                  interactive={true} />
+              </div>
+              <p class="text-center text-[11px] font-medium tracking-wide text-nv-ash">
+                Bewege die Karte leicht für 3D-Effekt
               </p>
-              <div
-                class="rounded-[8px] border border-white/10 bg-black/35 px-4 py-3.5"
-                style="border-left: 3px solid {theme.flavorBorder};"
-                data-testid="card-showcase-flavor">
-                <p class="text-[15px] leading-[1.65] text-[#eef0f3]">
-                  {request.card.flavor_text}
-                </p>
+            </div>
+
+            <!-- Rechts direkt neben der Karte: Kopfzeile, Titel, Beschreibung & Bedingung -->
+            <div class="flex min-w-0 flex-col justify-between gap-5 sm:pr-4">
+              <div class="space-y-4">
+                <!-- Kopfzeile: Kartennummer · Seltenheit · Bereich (+ optional Vorschau) -->
+                <div class="flex flex-wrap items-center gap-2 pr-10 sm:pr-6">
+                  <span
+                    class="nv-num text-xs font-extrabold tracking-widest"
+                    style="color: {theme.numberText};">
+                    {request.card.card_number}
+                  </span>
+                  <span class="text-white/25" aria-hidden="true">·</span>
+                  <span
+                    class="inline-flex items-center rounded-[4px] border px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase"
+                    style="border-color: {theme.badgeBorder}; background: {theme.badgeBg}; color: {theme.badgeText};">
+                    {rarityLabel}
+                  </span>
+                  <span class="text-white/25" aria-hidden="true">·</span>
+                  <span class="rounded-[4px] border border-white/15 bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-nv-ash">
+                    {categoryLabel}
+                  </span>
+                  {#if request.isPreview}
+                    <span
+                      class="rounded-[4px] border border-amber-300/40 bg-amber-300/10 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase text-amber-200"
+                      data-testid="card-showcase-preview-badge">
+                      Vorschau
+                    </span>
+                  {/if}
+                </div>
+
+                <!-- Großer Kartentitel -->
+                <Dialog.Title class="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-[26px]">
+                  {request.card.title}
+                </Dialog.Title>
+
+                <!-- Beschreibung (flavor_text aus catalog.json) -->
+                {#if request.card.flavor_text}
+                  <div class="space-y-1.5">
+                    <p class="text-[11px] font-bold tracking-widest uppercase text-nv-ash">
+                      Beschreibung
+                    </p>
+                    <div
+                      class="rounded-[8px] border border-white/10 bg-black/35 px-4 py-3.5"
+                      style="border-left: 3px solid {theme.flavorBorder};"
+                      data-testid="card-showcase-flavor">
+                      <p class="text-[15px] leading-[1.65] text-[#eef0f3]">
+                        {request.card.flavor_text}
+                      </p>
+                    </div>
+                  </div>
+                {/if}
+              </div>
+
+              <!-- Kompakte Fußzeile: Bedingung + Aktions-Button -->
+              <div class="space-y-4 border-t border-white/10 pt-4">
+                {#if request.description}
+                  <p class="text-xs leading-relaxed text-nv-ash" data-testid="card-showcase-condition">
+                    <span class="font-semibold text-white/80">{conditionPrefix}:</span>
+                    {" "}{request.description}
+                  </p>
+                {/if}
+
+                {#if request.unlockedAtIso && !request.isPreview}
+                  <p class="nv-num text-[11px] text-nv-stone">
+                    Entdeckt am {formatTimestamp(request.unlockedAtIso)}
+                    {#if request.contextNote}
+                      · {request.contextNote}
+                    {/if}
+                  </p>
+                {/if}
+
+                <div class="flex flex-wrap items-center justify-end gap-2.5">
+                  <button
+                    type="button"
+                    class="nv-btn-primary min-h-11 px-5 text-sm font-bold"
+                    data-testid="card-showcase-primary-btn"
+                    onclick={onclose}>
+                    {primaryButtonLabel}
+                  </button>
+                </div>
               </div>
             </div>
-          {/if}
-        </div>
-
-        <!-- Kompakte Fußzeile: Bedingung + Aktions-Button -->
-        <div class="space-y-4 border-t border-white/10 pt-4">
-          {#if request.description}
-            <p class="text-xs leading-relaxed text-nv-ash" data-testid="card-showcase-condition">
-              <span class="font-semibold text-white/80">{conditionPrefix}:</span>
-              {" "}{request.description}
-            </p>
-          {/if}
-
-          {#if request.unlockedAtIso && !request.isPreview}
-            <p class="nv-num text-[11px] text-nv-stone">
-              Entdeckt am {formatTimestamp(request.unlockedAtIso)}
-              {#if request.contextNote}
-                · {request.contextNote}
-              {/if}
-            </p>
-          {/if}
-
-          <div class="flex flex-wrap items-center justify-end gap-2.5">
-            <button
-              type="button"
-              class="nv-btn-primary min-h-11 px-5 text-sm font-bold"
-              data-testid="card-showcase-primary-btn"
-              onclick={onclose}>
-              {primaryButtonLabel}
-            </button>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
+      </Dialog.Content>
+    </Dialog.Positioner>
+  </Portal>
+</Dialog>
 
 <style>
-  .showcase-backdrop {
-    opacity: 1;
-    transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .showcase-backdrop.is-dimmed {
-    opacity: 0;
-  }
-
   .showcase-panel {
     transform-origin: center center;
   }

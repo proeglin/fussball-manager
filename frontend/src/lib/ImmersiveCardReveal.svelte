@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { onMount, tick } from "svelte";
+  import { onDestroy, tick } from "svelte";
   import { get } from "svelte/store";
+  import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import TradingCard from "./TradingCard.svelte";
   import {
     buildSubtitleCues,
@@ -579,18 +580,6 @@
     startSequence(true);
   }
 
-  function handleKeydown(e: KeyboardEvent) {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      e.stopPropagation();
-      if (phase === "showcase") {
-        onclose();
-      } else {
-        enterShowcaseImmediate();
-      }
-    }
-  }
-
   // ---- Abgeleitete GPU-Styles für die Phasen `hold`, `zoom` & `morph` ----
 
   const isChoreographedVideo = $derived(
@@ -847,17 +836,23 @@
     return "";
   });
 
-  onMount(() => {
+  let sequenceInitialized = false;
+
+  $effect(() => {
+    if (sequenceInitialized) return;
+    if (!stageEl || !expandShellEl) return;
+    if (videoUrl && !videoEl) return;
+    sequenceInitialized = true;
+
     if (videoEl) {
       videoEl.setAttribute("webkit-playsinline", "true");
     }
-    window.addEventListener("keydown", handleKeydown, true);
 
     // Video direkt im Klick-/Mount-Kontext starten, damit Ton-Autoplay erhalten bleibt
     startSequence(Boolean(request.userInitiated));
 
     if (shouldAnimateExpand) {
-      void expandShellEl?.getBoundingClientRect();
+      void expandShellEl.getBoundingClientRect();
       expandRafId = requestAnimationFrame(() => {
         expandRafId = null;
         expandStarted = true;
@@ -869,33 +864,53 @@
     } else {
       expandFinished = true;
     }
+  });
 
-    return () => {
-      window.removeEventListener("keydown", handleKeydown, true);
-      if (expandRafId !== null) {
-        cancelAnimationFrame(expandRafId);
-        expandRafId = null;
-      }
-      if (expandTimerId !== null) {
-        clearTimeout(expandTimerId);
-        expandTimerId = null;
-      }
-      stopRaf();
-      clearTimers();
-      if (videoEl && !videoEl.paused) {
-        videoEl.pause();
-      }
-    };
+  onDestroy(() => {
+    if (expandRafId !== null) {
+      cancelAnimationFrame(expandRafId);
+      expandRafId = null;
+    }
+    if (expandTimerId !== null) {
+      clearTimeout(expandTimerId);
+      expandTimerId = null;
+    }
+    stopRaf();
+    clearTimers();
+    if (videoEl && !videoEl.paused) {
+      videoEl.pause();
+    }
   });
 </script>
 
+<Dialog
+  open
+  closeOnInteractOutside={false}
+  closeOnEscape={true}
+  onEscapeKeyDown={(e) => {
+    if (phase !== "showcase") {
+      e.preventDefault();
+      enterShowcaseImmediate();
+    }
+  }}
+  onOpenChange={(d) => {
+    if (!d.open) {
+      if (phase === "showcase") {
+        onclose();
+      } else {
+        enterShowcaseImmediate();
+      }
+    }
+  }}>
+  <Portal>
+    <Dialog.Positioner class="pointer-events-auto fixed inset-0 z-[100]">
+      <Dialog.Content
+        class="pointer-events-auto h-full w-full outline-none"
+        aria-label="Sammelkarten-Enthüllung: {request.card.title}">
 <div
   bind:this={stageEl}
-  class="reveal-stage fixed inset-0 z-[100] overflow-hidden text-nv-on-dark"
+  class="reveal-stage relative h-full w-full overflow-hidden text-nv-on-dark"
   class:reveal-centered-enter={!shouldAnimateExpand}
-  role="dialog"
-  aria-modal="true"
-  aria-label="Sammelkarten-Enthüllung: {request.card.title}"
   data-testid="immersive-card-reveal"
   data-phase={phase}
   data-expand-state={expandState}
@@ -980,6 +995,18 @@
         </button>
       </div>
     </div>
+  {:else}
+    <!-- Schließen-Button (X) oben rechts in der Showcase-Phase -->
+    <button
+      type="button"
+      class="pointer-events-auto fixed top-[max(1rem,env(safe-area-inset-top))] right-4 z-30 flex size-10 cursor-pointer items-center justify-center rounded-[8px] border border-white/20 bg-black/65 text-nv-ash backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-black/85 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 md:right-6"
+      aria-label="Kartenansicht schließen"
+      data-testid="reveal-top-close-btn"
+      onclick={onclose}>
+      <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 3l10 10M13 3L3 13" stroke-linecap="square" />
+      </svg>
+    </button>
   {/if}
 
   <!-- PHASE 1–4a: Kino-Video + Standbild (hold) + Kamera-Zoom (zoom) + Gold-Auflösung (morph) -->
@@ -1141,13 +1168,15 @@
           </div>
 
           <div class="flex w-full flex-wrap items-center justify-center gap-2.5 pt-1">
-            <button
-              type="button"
-              class="nv-btn-outline min-h-11 px-4 text-sm font-bold"
-              data-testid="reveal-replay-btn"
-              onclick={handleReplay}>
-              Erneut abspielen
-            </button>
+            {#if videoUrl}
+              <button
+                type="button"
+                class="nv-btn-outline min-h-11 px-4 text-sm font-bold"
+                data-testid="reveal-replay-btn"
+                onclick={handleReplay}>
+                Erneut abspielen
+              </button>
+            {/if}
             <button
               bind:this={closeBtnEl}
               type="button"
@@ -1163,6 +1192,10 @@
   </div>
   </div>
 </div>
+      </Dialog.Content>
+    </Dialog.Positioner>
+  </Portal>
+</Dialog>
 
 <style>
   .reveal-backdrop {
