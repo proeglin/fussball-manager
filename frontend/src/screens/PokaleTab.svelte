@@ -288,7 +288,7 @@
                   {/if}
 
                   {#if activeRound.byes.length > 0}
-                    <p class="mt-3 border-t border-[#2B333B] pt-2 text-[11px] text-[#9AA4AE]">
+                    <p class="cup-byes mt-3 border-t border-[#2B333B] pt-2 text-[11px] text-[#9AA4AE]">
                       Freilos: {activeRound.byes.map((b) => b.name).join(", ")}
                     </p>
                   {/if}
@@ -325,6 +325,8 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+    width: 100%;
+    min-width: 0;
   }
 
   .cup-card {
@@ -332,6 +334,8 @@
     border: 1px solid #2b333b;
     padding: 7px 10px;
     font-size: 11.5px;
+    min-width: 0;
+    overflow: hidden;
   }
 
   .cup-card.open {
@@ -345,6 +349,14 @@
     gap: 8px;
     padding: 2px 0;
     color: #cfd6dd;
+    min-width: 0;
+  }
+
+  .cup-byes {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.45;
   }
 
   .cup-line.win {

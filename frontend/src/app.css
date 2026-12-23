@@ -757,7 +757,7 @@
 }
 
 .sf-track {
-  width: max-content;
+  width: 100%;
   min-width: 100%;
   height: min(500px, calc(100dvh - 205px));
   min-height: 360px;
@@ -787,8 +787,9 @@
 }
 
 .sf-slide.sf-active {
-  flex: 1 1 480px;
+  flex: 1 1 0;
   min-width: 420px;
+  max-width: 100%;
   border-color: #76b900;
   background: rgba(20, 24, 29, 0.96);
 }
@@ -860,9 +861,12 @@
 .sf-body {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 100%;
   height: 100%;
   padding: 12px 15px;
   min-width: 0;
+  overflow: hidden;
 }
 
 .sf-body-hdr {
@@ -880,6 +884,8 @@
 .sf-scroll {
   flex: 1;
   min-height: 0;
+  min-width: 0;
+  max-width: 100%;
   overflow-y: auto;
   overflow-x: auto;
   padding-right: 4px;
