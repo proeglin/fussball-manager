@@ -435,3 +435,169 @@ fn api_tournament_team_squad_works_across_eras() {
         assert!(players[0]["attributes"]["kind"].is_string());
     }
 }
+
+#[test]
+fn tournament_self_sim_lineups_events_and_knockout_progression() {
+    let mut tournament: Option<TournamentState> = None;
+    let started = api::dispatch_tournament(
+        &mut tournament,
+        "tournament_start",
+        json!({ "id": "euro_2024", "seed": 2024 }),
+    )
+    .unwrap();
+    let first_match_id = started["matches"][0]["id"].as_u64().unwrap() as u32;
+
+    // 1. Aufstellungs-Optionen laden & eigene Formation setzen
+    let opts = api::dispatch_tournament(
+        &mut tournament,
+        "tournament_match_lineup_options",
+        json!({ "match_id": first_match_id }),
+    )
+    .unwrap();
+    let home_442: Vec<u32> = opts["home"]["suggestions"]["4-4-2"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_u64().unwrap() as u32)
+        .collect();
+    assert_eq!(home_442.len(), 11);
+    let away_starters: Vec<u32> = opts["away"]["starter_ids"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_u64().unwrap() as u32)
+        .collect();
+    assert_eq!(away_starters.len(), 11);
+
+    let updated_opts = api::dispatch_tournament(
+        &mut tournament,
+        "tournament_set_lineup",
+        json!({
+            "match_id": first_match_id,
+            "side": "home",
+            "formation": "4-4-2",
+            "starter_ids": home_442,
+        }),
+    )
+    .unwrap();
+    assert_eq!(updated_opts["home"]["is_custom"].as_bool(), Some(true));
+    assert_eq!(updated_opts["home"]["formation"].as_str(), Some("4-4-2"));
+
+    // Bankspieler für Auswechslung ermitteln
+    let home_all: Vec<u32> = opts["home"]["players"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| p["id"].as_u64().unwrap() as u32)
+        .collect();
+    let bench_player = *home_all
+        .iter()
+        .find(|pid| !home_442.contains(pid))
+        .expect("Bankspieler erwartet");
+
+    // 2. Spiel selbst simulieren inkl. Tor, Vorlage, Eigentor, Wechsel & Rote Karte
+    let view = api::dispatch_tournament(
+        &mut tournament,
+        "tournament_submit_match",
+        json!({
+            "match_id": first_match_id,
+            "events": [
+                {
+                    "minute": 18,
+                    "club_id": tournaments::TOURNAMENT_HOME_CLUB_ID,
+                    "type": "goal",
+                    "scorer": home_442[10],
+                    "assist": home_442[9],
+                    "penalty": false,
+                    "own_goal": false
+                },
+                {
+                    "minute": 41,
+                    "club_id": tournaments::TOURNAMENT_AWAY_CLUB_ID,
+                    "type": "red_card",
+                    "player": away_starters[3]
+                },
+                {
+                    "minute": 62,
+                    "club_id": tournaments::TOURNAMENT_HOME_CLUB_ID,
+                    "type": "substitution",
+                    "player_out": home_442[8],
+                    "player_in": bench_player
+                },
+                {
+                    "minute": 75,
+                    "club_id": tournaments::TOURNAMENT_HOME_CLUB_ID,
+                    "type": "goal",
+                    "scorer": bench_player,
+                    "assist": null,
+                    "penalty": true,
+                    "own_goal": false
+                },
+                {
+                    "minute": 84,
+                    "club_id": tournaments::TOURNAMENT_HOME_CLUB_ID,
+                    "type": "goal",
+                    "scorer": home_442[2],
+                    "assist": null,
+                    "penalty": false,
+                    "own_goal": true
+                }
+            ]
+        }),
+    )
+    .unwrap();
+
+    let m0 = &view["matches"][0];
+    assert_eq!(m0["played"].as_bool(), Some(true));
+    assert_eq!(m0["home_goals"].as_u64(), Some(2));
+    assert_eq!(m0["away_goals"].as_u64(), Some(1));
+    assert_eq!(m0["stats"]["away_red"].as_u64(), Some(1));
+    assert_eq!(m0["events"].as_array().unwrap().len(), 5);
+    // Torschützenliste darf nur die 2 regulären Tore enthalten (kein Eigentor)
+    let total_scorer_goals: u64 = view["top_scorers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["goals"].as_u64().unwrap())
+        .sum();
+    assert_eq!(total_scorer_goals, 2);
+
+    // 3. Restliche Gruppenphase simulieren -> Achtelfinale per Selbst-Sim inkl. Elfmeterschießen
+    for _ in 0..3 {
+        api::dispatch_tournament(&mut tournament, "tournament_simulate_round", json!({})).unwrap();
+    }
+    let state_after_groups =
+        api::dispatch_tournament(&mut tournament, "tournament_state", json!({})).unwrap();
+    assert_eq!(
+        state_after_groups["group_stage_complete"].as_bool(),
+        Some(true)
+    );
+    let ko_match = state_after_groups["matches"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|m| m["knockout"].as_bool() == Some(true))
+        .expect("K.o.-Spiel erwartet");
+    let ko_id = ko_match["id"].as_u64().unwrap() as u32;
+    let away_code = ko_match["away_code"].as_str().unwrap().to_string();
+
+    // 0:0 in K.o.-Runde -> Gast gewinnt Elfmeterschießen
+    let after_ko = api::dispatch_tournament(
+        &mut tournament,
+        "tournament_submit_match",
+        json!({
+            "match_id": ko_id,
+            "events": [],
+            "winner_id": tournaments::TOURNAMENT_AWAY_CLUB_ID
+        }),
+    )
+    .unwrap();
+    let updated_ko = after_ko["matches"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|m| m["id"].as_u64() == Some(ko_id as u64))
+        .unwrap();
+    assert_eq!(updated_ko["decision"].as_str(), Some("penalties"));
+    assert_eq!(updated_ko["winner_code"].as_str(), Some(away_code.as_str()));
+}

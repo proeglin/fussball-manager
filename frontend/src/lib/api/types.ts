@@ -706,7 +706,13 @@ export interface TournamentMatchStats {
   away_red: number;
 }
 
-export type TournamentMatchEventKind = "goal" | "yellow_card" | "red_card";
+export type TournamentMatchEventKind =
+  | "goal"
+  | "yellow_card"
+  | "red_card"
+  | "substitution"
+  | "injury"
+  | "penalty_missed";
 
 export interface TournamentMatchEvent {
   minute: number;
@@ -717,6 +723,9 @@ export interface TournamentMatchEvent {
   image_key?: string | null;
   assist_name?: string | null;
   penalty?: boolean;
+  own_goal?: boolean;
+  player_in_name?: string | null;
+  player_in_key?: string | null;
 }
 
 export interface TournamentPlayer {
@@ -775,6 +784,8 @@ export interface TournamentMatch {
   winner_code?: string | null;
   stats?: TournamentMatchStats | null;
   events?: TournamentMatchEvent[];
+  home_lineup?: MatchLineup | null;
+  away_lineup?: MatchLineup | null;
 }
 
 export interface GroupTableRow {

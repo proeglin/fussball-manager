@@ -2,11 +2,24 @@
 //! auf Basis echter OpenFootball-Originaldaten.
 //!
 //! Strikt isoliert vom Liga-`GameState`: eigener Zustand, eigene Serialisierung, eigene Persistenz.
-use crate::model::{OutfieldMainAttributes, PlayerAttributes, Position, PositionGroup};
+use crate::model::{
+    Club, ClubId, ClubSeasonFinance, Event, EventKind, Formation, MatchLineup,
+    OutfieldMainAttributes, Player, PlayerAttributes, PlayerId, PlayerStats, Position,
+    PositionGroup,
+};
 use crate::rng::Rng;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::OnceLock;
+
+pub const TOURNAMENT_HOME_CLUB_ID: ClubId = 1;
+pub const TOURNAMENT_AWAY_CLUB_ID: ClubId = 2;
+pub const TOURNAMENT_HOME_PLAYER_BASE: PlayerId = 100_000;
+pub const TOURNAMENT_AWAY_PLAYER_BASE: PlayerId = 200_000;
+
+fn is_false(v: &bool) -> bool {
+    !*v
+}
 
 const HISTORICAL_JSON: &str = include_str!("../data/tournaments/historical.json");
 const SQUADS_JSON: &str = include_str!("../data/tournaments/squads.json");
@@ -148,6 +161,9 @@ pub enum TournamentMatchEventKind {
     Goal,
     YellowCard,
     RedCard,
+    Substitution,
+    Injury,
+    PenaltyMissed,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -163,6 +179,12 @@ pub struct TournamentMatchEvent {
     pub assist_name: Option<String>,
     #[serde(default)]
     pub penalty: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub own_goal: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub player_in_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub player_in_key: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -228,6 +250,10 @@ pub struct TournamentMatch {
     pub stats: Option<TournamentMatchStats>,
     #[serde(default)]
     pub events: Vec<TournamentMatchEvent>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub home_lineup: Option<MatchLineup>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub away_lineup: Option<MatchLineup>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -732,6 +758,9 @@ fn generate_team_match_events(
                 image_key: scorer.image_key.clone(),
                 assist_name,
                 penalty,
+                own_goal: false,
+                player_in_name: None,
+                player_in_key: None,
             });
         }
     }
@@ -757,6 +786,9 @@ fn generate_team_match_events(
             image_key: p.image_key.clone(),
             assist_name: None,
             penalty: false,
+            own_goal: false,
+            player_in_name: None,
+            player_in_key: None,
         });
     }
 
@@ -773,6 +805,9 @@ fn generate_team_match_events(
             image_key: p.image_key.clone(),
             assist_name: None,
             penalty: false,
+            own_goal: false,
+            player_in_name: None,
+            player_in_key: None,
         });
     }
 }
@@ -799,7 +834,468 @@ pub fn catalog() -> Vec<TournamentCatalogEntry> {
     list
 }
 
+/// Konvertiert einen Turnier-Nationalkader in eine deterministische `Club`-Sicht für Aufstellungs-
+/// und Live-Ticker-Masken (`player_id = player_base + index_im_kader`).
+pub fn squad_to_club(
+    sq: &TournamentTeamSquad,
+    club_id: ClubId,
+    player_base: PlayerId,
+    fallback_strength: u8,
+) -> Club {
+    let players = sq
+        .players
+        .iter()
+        .enumerate()
+        .map(|(idx, tp)| Player {
+            id: player_base + idx as u32,
+            name: tp.name.clone(),
+            first_name: tp.first_name.clone(),
+            last_name: tp.last_name.clone(),
+            position: tp.position,
+            age: tp.age,
+            birth_date: None,
+            api_id: tp.image_key.clone(),
+            overall: tp.overall,
+            market_value: 0,
+            contract_until: sq.year as u16,
+            attributes: tp.attributes,
+            stats: PlayerStats::default(),
+            suspension: None,
+            injury: None,
+            league_yellow_cards: 0,
+            last_development: None,
+        })
+        .collect();
+    Club {
+        id: club_id,
+        name: sq.team_name.clone(),
+        short: sq.team_code.clone(),
+        league_id: sq.tournament_id.clone(),
+        strength: fallback_strength,
+        budget: 0,
+        players,
+        season_finance: ClubSeasonFinance::default(),
+    }
+}
+
 impl TournamentState {
+    pub fn match_clubs(&self, match_id: u32) -> Result<(&TournamentMatch, Club, Club), String> {
+        let m = self
+            .matches
+            .iter()
+            .find(|m| m.id == match_id)
+            .ok_or_else(|| format!("Spiel #{match_id} nicht gefunden."))?;
+        let home_sq = team_squad(&self.id, Some(&m.home_code), None)?;
+        let away_sq = team_squad(&self.id, Some(&m.away_code), None)?;
+        let home_str = self
+            .team_by_code(&m.home_code)
+            .map(|t| t.strength)
+            .unwrap_or(75);
+        let away_str = self
+            .team_by_code(&m.away_code)
+            .map(|t| t.strength)
+            .unwrap_or(75);
+        let home_club = squad_to_club(
+            &home_sq,
+            TOURNAMENT_HOME_CLUB_ID,
+            TOURNAMENT_HOME_PLAYER_BASE,
+            home_str,
+        );
+        let away_club = squad_to_club(
+            &away_sq,
+            TOURNAMENT_AWAY_CLUB_ID,
+            TOURNAMENT_AWAY_PLAYER_BASE,
+            away_str,
+        );
+        Ok((m, home_club, away_club))
+    }
+
+    pub fn set_match_lineup(
+        &mut self,
+        match_id: u32,
+        is_home: bool,
+        formation: Formation,
+        starter_ids: Vec<PlayerId>,
+    ) -> Result<(), String> {
+        let idx = self
+            .matches
+            .iter()
+            .position(|m| m.id == match_id)
+            .ok_or_else(|| format!("Spiel #{match_id} nicht gefunden."))?;
+        if self.matches[idx].played {
+            return Err(
+                "Aufstellung kann für ein bereits gespieltes Spiel nicht mehr geändert werden."
+                    .into(),
+            );
+        }
+        let (_, home_club, away_club) = self.match_clubs(match_id)?;
+        let club = if is_home { &home_club } else { &away_club };
+        if starter_ids.len() != 11 {
+            return Err(format!(
+                "Eine Startelf muss genau 11 Spieler enthalten (erhalten: {}).",
+                starter_ids.len()
+            ));
+        }
+        let mut seen = HashSet::with_capacity(11);
+        for &pid in &starter_ids {
+            if !seen.insert(pid) {
+                return Err("Ein Spieler darf nicht doppelt in der Startelf stehen.".into());
+            }
+            if !club.players.iter().any(|p| p.id == pid) {
+                return Err(format!("Spieler #{pid} gehört nicht zu {}.", club.name));
+            }
+        }
+        let lineup = MatchLineup {
+            formation,
+            starter_ids,
+        };
+        if is_home {
+            self.matches[idx].home_lineup = Some(lineup);
+        } else {
+            self.matches[idx].away_lineup = Some(lineup);
+        }
+        Ok(())
+    }
+
+    pub fn clear_match_lineup(&mut self, match_id: u32, is_home: bool) -> Result<(), String> {
+        let idx = self
+            .matches
+            .iter()
+            .position(|m| m.id == match_id)
+            .ok_or_else(|| format!("Spiel #{match_id} nicht gefunden."))?;
+        if self.matches[idx].played {
+            return Err(
+                "Aufstellung kann für ein bereits gespieltes Spiel nicht mehr zurückgesetzt werden."
+                    .into(),
+            );
+        }
+        if is_home {
+            self.matches[idx].home_lineup = None;
+        } else {
+            self.matches[idx].away_lineup = None;
+        }
+        Ok(())
+    }
+
+    /// Übernimmt ein vollständig selbst simuliertes Spiel inkl. Live-Ticker-Ereignissen
+    /// (Tore, Vorlagen, Karten, Wechsel, Verletzungen, K.o.-Verlängerung/Elfmeterschießen)
+    /// konsistent in das historische Turnier.
+    pub fn submit_manual_match(
+        &mut self,
+        match_id: u32,
+        events: Vec<Event>,
+        winner_id: Option<ClubId>,
+    ) -> Result<(u8, u8), String> {
+        let idx = self
+            .matches
+            .iter()
+            .position(|m| m.id == match_id)
+            .ok_or_else(|| format!("Spiel #{match_id} nicht gefunden."))?;
+
+        let m_round = self.matches[idx].round_order;
+        let m_knockout = self.matches[idx].knockout;
+        let home_code = self.matches[idx].home_code.clone();
+        let away_code = self.matches[idx].away_code.clone();
+
+        if !m_knockout && self.has_knockout_matches() {
+            return Err(
+                "Die Gruppenphase ist bereits abgeschlossen und die K.o.-Runde läuft.".into(),
+            );
+        }
+        if m_knockout && m_round < self.current_round {
+            return Err(
+                "Abgeschlossene K.o.-Runden können nach dem Weiterkommen nicht mehr geändert werden."
+                    .into(),
+            );
+        }
+
+        let home_sq = team_squad(&self.id, Some(&home_code), None)?;
+        let away_sq = team_squad(&self.id, Some(&away_code), None)?;
+
+        let resolve_player =
+            |club_id: ClubId, pid: PlayerId| -> Result<(&str, &TournamentPlayer), String> {
+                if club_id == TOURNAMENT_HOME_CLUB_ID {
+                    let offset = pid
+                        .checked_sub(TOURNAMENT_HOME_PLAYER_BASE)
+                        .ok_or_else(|| format!("Ungültige Heim-Spieler-ID #{pid}"))?
+                        as usize;
+                    let p = home_sq
+                        .players
+                        .get(offset)
+                        .ok_or_else(|| format!("Heim-Spieler #{pid} nicht im Kader gefunden"))?;
+                    Ok((home_code.as_str(), p))
+                } else if club_id == TOURNAMENT_AWAY_CLUB_ID {
+                    let offset = pid
+                        .checked_sub(TOURNAMENT_AWAY_PLAYER_BASE)
+                        .ok_or_else(|| format!("Ungültige Gast-Spieler-ID #{pid}"))?
+                        as usize;
+                    let p = away_sq
+                        .players
+                        .get(offset)
+                        .ok_or_else(|| format!("Gast-Spieler #{pid} nicht im Kader gefunden"))?;
+                    Ok((away_code.as_str(), p))
+                } else {
+                    Err(format!("Ungültige Team-ID #{club_id}"))
+                }
+            };
+
+        let mut home_goals: u8 = 0;
+        let mut away_goals: u8 = 0;
+        let mut has_extra_time_goal = false;
+        let mut home_yellow: u8 = 0;
+        let mut away_yellow: u8 = 0;
+        let mut yellows_by_player: HashMap<(ClubId, PlayerId), u8> = HashMap::new();
+        let mut direct_reds_by_player: HashMap<(ClubId, PlayerId), u8> = HashMap::new();
+        let mut t_events: Vec<TournamentMatchEvent> = Vec::with_capacity(events.len());
+
+        for ev in &events {
+            let minute = ev.minute.min(130);
+            match &ev.kind {
+                EventKind::Goal {
+                    scorer,
+                    assist,
+                    penalty,
+                    own_goal,
+                } => {
+                    let (team_code, p) = resolve_player(ev.club_id, *scorer)?;
+                    let assist_name = if !*own_goal {
+                        if let Some(aid) = assist {
+                            let (_, ap) = resolve_player(ev.club_id, *aid)?;
+                            Some(ap.name.clone())
+                        } else {
+                            None
+                        }
+                    } else {
+                        None
+                    };
+                    let for_home = (ev.club_id == TOURNAMENT_HOME_CLUB_ID) != *own_goal;
+                    if for_home {
+                        home_goals = home_goals.saturating_add(1);
+                    } else {
+                        away_goals = away_goals.saturating_add(1);
+                    }
+                    if minute > 90 {
+                        has_extra_time_goal = true;
+                    }
+                    t_events.push(TournamentMatchEvent {
+                        minute,
+                        team_code: team_code.to_string(),
+                        kind: TournamentMatchEventKind::Goal,
+                        player_name: p.name.clone(),
+                        player_key: p.player_key.clone(),
+                        image_key: p.image_key.clone(),
+                        assist_name,
+                        penalty: *penalty,
+                        own_goal: *own_goal,
+                        player_in_name: None,
+                        player_in_key: None,
+                    });
+                }
+                EventKind::YellowCard { player } => {
+                    let (team_code, p) = resolve_player(ev.club_id, *player)?;
+                    if ev.club_id == TOURNAMENT_HOME_CLUB_ID {
+                        home_yellow = home_yellow.saturating_add(1);
+                    } else {
+                        away_yellow = away_yellow.saturating_add(1);
+                    }
+                    *yellows_by_player.entry((ev.club_id, *player)).or_insert(0) += 1;
+                    t_events.push(TournamentMatchEvent {
+                        minute,
+                        team_code: team_code.to_string(),
+                        kind: TournamentMatchEventKind::YellowCard,
+                        player_name: p.name.clone(),
+                        player_key: p.player_key.clone(),
+                        image_key: p.image_key.clone(),
+                        assist_name: None,
+                        penalty: false,
+                        own_goal: false,
+                        player_in_name: None,
+                        player_in_key: None,
+                    });
+                }
+                EventKind::RedCard { player } => {
+                    let (team_code, p) = resolve_player(ev.club_id, *player)?;
+                    *direct_reds_by_player
+                        .entry((ev.club_id, *player))
+                        .or_insert(0) += 1;
+                    t_events.push(TournamentMatchEvent {
+                        minute,
+                        team_code: team_code.to_string(),
+                        kind: TournamentMatchEventKind::RedCard,
+                        player_name: p.name.clone(),
+                        player_key: p.player_key.clone(),
+                        image_key: p.image_key.clone(),
+                        assist_name: None,
+                        penalty: false,
+                        own_goal: false,
+                        player_in_name: None,
+                        player_in_key: None,
+                    });
+                }
+                EventKind::Substitution {
+                    player_out,
+                    player_in,
+                } => {
+                    let (team_code, p_out) = resolve_player(ev.club_id, *player_out)?;
+                    let (_, p_in) = resolve_player(ev.club_id, *player_in)?;
+                    t_events.push(TournamentMatchEvent {
+                        minute,
+                        team_code: team_code.to_string(),
+                        kind: TournamentMatchEventKind::Substitution,
+                        player_name: p_out.name.clone(),
+                        player_key: p_out.player_key.clone(),
+                        image_key: p_out.image_key.clone(),
+                        assist_name: None,
+                        penalty: false,
+                        own_goal: false,
+                        player_in_name: Some(p_in.name.clone()),
+                        player_in_key: Some(p_in.player_key.clone()),
+                    });
+                }
+                EventKind::Injury { player, .. } => {
+                    let (team_code, p) = resolve_player(ev.club_id, *player)?;
+                    t_events.push(TournamentMatchEvent {
+                        minute,
+                        team_code: team_code.to_string(),
+                        kind: TournamentMatchEventKind::Injury,
+                        player_name: p.name.clone(),
+                        player_key: p.player_key.clone(),
+                        image_key: p.image_key.clone(),
+                        assist_name: None,
+                        penalty: false,
+                        own_goal: false,
+                        player_in_name: None,
+                        player_in_key: None,
+                    });
+                }
+                EventKind::PenaltyMissed { player } => {
+                    let (team_code, p) = resolve_player(ev.club_id, *player)?;
+                    t_events.push(TournamentMatchEvent {
+                        minute,
+                        team_code: team_code.to_string(),
+                        kind: TournamentMatchEventKind::PenaltyMissed,
+                        player_name: p.name.clone(),
+                        player_key: p.player_key.clone(),
+                        image_key: p.image_key.clone(),
+                        assist_name: None,
+                        penalty: true,
+                        own_goal: false,
+                        player_in_name: None,
+                        player_in_key: None,
+                    });
+                }
+            }
+        }
+
+        if home_goals > 20 || away_goals > 20 {
+            return Err("Unrealistische Torzahl (maximal 20 Tore pro Team).".into());
+        }
+
+        let mut home_red: u8 = 0;
+        let mut away_red: u8 = 0;
+        let mut carded: HashSet<(ClubId, PlayerId)> = HashSet::new();
+        carded.extend(yellows_by_player.keys().copied());
+        carded.extend(direct_reds_by_player.keys().copied());
+        for (cid, pid) in carded {
+            let r = direct_reds_by_player.get(&(cid, pid)).copied().unwrap_or(0);
+            let y = yellows_by_player.get(&(cid, pid)).copied().unwrap_or(0);
+            let add_red = if r > 0 {
+                r
+            } else if y >= 2 {
+                1
+            } else {
+                0
+            };
+            if cid == TOURNAMENT_HOME_CLUB_ID {
+                home_red = home_red.saturating_add(add_red);
+            } else {
+                away_red = away_red.saturating_add(add_red);
+            }
+        }
+
+        let home_str_base = self
+            .team_by_code(&home_code)
+            .map(|t| t.strength)
+            .unwrap_or(75);
+        let away_str_base = self
+            .team_by_code(&away_code)
+            .map(|t| t.strength)
+            .unwrap_or(75);
+        let home_str = effective_team_strength(&self.id, &home_code, home_str_base);
+        let away_str = effective_team_strength(&self.id, &away_code, away_str_base);
+
+        let (decision, pen_home, pen_away, winner_code) = if m_knockout {
+            if home_goals > away_goals {
+                let dec = if has_extra_time_goal {
+                    DecisionType::ExtraTime
+                } else {
+                    DecisionType::Regular
+                };
+                (Some(dec), None, None, Some(home_code.clone()))
+            } else if away_goals > home_goals {
+                let dec = if has_extra_time_goal {
+                    DecisionType::ExtraTime
+                } else {
+                    DecisionType::Regular
+                };
+                (Some(dec), None, None, Some(away_code.clone()))
+            } else {
+                let mut pen_rng = self.next_rng(match_id as u64 ^ 0x50454E);
+                let home_wins = match winner_id {
+                    Some(TOURNAMENT_HOME_CLUB_ID) => true,
+                    Some(TOURNAMENT_AWAY_CLUB_ID) => false,
+                    None => {
+                        let p_home =
+                            (0.5 + (home_str as f64 - away_str as f64) * 0.004).clamp(0.35, 0.65);
+                        pen_rng.f64() < p_home
+                    }
+                    Some(other) => {
+                        return Err(format!("Ungültige Sieger-ID #{other} im Elfmeterschießen."));
+                    }
+                };
+                let (ph, pa) = generate_penalty_score(&mut pen_rng, home_wins);
+                let w = if home_wins {
+                    home_code.clone()
+                } else {
+                    away_code.clone()
+                };
+                (Some(DecisionType::Penalties), Some(ph), Some(pa), Some(w))
+            }
+        } else {
+            let winner = if home_goals > away_goals {
+                Some(home_code.clone())
+            } else if away_goals > home_goals {
+                Some(away_code.clone())
+            } else {
+                None
+            };
+            (Some(DecisionType::Regular), None, None, winner)
+        };
+
+        let mut stat_rng = self.next_rng(match_id as u64 ^ 0x4D414E55);
+        let mut stats = synthesize_stats(&mut stat_rng, home_str, away_str, home_goals, away_goals);
+        stats.home_yellow = home_yellow;
+        stats.away_yellow = away_yellow;
+        stats.home_red = home_red;
+        stats.away_red = away_red;
+
+        t_events.sort_by_key(|e| e.minute);
+
+        let m = &mut self.matches[idx];
+        m.played = true;
+        m.home_goals = Some(home_goals);
+        m.away_goals = Some(away_goals);
+        m.decision = decision;
+        m.penalty_home = pen_home;
+        m.penalty_away = pen_away;
+        m.winner_code = winner_code;
+        m.stats = Some(stats);
+        m.events = t_events;
+
+        self.maybe_advance_rounds();
+        Ok((home_goals, away_goals))
+    }
+
     pub fn start(tournament_id: &str, seed: u64) -> Result<Self, String> {
         let ds = dataset();
         let def = ds
@@ -858,6 +1354,8 @@ impl TournamentState {
                         winner_code: None,
                         stats: None,
                         events: Vec::new(),
+                        home_lineup: None,
+                        away_lineup: None,
                     });
                     next_id += 1;
                 }
@@ -1393,6 +1891,8 @@ impl TournamentState {
             winner_code: None,
             stats: None,
             events: Vec::new(),
+            home_lineup: None,
+            away_lineup: None,
         });
     }
 
@@ -1728,7 +2228,7 @@ impl TournamentState {
 
         for m in self.matches.iter().filter(|m| m.played) {
             for ev in &m.events {
-                if ev.kind == TournamentMatchEventKind::Goal {
+                if ev.kind == TournamentMatchEventKind::Goal && !ev.own_goal {
                     let key = (ev.team_code.clone(), ev.player_key.clone());
                     let entry = goal_map
                         .entry(key)

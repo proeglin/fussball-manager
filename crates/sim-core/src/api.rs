@@ -1146,12 +1146,31 @@ pub fn is_tournament_cmd(cmd: &str) -> bool {
             | "tournament_start"
             | "tournament_state"
             | "tournament_set_result"
+            | "tournament_submit_match"
+            | "tournament_match_lineup_options"
+            | "tournament_set_lineup"
+            | "tournament_clear_lineup"
             | "tournament_simulate_match"
             | "tournament_simulate_round"
             | "tournament_export_json"
             | "tournament_import_json"
             | "tournament_team_squad"
     )
+}
+
+fn tournament_lineup_options_json(st: &TournamentState, match_id: u32) -> Result<Value, String> {
+    let (m, home_club, away_club) = st.match_clubs(match_id)?;
+    let view = MatchLineupOptionsView {
+        match_id: m.id,
+        status: if m.played {
+            MatchStatus::Played
+        } else {
+            MatchStatus::Scheduled
+        },
+        home: build_side_lineup_options(&home_club, m.home_lineup.as_ref()),
+        away: build_side_lineup_options(&away_club, m.away_lineup.as_ref()),
+    };
+    to_json(&view)
 }
 
 /// Eigenständiger Dispatcher für Historische Turniere – strikt isoliert von `GameState`.
@@ -1185,6 +1204,48 @@ pub fn dispatch_tournament(
                 .ok_or_else(|| "Kein aktives historisches Turnier gestartet.".to_string())?;
             st.set_match_result(match_id, home_goals, away_goals, penalty_winner.as_deref())?;
             to_json(&st.view())
+        }
+        "tournament_submit_match" => {
+            let SubmitArgs {
+                match_id,
+                events,
+                winner_id,
+            } = args(a)?;
+            let st = tournament
+                .as_mut()
+                .ok_or_else(|| "Kein aktives historisches Turnier gestartet.".to_string())?;
+            st.submit_manual_match(match_id, events, winner_id)?;
+            to_json(&st.view())
+        }
+        "tournament_match_lineup_options" => {
+            let TournamentMatchArgs { match_id } = args(a)?;
+            let st = tournament
+                .as_ref()
+                .ok_or_else(|| "Kein aktives historisches Turnier gestartet.".to_string())?;
+            tournament_lineup_options_json(st, match_id)
+        }
+        "tournament_set_lineup" => {
+            let SetLineupArgs {
+                match_id,
+                side,
+                formation,
+                starter_ids,
+            } = args(a)?;
+            let is_home = parse_side_is_home(&side)?;
+            let st = tournament
+                .as_mut()
+                .ok_or_else(|| "Kein aktives historisches Turnier gestartet.".to_string())?;
+            st.set_match_lineup(match_id, is_home, formation, starter_ids)?;
+            tournament_lineup_options_json(st, match_id)
+        }
+        "tournament_clear_lineup" => {
+            let ClearLineupArgs { match_id, side } = args(a)?;
+            let is_home = parse_side_is_home(&side)?;
+            let st = tournament
+                .as_mut()
+                .ok_or_else(|| "Kein aktives historisches Turnier gestartet.".to_string())?;
+            st.clear_match_lineup(match_id, is_home)?;
+            tournament_lineup_options_json(st, match_id)
         }
         "tournament_simulate_match" => {
             let TournamentMatchArgs { match_id } = args(a)?;
@@ -1968,7 +2029,22 @@ pub fn record_tournament_command_hook(
             );
             return true;
         }
-        "tournament_set_result" | "tournament_simulate_match" | "tournament_simulate_round" => {}
+        "tournament_set_lineup" => {
+            achievements::record_event_and_evaluate(
+                profile,
+                AchievementEvent::CustomFlag {
+                    key: "lineup_saved".to_string(),
+                    context_note: None,
+                },
+                catalog,
+                now_iso,
+            );
+            return true;
+        }
+        "tournament_set_result"
+        | "tournament_submit_match"
+        | "tournament_simulate_match"
+        | "tournament_simulate_round" => {}
         _ => return false,
     }
     let Some(st) = tournament else {

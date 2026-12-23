@@ -1,5 +1,6 @@
 <script lang="ts">
   import Logo from "./Logo.svelte";
+  import NationLogo from "./NationLogo.svelte";
   import PlayerAvatar from "./PlayerAvatar.svelte";
   import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
   import { keepDialogOpenForCardOverlays } from "./cardAssets";
@@ -21,29 +22,49 @@
   let {
     matchId,
     initialSide = "home",
+    tournamentMode = false,
+    homeCode = "",
+    awayCode = "",
     onclose,
     onsaved,
   }: {
     matchId: number;
     initialSide?: "home" | "away";
+    tournamentMode?: boolean;
+    homeCode?: string;
+    awayCode?: string;
     onclose: () => void;
-    onsaved?: (options: MatchLineupOptions) => void;
+    onsaved?: (options: MatchLineupOptions) => void | Promise<void>;
   } = $props();
 
   const FORMATIONS: readonly Formation[] = ["4-3-3", "4-4-2", "4-2-3-1"];
 
+  type SideDraft = { formation: Formation; starterIds: number[]; dirty: boolean };
+
   let options = $state<MatchLineupOptions | null>(null);
   let activeSide = $state<"home" | "away">("home");
-  let draftFormation = $state<Formation>("4-3-3");
-  let draftStarters = $state<number[]>([]);
+  let drafts = $state<{ home: SideDraft; away: SideDraft }>({
+    home: { formation: "4-3-3", starterIds: [], dirty: false },
+    away: { formation: "4-3-3", starterIds: [], dirty: false },
+  });
   let loading = $state(true);
   let saving = $state(false);
   let error = $state("");
   let feedback = $state("");
 
-  function syncDraftFromSide(sideOpt: SideLineupOptions) {
-    draftFormation = sideOpt.formation;
-    draftStarters = [...sideOpt.starter_ids];
+  function initDraftsFromOptions(res: MatchLineupOptions) {
+    drafts = {
+      home: {
+        formation: res.home.formation,
+        starterIds: [...res.home.starter_ids],
+        dirty: false,
+      },
+      away: {
+        formation: res.away.formation,
+        starterIds: [...res.away.starter_ids],
+        dirty: false,
+      },
+    };
     error = "";
     feedback = "";
   }
@@ -51,19 +72,23 @@
   $effect(() => {
     const id = matchId;
     const startSide = initialSide;
+    const isTourney = tournamentMode;
     activeSide = startSide;
     loading = true;
     error = "";
     feedback = "";
-    api
-      .matchLineupOptions(id)
+    const req = isTourney ? api.tournamentMatchLineupOptions(id) : api.matchLineupOptions(id);
+    req
       .then((res) => {
         options = res;
-        syncDraftFromSide(startSide === "home" ? res.home : res.away);
+        initDraftsFromOptions(res);
       })
       .catch((e) => (error = String(e)))
       .finally(() => (loading = false));
   });
+
+  const draftFormation = $derived<Formation>(drafts[activeSide].formation);
+  const draftStarters = $derived<number[]>(drafts[activeSide].starterIds);
 
   const sideOpt = $derived<SideLineupOptions | null>(
     options ? (activeSide === "home" ? options.home : options.away) : null,
@@ -183,16 +208,21 @@
   function switchSide(next: "home" | "away") {
     if (!options || activeSide === next) return;
     activeSide = next;
-    syncDraftFromSide(next === "home" ? options.home : options.away);
+    error = "";
+    feedback = "";
   }
 
   function selectFormation(f: Formation) {
     if (!sideOpt) return;
-    draftFormation = f;
     const suggested = sideOpt.suggestions[f];
-    if (suggested && suggested.length > 0) {
-      draftStarters = [...suggested];
-    }
+    drafts = {
+      ...drafts,
+      [activeSide]: {
+        formation: f,
+        starterIds: suggested && suggested.length > 0 ? [...suggested] : [...draftStarters],
+        dirty: true,
+      },
+    };
     error = "";
     feedback = "";
   }
@@ -201,7 +231,14 @@
     if (!sideOpt) return;
     const suggested = sideOpt.suggestions[draftFormation];
     if (suggested && suggested.length > 0) {
-      draftStarters = [...suggested];
+      drafts = {
+        ...drafts,
+        [activeSide]: {
+          formation: draftFormation,
+          starterIds: [...suggested],
+          dirty: true,
+        },
+      };
       error = "";
       feedback = "Stärkste verfügbare Elf für " + draftFormation + " vorgeschlagen.";
     }
@@ -220,25 +257,52 @@
     } else {
       next[slotIndex] = newPlayerId;
     }
-    draftStarters = next;
+    drafts = {
+      ...drafts,
+      [activeSide]: {
+        formation: draftFormation,
+        starterIds: next,
+        dirty: true,
+      },
+    };
     error = "";
     feedback = "";
   }
 
+  const canApplyLineups = $derived(
+    Boolean(
+      options &&
+        options.status !== "played" &&
+        drafts.home.starterIds.length === 11 &&
+        drafts.away.starterIds.length === 11,
+    ),
+  );
+
   async function saveLineup() {
-    if (!options || !sideOpt) return;
+    if (!options || !sideOpt || saving) return;
     saving = true;
     error = "";
     feedback = "";
     try {
-      const updated = await api.setMatchLineup(matchId, activeSide, draftFormation, draftStarters);
+      const sidesToSave: ("home" | "away")[] = [];
+      if (drafts.home.dirty || drafts.away.dirty) {
+        if (drafts.home.dirty) sidesToSave.push("home");
+        if (drafts.away.dirty) sidesToSave.push("away");
+      } else {
+        sidesToSave.push("home", "away");
+      }
+      let updated: MatchLineupOptions = options;
+      for (const side of sidesToSave) {
+        const d = drafts[side];
+        updated = tournamentMode
+          ? await api.tournamentSetLineup(matchId, side, d.formation, d.starterIds)
+          : await api.setMatchLineup(matchId, side, d.formation, d.starterIds);
+      }
       options = updated;
-      syncDraftFromSide(activeSide === "home" ? updated.home : updated.away);
-      feedback = `Aufstellung (${draftFormation}) für ${sideOpt.club_name} übernommen.`;
-      onsaved?.(updated);
+      await onsaved?.(updated);
+      onclose();
     } catch (e) {
       error = String(e);
-    } finally {
       saving = false;
     }
   }
@@ -249,11 +313,21 @@
     error = "";
     feedback = "";
     try {
-      const updated = await api.clearMatchLineup(matchId, activeSide);
+      const updated = tournamentMode
+        ? await api.tournamentClearLineup(matchId, activeSide)
+        : await api.clearMatchLineup(matchId, activeSide);
       options = updated;
-      syncDraftFromSide(activeSide === "home" ? updated.home : updated.away);
+      const freshSide = activeSide === "home" ? updated.home : updated.away;
+      drafts = {
+        ...drafts,
+        [activeSide]: {
+          formation: freshSide.formation,
+          starterIds: [...freshSide.starter_ids],
+          dirty: false,
+        },
+      };
       feedback = `Aufstellung für ${sideOpt.club_name} auf Automatik zurückgesetzt.`;
-      onsaved?.(updated);
+      await onsaved?.(updated);
     } catch (e) {
       error = String(e);
     } finally {
@@ -277,10 +351,11 @@
 
 <Dialog open onInteractOutside={keepDialogOpenForCardOverlays} onOpenChange={(d) => !d.open && onclose()}>
   <Portal>
-    <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/80" />
-    <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-6">
+    <Dialog.Backdrop class="fixed inset-0 z-[60] bg-black/80" />
+    <Dialog.Positioner class="fixed inset-0 z-[61] flex items-center justify-center p-2 md:p-6">
       <Dialog.Content
-        class="relative flex max-h-[94dvh] w-full max-w-4xl flex-col rounded-[2px] border border-nv-hairline-strong bg-nv-surface-elevated text-nv-on-dark">
+        class="relative flex max-h-[94dvh] w-full max-w-4xl flex-col rounded-[2px] border border-nv-hairline-strong bg-nv-surface-elevated text-nv-on-dark"
+        data-testid="lineup-modal">
         <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
 
         <header class="border-b border-white/15 bg-[#111111] p-4 md:px-5">
@@ -290,14 +365,9 @@
                 Startaufstellung &amp; Taktik
               </Dialog.Title>
               <Dialog.Description class="mt-0.5 text-xs text-nv-ash">
-                Optional vor dem Anpfiff: Formation wählen, Startelf anpassen oder bei Automatik bleiben.
+                Formation und Startelf für beide Teams anpassen und mit „Aufstellungen übernehmen“ direkt bestätigen.
               </Dialog.Description>
             </div>
-            <Dialog.CloseTrigger class="nv-btn-neutral size-11 shrink-0 p-0 text-lg" aria-label="Schließen">
-              <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 3l10 10M13 3L3 13" stroke-linecap="square" />
-              </svg>
-            </Dialog.CloseTrigger>
           </div>
 
           {#if options}
@@ -308,9 +378,13 @@
                   ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
                   : 'border-white/15 bg-black text-nv-on-dark hover:border-nv-hairline-strong'}"
                 onclick={() => switchSide("home")}>
-                <Logo name={options.home.club_name} size={20} />
+                {#if tournamentMode && homeCode}
+                  <NationLogo code={homeCode} name={options.home.club_name} size={20} />
+                {:else}
+                  <Logo name={options.home.club_name} size={20} />
+                {/if}
                 <span class="truncate">{options.home.club_name}</span>
-                {#if options.home.is_custom}
+                {#if options.home.is_custom || drafts.home.dirty}
                   <span
                     class="inline-block size-2 shrink-0 {activeSide === 'home' ? 'bg-black' : 'bg-nv-primary'}"
                     title="Eigene Aufstellung aktiv"></span>
@@ -322,9 +396,13 @@
                   ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
                   : 'border-white/15 bg-black text-nv-on-dark hover:border-nv-hairline-strong'}"
                 onclick={() => switchSide("away")}>
-                <Logo name={options.away.club_name} size={20} />
+                {#if tournamentMode && awayCode}
+                  <NationLogo code={awayCode} name={options.away.club_name} size={20} />
+                {:else}
+                  <Logo name={options.away.club_name} size={20} />
+                {/if}
                 <span class="truncate">{options.away.club_name}</span>
-                {#if options.away.is_custom}
+                {#if options.away.is_custom || drafts.away.dirty}
                   <span
                     class="inline-block size-2 shrink-0 {activeSide === 'away' ? 'bg-black' : 'bg-nv-primary'}"
                     title="Eigene Aufstellung aktiv"></span>
@@ -458,7 +536,11 @@
 
                           {#if player}
                             <div class="flex min-w-0 flex-1 items-center gap-2">
-                              <PlayerAvatar apiId={player.api_id} name={player.name} size={24} />
+                              <PlayerAvatar
+                                apiId={tournamentMode ? null : player.api_id}
+                                imageKey={tournamentMode ? player.api_id : null}
+                                name={player.name}
+                                size={24} />
                               <span class="truncate text-sm font-bold text-nv-on-dark">{player.name}</span>
                               <span class="nv-badge shrink-0 {positionBadgeClass(player.position)}">
                                 {player.position}
@@ -543,19 +625,14 @@
                   Zurücksetzen (Auto)
                 </button>
               {/if}
-              <button
-                type="button"
-                class="nv-btn-neutral"
-                onclick={onclose}>
-                Schließen
-              </button>
             </div>
             <button
               type="button"
               class="nv-btn-primary w-full sm:w-auto"
-              disabled={saving || draftStarters.length !== 11 || options.status === "played"}
+              disabled={saving || !canApplyLineups}
+              data-testid="lineup-apply-btn"
               onclick={saveLineup}>
-              {saving ? "Speichere …" : "Aufstellung übernehmen"}
+              {saving ? "Speichere …" : "Aufstellungen übernehmen"}
             </button>
           </footer>
         {/if}

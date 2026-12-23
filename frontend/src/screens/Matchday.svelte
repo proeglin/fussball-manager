@@ -58,6 +58,7 @@
   let manualLiveOpen = $state(false);
   let loadingSquads = $state(false);
   let squads = $state<Record<number, Squad>>({});
+  let activeLineupOptions = $state<MatchLineupOptions | null>(null);
 
   let reportMatchId = $state<number | null>(null);
   let finishing = $state(false);
@@ -134,6 +135,7 @@
     lineupOpen = false;
     manualLiveOpen = false;
     squads = {};
+    activeLineupOptions = null;
     error = "";
     loadMatches();
   });
@@ -159,6 +161,7 @@
     lineupOpen = false;
     manualLiveOpen = false;
     loadingSquads = true;
+    activeLineupOptions = null;
     error = "";
     try {
       const nextSquads: Record<number, Squad> = { ...squads };
@@ -166,6 +169,7 @@
         nextSquads[id] = await api.squad(id);
       }
       squads = nextSquads;
+      activeLineupOptions = await api.matchLineupOptions(m.id);
     } catch (e) {
       error = String(e);
     } finally {
@@ -199,6 +203,7 @@
   }
 
   async function handleLineupSaved(updated: MatchLineupOptions) {
+    activeLineupOptions = updated;
     await loadMatches();
     if (activeSelfMatch && activeSelfMatch.id === updated.match_id) {
       const fresh = allMatches.find((m) => m.id === updated.match_id);
@@ -429,6 +434,7 @@
         <button
           type="button"
           class="fs27-btn-flat min-h-8 px-3 py-1 text-[11px]"
+          data-testid="prematch-lineup-btn"
           onclick={() => (lineupOpen = true)}>
           Aufstellung
         </button>
@@ -495,6 +501,9 @@
   <ManualMatchModal
     match={activeSelfMatch}
     {squads}
+    defaultHomeStarterIds={activeLineupOptions?.home.starter_ids ?? []}
+    defaultAwayStarterIds={activeLineupOptions?.away.starter_ids ?? []}
+    onopenlineup={() => (lineupOpen = true)}
     onfinished={handleManualFinished} />
 {/if}
 

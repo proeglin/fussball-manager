@@ -2,18 +2,27 @@
   import {
     api,
     type DecisionType,
+    type MatchLineupOptions,
+    type MatchView,
+    type Squad,
     type TournamentCatalogEntry,
     type TournamentKind,
     type TournamentMatch,
     type TournamentMatchEvent,
     type TournamentView,
   } from "../lib/api";
+  import LineupModal from "../lib/LineupModal.svelte";
+  import ManualMatchModal from "../lib/ManualMatchModal.svelte";
   import NationLogo from "../lib/NationLogo.svelte";
   import PlayerAvatar from "../lib/PlayerAvatar.svelte";
   import { positionBadgeClass, positionLabel } from "../lib/positions";
   import { tournamentStorage } from "../lib/storage";
   import TournamentSquadModal from "../lib/TournamentSquadModal.svelte";
   import TrophyLogo from "../lib/TrophyLogo.svelte";
+  import { unlockAudio } from "../lib/matchAudio";
+
+  const TOURNAMENT_HOME_CLUB_ID = 1;
+  const TOURNAMENT_AWAY_CLUB_ID = 2;
 
   let {
     onback,
@@ -30,13 +39,27 @@
   let active = $state<TournamentView | null>(null);
   let viewMode = $state<"select" | "active">("select");
   let filter = $state<FilterKind>("all");
-  let tab = $state<ActiveTab>("groups");
+  let tab = $state<ActiveTab>("schedule");
   let selectedRound = $state<number>(1);
   let loading = $state(true);
   let busy = $state(false);
   let error = $state("");
   let squadModalTeam = $state<{ code: string; name: string } | null>(null);
   let expandedMatchIds = $state<Record<number, boolean>>({});
+
+  // FS27-konsistente Selbst-Simulation pro Spieltag (Gruppenphase UND K.o.-Runden)
+  let markedSelfIds = $state<Set<number>>(new Set());
+  let selfSimRound = $state<number | null>(null);
+  let selfSimQueue = $state<TournamentMatch[]>([]);
+  let queueTotal = $state(0);
+  let activeSelfMatch = $state<TournamentMatch | null>(null);
+  let preMatchOpen = $state(false);
+  let lineupOpen = $state(false);
+  let manualLiveOpen = $state(false);
+  let loadingSelfSetup = $state(false);
+  let activeLineupOptions = $state<MatchLineupOptions | null>(null);
+  let selfSquads = $state<Record<number, Squad>>({});
+  let latestSubmittedView = $state<TournamentView | null>(null);
 
   function openSquad(code: string, name: string) {
     squadModalTeam = { code, name };
@@ -90,6 +113,64 @@
     return active.matches.filter((m) => m.round_order === selectedRound);
   });
 
+  const selectedRoundOpenMatches = $derived(selectedRoundMatches.filter((m) => !m.played));
+  const selectedRoundPlayedMatches = $derived(selectedRoundMatches.filter((m) => m.played));
+
+  const selectedRoundInfo = $derived.by(() => {
+    if (!active) return null;
+    return active.rounds.find((r) => r.round_order === selectedRound) ?? null;
+  });
+
+  function markedCountForRound(roundOrder: number): number {
+    if (!active) return 0;
+    return active.matches.filter(
+      (m) => m.round_order === roundOrder && !m.played && markedSelfIds.has(m.id),
+    ).length;
+  }
+
+  const markedInSelectedRound = $derived(markedCountForRound(selectedRound));
+  const markedInCurrentRound = $derived(active ? markedCountForRound(active.current_round) : 0);
+
+  const activeSelfMatchView = $derived.by<MatchView | null>(() => {
+    if (!active || !activeSelfMatch) return null;
+    const m = activeSelfMatch;
+    const roundParts = [m.round_label];
+    if (m.group) roundParts.push(`Gruppe ${m.group}`);
+    else if (m.bracket_slot) roundParts.push(m.bracket_slot);
+    return {
+      id: m.id,
+      league_id: active.id,
+      matchday: m.round_order,
+      step: m.round_order,
+      round_name: roundParts.join(" · "),
+      knockout: m.knockout,
+      home_id: TOURNAMENT_HOME_CLUB_ID,
+      home_name: m.home_name,
+      away_id: TOURNAMENT_AWAY_CLUB_ID,
+      away_name: m.away_name,
+      status: m.played ? "played" : "scheduled",
+      home_goals: m.home_goals ?? 0,
+      away_goals: m.away_goals ?? 0,
+      winner_id: null,
+      manual: true,
+      date: null,
+      events: [],
+      stats: null,
+      home_lineup: activeLineupOptions?.home.is_custom
+        ? {
+            formation: activeLineupOptions.home.formation,
+            starter_ids: activeLineupOptions.home.starter_ids,
+          }
+        : (m.home_lineup ?? null),
+      away_lineup: activeLineupOptions?.away.is_custom
+        ? {
+            formation: activeLineupOptions.away.formation,
+            starter_ids: activeLineupOptions.away.starter_ids,
+          }
+        : (m.away_lineup ?? null),
+    };
+  });
+
   const knockoutRounds = $derived.by(() => {
     if (!active) return [];
     return active.rounds.filter((r) => r.stage !== "group");
@@ -141,14 +222,168 @@
     onachievements?.();
   }
 
+  function resetSelfSimState() {
+    markedSelfIds = new Set();
+    selfSimRound = null;
+    selfSimQueue = [];
+    queueTotal = 0;
+    activeSelfMatch = null;
+    preMatchOpen = false;
+    lineupOpen = false;
+    manualLiveOpen = false;
+    loadingSelfSetup = false;
+    activeLineupOptions = null;
+    selfSquads = {};
+    latestSubmittedView = null;
+  }
+
+  function toggleMatchSelection(m: TournamentMatch) {
+    if (m.played) return;
+    const next = new Set(markedSelfIds);
+    if (next.has(m.id)) {
+      next.delete(m.id);
+    } else {
+      next.add(m.id);
+    }
+    markedSelfIds = next;
+  }
+
+  async function openTournamentPreMatch(m: TournamentMatch) {
+    if (!active) return;
+    activeSelfMatch = m;
+    preMatchOpen = true;
+    lineupOpen = false;
+    manualLiveOpen = false;
+    loadingSelfSetup = true;
+    activeLineupOptions = null;
+    latestSubmittedView = null;
+    error = "";
+    try {
+      const opts = await api.tournamentMatchLineupOptions(m.id);
+      activeLineupOptions = opts;
+      selfSquads = {
+        [TOURNAMENT_HOME_CLUB_ID]: {
+          club: {
+            id: TOURNAMENT_HOME_CLUB_ID,
+            name: m.home_name,
+            short: m.home_code,
+            budget: 0,
+            league_id: active.id,
+          },
+          players: opts.home.players,
+        },
+        [TOURNAMENT_AWAY_CLUB_ID]: {
+          club: {
+            id: TOURNAMENT_AWAY_CLUB_ID,
+            name: m.away_name,
+            short: m.away_code,
+            budget: 0,
+            league_id: active.id,
+          },
+          players: opts.away.players,
+        },
+      };
+    } catch (e) {
+      error = String(e);
+    } finally {
+      loadingSelfSetup = false;
+    }
+  }
+
+  async function startRound(roundOrder: number) {
+    if (!active || busy || active.finished) return;
+    unlockAudio();
+    error = "";
+    const queue = active.matches.filter(
+      (m) => m.round_order === roundOrder && !m.played && markedSelfIds.has(m.id),
+    );
+    if (queue.length > 0) {
+      selfSimRound = roundOrder;
+      selfSimQueue = queue.slice(1);
+      queueTotal = queue.length;
+      await openTournamentPreMatch(queue[0]);
+      return;
+    }
+    await simulateSelectedRound(roundOrder);
+  }
+
+  function startTournamentKickoff() {
+    if (!activeSelfMatch || loadingSelfSetup) return;
+    unlockAudio();
+    preMatchOpen = false;
+    lineupOpen = false;
+    manualLiveOpen = true;
+  }
+
+  async function handleTournamentLineupSaved(updated: MatchLineupOptions) {
+    activeLineupOptions = updated;
+    try {
+      const refreshed = await api.tournamentState();
+      if (refreshed) {
+        active = refreshed;
+        if (activeSelfMatch) {
+          const fresh = refreshed.matches.find((x) => x.id === activeSelfMatch!.id);
+          if (fresh) activeSelfMatch = fresh;
+        }
+      }
+      await tournamentStorage.persistFromCore();
+    } catch {
+      // Auto-Save im Browser kann z. B. im privaten Modus fehlschlagen
+    }
+    onachievements?.();
+  }
+
+  async function handleTournamentManualFinished() {
+    manualLiveOpen = false;
+    const finishedId = activeSelfMatch?.id ?? null;
+    if (finishedId !== null) {
+      const nextMarked = new Set(markedSelfIds);
+      nextMarked.delete(finishedId);
+      markedSelfIds = nextMarked;
+    }
+    const targetRound = selfSimRound;
+    activeSelfMatch = null;
+    if (latestSubmittedView) {
+      await persistAfterChange(latestSubmittedView);
+      latestSubmittedView = null;
+    }
+
+    if (selfSimQueue.length > 0 && active) {
+      const [nextMatch, ...rest] = selfSimQueue;
+      selfSimQueue = rest;
+      const fresh = active.matches.find((x) => x.id === nextMatch.id) ?? nextMatch;
+      await openTournamentPreMatch(fresh);
+      return;
+    }
+
+    selfSimRound = null;
+    if (
+      targetRound !== null &&
+      active &&
+      !active.finished &&
+      active.matches.some((m) => m.round_order === targetRound && !m.played)
+    ) {
+      await simulateSelectedRound(targetRound);
+    }
+  }
+
+  function cancelTournamentPreMatch() {
+    preMatchOpen = false;
+    lineupOpen = false;
+    activeSelfMatch = null;
+    selfSimQueue = [];
+    selfSimRound = null;
+  }
+
   async function startTournament(id: string) {
     busy = true;
     error = "";
+    resetSelfSimState();
     try {
       const seed = Math.floor(Math.random() * 1e9) + 1;
       const view = await api.tournamentStart(id, seed);
       selectedRound = 1;
-      tab = "groups";
+      tab = "schedule";
       viewMode = "active";
       await persistAfterChange(view);
     } catch (e) {
@@ -162,7 +397,7 @@
     if (!active) return;
     syncDrafts(active);
     selectedRound = active.current_round;
-    tab = active.group_stage_complete ? "knockout" : "groups";
+    tab = active.finished ? "knockout" : "schedule";
     viewMode = "active";
   }
 
@@ -468,22 +703,24 @@
         <button
           type="button"
           role="tab"
-          aria-selected={tab === "groups"}
-          class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'groups'
-            ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
-            : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
-          onclick={() => (tab = "groups")}>
-          Gruppen &amp; Tabellen ({active.groups.length})
-        </button>
-        <button
-          type="button"
-          role="tab"
           aria-selected={tab === "schedule"}
           class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'schedule'
             ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
             : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+          data-testid="hist-tab-schedule"
           onclick={() => (tab = "schedule")}>
-          Spielplan &amp; Ergebnisse
+          Spieltag &amp; Spielplan
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "groups"}
+          class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'groups'
+            ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+            : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+          data-testid="hist-tab-groups"
+          onclick={() => (tab = "groups")}>
+          Gruppen &amp; Tabellen ({active.groups.length})
         </button>
         <button
           type="button"
@@ -492,6 +729,7 @@
           class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'knockout'
             ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
             : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+          data-testid="hist-tab-knockout"
           onclick={() => (tab = "knockout")}>
           K.o.-Runde {active.group_stage_complete ? `(${knockoutRounds.length})` : "(nach Gruppen)"}
         </button>
@@ -502,6 +740,7 @@
           class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'scorers'
             ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
             : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+          data-testid="hist-tab-scorers"
           onclick={() => (tab = "scorers")}>
           Torschützen ({active.top_scorers?.length ?? 0})
         </button>
@@ -512,8 +751,13 @@
           type="button"
           class="nv-btn-primary px-4 text-sm"
           disabled={busy}
-          onclick={() => simulateSelectedRound(active!.current_round)}>
-          {active.current_round_label} simulieren
+          data-testid="hist-start-current-round-btn"
+          onclick={() => startRound(active!.current_round)}>
+          {#if markedInCurrentRound > 0}
+            {active.current_round_label} starten ({markedInCurrentRound} selbst) ▶
+          {:else}
+            {active.current_round_label} starten ▶
+          {/if}
         </button>
       {/if}
     </div>
@@ -647,226 +891,295 @@
       <div class="flex flex-wrap items-center gap-2">
         {#each active.rounds as r (r.round_order)}
           {@const isSelected = selectedRound === r.round_order}
+          {@const rMarked = markedCountForRound(r.round_order)}
           <button
             type="button"
             class="touch rounded-[2px] border px-3 text-xs font-bold transition-colors nv-num {isSelected
               ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
               : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+            data-testid="hist-round-btn"
+            data-round-order={r.round_order}
             onclick={() => (selectedRound = r.round_order)}>
             {r.label}
             <span class="ml-1.5 opacity-80">({r.played_matches}/{r.total_matches})</span>
+            {#if rMarked > 0}
+              <span
+                class="ml-1.5 inline-block rounded-[2px] px-1 text-[10px] font-black {isSelected
+                  ? 'bg-black/25 text-black'
+                  : 'bg-[#76B900] text-[#0B0D0F]'}">
+                ● {rMarked}
+              </span>
+            {/if}
           </button>
         {/each}
       </div>
 
-      <!-- Spiele der gewählten Runde -->
-      <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        {#each selectedRoundMatches as m (m.id)}
-          {@const draft = drafts[m.id] ?? { home: m.home_goals != null ? String(m.home_goals) : "", away: m.away_goals != null ? String(m.away_goals) : "", penWinner: m.winner_code ?? m.home_code }}
-          {@const editable = canEditMatch(m)}
-          {@const draftDraw = m.knockout && draft.home !== "" && draft.away !== "" && Number.parseInt(draft.home, 10) === Number.parseInt(draft.away, 10)}
-          <div class="nv-panel flex flex-col gap-3 p-4">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="nv-badge border border-white/15 bg-[#121212] text-nv-ash">
-                {#if m.group}
-                  Gruppe {m.group}
-                {:else}
-                  {m.bracket_slot ?? m.round_label}
-                {/if}
-              </span>
-              {#if m.played}
+      <!-- Offene Spiele der gewählten Runde: FS27-Kachel-Auswahl (KI-SIM ↔ ● SELBST) -->
+      {#if selectedRoundOpenMatches.length > 0}
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-[#c7cfd7]">
+              {#if markedInSelectedRound > 0}
+                <strong class="text-[#76B900]">{markedInSelectedRound}</strong>
+                {markedInSelectedRound === 1 ? "Partie" : "Partien"} zum Selbst-Simulieren markiert · übrige per KI
+              {:else}
+                Spiele anklicken zum Selbst-Simulieren (KI-SIM ↔ ● SELBST)
+              {/if}
+            </span>
+            <button
+              type="button"
+              class="fs27-cta"
+              disabled={busy}
+              data-testid="hist-start-round-btn"
+              onclick={() => startRound(selectedRound)}>
+              {busy
+                ? "Simuliere Spieltag …"
+                : markedInSelectedRound > 0
+                  ? `${selectedRoundInfo?.label ?? active.current_round_label} starten (${markedInSelectedRound} selbst) ▶`
+                  : `${selectedRoundInfo?.label ?? active.current_round_label} starten ▶`}
+            </button>
+          </div>
+
+          <div class="hist-md-grid" data-testid="hist-matchday-grid">
+            {#each selectedRoundOpenMatches as m (m.id)}
+              {@const isSelf = markedSelfIds.has(m.id)}
+              <button
+                type="button"
+                class="hist-md-tile {isSelf ? 'is-self' : ''}"
+                data-testid="hist-match-tile-open"
+                data-match-id={m.id}
+                data-mode={isSelf ? "self" : "ai"}
+                aria-pressed={isSelf}
+                onclick={() => toggleMatchSelection(m)}>
+                <div class="hist-md-top">
+                  <span class="truncate">
+                    {#if m.group}
+                      Gruppe {m.group}
+                    {:else}
+                      {m.bracket_slot ?? m.round_label}
+                    {/if}
+                  </span>
+                  <span class="hist-md-badge">{isSelf ? "● SELBST" : "KI-SIM"}</span>
+                </div>
+                <div class="hist-md-teams">
+                  <span class="hist-md-team">
+                    <NationLogo code={m.home_code} name={m.home_name} size={18} />
+                    <span class="truncate">{m.home_name}</span>
+                  </span>
+                  <span class="vs">vs</span>
+                  <span class="hist-md-team">
+                    <NationLogo code={m.away_code} name={m.away_name} size={18} />
+                    <span class="truncate">{m.away_name}</span>
+                  </span>
+                </div>
+              </button>
+            {/each}
+          </div>
+        </div>
+      {/if}
+
+      <!-- Gespielte Partien der gewählten Runde (Ergebnisse, Torschützen & Spielberichte) -->
+      {#if selectedRoundPlayedMatches.length > 0}
+        <div class="grid grid-cols-1 gap-3 lg:grid-cols-2" data-testid="hist-played-matches">
+          {#each selectedRoundPlayedMatches as m (m.id)}
+            {@const draft = drafts[m.id] ?? { home: m.home_goals != null ? String(m.home_goals) : "", away: m.away_goals != null ? String(m.away_goals) : "", penWinner: m.winner_code ?? m.home_code }}
+            {@const editable = canEditMatch(m)}
+            {@const draftDraw = m.knockout && draft.home !== "" && draft.away !== "" && Number.parseInt(draft.home, 10) === Number.parseInt(draft.away, 10)}
+            <div class="nv-panel flex flex-col gap-3 p-4" data-testid="hist-match-card-played" data-match-id={m.id}>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="nv-badge border border-white/15 bg-[#121212] text-nv-ash">
+                  {#if m.group}
+                    Gruppe {m.group}
+                  {:else}
+                    {m.bracket_slot ?? m.round_label}
+                  {/if}
+                </span>
                 <span class="nv-badge border border-nv-primary/40 bg-nv-primary/15 text-nv-primary">
                   Beendet {decisionBadge(m.decision, m)}
                 </span>
-              {:else}
-                <span class="text-nv-ash">Offen</span>
+              </div>
+
+              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                <div class="text-right">
+                  <button
+                    type="button"
+                    class="inline-flex min-h-9 items-center justify-end gap-2 py-1 text-right text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.home_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
+                    title="Kader von {m.home_name} anzeigen"
+                    onclick={() => openSquad(m.home_code, m.home_name)}>
+                    <span>{m.home_name}</span>
+                    <NationLogo code={m.home_code} name={m.home_name} size={22} />
+                  </button>
+                  <div class="text-[11px] text-nv-ash">{m.home_code}</div>
+                </div>
+
+                <div
+                  class="nv-num min-w-20 rounded-[2px] border border-white/15 bg-[#101010] px-3 py-1.5 text-center text-lg font-bold text-nv-on-dark"
+                  data-testid="hist-match-score">
+                  {m.home_goals} : {m.away_goals}
+                </div>
+
+                <div class="text-left">
+                  <button
+                    type="button"
+                    class="inline-flex min-h-9 items-center justify-start gap-2 py-1 text-left text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.away_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
+                    title="Kader von {m.away_name} anzeigen"
+                    onclick={() => openSquad(m.away_code, m.away_name)}>
+                    <NationLogo code={m.away_code} name={m.away_name} size={22} />
+                    <span>{m.away_name}</span>
+                  </button>
+                  <div class="text-[11px] text-nv-ash">{m.away_code}</div>
+                </div>
+              </div>
+
+              {#if (m.events?.length ?? 0) > 0}
+                {@const goals = goalEvents(m)}
+                {@const cards = cardEvents(m)}
+                {@const isExpanded = Boolean(expandedMatchIds[m.id])}
+                <div class="space-y-2 border-t border-white/10 pt-2">
+                  {#if goals.length > 0}
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                      <div class="space-y-1 text-right">
+                        {#each goals.filter((e) => (e.team_code === m.home_code) !== Boolean(e.own_goal)) as ev, idx (idx)}
+                          <div class="flex items-center justify-end gap-1.5">
+                            <span class="truncate font-semibold text-nv-on-dark">
+                              {ev.player_name}{#if ev.own_goal} (ET){:else if ev.penalty} (E){/if}
+                            </span>
+                            <span class="nv-num shrink-0 text-[11px] font-bold text-nv-primary">{ev.minute}'</span>
+                          </div>
+                        {/each}
+                      </div>
+                      <div class="space-y-1 text-left">
+                        {#each goals.filter((e) => (e.team_code === m.away_code) !== Boolean(e.own_goal)) as ev, idx (idx)}
+                          <div class="flex items-center justify-start gap-1.5">
+                            <span class="nv-num shrink-0 text-[11px] font-bold text-nv-primary">{ev.minute}'</span>
+                            <span class="truncate font-semibold text-nv-on-dark">
+                              {ev.player_name}{#if ev.own_goal} (ET){:else if ev.penalty} (E){/if}
+                            </span>
+                          </div>
+                        {/each}
+                      </div>
+                    </div>
+                  {/if}
+
+                  <div class="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      class="inline-flex min-h-9 items-center py-1.5 text-xs font-bold text-nv-primary underline-offset-2 hover:underline"
+                      aria-expanded={isExpanded}
+                      onclick={() => toggleMatchReport(m.id)}>
+                      {isExpanded ? "▾ Spielbericht ausblenden" : "▸ Spielbericht & Ereignisse"}
+                    </button>
+                    <span class="text-[11px] text-nv-ash nv-num">
+                      {goals.length} {goals.length === 1 ? "Tor" : "Tore"} · {cards.length} {cards.length === 1 ? "Karte" : "Karten"}
+                    </span>
+                  </div>
+
+                  {#if isExpanded}
+                    <div class="space-y-1.5 rounded-[2px] border border-white/10 bg-[#0d0d0d] p-2.5 text-xs">
+                      {#each m.events ?? [] as ev, idx (idx)}
+                        <div class="flex items-center justify-between gap-2 border-b border-white/5 pb-1 last:border-b-0 last:pb-0">
+                          <div class="flex min-w-0 items-center gap-2">
+                            <span class="nv-num w-8 shrink-0 font-bold text-nv-primary">{ev.minute}'</span>
+                            <PlayerAvatar imageKey={ev.image_key} name={ev.player_name} size={22} />
+                            <div class="min-w-0">
+                              <span class="font-bold text-nv-on-dark">{ev.player_name}</span>
+                              {#if ev.kind === "goal"}
+                                <span class="ml-1 text-nv-primary">
+                                  Tor{#if ev.own_goal} (Eigentor){:else if ev.penalty} (Elfmeter){/if}
+                                </span>
+                                {#if ev.assist_name}
+                                  <span class="ml-1 text-nv-ash">· Vorlage: {ev.assist_name}</span>
+                                {/if}
+                              {:else if ev.kind === "yellow_card"}
+                                <span class="ml-1 font-bold text-nv-warning-bright">Gelbe Karte</span>
+                              {:else if ev.kind === "red_card"}
+                                <span class="ml-1 font-bold text-nv-error">Rote Karte</span>
+                              {:else if ev.kind === "substitution"}
+                                <span class="ml-1 text-nv-on-dark-mute">
+                                  Wechsel → <strong class="text-nv-on-dark">{ev.player_in_name ?? ""}</strong>
+                                </span>
+                              {:else if ev.kind === "injury"}
+                                <span class="ml-1 font-bold text-nv-warning-bright">Verletzung</span>
+                              {:else}
+                                <span class="ml-1 text-nv-ash">Elfmeter verschossen</span>
+                              {/if}
+                            </div>
+                          </div>
+                          <span class="nv-badge shrink-0 border border-white/12 bg-[#141414] text-[10px] text-nv-ash">
+                            {ev.team_code}
+                          </span>
+                        </div>
+                      {/each}
+                    </div>
+                  {/if}
+                </div>
+              {/if}
+
+              {#if m.stats}
+                <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-[11px] text-nv-ash nv-num">
+                  <span>Chancen: {m.stats.home_chances}:{m.stats.away_chances}</span>
+                  <span>Zweikämpfe: {m.stats.home_duels_pct}% : {m.stats.away_duels_pct}%</span>
+                  <span>Gelb: {m.stats.home_yellow}:{m.stats.away_yellow}{#if m.stats.home_red + m.stats.away_red > 0} · Rot: {m.stats.home_red}:{m.stats.away_red}{/if}</span>
+                </div>
+              {/if}
+
+              {#if editable}
+                <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <input
+                      type="number"
+                      min="0"
+                      max="20"
+                      aria-label="Tore {m.home_name}"
+                      placeholder="0"
+                      class="touch nv-num w-14 rounded-[2px] border border-white/20 bg-[#0d0d0d] px-2 text-center text-sm font-bold text-nv-on-dark"
+                      value={draft.home}
+                      oninput={(e) => {
+                        const cur = ensureDraft(m);
+                        cur.home = (e.currentTarget as HTMLInputElement).value;
+                      }}
+                    />
+                    <span class="font-bold text-nv-ash">:</span>
+                    <input
+                      type="number"
+                      min="0"
+                      max="20"
+                      aria-label="Tore {m.away_name}"
+                      placeholder="0"
+                      class="touch nv-num w-14 rounded-[2px] border border-white/20 bg-[#0d0d0d] px-2 text-center text-sm font-bold text-nv-on-dark"
+                      value={draft.away}
+                      oninput={(e) => {
+                        const cur = ensureDraft(m);
+                        cur.away = (e.currentTarget as HTMLInputElement).value;
+                      }}
+                    />
+                    {#if draftDraw}
+                      <select
+                        aria-label="Sieger Elfmeterschießen"
+                        class="touch rounded-[2px] border border-nv-primary bg-[#0d0d0d] px-2 text-xs font-bold text-nv-on-dark"
+                        value={draft.penWinner}
+                        onchange={(e) => {
+                          const cur = ensureDraft(m);
+                          cur.penWinner = (e.currentTarget as HTMLSelectElement).value;
+                        }}>
+                        <option value={m.home_code}>n. E. {m.home_code}</option>
+                        <option value={m.away_code}>n. E. {m.away_code}</option>
+                      </select>
+                    {/if}
+                    <button
+                      type="button"
+                      class="nv-btn-neutral px-3 text-xs"
+                      disabled={busy}
+                      onclick={() => saveManualResult(m)}>
+                      Korrigieren
+                    </button>
+                  </div>
+                </div>
               {/if}
             </div>
-
-            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-              <div class="text-right">
-                <button
-                  type="button"
-                  class="inline-flex min-h-9 items-center justify-end gap-2 py-1 text-right text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.home_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
-                  title="Kader von {m.home_name} anzeigen"
-                  onclick={() => openSquad(m.home_code, m.home_name)}>
-                  <span>{m.home_name}</span>
-                  <NationLogo code={m.home_code} name={m.home_name} size={22} />
-                </button>
-                <div class="text-[11px] text-nv-ash">{m.home_code}</div>
-              </div>
-
-              <div class="nv-num min-w-20 rounded-[2px] border border-white/15 bg-[#101010] px-3 py-1.5 text-center text-lg font-bold text-nv-on-dark">
-                {#if m.played}
-                  {m.home_goals} : {m.away_goals}
-                {:else}
-                  – : –
-                {/if}
-              </div>
-
-              <div class="text-left">
-                <button
-                  type="button"
-                  class="inline-flex min-h-9 items-center justify-start gap-2 py-1 text-left text-sm font-bold underline-offset-2 hover:text-nv-primary hover:underline {m.winner_code === m.away_code ? 'text-nv-primary' : 'text-nv-on-dark'}"
-                  title="Kader von {m.away_name} anzeigen"
-                  onclick={() => openSquad(m.away_code, m.away_name)}>
-                  <NationLogo code={m.away_code} name={m.away_name} size={22} />
-                  <span>{m.away_name}</span>
-                </button>
-                <div class="text-[11px] text-nv-ash">{m.away_code}</div>
-              </div>
-            </div>
-
-            {#if m.played && (m.events?.length ?? 0) > 0}
-              {@const goals = goalEvents(m)}
-              {@const cards = cardEvents(m)}
-              {@const isExpanded = Boolean(expandedMatchIds[m.id])}
-              <div class="space-y-2 border-t border-white/10 pt-2">
-                {#if goals.length > 0}
-                  <div class="grid grid-cols-2 gap-2 text-xs">
-                    <div class="space-y-1 text-right">
-                      {#each goals.filter((e) => e.team_code === m.home_code) as ev, idx (idx)}
-                        <div class="flex items-center justify-end gap-1.5">
-                          <span class="truncate font-semibold text-nv-on-dark">
-                            {ev.player_name}{#if ev.penalty} (E){/if}
-                          </span>
-                          <span class="nv-num shrink-0 text-[11px] font-bold text-nv-primary">{ev.minute}'</span>
-                        </div>
-                      {/each}
-                    </div>
-                    <div class="space-y-1 text-left">
-                      {#each goals.filter((e) => e.team_code === m.away_code) as ev, idx (idx)}
-                        <div class="flex items-center justify-start gap-1.5">
-                          <span class="nv-num shrink-0 text-[11px] font-bold text-nv-primary">{ev.minute}'</span>
-                          <span class="truncate font-semibold text-nv-on-dark">
-                            {ev.player_name}{#if ev.penalty} (E){/if}
-                          </span>
-                        </div>
-                      {/each}
-                    </div>
-                  </div>
-                {/if}
-
-                <div class="flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    class="inline-flex min-h-9 items-center py-1.5 text-xs font-bold text-nv-primary underline-offset-2 hover:underline"
-                    aria-expanded={isExpanded}
-                    onclick={() => toggleMatchReport(m.id)}>
-                    {isExpanded ? "▾ Spielbericht ausblenden" : "▸ Spielbericht & Ereignisse"}
-                  </button>
-                  <span class="text-[11px] text-nv-ash nv-num">
-                    {goals.length} {goals.length === 1 ? "Tor" : "Tore"} · {cards.length} {cards.length === 1 ? "Karte" : "Karten"}
-                  </span>
-                </div>
-
-                {#if isExpanded}
-                  <div class="space-y-1.5 rounded-[2px] border border-white/10 bg-[#0d0d0d] p-2.5 text-xs">
-                    {#each m.events ?? [] as ev, idx (idx)}
-                      <div class="flex items-center justify-between gap-2 border-b border-white/5 pb-1 last:border-b-0 last:pb-0">
-                        <div class="flex min-w-0 items-center gap-2">
-                          <span class="nv-num w-8 shrink-0 font-bold text-nv-primary">{ev.minute}'</span>
-                          <PlayerAvatar imageKey={ev.image_key} name={ev.player_name} size={22} />
-                          <div class="min-w-0">
-                            <span class="font-bold text-nv-on-dark">{ev.player_name}</span>
-                            {#if ev.kind === "goal"}
-                              <span class="ml-1 text-nv-primary">
-                                Tor{#if ev.penalty} (Elfmeter){/if}
-                              </span>
-                              {#if ev.assist_name}
-                                <span class="ml-1 text-nv-ash">· Vorlage: {ev.assist_name}</span>
-                              {/if}
-                            {:else if ev.kind === "yellow_card"}
-                              <span class="ml-1 font-bold text-nv-warning-bright">Gelbe Karte</span>
-                            {:else}
-                              <span class="ml-1 font-bold text-nv-error">Rote Karte</span>
-                            {/if}
-                          </div>
-                        </div>
-                        <span class="nv-badge shrink-0 border border-white/12 bg-[#141414] text-[10px] text-nv-ash">
-                          {ev.team_code}
-                        </span>
-                      </div>
-                    {/each}
-                  </div>
-                {/if}
-              </div>
-            {/if}
-
-            {#if m.stats}
-              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-[11px] text-nv-ash nv-num">
-                <span>Chancen: {m.stats.home_chances}:{m.stats.away_chances}</span>
-                <span>Zweikämpfe: {m.stats.home_duels_pct}% : {m.stats.away_duels_pct}%</span>
-                <span>Gelb: {m.stats.home_yellow}:{m.stats.away_yellow}{#if m.stats.home_red + m.stats.away_red > 0} · Rot: {m.stats.home_red}:{m.stats.away_red}{/if}</span>
-              </div>
-            {/if}
-
-            {#if editable}
-              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <input
-                    type="number"
-                    min="0"
-                    max="20"
-                    aria-label="Tore {m.home_name}"
-                    placeholder="0"
-                    class="touch nv-num w-14 rounded-[2px] border border-white/20 bg-[#0d0d0d] px-2 text-center text-sm font-bold text-nv-on-dark"
-                    value={draft.home}
-                    oninput={(e) => {
-                      const cur = ensureDraft(m);
-                      cur.home = (e.currentTarget as HTMLInputElement).value;
-                    }}
-                  />
-                  <span class="font-bold text-nv-ash">:</span>
-                  <input
-                    type="number"
-                    min="0"
-                    max="20"
-                    aria-label="Tore {m.away_name}"
-                    placeholder="0"
-                    class="touch nv-num w-14 rounded-[2px] border border-white/20 bg-[#0d0d0d] px-2 text-center text-sm font-bold text-nv-on-dark"
-                    value={draft.away}
-                    oninput={(e) => {
-                      const cur = ensureDraft(m);
-                      cur.away = (e.currentTarget as HTMLInputElement).value;
-                    }}
-                  />
-                  {#if draftDraw}
-                    <select
-                      aria-label="Sieger Elfmeterschießen"
-                      class="touch rounded-[2px] border border-nv-primary bg-[#0d0d0d] px-2 text-xs font-bold text-nv-on-dark"
-                      value={draft.penWinner}
-                      onchange={(e) => {
-                        const cur = ensureDraft(m);
-                        cur.penWinner = (e.currentTarget as HTMLSelectElement).value;
-                      }}>
-                      <option value={m.home_code}>n. E. {m.home_code}</option>
-                      <option value={m.away_code}>n. E. {m.away_code}</option>
-                    </select>
-                  {/if}
-                  <button
-                    type="button"
-                    class="nv-btn-neutral px-3 text-xs"
-                    disabled={busy}
-                    onclick={() => saveManualResult(m)}>
-                    Eintragen
-                  </button>
-                </div>
-
-                {#if !m.played}
-                  <button
-                    type="button"
-                    class="nv-btn-outline px-3 text-xs"
-                    disabled={busy}
-                    onclick={() => simulateSingleMatch(m.id)}>
-                    Spiel simulieren
-                  </button>
-                {/if}
-              </div>
-            {/if}
-          </div>
-        {/each}
-      </div>
+          {/each}
+        </div>
+      {/if}
     {:else if tab === "knockout"}
       <!-- K.o.-Runden-Ansicht -->
       {#if !active.group_stage_complete}
@@ -881,8 +1194,8 @@
               type="button"
               class="nv-btn-primary px-5 text-sm"
               disabled={busy}
-              onclick={() => simulateSelectedRound(active!.current_round)}>
-              {active.current_round_label} simulieren
+              onclick={() => startRound(active!.current_round)}>
+              {active.current_round_label} starten ▶
             </button>
           </div>
         </div>
@@ -899,16 +1212,31 @@
 
               {#each matchesForRound(r.round_order) as m (m.id)}
                 {@const isFinal = m.stage === "final"}
+                {@const isSelf = !m.played && markedSelfIds.has(m.id)}
                 <div
-                  class="nv-panel space-y-2 p-3 {isFinal
-                    ? 'border-nv-primary bg-[#121a08]'
-                    : ''}">
-                  <div class="flex items-center justify-between text-[11px]">
+                  class="nv-panel space-y-2 p-3 {isSelf
+                    ? 'hist-ko-self'
+                    : isFinal
+                      ? 'border-nv-primary bg-[#121a08]'
+                      : ''}"
+                  data-match-id={m.id}>
+                  <div class="flex items-center justify-between gap-2 text-[11px]">
                     <span class="font-bold uppercase tracking-wider text-nv-ash">
                       {m.bracket_slot ?? r.label}
                     </span>
                     {#if m.played && decisionBadge(m.decision, m)}
                       <span class="font-bold text-nv-primary">{decisionBadge(m.decision, m)}</span>
+                    {:else if !m.played}
+                      <button
+                        type="button"
+                        class="hist-md-badge {isSelf ? 'is-self' : ''}"
+                        data-testid="hist-ko-match-toggle"
+                        data-match-id={m.id}
+                        data-mode={isSelf ? "self" : "ai"}
+                        aria-pressed={isSelf}
+                        onclick={() => toggleMatchSelection(m)}>
+                        {isSelf ? "● SELBST" : "KI-SIM"}
+                      </button>
                     {/if}
                   </div>
 
@@ -965,19 +1293,18 @@
                     <div class="flex gap-1.5 pt-1">
                       <button
                         type="button"
-                        class="nv-btn-primary flex-1 px-2 text-xs"
-                        disabled={busy}
-                        onclick={() => simulateSingleMatch(m.id)}>
-                        Simulieren
+                        class="flex-1 rounded-[2px] border px-2 py-1.5 text-xs font-bold transition-colors {isSelf
+                          ? 'border-[#76B900] bg-[#76B900] text-[#0B0D0F]'
+                          : 'border-white/20 bg-[#14181D] text-nv-on-dark hover:border-[#76B900]'}"
+                        onclick={() => toggleMatchSelection(m)}>
+                        {isSelf ? "● SELBST aktiv" : "Selbst simulieren"}
                       </button>
                       <button
                         type="button"
                         class="nv-btn-neutral px-2.5 text-xs"
-                        onclick={() => {
-                          selectedRound = m.round_order;
-                          tab = "schedule";
-                        }}>
-                        Eintragen
+                        disabled={busy}
+                        onclick={() => simulateSingleMatch(m.id)}>
+                        KI-Sim
                       </button>
                     </div>
                   {/if}
@@ -1061,9 +1388,222 @@
       onloaded={() => onachievements?.()}
       onclose={() => (squadModalTeam = null)} />
   {/if}
+
+  <!-- Pre-Match-Anpfiff-Dialog für selbst simulierte Turnierspiele -->
+  {#if preMatchOpen && active && activeSelfMatch}
+    {@const idxInQueue = queueTotal - selfSimQueue.length}
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="hist-prematch-title"
+      data-testid="pre-match-modal">
+      <div class="relative w-full max-w-lg border border-[#76B900] bg-[#14181D] p-5 text-[#F4F6F8]">
+        <span class="absolute top-0 left-0 size-3 bg-[#76B900]" aria-hidden="true"></span>
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="fs27-kicker">
+              Selbst-Simulation · Partie {idxInQueue} von {queueTotal}
+            </div>
+            <h3 id="hist-prematch-title" class="fs27-head" style="margin: 0; font-size: 16px;">
+              {active.name} · {activeSelfMatch.group
+                ? `Gruppe ${activeSelfMatch.group}`
+                : (activeSelfMatch.bracket_slot ?? activeSelfMatch.round_label)}
+            </h3>
+          </div>
+          <button
+            type="button"
+            class="fs27-btn-flat min-h-8 px-2.5 py-1 text-[11px]"
+            aria-label="Abbrechen"
+            onclick={cancelTournamentPreMatch}>
+            ✕
+          </button>
+        </div>
+
+        <div class="mb-3 flex flex-wrap items-center justify-center gap-3 border border-[#2B333B] bg-[#0D1014] p-4">
+          <div class="flex items-center gap-2 font-bold">
+            <NationLogo code={activeSelfMatch.home_code} name={activeSelfMatch.home_name} size={28} />
+            <span>{activeSelfMatch.home_name}</span>
+          </div>
+          <span class="bg-[#76B900] px-3 py-1 text-base font-black text-[#0B0D0F]">VS</span>
+          <div class="flex items-center gap-2 font-bold">
+            <span>{activeSelfMatch.away_name}</span>
+            <NationLogo code={activeSelfMatch.away_code} name={activeSelfMatch.away_name} size={28} />
+          </div>
+        </div>
+
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border border-[#2B333B] bg-[#101418] px-3 py-2 text-xs">
+          <span class="text-[#9AA4AE]">
+            {#if activeLineupOptions?.home.is_custom || activeLineupOptions?.away.is_custom}
+              <strong class="text-[#76B900]">Eigene Startaufstellung aktiv</strong>
+            {:else}
+              Startelf: Automatik (optional vor Anpfiff anpassen)
+            {/if}
+          </span>
+          <button
+            type="button"
+            class="fs27-btn-flat min-h-8 px-3 py-1 text-[11px]"
+            data-testid="prematch-lineup-btn"
+            onclick={() => (lineupOpen = true)}>
+            Aufstellung
+          </button>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button
+            type="button"
+            class="fs27-cta"
+            disabled={loadingSelfSetup}
+            data-testid="kickoff-btn"
+            onclick={startTournamentKickoff}>
+            {loadingSelfSetup ? "Kader wird geladen …" : "Anpfiff ▶"}
+          </button>
+        </div>
+      </div>
+    </div>
+  {/if}
+
+  {#if lineupOpen && activeSelfMatch}
+    <LineupModal
+      matchId={activeSelfMatch.id}
+      initialSide="home"
+      tournamentMode={true}
+      homeCode={activeSelfMatch.home_code}
+      awayCode={activeSelfMatch.away_code}
+      onclose={() => (lineupOpen = false)}
+      onsaved={handleTournamentLineupSaved} />
+  {/if}
+
+  {#if manualLiveOpen && activeSelfMatch && activeSelfMatchView}
+    <ManualMatchModal
+      match={activeSelfMatchView}
+      squads={selfSquads}
+      logoKind="nation"
+      homeCode={activeSelfMatch.home_code}
+      awayCode={activeSelfMatch.away_code}
+      defaultHomeStarterIds={activeLineupOptions?.home.starter_ids ?? []}
+      defaultAwayStarterIds={activeLineupOptions?.away.starter_ids ?? []}
+      onopenlineup={() => (lineupOpen = true)}
+      onsubmit={async (evs, winId) => {
+        const updatedView = await api.tournamentSubmitMatch(activeSelfMatch!.id, evs, winId);
+        latestSubmittedView = updatedView;
+        const um = updatedView.matches.find((x) => x.id === activeSelfMatch!.id);
+        return {
+          home_goals: um?.home_goals ?? 0,
+          away_goals: um?.away_goals ?? 0,
+        };
+      }}
+      onfinished={handleTournamentManualFinished} />
+  {/if}
 </section>
 
 <style>
+  .hist-md-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hist-md-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 11px;
+    background: rgba(20, 24, 29, 0.93);
+    border: 1px solid #2b333b;
+    color: #f4f6f8;
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .hist-md-tile:hover {
+    border-color: #76b900;
+  }
+
+  .hist-md-tile.is-self {
+    background: rgba(118, 185, 0, 0.19);
+    border-color: #76b900;
+    box-shadow: inset 3px 0 0 #76b900;
+  }
+
+  .hist-md-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8a95a1;
+  }
+
+  .hist-md-badge {
+    padding: 2px 6px;
+    font-size: 9.5px;
+    font-weight: 800;
+    background: #232a31;
+    color: #9aa4ae;
+    flex-shrink: 0;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .hist-md-tile.is-self .hist-md-badge,
+  .hist-md-badge.is-self {
+    background: #76b900;
+    color: #0b0d0f;
+  }
+
+  .hist-ko-self {
+    border-color: #76b900 !important;
+    background: rgba(118, 185, 0, 0.14) !important;
+    box-shadow: inset 3px 0 0 #76b900;
+  }
+
+  .hist-md-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #f4f6f8;
+    min-width: 0;
+  }
+
+  .hist-md-team {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .hist-md-teams .vs {
+    color: #76b900;
+    font-size: 10px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    .hist-md-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .hist-md-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .hist-header {
     background: rgba(20, 24, 29, 0.94);
     border: 1px solid #2b333b;

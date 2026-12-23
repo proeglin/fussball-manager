@@ -74,6 +74,18 @@ export const api = {
       away_goals,
       penalty_winner: penalty_winner ?? undefined,
     }),
+  tournamentSubmitMatch: (match_id: number, events: T.MatchEvent[], winner_id?: number) =>
+    call<T.TournamentView>("tournament_submit_match", { match_id, events, winner_id }),
+  tournamentMatchLineupOptions: (match_id: number) =>
+    call<T.MatchLineupOptions>("tournament_match_lineup_options", { match_id }),
+  tournamentSetLineup: (
+    match_id: number,
+    side: "home" | "away",
+    formation: T.Formation,
+    starter_ids: number[],
+  ) => call<T.MatchLineupOptions>("tournament_set_lineup", { match_id, side, formation, starter_ids }),
+  tournamentClearLineup: (match_id: number, side: "home" | "away") =>
+    call<T.MatchLineupOptions>("tournament_clear_lineup", { match_id, side }),
   tournamentSimulateMatch: (match_id: number) => call<T.TournamentView>("tournament_simulate_match", { match_id }),
   tournamentSimulateRound: (round?: number) => call<T.TournamentView>("tournament_simulate_round", { round }),
   tournamentExportJson: () => call<string>("tournament_export_json"),

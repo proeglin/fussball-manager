@@ -299,6 +299,9 @@ fn is_tournament_mutation(cmd: &str) -> bool {
         cmd,
         "tournament_start"
             | "tournament_set_result"
+            | "tournament_submit_match"
+            | "tournament_set_lineup"
+            | "tournament_clear_lineup"
             | "tournament_simulate_match"
             | "tournament_simulate_round"
             | "tournament_import_json"
