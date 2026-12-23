@@ -5,8 +5,6 @@
   let {
     currentUser,
     userAvatar = null,
-    hasActiveSeason,
-    hasExistingSave,
     autosaveInfo,
     achievementsOverview,
     onNewSeason,
@@ -18,8 +16,6 @@
   }: {
     currentUser: AuthUser;
     userAvatar?: string | null;
-    hasActiveSeason: boolean;
-    hasExistingSave: boolean;
     autosaveInfo: SaveSlotInfo | null;
     achievementsOverview: AchievementsOverview | null;
     onNewSeason: () => void;
@@ -105,9 +101,6 @@
         data-testid="start-tile-load-save"
         onclick={onLoadSave}>
         <span class="start-tile-title">Spielstand laden</span>
-        {#if hasExistingSave || hasActiveSeason}
-          <span class="start-tile-meta">Fortsetzen</span>
-        {/if}
         <span class="start-tile-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter">
             <path d="M19 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11l4 4v13a1 1 0 0 1-1 1z" />

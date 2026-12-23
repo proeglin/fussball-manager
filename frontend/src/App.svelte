@@ -60,7 +60,6 @@
   let autosaveNotice = $state("");
   let initializing = $state(false);
   let hasActiveSeason = $state(false);
-  let hasExistingSave = $state(false);
   let editorModalOpen = $state(false);
   let settingsModalOpen = $state(false);
   let saveModalOpen = $state(false);
@@ -272,7 +271,6 @@
   async function persistAutosave() {
     try {
       autosaveInfo = await saveStorage.saveAutosave();
-      hasExistingSave = true;
       autosaveNotice = "";
     } catch (e) {
       autosaveNotice = `Auto-Save fehlgeschlagen: ${String(e)}`;
@@ -309,7 +307,6 @@
     error = "";
     autosaveNotice = "";
     hasActiveSeason = false;
-    hasExistingSave = false;
     editorModalOpen = false;
     settingsModalOpen = false;
     saveModalOpen = false;
@@ -345,12 +342,8 @@
       } catch {
         // Achievement-Load ist optional
       }
-      const [slots, autoInfo] = await Promise.all([
-        saveStorage.listSlots().catch(() => [] as SaveSlotInfo[]),
-        saveStorage.getAutosaveInfo().catch(() => null),
-      ]);
+      const autoInfo = await saveStorage.getAutosaveInfo().catch(() => null);
       autosaveInfo = autoInfo;
-      hasExistingSave = Boolean(autoInfo) || slots.length > 0;
 
       if (autoInfo) {
         try {
@@ -418,7 +411,6 @@
     developmentModalOpen = false;
     devClubModalId = null;
     hasActiveSeason = true;
-    hasExistingSave = true;
     editorModalOpen = false;
     saveModalOpen = false;
     view = "hub";
@@ -478,8 +470,6 @@
   <StartScreen
     {currentUser}
     {userAvatar}
-    {hasActiveSeason}
-    {hasExistingSave}
     {autosaveInfo}
     {achievementsOverview}
     onNewSeason={() => {
@@ -788,7 +778,6 @@
     onloaded={handleSaveLoaded}
     onautosaveupdate={(info) => {
       autosaveInfo = info;
-      if (info) hasExistingSave = true;
     }}
   />
 {/if}

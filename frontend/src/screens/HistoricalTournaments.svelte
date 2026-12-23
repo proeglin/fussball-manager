@@ -242,35 +242,29 @@
   }
 </script>
 
-<section class="space-y-6 pb-16">
-  <!-- Modus-Kopfzeile -->
-  <div class="nv-panel relative flex flex-wrap items-center justify-between gap-4 p-5 md:p-6">
-    <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
-    <div class="flex min-w-0 items-center gap-4">
+<section class="space-y-4 pb-12 {viewMode === 'select' ? 'mx-auto w-full max-w-[1024px]' : ''}">
+  <!-- Kompakte Modus-Kopfzeile -->
+  <div
+    class="hist-header relative flex flex-col justify-between gap-x-4 gap-y-2 px-4 py-2.5 sm:flex-row sm:items-center md:px-5 md:py-3"
+    data-testid="historical-tournaments-header">
+    <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
+    <div class="flex min-w-0 flex-1 items-center gap-3">
       {#if viewMode === "active" && active}
         <TrophyLogo
           id={active.kind}
-          size={48}
+          size={36}
           framed
           title={active.kind === "world_cup" ? "FIFA WM-Pokal" : "UEFA EM-Pokal"} />
       {/if}
-      <div class="min-w-0 space-y-1">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-nv-primary">
-            Eigenständiger Modus
-          </span>
-          <span class="nv-badge border border-white/15 bg-[#121212] text-nv-ash">
-            OpenFootball Originaldaten (ab 1998)
-          </span>
-        </div>
-        <h2 class="text-2xl font-bold tracking-tight text-nv-on-dark md:text-3xl">
+      <div class="min-w-0">
+        <h2 class="text-lg font-bold leading-tight tracking-tight text-nv-on-dark md:text-xl">
           {#if viewMode === "active" && active}
             {active.name} · {active.host}
           {:else}
             Historische Turniere – WM &amp; EM
           {/if}
         </h2>
-        <p class="max-w-2xl text-sm text-nv-on-dark-mute">
+        <p class="mt-0.5 text-xs leading-snug text-nv-on-dark-mute md:text-[13px]">
           {#if viewMode === "active" && active}
             {active.format_label} · Aktuelle Phase:
             <strong class="text-nv-on-dark">{active.current_round_label}</strong>
@@ -282,24 +276,22 @@
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="flex shrink-0 flex-wrap items-center gap-2">
       {#if viewMode === "active"}
         <button
           type="button"
-          class="nv-btn-neutral px-4 text-sm"
+          class="fs27-btn-flat hist-header-btn"
           onclick={() => (viewMode = "select")}>
           Turnier wählen
         </button>
-      {:else if active}
-        <button
-          type="button"
-          class="nv-btn-primary px-4 text-sm"
-          onclick={openActiveTournament}>
-          Laufendes Turnier fortsetzen ({active.name})
-        </button>
       {/if}
-      <button type="button" class="nv-btn-outline px-4 text-sm" onclick={onback}>
-        ← Zurück zur Saison-Simulation
+      <button
+        type="button"
+        class="fs27-btn-flat hist-header-btn"
+        aria-label="Zurück zum Startscreen"
+        data-testid="historical-tournaments-back"
+        onclick={onback}>
+        ← Zurück
       </button>
     </div>
   </div>
@@ -317,8 +309,8 @@
     <p class="text-nv-ash">Lade historische Turniere …</p>
   {:else if viewMode === "select"}
     <!-- Filter-Chips -->
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Turnier-Filter">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Turnier-Filter">
         {#each [
           ["all", `Alle (${catalog.length})`],
           ["world_cup", `Weltmeisterschaften (${catalog.filter((c) => c.kind === "world_cup").length})`],
@@ -329,85 +321,74 @@
             type="button"
             role="tab"
             aria-selected={selected}
-            class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {selected
-              ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
-              : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+            class="fs27-pill {selected ? 'fs27-pill-active' : ''}"
             onclick={() => (filter = key as FilterKind)}>
             {label}
           </button>
         {/each}
       </div>
       <span class="text-xs text-nv-ash">
-        Klicke auf ein Turnier, um mit Originalgruppen neu zu starten.
+        Originalgruppen ab 1998 · Turnier wählen zum Starten
       </span>
     </div>
 
-    <!-- Turnier-Karten -->
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <!-- Quadratische Turnier-Kacheln (4 nebeneinander auf Desktop) -->
+    <div class="tourney-grid" data-testid="tourney-grid">
       {#each filteredCatalog as item (item.id)}
         {@const isRunning = active?.id === item.id}
         <article
-          class="nv-panel relative flex flex-col justify-between gap-4 p-4 transition-colors {isRunning
-            ? 'border-nv-primary'
-            : 'hover:border-nv-hairline-strong'}">
-          {#if isRunning}
-            <span class="absolute top-0 left-0 size-2.5 bg-nv-primary" aria-hidden="true"></span>
-          {/if}
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <TrophyLogo id={item.kind} size={24} title={item.kind === "world_cup" ? "WM-Pokal" : "EM-Pokal"} />
-                <span
-                  class="nv-badge border uppercase tracking-wider {item.kind === 'world_cup'
-                    ? 'border-nv-primary/50 bg-nv-primary/15 text-nv-primary'
-                    : 'border-white/20 bg-[#121212] text-nv-on-dark'}">
-                  {item.kind === "world_cup" ? "WM" : "EM"}
+          class="tourney-card {isRunning ? 'is-running' : ''} {item.kind === 'world_cup' ? 'is-wc' : 'is-euro'}"
+          data-testid="tourney-card"
+          data-tournament-id={item.id}>
+          <div class="tourney-card-top">
+            <div class="flex min-w-0 items-center gap-2">
+              <TrophyLogo
+                id={item.kind}
+                size={28}
+                title={item.kind === "world_cup" ? "WM-Pokal" : "EM-Pokal"} />
+              <span
+                class="tourney-kind-badge {item.kind === 'world_cup' ? 'is-wc' : 'is-euro'}">
+                {item.kind === "world_cup" ? "WM" : "EM"}
+              </span>
+            </div>
+            <span class="tourney-year nv-num">{item.year}</span>
+          </div>
+
+          <div class="tourney-card-body">
+            <div class="flex items-center justify-between gap-1.5">
+              <h3 class="tourney-title">{item.name}</h3>
+              {#if isRunning}
+                <span class="tourney-status-badge">
+                  {active?.finished ? "Beendet" : "Aktiv"}
                 </span>
-              </div>
-              <div class="flex items-center gap-2">
-                {#if isRunning}
-                  <span class="nv-badge border border-nv-primary bg-nv-primary text-nv-on-primary">
-                    {active?.finished ? "Abgeschlossen" : "Läuft gerade"}
-                  </span>
-                {/if}
-                <span class="nv-num text-lg font-bold text-nv-on-dark">{item.year}</span>
-              </div>
+              {/if}
             </div>
-
-            <div>
-              <h3 class="text-lg font-bold text-nv-on-dark">{item.name}</h3>
-              <p class="text-sm text-nv-on-dark-mute">Gastgeber: {item.host}</p>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-1 text-xs text-nv-ash nv-num">
-              <span class="rounded-[2px] border border-white/10 bg-[#121212] px-2 py-1">
-                {item.team_count} Teams
-              </span>
-              <span class="rounded-[2px] border border-white/10 bg-[#121212] px-2 py-1">
-                {item.group_count} Gruppen
-              </span>
+            <p class="tourney-host">{item.host}</p>
+            <div class="tourney-meta nv-num">
+              <span class="tourney-meta-chip">{item.team_count} Teams</span>
+              <span class="tourney-meta-chip">{item.group_count} Gruppen</span>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-2 pt-1">
+          <div class="tourney-card-actions">
             {#if isRunning}
               <button
                 type="button"
-                class="nv-btn-primary flex-1 px-3 text-sm"
+                class="tourney-btn tourney-btn-primary flex-1"
                 onclick={openActiveTournament}>
                 Fortsetzen
               </button>
               <button
                 type="button"
-                class="nv-btn-neutral px-3 text-sm"
+                class="tourney-btn tourney-btn-neutral"
                 disabled={busy}
                 onclick={() => startTournament(item.id)}>
-                Neu starten
+                Neu
               </button>
             {:else}
               <button
                 type="button"
-                class="nv-btn-primary w-full px-3 text-sm"
+                class="tourney-btn tourney-btn-primary w-full"
                 disabled={busy}
                 onclick={() => startTournament(item.id)}>
                 Turnier starten
@@ -1081,3 +1062,267 @@
       onclose={() => (squadModalTeam = null)} />
   {/if}
 </section>
+
+<style>
+  .hist-header {
+    background: rgba(20, 24, 29, 0.94);
+    border: 1px solid #2b333b;
+    border-radius: 2px;
+  }
+
+  .hist-header-btn {
+    min-height: 34px;
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+
+  .tourney-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tourney-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px;
+    background: rgba(20, 24, 29, 0.94);
+    border: 1px solid #2b333b;
+    border-top: 2px solid #3a4552;
+    border-radius: 2px;
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease,
+      transform 140ms ease;
+  }
+
+  .tourney-card.is-wc {
+    border-top-color: #76b900;
+  }
+
+  .tourney-card.is-running {
+    border-color: #76b900;
+    border-top-color: #76b900;
+    background: rgba(22, 30, 18, 0.95);
+  }
+
+  .tourney-card:hover {
+    border-color: #76b900;
+    border-top-color: #8ee000;
+    background: rgba(25, 31, 38, 0.98);
+    transform: translateY(-2px);
+  }
+
+  .tourney-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .tourney-kind-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #12161b;
+    color: #d6dce2;
+  }
+
+  .tourney-kind-badge.is-wc {
+    border-color: rgba(118, 185, 0, 0.55);
+    background: rgba(118, 185, 0, 0.16);
+    color: #9be214;
+  }
+
+  .tourney-year {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    color: #f4f6f8;
+  }
+
+  .tourney-card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .tourney-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: #f4f6f8;
+  }
+
+  .tourney-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: #76b900;
+    color: #0b0d0f;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .tourney-host {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #9aa4ae;
+    word-break: break-word;
+  }
+
+  .tourney-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+
+  .tourney-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid #2b333b;
+    background: #101419;
+    font-size: 11px;
+    font-weight: 700;
+    color: #b8c2cc;
+    white-space: nowrap;
+  }
+
+  .tourney-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .tourney-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .tourney-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .tourney-btn-primary {
+    background: #76b900;
+    border: 1px solid #76b900;
+    color: #0b0d0f;
+  }
+
+  .tourney-btn-primary:hover:not(:disabled) {
+    background: #87cf00;
+    border-color: #87cf00;
+  }
+
+  .tourney-btn-neutral {
+    background: #1c2127;
+    border: 1px solid #2e3740;
+    color: #e3e8ee;
+  }
+
+  .tourney-btn-neutral:hover:not(:disabled) {
+    border-color: #76b900;
+    color: #f4f6f8;
+  }
+
+  @media (max-width: 960px) {
+    .tourney-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tourney-card {
+      padding: 12px;
+      gap: 8px;
+    }
+
+    .tourney-title {
+      font-size: 17px;
+    }
+
+    .tourney-host {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .tourney-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tourney-card {
+      padding: 10px;
+      gap: 6px;
+    }
+
+    .tourney-title {
+      font-size: 15px;
+    }
+
+    .tourney-year {
+      font-size: 14px;
+    }
+
+    .tourney-host {
+      font-size: 11px;
+    }
+
+    .tourney-meta-chip {
+      font-size: 10px;
+      padding: 1px 5px;
+    }
+
+    .tourney-btn {
+      min-height: 32px;
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+  }
+</style>
