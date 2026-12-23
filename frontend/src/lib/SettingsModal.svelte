@@ -14,6 +14,7 @@
   } from "./appUpdate";
   import DlcSection from "./DlcSection.svelte";
   import { anyAudioDlcInstalled, formatBytesMiB } from "./dlc";
+  import { COLLECTIBLE_CARDS_ENABLED } from "./features";
   import {
     audioMuted,
     audioVolume,
@@ -627,8 +628,7 @@
                     <div class="space-y-2.5 border-t border-white/10 pt-3">
                       <p class="text-xs leading-relaxed text-[#9AA4AE]">
                         Für schnelle Updates ohne DLC-Neukopie nutze das kompakte
-                        <strong class="text-[#F4F6F8]">Windows Update-ZIP</strong>. Spielstände,
-                        Sammelkarten und installierte DLCs in <code class="font-mono text-[#F4F6F8]">%APPDATA%</code>
+                        <strong class="text-[#F4F6F8]">Windows Update-ZIP</strong>. Spielstände{COLLECTIBLE_CARDS_ENABLED ? ", Sammelkarten" : ""} und installierte DLCs in <code class="font-mono text-[#F4F6F8]">%APPDATA%</code>
                         bleiben vollständig erhalten.
                       </p>
                       <div class="flex flex-wrap items-center gap-2">
@@ -675,7 +675,7 @@
                     <div class="space-y-2.5 border-t border-white/10 pt-3">
                       <p class="text-xs leading-relaxed text-[#9AA4AE]">
                         Erneuert den Service Worker sowie App-Shell- &amp; WASM-Caches.
-                        <strong class="text-[#F4F6F8]">Spielstände, Sammelkarten und DLCs in IndexedDB bleiben unangetastet.</strong>
+                        <strong class="text-[#F4F6F8]">Spielstände{COLLECTIBLE_CARDS_ENABLED ? ", Sammelkarten" : ""} und DLCs in IndexedDB bleiben unangetastet.</strong>
                       </p>
                       <div class="flex flex-wrap items-center gap-2">
                         {#if updateResult?.hasAppUpdate || updateResult?.hasPwaBuildUpdate}
@@ -711,8 +711,8 @@
                 </div>
               </section>
 
-              <!-- Optionale Sammelkarten-Vorschau (kompakt eingeklappt) -->
-              {#if onpreviewpopup || onpreviewcard}
+              <!-- Optionale Sammelkarten-Vorschau (kompakt eingeklappt, hinter Feature-Flag) -->
+              {#if COLLECTIBLE_CARDS_ENABLED && (onpreviewpopup || onpreviewcard)}
                 <details
                   class="nv-subpanel border-t border-white/10"
                   data-testid="settings-card-preview-section">

@@ -309,6 +309,7 @@ fn is_custom_db_mutation(cmd: &str) -> bool {
     matches!(
         cmd,
         "editor_add_player"
+            | "editor_edit_player"
             | "editor_remove_player"
             | "editor_reset_club"
             | "editor_reset_all"

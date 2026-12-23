@@ -401,6 +401,137 @@ impl PlayerAttributes {
         }
     }
 
+    /// Berechnet die dynamische Gesamtstärke (`OVR`, 1..=99) positionsgewichtet aus den Einzelattributen.
+    /// Exakte Ganzzahl-Gewichtung (Summe = 100) für 100% deterministische Übereinstimmung mit dem Frontend.
+    pub fn compute_overall(&self, pos: Position) -> u8 {
+        let weighted_sum: u32 = match self {
+            PlayerAttributes::Goalkeeper {
+                diving,
+                handling,
+                kicking,
+                positioning,
+                reflexes,
+            } => {
+                *diving as u32 * 25
+                    + *handling as u32 * 23
+                    + *kicking as u32 * 6
+                    + *positioning as u32 * 21
+                    + *reflexes as u32 * 25
+            }
+            PlayerAttributes::Defender {
+                main,
+                awareness,
+                standing_tackle,
+                sliding_tackle,
+            } => {
+                if matches!(pos, Position::LV | Position::RV) {
+                    main.pace as u32 * 17
+                        + main.shooting as u32
+                        + main.passing as u32 * 9
+                        + main.dribbling as u32 * 8
+                        + main.defending as u32 * 20
+                        + main.physicality as u32 * 6
+                        + *awareness as u32 * 14
+                        + *standing_tackle as u32 * 15
+                        + *sliding_tackle as u32 * 10
+                } else {
+                    main.pace as u32 * 5
+                        + main.shooting as u32
+                        + main.passing as u32 * 2
+                        + main.dribbling as u32
+                        + main.defending as u32 * 26
+                        + main.physicality as u32 * 14
+                        + *awareness as u32 * 21
+                        + *standing_tackle as u32 * 20
+                        + *sliding_tackle as u32 * 10
+                }
+            }
+            PlayerAttributes::Midfielder {
+                main,
+                skill_dribbling,
+                curve,
+                fk_accuracy,
+                long_passing,
+                ball_control,
+            } => match pos {
+                Position::DM => {
+                    main.pace as u32 * 7
+                        + main.shooting as u32 * 2
+                        + main.passing as u32 * 16
+                        + main.dribbling as u32 * 8
+                        + main.defending as u32 * 20
+                        + main.physicality as u32 * 14
+                        + *skill_dribbling as u32 * 4
+                        + *curve as u32 * 2
+                        + *fk_accuracy as u32 * 2
+                        + *long_passing as u32 * 13
+                        + *ball_control as u32 * 12
+                }
+                Position::LM | Position::RM => {
+                    main.pace as u32 * 18
+                        + main.shooting as u32 * 9
+                        + main.passing as u32 * 15
+                        + main.dribbling as u32 * 17
+                        + main.defending as u32
+                        + main.physicality as u32
+                        + *skill_dribbling as u32 * 15
+                        + *curve as u32 * 5
+                        + *fk_accuracy as u32
+                        + *long_passing as u32 * 4
+                        + *ball_control as u32 * 14
+                }
+                _ => {
+                    main.pace as u32 * 6
+                        + main.shooting as u32 * 12
+                        + main.passing as u32 * 19
+                        + main.dribbling as u32 * 17
+                        + main.defending as u32
+                        + main.physicality as u32
+                        + *skill_dribbling as u32 * 14
+                        + *curve as u32 * 4
+                        + *fk_accuracy as u32 * 2
+                        + *long_passing as u32 * 8
+                        + *ball_control as u32 * 16
+                }
+            },
+            PlayerAttributes::Forward {
+                main,
+                crossing,
+                finishing,
+                heading_accuracy,
+                short_passing,
+                volleys,
+            } => {
+                if matches!(pos, Position::LF | Position::RF) {
+                    main.pace as u32 * 20
+                        + main.shooting as u32 * 15
+                        + main.passing as u32 * 5
+                        + main.dribbling as u32 * 20
+                        + main.defending as u32
+                        + main.physicality as u32
+                        + *crossing as u32 * 10
+                        + *finishing as u32 * 16
+                        + *heading_accuracy as u32
+                        + *short_passing as u32 * 8
+                        + *volleys as u32 * 3
+                } else {
+                    main.pace as u32 * 11
+                        + main.shooting as u32 * 22
+                        + main.passing as u32
+                        + main.dribbling as u32 * 12
+                        + main.defending as u32
+                        + main.physicality as u32 * 8
+                        + *crossing as u32
+                        + *finishing as u32 * 24
+                        + *heading_accuracy as u32 * 10
+                        + *short_passing as u32 * 4
+                        + *volleys as u32 * 6
+                }
+            }
+        };
+        ((weighted_sum + 50) / 100).clamp(1, 99) as u8
+    }
+
     /// Prüft, ob die Attribut-Variante zur Positionsgruppe passt.
     pub fn matches_position(&self, pos: Position) -> bool {
         matches!(

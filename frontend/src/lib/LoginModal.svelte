@@ -2,6 +2,7 @@
   import { tick } from "svelte";
   import { authApi, type AuthUser } from "./api";
   import { validateUsernameClient } from "./auth";
+  import { COLLECTIBLE_CARDS_ENABLED } from "./features";
 
   let {
     onauthenticated,
@@ -110,8 +111,12 @@
         {mode === "login" ? "Anmelden" : "Neuen Benutzer anlegen"}
       </h2>
       <p class="mt-1 text-xs leading-relaxed text-nv-ash">
-        Jedes Benutzerkonto besitzt eine eigene Datenbank, eigene Sammelkarten &amp; Achievements
-        sowie getrennte Speicherstände.
+        {#if COLLECTIBLE_CARDS_ENABLED}
+          Jedes Benutzerkonto besitzt eine eigene Datenbank, eigene Sammelkarten &amp; Achievements
+          sowie getrennte Speicherstände.
+        {:else}
+          Jedes Benutzerkonto besitzt eine eigene Datenbank sowie getrennte Speicherstände.
+        {/if}
       </p>
     </header>
 

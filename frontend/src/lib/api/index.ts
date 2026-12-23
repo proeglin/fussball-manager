@@ -16,7 +16,8 @@ export const api = {
   competition: (id: string) => call<T.CompetitionView>("competition", { id }),
   lastResults: (id: string) => call<T.MatchView[]>("last_results", { id }),
   playedRounds: (id: string) => call<T.PlayedRoundView[]>("played_rounds", { id }),
-  table: (league_id: string) => call<T.TableRow[]>("table", { league_id }),
+  table: (league_id: string, max_matchday?: number) =>
+    call<T.TableRow[]>("table", { league_id, max_matchday }),
   scorers: (league_id: string, limit = 10) => call<T.ScorerRow[]>("scorers", { league_id, limit }),
   statsCenter: (competition_id?: string) => call<T.StatsCenterView>("stats_center", { competition_id }),
   matchday: (league_id?: string, matchday?: number) => call<T.MatchView[]>("matchday", { league_id, matchday }),
@@ -50,6 +51,8 @@ export const api = {
   editorGetClub: (club_name: string) => call<T.EditorClubDetail>("editor_get_club", { club_name }),
   editorAddPlayer: (club_name: string, input: T.NewPlayerInput) =>
     call<T.EditorClubDetail>("editor_add_player", { club_name, ...input }),
+  editorEditPlayer: (club_name: string, player_key: string, input: T.EditPlayerInput) =>
+    call<T.EditorClubDetail>("editor_edit_player", { club_name, player_key, ...input }),
   editorRemovePlayer: (club_name: string, player_key: string) =>
     call<T.EditorClubDetail>("editor_remove_player", { club_name, player_key }),
   editorResetClub: (club_name: string) => call<T.EditorClubDetail>("editor_reset_club", { club_name }),

@@ -117,6 +117,220 @@ function clampAttr(v: number): number {
   return Math.max(15, Math.min(99, Math.round(v)));
 }
 
+/**
+ * Berechnet die dynamische Gesamtstärke (`OVR`, 1–99) positionsgewichtet aus den Einzelattributen.
+ * Identische Ganzzahl-Gewichtung (Summe = 100) wie `PlayerAttributes::compute_overall` in `sim-core`.
+ */
+export function computeOverallFromAttributes(
+  pos: Position,
+  attrs: Record<string, unknown> | PlayerAttributes,
+): number | null {
+  const num = (key: string): number | null => {
+    const raw = (attrs as Record<string, unknown>)[key];
+    if (raw === null || raw === undefined || String(raw).trim() === "") return null;
+    const n = Number(raw);
+    if (!Number.isInteger(n) || n < 1 || n > 99) return null;
+    return n;
+  };
+
+  let weightedSum = 0;
+  switch (positionGroupOf(pos)) {
+    case "TW": {
+      const diving = num("diving");
+      const handling = num("handling");
+      const kicking = num("kicking");
+      const positioning = num("positioning");
+      const reflexes = num("reflexes");
+      if (
+        diving === null ||
+        handling === null ||
+        kicking === null ||
+        positioning === null ||
+        reflexes === null
+      ) {
+        return null;
+      }
+      weightedSum =
+        diving * 25 + handling * 23 + kicking * 6 + positioning * 21 + reflexes * 25;
+      break;
+    }
+    case "ABW": {
+      const pace = num("pace");
+      const shooting = num("shooting");
+      const passing = num("passing");
+      const dribbling = num("dribbling");
+      const defending = num("defending");
+      const physicality = num("physicality");
+      const awareness = num("awareness");
+      const standing_tackle = num("standing_tackle");
+      const sliding_tackle = num("sliding_tackle");
+      if (
+        pace === null ||
+        shooting === null ||
+        passing === null ||
+        dribbling === null ||
+        defending === null ||
+        physicality === null ||
+        awareness === null ||
+        standing_tackle === null ||
+        sliding_tackle === null
+      ) {
+        return null;
+      }
+      if (pos === "LV" || pos === "RV") {
+        weightedSum =
+          pace * 17 +
+          shooting +
+          passing * 9 +
+          dribbling * 8 +
+          defending * 20 +
+          physicality * 6 +
+          awareness * 14 +
+          standing_tackle * 15 +
+          sliding_tackle * 10;
+      } else {
+        weightedSum =
+          pace * 5 +
+          shooting +
+          passing * 2 +
+          dribbling +
+          defending * 26 +
+          physicality * 14 +
+          awareness * 21 +
+          standing_tackle * 20 +
+          sliding_tackle * 10;
+      }
+      break;
+    }
+    case "MF": {
+      const pace = num("pace");
+      const shooting = num("shooting");
+      const passing = num("passing");
+      const dribbling = num("dribbling");
+      const defending = num("defending");
+      const physicality = num("physicality");
+      const skill_dribbling = num("skill_dribbling");
+      const curve = num("curve");
+      const fk_accuracy = num("fk_accuracy");
+      const long_passing = num("long_passing");
+      const ball_control = num("ball_control");
+      if (
+        pace === null ||
+        shooting === null ||
+        passing === null ||
+        dribbling === null ||
+        defending === null ||
+        physicality === null ||
+        skill_dribbling === null ||
+        curve === null ||
+        fk_accuracy === null ||
+        long_passing === null ||
+        ball_control === null
+      ) {
+        return null;
+      }
+      if (pos === "DM") {
+        weightedSum =
+          pace * 7 +
+          shooting * 2 +
+          passing * 16 +
+          dribbling * 8 +
+          defending * 20 +
+          physicality * 14 +
+          skill_dribbling * 4 +
+          curve * 2 +
+          fk_accuracy * 2 +
+          long_passing * 13 +
+          ball_control * 12;
+      } else if (pos === "LM" || pos === "RM") {
+        weightedSum =
+          pace * 18 +
+          shooting * 9 +
+          passing * 15 +
+          dribbling * 17 +
+          defending +
+          physicality +
+          skill_dribbling * 15 +
+          curve * 5 +
+          fk_accuracy +
+          long_passing * 4 +
+          ball_control * 14;
+      } else {
+        weightedSum =
+          pace * 6 +
+          shooting * 12 +
+          passing * 19 +
+          dribbling * 17 +
+          defending +
+          physicality +
+          skill_dribbling * 14 +
+          curve * 4 +
+          fk_accuracy * 2 +
+          long_passing * 8 +
+          ball_control * 16;
+      }
+      break;
+    }
+    case "ST_GRP": {
+      const pace = num("pace");
+      const shooting = num("shooting");
+      const passing = num("passing");
+      const dribbling = num("dribbling");
+      const defending = num("defending");
+      const physicality = num("physicality");
+      const crossing = num("crossing");
+      const finishing = num("finishing");
+      const heading_accuracy = num("heading_accuracy");
+      const short_passing = num("short_passing");
+      const volleys = num("volleys");
+      if (
+        pace === null ||
+        shooting === null ||
+        passing === null ||
+        dribbling === null ||
+        defending === null ||
+        physicality === null ||
+        crossing === null ||
+        finishing === null ||
+        heading_accuracy === null ||
+        short_passing === null ||
+        volleys === null
+      ) {
+        return null;
+      }
+      if (pos === "LF" || pos === "RF") {
+        weightedSum =
+          pace * 20 +
+          shooting * 15 +
+          passing * 5 +
+          dribbling * 20 +
+          defending +
+          physicality +
+          crossing * 10 +
+          finishing * 16 +
+          heading_accuracy +
+          short_passing * 8 +
+          volleys * 3;
+      } else {
+        weightedSum =
+          pace * 11 +
+          shooting * 22 +
+          passing +
+          dribbling * 12 +
+          defending +
+          physicality * 8 +
+          crossing +
+          finishing * 24 +
+          heading_accuracy * 10 +
+          short_passing * 4 +
+          volleys * 6;
+      }
+      break;
+    }
+  }
+  return Math.max(1, Math.min(99, Math.floor((weightedSum + 50) / 100)));
+}
+
 /** Schlägt plausible positionsabhängige Detailwerte anhand von Position und Gesamtstärke vor. */
 export function suggestAttributesFromStrength(pos: Position, overall: number): PlayerAttributes {
   const ovr = Math.max(35, Math.min(99, Math.round(overall)));

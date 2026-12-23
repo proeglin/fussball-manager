@@ -316,9 +316,12 @@ export interface MatchReportView {
   away_lineup?: MatchReportLineup | null;
   events: MatchReportEvent[];
 }
+export type FormResult = "W" | "U" | "L";
+
 export interface TableRow {
   rank: number; club_id: number; club_name: string; played: number; won: number; drawn: number; lost: number;
   goals_for: number; goals_against: number; goal_diff: number; points: number;
+  form?: FormResult[];
 }
 export interface ScorerRow { player_id: number; name: string; club_id: number; club_name: string; goals: number; assists: number }
 export interface ClubSeasonFinance {
@@ -606,11 +609,13 @@ export interface EditorClubSummary {
   modified: boolean;
   added_count: number;
   removed_count: number;
+  edited_count?: number;
 }
 
 export interface EditorPlayerView {
   player_key: string;
   is_custom: boolean;
+  is_edited?: boolean;
   name: string;
   first_name: string;
   last_name: string;
@@ -635,6 +640,7 @@ export interface EditorClubDetail {
   modified: boolean;
   added_count: number;
   removed_count: number;
+  edited_count?: number;
   live_synced?: boolean | null;
   players: EditorPlayerView[];
 }
@@ -646,6 +652,17 @@ export interface NewPlayerInput {
   position?: string | null;
   birth_date?: string | null;
   strength?: number | null;
+  market_value?: number | null;
+  contract_until?: number | null;
+  attributes?: PlayerAttributes | Record<string, unknown> | null;
+}
+
+export interface EditPlayerInput {
+  name?: string | null;
+  first_name?: string | null;
+  last_name?: string | null;
+  position?: string | null;
+  birth_date?: string | null;
   market_value?: number | null;
   contract_until?: number | null;
   attributes?: PlayerAttributes | Record<string, unknown> | null;

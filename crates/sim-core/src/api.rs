@@ -1,7 +1,7 @@
 //! Dünne, transportneutrale API: `dispatch(state, "befehl", json-args) -> json`.
 //! Tauri-Commands und ein späteres WASM-Binding rufen beide nur diese Funktion auf.
 use crate::achievements::{self, AchievementEvent, AchievementProfile};
-use crate::editor::{self, CustomDatabase, NewPlayerInput};
+use crate::editor::{self, CustomDatabase, EditPlayerInput, NewPlayerInput};
 use crate::model::*;
 use crate::save;
 use crate::sim;
@@ -562,6 +562,8 @@ fn all_fixtures<'a>(s: &'a GameState, id: Option<&'a str>) -> impl Iterator<Item
 struct LeagueArgs {
     league_id: LeagueId,
     limit: Option<usize>,
+    #[serde(default)]
+    max_matchday: Option<u16>,
 }
 #[derive(Deserialize)]
 struct MatchdayArgs {
@@ -656,6 +658,13 @@ struct EditorAddPlayerArgs {
     club_name: String,
     #[serde(flatten)]
     input: NewPlayerInput,
+}
+#[derive(Deserialize)]
+struct EditorEditPlayerArgs {
+    club_name: String,
+    player_key: String,
+    #[serde(flatten)]
+    input: EditPlayerInput,
 }
 #[derive(Deserialize)]
 struct EditorRemovePlayerArgs {
@@ -859,12 +868,22 @@ pub fn dispatch_with_db(
         }
         "save_meta" => to_json(&save::build_meta(state, None)),
         "table" => {
-            let LeagueArgs { league_id, .. } = args(a)?;
+            let LeagueArgs {
+                league_id,
+                max_matchday,
+                ..
+            } = args(a)?;
             let l = state.league(&league_id).ok_or("Liga nicht gefunden")?;
-            to_json(&table::compute_table(l))
+            let rows = match max_matchday {
+                Some(md) => table::compute_table_up_to_matchday(l, md),
+                None => table::compute_table(l),
+            };
+            to_json(&rows)
         }
         "scorers" => {
-            let LeagueArgs { league_id, limit } = args(a)?;
+            let LeagueArgs {
+                league_id, limit, ..
+            } = args(a)?;
             let l = state.league(&league_id).ok_or("Liga nicht gefunden")?;
             to_json(&table::top_scorers(state, l, limit.unwrap_or(10)))
         }
@@ -1005,6 +1024,18 @@ pub fn dispatch_with_db(
             let EditorAddPlayerArgs { club_name, input } = args(a)?;
             let (mut detail, entry) = editor::add_player(db, &club_name, &input)?;
             let synced = editor::sync_add_to_state(state, &club_name, &entry);
+            detail.live_synced = Some(synced);
+            to_json(&detail)
+        }
+        "editor_edit_player" => {
+            let EditorEditPlayerArgs {
+                club_name,
+                player_key,
+                input,
+            } = args(a)?;
+            let (mut detail, before, after) =
+                editor::edit_player(db, &club_name, &player_key, &input)?;
+            let synced = editor::sync_edit_to_state(state, &club_name, &before, &after);
             detail.live_synced = Some(synced);
             to_json(&detail)
         }
@@ -1857,7 +1888,7 @@ pub fn record_game_command_hook(
             );
             true
         }
-        "editor_remove_player" => {
+        "editor_edit_player" | "editor_remove_player" => {
             achievements::record_event_and_evaluate(
                 profile,
                 AchievementEvent::EditorAction {
@@ -1870,7 +1901,7 @@ pub fn record_game_command_hook(
                 profile,
                 AchievementEvent::CustomFlag {
                     key: "editor_player_saved".to_string(),
-                    context_note: Some("editor_remove_player".to_string()),
+                    context_note: Some(cmd.to_string()),
                 },
                 catalog,
                 now_iso,

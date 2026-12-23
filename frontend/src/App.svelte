@@ -28,6 +28,7 @@
     type UnlockToastNotice,
   } from "./lib/cardAssets";
   import { initDlc } from "./lib/dlc";
+  import { COLLECTIBLE_CARDS_ENABLED } from "./lib/features";
   import { formatDateDMY } from "./lib/format";
   import { syncAudioSettingsFromStorage } from "./lib/matchAudio";
   import EditorModal from "./lib/EditorModal.svelte";
@@ -162,6 +163,7 @@
   }
 
   function showPreviewAchievementToast(notice: UnlockToastNotice) {
+    if (!COLLECTIBLE_CARDS_ENABLED) return;
     const filtered = achievementNotices.filter(
       (n) => !(n.isPreview && n.id === notice.id),
     );
@@ -200,7 +202,7 @@
   }
 
   function pushAchievementNotices(items: UnlockedAchievementNotice[]) {
-    if (!items.length) return;
+    if (!COLLECTIBLE_CARDS_ENABLED || !items.length) return;
     const existingIds = new Set(
       achievementNotices.filter((n) => !n.isPreview).map((n) => n.id),
     );
@@ -228,6 +230,7 @@
   }
 
   async function recordStatsTabVisit(statTab: string) {
+    if (!COLLECTIBLE_CARDS_ENABLED) return;
     try {
       const res = await achievementsStorage.recordEvent({
         type: "stats_tab_visited",
@@ -243,6 +246,7 @@
   }
 
   async function syncAchievements() {
+    if (!COLLECTIBLE_CARDS_ENABLED) return;
     try {
       const [ov, notices] = await Promise.all([
         api.achievementsOverview(),
@@ -259,6 +263,7 @@
   }
 
   async function openAchievementsModal(cardId: string | null = null) {
+    if (!COLLECTIBLE_CARDS_ENABLED) return;
     achievementsInitialId = cardId;
     if (!achievementsOverview) {
       await syncAchievements();
@@ -714,14 +719,18 @@
     {userAvatar}
     onavatarchange={(next) => (userAvatar = next)}
     onlogout={handleLogout}
-    onpreviewpopup={(notice) => {
-      settingsModalOpen = false;
-      showPreviewAchievementToast(notice);
-    }}
-    onpreviewcard={(req) => {
-      settingsModalOpen = false;
-      enqueueReveal(req);
-    }}
+    onpreviewpopup={COLLECTIBLE_CARDS_ENABLED
+      ? (notice) => {
+          settingsModalOpen = false;
+          showPreviewAchievementToast(notice);
+        }
+      : undefined}
+    onpreviewcard={COLLECTIBLE_CARDS_ENABLED
+      ? (req) => {
+          settingsModalOpen = false;
+          enqueueReveal(req);
+        }
+      : undefined}
     onclose={() => (settingsModalOpen = false)} />
 {/if}
 
@@ -729,45 +738,47 @@
   <LoginModal onauthenticated={handleAuthenticated} />
 {/if}
 
-{#if achievementsModalOpen && achievementsOverview}
-  <AchievementsModal
-    overview={achievementsOverview}
-    initialSelectedId={achievementsInitialId}
-    onreplay={(req) => {
-      reopenAchievementsAfterReveal = req.achievementId;
-      achievementsModalOpen = false;
-      enqueueReveal(req);
-    }}
-    onshowcase={(req) => {
-      reopenAchievementsAfterReveal = req.achievementId;
-      achievementsModalOpen = false;
-      enqueueShowcase(req);
-    }}
-    onclose={() => {
-      achievementsModalOpen = false;
-      achievementsInitialId = null;
-    }}
+{#if COLLECTIBLE_CARDS_ENABLED}
+  {#if achievementsModalOpen && achievementsOverview}
+    <AchievementsModal
+      overview={achievementsOverview}
+      initialSelectedId={achievementsInitialId}
+      onreplay={(req) => {
+        reopenAchievementsAfterReveal = req.achievementId;
+        achievementsModalOpen = false;
+        enqueueReveal(req);
+      }}
+      onshowcase={(req) => {
+        reopenAchievementsAfterReveal = req.achievementId;
+        achievementsModalOpen = false;
+        enqueueShowcase(req);
+      }}
+      onclose={() => {
+        achievementsModalOpen = false;
+        achievementsInitialId = null;
+      }}
+    />
+  {/if}
+
+  {#if activeReveal}
+    {#key `${activeReveal.achievementId}-${activeReveal.isPreview ? "p" : "r"}`}
+      <ImmersiveCardReveal request={activeReveal} onclose={closeActiveReveal} />
+    {/key}
+  {/if}
+
+  {#if activeShowcase}
+    {#key `${activeShowcase.achievementId}-${activeShowcase.isPreview ? "p" : "r"}`}
+      <CardShowcaseModal request={activeShowcase} onclose={closeActiveShowcase} />
+    {/key}
+  {/if}
+
+  <AchievementToast
+    notice={visibleAchievementNotice}
+    remainingCount={visibleAchievementNotice ? Math.max(0, achievementNotices.length - 1) : 0}
+    onopen={handleOpenAchievementToast}
+    ondismiss={dismissAchievementNotice}
   />
 {/if}
-
-{#if activeReveal}
-  {#key `${activeReveal.achievementId}-${activeReveal.isPreview ? "p" : "r"}`}
-    <ImmersiveCardReveal request={activeReveal} onclose={closeActiveReveal} />
-  {/key}
-{/if}
-
-{#if activeShowcase}
-  {#key `${activeShowcase.achievementId}-${activeShowcase.isPreview ? "p" : "r"}`}
-    <CardShowcaseModal request={activeShowcase} onclose={closeActiveShowcase} />
-  {/key}
-{/if}
-
-<AchievementToast
-  notice={visibleAchievementNotice}
-  remainingCount={visibleAchievementNotice ? Math.max(0, achievementNotices.length - 1) : 0}
-  onopen={handleOpenAchievementToast}
-  ondismiss={dismissAchievementNotice}
-/>
 
 {#if saveModalOpen}
   <SaveModal

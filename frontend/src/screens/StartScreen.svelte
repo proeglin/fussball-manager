@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { AchievementsOverview, AuthUser, SaveSlotInfo } from "../lib/api";
   import { sceneBackgroundUrl } from "../lib/backgrounds";
+  import { COLLECTIBLE_CARDS_ENABLED } from "../lib/features";
 
   let {
     currentUser,
@@ -65,8 +66,8 @@
     </div>
   </div>
 
-  <!-- Zentrum: Großes FS27 Logo + 6 quadratische Flat-Kacheln -->
-  <div class="start-center">
+  <!-- Zentrum: Großes FS27 Logo + quadratische Flat-Kacheln -->
+  <div class="start-center {COLLECTIBLE_CARDS_ENABLED ? '' : 'is-five'}">
     <div class="start-hero">
       <div class="start-logo" aria-label="FS27">
         <span class="fs-w">FS</span><span class="fs-g">27</span>
@@ -75,7 +76,7 @@
     </div>
 
     <nav
-      class="start-tiles"
+      class="start-tiles {COLLECTIBLE_CARDS_ENABLED ? '' : 'is-five'}"
       aria-label="Startmenü"
       data-testid="start-tiles">
       <!-- 1. Neue Saison -->
@@ -158,23 +159,25 @@
         </span>
       </button>
 
-      <!-- 6. Sammelkarten -->
-      <button
-        type="button"
-        class="start-tile {unlockedCount === 0 ? 'is-muted' : ''}"
-        data-testid="start-tile-cards"
-        onclick={onAchievements}>
-        <span class="start-tile-title">Sammelkarten</span>
-        <span class="start-tile-meta nv-num">
-          {unlockedCount} / {totalCount}
-        </span>
-        <span class="start-tile-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter">
-            <rect x="4" y="5" width="11" height="15" rx="1" />
-            <path d="M15 7l4.5 1.2-2.7 12.2-3.3-.8" />
-          </svg>
-        </span>
-      </button>
+      <!-- 6. Sammelkarten (hinter Feature-Flag) -->
+      {#if COLLECTIBLE_CARDS_ENABLED}
+        <button
+          type="button"
+          class="start-tile {unlockedCount === 0 ? 'is-muted' : ''}"
+          data-testid="start-tile-cards"
+          onclick={onAchievements}>
+          <span class="start-tile-title">Sammelkarten</span>
+          <span class="start-tile-meta nv-num">
+            {unlockedCount} / {totalCount}
+          </span>
+          <span class="start-tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter">
+              <rect x="4" y="5" width="11" height="15" rx="1" />
+              <path d="M15 7l4.5 1.2-2.7 12.2-3.3-.8" />
+            </svg>
+          </span>
+        </button>
+      {/if}
     </nav>
   </div>
 </div>
@@ -245,6 +248,10 @@
     padding: 20px 0 18px 0;
   }
 
+  .start-center.is-five {
+    max-width: 740px;
+  }
+
   .start-hero {
     display: flex;
     flex-direction: column;
@@ -285,6 +292,10 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 6px;
     align-items: stretch;
+  }
+
+  .start-tiles.is-five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .start-tile {
@@ -371,7 +382,7 @@
   }
 
   @media (max-width: 820px) {
-    .start-tiles {
+    .start-tiles:not(.is-five) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
@@ -380,8 +391,16 @@
     }
   }
 
+  @media (max-width: 620px) {
+    .start-tiles.is-five {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+  }
+
   @media (max-width: 520px) {
-    .start-tiles {
+    .start-tiles,
+    .start-tiles.is-five {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

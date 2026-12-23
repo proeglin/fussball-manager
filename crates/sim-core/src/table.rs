@@ -17,6 +17,8 @@ pub struct TableRow {
     pub goals_against: u16,
     pub goal_diff: i32,
     pub points: u16,
+    /// Ausgang der letzten maximal 5 gespielten Ligaspiele chronologisch ('W' / 'U' / 'L').
+    pub form: Vec<char>,
 }
 
 pub fn compute_table(league: &League) -> Vec<TableRow> {
@@ -26,6 +28,22 @@ pub fn compute_table(league: &League) -> Vec<TableRow> {
         .map(|c| (c.id, c.name.clone()))
         .collect();
     table_for(&clubs, &league.fixtures)
+}
+
+/// Historische Liga-Tabelle exakt zum Stand nach Abschluss von Spieltag `max_matchday`.
+pub fn compute_table_up_to_matchday(league: &League, max_matchday: u16) -> Vec<TableRow> {
+    let clubs: Vec<(ClubId, String)> = league
+        .clubs
+        .iter()
+        .map(|c| (c.id, c.name.clone()))
+        .collect();
+    let filtered: Vec<Match> = league
+        .fixtures
+        .iter()
+        .filter(|m| m.status == MatchStatus::Played && m.matchday <= max_matchday)
+        .cloned()
+        .collect();
+    table_for(&clubs, &filtered)
 }
 
 /// Tabelle aus beliebigen Vereinen und Spielen (Liga oder Ligaphase eines Europapokals).
@@ -44,6 +62,7 @@ pub fn table_for(clubs: &[(ClubId, String)], fixtures: &[Match]) -> Vec<TableRow
             goals_against: 0,
             goal_diff: 0,
             points: 0,
+            form: Vec::new(),
         })
         .collect();
     let idx: HashMap<ClubId, usize> = rows
@@ -52,7 +71,13 @@ pub fn table_for(clubs: &[(ClubId, String)], fixtures: &[Match]) -> Vec<TableRow
         .map(|(i, r)| (r.club_id, i))
         .collect();
 
-    for m in fixtures.iter().filter(|m| m.status == MatchStatus::Played) {
+    let mut played: Vec<&Match> = fixtures
+        .iter()
+        .filter(|m| m.status == MatchStatus::Played)
+        .collect();
+    played.sort_by_key(|m| (m.step, m.matchday, m.id));
+
+    for m in played {
         let (hg, ag) = (m.home_goals as u16, m.away_goals as u16);
         for (club, gf, ga) in [(m.home, hg, ag), (m.away, ag, hg)] {
             let r = &mut rows[idx[&club]];
@@ -63,17 +88,26 @@ pub fn table_for(clubs: &[(ClubId, String)], fixtures: &[Match]) -> Vec<TableRow
                 std::cmp::Ordering::Greater => {
                     r.won += 1;
                     r.points += 3;
+                    r.form.push('W');
                 }
                 std::cmp::Ordering::Equal => {
                     r.drawn += 1;
                     r.points += 1;
+                    r.form.push('U');
                 }
-                std::cmp::Ordering::Less => r.lost += 1,
+                std::cmp::Ordering::Less => {
+                    r.lost += 1;
+                    r.form.push('L');
+                }
             }
         }
     }
     for r in &mut rows {
         r.goal_diff = r.goals_for as i32 - r.goals_against as i32;
+        if r.form.len() > 5 {
+            let drop_n = r.form.len() - 5;
+            r.form.drain(0..drop_n);
+        }
     }
     rows.sort_by(|a, b| {
         b.points

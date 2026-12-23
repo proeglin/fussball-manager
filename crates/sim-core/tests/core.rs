@@ -693,3 +693,64 @@ fn played_rounds_returns_chronological_history_and_matches_last_results() {
     let parsed: serde_json::Value = serde_json::from_str(&wasm_json).unwrap();
     assert_eq!(parsed.as_array().unwrap().len(), 3);
 }
+
+#[test]
+fn historical_table_up_to_matchday_and_form_column() {
+    let mut s = GameState::new_embedded(42);
+    dispatch(
+        &mut s,
+        "new_game",
+        json!({ "seed": 42, "leagues": ["bundesliga"], "competitions": [] }),
+    )
+    .unwrap();
+
+    // 0 Spiele -> Form ist leer
+    let t0 = dispatch(&mut s, "table", json!({ "league_id": "bundesliga" })).unwrap();
+    for row in t0.as_array().unwrap() {
+        assert_eq!(row["played"].as_u64(), Some(0));
+        assert_eq!(row["form"].as_array().unwrap().len(), 0);
+    }
+
+    // 6 Spieltage simulieren -> Form enthält maximal 5 Einträge (W/U/L)
+    for _ in 0..6 {
+        dispatch(&mut s, "finish_matchday", json!({})).unwrap();
+    }
+
+    let t_now = dispatch(&mut s, "table", json!({ "league_id": "bundesliga" })).unwrap();
+    for row in t_now.as_array().unwrap() {
+        assert_eq!(row["played"].as_u64(), Some(6));
+        let form = row["form"].as_array().unwrap();
+        assert_eq!(form.len(), 5, "Form-Spalte darf maximal 5 Spiele zeigen");
+        for f in form {
+            let ch = f.as_str().unwrap();
+            assert!(
+                matches!(ch, "W" | "U" | "L"),
+                "Ungültiges Form-Zeichen: {ch}"
+            );
+        }
+    }
+
+    // Historische Tabelle nach Spieltag 1: jedes Team hat exakt Sp = 1 und len(form) == 1
+    let t1 = dispatch(
+        &mut s,
+        "table",
+        json!({ "league_id": "bundesliga", "max_matchday": 1 }),
+    )
+    .unwrap();
+    for row in t1.as_array().unwrap() {
+        assert_eq!(row["played"].as_u64(), Some(1));
+        assert_eq!(row["form"].as_array().unwrap().len(), 1);
+    }
+
+    // Historische Tabelle nach Spieltag 3: jedes Team hat exakt Sp = 3 und len(form) == 3
+    let t3 = dispatch(
+        &mut s,
+        "table",
+        json!({ "league_id": "bundesliga", "max_matchday": 3 }),
+    )
+    .unwrap();
+    for row in t3.as_array().unwrap() {
+        assert_eq!(row["played"].as_u64(), Some(3));
+        assert_eq!(row["form"].as_array().unwrap().len(), 3);
+    }
+}

@@ -1,15 +1,16 @@
 {
-  "name": "Fussball Saison-Simulation",
-  "short_name": "Saison-Sim",
+  "name": "FS27 – Fussball Saison-Simulation",
+  "short_name": "FS27",
   "description": "Interaktive Fussball-Saison-Simulation (2026/27) mit 8 Ligen, 5 Pokalen und Offline-WASM-Kern.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#0B0D0F",
+  "theme_color": "#0B0D0F",
   "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "./icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }

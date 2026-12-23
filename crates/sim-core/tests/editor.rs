@@ -1,7 +1,7 @@
 use serde_json::json;
 use sim_core::api;
-use sim_core::editor::{self, CustomDatabase, NewPlayerInput};
-use sim_core::{GameState, Position, Selection};
+use sim_core::editor::{self, CustomDatabase, EditPlayerInput, NewPlayerInput};
+use sim_core::{GameState, PlayerAttributes, Position, Selection};
 
 fn valid_forward_attrs() -> serde_json::Value {
     json!({
@@ -65,7 +65,6 @@ fn validation_rejects_incomplete_or_invalid_player_inputs() {
     assert!(err.contains("Spielernamen"), "err={err}");
     assert!(err.contains("Position"), "err={err}");
     assert!(err.contains("Geburtsdatum"), "err={err}");
-    assert!(err.contains("Stärke"), "err={err}");
     assert!(err.contains("Marktwert"), "err={err}");
     assert!(err.contains("Vertragsende"), "err={err}");
 
@@ -109,13 +108,6 @@ fn validation_rejects_incomplete_or_invalid_player_inputs() {
             editor::add_player(&mut db, club, &inp).is_err(),
             "Datum '{bad_date}' muss abgelehnt werden"
         );
-    }
-
-    // Stärke außerhalb 35..=99
-    for bad_str in [0, 34, 100, -5] {
-        let mut inp = valid_input();
-        inp.strength = Some(bad_str);
-        assert!(editor::add_player(&mut db, club, &inp).is_err());
     }
 
     // Marktwert <= 0 oder außerhalb 100_000..=500_000_000
@@ -201,7 +193,7 @@ fn add_and_remove_persist_across_json_roundtrip_and_new_season() {
         "Entfernter Spieler darf in neuer Saison nicht mehr vorhanden sein"
     );
 
-    // Hinzugefügter Spieler ist exakt vorhanden
+    // Hinzugefügter Spieler ist exakt vorhanden (mit dynamisch aus Attributen berechnetem OVR)
     let found = s04
         .players
         .iter()
@@ -210,7 +202,11 @@ fn add_and_remove_persist_across_json_roundtrip_and_new_season() {
     assert_eq!(found.position, Position::ST);
     assert_eq!(found.age, 22);
     assert_eq!(found.birth_date.as_deref(), Some("2004-02-29"));
-    assert_eq!(found.overall, 81);
+    assert_eq!(
+        found.overall,
+        found.attributes.compute_overall(Position::ST)
+    );
+    assert_eq!(found.overall, added.strength);
     assert_eq!(found.market_value, 18_500_000);
 
     // Eigenen Spieler wieder entfernen -> verschwindet aus added_players
@@ -445,4 +441,122 @@ fn editor_validates_position_attributes_and_stage_names_and_loads_legacy_overrid
     assert_eq!(legacy_p.contract_until, 2029);
     assert!(legacy_p.attributes.matches_position(Position::IV));
     assert!(legacy_p.attributes.all_in_range());
+}
+
+#[test]
+fn edit_existing_base_and_custom_player_recomputes_ovr_and_persists() {
+    let mut db = CustomDatabase::default();
+    let club = "FC Bayern München";
+    let detail = editor::get_club(&db, club).unwrap();
+    let base_gk = detail
+        .players
+        .iter()
+        .find(|p| p.position == Position::TW)
+        .unwrap()
+        .clone();
+
+    // Basis-Torwart bearbeiten -> OVR wird dynamisch aus den neuen 5 GK-Attributen berechnet
+    let edit_input = EditPlayerInput {
+        name: None,
+        first_name: Some(base_gk.first_name.clone()),
+        last_name: Some(base_gk.last_name.clone()),
+        position: Some("TW".into()),
+        birth_date: base_gk.birth_date.clone(),
+        market_value: Some(base_gk.market_value as i64),
+        contract_until: Some(2031),
+        attributes: Some(json!({
+            "kind": "goalkeeper",
+            "diving": 95,
+            "handling": 94,
+            "kicking": 90,
+            "positioning": 93,
+            "reflexes": 96
+        })),
+    };
+    let expected_ovr = PlayerAttributes::Goalkeeper {
+        diving: 95,
+        handling: 94,
+        kicking: 90,
+        positioning: 93,
+        reflexes: 96,
+    }
+    .compute_overall(Position::TW);
+    assert_eq!(expected_ovr, 94);
+
+    let (updated, _before, after) =
+        editor::edit_player(&mut db, club, &base_gk.player_key, &edit_input).unwrap();
+    assert!(updated.modified);
+    assert_eq!(updated.edited_count, 1);
+    assert!(after.is_edited);
+    assert_eq!(after.strength, expected_ovr);
+    assert_eq!(after.contract_until, 2031);
+
+    // JSON-Roundtrip + neue Saison übernimmt geänderte Detailwerte & dynamischen OVR
+    let restored = CustomDatabase::from_json(&db.to_json().unwrap()).unwrap();
+    let state = GameState::new_with_overrides(
+        7,
+        Some(Selection {
+            leagues: vec!["bundesliga".into()],
+            competitions: vec![],
+        }),
+        &restored,
+    )
+    .unwrap();
+    let fcb = state.leagues[0]
+        .clubs
+        .iter()
+        .find(|c| c.name == club)
+        .unwrap();
+    let live_gk = fcb.players.iter().find(|p| p.name == base_gk.name).unwrap();
+    assert_eq!(live_gk.overall, expected_ovr);
+    assert_eq!(live_gk.contract_until, 2031);
+    assert_eq!(
+        live_gk.attributes,
+        PlayerAttributes::Goalkeeper {
+            diving: 95,
+            handling: 94,
+            kicking: 90,
+            positioning: 93,
+            reflexes: 96,
+        }
+    );
+
+    // Auch Custom-Spieler lässt sich über API bearbeiten & live synchronisieren
+    let mut live_state = GameState::new_embedded(1);
+    let mut api_db = CustomDatabase::default();
+    api::dispatch_with_db(
+        &mut live_state,
+        &mut api_db,
+        "editor_edit_player",
+        json!({
+            "club_name": club,
+            "player_key": base_gk.player_key,
+            "first_name": base_gk.first_name,
+            "last_name": base_gk.last_name,
+            "position": "TW",
+            "birth_date": base_gk.birth_date,
+            "market_value": 55_000_000,
+            "contract_until": 2032,
+            "attributes": {
+                "kind": "goalkeeper",
+                "diving": 92,
+                "handling": 91,
+                "kicking": 88,
+                "positioning": 90,
+                "reflexes": 93
+            }
+        }),
+    )
+    .unwrap();
+    let synced_gk = live_state.leagues[0]
+        .clubs
+        .iter()
+        .find(|c| c.name == club)
+        .unwrap()
+        .players
+        .iter()
+        .find(|p| p.name == base_gk.name)
+        .unwrap();
+    assert_eq!(synced_gk.overall, 91);
+    assert_eq!(synced_gk.market_value, 55_000_000);
 }

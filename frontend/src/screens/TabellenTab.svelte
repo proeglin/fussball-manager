@@ -109,6 +109,12 @@
   function formatDiff(d: number): string {
     return d > 0 ? `+${d}` : String(d);
   }
+
+  function formTitle(res: "W" | "U" | "L"): string {
+    if (res === "W") return "Sieg";
+    if (res === "U") return "Unentschieden";
+    return "Niederlage";
+  }
 </script>
 
 {#if overview.leagues.length === 0}
@@ -244,7 +250,7 @@
                 {:else if loading && table.length === 0}
                   <p class="py-6 text-center text-xs text-[#9AA4AE]">Lade Tabelle …</p>
                 {:else}
-                  <table class="fs27-ctbl">
+                  <table class="fs27-ctbl tabellen-tbl">
                     <thead>
                       <tr>
                         <th class="r">#</th>
@@ -253,13 +259,15 @@
                         <th class="r">S</th>
                         <th class="r">U</th>
                         <th class="r">N</th>
-                        <th class="r hidden sm:table-cell">Tore</th>
+                        <th class="r hidden lg:table-cell">Tore</th>
                         <th class="r">TD</th>
                         <th class="r">Pkt</th>
+                        <th class="form-col" data-testid="tabellen-form-header">Form</th>
                       </tr>
                     </thead>
                     <tbody>
                       {#each table as r (r.club_id)}
+                        {@const formList = (r.form ?? []).slice(-5)}
                         <tr class="{r.rank === 1 ? 'lead' : ''} {activeLeague ? zoneClass(activeLeague, r.rank, table.length) : ''}">
                           <td class="r text-[#9AA4AE]">{r.rank}</td>
                           <td>
@@ -275,11 +283,27 @@
                           <td class="r">{r.won}</td>
                           <td class="r">{r.drawn}</td>
                           <td class="r">{r.lost}</td>
-                          <td class="r hidden sm:table-cell">{r.goals_for}:{r.goals_against}</td>
+                          <td class="r hidden lg:table-cell">{r.goals_for}:{r.goals_against}</td>
                           <td class="r {r.goal_diff > 0 ? 'text-[#76B900]' : r.goal_diff < 0 ? 'text-[#9AA4AE]' : ''}">
                             {formatDiff(r.goal_diff)}
                           </td>
                           <td class="r font-extrabold text-[#F4F6F8]">{r.points}</td>
+                          <td class="form-col" data-testid="tabellen-form-cell">
+                            {#if formList.length === 0}
+                              <span class="form-empty" aria-label="Noch keine Spiele">–</span>
+                            {:else}
+                              <span class="form-strip" aria-label={`Form: ${formList.join(" ")}`}>
+                                {#each formList as res, idx (idx)}
+                                  <span
+                                    class="form-badge form-{res.toLowerCase()}"
+                                    data-form={res}
+                                    title={formTitle(res)}>
+                                    {res}
+                                  </span>
+                                {/each}
+                              </span>
+                            {/if}
+                          </td>
                         </tr>
                       {/each}
                     </tbody>
@@ -316,7 +340,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    max-width: 210px;
+    max-width: 190px;
     background: transparent;
     border: 0;
     padding: 2px 0;
@@ -329,6 +353,71 @@
 
   .club-btn:hover {
     color: #76b900;
+  }
+
+  .tabellen-tbl th.form-col,
+  .tabellen-tbl td.form-col {
+    text-align: right;
+    padding-left: 8px;
+    white-space: nowrap;
+  }
+
+  .form-strip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    vertical-align: middle;
+  }
+
+  .form-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 2px;
+    font-size: 9.5px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0;
+    user-select: none;
+  }
+
+  .form-w {
+    background: #76b900;
+    color: #0b0d0f;
+  }
+
+  .form-u {
+    background: #6b7280;
+    color: #f4f6f8;
+  }
+
+  .form-l {
+    background: #ef4444;
+    color: #ffffff;
+  }
+
+  .form-empty {
+    color: #6b7280;
+    font-weight: 700;
+  }
+
+  @media (max-width: 900px) {
+    .club-btn {
+      max-width: 138px;
+    }
+    .tabellen-tbl thead th,
+    .tabellen-tbl tbody td {
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+    .form-badge {
+      width: 16px;
+      height: 16px;
+      font-size: 9px;
+    }
   }
 
   .zone-legend {
