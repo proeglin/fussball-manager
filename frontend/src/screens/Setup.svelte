@@ -128,9 +128,6 @@
             onclick={() => goStep(2)}>
             2
           </button>
-          <span class="wiz-step-caption">
-            {step === 1 ? "Schritt 1 · Ligen" : "Schritt 2 · Pokale & Wettbewerbe"}
-          </span>
         </div>
       </div>
 
@@ -151,11 +148,6 @@
         {step === 1 ? "Ligen auswählen" : "Pokale & Wettbewerbe auswählen"}
       </div>
       <div class="wiz-quick-actions">
-        <span class="fs27-chip fs27-chip-on nv-num">
-          {step === 1
-            ? `${selectedLeaguesCount} / ${leagues.length} Ligen`
-            : `${selectedCupsCount} / ${cups.length} Pokale`}
-        </span>
         <button
           type="button"
           class="fs27-btn-flat min-h-8 px-2.5 py-1 text-[10.5px]"
@@ -203,23 +195,12 @@
       <!-- Rechte Detail-Vorschau (abgeschrägte rechte obere Ecke wie Referenzbild #2) -->
       <aside class="wiz-detail" aria-label="Wettbewerbs-Vorschau">
         <div class="wiz-detail-top">
-          <div class="min-w-0 flex-1">
-            <div class="fs27-kicker">
-              {step === 1 ? "Schritt 1 von 2 · Liga-Konfiguration" : "Schritt 2 von 2 · Pokal-Konfiguration"}
-            </div>
-            <h2 class="wiz-detail-title">
-              {step === 1 ? "LIGEN AUSWÄHLEN" : "POKALE & WETTBEWERBE"}
-            </h2>
-            {#if focusedEntry}
-              <div class="wiz-detail-focus">
-                <span class="wiz-pin" aria-hidden="true">●</span>
-                <span>{focusedEntry.name}</span>
-                <span class="wiz-detail-country">· {focusedEntry.country}</span>
-              </div>
-            {/if}
-          </div>
-
           {#if focusedEntry}
+            <div class="min-w-0 flex-1">
+              <div class="fs27-kicker">{focusedEntry.country}</div>
+              <h2 class="wiz-detail-title">{focusedEntry.name}</h2>
+            </div>
+
             <div class="wiz-detail-emblem">
               <CompLogo id={focusedEntry.id} size={52} framed />
               <div class="mt-1.5 flex justify-center">
@@ -272,7 +253,7 @@
               class="fs27-cta ml-auto"
               data-testid="wizard-next-cups-btn"
               onclick={() => goStep(2)}>
-              Weiter zu Pokalen ▶
+              Pokale ▶
             </button>
           {:else}
             <button
@@ -375,15 +356,6 @@
 
   .wiz-step-line.is-on {
     background: #76b900;
-  }
-
-  .wiz-step-caption {
-    margin-left: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #9aa4ae;
   }
 
   .wiz-logo {
@@ -572,35 +544,13 @@
   }
 
   .wiz-detail-title {
-    margin: 0;
-    font-size: 24px;
+    margin: 2px 0 0 0;
+    font-size: 22px;
     font-weight: 900;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    line-height: 1.05;
+    line-height: 1.1;
     color: #f4f6f8;
-  }
-
-  .wiz-detail-focus {
-    margin-top: 8px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #76b900;
-  }
-
-  .wiz-detail-country {
-    color: #9aa4ae;
-    font-weight: 700;
-  }
-
-  .wiz-pin {
-    font-size: 10px;
   }
 
   .wiz-detail-emblem {

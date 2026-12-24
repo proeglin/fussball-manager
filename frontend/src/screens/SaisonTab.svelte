@@ -520,9 +520,9 @@
   </div>
 
   <!-- Rechte Spalte: Saison-News -->
-  <div class="fs27-tile fs27-tile-bevel" data-testid="saison-tile-news">
-    <div class="fs27-kicker">Aktuell</div>
-    <div class="fs27-head">
+  <div class="fs27-tile fs27-tile-bevel saison-news-tile" data-testid="saison-tile-news">
+    <div class="fs27-kicker shrink-0">Aktuell</div>
+    <div class="fs27-head shrink-0">
       <span>SAISON-NEWS</span>
       <span class="nv-num text-[10.5px] font-bold text-[#9AA4AE]">{newsItems.length} Meldungen</span>
     </div>
@@ -552,7 +552,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.85fr);
     gap: 14px;
-    align-items: start;
+    align-items: stretch;
   }
 
   .saison-left {
@@ -810,8 +810,19 @@
     text-overflow: ellipsis;
   }
 
+  .saison-news-tile {
+    display: flex;
+    flex-direction: column;
+    height: 0;
+    min-height: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
   .news-list {
-    max-height: 360px;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
     padding-right: 4px;
   }
 
@@ -842,8 +853,14 @@
   @media (max-width: 900px) {
     .saison-cluster {
       grid-template-columns: 1fr;
+      align-items: start;
+    }
+    .saison-news-tile {
+      height: auto;
+      min-height: 0;
     }
     .news-list {
+      flex: 0 1 auto;
       max-height: 220px;
     }
   }

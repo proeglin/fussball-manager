@@ -131,7 +131,6 @@
         {@const meta = metaFor(lg.id, "league")}
         <div
           class="sf-slide {isActive ? 'sf-active' : ''}"
-          style="--accent: {meta.accent};"
           data-accordion-league={lg.id}
           data-expanded={isActive ? "true" : "false"}>
           {#if !isActive}
@@ -146,7 +145,6 @@
                 subView = "table";
               }}>
               <span class="sf-spine-top">
-                <span class="sf-spine-stripe" aria-hidden="true"></span>
                 <span class="sf-spine-logo" data-testid={`league-spine-logo-${lg.id}`}>
                   <CompLogo id={lg.id} size={24} framed />
                 </span>

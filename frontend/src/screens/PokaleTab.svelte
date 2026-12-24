@@ -119,10 +119,8 @@
     <div class="sf-track" data-testid="pokale-accordion">
       {#each sortedCompetitions as cup (cup.id)}
         {@const isActive = cup.id === activeCupId}
-        {@const meta = metaFor(cup.id, "cup")}
         <div
           class="sf-slide {isActive ? 'sf-active' : ''}"
-          style="--accent: {meta.accent};"
           data-accordion-cup={cup.id}
           data-expanded={isActive ? "true" : "false"}>
           {#if !isActive}
@@ -134,7 +132,6 @@
               data-testid={`cup-spine-${cup.id}`}
               onclick={() => (activeCupId = cup.id)}>
               <span class="sf-spine-top">
-                <span class="sf-spine-stripe" aria-hidden="true"></span>
                 <span class="sf-spine-logo" data-testid={`cup-spine-logo-${cup.id}`}>
                   <CompLogo id={cup.id} size={24} framed />
                 </span>

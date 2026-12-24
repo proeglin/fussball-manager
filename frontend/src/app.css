@@ -830,12 +830,6 @@
   flex-shrink: 0;
 }
 
-.sf-spine-stripe {
-  width: 24px;
-  height: 4px;
-  background: var(--accent, #76b900);
-}
-
 .sf-spine-logo {
   display: inline-flex;
   align-items: center;
@@ -925,10 +919,6 @@
   .sf-spine-top {
     flex-direction: row;
     gap: 8px;
-  }
-  .sf-spine-stripe {
-    width: 4px;
-    height: 24px;
   }
   .sf-spine-title {
     writing-mode: horizontal-tb;

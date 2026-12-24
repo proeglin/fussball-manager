@@ -6,7 +6,11 @@
   import type { LiveSimMatch, MatchReportEvent, StepResultsView } from "./api";
   import { sortCompetitionsWithCupsLast } from "./competitionMeta";
   import { formatDateDMY } from "./format";
-  import { formatHalfDuration, getSimHalfDurationSeconds } from "./settings";
+  import {
+    formatHalfDuration,
+    getSimHalfDurationSeconds,
+    getSimMoveEventMatchesToTop,
+  } from "./settings";
 
   type Phase = "first_half" | "halftime" | "second_half" | "fulltime";
 
@@ -28,6 +32,7 @@
 
   const halfDurationSeconds = getSimHalfDurationSeconds();
   const halfDurationMs = halfDurationSeconds * 1000;
+  const moveEventMatchesToTop = getSimMoveEventMatchesToTop();
   const FLASH_DURATION_MS = 2500;
 
   function isSimulatedMatch(m: LiveSimMatch): boolean {
@@ -298,9 +303,13 @@
       : phaseMatches,
   );
 
-  // Dynamische Sortierung: Neuestes Ereignis immer ganz oben (Position 1),
-  // Spiele ohne Ereignis bleiben in ihrer stabilen Originalreihenfolge darunter.
+  // Optionale dynamische Sortierung (Einstellungen → Funktionen):
+  // Standardmäßig (AUS) behalten alle Spiele ihre stabile Ausgangsreihenfolge;
+  // wenn EIN, wandert das neueste Ereignis nach oben auf Position 1.
   const orderedMatches = $derived.by(() => {
+    if (!moveEventMatchesToTop) {
+      return filteredMatches;
+    }
     const indexed = filteredMatches.map((m, idx) => ({
       match: m,
       idx,
@@ -682,9 +691,12 @@
       </div>
     {/if}
 
-    <!-- Kompakte flache Live-Ticker-Liste: 7-8+ Spiele gleichzeitig ohne Scrollen sichtbar + automatisches Nach-oben-Rücken bei Ereignis -->
+    <!-- Kompakte flache Live-Ticker-Liste: 7-8+ Spiele gleichzeitig ohne Scrollen sichtbar -->
     <div class="scroll-y flex-1 px-3 py-2 md:px-4 md:py-2.5" data-testid="live-matches-viewport">
-      <div class="flex flex-col gap-1.5" data-testid="live-matches-grid">
+      <div
+        class="flex flex-col gap-1.5"
+        data-testid="live-matches-grid"
+        data-move-event-top={moveEventMatchesToTop ? "true" : "false"}>
         {#each orderedMatches as m (m.id)}
           {@const evs = visibleEvents(m)}
           {@const [hGoals, aGoals] = liveScore(m)}

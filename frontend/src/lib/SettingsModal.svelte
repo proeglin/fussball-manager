@@ -65,8 +65,9 @@
 
   let activeTab = $state<SettingsTab>("funktionen");
 
-  // Reiter 1: Funktionen (Halbzeit-Dauer + 3 Sound-Kategorien)
+  // Reiter 1: Funktionen (Halbzeit-Dauer, Live-Sim-Sortierung + 3 Sound-Kategorien)
   let simHalfDuration = $state<number>(loadSettings().simHalfDurationSeconds);
+  let simMoveEventMatchesToTop = $state<boolean>(loadSettings().simMoveEventMatchesToTop);
   const DURATION_PRESETS = [
     { seconds: 15, label: "15 Sek." },
     { seconds: 30, label: "30 Sek." },
@@ -78,6 +79,11 @@
   function updateHalfDuration(nextSeconds: number) {
     const saved = saveSettings({ simHalfDurationSeconds: nextSeconds });
     simHalfDuration = saved.simHalfDurationSeconds;
+  }
+
+  function updateMoveEventMatchesToTop(enabled: boolean) {
+    const saved = saveSettings({ simMoveEventMatchesToTop: enabled });
+    simMoveEventMatchesToTop = saved.simMoveEventMatchesToTop;
   }
 
   // Reiter 2: Zusatzinhalte (DLCs + Update-Check)
@@ -417,7 +423,38 @@
                 </div>
               </section>
 
-              <!-- 2. Sounds während der Simulation (3 Einzelschalter + Master-Lautstärke) -->
+              <!-- 2. KI-Live-Konferenz: Reihenfolge bei Live-Ereignissen -->
+              <section class="space-y-2.5" data-testid="settings-live-sim-section">
+                <h2 class="text-xs font-black uppercase tracking-wider text-[#76B900]">
+                  KI-Live-Konferenz
+                </h2>
+
+                <div class="nv-subpanel">
+                  <div class="flex items-center justify-between gap-3 px-4 py-3">
+                    <div class="min-w-0">
+                      <p class="text-sm font-bold text-[#F4F6F8]">
+                        Ereignis-Spiele nach oben verschieben
+                      </p>
+                      <p class="text-xs text-[#9AA4AE]">
+                        Spiele, in denen gerade etwas passiert, während der KI-Simulation automatisch ganz nach oben schieben
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={simMoveEventMatchesToTop}
+                      aria-label="Ereignis-Spiele nach oben verschieben aktivieren oder deaktivieren"
+                      data-testid="settings-toggle-move-event-top"
+                      class="sound-switch {simMoveEventMatchesToTop ? 'is-on' : ''}"
+                      onclick={() => updateMoveEventMatchesToTop(!simMoveEventMatchesToTop)}>
+                      <span class="sound-switch-knob"></span>
+                      <span class="sound-switch-lbl">{simMoveEventMatchesToTop ? "EIN" : "AUS"}</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 3. Sounds während der Simulation (3 Einzelschalter + Master-Lautstärke) -->
               <section class="space-y-2.5" data-testid="settings-audio-section">
                 <div>
                   <h2 class="text-xs font-black uppercase tracking-wider text-[#76B900]">

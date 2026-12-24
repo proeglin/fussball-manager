@@ -9,6 +9,8 @@ export const DEFAULT_AUDIO_VOLUME = 80;
 export interface AppSettings {
   /** Dauer einer simulierten Halbzeit in der Live-Konferenz (Sekunden, 15–300, Standard: 30). */
   simHalfDurationSeconds: number;
+  /** Spiele mit frischem Live-Ereignis während der KI-Simulation nach oben verschieben (Standard: false). */
+  simMoveEventMatchesToTop: boolean;
   /** Master-Lautstärke des Stadion-Audio-Mixers (0–100 %, Standard: 80). */
   audioVolume: number;
   /** Stadion-Audio stummgeschaltet (Standard: false). */
@@ -58,6 +60,7 @@ export function formatHalfDuration(seconds: number): string {
 function defaultSettings(): AppSettings {
   return {
     simHalfDurationSeconds: DEFAULT_SIM_HALF_DURATION_SECONDS,
+    simMoveEventMatchesToTop: false,
     audioVolume: DEFAULT_AUDIO_VOLUME,
     audioMuted: false,
     soundChantsEnabled: true,
@@ -84,6 +87,7 @@ export function loadSettings(): AppSettings {
     const parsed = JSON.parse(raw) as Partial<AppSettings> | null;
     return {
       simHalfDurationSeconds: clampSimHalfDuration(parsed?.simHalfDurationSeconds),
+      simMoveEventMatchesToTop: Boolean(parsed?.simMoveEventMatchesToTop),
       audioVolume: clampAudioVolume(parsed?.audioVolume),
       audioMuted: Boolean(parsed?.audioMuted),
       soundChantsEnabled:
@@ -109,6 +113,10 @@ export function saveSettings(partial: Partial<AppSettings>): AppSettings {
       partial.simHalfDurationSeconds !== undefined
         ? clampSimHalfDuration(partial.simHalfDurationSeconds)
         : current.simHalfDurationSeconds,
+    simMoveEventMatchesToTop:
+      partial.simMoveEventMatchesToTop !== undefined
+        ? Boolean(partial.simMoveEventMatchesToTop)
+        : current.simMoveEventMatchesToTop,
     audioVolume:
       partial.audioVolume !== undefined
         ? clampAudioVolume(partial.audioVolume)
@@ -140,4 +148,8 @@ export function saveSettings(partial: Partial<AppSettings>): AppSettings {
 
 export function getSimHalfDurationSeconds(): number {
   return loadSettings().simHalfDurationSeconds;
+}
+
+export function getSimMoveEventMatchesToTop(): boolean {
+  return loadSettings().simMoveEventMatchesToTop;
 }
