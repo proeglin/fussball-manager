@@ -1,6 +1,6 @@
 [package]
 name = "sim-core"
-version = "0.7.0"
+version = "0.8.15"
 edition = "2021"
 description = "Reiner Simulationskern: Ligen, Vereine, Spieler, Spielplan, Ergebnissimulation, Tabellen, Transfers"
 build = "build.rs"

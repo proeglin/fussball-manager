@@ -1,6 +1,6 @@
 [package]
 name = "sim-wasm"
-version = "0.7.0"
+version = "0.8.15"
 edition = "2021"
 description = "wasm-bindgen-Hülle um sim-core für die PWA (Browser ohne Tauri)"
 

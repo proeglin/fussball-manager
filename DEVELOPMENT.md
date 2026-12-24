@@ -1,4 +1,4 @@
-# Entwickler-Dokumentation – Fussball Saison (v0.7.0)
+# Entwickler-Dokumentation – Fussball Saison (v0.8.15)
 
 Diese Datei richtet sich gleichermaßen an Menschen und KI-Agenten. Die [README](README.md) ist die kurze
 Einstiegs-/Nutzersicht; hier steht alles, was man zum Weiterentwickeln braucht. Alle Befehle wurden am
@@ -320,9 +320,9 @@ node frontend/node_modules/@tauri-apps/cli/tauri.js build --debug --no-bundle
 
 # 4c. Release-Build mit Windows-Installern (NSIS + MSI) & Windows Update-ZIP
 #     -> target\release\fussball-saison.exe
-#     -> target\release\bundle\nsis\Fussball Saison_0.7.0_x64-setup.exe (Deutsch, currentUser – ohne Admin-Rechte)
-#     -> target\release\bundle\msi\Fussball Saison_0.7.0_x64_en-US.msi
-#     -> dlc-builds\fussball-saison-v0.7.0-windows-update.zip (via python scripts/build_windows_update_zip.py)
+#     -> target\release\bundle\nsis\Fussball Saison_0.8.15_x64-setup.exe (Deutsch, currentUser – ohne Admin-Rechte)
+#     -> target\release\bundle\msi\Fussball Saison_0.8.15_x64_en-US.msi
+#     -> dlc-builds\fussball-saison-v0.8.15-windows-update.zip (via python scripts/build_windows_update_zip.py)
 node frontend/node_modules/@tauri-apps/cli/tauri.js build
 python scripts/build_windows_update_zip.py
 
