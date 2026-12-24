@@ -874,4 +874,61 @@ mod session_tests {
 
         let _ = fs::remove_dir_all(&root);
     }
+
+    #[test]
+    fn changed_admin_password_and_new_user_survive_fresh_session_and_simulated_version_upgrade() {
+        let root = temp_root("cross_version_persist");
+        let sample_avatar = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2dIAAAAASUVORK5CYII=";
+
+        // Version A: admin ändert Passwort (123 -> meinGeheim99), setzt Avatar und legt spieler2 an
+        {
+            let mut session = BackendSession::new_unauthenticated();
+            session.login(&root, "admin", "123").unwrap();
+            session
+                .change_password(&root, "123", "meinGeheim99")
+                .unwrap();
+            session.set_user_avatar(&root, sample_avatar).unwrap();
+            session.logout();
+
+            let u2 = session
+                .register(&root, "spieler2", "spielerPass42")
+                .unwrap();
+            assert_eq!(u2.slug, "spieler2");
+            session.logout();
+        }
+
+        // Simulierter App-Neustart / Versionswechsel auf demselben Gerät (gleiches app_data_dir)
+        let reg_after_upgrade = auth::ensure_initialized(&root).unwrap();
+        assert_eq!(reg_after_upgrade.users.len(), 2);
+
+        let mut next_version_session = BackendSession::new_unauthenticated();
+        let st = next_version_session.auth_status(&root).unwrap();
+        assert!(!st.authenticated);
+        assert!(st.has_users);
+
+        // Standardpasswort 123 darf NICHT mehr funktionieren!
+        assert!(next_version_session.login(&root, "admin", "123").is_err());
+
+        // Geändertes Admin-Passwort + Avatar bleiben erhalten
+        let admin = next_version_session
+            .login(&root, "admin", "meinGeheim99")
+            .unwrap();
+        assert_eq!(admin.slug, "admin");
+        assert_eq!(
+            next_version_session
+                .get_user_avatar(&root)
+                .unwrap()
+                .as_deref(),
+            Some(sample_avatar)
+        );
+        next_version_session.logout();
+
+        // Neu angelegter Benutzer spieler2 bleibt ebenfalls erhalten
+        let u2 = next_version_session
+            .login(&root, "spieler2", "spielerPass42")
+            .unwrap();
+        assert_eq!(u2.slug, "spieler2");
+
+        let _ = fs::remove_dir_all(&root);
+    }
 }

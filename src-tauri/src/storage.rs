@@ -6,9 +6,12 @@ use sim_core::editor::CustomDatabase;
 use sim_core::save::{from_save_json, parse_save_header, to_save_json, SaveMeta};
 use sim_core::tournaments::TournamentState;
 use sim_core::GameState;
-use std::fs;
+use std::fs::{self, File};
+use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::thread;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tauri::Manager;
 
 #[derive(Clone, Debug, Serialize)]
@@ -27,11 +30,13 @@ pub struct LoadedSave {
     pub meta: SaveMeta,
 }
 
-/// Liefert das Basis-App-Data-Verzeichnis.
-/// Optional über `FUSSBALL_SAISON_DATA_DIR` für isolierte Tests überschreibbar.
-pub fn app_data_root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    if let Ok(override_dir) = std::env::var("FUSSBALL_SAISON_DATA_DIR") {
-        let trimmed = override_dir.trim();
+/// Löst das Basis-Datenverzeichnis mit optionalem `FUSSBALL_SAISON_DATA_DIR`-Override auf.
+pub(crate) fn resolve_data_root_with_override(
+    env_override: Option<&str>,
+    default_dir: PathBuf,
+) -> Result<PathBuf, String> {
+    if let Some(raw) = env_override {
+        let trimmed = raw.trim();
         if !trimmed.is_empty() {
             let p = PathBuf::from(trimmed);
             fs::create_dir_all(&p)
@@ -39,13 +44,25 @@ pub fn app_data_root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
             return Ok(p);
         }
     }
+    fs::create_dir_all(&default_dir)
+        .map_err(|e| format!("App-Datenverzeichnis konnte nicht erstellt werden: {e}"))?;
+    Ok(default_dir)
+}
+
+/// Liefert das Basis-App-Data-Verzeichnis (versionsunabhängig über `tauri.conf.json` `identifier`).
+/// Optional über `FUSSBALL_SAISON_DATA_DIR` für isolierte Tests überschreibbar.
+pub fn app_data_root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let env_override = std::env::var("FUSSBALL_SAISON_DATA_DIR").ok();
+    if let Some(ref raw) = env_override {
+        if !raw.trim().is_empty() {
+            return resolve_data_root_with_override(Some(raw.as_str()), PathBuf::new());
+        }
+    }
     let base = app
         .path()
         .app_data_dir()
         .map_err(|e| format!("App-Data-Verzeichnis nicht verfügbar: {e}"))?;
-    fs::create_dir_all(&base)
-        .map_err(|e| format!("App-Datenverzeichnis konnte nicht erstellt werden: {e}"))?;
-    Ok(base)
+    resolve_data_root_with_override(None, base)
 }
 
 /// Liefert das benutzerisolierte Basisverzeichnis für Spielstände (`<root>/users/<slug>/saves`).
@@ -91,6 +108,7 @@ const MAX_AVATAR_DATA_URL_BYTES: usize = 700_000;
 
 #[derive(Clone, Debug, Serialize, serde::Deserialize)]
 struct StoredAvatar {
+    #[serde(default)]
     data_url: String,
 }
 
@@ -201,8 +219,11 @@ pub fn delete_tournament_autosave(dir: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// Schreibt eine Datei atomar über eine temporäre `.tmp`-Datei + `rename`.
+/// Schreibt eine Datei crash-sicher & atomar über eine eindeutige temporäre `.tmp`-Datei,
+/// `sync_all()` und anschließendes `rename` (inkl. kurzem Windows-Retry bei Virenscanner-Locks).
 pub fn atomic_write(target: &Path, content: &str) -> Result<(), String> {
+    static TMP_COUNTER: AtomicU64 = AtomicU64::new(0);
+
     if let Some(parent) = target.parent() {
         fs::create_dir_all(parent)
             .map_err(|e| format!("Verzeichnis konnte nicht erstellt werden: {e}"))?;
@@ -211,13 +232,48 @@ pub fn atomic_write(target: &Path, content: &str) -> Result<(), String> {
         .file_name()
         .and_then(|s| s.to_str())
         .ok_or_else(|| "Ungültiger Ziel-Dateiname".to_string())?;
-    let tmp = target.with_file_name(format!("{file_name}.tmp"));
-    fs::write(&tmp, content.as_bytes())
-        .map_err(|e| format!("Temporäre Spielstand-Datei konnte nicht geschrieben werden: {e}"))?;
-    fs::rename(&tmp, target).map_err(|e| {
-        let _ = fs::remove_file(&tmp);
-        format!("Spielstand konnte nicht atomar gespeichert werden: {e}")
-    })
+    let seq = TMP_COUNTER.fetch_add(1, Ordering::Relaxed);
+    let tmp = target.with_file_name(format!("{file_name}.{}.{seq}.tmp", std::process::id()));
+
+    {
+        let mut file = File::create(&tmp)
+            .map_err(|e| format!("Temporäre Datei konnte nicht erstellt werden: {e}"))?;
+        file.write_all(content.as_bytes()).map_err(|e| {
+            let _ = fs::remove_file(&tmp);
+            format!("Temporäre Datei konnte nicht geschrieben werden: {e}")
+        })?;
+        file.sync_all().map_err(|e| {
+            let _ = fs::remove_file(&tmp);
+            format!("Temporäre Datei konnte nicht auf Datenträger synchronisiert werden: {e}")
+        })?;
+    }
+
+    let mut last_err = None;
+    for attempt in 0..5 {
+        match fs::rename(&tmp, target) {
+            Ok(()) => return Ok(()),
+            Err(e) => {
+                let retryable = matches!(
+                    e.kind(),
+                    std::io::ErrorKind::PermissionDenied | std::io::ErrorKind::WouldBlock
+                ) || matches!(e.raw_os_error(), Some(5 | 32 | 33));
+                last_err = Some(e);
+                if retryable && attempt < 4 {
+                    thread::sleep(Duration::from_millis(20 * (attempt as u64 + 1)));
+                    continue;
+                }
+                break;
+            }
+        }
+    }
+
+    let _ = fs::remove_file(&tmp);
+    Err(format!(
+        "Datei konnte nicht atomar gespeichert werden: {}",
+        last_err
+            .map(|e| e.to_string())
+            .unwrap_or_else(|| "unbekannter Fehler".to_string())
+    ))
 }
 
 /// Strenge Validierung einer Slot-ID ohne Path-Traversal (nur ASCII `[a-zA-Z0-9_-]`).
@@ -646,5 +702,33 @@ mod tests {
         assert_eq!(loaded, profile);
 
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn data_root_override_uses_env_dir_when_set_and_falls_back_otherwise() {
+        let base =
+            std::env::temp_dir().join(format!("fussball_saison_root_{}", std::process::id()));
+        let default_dir = base.join("default");
+        let override_dir = base.join("isolated");
+        let _ = fs::remove_dir_all(&base);
+
+        let resolved_override = resolve_data_root_with_override(
+            Some(override_dir.to_str().unwrap()),
+            default_dir.clone(),
+        )
+        .unwrap();
+        assert_eq!(resolved_override, override_dir);
+        assert!(override_dir.is_dir());
+        assert!(!default_dir.exists());
+
+        let resolved_blank =
+            resolve_data_root_with_override(Some("   "), default_dir.clone()).unwrap();
+        assert_eq!(resolved_blank, default_dir);
+        assert!(default_dir.is_dir());
+
+        let resolved_none = resolve_data_root_with_override(None, default_dir.clone()).unwrap();
+        assert_eq!(resolved_none, default_dir);
+
+        let _ = fs::remove_dir_all(&base);
     }
 }

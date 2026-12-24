@@ -786,6 +786,7 @@ Commit-Trailer: `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github
 9. `finish_matchday` simuliert **alle** offenen Spiele des Schritts, auch die von Pokalen und nicht angezeigten Ligen
    derselben Auswahl.
 10. Die Tauri-App hält **einen** globalen `GameState` im Mutex; Mehrfenster/Mehrspieler sind nicht vorgesehen.
+11. **KRITISCH – Strikt isolierte Test-Datenverzeichnisse bei CDP-/Desktop-Tests:** Beim Starten von `fussball-saison.exe` für automatisierte Tests/CDP **IMMER** sowohl `FUSSBALL_SAISON_DATA_DIR` (temporärer Ordner) **als auch** `WEBVIEW2_USER_DATA_FOLDER` (temporärer Ordner) setzen! Niemals ohne diese beiden Umgebungsvariablen gegen das echte `%APPDATA%\de.example.fussballsaison` testen, da sonst Benutzerkonten (`users.json`), geänderte Passwörter und Spielstände des Nutzers überschrieben werden.
 
 ---
 
@@ -849,6 +850,4 @@ Tailwind CSS 4 (`@tailwindcss/vite` in `frontend/vite.config.ts`). Verbindliche 
 Layout mobil-first, Zweispaltigkeit erst ab `lg:`/`xl:`; Listen mit `max-h-[70vh] scroll-y`; keine Emojis als
 UI-Icons (stattdessen scharfe Inline-SVGs).
 
-**Visuell prüfen:** Debug-Build starten mit `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`
-und per Chrome DevTools Protocol (`http://127.0.0.1:9222/json` → `Page.captureScreenshot`,
-`Emulation.setDeviceMetricsOverride` z. B. 820×1180 für iPad hochkant) Screenshots erzeugen.
+**Visuell prüfen (IMMER isoliert!):** Debug-/Release-Build zwingend mit isolierten Temp-Verzeichnissen starten (`FUSSBALL_SAISON_DATA_DIR=<temp-data>`, `WEBVIEW2_USER_DATA_FOLDER=<temp-wv2>`, `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`) und per Chrome DevTools Protocol (`http://127.0.0.1:9222/json` → `Page.captureScreenshot`, `Emulation.setDeviceMetricsOverride` z. B. 820×1180 für iPad hochkant) Screenshots erzeugen. Niemals das echte `%APPDATA%\de.example.fussballsaison` berühren.

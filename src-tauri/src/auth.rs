@@ -6,11 +6,16 @@ use serde::{Deserialize, Serialize};
 use sim_core::password::{hash_password_with_salt, verify_password, DEFAULT_PBKDF2_ITERATIONS};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 const REGISTRY_SCHEMA_VERSION: u32 = 1;
 const SALT_BYTES: usize = 16;
 const DEFAULT_ADMIN_USERNAME: &str = "admin";
 const DEFAULT_ADMIN_PASSWORD: &str = "123";
+
+fn default_schema_version() -> u32 {
+    REGISTRY_SCHEMA_VERSION
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct AuthUser {
@@ -27,15 +32,21 @@ pub struct AuthStatus {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct UserRecord {
+    #[serde(default)]
     pub slug: String,
     pub username: String,
     pub password_hash: String,
+    #[serde(default)]
     pub created_at: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct UserRegistry {
+    #[serde(default = "default_schema_version")]
     pub schema_version: u32,
+    #[serde(default)]
     pub users: Vec<UserRecord>,
 }
 
@@ -108,6 +119,14 @@ pub fn registry_path(root: &Path) -> PathBuf {
     root.join("users.json")
 }
 
+pub fn registry_backup_path(root: &Path) -> PathBuf {
+    root.join("users.json.bak")
+}
+
+fn backup_path_for(path: &Path) -> PathBuf {
+    path.with_file_name("users.json.bak")
+}
+
 pub fn user_root_dir(root: &Path, slug: &str) -> Result<PathBuf, String> {
     let clean = validate_user_slug(slug)?;
     Ok(root.join("users").join(clean))
@@ -124,16 +143,80 @@ pub fn ensure_user_dirs(root: &Path, slug: &str) -> Result<PathBuf, String> {
     Ok(user_dir)
 }
 
+fn parse_and_normalize_registry(raw: &str) -> Result<UserRegistry, String> {
+    let mut reg: UserRegistry =
+        serde_json::from_str(raw).map_err(|e| format!("Benutzer-Registry ist beschädigt: {e}"))?;
+    if reg.schema_version == 0 {
+        reg.schema_version = REGISTRY_SCHEMA_VERSION;
+    }
+    if reg.users.is_empty() {
+        return Err("Benutzer-Registry enthält keine Benutzerkonten.".into());
+    }
+    let mut seen_slugs = std::collections::HashSet::new();
+    let mut normalized_users = Vec::with_capacity(reg.users.len());
+    for mut record in reg.users {
+        record.username = record.username.trim().to_string();
+        if record.username.is_empty() {
+            return Err("Benutzer-Registry enthält einen Eintrag ohne Benutzernamen.".into());
+        }
+        if record.password_hash.trim().is_empty() {
+            return Err(format!(
+                "Benutzer-Registry enthält keinen Passwort-Hash für „{}“.",
+                record.username
+            ));
+        }
+        let slug = if record.slug.trim().is_empty() {
+            record.username.to_ascii_lowercase()
+        } else {
+            record.slug.trim().to_ascii_lowercase()
+        };
+        validate_user_slug(&slug)?;
+        record.slug = slug.clone();
+        if seen_slugs.insert(slug) {
+            normalized_users.push(record);
+        }
+    }
+    reg.users = normalized_users;
+    Ok(reg)
+}
+
 fn read_registry(path: &Path) -> Result<UserRegistry, String> {
     let raw = fs::read_to_string(path)
         .map_err(|e| format!("Benutzer-Registry konnte nicht gelesen werden: {e}"))?;
-    serde_json::from_str(&raw).map_err(|e| format!("Benutzer-Registry ist beschädigt: {e}"))
+    parse_and_normalize_registry(&raw)
+}
+
+fn write_backup_only(bak_path: &Path, registry: &UserRegistry) -> Result<(), String> {
+    let json = serde_json::to_string_pretty(registry)
+        .map_err(|e| format!("Benutzer-Registry-Backup konnte nicht serialisiert werden: {e}"))?;
+    atomic_write(bak_path, &json)
 }
 
 fn write_registry(path: &Path, registry: &UserRegistry) -> Result<(), String> {
     let json = serde_json::to_string_pretty(registry)
         .map_err(|e| format!("Benutzer-Registry konnte nicht serialisiert werden: {e}"))?;
-    atomic_write(path, &json)
+    atomic_write(path, &json)?;
+    let bak = backup_path_for(path);
+    let _ = atomic_write(&bak, &json);
+    Ok(())
+}
+
+fn quarantine_corrupt_registry(path: &Path) -> Option<PathBuf> {
+    if !path.exists() {
+        return None;
+    }
+    let ts = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let base = format!("users.json.corrupt-{ts}");
+    let mut candidate = path.with_file_name(&base);
+    let mut suffix = 2u32;
+    while candidate.exists() {
+        candidate = path.with_file_name(format!("{base}-{suffix}"));
+        suffix += 1;
+    }
+    fs::copy(path, &candidate).ok().map(|_| candidate)
 }
 
 fn move_file_if_missing(src: &Path, dst: &Path) -> Result<(), String> {
@@ -201,14 +284,45 @@ fn migrate_legacy_data_to_admin(root: &Path, admin_dir: &Path) -> Result<(), Str
 
 /// Stellt sicher, dass `users.json` existiert. Beim allerersten Start wird automatisch
 /// der Standardbenutzer `admin` (Passwort `123`) angelegt und Legacy-Daten werden migriert.
+/// Eine bestehende (auch beschädigte) `users.json` wird NIEMALS still auf `admin`/`123` zurückgesetzt:
+/// stattdessen wird eine Sicherung (`users.json.corrupt-*`) angelegt und nach Möglichkeit aus
+/// `users.json.bak` wiederhergestellt.
 pub fn ensure_initialized(root: &Path) -> Result<UserRegistry, String> {
     fs::create_dir_all(root)
         .map_err(|e| format!("App-Datenverzeichnis konnte nicht erstellt werden: {e}"))?;
     let path = registry_path(root);
+    let bak = registry_backup_path(root);
+
     if path.exists() {
-        let reg = read_registry(&path)?;
-        if !reg.users.is_empty() {
-            return Ok(reg);
+        match read_registry(&path) {
+            Ok(reg) => {
+                if !bak.exists() {
+                    let _ = write_backup_only(&bak, &reg);
+                }
+                return Ok(reg);
+            }
+            Err(read_err) => {
+                let backup_note = quarantine_corrupt_registry(&path)
+                    .map(|p| format!(" Sicherungskopie: {}", p.display()))
+                    .unwrap_or_default();
+                if bak.exists() {
+                    if let Ok(recovered) = read_registry(&bak) {
+                        write_registry(&path, &recovered)?;
+                        return Ok(recovered);
+                    }
+                }
+                return Err(format!(
+                    "Bestehende Benutzer-Registry ({}) konnte nicht gelesen werden ({read_err}).{backup_note} Die Datei wurde zum Schutz deiner Konten nicht auf Standardwerte zurückgesetzt.",
+                    path.display()
+                ));
+            }
+        }
+    }
+
+    if bak.exists() {
+        if let Ok(recovered) = read_registry(&bak) {
+            write_registry(&path, &recovered)?;
+            return Ok(recovered);
         }
     }
 
@@ -220,6 +334,7 @@ pub fn ensure_initialized(root: &Path) -> Result<UserRegistry, String> {
         username: DEFAULT_ADMIN_USERNAME.to_string(),
         password_hash: hash_password(DEFAULT_ADMIN_PASSWORD)?,
         created_at: normalize_timestamp(None),
+        updated_at: None,
     };
     let registry = UserRegistry {
         schema_version: REGISTRY_SCHEMA_VERSION,
@@ -265,6 +380,7 @@ pub fn register_user(root: &Path, username: &str, password: &str) -> Result<Auth
         username: display_name.clone(),
         password_hash: hash_password(password)?,
         created_at: normalize_timestamp(None),
+        updated_at: None,
     };
     registry.users.push(record);
     write_registry(&registry_path(root), &registry)?;
@@ -294,6 +410,7 @@ pub fn change_password(
     }
 
     record.password_hash = hash_password(new_password)?;
+    record.updated_at = Some(normalize_timestamp(None));
     write_registry(&registry_path(root), &registry)?;
     Ok(())
 }
@@ -468,6 +585,114 @@ mod tests {
             .join("manifest.json")
             .exists());
         assert!(!admin.join("dlc").exists());
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn legacy_registry_without_optional_fields_and_with_unknown_fields_preserves_passwords() {
+        let dir = temp_dir("legacy_schema");
+        let admin_hash = hash_password("meinGeheim99").unwrap();
+        let u2_hash = hash_password("passwort2").unwrap();
+
+        // Simuliert eine ältere/fremde users.json ohne schema_version, ohne created_at/updated_at
+        // und mit einem unbekannten Zusatzfeld ("avatar"), das nicht zum Parse-Fehler führen darf.
+        let legacy_json = serde_json::json!({
+            "users": [
+                {
+                    "username": "admin",
+                    "password_hash": admin_hash,
+                    "avatar": "data:image/png;base64,AAAA"
+                },
+                {
+                    "slug": "spieler2",
+                    "username": "Spieler2",
+                    "password_hash": u2_hash
+                }
+            ]
+        });
+        fs::write(
+            registry_path(&dir),
+            serde_json::to_string_pretty(&legacy_json).unwrap(),
+        )
+        .unwrap();
+
+        let reg = ensure_initialized(&dir).unwrap();
+        assert_eq!(reg.schema_version, REGISTRY_SCHEMA_VERSION);
+        assert_eq!(reg.users.len(), 2);
+        assert!(registry_backup_path(&dir).exists());
+
+        // Admin-Passwort wurde NICHT auf 123 zurückgesetzt
+        assert!(login_user(&dir, "admin", "123").is_err());
+        assert!(login_user(&dir, "admin", "meinGeheim99").is_ok());
+        assert!(login_user(&dir, "spieler2", "passwort2").is_ok());
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn corrupt_registry_recovers_from_backup_without_resetting_to_default_123() {
+        let dir = temp_dir("corrupt_recover");
+        ensure_initialized(&dir).unwrap();
+        change_password(&dir, "admin", "123", "meinGeheim99").unwrap();
+        register_user(&dir, "spieler2", "geheim2").unwrap();
+
+        // Beschädige die primäre users.json nach gültigen Schreibvorgängen
+        fs::write(registry_path(&dir), "{broken-json").unwrap();
+
+        let recovered = ensure_initialized(&dir).unwrap();
+        assert_eq!(recovered.users.len(), 2);
+        assert!(login_user(&dir, "admin", "123").is_err());
+        assert!(login_user(&dir, "admin", "meinGeheim99").is_ok());
+        assert!(login_user(&dir, "spieler2", "geheim2").is_ok());
+
+        // Quarantäne-Kopie der beschädigten Datei wurde angelegt
+        let has_corrupt_copy = fs::read_dir(&dir).unwrap().flatten().any(|e| {
+            e.file_name()
+                .to_string_lossy()
+                .starts_with("users.json.corrupt-")
+        });
+        assert!(has_corrupt_copy);
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn corrupt_registry_without_backup_never_silently_overwrites_with_default_admin() {
+        let dir = temp_dir("corrupt_no_bak");
+        let corrupt_payload = "{corrupt-without-backup";
+        fs::write(registry_path(&dir), corrupt_payload).unwrap();
+
+        let err = ensure_initialized(&dir).unwrap_err();
+        assert!(err.contains("nicht auf Standardwerte zurückgesetzt"));
+
+        // Ursprüngliche Datei wurde NICHT still durch admin/123 ersetzt
+        assert_eq!(
+            fs::read_to_string(registry_path(&dir)).unwrap(),
+            corrupt_payload
+        );
+        let has_corrupt_copy = fs::read_dir(&dir).unwrap().flatten().any(|e| {
+            e.file_name()
+                .to_string_lossy()
+                .starts_with("users.json.corrupt-")
+        });
+        assert!(has_corrupt_copy);
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn missing_primary_registry_recovers_from_backup() {
+        let dir = temp_dir("missing_primary");
+        ensure_initialized(&dir).unwrap();
+        change_password(&dir, "admin", "123", "meinGeheim99").unwrap();
+        fs::remove_file(registry_path(&dir)).unwrap();
+        assert!(registry_backup_path(&dir).exists());
+
+        ensure_initialized(&dir).unwrap();
+        assert!(registry_path(&dir).exists());
+        assert!(login_user(&dir, "admin", "123").is_err());
+        assert!(login_user(&dir, "admin", "meinGeheim99").is_ok());
 
         let _ = fs::remove_dir_all(&dir);
     }
