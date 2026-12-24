@@ -831,16 +831,16 @@
 <Dialog open onInteractOutside={keepDialogOpenForCardOverlays} onOpenChange={(d) => !d.open && onclose()}>
   <Portal>
     <Dialog.Backdrop class="fixed inset-0 z-40 bg-black/80" />
-    <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 md:p-4">
+    <Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-2 lg:p-4">
       <Dialog.Content
         class="relative flex h-[92dvh] max-h-[92dvh] w-full max-w-[1220px] flex-col overflow-hidden rounded-[2px] border border-nv-hairline-strong bg-nv-surface-elevated text-nv-on-dark"
         data-testid="editor-modal">
         <span class="absolute top-0 left-0 size-3 bg-nv-primary" aria-hidden="true"></span>
 
         <!-- Modal-Kopf -->
-        <header class="flex items-center justify-between gap-3 border-b border-white/15 bg-[#111111] px-4 py-3.5">
+        <header class="flex items-center justify-between gap-3 border-b border-white/15 bg-[#111111] px-3.5 py-3 lg:px-4 lg:py-3.5">
           <div class="min-w-0">
-            <Dialog.Title class="flex flex-wrap items-center gap-2.5 text-xl font-bold text-nv-on-dark">
+            <Dialog.Title class="flex flex-wrap items-center gap-2 text-lg font-bold text-nv-on-dark lg:gap-2.5 lg:text-xl">
               <span>Datenbank-Editor</span>
               <span class="nv-badge nv-num border border-white/15 bg-[#1a1a1a] text-nv-ash">
                 {clubs.length} Vereine
@@ -864,21 +864,24 @@
           </Dialog.CloseTrigger>
         </header>
 
-        <!-- 2-Spalten-Layout auf Desktop, gestapelt auf iPad Hochkant / Mobil -->
-        <div class="flex min-h-0 flex-1 flex-col lg:flex-row">
-          <!-- Linke Spalte / Oben: Mannschaftssuche -->
+        <!-- Dauerhaftes 2-Spalten-Layout: Mannschaftsauswahl immer links, Spieler-Übersicht rechts -->
+        <div
+          class="grid min-h-0 flex-1 grid-cols-[clamp(185px,27%,285px)_minmax(0,1fr)] overflow-hidden"
+          data-testid="editor-layout">
+          <!-- Linke Spalte: Mannschaftssuche -->
           <aside
-            class="flex max-h-[30dvh] shrink-0 flex-col border-b border-white/15 bg-[#111111] lg:max-h-none lg:w-64 lg:border-r lg:border-b-0">
-            <div class="space-y-2 border-b border-white/12 p-3">
+            class="flex min-h-0 min-w-0 flex-col overflow-hidden border-r border-white/15 bg-[#111111]"
+            data-testid="editor-club-pane">
+            <div class="space-y-2 border-b border-white/12 p-2.5 lg:p-3">
               <input
                 type="search"
-                class="nv-field w-full text-sm"
+                class="nv-field w-full min-w-0 px-2.5 text-sm"
                 placeholder="Mannschaft suchen …"
                 aria-label="Mannschaft suchen"
                 bind:value={searchQuery} />
-              <div class="flex items-center gap-2">
+              <div class="space-y-1.5">
                 <select
-                  class="nv-field min-w-0 flex-1 py-2 text-xs"
+                  class="nv-field w-full min-w-0 px-2.5 py-2 text-xs"
                   aria-label="Liga filtern"
                   bind:value={leagueFilter}>
                   <option value="all">Alle Ligen ({clubs.length})</option>
@@ -886,13 +889,14 @@
                     <option value={id}>{name}</option>
                   {/each}
                 </select>
-                <span class="nv-num shrink-0 text-xs font-bold text-nv-ash">
-                  {filteredClubs.length} Treffer
-                </span>
+                <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-nv-ash">
+                  <span class="truncate">Vereine</span>
+                  <span class="nv-num shrink-0">{filteredClubs.length} Treffer</span>
+                </div>
               </div>
             </div>
 
-            <div class="scroll-y min-h-0 flex-1 p-2">
+            <div class="scroll-y min-h-0 flex-1 overflow-x-hidden p-1.5 lg:p-2">
               {#if loadingClubs}
                 <p class="p-3 text-sm text-nv-ash">Lade Vereinsdatenbank …</p>
               {:else if filteredClubs.length === 0}
@@ -904,20 +908,22 @@
                     <li>
                       <button
                         type="button"
-                        class="touch flex w-full items-center gap-2.5 rounded-[2px] border px-2.5 py-2 text-left transition-colors {active
+                        class="touch flex w-full min-w-0 items-center gap-2 rounded-[2px] border px-2 py-2 text-left transition-colors {active
                           ? 'border-nv-primary bg-nv-surface-elevated text-nv-on-dark'
                           : 'border-transparent bg-transparent text-nv-on-dark hover:border-white/15 hover:bg-[#181818]'}"
                         onclick={() => selectClub(c.club_name)}>
-                        <Logo name={c.club_name} size={26} />
+                        <Logo name={c.club_name} size={24} />
                         <span class="min-w-0 flex-1">
-                          <span class="block truncate text-sm font-bold leading-tight">{c.club_name}</span>
-                          <span class="block truncate text-xs text-nv-ash">
-                            {c.league_name} · <span class="nv-num">{c.player_count} Spieler</span>
+                          <span class="block truncate text-xs font-bold leading-tight lg:text-sm">{c.club_name}</span>
+                          <span class="block truncate text-[11px] text-nv-ash">
+                            {c.league_name} · <span class="nv-num">{c.player_count} Sp.</span>
                           </span>
                         </span>
                         {#if c.modified}
-                          <span class="nv-badge border border-nv-primary/50 bg-nv-primary/15 text-[11px] text-nv-primary">
-                            Bearbeitet
+                          <span
+                            class="nv-badge shrink-0 border border-nv-primary/50 bg-nv-primary/15 px-1.5 text-[10px] text-nv-primary"
+                            title="Bearbeitet">
+                            Bearb.
                           </span>
                         {/if}
                       </button>
@@ -952,7 +958,7 @@
                 {:else}
                   <button
                     type="button"
-                    class="nv-btn-neutral w-full text-xs"
+                    class="nv-btn-neutral w-full px-2 py-2 text-center text-xs leading-snug whitespace-normal"
                     onclick={() => (confirmResetAll = true)}
                     disabled={busy}>
                     Alle Änderungen zurücksetzen ({modifiedClubCount})
@@ -963,12 +969,14 @@
           </aside>
 
           <!-- Rechte Spalte / Hauptbereich: Gewählter Verein -->
-          <section class="scroll-y min-h-0 min-w-0 flex-1 space-y-5 p-4 md:p-5">
+          <section
+            class="scroll-y min-h-0 min-w-0 space-y-4 overflow-x-hidden p-3 lg:space-y-5 lg:p-5"
+            data-testid="editor-player-pane">
             {#if loadingClub && !clubDetail}
               <p class="text-sm text-nv-ash">Lade Kader …</p>
             {:else if clubDetail}
               <!-- Vereins-Kopf -->
-              <div class="nv-subpanel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div class="nv-subpanel flex flex-wrap items-center justify-between gap-3 p-3.5 lg:p-4">
                 <div class="flex min-w-0 items-center gap-3">
                   <Logo name={clubDetail.club_name} size={44} />
                   <div class="min-w-0">
@@ -1153,15 +1161,15 @@
                           Gesamtwert (OVR) <span class="font-normal normal-case text-nv-primary">· automatisch berechnet</span>
                         </span>
                         <div
-                          class="flex min-h-[44px] items-center justify-between gap-2 rounded-[2px] border border-nv-primary/45 bg-[#0d140a] px-3.5 py-2"
+                          class="flex min-h-[44px] items-center justify-between gap-2 rounded-[2px] border border-nv-primary/45 bg-[#0d140a] px-3 py-2"
                           aria-readonly="true"
                           data-testid="editor-new-ovr">
-                          <span class="text-xs font-semibold text-nv-ash">
+                          <span class="min-w-0 text-xs font-semibold leading-snug text-nv-ash">
                             {newComputedOvr !== null
                               ? "Live aus Einzelwerten berechnet (nicht manuell editierbar)"
                               : "Position & Einzelwerte eingeben"}
                           </span>
-                          <span class="nv-badge nv-num bg-nv-primary px-2.5 py-1 text-sm font-black text-nv-on-primary">
+                          <span class="nv-badge nv-num shrink-0 bg-nv-primary px-2.5 py-1 text-sm font-black text-nv-on-primary">
                             {newComputedOvr ?? "–"}
                           </span>
                         </div>
@@ -1279,7 +1287,7 @@
                                       max="99"
                                       step="1"
                                       placeholder="1–99"
-                                      class="nv-field nv-num w-full py-1.5 text-sm {attrErrors[f.key] ? 'border-nv-error!' : ''}"
+                                      class="nv-field nv-num w-full min-w-0 px-2.5 py-1.5 text-sm {attrErrors[f.key] ? 'border-nv-error!' : ''}"
                                       aria-invalid={attrErrors[f.key] ? "true" : undefined}
                                       bind:value={inputAttrs[f.key]}
                                       oninput={() => clearAttrError(f.key)}
@@ -1315,18 +1323,18 @@
                       <span>{group.label}</span>
                       <span class="nv-badge border border-white/15 bg-[#111111] text-nv-ash">{list.length}</span>
                     </h4>
-                    <div class="scroll-x rounded-[2px] border border-white/12">
+                    <div class="scroll-x max-w-full rounded-[2px] border border-white/12">
                       <table class="data-table text-xs">
                         <thead>
                           <tr>
-                            <th class="!px-2.5">Name</th>
-                            <th class="!px-2">Pos</th>
-                            <th class="num !px-2">Alter</th>
+                            <th class="!px-2 lg:!px-2.5">Name</th>
+                            <th class="!px-1.5 lg:!px-2">Pos</th>
+                            <th class="hidden min-[900px]:table-cell num !px-1.5 lg:!px-2">Alter</th>
                             <th class="hidden 2xl:table-cell !px-2">Geboren</th>
-                            <th class="num !px-2">OVR</th>
-                            <th class="num !px-2">Marktwert</th>
-                            <th class="num !px-2">Vertrag</th>
-                            <th class="num !px-2.5">Aktion</th>
+                            <th class="num !px-1.5 lg:!px-2">OVR</th>
+                            <th class="num !px-1.5 lg:!px-2">Marktwert</th>
+                            <th class="hidden min-[900px]:table-cell num !px-1.5 lg:!px-2">Vertrag</th>
+                            <th class="num !px-2 lg:!px-2.5">Aktion</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -1334,11 +1342,11 @@
                             {@const expanded = expandedPlayerKey === p.player_key}
                             {@const editing = editingPlayerKey === p.player_key}
                             <tr class={editing || expanded ? "bg-nv-primary/10" : ""} data-editor-player-row={p.player_key}>
-                              <td class="!px-2.5">
-                                <div class="flex items-center gap-2 whitespace-normal">
+                              <td class="min-w-0 !px-2 lg:!px-2.5">
+                                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 whitespace-normal">
                                   <button
                                     type="button"
-                                    class="touch -my-1.5 inline-flex items-center gap-1.5 py-1.5 text-left text-sm font-bold text-nv-on-dark hover:text-nv-primary"
+                                    class="touch -my-1.5 inline-flex min-w-0 items-center gap-1.5 py-1.5 text-left text-xs font-bold text-nv-on-dark hover:text-nv-primary lg:text-sm"
                                     aria-expanded={expanded}
                                     onclick={() => {
                                       if (editing) {
@@ -1354,7 +1362,17 @@
                                       aria-hidden="true">
                                       <path d="M3 2l6 4-6 4V2z" />
                                     </svg>
-                                    <span>{p.name}</span>
+                                    <span class="min-w-0 break-words leading-tight">
+                                      <span class="block">{p.name}</span>
+                                      <span class="mt-0.5 block text-[11px] font-normal text-nv-ash min-[900px]:hidden">
+                                        <span class="nv-num">{p.age} J.</span>
+                                        <span> · </span>
+                                        <span
+                                          class="nv-num {p.contract_until <= 2027 ? 'font-bold text-nv-warning-bright' : ''}">
+                                          bis {p.contract_until}
+                                        </span>
+                                      </span>
+                                    </span>
                                   </button>
                                   {#if p.is_custom}
                                     <span class="nv-badge bg-nv-primary text-[10px] text-nv-on-primary">NEU</span>
@@ -1365,50 +1383,51 @@
                                   {/if}
                                 </div>
                               </td>
-                              <td class="!px-2">
+                              <td class="!px-1.5 lg:!px-2">
                                 <span
-                                  class="nv-badge {positionBadgeClass(p.position)}"
+                                  class="nv-badge px-1.5 {positionBadgeClass(p.position)}"
                                   title={positionLabel(p.position)}>
                                   {p.position}
                                 </span>
                               </td>
-                              <td class="num !px-2">{p.age}</td>
+                              <td class="hidden min-[900px]:table-cell num !px-1.5 lg:!px-2">{p.age}</td>
                               <td class="hidden 2xl:table-cell nv-num !px-2 text-nv-on-dark-mute">{born(p.birth_date)}</td>
-                              <td class="num !px-2">
+                              <td class="num !px-1.5 lg:!px-2">
                                 <span
-                                  class="nv-badge bg-nv-primary text-nv-on-primary"
+                                  class="nv-badge bg-nv-primary px-1.5 text-nv-on-primary lg:px-2"
                                   data-testid="editor-row-ovr">
                                   {p.strength}
                                 </span>
                               </td>
-                              <td class="num !px-2 font-semibold">{eur(p.market_value)}</td>
-                              <td class="num nv-num !px-2 {p.contract_until <= 2027 ? 'font-bold text-nv-warning-bright' : 'text-nv-on-dark-mute'}">
+                              <td class="num !px-1.5 font-semibold lg:!px-2">{eur(p.market_value)}</td>
+                              <td
+                                class="hidden min-[900px]:table-cell num nv-num !px-1.5 lg:!px-2 {p.contract_until <= 2027 ? 'font-bold text-nv-warning-bright' : 'text-nv-on-dark-mute'}">
                                 {p.contract_until}
                               </td>
-                              <td class="num !px-2.5">
+                              <td class="num !px-2 lg:!px-2.5">
                                 {#if confirmRemoveKey === p.player_key}
-                                  <div class="inline-flex items-center justify-end gap-1.5">
-                                    <span class="text-xs font-bold text-nv-warning-bright">Entfernen?</span>
+                                  <div class="inline-flex flex-wrap items-center justify-end gap-1">
+                                    <span class="text-[11px] font-bold text-nv-warning-bright lg:text-xs">Entfernen?</span>
                                     <button
                                       type="button"
-                                      class="nv-btn-danger min-h-8 px-2 py-1 text-xs"
+                                      class="nv-btn-danger min-h-8 px-2 py-1 text-[11px] lg:text-xs"
                                       onclick={() => handleRemovePlayer(p)}
                                       disabled={busy}>
                                       Ja
                                     </button>
                                     <button
                                       type="button"
-                                      class="nv-btn-neutral min-h-8 px-2 py-1 text-xs"
+                                      class="nv-btn-neutral min-h-8 px-2 py-1 text-[11px] lg:text-xs"
                                       onclick={() => (confirmRemoveKey = null)}
                                       disabled={busy}>
                                       Abbrechen
                                     </button>
                                   </div>
                                 {:else}
-                                  <div class="inline-flex items-center justify-end gap-1.5">
+                                  <div class="inline-flex items-center justify-end gap-1 lg:gap-1.5">
                                     <button
                                       type="button"
-                                      class="nv-btn-outline min-h-8 px-2.5 py-1 text-xs {editing ? 'bg-nv-primary/20' : ''}"
+                                      class="nv-btn-outline min-h-8 px-2 py-1 text-[11px] lg:px-2.5 lg:text-xs {editing ? 'bg-nv-primary/20' : ''}"
                                       data-testid="editor-edit-player-btn"
                                       onclick={() => startEditingPlayer(p)}
                                       disabled={busy}>
@@ -1416,7 +1435,7 @@
                                     </button>
                                     <button
                                       type="button"
-                                      class="nv-btn-danger min-h-8 px-2 py-1 text-xs"
+                                      class="nv-btn-danger min-h-8 px-2 py-1 text-[11px] lg:text-xs"
                                       onclick={() => (confirmRemoveKey = p.player_key)}
                                       disabled={busy}>
                                       Entfernen
@@ -1428,9 +1447,9 @@
 
                             {#if editing}
                               <tr class="bg-black/55">
-                                <td colspan="8" class="p-3.5 whitespace-normal">
+                                <td colspan="8" class="!p-2 !whitespace-normal lg:!p-3.5">
                                   <form
-                                    class="relative space-y-4 rounded-[2px] border border-nv-primary/60 bg-[#0d1014] p-4 text-nv-on-dark"
+                                    class="relative min-w-0 space-y-3.5 rounded-[2px] border border-nv-primary/60 bg-[#0d1014] p-3 whitespace-normal text-nv-on-dark lg:space-y-4 lg:p-4"
                                     data-testid="editor-edit-panel"
                                     novalidate
                                     onsubmit={(e) => handleSaveEditPlayer(e, p)}>
@@ -1488,8 +1507,8 @@
                                     {/if}
 
                                     <!-- Metadaten-Grid -->
-                                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                                      <div class="space-y-1">
+                                    <div class="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                                      <div class="min-w-0 space-y-1">
                                         <label for="edit-first-{p.player_key}" class="block text-[11px] font-bold uppercase tracking-wider text-nv-ash">
                                           Vorname
                                         </label>
@@ -1497,13 +1516,13 @@
                                           id="edit-first-{p.player_key}"
                                           type="text"
                                           maxlength="40"
-                                          class="nv-field w-full py-1.5 text-sm"
+                                          class="nv-field w-full min-w-0 px-2.5 py-1.5 text-sm"
                                           bind:value={editFirstName}
                                           oninput={() => clearEditFieldError("last_name")}
                                           disabled={busy} />
                                       </div>
 
-                                      <div class="space-y-1">
+                                      <div class="min-w-0 space-y-1">
                                         <label for="edit-last-{p.player_key}" class="block text-[11px] font-bold uppercase tracking-wider text-nv-ash">
                                           Nachname / Künstlername <span class="text-nv-primary">*</span>
                                         </label>
@@ -1511,7 +1530,7 @@
                                           id="edit-last-{p.player_key}"
                                           type="text"
                                           maxlength="60"
-                                          class="nv-field w-full py-1.5 text-sm {editFieldErrors.last_name ? 'border-nv-error!' : ''}"
+                                          class="nv-field w-full min-w-0 px-2.5 py-1.5 text-sm {editFieldErrors.last_name ? 'border-nv-error!' : ''}"
                                           bind:value={editLastName}
                                           oninput={() => clearEditFieldError("last_name")}
                                           disabled={busy} />
@@ -1520,14 +1539,14 @@
                                         {/if}
                                       </div>
 
-                                      <div class="space-y-1">
+                                      <div class="min-w-0 space-y-1">
                                         <label for="edit-pos-{p.player_key}" class="block text-[11px] font-bold uppercase tracking-wider text-nv-ash">
                                           Position <span class="text-nv-primary">*</span>
                                         </label>
                                         <select
                                           id="edit-pos-{p.player_key}"
                                           data-testid="editor-edit-position"
-                                          class="nv-field w-full py-1.5 text-sm {editFieldErrors.position ? 'border-nv-error!' : ''}"
+                                          class="nv-field w-full min-w-0 px-2.5 py-1.5 text-sm {editFieldErrors.position ? 'border-nv-error!' : ''}"
                                           bind:value={editPosition}
                                           onchange={handleEditPositionChange}
                                           disabled={busy}>
@@ -1540,14 +1559,14 @@
                                         {/if}
                                       </div>
 
-                                      <div class="space-y-1">
+                                      <div class="min-w-0 space-y-1">
                                         <label for="edit-birth-{p.player_key}" class="block text-[11px] font-bold uppercase tracking-wider text-nv-ash">
                                           Geburtsdatum
                                         </label>
                                         <input
                                           id="edit-birth-{p.player_key}"
                                           type="date"
-                                          class="nv-field nv-num w-full py-1.5 text-sm {editFieldErrors.birth_date ? 'border-nv-error!' : ''}"
+                                          class="nv-field nv-num w-full min-w-0 px-2.5 py-1.5 text-sm {editFieldErrors.birth_date ? 'border-nv-error!' : ''}"
                                           bind:value={editBirthDate}
                                           oninput={() => clearEditFieldError("birth_date")}
                                           disabled={busy} />
@@ -1556,18 +1575,18 @@
                                         {/if}
                                       </div>
 
-                                      <div class="space-y-1">
+                                      <div class="min-w-0 space-y-1">
                                         <label for="edit-mv-{p.player_key}" class="block text-[11px] font-bold uppercase tracking-wider text-nv-ash">
                                           Marktwert (Mio. €) <span class="text-nv-primary">*</span>
                                         </label>
-                                        <div class="flex items-stretch gap-1.5">
+                                        <div class="flex min-w-0 items-stretch gap-1.5">
                                           <input
                                             id="edit-mv-{p.player_key}"
                                             type="number"
                                             min="0.1"
                                             max="500"
                                             step="0.1"
-                                            class="nv-field nv-num min-w-0 flex-1 py-1.5 text-sm {editFieldErrors.market_value ? 'border-nv-error!' : ''}"
+                                            class="nv-field nv-num min-w-0 flex-1 px-2.5 py-1.5 text-sm {editFieldErrors.market_value ? 'border-nv-error!' : ''}"
                                             bind:value={editMarketValueM}
                                             oninput={() => clearEditFieldError("market_value")}
                                             disabled={busy} />
@@ -1584,7 +1603,7 @@
                                         {/if}
                                       </div>
 
-                                      <div class="space-y-1">
+                                      <div class="min-w-0 space-y-1">
                                         <label for="edit-contract-{p.player_key}" class="block text-[11px] font-bold uppercase tracking-wider text-nv-ash">
                                           Vertrag bis <span class="text-nv-primary">*</span>
                                         </label>
@@ -1594,7 +1613,7 @@
                                           min="2027"
                                           max="2036"
                                           step="1"
-                                          class="nv-field nv-num w-full py-1.5 text-sm {editFieldErrors.contract_until ? 'border-nv-error!' : ''}"
+                                          class="nv-field nv-num w-full min-w-0 px-2.5 py-1.5 text-sm {editFieldErrors.contract_until ? 'border-nv-error!' : ''}"
                                           bind:value={editContractUntil}
                                           oninput={() => clearEditFieldError("contract_until")}
                                           disabled={busy} />
@@ -1605,7 +1624,7 @@
                                     </div>
 
                                     <!-- Alle Einzelwerte / Attribute (1–99) -->
-                                    <div class="space-y-3 rounded-[2px] border border-white/12 bg-[#12161b] p-3.5">
+                                    <div class="space-y-3 rounded-[2px] border border-white/12 bg-[#12161b] p-2.5 lg:p-3.5">
                                       <div class="flex flex-wrap items-center justify-between gap-2">
                                         <h5 class="text-xs font-bold uppercase tracking-wider text-nv-on-dark">
                                           Einzelwerte ({positionLabel(editPosition)} · 1–99)
@@ -1615,21 +1634,21 @@
                                         {/if}
                                       </div>
 
-                                      <div class="grid grid-cols-1 gap-4 {editAttrSections.length > 1 ? 'md:grid-cols-2' : ''}">
+                                      <div class="grid grid-cols-1 gap-4 {editAttrSections.length > 1 ? 'xl:grid-cols-2' : ''}">
                                         {#each editAttrSections as sec (sec.title)}
-                                          <div class="space-y-2">
+                                          <div class="min-w-0 space-y-2">
                                             <div class="text-[11px] font-bold uppercase tracking-wider text-nv-ash">
                                               {sec.title}
                                             </div>
-                                            <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                                            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:gap-2.5">
                                               {#each sec.fields as f (f.key)}
                                                 {@const barVal = safeAttrBarVal(editAttrs[f.key])}
-                                                <div class="space-y-1">
+                                                <div class="min-w-0 space-y-1">
                                                   <label
                                                     for="edit-attr-{f.key}"
                                                     class="flex items-center justify-between gap-1 text-[11px] font-bold text-nv-on-dark-mute">
                                                     <span class="truncate">{f.label}</span>
-                                                    <span class="nv-num {attrValueTextClass(barVal)}">{barVal || "–"}</span>
+                                                    <span class="nv-num shrink-0 {attrValueTextClass(barVal)}">{barVal || "–"}</span>
                                                   </label>
                                                   <input
                                                     id="edit-attr-{f.key}"
@@ -1638,7 +1657,7 @@
                                                     min="1"
                                                     max="99"
                                                     step="1"
-                                                    class="nv-field nv-num w-full py-1.5 text-sm {editAttrErrors[f.key] ? 'border-nv-error!' : ''}"
+                                                    class="nv-field nv-num w-full min-w-0 px-2.5 py-1.5 text-sm {editAttrErrors[f.key] ? 'border-nv-error!' : ''}"
                                                     aria-invalid={editAttrErrors[f.key] ? "true" : undefined}
                                                     bind:value={editAttrs[f.key]}
                                                     oninput={() => clearEditAttrError(f.key)}
@@ -1679,8 +1698,8 @@
                               </tr>
                             {:else if expanded}
                               <tr class="bg-black/40">
-                                <td colspan="8" class="p-3 whitespace-normal">
-                                  <div class="sticky left-0 w-full max-w-[calc(100vw-3rem)] min-w-0 sm:static sm:max-w-full space-y-2">
+                                <td colspan="8" class="!p-2 !whitespace-normal lg:!p-3">
+                                  <div class="w-full max-w-full min-w-0 space-y-2 whitespace-normal">
                                     <PlayerAttributesPanel
                                       apiId={p.api_id}
                                       name={p.name}
