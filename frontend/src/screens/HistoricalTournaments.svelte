@@ -4,6 +4,7 @@
     type DecisionType,
     type MatchLineupOptions,
     type MatchView,
+    type RoundSummary,
     type Squad,
     type TournamentCatalogEntry,
     type TournamentKind,
@@ -25,10 +26,8 @@
   const TOURNAMENT_AWAY_CLUB_ID = 2;
 
   let {
-    onback,
     onachievements,
   }: {
-    onback: () => void;
     onachievements?: () => void;
   } = $props();
 
@@ -39,7 +38,7 @@
   let active = $state<TournamentView | null>(null);
   let viewMode = $state<"select" | "active">("select");
   let filter = $state<FilterKind>("all");
-  let tab = $state<ActiveTab>("schedule");
+  let tab = $state<ActiveTab>("groups");
   let selectedRound = $state<number>(1);
   let loading = $state(true);
   let busy = $state(false);
@@ -93,7 +92,10 @@
       }
       active = existing;
       if (existing) {
-        selectedRound = existing.current_round;
+        const grpRounds = existing.rounds.filter((r) => r.stage === "group");
+        const maxGrp = grpRounds.length > 0 ? grpRounds[grpRounds.length - 1].round_order : 1;
+        selectedRound = Math.min(existing.current_round, maxGrp);
+        tab = existing.group_stage_complete ? "knockout" : "groups";
       }
     } catch (e) {
       error = String(e);
@@ -108,6 +110,15 @@
     filter === "all" ? catalog : catalog.filter((t) => t.kind === filter),
   );
 
+  const groupRounds = $derived.by(() => {
+    if (!active) return [];
+    return active.rounds.filter((r) => r.stage === "group");
+  });
+
+  const lastGroupRoundOrder = $derived(
+    groupRounds.length > 0 ? groupRounds[groupRounds.length - 1].round_order : 1,
+  );
+
   const selectedRoundMatches = $derived.by(() => {
     if (!active) return [];
     return active.matches.filter((m) => m.round_order === selectedRound);
@@ -116,10 +127,15 @@
   const selectedRoundOpenMatches = $derived(selectedRoundMatches.filter((m) => !m.played));
   const selectedRoundPlayedMatches = $derived(selectedRoundMatches.filter((m) => m.played));
 
-  const selectedRoundInfo = $derived.by(() => {
-    if (!active) return null;
-    return active.rounds.find((r) => r.round_order === selectedRound) ?? null;
-  });
+  function roundButtonLabel(r: RoundSummary): string {
+    return r.stage === "group" ? `Spieltag ${r.round_order}` : r.label;
+  }
+
+  function isRoundLocked(roundOrder: number): boolean {
+    if (!active) return true;
+    if (active.finished || active.group_stage_complete) return false;
+    return roundOrder > active.current_round;
+  }
 
   function markedCountForRound(roundOrder: number): number {
     if (!active) return 0;
@@ -128,7 +144,6 @@
     ).length;
   }
 
-  const markedInSelectedRound = $derived(markedCountForRound(selectedRound));
   const markedInCurrentRound = $derived(active ? markedCountForRound(active.current_round) : 0);
 
   const activeSelfMatchView = $derived.by<MatchView | null>(() => {
@@ -205,14 +220,21 @@
   }
 
   async function persistAfterChange(view: TournamentView) {
+    const wasGroupComplete = active?.group_stage_complete ?? false;
     active = view;
     syncDrafts(view);
-    // Wenn sich die aktuelle Runde weitergeschaltet hat, folgen wir ihr automatisch
-    if (!view.finished && selectedRound < view.current_round) {
-      selectedRound = view.current_round;
-      if (view.group_stage_complete && tab === "groups") {
-        tab = "knockout";
-      }
+    const grpRounds = view.rounds.filter((r) => r.stage === "group");
+    const maxGrp = grpRounds.length > 0 ? grpRounds[grpRounds.length - 1].round_order : 1;
+    // Wenn sich der aktuelle Gruppenspieltag weitergeschaltet hat, folgen wir ihm automatisch
+    if (!view.group_stage_complete && selectedRound < view.current_round) {
+      selectedRound = Math.min(view.current_round, maxGrp);
+    } else if (view.group_stage_complete && selectedRound > maxGrp) {
+      selectedRound = maxGrp;
+    }
+    if (!wasGroupComplete && view.group_stage_complete) {
+      tab = "knockout";
+    } else if (!view.group_stage_complete && tab === "knockout") {
+      tab = "groups";
     }
     try {
       await tournamentStorage.persistFromCore();
@@ -383,7 +405,7 @@
       const seed = Math.floor(Math.random() * 1e9) + 1;
       const view = await api.tournamentStart(id, seed);
       selectedRound = 1;
-      tab = "schedule";
+      tab = "groups";
       viewMode = "active";
       await persistAfterChange(view);
     } catch (e) {
@@ -396,22 +418,9 @@
   function openActiveTournament() {
     if (!active) return;
     syncDrafts(active);
-    selectedRound = active.current_round;
-    tab = active.finished ? "knockout" : "schedule";
+    selectedRound = Math.min(active.current_round, lastGroupRoundOrder);
+    tab = active.group_stage_complete ? "knockout" : "groups";
     viewMode = "active";
-  }
-
-  async function simulateSingleMatch(matchId: number) {
-    busy = true;
-    error = "";
-    try {
-      const view = await api.tournamentSimulateMatch(matchId);
-      await persistAfterChange(view);
-    } catch (e) {
-      error = String(e);
-    } finally {
-      busy = false;
-    }
   }
 
   async function simulateSelectedRound(round?: number) {
@@ -501,34 +510,25 @@
         </h2>
         <p class="mt-0.5 text-xs leading-snug text-nv-on-dark-mute md:text-[13px]">
           {#if viewMode === "active" && active}
-            {active.format_label} · Aktuelle Phase:
-            <strong class="text-nv-on-dark">{active.current_round_label}</strong>
+            {active.format_label} · <strong class="text-nv-on-dark">{active.current_round_label}</strong>
           {:else}
-            Originalteams und Originalgruppen aller Welt- und Europameisterschaften ab 1998. Vollständig
-            getrennt von deiner Saison-Simulation.
+            Originalteams und Originalgruppen aller Welt- und Europameisterschaften ab 1998.
           {/if}
         </p>
       </div>
     </div>
 
-    <div class="flex shrink-0 flex-wrap items-center gap-2">
-      {#if viewMode === "active"}
+    {#if viewMode === "active"}
+      <div class="flex shrink-0 flex-wrap items-center gap-2">
         <button
           type="button"
           class="fs27-btn-flat hist-header-btn"
+          data-testid="hist-choose-tournament-btn"
           onclick={() => (viewMode = "select")}>
           Turnier wählen
         </button>
-      {/if}
-      <button
-        type="button"
-        class="fs27-btn-flat hist-header-btn"
-        aria-label="Zurück zum Startscreen"
-        data-testid="historical-tournaments-back"
-        onclick={onback}>
-        ← Zurück
-      </button>
-    </div>
+      </div>
+    {/if}
   </div>
 
   {#if error}
@@ -681,13 +681,7 @@
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
-              class="nv-btn-primary px-5 text-sm"
-              onclick={() => (viewMode = "select")}>
-              Neues Turnier wählen
-            </button>
-            <button
-              type="button"
-              class="nv-btn-neutral px-4 text-sm"
+              class="nv-btn-primary px-4 text-sm"
               disabled={busy}
               onclick={() => startTournament(active!.id)}>
               {active.name} neu starten
@@ -697,20 +691,11 @@
       </div>
     {/if}
 
-    <!-- Aktionsleiste & Ansichtsumschalter -->
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3">
+    <!-- Obere Leiste: exakt 4 Tabs (Gruppen · Spieltag · KO-Runde · Torschützen) + genau 1 grüner Button "Spieltag starten" -->
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-3"
+      data-testid="hist-active-toolbar">
       <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Turnieransicht">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "schedule"}
-          class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'schedule'
-            ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
-            : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
-          data-testid="hist-tab-schedule"
-          onclick={() => (tab = "schedule")}>
-          Spieltag &amp; Spielplan
-        </button>
         <button
           type="button"
           role="tab"
@@ -720,18 +705,46 @@
             : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
           data-testid="hist-tab-groups"
           onclick={() => (tab = "groups")}>
-          Gruppen &amp; Tabellen ({active.groups.length})
+          Gruppen
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "schedule"}
+          class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'schedule'
+            ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+            : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+          data-testid="hist-tab-schedule"
+          onclick={() => {
+            const maxAllowed = active!.group_stage_complete
+              ? lastGroupRoundOrder
+              : Math.min(active!.current_round, lastGroupRoundOrder);
+            if (selectedRound > maxAllowed) {
+              selectedRound = maxAllowed;
+            }
+            tab = "schedule";
+          }}>
+          Spieltag
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={tab === "knockout"}
-          class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {tab === 'knockout'
-            ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
-            : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+          disabled={!active.group_stage_complete}
+          aria-disabled={!active.group_stage_complete}
+          title={active.group_stage_complete ? "K.o.-Runde anzeigen" : "Erst nach Abschluss der Gruppenphase verfügbar"}
+          class="touch rounded-[2px] border px-4 text-sm font-bold transition-colors {!active.group_stage_complete
+            ? 'cursor-not-allowed border-white/8 bg-[#121519] text-nv-ash/45 opacity-55'
+            : tab === 'knockout'
+              ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+              : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
           data-testid="hist-tab-knockout"
-          onclick={() => (tab = "knockout")}>
-          K.o.-Runde {active.group_stage_complete ? `(${knockoutRounds.length})` : "(nach Gruppen)"}
+          onclick={() => {
+            if (active!.group_stage_complete) {
+              tab = "knockout";
+            }
+          }}>
+          KO-Runde
         </button>
         <button
           type="button"
@@ -742,7 +755,7 @@
             : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
           data-testid="hist-tab-scorers"
           onclick={() => (tab = "scorers")}>
-          Torschützen ({active.top_scorers?.length ?? 0})
+          Torschützen
         </button>
       </div>
 
@@ -751,12 +764,15 @@
           type="button"
           class="nv-btn-primary px-4 text-sm"
           disabled={busy}
+          title="{active.current_round_label} starten"
           data-testid="hist-start-current-round-btn"
           onclick={() => startRound(active!.current_round)}>
-          {#if markedInCurrentRound > 0}
-            {active.current_round_label} starten ({markedInCurrentRound} selbst) ▶
+          {#if busy}
+            Simuliere …
+          {:else if markedInCurrentRound > 0}
+            Spieltag starten ({markedInCurrentRound} selbst)
           {:else}
-            {active.current_round_label} starten ▶
+            Spieltag starten
           {/if}
         </button>
       {/if}
@@ -887,21 +903,31 @@
         </div>
       {/if}
     {:else if tab === "schedule"}
-      <!-- Runden-Auswahl -->
-      <div class="flex flex-wrap items-center gap-2">
-        {#each active.rounds as r (r.round_order)}
+      <!-- Spieltag-Auswahl (zukünftige Spieltage ausgegraut/disabled) -->
+      <div class="flex flex-wrap items-center gap-2" data-testid="hist-round-pills">
+        {#each groupRounds as r (r.round_order)}
           {@const isSelected = selectedRound === r.round_order}
+          {@const isLocked = isRoundLocked(r.round_order)}
           {@const rMarked = markedCountForRound(r.round_order)}
           <button
             type="button"
-            class="touch rounded-[2px] border px-3 text-xs font-bold transition-colors nv-num {isSelected
-              ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
-              : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
+            disabled={isLocked}
+            aria-disabled={isLocked}
+            aria-pressed={isSelected}
+            class="touch rounded-[2px] border px-3 text-xs font-bold transition-colors nv-num {isLocked
+              ? 'cursor-not-allowed border-white/8 bg-[#121519] text-nv-ash/45 opacity-50'
+              : isSelected
+                ? 'border-nv-primary bg-nv-primary text-nv-on-primary'
+                : 'border-white/15 bg-nv-surface-elevated text-nv-on-dark hover:border-nv-primary/60'}"
             data-testid="hist-round-btn"
             data-round-order={r.round_order}
-            onclick={() => (selectedRound = r.round_order)}>
-            {r.label}
-            <span class="ml-1.5 opacity-80">({r.played_matches}/{r.total_matches})</span>
+            onclick={() => {
+              if (!isLocked) selectedRound = r.round_order;
+            }}>
+            {roundButtonLabel(r)}
+            {#if r.complete}
+              <span class="ml-1 opacity-80" aria-hidden="true">✓</span>
+            {/if}
             {#if rMarked > 0}
               <span
                 class="ml-1.5 inline-block rounded-[2px] px-1 text-[10px] font-black {isSelected
@@ -917,27 +943,13 @@
       <!-- Offene Spiele der gewählten Runde: FS27-Kachel-Auswahl (KI-SIM ↔ ● SELBST) -->
       {#if selectedRoundOpenMatches.length > 0}
         <div class="space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs text-[#c7cfd7]">
-              {#if markedInSelectedRound > 0}
-                <strong class="text-[#76B900]">{markedInSelectedRound}</strong>
-                {markedInSelectedRound === 1 ? "Partie" : "Partien"} zum Selbst-Simulieren markiert · übrige per KI
-              {:else}
-                Spiele anklicken zum Selbst-Simulieren (KI-SIM ↔ ● SELBST)
-              {/if}
-            </span>
-            <button
-              type="button"
-              class="fs27-cta"
-              disabled={busy}
-              data-testid="hist-start-round-btn"
-              onclick={() => startRound(selectedRound)}>
-              {busy
-                ? "Simuliere Spieltag …"
-                : markedInSelectedRound > 0
-                  ? `${selectedRoundInfo?.label ?? active.current_round_label} starten (${markedInSelectedRound} selbst) ▶`
-                  : `${selectedRoundInfo?.label ?? active.current_round_label} starten ▶`}
-            </button>
+          <div class="text-xs text-[#c7cfd7]">
+            {#if markedInCurrentRound > 0}
+              <strong class="text-[#76B900]">{markedInCurrentRound}</strong>
+              {markedInCurrentRound === 1 ? "Partie" : "Partien"} zum Selbst-Simulieren markiert · übrige per KI
+            {:else}
+              Spiele anklicken zum Selbst-Simulieren (KI-SIM ↔ ● SELBST)
+            {/if}
           </div>
 
           <div class="hist-md-grid" data-testid="hist-matchday-grid">
@@ -1182,136 +1194,112 @@
       {/if}
     {:else if tab === "knockout"}
       <!-- K.o.-Runden-Ansicht -->
-      {#if !active.group_stage_complete}
-        <div class="nv-panel space-y-3 p-6 text-center">
-          <h3 class="text-lg font-bold text-nv-on-dark">K.o.-Runde noch nicht gestartet</h3>
-          <p class="mx-auto max-w-xl text-sm text-nv-on-dark-mute">
-            Sobald alle 3 Gruppenspieltage abgeschlossen sind, wird die K.o.-Runde automatisch nach den
-            originalen Qualifikationsregeln ({active.format_label}) erstellt.
-          </p>
-          <div class="pt-2">
-            <button
-              type="button"
-              class="nv-btn-primary px-5 text-sm"
-              disabled={busy}
-              onclick={() => startRound(active!.current_round)}>
-              {active.current_round_label} starten ▶
-            </button>
-          </div>
-        </div>
-      {:else}
-        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-4">
-          {#each knockoutRounds as r (r.round_order)}
-            <div class="space-y-3">
-              <div class="flex items-center justify-between border-b border-nv-primary/50 pb-2">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-nv-on-dark">{r.label}</h3>
-                <span class="nv-badge nv-num border border-white/15 bg-[#121212] text-nv-ash">
-                  {r.played_matches}/{r.total_matches}
-                </span>
-              </div>
+      {#if active.group_stage_complete}
+        <div class="space-y-3">
+          {#if !active.finished}
+            <div class="text-xs text-[#c7cfd7]">
+              {#if markedInCurrentRound > 0}
+                <strong class="text-[#76B900]">{markedInCurrentRound}</strong>
+                {markedInCurrentRound === 1 ? "Partie" : "Partien"} zum Selbst-Simulieren markiert · übrige per KI
+              {:else}
+                KI-SIM anklicken zum Selbst-Simulieren (KI-SIM ↔ ● SELBST)
+              {/if}
+            </div>
+          {/if}
 
-              {#each matchesForRound(r.round_order) as m (m.id)}
-                {@const isFinal = m.stage === "final"}
-                {@const isSelf = !m.played && markedSelfIds.has(m.id)}
-                <div
-                  class="nv-panel space-y-2 p-3 {isSelf
-                    ? 'hist-ko-self'
-                    : isFinal
-                      ? 'border-nv-primary bg-[#121a08]'
-                      : ''}"
-                  data-match-id={m.id}>
-                  <div class="flex items-center justify-between gap-2 text-[11px]">
-                    <span class="font-bold uppercase tracking-wider text-nv-ash">
-                      {m.bracket_slot ?? r.label}
-                    </span>
-                    {#if m.played && decisionBadge(m.decision, m)}
-                      <span class="font-bold text-nv-primary">{decisionBadge(m.decision, m)}</span>
-                    {:else if !m.played}
-                      <button
-                        type="button"
-                        class="hist-md-badge {isSelf ? 'is-self' : ''}"
-                        data-testid="hist-ko-match-toggle"
-                        data-match-id={m.id}
-                        data-mode={isSelf ? "self" : "ai"}
-                        aria-pressed={isSelf}
-                        onclick={() => toggleMatchSelection(m)}>
-                        {isSelf ? "● SELBST" : "KI-SIM"}
-                      </button>
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-4">
+            {#each knockoutRounds as r (r.round_order)}
+              <div class="space-y-3">
+                <div class="flex items-center justify-between border-b border-nv-primary/50 pb-2">
+                  <h3 class="text-sm font-bold uppercase tracking-wider text-nv-on-dark">{r.label}</h3>
+                  <span class="nv-badge nv-num border border-white/15 bg-[#121212] text-nv-ash">
+                    {r.played_matches}/{r.total_matches}
+                  </span>
+                </div>
+
+                {#each matchesForRound(r.round_order) as m (m.id)}
+                  {@const isFinal = m.stage === "final"}
+                  {@const isSelf = !m.played && markedSelfIds.has(m.id)}
+                  <div
+                    class="nv-panel space-y-2 p-3 {isSelf
+                      ? 'hist-ko-self'
+                      : isFinal
+                        ? 'border-nv-primary bg-[#121a08]'
+                        : ''}"
+                    data-match-id={m.id}>
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                      <span class="font-bold uppercase tracking-wider text-nv-ash">
+                        {m.bracket_slot ?? r.label}
+                      </span>
+                      {#if m.played && decisionBadge(m.decision, m)}
+                        <span class="font-bold text-nv-primary">{decisionBadge(m.decision, m)}</span>
+                      {:else if !m.played}
+                        <button
+                          type="button"
+                          class="hist-md-badge hist-ko-badge {isSelf ? 'is-self' : ''}"
+                          data-testid="hist-ko-match-toggle"
+                          data-match-id={m.id}
+                          data-mode={isSelf ? "self" : "ai"}
+                          aria-pressed={isSelf}
+                          onclick={() => toggleMatchSelection(m)}>
+                          {isSelf ? "● SELBST" : "KI-SIM"}
+                        </button>
+                      {/if}
+                    </div>
+
+                    <div class="space-y-1 text-sm nv-num">
+                      <div
+                        class="flex items-center justify-between rounded-[2px] px-2 py-1 {m.winner_code === m.home_code
+                          ? 'bg-nv-primary/15 font-bold text-nv-on-dark'
+                          : 'bg-[#101010] text-nv-on-dark-mute'}">
+                        <button
+                          type="button"
+                          class="inline-flex min-h-9 min-w-0 items-center gap-1.5 py-1 text-left underline-offset-2 hover:text-nv-primary hover:underline"
+                          title="Kader von {m.home_name} anzeigen"
+                          onclick={() => openSquad(m.home_code, m.home_name)}>
+                          <NationLogo code={m.home_code} name={m.home_name} size={18} />
+                          <span class="truncate">{m.home_name}</span>
+                        </button>
+                        <span class="ml-2 font-bold text-nv-on-dark">
+                          {m.played ? m.home_goals : "–"}
+                        </span>
+                      </div>
+                      <div
+                        class="flex items-center justify-between rounded-[2px] px-2 py-1 {m.winner_code === m.away_code
+                          ? 'bg-nv-primary/15 font-bold text-nv-on-dark'
+                          : 'bg-[#101010] text-nv-on-dark-mute'}">
+                        <button
+                          type="button"
+                          class="inline-flex min-h-9 min-w-0 items-center gap-1.5 py-1 text-left underline-offset-2 hover:text-nv-primary hover:underline"
+                          title="Kader von {m.away_name} anzeigen"
+                          onclick={() => openSquad(m.away_code, m.away_name)}>
+                          <NationLogo code={m.away_code} name={m.away_name} size={18} />
+                          <span class="truncate">{m.away_name}</span>
+                        </button>
+                        <span class="ml-2 font-bold text-nv-on-dark">
+                          {m.played ? m.away_goals : "–"}
+                        </span>
+                      </div>
+                    </div>
+
+                    {#if m.played && goalEvents(m).length > 0}
+                      <div class="space-y-0.5 border-t border-white/10 pt-1.5 text-[11px] text-nv-on-dark-mute">
+                        {#each goalEvents(m) as ev, idx (idx)}
+                          <div class="flex items-center justify-between gap-1.5">
+                            <span class="truncate">
+                              <span class="nv-num font-bold text-nv-primary">{ev.minute}'</span>
+                              {ev.player_name}{#if ev.penalty} (E){/if}
+                            </span>
+                            <span class="shrink-0 text-[10px] text-nv-ash">{ev.team_code}</span>
+                          </div>
+                        {/each}
+                      </div>
                     {/if}
                   </div>
-
-                  <div class="space-y-1 text-sm nv-num">
-                    <div
-                      class="flex items-center justify-between rounded-[2px] px-2 py-1 {m.winner_code === m.home_code
-                        ? 'bg-nv-primary/15 font-bold text-nv-on-dark'
-                        : 'bg-[#101010] text-nv-on-dark-mute'}">
-                      <button
-                        type="button"
-                        class="inline-flex min-h-9 min-w-0 items-center gap-1.5 py-1 text-left underline-offset-2 hover:text-nv-primary hover:underline"
-                        title="Kader von {m.home_name} anzeigen"
-                        onclick={() => openSquad(m.home_code, m.home_name)}>
-                        <NationLogo code={m.home_code} name={m.home_name} size={18} />
-                        <span class="truncate">{m.home_name}</span>
-                      </button>
-                      <span class="ml-2 font-bold text-nv-on-dark">
-                        {m.played ? m.home_goals : "–"}
-                      </span>
-                    </div>
-                    <div
-                      class="flex items-center justify-between rounded-[2px] px-2 py-1 {m.winner_code === m.away_code
-                        ? 'bg-nv-primary/15 font-bold text-nv-on-dark'
-                        : 'bg-[#101010] text-nv-on-dark-mute'}">
-                      <button
-                        type="button"
-                        class="inline-flex min-h-9 min-w-0 items-center gap-1.5 py-1 text-left underline-offset-2 hover:text-nv-primary hover:underline"
-                        title="Kader von {m.away_name} anzeigen"
-                        onclick={() => openSquad(m.away_code, m.away_name)}>
-                        <NationLogo code={m.away_code} name={m.away_name} size={18} />
-                        <span class="truncate">{m.away_name}</span>
-                      </button>
-                      <span class="ml-2 font-bold text-nv-on-dark">
-                        {m.played ? m.away_goals : "–"}
-                      </span>
-                    </div>
-                  </div>
-
-                  {#if m.played && goalEvents(m).length > 0}
-                    <div class="space-y-0.5 border-t border-white/10 pt-1.5 text-[11px] text-nv-on-dark-mute">
-                      {#each goalEvents(m) as ev, idx (idx)}
-                        <div class="flex items-center justify-between gap-1.5">
-                          <span class="truncate">
-                            <span class="nv-num font-bold text-nv-primary">{ev.minute}'</span>
-                            {ev.player_name}{#if ev.penalty} (E){/if}
-                          </span>
-                          <span class="shrink-0 text-[10px] text-nv-ash">{ev.team_code}</span>
-                        </div>
-                      {/each}
-                    </div>
-                  {/if}
-
-                  {#if !m.played}
-                    <div class="flex gap-1.5 pt-1">
-                      <button
-                        type="button"
-                        class="flex-1 rounded-[2px] border px-2 py-1.5 text-xs font-bold transition-colors {isSelf
-                          ? 'border-[#76B900] bg-[#76B900] text-[#0B0D0F]'
-                          : 'border-white/20 bg-[#14181D] text-nv-on-dark hover:border-[#76B900]'}"
-                        onclick={() => toggleMatchSelection(m)}>
-                        {isSelf ? "● SELBST aktiv" : "Selbst simulieren"}
-                      </button>
-                      <button
-                        type="button"
-                        class="nv-btn-neutral px-2.5 text-xs"
-                        disabled={busy}
-                        onclick={() => simulateSingleMatch(m.id)}>
-                        KI-Sim
-                      </button>
-                    </div>
-                  {/if}
-                </div>
-              {/each}
-            </div>
-          {/each}
+                {/each}
+              </div>
+            {/each}
+          </div>
         </div>
       {/if}
     {:else if tab === "scorers"}
@@ -1319,7 +1307,7 @@
       <div class="nv-panel overflow-hidden">
         <div class="flex items-center justify-between border-b border-white/12 bg-[#121212] px-4 py-2.5">
           <h3 class="text-sm font-bold uppercase tracking-wider text-nv-on-dark">
-            Torschützenliste · {active.name}
+            Torschützenliste
           </h3>
           <span class="text-xs text-nv-ash">
             Echte Nationalspieler aus den Turnierkadern
@@ -1554,9 +1542,27 @@
     cursor: pointer;
   }
 
+  .hist-ko-badge {
+    min-height: 26px;
+    padding: 3px 9px;
+    border: 1px solid #39434d;
+    border-radius: 2px;
+    color: #cfd6de;
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .hist-ko-badge:hover {
+    border-color: #76b900;
+    color: #f4f6f8;
+  }
+
   .hist-md-tile.is-self .hist-md-badge,
   .hist-md-badge.is-self {
     background: #76b900;
+    border-color: #76b900;
     color: #0b0d0f;
   }
 

@@ -519,6 +519,7 @@
         <button
           type="button"
           class="fs27-btn-flat"
+          data-testid="historical-tournaments-back"
           onclick={() => (view = "start")}>
           ◀ Startscreen
         </button>
@@ -534,10 +535,7 @@
       </div>
     </header>
     <main class="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6">
-      <HistoricalTournaments
-        onachievements={syncAchievements}
-        onback={() => (view = "start")}
-      />
+      <HistoricalTournaments onachievements={syncAchievements} />
     </main>
   </div>
 {:else if overview}
