@@ -19,7 +19,7 @@
       release = info;
     })
     .catch(() => {
-      // Offline-Fallback: DlcSection nutzt automatisch bekannte releases/latest/download-URLs
+      // Offline-Fallback: DlcSection nutzt automatisch bekannte v0.5.0-DLC-Download-URLs
     });
 </script>
 

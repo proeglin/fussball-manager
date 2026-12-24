@@ -16,32 +16,37 @@ import {
 export const GITHUB_REPO = "proeglin/fussball-manager";
 export const GITHUB_RELEASES_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 export const GITHUB_RELEASES_PAGE_URL = `https://github.com/${GITHUB_REPO}/releases/latest`;
+export const DLC_RELEASE_TAG = "v0.5.0";
 
 export const FALLBACK_DLC_ASSETS = {
   [PACK_PLAYER_FACES]: {
     name: "fussball-saison-player-faces-dlc.zip",
-    downloadUrl: `https://github.com/${GITHUB_REPO}/releases/latest/download/fussball-saison-player-faces-dlc.zip`,
+    downloadUrl: `https://github.com/${GITHUB_REPO}/releases/download/${DLC_RELEASE_TAG}/fussball-saison-player-faces-dlc.zip`,
     size: 287_338_113, // ~274 MiB Fallback
+    releaseTag: DLC_RELEASE_TAG,
   },
   [PACK_CLUB_KITS]: {
     name: "fussball-saison-club-kits-dlc.zip",
-    downloadUrl: `https://github.com/${GITHUB_REPO}/releases/latest/download/fussball-saison-club-kits-dlc.zip`,
+    downloadUrl: `https://github.com/${GITHUB_REPO}/releases/download/${DLC_RELEASE_TAG}/fussball-saison-club-kits-dlc.zip`,
     size: 143_551_679, // ~137 MiB Fallback
+    releaseTag: DLC_RELEASE_TAG,
   },
   [PACK_CLUB_ANTHEMS]: {
     name: "fussball-saison-club-anthems-dlc.zip",
-    downloadUrl: `https://github.com/${GITHUB_REPO}/releases/latest/download/fussball-saison-club-anthems-dlc.zip`,
+    downloadUrl: `https://github.com/${GITHUB_REPO}/releases/download/${DLC_RELEASE_TAG}/fussball-saison-club-anthems-dlc.zip`,
     size: 490_224_507, // ~467,5 MiB Fallback
+    releaseTag: DLC_RELEASE_TAG,
   },
   [PACK_CLUB_CHANTS]: {
     name: "fussball-saison-club-chants-dlc.zip",
-    downloadUrl: `https://github.com/${GITHUB_REPO}/releases/latest/download/fussball-saison-club-chants-dlc.zip`,
+    downloadUrl: `https://github.com/${GITHUB_REPO}/releases/download/${DLC_RELEASE_TAG}/fussball-saison-club-chants-dlc.zip`,
     size: 748_791_564, // ~714,1 MiB Fallback
+    releaseTag: DLC_RELEASE_TAG,
   },
 } as const;
 
 export const APP_VERSION: string =
-  typeof __APP_VERSION__ === "string" && __APP_VERSION__.length > 0 ? __APP_VERSION__ : "0.5.0";
+  typeof __APP_VERSION__ === "string" && __APP_VERSION__.length > 0 ? __APP_VERSION__ : "0.7.0";
 
 export const APP_BUILD_ID: string =
   typeof __APP_BUILD_ID__ === "string" && __APP_BUILD_ID__.length > 0 ? __APP_BUILD_ID__ : "dev";
@@ -50,6 +55,7 @@ export interface ReleaseAssetInfo {
   name: string;
   downloadUrl: string;
   size: number;
+  releaseTag?: string;
 }
 
 export interface GithubReleaseInfo {
@@ -158,12 +164,16 @@ interface RawGithubRelease {
   assets?: RawGithubAsset[];
 }
 
-function toAssetInfo(raw: RawGithubAsset | undefined): ReleaseAssetInfo | null {
+function toAssetInfo(
+  raw: RawGithubAsset | undefined,
+  releaseTag?: string,
+): ReleaseAssetInfo | null {
   if (!raw?.name || !raw.browser_download_url) return null;
   return {
     name: raw.name,
     downloadUrl: raw.browser_download_url,
     size: typeof raw.size === "number" ? raw.size : 0,
+    ...(releaseTag ? { releaseTag } : {}),
   };
 }
 
@@ -182,7 +192,7 @@ export async function fetchGithubLatestRelease(): Promise<GithubReleaseInfo> {
   const assets = Array.isArray(data.assets) ? data.assets : [];
 
   const findAsset = (pred: (a: RawGithubAsset) => boolean): ReleaseAssetInfo | null =>
-    toAssetInfo(assets.find(pred));
+    toAssetInfo(assets.find(pred), tagName);
 
   const windowsUpdateZip = findAsset(
     (a) => typeof a.name === "string" && /windows-update\.zip$/i.test(a.name),

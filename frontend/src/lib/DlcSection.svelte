@@ -1,8 +1,10 @@
 <script lang="ts">
   import { isTauri } from "./api";
   import {
+    DLC_RELEASE_TAG,
     getDlcAssetForPack,
     type GithubReleaseInfo,
+    type ReleaseAssetInfo,
   } from "./appUpdate";
   import {
     dlcPacks,
@@ -154,6 +156,10 @@
 
   const latestTag = $derived(release?.tagName ?? null);
 
+  function getDlcTag(asset: ReleaseAssetInfo): string {
+    return asset.releaseTag ?? latestTag ?? DLC_RELEASE_TAG;
+  }
+
   function setBusyState(next: boolean, packId: string | null = null, label = "") {
     busy = next;
     busyPackId = next ? packId : null;
@@ -161,9 +167,9 @@
     onBusyChange?.(next);
   }
 
-  function hasDlcUpdate(pack: DlcPackStatus): boolean {
-    if (!pack.installed || !latestTag) return false;
-    return pack.release_tag !== latestTag;
+  function hasDlcUpdate(pack: DlcPackStatus, dlcTag: string | null): boolean {
+    if (!pack.installed || !dlcTag) return false;
+    return pack.release_tag !== dlcTag;
   }
 
   function unitForPack(packId: string): string {
@@ -207,6 +213,7 @@
     message = "";
     confirmRemoveId = null;
     const asset = getDlcAssetForPack(release, packId);
+    const dlcTag = getDlcTag(asset);
     const labelName = metaById.get(packId)?.fallbackName ?? packId;
     setBusyState(true, packId, `Lade ${labelName} von GitHub herunter …`);
     importProgress = null;
@@ -218,7 +225,7 @@
       percent: 0,
     };
     try {
-      const status = await downloadDlcLatest(packId, asset.downloadUrl, latestTag, (p) => {
+      const status = await downloadDlcLatest(packId, asset.downloadUrl, dlcTag, (p) => {
         downloadProgress = p;
         if (p.phase === "extracting") {
           busyLabel = `Installiere ${labelName} …`;
@@ -248,7 +255,8 @@
         setBusyState(true, null, "Entpacke DLC-ZIP …");
         importProgress = null;
         downloadProgress = null;
-        const status = await importDlcZipPath(picked, latestTag);
+        const defaultDlcTag = release?.playerFacesDlc.releaseTag ?? DLC_RELEASE_TAG;
+        const status = await importDlcZipPath(picked, defaultDlcTag);
         message = `${status.name} installiert: ${status.file_count.toLocaleString("de-DE")} ${unitForPack(status.pack_id)} (${formatBytesMiB(status.total_bytes)}).`;
       } catch (err) {
         error = String(err);
@@ -275,12 +283,13 @@
     downloadProgress = null;
     importProgress = { phase: "reading", current: 0, total: 1 };
     try {
+      const defaultDlcTag = release?.playerFacesDlc.releaseTag ?? DLC_RELEASE_TAG;
       const status = await importDlcZipFile(
         file,
         (p) => {
           importProgress = p;
         },
-        latestTag,
+        defaultDlcTag,
       );
       const tagNote = status.release_tag ? ` (${status.release_tag})` : "";
       message = `${status.name}${tagNote} installiert: ${status.file_count.toLocaleString("de-DE")} ${unitForPack(status.pack_id)} (${formatBytesMiB(status.total_bytes)}).`;
@@ -336,6 +345,7 @@
 {#snippet packCard(meta: PackCardMeta)}
   {@const pack = getPackStatus(meta.id, meta.fallbackName)}
   {@const asset = getDlcAssetForPack(release, meta.id)}
+  {@const dlcTag = getDlcTag(asset)}
   <section class="nv-subpanel space-y-3.5 p-4" data-testid="dlc-pack-{meta.id}">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0 space-y-1">
@@ -344,9 +354,9 @@
           <span class="nv-badge border border-white/15 bg-[#141414] font-mono text-[10px] text-nv-ash">
             {meta.id}
           </span>
-          {#if hasDlcUpdate(pack)}
+          {#if hasDlcUpdate(pack, dlcTag)}
             <span class="nv-badge border border-nv-primary/60 bg-nv-primary/15 text-[10px] font-bold text-nv-primary">
-              Update {latestTag} verfügbar
+              Update {dlcTag} verfügbar
             </span>
           {/if}
         </div>
@@ -371,7 +381,7 @@
       <span>
         GitHub-Stand:
         <strong class="nv-num text-nv-on-dark">
-          {latestTag ?? "neuestes Release"} (~{formatBytesMiB(asset.size)})
+          {dlcTag} (~{formatBytesMiB(asset.size)})
         </strong>
       </span>
       {#if pack.installed}
